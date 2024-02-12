@@ -1,97 +1,58 @@
-From: "fastfailures" <fastfailures@users.noreply.github.com>
+From: "sjamaan" <sjamaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: veusz
-Date: Mon, 12 Feb 2024 08:09:27 +0000
-Message-ID: <288235@nixpkgs.nixlore.dev>
+Subject: Firefox "toast" desktop notifications don't draw properly
+Date: Mon, 12 Feb 2024 08:12:19 +0000
+Message-ID: <288236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288235
-X-GitHub-Login: fastfailures
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288236
+X-GitHub-Login: sjamaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+
+When Firefox shows a desktop notification (the "toast" thing where a mini-window appears in the corner of a screen), the window contains a snapshot of the contents from the underlying window instead of a properly drawn window.
+
 ### Steps To Reproduce
 
-Steps to reproduce the behavior:
+1. Start Firefox
+2. Go to a website which wants to show a desktop notification
+3. observe that the notification doesn't show what it should
 
-`nix-shell -p veusz`
+### Expected behavior
 
-### Build log
-```
-Traceback (most recent call last):
-  File "/build/veusz-3.6.2/tests/.runselftest.py-wrapped", line 319, in <module>
-    runTests(
-  File "/build/veusz-3.6.2/tests/.runselftest.py-wrapped", line 246, in runTests
-    renderVszTest(infile, outfile, test_saves=test_saves,
-  File "/build/veusz-3.6.2/tests/.runselftest.py-wrapped", line 184, in renderVszTest
-    ifc.Export(outfile)
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/document/commandinterface.py", line 810, in Export
-    e.add(filename, pages)
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/document/export.py", line 453, in add
-    self.doc.paintTo(phelper, page)
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/document/doc.py", line 369, in paintTo
-    self.basewidget.draw(painthelper, page)
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/root.py", line 144, in draw
-    page.draw( posn, painthelper )
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/page.py", line 371, in draw
-    bounds = widget.Widget.draw(
-             ^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/widget.py", line 298, in draw
-    c.draw(bounds, painthelper, outerbounds=outerbounds)
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/scene3d.py", line 220, in draw
-    root = self.makeObjects(painter, bounds, painthelper)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/scene3d.py", line 174, in makeObjects
-    obj = c.drawToObject(painter, painthelper)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/graph3d.py", line 236, in drawToObject
-    self.addBorder(painter, cont)
-  File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/graph3d.py", line 169, in addBorder
-    ls = threed.LineSegments(
-         ^^^^^^^^^^^^^^^^^^^^
-TypeError: arguments did not match any overloaded call:
-  LineSegments(x1: ValVector, y1: ValVector, z1: ValVector, x2: ValVector, y2: ValVector, z2: ValVector, prop: Optional[LineProp]): argument 2 has unexpected type 'ValVector'
-  LineSegments(pts1: ValVector, pts2: ValVector, prop: Optional[LineProp]): argument 2 has unexpected type 'ValVector'
-  LineSegments(a0: LineSegments): argument 1 has unexpected type 'ValVector'
-error: builder for '/nix/store/p1mw9fz1jj383shwxcxvp53g7ksmlzrb-veusz-3.6.2.drv' failed with exit code 1;
-       last 10 log lines:
-       >           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/graph3d.py", line 236, in drawToObject
-       >     self.addBorder(painter, cont)
-       >   File "/nix/store/1h7fccsz5xc5zfqwh1s8m3facg6565cj-veusz-3.6.2/lib/python3.11/site-packages/veusz/widgets/graph3d.py", line 169, in addBorder
-       >     ls = threed.LineSegments(
-       >          ^^^^^^^^^^^^^^^^^^^^
-       > TypeError: arguments did not match any overloaded call:
-       >   LineSegments(x1: ValVector, y1: ValVector, z1: ValVector, x2: ValVector, y2: ValVector, z2: ValVector, prop: Optional[LineProp]): argument 2 has unexpected type 'ValVector'
-       >   LineSegments(pts1: ValVector, pts2: ValVector, prop: Optional[LineProp]): argument 2 has unexpected type 'ValVector'
-       >   LineSegments(a0: LineSegments): argument 1 has unexpected type 'ValVector'
-       For full logs, run 'nix-store -l /nix/store/p1mw9fz1jj383shwxcxvp53g7ksmlzrb-veusz-3.6.2.drv'.
-```
+Properly drawn notification.
+
+### Screenshots
+
+Not much to see here. This is a terminal listing the contents of `/etc` in i3. If you look closely at the top of the window where the decoration is, you see a gray rectangle. This is where the notification is supposed to be showing.
+
+![image](https://github.com/NixOS/nixpkgs/assets/128536/bec352ae-4270-4560-a21f-db9435542549)
+
+If I press enter a few times, the contents stay in that window, and it becomes more obvious that the notification is holding on to the original contents of the underlying window (note the colored pixels at the bottom, and where `resolvconf.conf` gets cut off by the ghost window):
+
+![image](https://github.com/NixOS/nixpkgs/assets/128536/0d092f35-c6cb-4df2-a897-8bfc8ee69b0e)
+
+
 ### Additional context
-
-Add any other context about the problem here.
 
 ### Notify maintainers
 
-@laikq
+@lovesegfault @mweinelt 
 
 ### Metadata
+
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 6.6.15, NixOS, 23.11 (Tapir), 23.11.4117.6832d0d99649`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.18.1`
-- channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-unstable"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.75, NixOS, 23.11 (Tapir), 23.11.4166.20f65b86b648`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(sjamaan): `""`
+ - channels(root): `"nixos-23.11, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/288235
+GitHub: https://github.com/NixOS/nixpkgs/issues/288236

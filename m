@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] axel: 2.17.11 -> 2.17.13
-Date: Sun, 11 Feb 2024 22:44:31 +0000
-Message-ID: <284939.merged.1707691471@nixpkgs.nixlore.dev>
-In-Reply-To: <284939@nixpkgs.nixlore.dev>
-References: <284939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.tide: 6.0.1 -> 6.1.1
+Date: Mon, 12 Feb 2024 05:07:37 +0000
+Message-ID: <284707.r1874550975@nixpkgs.nixlore.dev>
+In-Reply-To: <284707@nixpkgs.nixlore.dev>
+References: <284707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284939
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284707#pullrequestreview-1874550975
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72a7133e063625143f909c222abdafac20928e81.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Mon, 12 Feb 2024 22:44:07 +0000
-Message-ID: <287236.r1872835863@nixpkgs.nixlore.dev>
-In-Reply-To: <287236@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.CellBarcode: added dependency
+Date: Mon, 12 Feb 2024 22:48:09 +0000
+Message-ID: <287327.r1876505116@nixpkgs.nixlore.dev>
+In-Reply-To: <287327@nixpkgs.nixlore.dev>
+References: <287327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#pullrequestreview-1872835863
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287327#pullrequestreview-1876505116
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

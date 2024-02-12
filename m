@@ -1,36 +1,20 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support `import bcc`
-Date: Mon, 12 Feb 2024 08:23:48 +0000
-Message-ID: <288238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] ipmicfg: update src url
+Date: Mon, 12 Feb 2024 08:25:05 +0000
+Message-ID: <288239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288238
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288239
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-23.11`, triggered by a label in #287579.
 
-Mentioned in https://github.com/NixOS/nixpkgs/issues/45619#issuecomment-415961078, the bcc package can also be used as `import bcc` from python. This currently doesn't seem to work?
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@ragnard @Mic92 @thoughtpolice @martinetd 
-
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288238
+GitHub: https://github.com/NixOS/nixpkgs/pull/288239
+base-commit: 7612e0f257237b4d6d29037e4b4ca318e154beec

@@ -1,12 +1,12 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: fix backport PR title format inconsistency
-Date: Mon, 12 Feb 2024 18:11:00 +0000
-Message-ID: <288328.rc1486582431@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 18:11:40 +0000
+Message-ID: <288328.rc1486583060@nixpkgs.nixlore.dev>
 In-Reply-To: <288328.rc1486501253@nixpkgs.nixlore.dev>
 References: <288328@nixpkgs.nixlore.dev> <288328.rc1486501253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1486582431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1486583060
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  The pull request title should include `[YY.MM]` matching the release you're backporting to.
 > +  The pull request title should include `[Backport release-YY.MM]` matching the release you're backporting to.
 
-Fixed it so it also mentions the staging branches.
+Do you still fail to see the value of having the contributing guide suggesting to use the same PR title format as the automated GitHub Action?

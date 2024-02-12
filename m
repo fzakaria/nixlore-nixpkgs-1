@@ -1,60 +1,46 @@
-From: "Astavie" <astavie@pm.me>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: nightly-2023-11-04 -> 0-unstable-2024-02-09
-Date: Mon, 12 Feb 2024 11:54:32 +0000
-Message-ID: <288276.patch.a0bfe7bcf5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <288276@nixpkgs.nixlore.dev>
-References: <288276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/boot.uki: add tries option for automatic boot assessment
+Date: Mon, 12 Feb 2024 11:54:47 +0000
+Message-ID: <288277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288276/commits/a0bfe7bcf5cd7795cdf6cb11e1bf5cc70b503d18
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288277
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ols/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
-index cedaa46690aa..9357cdd9ae01 100644
---- a/pkgs/development/tools/ols/default.nix
-+++ b/pkgs/development/tools/ols/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ols";
--  version = "nightly-2023-11-04";
-+  version = "0-unstable-2024-02-09";
- 
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "b19c24eb17e7c16bcfb3144665fd405fd5e580f3";
--    hash = "sha256-c8mHVdXbn7aRKI/QBIZvBvl4sCNK49q+crQmTCjptwM=";
-+    rev = "3eb1e0e60a66a4fc7347fb77837ff45ccbe1cabb";
-+    hash = "sha256-qPcSZjvlBmFf3M98GrwIu8SGO2VbgdqBKzyFpGSEtrI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,18 +34,17 @@ stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/bin
--    cp ols $out/bin
-+    install -Dm755 ols -t $out/bin/
-     wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
- 
-     runHook postInstall
-   '';
- 
-   meta = with lib; {
-+    inherit (odin.meta) platforms;
-     description = "Language server for the Odin programming language";
-     homepage = "https://github.com/DanielGavin/ols";
-     license = licenses.mit;
-     maintainers = with maintainers; [ astavie znaniye ];
--    platforms = odin.meta.platforms;
-   };
- }
+Adds support for generating UKIs that can eventually be used with boot counting / blessing.
+
+See https://uapi-group.org/specifications/specs/boot_loader_specification/#boot-counting and https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/ .
+
+cc @JulienMalka / #284135
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288277
+base-commit: d0ca9745c41070002c5d06eff78b0d8a94f969cf

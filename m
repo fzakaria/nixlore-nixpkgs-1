@@ -1,49 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mlgmpidl:_1.12.15_=E2=86=92_1.13.0?=
-Date: Mon, 12 Feb 2024 13:21:57 +0000
-Message-ID: <288290@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.mlgmpidl:_1.12.15_=E2=86=92_1.13.0?=
+Date: Mon, 12 Feb 2024 13:21:58 +0000
+Message-ID: <288290.patch.8a177265a6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <288290@nixpkgs.nixlore.dev>
+References: <288290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288290/commits/8a177265a6e2ff81dbeb254da679155e676cba07
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes in `configure` script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/mlgmpidl/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288290
-base-commit: 3839d30fcadb940c17a3fc589e8a1d9db048ad88
+diff --git a/pkgs/development/ocaml-modules/mlgmpidl/default.nix b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
+index 7952f811e7be..c28a6fba9902 100644
+--- a/pkgs/development/ocaml-modules/mlgmpidl/default.nix
++++ b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-mlgmpidl";
+-  version = "1.2.15";
++  version = "1.3.0";
+   src = fetchFromGitHub {
+     owner = "nberth";
+     repo = "mlgmpidl";
+     rev = version;
+-    sha256 = "sha256-85wy5eVWb5qdaa2lLDcfqlUTIY7vnN3nGMdxoj5BslU=";
++    hash = "sha256-ZmSDKZiHko8MCeIuZL53HjupfwO6PAm8QOCc9O3xJOk=";
+   };
+ 
+   nativeBuildInputs = [ perl ocaml findlib camlidl ];
+@@ -17,18 +17,11 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+ 
+   prefixKey = "-prefix ";
+-  configureFlags = [
+-    "--gmp-prefix ${gmp.dev}"
+-    "--mpfr-prefix ${mpfr.dev}"
+-    "-disable-profiling"
+-  ];
+ 
+   postConfigure = ''
+-    substituteInPlace Makefile --replace "/bin/rm" "rm"
+     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
+   '';
+ 
+-
+   meta = {
+     description = "OCaml interface to the GMP library";
+     homepage = "https://www.inrialpes.fr/pop-art/people/bjeannet/mlxxxidl-forge/mlgmpidl/";

@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.homeassistant-bring-api: init at 0.1.0
-Date: Mon, 12 Feb 2024 16:04:53 +0000
-Message-ID: <288324.c1938994754@nixpkgs.nixlore.dev>
-In-Reply-To: <288324@nixpkgs.nixlore.dev>
-References: <288324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[23.11]_liquidctl:_fix_test_for_pillow_?= =?utf-8?q?=E2=89=A5_10.2.0?=
+Date: Mon, 12 Feb 2024 16:13:38 +0000
+Message-ID: <288100.c1939029199@nixpkgs.nixlore.dev>
+In-Reply-To: <288100@nixpkgs.nixlore.dev>
+References: <288100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288324#issuecomment-1938994754
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288100#issuecomment-1939029199
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.homeassistant-bring-api
-- python311Packages.homeassistant-bring-api.dist
-- python312Packages.homeassistant-bring-api
-- python312Packages.homeassistant-bring-api.dist
+Oh I thought It was a duplicate of the other branch. I guess that's why you should follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) properly and name your PR accordingly. If you ever want to backport a PR just add the backport label to it and a GitHub Action will handle creating the backport PR.

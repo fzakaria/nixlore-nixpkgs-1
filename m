@@ -1,24 +1,26 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Mon, 12 Feb 2024 17:38:42 +0000
-Message-ID: <284507.rc1486542771@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 17:48:26 +0000
+Message-ID: <284507.c1939233479@nixpkgs.nixlore.dev>
 In-Reply-To: <284507@nixpkgs.nixlore.dev>
 References: <284507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1486542771
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#issuecomment-1939233479
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-> @@ -0,0 +1,37 @@
-> +{ config, pkgs }: let
-> +  mountOptions = { options = ["ro" "nosuid" "nodev" "bind"]; };
-> +  mounts = [
-> +    { hostPath = "${config.hardware.nvidia.package.bin}/bin/nvidia-cuda-mps-control";
-> +      containerPath = "/usr/bin/nvidia-cuda-mps-control"; }
-> +    { hostPath = "${config.hardware.nvidia.package.bin}/bin/nvidia-cuda-mps-server";
+@SomeoneSerge I am removing `mkRenamedOptionModule` from Docker to avoid warnings. I would like to avoid introducing extra attributes in the migration process. I would go like this:
 
-`nvidia_x11_beta_open` seems to only provide `outputs = [ "out" ]`; we can use `lib.getBin p` instead of `p.bin`
+- singularity and podman both have `mkRenamedOptionModule` from `programs.singularity.enableNvidia` and `virtualisation.podman.enableNvidia` to `virtualisation.containers.cdi.dynamic.nvidia.enable` respectively.
+- docker keeps `virtualisation.docker.enableNvidia` as a regular option for now, it sets:
+  - The `nvidia` runtime wrapper if Docker < 25 (current behavior)
+  - `virtualisation.containers.cdi.dynamic.nvidia.enable` if Docker >= 25
+
+When we get rid of Docker < 25 from the tree, we can:
+
+1. Remove Docker conditionals for CDI support
+2. Add `mkRenamedOptionModule` for Docker along with the other two at `containers.nix`
+3. Deprecate and remove enableNvidia from all runtimes

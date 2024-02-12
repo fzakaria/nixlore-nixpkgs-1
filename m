@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpich: 4.1.2 -> 4.2.0
-Date: Mon, 12 Feb 2024 16:53:01 +0000
-Message-ID: <288333.patch.aa4405d6ac65@nixpkgs.nixlore.dev>
-In-Reply-To: <288333@nixpkgs.nixlore.dev>
-References: <288333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [release-23.11] llama-cpp: 1538 -> 2105; cuda fixes
+Date: Mon, 12 Feb 2024 16:57:06 +0000
+Message-ID: <288206.rc1486491888@nixpkgs.nixlore.dev>
+In-Reply-To: <288206.patch.fb6437306805@nixpkgs.nixlore.dev>
+References: <288206@nixpkgs.nixlore.dev> <288206.patch.fb6437306805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288333/commits/aa4405d6ac65e018801dafaf66b124e16e736030
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288206#discussion_r1486491888
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -105,18 +104,29 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    installPhase = ''
+>      runHook preInstall
+>  
+>      mkdir -p $out/bin
+> +    ${lib.optionalString (!static) ''
+> +      mkdir $out/lib
+> +      cp libggml_shared.so $out/lib
+> +      cp libllama.so $out/lib
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index d3bc279506f9..db9c727f8e0b 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -20,11 +20,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
- 
- stdenv.mkDerivation  rec {
-   pname = "mpich";
--  version = "4.1.2";
-+  version = "4.2.0";
- 
-   src = fetchurl {
-     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
--    sha256 = "sha256-NJLpitq2K1l+8NKS+yRZthI7yABwqKoKML5pYgdaEvA=";
-+    sha256 = "sha256-pkpmeBueUxKtBS0yaJ4jJS90WyfuiBisKsDIIJvAuQ4=";
-   };
- 
-   outputs = [ "out" "doc" "man" ];
+There are cmake install rules for both, just delete the custom install phase?

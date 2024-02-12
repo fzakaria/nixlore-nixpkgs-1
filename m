@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faraday-agent-dispatcher: 3.0.1 -> 3.2.1
-Date: Mon, 12 Feb 2024 14:09:37 +0000
-Message-ID: <288297.patch.5a8fb512249d@nixpkgs.nixlore.dev>
-In-Reply-To: <288297@nixpkgs.nixlore.dev>
-References: <288297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.6.30 -> 1.6.34
+Date: Mon, 12 Feb 2024 14:13:21 +0000
+Message-ID: <288167.merged.1707747201@nixpkgs.nixlore.dev>
+In-Reply-To: <288167@nixpkgs.nixlore.dev>
+References: <288167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288297/commits/5a8fb512249df7cd73682e9e290080ad0e16a427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288167
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/faraday-agent-dispatcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/faraday-agent-dispatcher/default.nix b/pkgs/tools/security/faraday-agent-dispatcher/default.nix
-index 44cf92318235..510cdd99167c 100644
---- a/pkgs/tools/security/faraday-agent-dispatcher/default.nix
-+++ b/pkgs/tools/security/faraday-agent-dispatcher/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "faraday-agent-dispatcher";
--  version = "3.0.1";
-+  version = "3.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-     repo = "faraday_agent_dispatcher";
-     rev = "refs/tags/${version}";
--    hash = "sha256-QCxYqLZAPrhcKAFguWT2ygN/OMe2Tr7HtnMx4Kp2bGM=";
-+    hash = "sha256-OO9Rxm7jMfQAyyO5plLDWXbfYmPR2egewOMlrhHQTEw=";
-   };
- 
-   postPatch = ''
+Merged into master as 2780da8692b0e104797b7cbe91d3c26b4fa3c779.

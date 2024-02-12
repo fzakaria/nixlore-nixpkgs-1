@@ -1,47 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.sphinx-autobuild: 2021.3.14 -> 2024.02.04, run tests
-Date: Mon, 12 Feb 2024 20:07:28 +0000
-Message-ID: <288375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.sphinx-autobuild: 2021.3.14 -> 2024.02.04, run tests
+Date: Mon, 12 Feb 2024 20:07:29 +0000
+Message-ID: <288375.patch.6b53b1cb1d31@nixpkgs.nixlore.dev>
+In-Reply-To: <288375@nixpkgs.nixlore.dev>
+References: <288375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288375/commits/6b53b1cb1d3106f7552015fb5236545ca551513e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sphinx-autobuild/default.nix              | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288375
-base-commit: 66597639ecf740726fe61f51c9bb4f16bbfee88f
+diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
+index d090d2b8b56a..47564887c3f9 100644
+--- a/pkgs/development/python-modules/sphinx-autobuild/default.nix
++++ b/pkgs/development/python-modules/sphinx-autobuild/default.nix
+@@ -1,29 +1,38 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , colorama
++, flit-core
++, pytestCheckHook
+ , sphinx
+ , livereload
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sphinx-autobuild";
+-  version = "2021.3.14";
+-  format = "setuptools";
++  version = "2024.02.04";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "de1ca3b66e271d2b5b5140c35034c89e47f263f2cd5db302c9217065f7443f05";
++  src = fetchFromGitHub {
++    owner = "sphinx-doc";
++    repo = "sphinx-autobuild";
++    rev = version;
++    hash = "sha256-9/ZeQR/EqvOMDiDt3MBtEm0VwFeQnmNGc8ie1Pq1yR8=";
+   };
+ 
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   propagatedBuildInputs = [
+     colorama
+     sphinx
+     livereload
+   ];
+ 
+-  # No tests included.
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "sphinx_autobuild" ];
+ 
+@@ -31,6 +40,6 @@ buildPythonPackage rec {
+     description = "Rebuild Sphinx documentation on changes, with live-reload in the browser";
+     homepage = "https://github.com/executablebooks/sphinx-autobuild";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [holgerpeters];
++    maintainers = with maintainers; [ holgerpeters ];
+   };
+ }

@@ -1,26 +1,23 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Mon, 12 Feb 2024 14:31:41 +0000
-Message-ID: <284507.rc1486265524@nixpkgs.nixlore.dev>
-In-Reply-To: <284507.rc1485693835@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev> <284507.rc1485693835@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 14:32:38 +0000
+Message-ID: <284507.rc1486266857@nixpkgs.nixlore.dev>
+In-Reply-To: <284507.rc1485694106@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev> <284507.rc1485694106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1486265524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1486266857
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -96,6 +96,11 @@ let
->      ln -s ${lib.escapeShellArg newuidmapPath} "$out/bin/newuidmap"
->      ln -s ${lib.escapeShellArg newgidmapPath} "$out/bin/newgidmap"
->    '');
-> +  # Singularity implements CDI support since 4.0.0
-> +  # (https://github.com/sylabs/singularity/releases/tag/v4.0.0-rc.1). Before
-> +  # this version, we need to use the runtime wrapper to enable GPU
-> +  # support.
-> +  supports-cdi = lib.versionAtLeast version "4";
+> diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
+> @@ -84,6 +84,8 @@ in
+>        } // optionalAttrs cfg.enableSuid {
+>          enableSuid = true;
+>          starterSuidPath = "/run/wrappers/bin/${cfg.package.projectName}-suid";
+> +      } // optionalAttrs (cfg.enableNvidia && !cfg.package.supports-cdi) {
+> +        enableNvidiaContainerCli = true;
 
-I don't think it does (yet). Shouldn't matter because we can keep the unconditional nvccli flag?
+We don't need any wrappers, we only need to "link" singularity to `libnvidia-container` (i.e. provide with a path to nvccli)

@@ -1,49 +1,63 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.{aiobotocore, aioboto3}: update
-Date: Mon, 12 Feb 2024 05:07:51 +0000
-Message-ID: <288209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.aiobotocore: 2.8.0 -> 2.11.2
+Date: Mon, 12 Feb 2024 05:07:52 +0000
+Message-ID: <288209.patch.f753ca8307e2@nixpkgs.nixlore.dev>
+In-Reply-To: <288209@nixpkgs.nixlore.dev>
+References: <288209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288209/commits/f753ca8307e248a9f357c7e7b60d81264ab6560d
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-update aiobotocore and aioboto3, fix aioboto3 build.
-see https://hydra.nixos.org/build/249243012
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Schütz <nix@dotlambda.de>
 ---
+ .../python-modules/aiobotocore/default.nix         | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288209
-base-commit: 4477ea4df78489cd91195df19a324ba46a84ab89
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index 006bd358d7c2..dd54ea280ff0 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -8,6 +8,7 @@
+ , flask
+ , flask-cors
+ , moto
++, setuptools
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+@@ -16,8 +17,8 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiobotocore";
+-  version = "2.8.0";
+-  format = "setuptools";
++  version = "2.11.2";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -25,18 +26,13 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-mVG3dCz9DnExteUFhvTGjZu81E0KbrObP3OX0w/OVzU=";
++    hash = "sha256-H9nsLPxjv3H5y6+5piBt6Pb+Wks4vwOitM+WQtyViPs=";
+   };
+ 
+-  # Relax version constraints: aiobotocore works with newer botocore versions
+-  # the pinning used to match some `extras_require` we're not using.
+-  postPatch = ''
+-    sed -i "s/'botocore>=.*'/'botocore'/" setup.py
+-  '';
+-
+   propagatedBuildInputs = [
+     aiohttp
+     aioitertools
++    setuptools
+     botocore
+     wrapt
+   ];

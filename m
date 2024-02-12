@@ -1,17 +1,22 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shells-environment: allow int and float in environment variables
-Date: Mon, 12 Feb 2024 20:29:01 +0000
-Message-ID: <276818.r1876194966@nixpkgs.nixlore.dev>
-In-Reply-To: <276818@nixpkgs.nixlore.dev>
-References: <276818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azure-cli: immutable command index & add extensions
+Date: Mon, 12 Feb 2024 22:49:46 +0000
+Message-ID: <276695.rc1486888648@nixpkgs.nixlore.dev>
+In-Reply-To: <276695.rc1486456154@nixpkgs.nixlore.dev>
+References: <276695@nixpkgs.nixlore.dev> <276695.rc1486456154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276818#pullrequestreview-1876194966
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695#discussion_r1486888648
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3413,6 +3413,8 @@ with pkgs;
+>  
+>    azure-cli = callPackage ../tools/admin/azure-cli { };
+>  
+> +  azure-cli-extensions = recurseIntoAttrs azure-cli.extensions;
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Never mind, can't be added in all-packages.nix.

@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
-Date: Sun, 11 Feb 2024 20:35:24 +0000
-Message-ID: <270691.merged.1707683724@nixpkgs.nixlore.dev>
-In-Reply-To: <270691@nixpkgs.nixlore.dev>
-References: <270691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Systemd netboot
+Date: Mon, 12 Feb 2024 01:51:32 +0000
+Message-ID: <270611.c1937977629@nixpkgs.nixlore.dev>
+In-Reply-To: <270611@nixpkgs.nixlore.dev>
+References: <270611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#issuecomment-1937977629
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff46dbb7af17310bd270bd32820448920b9c20e0.
+Now that #286176 is merged, we should just use that in this PR.

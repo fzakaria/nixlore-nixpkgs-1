@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 254 -> 256
-Date: Mon, 12 Feb 2024 00:40:12 +0000
-Message-ID: <288169.patch.08e5ae524b69@nixpkgs.nixlore.dev>
-In-Reply-To: <288169@nixpkgs.nixlore.dev>
-References: <288169@nixpkgs.nixlore.dev>
+Subject: pointing nix-build to a symlink to nixpkgs to build an isoImage fails
+Date: Mon, 12 Feb 2024 00:41:46 +0000
+Message-ID: <288170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288169/commits/08e5ae524b6943771a0c7fccf968b7b3b6c07809
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288170
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`nix-build -I nixpkgs=/media/cruft/nixpkgs-link '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=iso.nix`
+results in
+`error: The option 'system.installer.channel.enable' in '/media/cruft/nixpkgs-link/nixos/modules/installer/cd-dvd/channel.nix' is already declared in '/media/cruft/nixpkgs/nixos/modules/installer/cd-dvd/channel.nix'.`
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index dea8deaffd67..62bbda15162f 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -79,11 +79,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "254";
-+  version = "256";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-LsRJUFrWMo9OiKL0/yBokAxY0b4gMGVRHyWMS1zhDjE=";
-+    hash = "sha256-kyBZ9zgXL14pZ8JCJalRC9e4NBGD0PiKc5XyPcD1c+M=";
-   };
- 
-   outputs = [
+note that the two paths there are different,
+`nixpkgs-link` is a link to `nixpkgs`
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. write a NixOS config (here named `iso.nix`)
+    1. actual file used (extension changed to `.txt`) [iso.txt](https://github.com/NixOS/nixpkgs/files/14234594/iso.txt)
+2. clone nixpkgs into a directory (here `/media/cruft/nixpkgs`)
+3. create a symlink to the nixpkgs clone (here `/media/cruft/nixpkgs-link`)
+4. run `nix-build -I nixpkgs=/media/cruft/nixpkgs-link '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=iso.nix`
+    1. this is just how i encountered it, if there's a better minimal conflict example, please share
+5. error shown above
+6. run the same command with `nixpkgs=` set to the direct path and see it work
+
+### Expected behavior
+`nix-build` to follow non-looping symlinks indefinitely
+
+### Notify maintainers
+no idea who to tag here, i don't even know if this is the right repo for reporting this issue
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.4, NixOS, 24.05 (Uakari), 24.05.git.c81209bd7a38`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"musnix, nixos"`
+ - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
+ ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288170

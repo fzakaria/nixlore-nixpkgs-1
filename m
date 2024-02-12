@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agg: fix darwin build
-Date: Mon, 12 Feb 2024 19:11:43 +0000
-Message-ID: <287376.merged.1707765103@nixpkgs.nixlore.dev>
-In-Reply-To: <287376@nixpkgs.nixlore.dev>
-References: <287376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.11] python3Packages.gevent: Cherry-pick fixes to events.py for Python < 3.10
+Date: Mon, 12 Feb 2024 21:08:26 +0000
+Message-ID: <287553.merged.1707772106@nixpkgs.nixlore.dev>
+In-Reply-To: <287553@nixpkgs.nixlore.dev>
+References: <287553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287376
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287553
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 308f28af266c3055ae9770c9b9a9e4f9e696bcfc.
+Merged into release-23.11 as d5547b9061fea6875938b30f8b32cb7e4d429075.

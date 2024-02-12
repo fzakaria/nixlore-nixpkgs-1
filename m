@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages.integration_openai: init at 1.2.0; nextcloudPackages: update
-Date: Mon, 12 Feb 2024 21:59:02 +0000
-Message-ID: <287749.merged.1707775142@nixpkgs.nixlore.dev>
-In-Reply-To: <287749@nixpkgs.nixlore.dev>
-References: <287749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.3.2 -> 4.3.3
+Date: Mon, 12 Feb 2024 22:02:12 +0000
+Message-ID: <287941.r1876433777@nixpkgs.nixlore.dev>
+In-Reply-To: <287941@nixpkgs.nixlore.dev>
+References: <287941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287749
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287941#pullrequestreview-1876433777
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ecf4cf66d1f37812d6ab6d5944c1da39f7f0f80.
+Approved.
+
+LGTM, deployed on `x86_64-linux`
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>

@@ -1,197 +1,60 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] megapixels: migrate to by-name
-Date: Mon, 12 Feb 2024 13:31:27 +0000
-Message-ID: <288292.patch.5c8b72fd75ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] megapixels: cleanup
+Date: Mon, 12 Feb 2024 13:31:28 +0000
+Message-ID: <288292.patch.0494985d0b98@nixpkgs.nixlore.dev>
 In-Reply-To: <288292@nixpkgs.nixlore.dev>
 References: <288292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288292/commits/5c8b72fd75ef6db82de00a1f6e53c84ba8ab9271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288292/commits/0494985d0b98a3c903b1d671d4597d18badd2370
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Use `finalAttrs`
+- Enable `strictDeps
+- Set `meta.mainProgram`
 ---
- .../graphics/megapixels/default.nix           | 75 -------------------
- pkgs/by-name/me/megapixels/package.nix        | 75 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 75 insertions(+), 77 deletions(-)
- delete mode 100644 pkgs/applications/graphics/megapixels/default.nix
- create mode 100644 pkgs/by-name/me/megapixels/package.nix
+ pkgs/by-name/me/megapixels/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
-deleted file mode 100644
-index 94061dbda8b5..000000000000
---- a/pkgs/applications/graphics/megapixels/default.nix
-+++ /dev/null
-@@ -1,75 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitLab
--, glib
--, meson
--, ninja
--, pkg-config
--, wrapGAppsHook4
--, feedbackd
--, gtk4
--, libepoxy
--, xorg
--, zbar
--, tiffSupport ? true
--, libraw
--, jpgSupport ? true
--, graphicsmagick
--, exiftool
--}:
--
--assert jpgSupport -> tiffSupport;
--
--let
--  inherit (lib) makeBinPath optional optionals optionalString;
--  runtimePath = makeBinPath (
--    optional tiffSupport libraw
--    ++ optionals jpgSupport [ graphicsmagick exiftool ]
--  );
--in
--stdenv.mkDerivation rec {
--  pname = "megapixels";
--  version = "1.7.0";
--
--  src = fetchFromGitLab {
--    owner = "postmarketOS";
--    repo = "megapixels";
--    rev = version;
--    hash = "sha256-ejTCYZMDkqz8P3vroq8XAl+pUGgcS56cm3tzOTE3rfc=";
--  };
--
--  nativeBuildInputs = [
--    glib
--    meson
--    ninja
--    pkg-config
--    wrapGAppsHook4
--  ];
--
--  buildInputs = [
--    feedbackd
--    gtk4
--    libepoxy
--    xorg.libXrandr
--    zbar
--  ];
--
--  postInstall = ''
--    glib-compile-schemas $out/share/glib-2.0/schemas
--  '';
--
--  preFixup = optionalString (tiffSupport || jpgSupport) ''
--    gappsWrapperArgs+=(
--      --prefix PATH : ${lib.escapeShellArg runtimePath}
--    )
--  '';
--
--  meta = with lib; {
--    description = "GTK4 camera application that knows how to deal with the media request api";
--    homepage = "https://gitlab.com/postmarketOS/megapixels";
--    changelog = "https://gitlab.com/postmarketOS/megapixels/-/tags/${version}";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ dotlambda Luflosi ];
--    platforms = platforms.linux;
--  };
--}
 diff --git a/pkgs/by-name/me/megapixels/package.nix b/pkgs/by-name/me/megapixels/package.nix
-new file mode 100644
-index 000000000000..94061dbda8b5
---- /dev/null
+index 94061dbda8b5..6f90a2348eaa 100644
+--- a/pkgs/by-name/me/megapixels/package.nix
 +++ b/pkgs/by-name/me/megapixels/package.nix
-@@ -0,0 +1,75 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, glib
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook4
-+, feedbackd
-+, gtk4
-+, libepoxy
-+, xorg
-+, zbar
-+, tiffSupport ? true
-+, libraw
-+, jpgSupport ? true
-+, graphicsmagick
-+, exiftool
-+}:
-+
-+assert jpgSupport -> tiffSupport;
-+
-+let
-+  inherit (lib) makeBinPath optional optionals optionalString;
-+  runtimePath = makeBinPath (
-+    optional tiffSupport libraw
-+    ++ optionals jpgSupport [ graphicsmagick exiftool ]
-+  );
-+in
-+stdenv.mkDerivation rec {
-+  pname = "megapixels";
-+  version = "1.7.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "postmarketOS";
-+    repo = "megapixels";
-+    rev = version;
-+    hash = "sha256-ejTCYZMDkqz8P3vroq8XAl+pUGgcS56cm3tzOTE3rfc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    glib
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    feedbackd
-+    gtk4
-+    libepoxy
-+    xorg.libXrandr
-+    zbar
-+  ];
-+
-+  postInstall = ''
-+    glib-compile-schemas $out/share/glib-2.0/schemas
-+  '';
-+
-+  preFixup = optionalString (tiffSupport || jpgSupport) ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${lib.escapeShellArg runtimePath}
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "GTK4 camera application that knows how to deal with the media request api";
-+    homepage = "https://gitlab.com/postmarketOS/megapixels";
-+    changelog = "https://gitlab.com/postmarketOS/megapixels/-/tags/${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ dotlambda Luflosi ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec9b96b86674..d12236559a93 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33404,8 +33404,6 @@ with pkgs;
+@@ -27,14 +27,14 @@ let
+     ++ optionals jpgSupport [ graphicsmagick exiftool ]
+   );
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "megapixels";
+   version = "1.7.0";
  
-   mediathekview = callPackage ../applications/video/mediathekview { jre = temurin-bin-20; };
+   src = fetchFromGitLab {
+     owner = "postmarketOS";
+     repo = "megapixels";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-ejTCYZMDkqz8P3vroq8XAl+pUGgcS56cm3tzOTE3rfc=";
+   };
  
--  megapixels = callPackage ../applications/graphics/megapixels { };
--
-   meteo = callPackage ../applications/networking/weather/meteo { };
+@@ -64,12 +64,15 @@ stdenv.mkDerivation rec {
+     )
+   '';
  
-   meld = callPackage ../applications/version-management/meld { };
++  strictDeps = true;
++
+   meta = with lib; {
+     description = "GTK4 camera application that knows how to deal with the media request api";
+     homepage = "https://gitlab.com/postmarketOS/megapixels";
+-    changelog = "https://gitlab.com/postmarketOS/megapixels/-/tags/${version}";
++    changelog = "https://gitlab.com/postmarketOS/megapixels/-/tags/${finalAttrs.version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ dotlambda Luflosi ];
+     platforms = platforms.linux;
++    mainProgram = "megapixels";
+   };
+-}
++})

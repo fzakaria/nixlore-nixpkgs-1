@@ -1,19 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Mon, 12 Feb 2024 00:29:32 +0000
-Message-ID: <284507.r1874464605@nixpkgs.nixlore.dev>
-In-Reply-To: <284507@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib: 4.5.0 -> 5.0
+Date: Mon, 12 Feb 2024 06:50:17 +0000
+Message-ID: <284378.rc1485794776@nixpkgs.nixlore.dev>
+In-Reply-To: <284378.patch.5d803d5b63b8@nixpkgs.nixlore.dev>
+References: <284378@nixpkgs.nixlore.dev> <284378.patch.5d803d5b63b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#pullrequestreview-1874464605
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284378#discussion_r1485794776
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This went through many rounds of review now, and through many edits from the author. A few polishes maybe remain to be made but otherwise it seems like this PR does (in principle) address the current issue with nvidia in docker/podman/containerd. I think we should merge during this week and start testing the new module more broadly.
+> diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+> @@ -56,18 +56,18 @@ stdenv.mkDerivation (finalAttrs: {
+>    passthru.tests = [ raylib-games ];
+>  
+>    patches = [
+> -    # Patch version in CMakeList to 4.5.0
+> +    # Patch version in CMakeList to 5.0.0
+>      # Remove this when updating to a new revision
 
-I'd love to see maintainers involved with containers more deeply to review this PR before it's merged, but imo this shouldn't be a blocker (it's better that nixos-unstable move in short/fast iterations)
-
-@aaronmondal's PR should probably be merged first and this one rebased, AFAIU one cherry-picks from the other?
+```suggestion
+    # Patch version in CMakeLists.txt to 5.0.0
+    # Change this when updating to a new revision
+```

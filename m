@@ -1,39 +1,17 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] megapixels: 1.7.0 -> 1.8.0
-Date: Mon, 12 Feb 2024 13:31:30 +0000
-Message-ID: <288292.patch.a74abfa17d81@nixpkgs.nixlore.dev>
-In-Reply-To: <288292@nixpkgs.nixlore.dev>
-References: <288292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] libgit2: drop all old versions
+Date: Mon, 12 Feb 2024 13:39:47 +0000
+Message-ID: <288149.c1938699498@nixpkgs.nixlore.dev>
+In-Reply-To: <288149@nixpkgs.nixlore.dev>
+References: <288149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288292/commits/a74abfa17d8164cae3d4ed0bed80ad69e86782a1
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#issuecomment-1938699498
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/megapixels-org/Megapixels/-/tags/1.8.0
----
- pkgs/by-name/me/megapixels/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Was `cargo-generate` working before?
 
-diff --git a/pkgs/by-name/me/megapixels/package.nix b/pkgs/by-name/me/megapixels/package.nix
-index 97ff59b9dbcc..eef5e4c7add3 100644
---- a/pkgs/by-name/me/megapixels/package.nix
-+++ b/pkgs/by-name/me/megapixels/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "megapixels";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitLab {
-     owner = "megapixels-org";
-     repo = "Megapixels";
-     rev = finalAttrs.version;
--    hash = "sha256-ejTCYZMDkqz8P3vroq8XAl+pUGgcS56cm3tzOTE3rfc=";
-+    hash = "sha256-J94kDSqQkfdltbYbzvJofd5o/Dhivtld475CaQs7+Ok=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg build cargo-generate

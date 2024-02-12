@@ -1,13 +1,13 @@
-From: "dev-nis" <dev-nis@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Mon, 12 Feb 2024 14:20:58 +0000
-Message-ID: <287497.rc1486250346@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 14:22:30 +0000
+Message-ID: <287497.rc1486252330@nixpkgs.nixlore.dev>
 In-Reply-To: <287497.rc1486244992@nixpkgs.nixlore.dev>
 References: <287497@nixpkgs.nixlore.dev> <287497.rc1486244992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1486250346
-X-GitHub-Login: dev-nis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1486252330
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    rev = finalAttrs.version;
 > +    hash = "sha256-JbgmfKEpKRj/ph8dkW0IRulmAhk6Dwv/1Z4j3hUgPXk=";
 
-Does nix somehow cache the source for builds?
+It doesn't complain because that hash is still present on your system, from a previous/different build. Hash exists -> no need to build, just use what it points at.
+
+Try building `one-click-backup.src` with `--check`, that should fail.

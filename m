@@ -1,21 +1,19 @@
 From: "athre0z" <athre0z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Recent update causes VLC to segfault
-Date: Mon, 12 Feb 2024 21:20:11 +0000
-Message-ID: <283083.c1939603641@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 22:08:18 +0000
+Message-ID: <283083.c1939675972@nixpkgs.nixlore.dev>
 In-Reply-To: <283083@nixpkgs.nixlore.dev>
 References: <283083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283083#issuecomment-1939603641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283083#issuecomment-1939675972
 X-GitHub-Login: athre0z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I'm interpreting what I've seen during my single-stepping through ffmpeg code correctly, it does not actually seem to be using libva to initialize the Nvidia VDPAU driver. I don't even have `libva-vdpau-driver` installed here. This might be an unrelated issue, or perhaps a similar bug in ffmpeg code?
+> https://code.videolan.org/videolan/vlc/-/issues/27707#note_423200 As I pointed out to deaf ears, yes there is a bug in `libva-vdpau-driver` (which can totally be fixed by cherry-picking the right patch) - but on top of that VLC tries to initialize it regardless of any setting or preference.
 
-Either way, I'm happy to report that cherry-picking [this ffmpeg patch](https://github.com/FFmpeg/FFmpeg/commit/e9c93009fc34ca9dfcf0c6f2ed90ef1df298abf7.patch) fixes the crash and revives video playback:
-```console
-nix build --impure --expr 'with import <nixpkgs> {}; (pkgs.enableDebugging pkgs.vlc).override { ffmpeg = pkgs.enableDebugging (pkgs.ffmpeg.overrideAttrs (self: prev: { patches = prev.patches ++ [ ./e9c93009fc34ca9dfcf0c6f2ed90ef1df298abf7.patch ]; }) ); }'
-```
-**Edit:** I'll create a PR to get the patch in here.
+I can however confirm that the crash seems to be related to attempting and failing to initialize HW acceleration with VAAPI first, regardless of whether `libva-vdpau-driver` is installed or not. If I invoke the broken ffmeg from command line and ask it to use VDPAU directly, it does so happily.
+
+Anyway, PR to cherry-pick the patch is here: https://github.com/NixOS/nixpkgs/pull/288398

@@ -1,29 +1,189 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ext3grep: init at 0.10.2
-Date: Mon, 12 Feb 2024 20:38:33 +0000
-Message-ID: <288134.rc1486745624@nixpkgs.nixlore.dev>
-In-Reply-To: <288134.patch.597c5d2f710b@nixpkgs.nixlore.dev>
-References: <288134@nixpkgs.nixlore.dev> <288134.patch.597c5d2f710b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: fix darwin builds
+Date: Mon, 12 Feb 2024 20:39:57 +0000
+Message-ID: <288313.c1939535895@nixpkgs.nixlore.dev>
+In-Reply-To: <288313@nixpkgs.nixlore.dev>
+References: <288313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134#discussion_r1486745624
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288313#issuecomment-1939535895
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    hash = "sha256-WG8+k50v/XgvbwBrgaPfLcR3xtoD8h7biGDFxPcZjz4=";
-> +  };
-> +
-> +  nativeBuildInputs = [ e2fsprogs ];
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/debian/master/debian/patches/001_fix-ftbfs-e2fsprogs_1.42-WIP-702.diff";
+Result of `nixpkgs-review pr 288313` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/6150141b945dd12240629c07ada0a033b275baeb/debian/patches/001_fix-ftbfs-e2fsprogs_1.42-WIP-702.diff";
-```
+  44 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+- calibre
+- emacsPackages.ac-mozc
+- emacsPackages.mozc
+- emacsPackages.mozc-cand-posframe
+- emacsPackages.mozc-im
+- emacsPackages.mozc-popup
+- emacsPackages.mozc-temp
+- enigma
+- fff
+- mpvScripts.convert
+- napalm
+- napalm.dist
+- owncloud-client
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.pysnooz
+- python311Packages.pysnooz.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python312Packages.junos-eznc
+- python312Packages.junos-eznc.dist
+- python312Packages.pysnooz
+- python312Packages.pysnooz.dist
+- python312Packages.pytm
+- python312Packages.pytm.dist
+- python312Packages.soco
+- python312Packages.soco.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- shutter
+- unbook
+- wio
+
+  19 packages failed to build:
+
+- aw-qt
+- aw-qt.dist
+- mpris-scrobbler
+- python311Packages.consonance
+- python311Packages.consonance.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.pyhepmc
+- python311Packages.pyhepmc.dist
+- python311Packages.yowsup
+- python311Packages.yowsup.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.pyhepmc
+- python312Packages.pyhepmc.dist
+- python312Packages.taskw
+- python312Packages.taskw.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
+
+  102 packages built:
+
+- alacritty
+- alacritty.terminfo
+- anarchism
+- anup
+- apkleaks
+- apkleaks.dist
+- aws-sso-cli
+- aws-sso-creds
+- aws-vault
+- calcure
+- calcure.dist
+- far2l
+- faust2firefox
+- fzf-git-sh
+- git-open
+- gpodder
+- granted
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- irpf
+- jadx
+- lab
+- mkchromecast
+- mkchromecast.dist
+- mkvtoolnix
+- mkvtoolnix-cli
+- nbutools
+- nbutools.dist
+- python311Packages.amqtt
+- python311Packages.amqtt.dist
+- python311Packages.bugwarrior
+- python311Packages.bugwarrior.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.dissononce
+- python311Packages.dissononce.dist
+- python311Packages.graphviz
+- python311Packages.graphviz.dist
+- python311Packages.junos-eznc
+- python311Packages.junos-eznc.dist
+- python311Packages.mxnet
+- python311Packages.mxnet.dist
+- python311Packages.pipdeptree
+- python311Packages.pipdeptree.dist
+- python311Packages.pytm
+- python311Packages.pytm.dist
+- python311Packages.roombapy
+- python311Packages.roombapy.dist
+- python311Packages.shap
+- python311Packages.shap.dist
+- python311Packages.skidl
+- python311Packages.skidl.dist
+- python311Packages.soco
+- python311Packages.soco.dist
+- python311Packages.tasklib
+- python311Packages.tasklib.dist
+- python311Packages.taskw
+- python311Packages.taskw.dist
+- python311Packages.transitions
+- python311Packages.transitions.dist
+- python311Packages.volvooncall
+- python311Packages.volvooncall.dist
+- python312Packages.amqtt
+- python312Packages.amqtt.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.dissononce
+- python312Packages.dissononce.dist
+- python312Packages.graphviz
+- python312Packages.graphviz.dist
+- python312Packages.mxnet
+- python312Packages.mxnet.dist
+- python312Packages.roombapy
+- python312Packages.roombapy.dist
+- python312Packages.tasklib
+- python312Packages.tasklib.dist
+- python312Packages.transitions
+- python312Packages.transitions.dist
+- python312Packages.volvooncall
+- python312Packages.volvooncall.dist
+- quark-engine
+- quark-engine.dist
+- sbomnix
+- sbomnix.dist
+- soco-cli
+- soco-cli.dist
+- syncthingtray
+- syncthingtray-minimal
+- taskwarrior
+- teleport (teleport_14)
+- teleport.client (teleport_14.client)
+- teleport_12
+- teleport_12.client
+- teleport_13
+- teleport_13.client
+- texmacs
+- vit
+- vit.dist
+- xdg-user-dirs
+- xdg-utils

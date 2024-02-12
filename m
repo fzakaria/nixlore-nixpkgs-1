@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.8.2 -> 0.11.1
-Date: Mon, 12 Feb 2024 14:34:17 +0000
-Message-ID: <285666.r1875380689@nixpkgs.nixlore.dev>
-In-Reply-To: <285666@nixpkgs.nixlore.dev>
-References: <285666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.neoteroi-mkdocs: init at 1.0.4
+Date: Mon, 12 Feb 2024 14:57:02 +0000
+Message-ID: <285561.c1938835960@nixpkgs.nixlore.dev>
+In-Reply-To: <285561@nixpkgs.nixlore.dev>
+References: <285561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285666#pullrequestreview-1875380689
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561#issuecomment-1938835960
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Fixed, although I don't get why the prefix is `python311Packages` since it's available for all python 3 packages.

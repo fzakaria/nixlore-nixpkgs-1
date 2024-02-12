@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioautomower: init at 2024.2.4
-Date: Mon, 12 Feb 2024 08:27:50 +0000
-Message-ID: <288234.c1938225750@nixpkgs.nixlore.dev>
-In-Reply-To: <288234@nixpkgs.nixlore.dev>
-References: <288234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.22 -> 0.4.23
+Date: Mon, 12 Feb 2024 08:27:52 +0000
+Message-ID: <288204.r1874717865@nixpkgs.nixlore.dev>
+In-Reply-To: <288204@nixpkgs.nixlore.dev>
+References: <288204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288234#issuecomment-1938225750
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288204#pullrequestreview-1874717865
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.aioautomower
-- python311Packages.aioautomower.dist
-- python312Packages.aioautomower
-- python312Packages.aioautomower.dist
+Reviewed-by: shyim <shyim@users.noreply.github.com>

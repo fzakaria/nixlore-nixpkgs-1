@@ -1,29 +1,27 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Mon, 12 Feb 2024 10:41:50 +0000
-Message-ID: <287236.rc1486004820@nixpkgs.nixlore.dev>
-In-Reply-To: <287236.rc1485899912@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev> <287236.rc1485899912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: refresh
+Date: Mon, 12 Feb 2024 11:47:05 +0000
+Message-ID: <287169.rc1486073302@nixpkgs.nixlore.dev>
+In-Reply-To: <287169.rc1485686322@nixpkgs.nixlore.dev>
+References: <287169@nixpkgs.nixlore.dev> <287169.rc1485686322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1486004820
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1486073302
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-> @@ -1,171 +1,383 @@
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -3,72 +3,61 @@
 > [...]
-> +                  "debug"
-> +                  "trace"
-> +                ];
-> +                default = "info";
-> +                description = "log level of this client";
-> +              };
-> +
-> +              firewall.tcp.ports = mkOption {
+> -  zeal-qt6 = qt6Packages.callPackage ../data/documentation/zeal { };
+> -  zeal = zeal-qt5;
+> -```
+> +This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +:::
+>  
+> -## Locating runtime dependencies {#qt-runtime-dependencies}
+> +## Packages supporting multiple Qt versions {#qt-versions}
 
-The idea was to allow opening up firewall for services without having to figure out the interface naming conventions.
-
-Having `config.interface` available makes it "good enough" to use with standard firewall module, so I could remove it.
+This is just github diffs being shitty, the next header still has that anchor.

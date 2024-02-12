@@ -1,47 +1,73 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atuin: 18.0.0 -> 18.0.1
-Date: Mon, 12 Feb 2024 20:18:57 +0000
-Message-ID: <288377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atuin: 18.0.0 -> 18.0.1
+Date: Mon, 12 Feb 2024 20:18:58 +0000
+Message-ID: <288377.patch.d471567b5cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <288377@nixpkgs.nixlore.dev>
+References: <288377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288377/commits/d471567b5cd85fb64b86f0f8a801b735d377b823
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/at/atuin/package.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288377
-base-commit: 40a7b182e0a00245d69f6b8c1dfd3ea4bfc6257c
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index 57c295aa8bcf..db9bc233cb9a 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , installShellFiles
+ , rustPlatform
+ , libiconv
+@@ -11,29 +10,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "atuin";
+-  version = "18.0.0";
++  version = "18.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "atuinsh";
+     repo = "atuin";
+     rev = "v${version}";
+-    hash = "sha256-2nBaGoaTd1TGm8aZnrNA66HkW7+OrD6gOmj+uSFz020=";
++    hash = "sha256-fuVSn1vhKn2+Tw5f6zBYHFW3QSL4eisZ6d5pxsj5hh4=";
+   };
+ 
+-  patches = [
+-    # https://github.com/atuinsh/atuin/pull/1694
+-    (fetchpatch {
+-      name = "0001-atuin_src_command_client_search_interactive.rs.patch";
+-      url = "https://github.com/atuinsh/atuin/commit/6bc38f4cf3c8d2b6fbd135998a4e64e6abfb2566.patch";
+-      hash = "sha256-pUiuECiAmq7nmKO/cOHZ1V5Iy3zDzZyBNNCH7Czo/NA=";
+-    })
+-  ];
+-
+   # TODO: unify this to one hash because updater do not support this
+   cargoHash =
+     if stdenv.isLinux
+-    then "sha256-Y+49R/foid+V83tY3bqf644OkMPukJxg2/ZVfJxDaFg="
+-    else "sha256-gT2JRzBAF4IsXVv1Hvo6kr9qrNE/3bojtULCx6YawhA=";
++    then "sha256-lHWgsVnjSeBmd7O4Fn0pUtTn4XbkBOAouaRHRozil50="
++    else "sha256-LxfpllzvgUu7ZuD97n3W+el3bdOt5QGXzJbDQ0w8seo=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -60,7 +50,7 @@ rustPlatform.buildRustPackage rec {
+     "--skip=registration"
+     # No such file or directory (os error 2)
+     "--skip=sync"
+-    # further failing tests
++    # PermissionDenied (Operation not permitted)
+     "--skip=change_password"
+     "--skip=multi_user_test"
+   ];

@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FrothyMarrow" <FrothyMarrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _86Box: bring roms together
-Date: Mon, 12 Feb 2024 16:34:53 +0000
-Message-ID: <288072.rc1486462166@nixpkgs.nixlore.dev>
-In-Reply-To: <288072.patch.f27f53853313@nixpkgs.nixlore.dev>
-References: <288072@nixpkgs.nixlore.dev> <288072.patch.f27f53853313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: fix build on darwin
+Date: Mon, 12 Feb 2024 16:35:12 +0000
+Message-ID: <288082.c1939100835@nixpkgs.nixlore.dev>
+In-Reply-To: <288082@nixpkgs.nixlore.dev>
+References: <288082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#discussion_r1486462166
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288082#issuecomment-1939100835
+X-GitHub-Login: FrothyMarrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
-> @@ -48,14 +49,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +  });
-> +
-> +  postInstall = ''
-> +    if [ ! -z "$roms" ]; then
-> +      mkdir -p $out/share/86Box
-> +      ln -s $roms $out/share/86Box/roms
-> +    fi
-> +  '' + (lib.optionalString stdenv.isLinux ''
-
-The ( is superfluous here
+Considering MacOS isn't really XDG compliant, I believe it is not a good idea to add it to supported platforms even though the derivation builds. Having xdg-utils used in MacOS derivations does not make whole lot of sense either, as pointed out in the PR #285233, yet it broke more than one derivation because of people using it unknowingly, or perhaps because it is listed as "partially" supported on the xdg-utils wiki.

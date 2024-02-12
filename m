@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.weasyprint: 60.2 -> 61.1
-Date: Mon, 12 Feb 2024 15:43:16 +0000
-Message-ID: <288318.patch.9935a2f8518c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.weasyprint: drop support for python 3.7
+Date: Mon, 12 Feb 2024 15:43:17 +0000
+Message-ID: <288318.patch.0c3df80be75b@nixpkgs.nixlore.dev>
 In-Reply-To: <288318@nixpkgs.nixlore.dev>
 References: <288318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288318/commits/9935a2f8518c2d34ab0fb50b32d5a359c679cd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288318/commits/0c3df80be75b55fb4119af43c06c7a0b1a170719
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/weasyprint/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index 99f3ba24f1b2..ad910339e793 100644
+index ad910339e793..403c577d6554 100644
 --- a/pkgs/development/python-modules/weasyprint/default.nix
 +++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "weasyprint";
--  version = "60.2";
-+  version = "61.1";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   version = "61.1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
    src = fetchPypi {
      inherit version;
-     pname = "weasyprint";
--    hash = "sha256-DAzdYXp4aZJiuAAm5n+haS44As+pZjlUNu6vb3h90SY=";
-+    hash = "sha256-fLyCTcQCbYKpc2Jkd1X4N90VeZlJY5zIpCjdM9OFAJo=";
-   };
- 
-   patches = [

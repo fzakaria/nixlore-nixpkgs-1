@@ -1,23 +1,21 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unix-privesc-check: init at 1.4
-Date: Mon, 12 Feb 2024 16:02:03 +0000
-Message-ID: <287629.c1938989132@nixpkgs.nixlore.dev>
-In-Reply-To: <287629@nixpkgs.nixlore.dev>
-References: <287629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-ganesha: add tools output for mount.9P helper
+Date: Mon, 12 Feb 2024 16:02:54 +0000
+Message-ID: <287706.r1875574159@nixpkgs.nixlore.dev>
+In-Reply-To: <287706@nixpkgs.nixlore.dev>
+References: <287706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287629#issuecomment-1938989132
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287706#pullrequestreview-1875574159
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MinerSebas now it should work in your case.
+Changes requested.
 
-Still doesn't work :shrug: 
-```
-nix run github:D3vil0p3r/nixpkgs/patch-8#unix-privesc-check -- standard
-Assuming the OS is: linux
-/nix/store/g7pq0y4hxj4bsmpfq3yz5r8n925z6rzc-which-2.21/bin/which: no file in (/run/wrappers/bin:/home/sebastian/.nix-profile/bin:/nix/profile/bin:/home/sebastian/.local/state/nix/profile/bin:/etc/profiles/per-user/sebastian/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin:/sbin:/usr/sbin)
-ERROR: Dependend program 'file' is mising.  Can't run.  Sorry!
-```
+It seems like a bit of an overkill to have a complete expression for this one script.
+I would recommend to make it part of the main expression and use a separate output to install the script. That avoids the code duplication and makes it easier to maintain.
+
+* e,.g. `outputs = [ "out" "tools" ]`
+* install the script in `postInstall` into the `$tools` output.

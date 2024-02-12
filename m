@@ -1,15 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 24.02.0 -> 24.02.1
-Date: Mon, 12 Feb 2024 08:32:54 +0000
-Message-ID: <288127.merged.1707726774@nixpkgs.nixlore.dev>
-In-Reply-To: <288127@nixpkgs.nixlore.dev>
-References: <288127@nixpkgs.nixlore.dev>
+Subject: Package request: SMCIPMITool
+Date: Mon, 12 Feb 2024 08:46:09 +0000
+Message-ID: <288242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288127
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288242
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f78d8564d2104adb80ab1e0b24370aed54d8c9c.
+**Project description**
+
+The SMCIPMITool is an Out-of-Band Supermicro utility that allowing users to interface with IPMI devices, including SuperBlade® systems, via CLI (Command Line Interface). This utility provides two user modes, viz.: OS Command Line Mode and Shell Mode. This utility can be easily integrated with existing infrastructure to connect with Supermicro servers’ baseboard management controllers (BMCs).
+
+**Metadata**
+
+* homepage URL: https://www.supermicro.com/en/solutions/management-software/ipmi-utilities
+* source URL: not sure, maybe https://www.supermicro.com/en/support/resources/downloadcenter/smsdownload?category=IPMI
+* license: ?
+* platforms: ?
+
+Maybe the maintainers of `ipmicfg` and/or @sorki @JackTheEngineer @devhell @dotlambda @ocfox @delroth would know if it is possible to package SMCIPMITool within NixOS as it is part of the same family of utilities.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288242

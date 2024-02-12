@@ -1,79 +1,34 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envio: init at 0.5.0
-Date: Mon, 12 Feb 2024 11:22:58 +0000
-Message-ID: <288270.patch.511c9def657b@nixpkgs.nixlore.dev>
-In-Reply-To: <288270@nixpkgs.nixlore.dev>
-References: <288270@nixpkgs.nixlore.dev>
+Subject: Package request: PicGo
+Date: Mon, 12 Feb 2024 11:28:10 +0000
+Message-ID: <288271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288270/commits/511c9def657b23d9b3ca8c61f1723ad10c1c4674
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288271
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modern and secure CLI tool for managing environment variables
----
- pkgs/by-name/en/envio/package.nix | 53 +++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/en/envio/package.nix
+**Project description**
 
-diff --git a/pkgs/by-name/en/envio/package.nix b/pkgs/by-name/en/envio/package.nix
-new file mode 100644
-index 000000000000..eebe13711e71
---- /dev/null
-+++ b/pkgs/by-name/en/envio/package.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, darwin
-+, gpgme
-+, libgpg-error
-+, pkg-config
-+, rustPlatform
-+}:
-+
-+let
-+  inherit (darwin.apple_sdk.frameworks) Security;
-+in
-+rustPlatform.buildRustPackage rec {
-+  pname = "envio";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "envio-cli";
-+    repo = "envio";
-+    rev = "v${version}";
-+    hash = "sha256-HVu2Ua1iu7Z14RUbdDQ4ElOGnfYjZCekFvAolu2lM7w=";
-+  };
-+
-+  cargoHash = "sha256-AVbAHaLARMKGf5ZIygyWWSkg4U1Xkfjwm9XPNZNtUsE=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ libgpg-error gpgme ]
-+    ++ lib.optionals stdenv.isDarwin [ Security ];
-+
-+  # Remove postPatch when updating to the next envio release
-+  # For details see https://github.com/envio-cli/envio/pull/31
-+  postPatch = ''
-+    substituteInPlace build.rs\
-+      --replace 'fn get_version() -> String {' 'fn get_version() -> String { return "${version}".to_string();'
-+  '';
-+
-+  meta = with lib; {
-+    homepage    = "https://envio-cli.github.io/home";
-+    changelog   = "https://github.com/envio-cli/envio/blob/${version}/CHANGELOG.md";
-+    description = "Modern and secure CLI tool for managing environment variables";
-+    longDescription = ''
-+      Envio is a command-line tool that simplifies the management of
-+      environment variables across multiple profiles. It allows users to easily
-+      switch between different configurations and apply them to their current
-+      environment.
-+    '';
-+    license     = with licenses; [ mit asl20 ];
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ afh ];
-+  };
-+}
+picgo can be used to automate image upload into clouds. 
+
+For instance, this is used insidee markdown editors to automatically upload pasted images.
+
+**Metadata**
+
+* homepage URL: https://github.com/PicGo/PicGo-Core
+* source URL: https://github.com/PicGo/PicGo-Core
+* license: mit
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288271

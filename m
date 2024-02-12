@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcmanfm-qt: 1.4.0 -> 1.4.1
-Date: Mon, 12 Feb 2024 22:51:00 +0000
-Message-ID: <287725.merged.1707778260@nixpkgs.nixlore.dev>
-In-Reply-To: <287725@nixpkgs.nixlore.dev>
-References: <287725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lightning: 2.2.2 -> 2.2.3
+Date: Mon, 12 Feb 2024 23:20:35 +0000
+Message-ID: <287768.c1939770764@nixpkgs.nixlore.dev>
+In-Reply-To: <287768@nixpkgs.nixlore.dev>
+References: <287768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287725
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287768#issuecomment-1939770764
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 897df4cc4d21cefc2b3b298fa75b5a1ab500ebd5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/85

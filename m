@@ -1,23 +1,27 @@
 From: "dev-nis" <dev-nis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Mon, 12 Feb 2024 08:30:01 +0000
-Message-ID: <287497.rc1485857990@nixpkgs.nixlore.dev>
-In-Reply-To: <287497.rc1484395218@nixpkgs.nixlore.dev>
-References: <287497@nixpkgs.nixlore.dev> <287497.rc1484395218@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 08:36:46 +0000
+Message-ID: <287497.rc1485863677@nixpkgs.nixlore.dev>
+In-Reply-To: <287497.rc1484377683@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev> <287497.rc1484377683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1485857990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1485863677
 X-GitHub-Login: dev-nis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -41948,4 +41948,6 @@ with pkgs;
->    insulator2 = callPackage ../applications/misc/insulator2 {};
->  
->    animdl = python3Packages.callPackage ../applications/video/animdl { };
+> diff --git a/pkgs/applications/backup/nis-one-click-backup/default.nix b/pkgs/applications/backup/nis-one-click-backup/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    cmake
+> +    ninja
+> +    wrapQtAppsHook
+> +    extra-cmake-modules
+> +  ];
 > +
-> +  one-click-backup = qt6Packages.callPackage ../applications/backup/nis-one-click-backup { };
+> +   buildInputs = [
+> +    qt6.full
 
-Okay, I think I got it now (finally). Commit [924be71](https://github.com/NixOS/nixpkgs/pull/287497/commits/924be717ca4ebc954288443bb4493e601c41bec3) should now use the `by-name` structure. An my test machine, it builds fine.
+Should now be fixed with commit [64ae0e7](https://github.com/NixOS/nixpkgs/pull/287497/commits/64ae0e7aaf0da36b871fd875485fb8177437ec20)

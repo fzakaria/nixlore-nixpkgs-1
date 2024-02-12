@@ -1,25 +1,51 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _86Box: bring roms together
-Date: Mon, 12 Feb 2024 02:37:36 +0000
-Message-ID: <288072.c1937997224@nixpkgs.nixlore.dev>
-In-Reply-To: <288072@nixpkgs.nixlore.dev>
-References: <288072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.23.0 -> 1.24.0
+Date: Mon, 12 Feb 2024 02:50:51 +0000
+Message-ID: <288181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#issuecomment-1937997224
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288181
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't it better to just put the package as unfree? Because AFAIK it's kinda useless without the roms.
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-Not necessarily, there are open source BIOS implementations that I can imagine would work (for some of the machines), but I feel there are more things at play than just that.
+## Description of changes
+Diff: https://github.com/casey/just/compare/refs/tags/1.23.0...1.24.0
+Changelog: https://github.com/casey/just/blob/1.24.0/CHANGELOG.md
 
-For one thing, I'm a little skeptical that the 86box `roms` repository is actually legally redistributing all of the copyrighted ROM files that they have. If they are redistributing ROM images that are not distributed under terms that allow for redistribution, and don't have explicit permission to be redistributing them, then as far as I know, legally speaking, they are illicit copies. This makes it a little questionable if there should really be a derivation that pulls them in. (Disclaimer: Pretty clearly, I am not a lawyer.)
+## Things done
 
-For another, even if there were not open source ROM images available for any of the machines that would actually boot in 86box, I definitely wonder if it's still not more appropriate to offer 86box with ROMs as a separate derivation. A lot of people use nixpkgs in a lot of different ways, like for example, one can use `nix develop nixpkgs#_86Box` to get a development environment for building 86box. If you make the _main_ 86Box derivation unfree by forcing unfree blobs into it, that will cause it to throw an error by default and require a workaround.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-There's a lot of ways this could be gone about. We could throw in a small shell script that just clones the correct version of the `roms` repo into the user's home directory as-needed. Obviously, this just moves the concern over, but AFAIK it does at least mean that the package doesn't need to be unfree. Seems not much less reasonable than e.g. what Winetricks does when it downloads packages.
+---
 
-But honestly, I have no idea what the right thing to do here is. I am not suggesting any amount of authority w.r.t. how NixOS and Nixpkgs handle situations like these. Frankly, I'd really like for someone with more authority to step in and give some clarity as to the precedents so far and what would be considered acceptable here.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288181
+base-commit: 92464134e03c1713b2d05409959fc92b582d0cfb

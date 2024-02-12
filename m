@@ -1,32 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nv-codec-headers: adopt and refactor
-Date: Mon, 12 Feb 2024 17:53:02 +0000
-Message-ID: <287918.c1939243084@nixpkgs.nixlore.dev>
-In-Reply-To: <287918@nixpkgs.nixlore.dev>
-References: <287918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: 1.3.9 -> 1.3.10
+Date: Mon, 12 Feb 2024 18:19:17 +0000
+Message-ID: <287963.r1875898946@nixpkgs.nixlore.dev>
+In-Reply-To: <287963@nixpkgs.nixlore.dev>
+References: <287963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287918#issuecomment-1939243084
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287963#pullrequestreview-1875898946
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a bug I'm afraid! To CI, the `nv-codec-headers-9` looks just like a new package defined with `pkgs.callPackage`.
+Approved.
 
-Since `pkgs/by-name` can't yet handle package sets, I recommend refactoring this to:
+Works for me.
+This release fixes setting power limits on Linux 6.7+ and it indeed works =)
 
-```nix
-  inherit (callPackages ../development/libraries/nv-codec-headers { })
-    nv-codec-headers-9 nv-codec-headers-10;
-```
-
-or if you want to also expose the set of versions:
-
-```nix
-  nv-codec-headers-versions = callPackages ../development/libraries/nv-codec-headers { };
-  inherit (nv-codec-headers-versions)
-    nv-codec-headers-9 nv-codec-headers-10;
-```
-
-See also https://github.com/NixOS/nixpkgs/pull/285922#issuecomment-1925940231 or https://github.com/NixOS/nixpkgs/pull/287081 for some discussion on this.
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] localai: init at 2.8.0
-Date: Mon, 12 Feb 2024 11:56:04 +0000
-Message-ID: <288269.rc1486082127@nixpkgs.nixlore.dev>
-In-Reply-To: <288269.patch.8b0990fb5860@nixpkgs.nixlore.dev>
-References: <288269@nixpkgs.nixlore.dev> <288269.patch.8b0990fb5860@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 11:57:19 +0000
+Message-ID: <288269.rc1486083445@nixpkgs.nixlore.dev>
+In-Reply-To: <288269.rc1486082127@nixpkgs.nixlore.dev>
+References: <288269@nixpkgs.nixlore.dev> <288269.rc1486082127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288269#discussion_r1486082127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288269#discussion_r1486083445
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = ''
 > +    mkdir sources
 
-you should call the hooks, e.g. `runHook preBuild`
+can this be done via `makeFlags` and the inherited buildPhase ? doesn't upstream run `mkdir sources` ?

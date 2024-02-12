@@ -1,15 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "tschai-yim" <tschai-yim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] libewf-legacy: init at 20140814
-Date: Mon, 12 Feb 2024 19:11:06 +0000
-Message-ID: <283201.closed.1707765066@nixpkgs.nixlore.dev>
-In-Reply-To: <283201@nixpkgs.nixlore.dev>
-References: <283201@nixpkgs.nixlore.dev>
+Subject: Re: Recent update causes VLC to segfault
+Date: Mon, 12 Feb 2024 19:33:11 +0000
+Message-ID: <283083.c1939414584@nixpkgs.nixlore.dev>
+In-Reply-To: <283083@nixpkgs.nixlore.dev>
+References: <283083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283201
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283083#issuecomment-1939414584
+X-GitHub-Login: tschai-yim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can confirm that with `VDPAU_DRIVER=va_gl` and only `intel-vaapi-driver` and `intel-media-driver` installed, it works. But when the environment variable is omitted, VLC crashes like described.

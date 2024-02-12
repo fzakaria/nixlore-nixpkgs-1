@@ -1,29 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ext3grep: init at 0.10.2
-Date: Mon, 12 Feb 2024 10:21:26 +0000
-Message-ID: <288134.rc1485981931@nixpkgs.nixlore.dev>
-In-Reply-To: <288134.rc1485950614@nixpkgs.nixlore.dev>
-References: <288134@nixpkgs.nixlore.dev> <288134.rc1485950614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.shap: disable tests and reduce pythonImportsCheck
+Date: Mon, 12 Feb 2024 10:24:45 +0000
+Message-ID: <288261.c1938401014@nixpkgs.nixlore.dev>
+In-Reply-To: <288261@nixpkgs.nixlore.dev>
+References: <288261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134#discussion_r1485981931
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288261#issuecomment-1938401014
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ e2fsprogs ];
-> +
-> +  patches = [
-> +    ./ext3grep-build.patch
-> +    ./ext3grep-e2fsprogs-1.44.1.patch
-> +  ];
+Result of `nixpkgs-review pr 288261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> I retrieved those two files from [Arch Linux repository](https://gitlab.archlinux.org/archlinux/packaging/packages/ext3grep) but I cannot find the same patches in that Debian link. Should do apply also the salsa.debian patches?
+  2 packages built:
 
-you can also use fetchpatch to pull them from the arch repo too. there are likely examples in nixpkgs if you grep for the base url.
+- python311Packages.shap
+- python311Packages.shap.dist

@@ -1,20 +1,27 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synergy: fix x86_64-darwin build
-Date: Mon, 12 Feb 2024 12:30:22 +0000
-Message-ID: <283514.c1938590921@nixpkgs.nixlore.dev>
-In-Reply-To: <283514@nixpkgs.nixlore.dev>
-References: <283514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] etebase: fix runtime crash due to wrong pydantic..
+Date: Mon, 12 Feb 2024 21:59:29 +0000
+Message-ID: <283319.rc1486829384@nixpkgs.nixlore.dev>
+In-Reply-To: <283319.rc1480072997@nixpkgs.nixlore.dev>
+References: <283319@nixpkgs.nixlore.dev> <283319.rc1480072997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283514#issuecomment-1938590921
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283319#discussion_r1486829384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest commit tested. Works.
+> diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
+> @@ -9,13 +8,22 @@
+> [...]
+>  , psycopg2
+>  , nix-update-script
+> +, nixosTests
+>  }:
+>  
+> -buildPythonPackage rec {
+> +let
+> +  python = python3.override {
 
-Compared to the last code review, the following has changed:
-* disabled two tests on Darwin that would not succeed in the sandbox
-* have the Darwin build somewhat respect the `withGUI` option (previously ignored on Darwin)
-* rolled all changes into one commit
+We are not using it for the other dependencies like django, etc.

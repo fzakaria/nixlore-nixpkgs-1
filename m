@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rwpspread: init at 0.1.8
-Date: Mon, 12 Feb 2024 20:53:35 +0000
-Message-ID: <284144.merged.1707771215@nixpkgs.nixlore.dev>
-In-Reply-To: <284144@nixpkgs.nixlore.dev>
-References: <284144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 254 -> 257
+Date: Mon, 12 Feb 2024 21:03:49 +0000
+Message-ID: <284078.c1939572878@nixpkgs.nixlore.dev>
+In-Reply-To: <284078@nixpkgs.nixlore.dev>
+References: <284078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284078#issuecomment-1939572878
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b05b56d24858cfbc2064bda18d00a242bed5ddfb.
+256 contains a security fix https://diffoscope.org/news/diffoscope-256-released/

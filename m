@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmax: init at 4.5.2
-Date: Mon, 12 Feb 2024 00:38:29 +0000
-Message-ID: <285338.rc1485699838@nixpkgs.nixlore.dev>
-In-Reply-To: <285338.rc1478388968@nixpkgs.nixlore.dev>
-References: <285338@nixpkgs.nixlore.dev> <285338.rc1478388968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lttng: init at 2.13.11
+Date: Mon, 12 Feb 2024 02:12:44 +0000
+Message-ID: <285390.c1937986926@nixpkgs.nixlore.dev>
+In-Reply-To: <285390@nixpkgs.nixlore.dev>
+References: <285390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285338#discussion_r1485699838
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285390#issuecomment-1937986926
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/km/kmax/package.nix b/pkgs/by-name/km/kmax/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    owner = "paulgazz";
-> +    repo = "kmax";
-> +    rev = "v${version}";
-> +    hash = "sha256-fNs/i8kjc3P6XvX5lvSvNLfhoetr0plNVG+KcRD/Otc=";
-> +  };
-> +in
-> +python3Packages.buildPythonPackage {
-> +  inherit pname version src;
-
-I will decline here, at least until finalAttrs design pattern be more ubiquitous.
+I have added the comment and wrapped commit messages to 72 lines.

@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog-5_1: 5.1.7 -> 5.1.11
-Date: Mon, 12 Feb 2024 19:50:51 +0000
-Message-ID: <287289.c1939447457@nixpkgs.nixlore.dev>
-In-Reply-To: <287289@nixpkgs.nixlore.dev>
-References: <287289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-dateutil: avoid DeprecationWarning on Python 3.12
+Date: Mon, 12 Feb 2024 20:23:34 +0000
+Message-ID: <287112.r1876180016@nixpkgs.nixlore.dev>
+In-Reply-To: <287112@nixpkgs.nixlore.dev>
+References: <287112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287289#issuecomment-1939447457
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287112#pullrequestreview-1876180016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2024-24823 and CVE-2024-24824 also affect 5.0.x and there isn't a fixed release for that series, so I suggest removing it from unstable and we're going to have to mark it with `knownVulnerabilities` in 23.11.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

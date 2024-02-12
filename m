@@ -1,40 +1,35 @@
-From: "Kai Harries" <kai.harries@posteo.de>
+From: "Archit Gupta" <archit@accelbread.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] llama-cpp: assert that only one of the *Support arguments is true
-Date: Mon, 12 Feb 2024 04:56:52 +0000
-Message-ID: <288206.patch.3d35a3a94a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] llama-cpp: change default value of openblasSupport
+Date: Mon, 12 Feb 2024 04:56:53 +0000
+Message-ID: <288206.patch.cbd25854a65d@nixpkgs.nixlore.dev>
 In-Reply-To: <288206@nixpkgs.nixlore.dev>
 References: <288206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288206/commits/3d35a3a94a4a09d1a9ede1a029a46a9c3b0f3571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288206/commits/cbd25854a65d216c2c137c85e1f72278c5dd8bb1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When experimenting with llama-cpp I experienced a mysterious build
-error that in the end I tracked down to me setting openclSupport and
-openblasSupport to true.  To prevent others from this mistake add an
-assert that complains if more than one of the arguments openclSupport,
-openblasSupport and rocmSupport is set to true.
+The previous default caused build failures when `config.rocmSupport` was
+enabled, since rocmSupport conflicts with openblasSupport.
 
-(cherry picked from commit ded8563fb360bf5c7b1283236cfaef1772903ee9)
+(cherry picked from commit 6cf4c910f9e39d6b8f0343549a4aa92fb2f903cc)
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ll/llama-cpp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 6795d22e9782..a5b44e83a80b 100644
+index a5b44e83a80b..d2c076aae046 100644
 --- a/pkgs/by-name/ll/llama-cpp/package.nix
 +++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -22,6 +22,10 @@
+@@ -17,7 +17,7 @@
+ , openclSupport ? false
+ , clblast
+ 
+-, openblasSupport ? true
++, openblasSupport ? !rocmSupport
+ , openblas
  , pkg-config
  }:
- 
-+assert lib.assertMsg
-+  (lib.count lib.id [openclSupport openblasSupport rocmSupport] == 1)
-+  "llama-cpp: exactly one  of openclSupport, openblasSupport and rocmSupport should be enabled";
-+
- let
-   cudatoolkit_joined = symlinkJoin {
-     name = "${cudaPackages.cudatoolkit.name}-merged";

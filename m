@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deb: 2.0.5 -> 2.0.6
-Date: Mon, 12 Feb 2024 12:03:19 +0000
-Message-ID: <288273.r1875090560@nixpkgs.nixlore.dev>
-In-Reply-To: <288273@nixpkgs.nixlore.dev>
-References: <288273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.3 -> 1.14.4
+Date: Mon, 12 Feb 2024 12:05:12 +0000
+Message-ID: <288257.c1938552156@nixpkgs.nixlore.dev>
+In-Reply-To: <288257@nixpkgs.nixlore.dev>
+References: <288257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288273#pullrequestreview-1875090560
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288257#issuecomment-1938552156
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/287895 🙂

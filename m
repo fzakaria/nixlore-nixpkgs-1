@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] formats.envvars: init
-Date: Mon, 12 Feb 2024 16:43:21 +0000
-Message-ID: <287633.rc1486473842@nixpkgs.nixlore.dev>
-In-Reply-To: <287633.rc1485690445@nixpkgs.nixlore.dev>
-References: <287633@nixpkgs.nixlore.dev> <287633.rc1485690445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.66 -> 0.0.67
+Date: Mon, 12 Feb 2024 17:14:54 +0000
+Message-ID: <287624.merged.1707758094@nixpkgs.nixlore.dev>
+In-Reply-To: <287624@nixpkgs.nixlore.dev>
+References: <287624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287633#discussion_r1486473842
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287624
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -473,4 +473,56 @@ rec {
-> [...]
-> +  envvars = {
-> +    export ? false
-> +  , listToStringSep ? ","
-> +  , listToStringFn ? lib.concatStringsSep listToStringSep
-> +  , boolToStringFn ? lib.boolToString
-> +  }: {
-> +    type = with lib.types; let
-> +      unescapedType = addCheck (attrsOf str) (attrs: (lib.attrNames attrs) == [ "_type" "value" ] && attrs._type == "unescaped");
-
-As well as `isAttrs attrs` then maybe?
+Merged into master as 3560d1c8269d0091b9aae10731b5e85274b7bbc1.

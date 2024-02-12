@@ -1,21 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_6: cherry-pick patch to fix VLC segfault
-Date: Mon, 12 Feb 2024 23:05:23 +0000
-Message-ID: <288398.r1876522842@nixpkgs.nixlore.dev>
-In-Reply-To: <288398@nixpkgs.nixlore.dev>
-References: <288398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.edk2-pytool-library: 0.21.2 -> 0.21.3
+Date: Mon, 12 Feb 2024 23:06:29 +0000
+Message-ID: <288386.c1939756885@nixpkgs.nixlore.dev>
+In-Reply-To: <288386@nixpkgs.nixlore.dev>
+References: <288386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288398#pullrequestreview-1876522842
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288386#issuecomment-1939756885
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 288386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff LGTM.
+  2 packages built:
 
-I'd like some feedback of affected users whether this fixes their issues.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+- python311Packages.edk2-pytool-library
+- python311Packages.edk2-pytool-library.dist

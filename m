@@ -1,17 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/github-runners: only override pkg if it has a `nodeRuntimes` arg
-Date: Mon, 12 Feb 2024 08:21:25 +0000
-Message-ID: <287264.r1874709164@nixpkgs.nixlore.dev>
-In-Reply-To: <287264@nixpkgs.nixlore.dev>
-References: <287264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqttx: 1.9.8 -> 1.9.9
+Date: Mon, 12 Feb 2024 08:28:37 +0000
+Message-ID: <287256.c1938226622@nixpkgs.nixlore.dev>
+In-Reply-To: <287256@nixpkgs.nixlore.dev>
+References: <287256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287264#pullrequestreview-1874709164
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287256#issuecomment-1938226622
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/1016/98

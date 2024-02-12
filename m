@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] azure-cli: immutable command index & add extensions
-Date: Mon, 12 Feb 2024 16:30:39 +0000
-Message-ID: <276695.rc1486452677@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 16:31:20 +0000
+Message-ID: <276695.rc1486453543@nixpkgs.nixlore.dev>
 In-Reply-To: <276695.patch.aacf05daec31@nixpkgs.nixlore.dev>
 References: <276695@nixpkgs.nixlore.dev> <276695.patch.aacf05daec31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695#discussion_r1486452677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695#discussion_r1486453543
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-> @@ -16,7 +28,48 @@ let
+> @@ -187,7 +246,12 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
 > [...]
-> +      };
-> +    };
-> +
-> +  extensions = import ./extensions-generated.nix { inherit mkAzExtension; };
-> +
-> +  extensionDir = stdenvNoCC.mkDerivation {
-> +    name = "azure-cli-extensions";
-> +    phases = [ "installPhase" ];
+>      wrapProgram $out/bin/az \
+> -      --set PYTHONPATH $PYTHONPATH
+> +  '' + lib.optionalString withImmutableConfig ''
+> +    --set AZURE_IMMUTABLE_DIR $out/etc/azure \
+> +  '' + lib.optionalString (withExtensions != [ ]) ''
+> +    --set AZURE_EXTENSION_DIR ${extensionDir} \
+> +  '' + ''
+> +    --set PYTHONPATH $PYTHONPATH
 
-We wouldn't overwrite phases like this. It's there a particular reason they should be disabled?
+This leaks inputs from all phases, if there any. Better to use the better functions.

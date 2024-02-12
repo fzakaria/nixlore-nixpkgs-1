@@ -1,75 +1,401 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "Daylin Morgan" <daylinmorgan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nimlangserver: remove duplicates from lockfile
-Date: Mon, 12 Feb 2024 20:49:18 +0000
-Message-ID: <288387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nimlangserver: update lock.json with correct entries
+Date: Mon, 12 Feb 2024 20:49:19 +0000
+Message-ID: <288387.patch.ceb27e9ac6b9@nixpkgs.nixlore.dev>
+In-Reply-To: <288387@nixpkgs.nixlore.dev>
+References: <288387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288387/commits/ceb27e9ac6b9de8ca62b0cb3c93d3314ced53bdb
 X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Previous `lock.json` had duplicate entries for `asynctools` and `news`, because of the workaround used with `nim_lk`.
-
-This commit removed these by regenerating the lock file with a separate tool designed to ingest a `nimble.lock` and output FODs.
-```diff
---- lock-packages.jsonl	2024-02-12 13:53:50.434028404 -0600
-+++ lock-packages-fix.jsonl	2024-02-12 14:00:20.755536219 -0600
-@@ -1,20 +1,18 @@
- {"package":"asynctools","hash":"0v4n7maskd07qsx8rsr9v0bs7nzbncmvxsn7j9jsk9azcy803v49"}
--{"package":"asynctools","hash":"1iyr2k3vrbqfwm70w9bsyhis799lm9rin8j5pkjxgrpshm1znpbd"}
- {"package":"bearssl","hash":"152zbyqx12fmmjl4wn6kqqk1jzp1ywm4xvjd28ll9037f1pyd5ic"}
- {"package":"chronicles","hash":"0n8awgrmn9f6vd7ibv1jlyxk61lrs7hc51fghilrw6g6xq5w9rxq"}
- {"package":"chronos","hash":"1lv3l9c4ifqzlfgpwpvpq2z3994zz1nirg8f59xrnfb7zgbv8l3i"}
- {"package":"faststreams","hash":"0snzh904f8f3wn33liy6817q9ccx8mvsl88blhr49qh69mzbgnba"}
- {"package":"httputils","hash":"069fw3h9cjn0hab9vhfri8ibld7yihb8ggyg1nv5vxz6i3x026m5"}
- {"package":"json_rpc","hash":"1l1y4psbcd5w68j1zz172rlwsk7jxbwlr14r2kwnkj7xc7lfwlnx"}
- {"package":"json_serialization","hash":"102m7jaxjip24a6hrnk0nvfb0vmdx5zq4m9i4xyzq8m782xyqp94"}
- {"package":"news","hash":"0hvs4kfr4aais7ixvh9d7na2r2zjnvaw3m3rpklafn9qld2wpaav"}
--{"package":"news","hash":"0hvs4kfr4aais7ixvh9d7na2r2zjnvaw3m3rpklafn9qld2wpaav"}
- {"package":"nimcrypto","hash":"1kgqr2lqaffglc1fgbanwcvhkqcbbd20d5b6w4lf0nksfl9c357a"}
- {"package":"serialization","hash":"1a5x0fsxxkqpambz9q637dz0jrzv9q1jb3cya12k6106vc65lyf8"}
- {"package":"stew","hash":"0gkmh63izhp0bxyfmwfvyp81bxnzwnc3r7nxr5a05xpl8crk85w2"}
- {"package":"stint","hash":"0dxhjg5nf4sc4ga2zrxqcmr1v3ki9irkl603x0y3pz5sd8jdi731"}
- {"package":"testutils","hash":"0fi59m8yvayzlh1ajbl98ddy43i3ikjqh3s5px16y0s3cidg4fai"}
- {"package":"unittest2","hash":"1ir20z9m4wmm0bs2dd2qiq75w0x3skv0yj7sqp6bqfh98ni44xdc"}
- {"package":"websock","hash":"09pkxzsnahljkqyp540v1wwiqcnbkz5ji5bz9q9cwn3axpmqc3v7"}
- {"package":"with","hash":"1qdq9wpm6xahqczmvdn3a7yvvrw5x42ylvzmbybdwjzd8vmgg0zv"}
- {"package":"zlib","hash":"1k8y7m1ry1z8jm8hj8pa3vlqprshaa59cdwq2a4acrfw9ks5w482"}
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the previous lock.json had duplicates for two packages
+this one only contains a single FOD for each nim module
 ---
+ pkgs/by-name/ni/nimlangserver/lock.json   | 272 +++++++++++-----------
+ pkgs/by-name/ni/nimlangserver/package.nix |   6 +-
+ 2 files changed, 135 insertions(+), 143 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288387
-base-commit: 5c8c2fab6a04d9cc27326411139f4db5d4879d60
+diff --git a/pkgs/by-name/ni/nimlangserver/lock.json b/pkgs/by-name/ni/nimlangserver/lock.json
+index 1f0ac7507329..c536d827e63f 100644
+--- a/pkgs/by-name/ni/nimlangserver/lock.json
++++ b/pkgs/by-name/ni/nimlangserver/lock.json
+@@ -2,223 +2,219 @@
+   "depends": [
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "asynctools"
+-      ],
+-      "path": "/nix/store/51nf7pb5cwg2n441ka6w6g6c4hdjsdj4-source",
+-      "rev": "bb01d965a2ad0f08eaff6a53874f028ddbab4909",
+-      "sha256": "0v4n7maskd07qsx8rsr9v0bs7nzbncmvxsn7j9jsk9azcy803v49",
+-      "srcDir": "",
+-      "url": "https://github.com/nickysn/asynctools/archive/bb01d965a2ad0f08eaff6a53874f028ddbab4909.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "asynctools"
+-      ],
+-      "path": "/nix/store/86w001hvppm2xfmqzb3733rnd5s1dmc2-source",
+-      "rev": "non-blocking",
+-      "sha256": "1iyr2k3vrbqfwm70w9bsyhis799lm9rin8j5pkjxgrpshm1znpbd",
+-      "srcDir": "",
+-      "url": "https://github.com/yyoncho/asynctools/archive/non-blocking.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "bearssl"
+-      ],
+-      "path": "/nix/store/drj65wylnxdbv4jqhymf7biiyjfb75v8-source",
+-      "rev": "9372f27a25d0718d3527afad6cc936f6a853f86e",
+-      "sha256": "152zbyqx12fmmjl4wn6kqqk1jzp1ywm4xvjd28ll9037f1pyd5ic",
+-      "srcDir": "",
+-      "url": "https://github.com/status-im/nim-bearssl/archive/9372f27a25d0718d3527afad6cc936f6a853f86e.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "chronicles"
+-      ],
+-      "path": "/nix/store/ffz78k6z9wf8vj2kv1jdj5dq2rxf61j7-source",
+-      "rev": "2a2681b60289aaf7895b7056f22616081eb1a882",
+-      "sha256": "0n8awgrmn9f6vd7ibv1jlyxk61lrs7hc51fghilrw6g6xq5w9rxq",
+-      "srcDir": "",
+-      "url": "https://github.com/status-im/nim-chronicles/archive/2a2681b60289aaf7895b7056f22616081eb1a882.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "chronos"
+-      ],
+       "path": "/nix/store/l4zs1l1yw4yhf1f8q7r5x5z2szjygr6d-source",
+       "rev": "ba143e029f35fd9b4cd3d89d007cc834d0d5ba3c",
+       "sha256": "1lv3l9c4ifqzlfgpwpvpq2z3994zz1nirg8f59xrnfb7zgbv8l3i",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-chronos/archive/ba143e029f35fd9b4cd3d89d007cc834d0d5ba3c.tar.gz"
++      "url": "https://github.com/status-im/nim-chronos/archive/ba143e029f35fd9b4cd3d89d007cc834d0d5ba3c.tar.gz",
++      "subDir": "",
++      "packages": [
++        "chronos"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "faststreams"
+-      ],
+-      "path": "/nix/store/4nj341ypj07hjvxv0462wpnywhkj02b5-source",
+-      "rev": "422971502bd641703bf78a27cb20429e77fcfb8b",
+-      "sha256": "0snzh904f8f3wn33liy6817q9ccx8mvsl88blhr49qh69mzbgnba",
++      "path": "/nix/store/q42j4w2f70qfihcrpzgl3fspxihfsadb-source",
++      "rev": "c0ae9e10a9238883d18226fa28a5435c4d305e45",
++      "sha256": "0dxhjg5nf4sc4ga2zrxqcmr1v3ki9irkl603x0y3pz5sd8jdi731",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-faststreams/archive/422971502bd641703bf78a27cb20429e77fcfb8b.tar.gz"
++      "url": "https://github.com/status-im/nim-stint/archive/c0ae9e10a9238883d18226fa28a5435c4d305e45.tar.gz",
++      "subDir": "",
++      "packages": [
++        "stint"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "httputils"
+-      ],
+       "path": "/nix/store/jmgpadmdabybhij1srd81xfr873zgfmm-source",
+       "rev": "5065d2cf18dcb9812e25cc0e2c50eb357bde04cf",
+       "sha256": "069fw3h9cjn0hab9vhfri8ibld7yihb8ggyg1nv5vxz6i3x026m5",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-http-utils/archive/5065d2cf18dcb9812e25cc0e2c50eb357bde04cf.tar.gz"
++      "url": "https://github.com/status-im/nim-http-utils/archive/5065d2cf18dcb9812e25cc0e2c50eb357bde04cf.tar.gz",
++      "subDir": "",
++      "packages": [
++        "httputils"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "json_rpc"
+-      ],
+-      "path": "/nix/store/szg3jxcg0bf6zv224nyisqhnibkd2pxw-source",
+-      "rev": "c8a5cbe26917e6716b1597dae2d08166f3ce789a",
+-      "sha256": "1l1y4psbcd5w68j1zz172rlwsk7jxbwlr14r2kwnkj7xc7lfwlnx",
++      "path": "/nix/store/wdj38hf9hdyb1skgb6v0z00kxkdmnq04-source",
++      "rev": "b178f47527074964f76c395ad0dfc81cf118f379",
++      "sha256": "1ir20z9m4wmm0bs2dd2qiq75w0x3skv0yj7sqp6bqfh98ni44xdc",
+       "srcDir": "",
+-      "url": "https://github.com/yyoncho/nim-json-rpc/archive/c8a5cbe26917e6716b1597dae2d08166f3ce789a.tar.gz"
++      "url": "https://github.com/status-im/nim-unittest2/archive/b178f47527074964f76c395ad0dfc81cf118f379.tar.gz",
++      "subDir": "",
++      "packages": [
++        "unittest2"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "json_serialization"
+-      ],
+-      "path": "/nix/store/h0xl7qnw7bh513rb24k1n805x3n1rimw-source",
+-      "rev": "d9394dc7286064902d825bbc1203d03d7218633a",
+-      "sha256": "102m7jaxjip24a6hrnk0nvfb0vmdx5zq4m9i4xyzq8m782xyqp94",
++      "path": "/nix/store/yad26q3iv3r2lw9xs655kyx3hvflxi1p-source",
++      "rev": "2c3ae3137f3c9cb48134285bd4a47186fa51f0e8",
++      "sha256": "09pkxzsnahljkqyp540v1wwiqcnbkz5ji5bz9q9cwn3axpmqc3v7",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-json-serialization/archive/d9394dc7286064902d825bbc1203d03d7218633a.tar.gz"
++      "url": "https://github.com/status-im/nim-websock/archive/2c3ae3137f3c9cb48134285bd4a47186fa51f0e8.tar.gz",
++      "subDir": "",
++      "packages": [
++        "websock"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "news"
+-      ],
+       "path": "/nix/store/siwfngb840kcdjdviy5rhlpvdpkw14sk-source",
+       "rev": "8bfd753649aa7e870ec45e93f1453d3bfcf66733",
+       "sha256": "0hvs4kfr4aais7ixvh9d7na2r2zjnvaw3m3rpklafn9qld2wpaav",
+       "srcDir": "src",
+-      "url": "https://github.com/status-im/news/archive/8bfd753649aa7e870ec45e93f1453d3bfcf66733.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
++      "url": "https://github.com/status-im/news/archive/8bfd753649aa7e870ec45e93f1453d3bfcf66733.tar.gz",
++      "subDir": "",
+       "packages": [
+         "news"
+-      ],
+-      "path": "/nix/store/siwfngb840kcdjdviy5rhlpvdpkw14sk-source",
+-      "rev": "status",
+-      "sha256": "0hvs4kfr4aais7ixvh9d7na2r2zjnvaw3m3rpklafn9qld2wpaav",
+-      "srcDir": "src",
+-      "url": "https://github.com/status-im/news/archive/status.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "nimcrypto"
+-      ],
+-      "path": "/nix/store/dnj20qh97ylf57nka9wbxs735wbw7yxv-source",
+-      "rev": "4014ef939b51e02053c2e16dd3481d47bc9267dd",
+-      "sha256": "1kgqr2lqaffglc1fgbanwcvhkqcbbd20d5b6w4lf0nksfl9c357a",
+-      "srcDir": "",
+-      "url": "https://github.com/cheatfate/nimcrypto/archive/4014ef939b51e02053c2e16dd3481d47bc9267dd.tar.gz"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "serialization"
+-      ],
+       "path": "/nix/store/ss096qz8svm5my0mjhk3imyrc2nm2x0y-source",
+       "rev": "4d541ec43454809904fc4c3c0a7436410ad597d2",
+       "sha256": "1a5x0fsxxkqpambz9q637dz0jrzv9q1jb3cya12k6106vc65lyf8",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-serialization/archive/4d541ec43454809904fc4c3c0a7436410ad597d2.tar.gz"
++      "url": "https://github.com/status-im/nim-serialization/archive/4d541ec43454809904fc4c3c0a7436410ad597d2.tar.gz",
++      "subDir": "",
++      "packages": [
++        "serialization"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "stew"
+-      ],
+       "path": "/nix/store/90rwcr71bq13cid74v4aazikv2s924r1-source",
+       "rev": "d9400ddea08341a65102cffdb693d3a7131efef4",
+       "sha256": "0gkmh63izhp0bxyfmwfvyp81bxnzwnc3r7nxr5a05xpl8crk85w2",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-stew/archive/d9400ddea08341a65102cffdb693d3a7131efef4.tar.gz"
++      "url": "https://github.com/status-im/nim-stew/archive/d9400ddea08341a65102cffdb693d3a7131efef4.tar.gz",
++      "subDir": "",
++      "packages": [
++        "stew"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "stint"
+-      ],
+-      "path": "/nix/store/q42j4w2f70qfihcrpzgl3fspxihfsadb-source",
+-      "rev": "c0ae9e10a9238883d18226fa28a5435c4d305e45",
+-      "sha256": "0dxhjg5nf4sc4ga2zrxqcmr1v3ki9irkl603x0y3pz5sd8jdi731",
++      "path": "/nix/store/4nj341ypj07hjvxv0462wpnywhkj02b5-source",
++      "rev": "422971502bd641703bf78a27cb20429e77fcfb8b",
++      "sha256": "0snzh904f8f3wn33liy6817q9ccx8mvsl88blhr49qh69mzbgnba",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-stint/archive/c0ae9e10a9238883d18226fa28a5435c4d305e45.tar.gz"
++      "url": "https://github.com/status-im/nim-faststreams/archive/422971502bd641703bf78a27cb20429e77fcfb8b.tar.gz",
++      "subDir": "",
++      "packages": [
++        "faststreams"
++      ]
+     },
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/qkwz2w5haw8px691c6gkklvxxp38j9d3-source",
++      "rev": "2f95909c767605e06670dc70f5cffd6b9284f192",
++      "sha256": "1qdq9wpm6xahqczmvdn3a7yvvrw5x42ylvzmbybdwjzd8vmgg0zv",
++      "srcDir": "",
++      "url": "https://github.com/zevv/with/archive/2f95909c767605e06670dc70f5cffd6b9284f192.tar.gz",
++      "subDir": "",
+       "packages": [
+-        "testutils"
+-      ],
++        "with"
++      ]
++    },
++    {
++      "method": "fetchzip",
+       "path": "/nix/store/hn5r1ywl4qzzjl9zj62w5m6f8bqkjn8q-source",
+       "rev": "dfc4c1b39f9ded9baf6365014de2b4bfb4dafc34",
+       "sha256": "0fi59m8yvayzlh1ajbl98ddy43i3ikjqh3s5px16y0s3cidg4fai",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-testutils/archive/dfc4c1b39f9ded9baf6365014de2b4bfb4dafc34.tar.gz"
++      "url": "https://github.com/status-im/nim-testutils/archive/dfc4c1b39f9ded9baf6365014de2b4bfb4dafc34.tar.gz",
++      "subDir": "",
++      "packages": [
++        "testutils"
++      ]
+     },
+     {
+       "method": "fetchzip",
+-      "packages": [
+-        "unittest2"
+-      ],
+-      "path": "/nix/store/wdj38hf9hdyb1skgb6v0z00kxkdmnq04-source",
+-      "rev": "b178f47527074964f76c395ad0dfc81cf118f379",
+-      "sha256": "1ir20z9m4wmm0bs2dd2qiq75w0x3skv0yj7sqp6bqfh98ni44xdc",
++      "path": "/nix/store/szg3jxcg0bf6zv224nyisqhnibkd2pxw-source",
++      "rev": "c8a5cbe26917e6716b1597dae2d08166f3ce789a",
++      "sha256": "1l1y4psbcd5w68j1zz172rlwsk7jxbwlr14r2kwnkj7xc7lfwlnx",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-unittest2/archive/b178f47527074964f76c395ad0dfc81cf118f379.tar.gz"
++      "url": "https://github.com/yyoncho/nim-json-rpc/archive/c8a5cbe26917e6716b1597dae2d08166f3ce789a.tar.gz",
++      "subDir": "",
++      "packages": [
++        "json_rpc"
++      ]
+     },
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/dnj20qh97ylf57nka9wbxs735wbw7yxv-source",
++      "rev": "4014ef939b51e02053c2e16dd3481d47bc9267dd",
++      "sha256": "1kgqr2lqaffglc1fgbanwcvhkqcbbd20d5b6w4lf0nksfl9c357a",
++      "srcDir": "",
++      "url": "https://github.com/cheatfate/nimcrypto/archive/4014ef939b51e02053c2e16dd3481d47bc9267dd.tar.gz",
++      "subDir": "",
+       "packages": [
+-        "websock"
+-      ],
+-      "path": "/nix/store/yad26q3iv3r2lw9xs655kyx3hvflxi1p-source",
+-      "rev": "2c3ae3137f3c9cb48134285bd4a47186fa51f0e8",
+-      "sha256": "09pkxzsnahljkqyp540v1wwiqcnbkz5ji5bz9q9cwn3axpmqc3v7",
++        "nimcrypto"
++      ]
++    },
++    {
++      "method": "fetchzip",
++      "path": "/nix/store/drj65wylnxdbv4jqhymf7biiyjfb75v8-source",
++      "rev": "9372f27a25d0718d3527afad6cc936f6a853f86e",
++      "sha256": "152zbyqx12fmmjl4wn6kqqk1jzp1ywm4xvjd28ll9037f1pyd5ic",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-websock/archive/2c3ae3137f3c9cb48134285bd4a47186fa51f0e8.tar.gz"
++      "url": "https://github.com/status-im/nim-bearssl/archive/9372f27a25d0718d3527afad6cc936f6a853f86e.tar.gz",
++      "subDir": "",
++      "packages": [
++        "bearssl"
++      ]
+     },
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/h0xl7qnw7bh513rb24k1n805x3n1rimw-source",
++      "rev": "d9394dc7286064902d825bbc1203d03d7218633a",
++      "sha256": "102m7jaxjip24a6hrnk0nvfb0vmdx5zq4m9i4xyzq8m782xyqp94",
++      "srcDir": "",
++      "url": "https://github.com/status-im/nim-json-serialization/archive/d9394dc7286064902d825bbc1203d03d7218633a.tar.gz",
++      "subDir": "",
+       "packages": [
+-        "with"
+-      ],
+-      "path": "/nix/store/qkwz2w5haw8px691c6gkklvxxp38j9d3-source",
+-      "rev": "2f95909c767605e06670dc70f5cffd6b9284f192",
+-      "sha256": "1qdq9wpm6xahqczmvdn3a7yvvrw5x42ylvzmbybdwjzd8vmgg0zv",
++        "json_serialization"
++      ]
++    },
++    {
++      "method": "fetchzip",
++      "path": "/nix/store/ffz78k6z9wf8vj2kv1jdj5dq2rxf61j7-source",
++      "rev": "2a2681b60289aaf7895b7056f22616081eb1a882",
++      "sha256": "0n8awgrmn9f6vd7ibv1jlyxk61lrs7hc51fghilrw6g6xq5w9rxq",
+       "srcDir": "",
+-      "url": "https://github.com/zevv/with/archive/2f95909c767605e06670dc70f5cffd6b9284f192.tar.gz"
++      "url": "https://github.com/status-im/nim-chronicles/archive/2a2681b60289aaf7895b7056f22616081eb1a882.tar.gz",
++      "subDir": "",
++      "packages": [
++        "chronicles"
++      ]
+     },
+     {
+       "method": "fetchzip",
++      "path": "/nix/store/51nf7pb5cwg2n441ka6w6g6c4hdjsdj4-source",
++      "rev": "bb01d965a2ad0f08eaff6a53874f028ddbab4909",
++      "sha256": "0v4n7maskd07qsx8rsr9v0bs7nzbncmvxsn7j9jsk9azcy803v49",
++      "srcDir": "",
++      "url": "https://github.com/nickysn/asynctools/archive/bb01d965a2ad0f08eaff6a53874f028ddbab4909.tar.gz",
++      "subDir": "",
+       "packages": [
+-        "zlib"
+-      ],
++        "asynctools"
++      ]
++    },
++    {
++      "method": "fetchzip",
+       "path": "/nix/store/br78rad2jnl6zka2q89qi6pkfiyn10fv-source",
+       "rev": "f34ca261efd90f118dc1647beefd2f7a69b05d93",
+       "sha256": "1k8y7m1ry1z8jm8hj8pa3vlqprshaa59cdwq2a4acrfw9ks5w482",
+       "srcDir": "",
+-      "url": "https://github.com/status-im/nim-zlib/archive/f34ca261efd90f118dc1647beefd2f7a69b05d93.tar.gz"
++      "url": "https://github.com/status-im/nim-zlib/archive/f34ca261efd90f118dc1647beefd2f7a69b05d93.tar.gz",
++      "subDir": "",
++      "packages": [
++        "zlib"
++      ]
+     }
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/pkgs/by-name/ni/nimlangserver/package.nix b/pkgs/by-name/ni/nimlangserver/package.nix
+index 78b8e655eb2e..1544658889bc 100644
+--- a/pkgs/by-name/ni/nimlangserver/package.nix
++++ b/pkgs/by-name/ni/nimlangserver/package.nix
+@@ -7,11 +7,7 @@ buildNimPackage (final: prev: {
+   pname = "nimlangserver";
+   version = "1.2.0";
+ 
+-  # lock.json was generated by converting
+-  # nimble.lock into requires "<gitUrl>#revSha" in a dummy.nimble
+-  # for all packages and then running nim_lk on said dummy package
+-  # default nim_lk output fails because it attempts
+-  # to use branches that will not work instead of HEAD for packages
++  # lock.json generated with github.com/daylinmorgan/nnl
+   lockFile = ./lock.json;
+ 
+   src = fetchFromGitHub {

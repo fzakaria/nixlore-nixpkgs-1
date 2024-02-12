@@ -1,36 +1,59 @@
-From: "jarrodsfarrell" <jarrodsfarrell@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `codium` dumps core when using Wayland
-Date: Mon, 12 Feb 2024 21:23:07 +0000
-Message-ID: <288391@nixpkgs.nixlore.dev>
+Subject: Package request: ZLUDA
+Date: Mon, 12 Feb 2024 21:23:19 +0000
+Message-ID: <288392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288391
-X-GitHub-Login: jarrodsfarrell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288392
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[/pkgs/applications/editors/vscode/vscodium.nix@nixpkgs-unstable:905fa50](https://github.com/NixOS/nixpkgs/blob/2d627a2a704708673e56346fcb13d25344b8eaf3/pkgs/applications/editors/vscode/vscodium.nix)
-### Describe the bug
-Trying to run `codium` with a desktop configured with `environment.sessionVariables.NIXOS_OZONE_WL = "1"` to permit `codium` to use Wayland causes a core dump. Running with `WAYLAND_DISPLAY= codium` to force XWayland fallback results in `codium` able to launch. 
+**Project description**
 
-### Additional context
-[core-dump.log](https://github.com/NixOS/nixpkgs/files/14251015/core-dump.log)
-Using `vscodium-fhs` in a system-declared configuration.
+ [ZLUDA](https://github.com/vosen/ZLUDA) lets you run unmodified CUDA applications with AMD GPUs. 
 
-### Notify maintainers
-@synthetica @bobby285271 @ludovicopiero
+There was a recent good writeup of the capabilities at [phoronix](https://www.phoronix.com/review/radeon-cuda-zluda) so I tried compiling it and running some cuda samples. Seemed to work fine.
 
-### Metadata
+Dependencies for building:
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.77, NixOS, 24.05 (Uakari), 24.05pre582649.d934204a0f8d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - channels(jarrod): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+    rocmPackages.clr
+    rocmPackages.miopen
+    rocmPackages.rocm-smi
+    rocmPackages.rocsparse
+    rocmPackages.rocsolver
+    rocmPackages.rocblas
+    rocmPackages.hipblas
+    rocmPackages.rocm-cmake
+    rocmPackages.hipfft
+    python3
+    cargo
+    rustc
+    cmake
+    clang
+    zlib
+    libxml2
+    libedit
+```
+
+Additional build notes:
+- as [hipBLASLt](https://github.com/ROCm/hipBLASLt) is not available on nixpkgs I did comment out `zluda_blaslt` from Cargo.toml to be able to successfully build.
+
+If no-one is interested I might end up packaging it myself at later date, but as I'm not that active on the ML space it might benefit from more active maintainer :shrug: 
+
+**Metadata**
+
+* homepage URL: https://github.com/vosen/ZLUDA
+* source URL: https://github.com/vosen/ZLUDA
+* license: mit, apache2
+* platforms: linux
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/288391
+GitHub: https://github.com/NixOS/nixpkgs/issues/288392

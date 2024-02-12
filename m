@@ -1,49 +1,61 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trigger: add desktop item
-Date: Mon, 12 Feb 2024 18:17:41 +0000
-Message-ID: <288348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trigger: add desktop item
+Date: Mon, 12 Feb 2024 18:17:42 +0000
+Message-ID: <288348.patch.bb9b3d0db567@nixpkgs.nixlore.dev>
+In-Reply-To: <288348@nixpkgs.nixlore.dev>
+References: <288348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288348/commits/bb9b3d0db567c94f05f8c69fc9777ad6eca845f2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #111467
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/trigger/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288348
-base-commit: ed8b568db33ac57f7adc80b7d41730ae3c512e24
+diff --git a/pkgs/games/trigger/default.nix b/pkgs/games/trigger/default.nix
+index cb3227f24e3e..57bc75d53820 100644
+--- a/pkgs/games/trigger/default.nix
++++ b/pkgs/games/trigger/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchurl, stdenv, runtimeShell, SDL2, freealut, SDL2_image, openal, physfs
+-, zlib, libGLU, libGL, glew, tinyxml-2 }:
++, zlib, libGLU, libGL, glew, tinyxml-2, copyDesktopItems, makeDesktopItem }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "trigger-rally";
+@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "016bc2hczqscfmngacim870hjcsmwl8r3aq8x03vpf22s49nw23z";
+   };
+ 
++  nativeBuildInputs = [ copyDesktopItems ];
++
+   buildInputs = [
+     SDL2
+     freealut
+@@ -42,8 +44,22 @@ stdenv.mkDerivation rec {
+     exec $out/games/trigger-rally "$@"
+     EOF
+     chmod +x $out/bin/trigger-rally
++
++    mkdir -p $out/share/pixmaps/
++    ln -s $out/share/games/trigger-rally/icon/trigger-rally-icons.svg $out/share/pixmaps/trigger.svg
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Trigger";
++      exec = "trigger-rally";
++      icon = "trigger";
++      desktopName = "Trigger";
++      comment = "Fast-paced 3D single-player rally racing game";
++      categories = [ "Game" "ActionGame" ];
++    })
++  ];
++
+   meta = {
+     description = "A fast-paced single-player racing game";
+     homepage = "http://trigger-rally.sourceforge.net/";

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] libgit2: drop all old versions
-Date: Mon, 12 Feb 2024 15:34:12 +0000
-Message-ID: <288149.c1938907947@nixpkgs.nixlore.dev>
-In-Reply-To: <288149@nixpkgs.nixlore.dev>
-References: <288149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pdf-outline: init at 0.1.4
+Date: Mon, 12 Feb 2024 15:35:25 +0000
+Message-ID: <288305.c1938910435@nixpkgs.nixlore.dev>
+In-Reply-To: <288305@nixpkgs.nixlore.dev>
+References: <288305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#issuecomment-1938907947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288305#issuecomment-1938910435
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works now 😄
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3427

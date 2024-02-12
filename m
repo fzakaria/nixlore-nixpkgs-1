@@ -1,75 +1,232 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feishin: 0.5.1 -> 0.5.3, build from source
-Date: Mon, 12 Feb 2024 05:08:09 +0000
-Message-ID: <288210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feishin: build from source
+Date: Mon, 12 Feb 2024 05:08:10 +0000
+Message-ID: <288210.patch.6ebb5c26d055@nixpkgs.nixlore.dev>
+In-Reply-To: <288210@nixpkgs.nixlore.dev>
+References: <288210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288210/commits/6ebb5c26d055d33331f0368eea6102a58def1fb9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails to run with
-```
-App threw an error during load
-Error: Cannot find module 'mpris-service'
-Require stack:
-- /nix/store/scd452047r76hyp2506zmhvrlv5jgrha-feishin-0.5.3/opt/feishin/resources/app.asar/dist/main/main.js
-- /nix/store/pdwgakam5llj22xi7d7vpxbldwgs9inc-electron-unwrapped-27.2.3/libexec/electron/resources/default_app.asar/main.js
-- 
-    at node:internal/modules/cjs/loader:1084:15
-    at Function._resolveFilename (node:electron/js2c/browser_init:2:116646)
-    at node:internal/modules/cjs/loader:929:27
-    at Function._load (node:electron/js2c/asar_bundle:2:13327)
-    at Module.require (node:internal/modules/cjs/loader:1150:19)
-    at require (node:internal/modules/cjs/helpers:121:18)
-    at 77178 (/nix/store/scd452047r76hyp2506zmhvrlv5jgrha-feishin-0.5.3/opt/feishin/resources/app.asar/dist/main/main.js:14:609796)
-    at n (/nix/store/scd452047r76hyp2506zmhvrlv5jgrha-feishin-0.5.3/opt/feishin/resources/app.asar/dist/main/main.js:14:805763)
-    at 91312 (/nix/store/scd452047r76hyp2506zmhvrlv5jgrha-feishin-0.5.3/opt/feishin/resources/app.asar/dist/main/main.js:14:543748)
-    at n (/nix/store/scd452047r76hyp2506zmhvrlv5jgrha-feishin-0.5.3/opt/feishin/resources/app.asar/dist/main/main.js:14:805763)
-```
-because `mpris-service` is specified as a dependency in https://github.com/jeffvli/feishin/blob/v0.5.3/release/app/package.json.
-It would be nice if someone who actually uses the package could pick up the work.
-
-## Description of changes
-Diff: https://github.com/jeffvli/feishin/compare/refs/tags/v0.5.1...v0.5.3
-
-Changelog: https://github.com/jeffvli/feishin/releases/tag/v0.5.3
-
-fixes https://github.com/NixOS/nixpkgs/issues/287765
-cc @nadir-ishiguro
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/feishin/darwin.nix  | 41 ------------
+ pkgs/applications/audio/feishin/default.nix | 68 ++++++++++++++++----
+ pkgs/applications/audio/feishin/linux.nix   | 71 ---------------------
+ 3 files changed, 54 insertions(+), 126 deletions(-)
+ delete mode 100644 pkgs/applications/audio/feishin/darwin.nix
+ delete mode 100644 pkgs/applications/audio/feishin/linux.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288210
-base-commit: 4477ea4df78489cd91195df19a324ba46a84ab89
+diff --git a/pkgs/applications/audio/feishin/darwin.nix b/pkgs/applications/audio/feishin/darwin.nix
+deleted file mode 100644
+index 5da2fa6ee025..000000000000
+--- a/pkgs/applications/audio/feishin/darwin.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ stdenv
+-, lib
+-, meta
+-, fetchurl
+-, unzip
+-, mpv
+-, electron_24
+-, makeDesktopItem
+-, makeWrapper
+-, pname
+-, appname
+-, version
+-}:
+-
+-stdenv.mkDerivation {
+-  inherit pname version meta;
+-
+-  src = fetchurl {
+-    url = "https://github.com/jeffvli/feishin/releases/download/v${version}/${appname}-${version}-mac-x64.zip";
+-    hash = "sha256-sJg3hYOiELm+edw2JTFt6cPFdbDj6mLcLngeqEPaPgs=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper unzip ];
+-
+-  # Installs mpv as a requirement
+-  propagatedBuildInputs = [ mpv ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/{Applications/${appname}.app,bin}
+-    cp -R . $out/Applications/${appname}.app
+-    makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
+-    runHook postInstall
+-  '';
+-
+-  shellHook = ''
+-    set -x
+-    export LD_LIBRARY_PATH=${mpv}/lib
+-    set +x
+-  '';
+-}
+diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
+index c89d5163c2a6..bf10a2f3d02e 100644
+--- a/pkgs/applications/audio/feishin/default.nix
++++ b/pkgs/applications/audio/feishin/default.nix
+@@ -1,27 +1,67 @@
+ { lib
+-, stdenv
+-, callPackage
+-, ...
+-}@args:
++, buildNpmPackage
++, fetchFromGitHub
++, electron_25
++}:
+ 
+ let
+-  extraArgs = removeAttrs args [ "callPackage" ];
+-
++  electron = electron_25;
++in buildNpmPackage rec {
+   pname = "feishin";
+   version = "0.5.1";
+-  appname = "Feishin";
++
++  src = fetchFromGitHub {
++    owner = "jeffvli";
++    repo = "feishin";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-7L1KufMiwqWgTvv7E1bDNL+epvNb5iLXI4Gee8w17qs=";
++  };
++
++  npmDepsHash = "sha256-TuNkVhNNOB23QnMXiGBWhDI0JXWnWdfI9MLvMq5xzJ8=";
++
++  postPatch = ''
++    substituteInPlace package.json \
++      --replace-fail "electron-builder install-app-deps &&" ""
++  '';
++
++  npmFlags = [ "--legacy-peer-deps" ];
++
++  makeCacheWritable = true;
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  postBuild = ''
++    npm exec electron-builder -- \
++      --dir \
++      -c.electronDist=${electron}/libexec/electron \
++      -c.electronVersion=${electron.version} \
++      -c.npmRebuild=false
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    pushd release/build/*/
++    mkdir -p $out/opt/feishin
++    cp -r locales resources{,.pak} $out/opt/feishin
++    popd
++
++    makeWrapper ${lib.getExe electron} $out/bin/feishin \
++      --add-flags $out/opt/feishin/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --inherit-argv0
++
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "Full-featured Subsonic/Jellyfin compatible desktop music player";
+     homepage = "https://github.com/jeffvli/feishin";
+     changelog = "https://github.com/jeffvli/feishin/releases/tag/v${version}";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with sourceTypes; [ fromSource ];
+     license = licenses.mit;
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    platforms = platforms.unix;
++    mainProgram = "feishin";
+     maintainers = with maintainers; [ onny ];
+   };
+-
+-in
+-if stdenv.isDarwin
+-then callPackage ./darwin.nix (extraArgs // { inherit pname appname version meta; })
+-else callPackage ./linux.nix (extraArgs // { inherit pname appname version meta; })
++}
+diff --git a/pkgs/applications/audio/feishin/linux.nix b/pkgs/applications/audio/feishin/linux.nix
+deleted file mode 100644
+index d503492adfc9..000000000000
+--- a/pkgs/applications/audio/feishin/linux.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{ stdenv
+-, meta
+-, lib
+-, fetchurl
+-, mpv
+-, graphicsmagick
+-, electron_24
+-, makeDesktopItem
+-, makeWrapper
+-, pname
+-, appname
+-, version
+-}:
+-
+-let
+-  icon = fetchurl {
+-    url =
+-      "https://github.com/jeffvli/feishin/raw/development/assets/icons/1024x1024.png";
+-    sha256 = "sha256-8Qigt1CNMa3SDVK2cdqWJuMSl19yfy6nPQfME4qA48I=";
+-  };
+-
+-  desktopItem = makeDesktopItem {
+-    name = "feishin";
+-    desktopName = "Feishin";
+-    comment = "Full-featured Subsonic/Jellyfin compatible desktop music player";
+-    icon = "feishin";
+-    exec = "feishin %u";
+-    categories = [ "Audio" "AudioVideo" ];
+-    mimeTypes = [ "x-scheme-handler/feishin" ];
+-  };
+-in
+-
+-stdenv.mkDerivation {
+-  inherit pname version meta;
+-
+-  src = fetchurl {
+-    url = "https://github.com/jeffvli/feishin/releases/download/v${version}/${appname}-${version}-linux-x64.tar.xz";
+-    hash = "sha256-uYswGxSXz2YddoFs5F7f+ywqAr7qXqp6WryQ7ENSawQ=";
+-  };
+-
+-
+-  nativeBuildInputs = [ makeWrapper graphicsmagick ];
+-
+-  # Installs mpv as a requirement
+-  propagatedBuildInputs = [ mpv ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    mkdir -p $out/share
+-    cp -r resources $out/share/${pname}/
+-    cp -r locales $out/share/${pname}/
+-
+-    makeWrapper ${electron_24}/bin/electron $out/bin/${pname} \
+-      --add-flags $out/share/${pname}/app.asar
+-    install -m 444 -D "${desktopItem}/share/applications/"* \
+-      -t $out/share/applications/
+-    for size in 16 24 32 48 64 128 256 512; do
+-      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-      gm convert -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/${appname}.png
+-    done
+-    runHook postInstall
+-  '';
+-
+-  shellHook = ''
+-    set -x
+-    export LD_LIBRARY_PATH=${mpv}/lib
+-    set +x
+-  '';
+-}

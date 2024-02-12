@@ -1,27 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ext3grep: init at 0.10.2
-Date: Mon, 12 Feb 2024 17:15:54 +0000
-Message-ID: <288134.rc1486516306@nixpkgs.nixlore.dev>
-In-Reply-To: <288134.rc1485950614@nixpkgs.nixlore.dev>
-References: <288134@nixpkgs.nixlore.dev> <288134.rc1485950614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free42: 3.1.3 -> 3.1.4
+Date: Mon, 12 Feb 2024 17:17:23 +0000
+Message-ID: <288202.r1875779519@nixpkgs.nixlore.dev>
+In-Reply-To: <288202@nixpkgs.nixlore.dev>
+References: <288202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134#discussion_r1486516306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288202#pullrequestreview-1875779519
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ e2fsprogs ];
-> +
-> +  patches = [
-> +    ./ext3grep-build.patch
-> +    ./ext3grep-e2fsprogs-1.44.1.patch
-> +  ];
+Approved.
 
-If those patches are "general purpose", then they should be "upstreamed".
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

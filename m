@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q2pro: init at r3510
-Date: Mon, 12 Feb 2024 10:39:00 +0000
-Message-ID: <286460.c1938422897@nixpkgs.nixlore.dev>
-In-Reply-To: <286460@nixpkgs.nixlore.dev>
-References: <286460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Mon, 12 Feb 2024 11:38:11 +0000
+Message-ID: <286522.c1938512425@nixpkgs.nixlore.dev>
+In-Reply-To: <286522@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286460#issuecomment-1938422897
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1938512425
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@K1aymore [In the testing repo](https://github.com/nix-community/kde2nix/issues/20) we got a couple of working snippets going. If someone wants to experiment with code that will most likely be deliberately broken within a year, copying a snippet like that into your config is fine (and building it does not take much time either).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3425
+However pushing that layer to nixpkgs proper would suggest a much higher degree of stability and longevity than is reasonable. This layer is NOT needed once the wayland color management protocol is actually finalized and mesa advertises support for the HDR colorspaces (nb: mesa already supports the extension needed for this, just not the specific colorspace names). Moreover the branch you linked is using the "proprietary" "frog color management protocol" that only exists for experimentation (and steam deck) reasons and I'm quite sure it will be removed entirely from kwin as soon as the official protocol comes around.

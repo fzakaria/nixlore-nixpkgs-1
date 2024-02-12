@@ -1,41 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow: 4.14.3 -> 4.14.5
-Date: Mon, 12 Feb 2024 21:04:04 +0000
-Message-ID: <288389.patch.8e4a4e54f82e@nixpkgs.nixlore.dev>
-In-Reply-To: <288389@nixpkgs.nixlore.dev>
-References: <288389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/minio: replace deprecated --config-dir with --certs-dir
+Date: Mon, 12 Feb 2024 21:04:34 +0000
+Message-ID: <288183.rc1486771021@nixpkgs.nixlore.dev>
+In-Reply-To: <288183.rc1485725560@nixpkgs.nixlore.dev>
+References: <288183@nixpkgs.nixlore.dev> <288183.rc1485725560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288389/commits/8e4a4e54f82e3267c79708eaf7feecd4eddb21e7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288183#discussion_r1486771021
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/shadow-maint/shadow/releases/tag/4.14.4
-- https://github.com/shadow-maint/shadow/releases/tag/4.14.5
----
- pkgs/os-specific/linux/shadow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+> @@ -34,7 +34,7 @@ in
+>        description = lib.mdDoc "The list of data directories or nodes for storing the objects. Use one path for regular operation and the minimum of 4 endpoints for Erasure Code mode.";
+>      };
+>  
+> -    configDir = mkOption {
+> +    certsDir = mkOption {
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index 2f4e49062aef..946299366c0a 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -17,13 +17,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "shadow";
--  version = "4.14.3";
-+  version = "4.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Y5wyvmTh66Bjb1/UPdDF78lgvH7HFTCFowhQQ+Fo9ak=";
-+    hash = "sha256-ogkPp6dxWHdvJvWcb5iauH81CVTH7BbonFXG1gGysUE=";
-   };
- 
-   outputs = [ "out" "su" "dev" "man" ];
+@mfrw I thik you can rename the option and use [`mkRenamedOptionModuleWith`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20mkRenamedOptionModuleWith&type=code) to keep the old name but notify the user about the rename.

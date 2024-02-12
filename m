@@ -1,49 +1,88 @@
-From: "mabster314" <mabster314@users.noreply.github.com>
+From: "Max Haland" <max@haland.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arftracksat: init at 1.0
-Date: Mon, 12 Feb 2024 00:44:54 +0000
-Message-ID: <288171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arftracksat: init at 1.0
+Date: Mon, 12 Feb 2024 00:44:55 +0000
+Message-ID: <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
+In-Reply-To: <288171@nixpkgs.nixlore.dev>
+References: <288171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171/commits/15a3516073a98d7056c459ab8cf04451a7ee6943
 X-GitHub-Login: mabster314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add arftracksat: a graphical satellite tracking software for linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arftracksat/package.nix | 63 +++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ar/arftracksat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288171
-base-commit: 794e7a17c13f6bdc0e06020949cd22e0ab433871
+diff --git a/pkgs/by-name/ar/arftracksat/package.nix b/pkgs/by-name/ar/arftracksat/package.nix
+new file mode 100644
+index 000000000000..a389833b47e3
+--- /dev/null
++++ b/pkgs/by-name/ar/arftracksat/package.nix
+@@ -0,0 +1,63 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  pkgs,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "arftracksat";
++  version = "1.0";
++  src = fetchFromGitHub {
++    owner = "arf20";
++    repo = "arftracksat";
++    rev = "69d3c3b21c5000aa308663bc51eae2dc81b6b885";
++    sha256 = "sha256-RKIT3WOqCHgeeW6gNZxe/JDTVMf5NZnl4QoQqLJUKUs=";
++  };
++
++  nativeBuildInputs = with pkgs; [
++    cmake
++    mesa
++    tree
++  ];
++
++  buildInputs = with pkgs; [
++    curl
++    curlpp
++    nlohmann_json
++    freeglut
++    libGL
++    mesa_glu
++    glm
++  ];
++
++  # Patch share location
++  patchPhase = ''
++    runHook prePatch
++
++    path=${placeholder "out"}
++    sed -i "s,/usr/local,$path," src/main.cpp
++    sed -i "s,/usr/local,$path," config.json
++
++    runHook postPatch
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 0555 arftracksat $out/bin/arftracksat
++    install -D ../config.json $out/etc/arftracksat/config.json
++    install -d $out/share/arftracksat/
++    install -D ../assets/* $out/share/arftracksat/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Graphical satellite tracking software for Linux";
++    platforms = lib.platforms.linux;
++    homepage = "https://github.com/arf20/arftracksat";
++    license = lib.licenses.free; # See https://github.com/arf20/arftracksat/issues/40
++    maintainers = with lib.maintainers; [ mabster314 ];
++    mainProgram = "arftracksat";
++  };
++})

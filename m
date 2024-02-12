@@ -1,13 +1,13 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] xdg-user-dirs: fix darwin builds
-Date: Mon, 12 Feb 2024 15:24:03 +0000
-Message-ID: <288125.closed.1707751443@nixpkgs.nixlore.dev>
-In-Reply-To: <288125@nixpkgs.nixlore.dev>
-References: <288125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[23.11]_liquidctl:_fix_test_for_pillow_?= =?utf-8?q?=E2=89=A5_10.2.0?=
+Date: Mon, 12 Feb 2024 15:24:20 +0000
+Message-ID: <288100.closed.1707751460@nixpkgs.nixlore.dev>
+In-Reply-To: <288100@nixpkgs.nixlore.dev>
+References: <288100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288125
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288100
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

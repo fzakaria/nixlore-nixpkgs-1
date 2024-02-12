@@ -1,27 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ext3grep: init at 0.10.2
-Date: Mon, 12 Feb 2024 09:43:42 +0000
-Message-ID: <288134.rc1485933400@nixpkgs.nixlore.dev>
-In-Reply-To: <288134.rc1485910791@nixpkgs.nixlore.dev>
-References: <288134@nixpkgs.nixlore.dev> <288134.rc1485910791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] golangci-lint: 1.55.2 -> 1.56.1
+Date: Mon, 12 Feb 2024 09:43:56 +0000
+Message-ID: <288247.rc1485933641@nixpkgs.nixlore.dev>
+In-Reply-To: <288247.rc1485927877@nixpkgs.nixlore.dev>
+References: <288247@nixpkgs.nixlore.dev> <288247.rc1485927877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134#discussion_r1485933400
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288247#discussion_r1485933641
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+> @@ -2,16 +2,16 @@
 > [...]
-> +    ./ext3grep-e2fsprogs-1.44.1.patch
-> +  ];
-> +
-> +  buildPhase = ''
-> +    ./configure --prefix=$out
-> +    make
-> +  '';
-> +
+> +  version = "1.56.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "golangci";
+>      repo = "golangci-lint";
+>      rev = "v${version}";
+> -    hash = "sha256-DO71wfDmCuziEcsme1g1uNIl3MswA+EkQcYzOYHbG+I=";
+> +    hash = "sha256-6mwdDi9ltEKpDNa+GPEHiJdQO8csUg6MnuyiKQ02B80";
 
-yes, i tested it. don't add autoreconfHook.
+I am surprised this works but we should add the = back if the hash nix gave us had it.
+
+Interesting, nix adds this somehow internally.
+```
+specified: sha256-6mwdDi9ltEKpDNa+GPEHiJdQO8csUg6MnuyiKQ03B80=
+```

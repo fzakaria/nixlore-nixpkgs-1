@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sleepynix" <sleepynix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 1.55.2 -> 1.56.1
-Date: Mon, 12 Feb 2024 09:08:20 +0000
-Message-ID: <288245.patch.69477f9cde6f@nixpkgs.nixlore.dev>
-In-Reply-To: <288245@nixpkgs.nixlore.dev>
-References: <288245@nixpkgs.nixlore.dev>
+Subject: pdfarranger: theme preference greyed out (libhandy missing)
+Date: Mon, 12 Feb 2024 09:10:19 +0000
+Message-ID: <288246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288245/commits/69477f9cde6f3aaa1d5cb5287cad34c3b7c7868a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288246
+X-GitHub-Login: sleepynix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+In pdfarranger 1.10.1 (from 23.11 stable branch) the option to change the theme in the preferences is greyed out and doesn't respect the globally set dark mode in GNOME. The program offers the hint "(Libhandy missing)" next to the greyed out setting (see image below).
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index 26f2aeae13be..b30c7894308e 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "golangci-lint";
--  version = "1.55.2";
-+  version = "1.56.1";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    hash = "sha256-DO71wfDmCuziEcsme1g1uNIl3MswA+EkQcYzOYHbG+I=";
-+    hash = "sha256-6mwdDi9ltEKpDNa+GPEHiJdQO8csUg6MnuyiKQ02B80=";
-   };
- 
--  vendorHash = "sha256-0+jImfMdVocOczGWeO03YXUg5yKYTu3WeJaokSlcYFM=";
-+  vendorHash = "sha256-Y+y3X0pGFYeAMpvRWFgzcWRpHQL+X9J3/ehiO2N2P2o=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. launch pdfarranger
+2. open preferences
+3. try changing the theme setting
+
+### Expected behavior
+The drop-down menu is clickable and offers several different options to choose from.
+
+### Screenshots
+![pdfarranger-theme-selection](https://github.com/NixOS/nixpkgs/assets/159650851/6af11b67-756e-4556-82ae-43a2187bb045)
+
+
+### Additional context
+Manually adding the package libhandy in environment.systemPackages doesn't work.
+
+### Notify maintainers
+@symphorien 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+system: "x86_64-linux"
+ host os: Linux 6.7.4, NixOS, 23.11 (Tapir), 23.11.20240207.6832d0d
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288246

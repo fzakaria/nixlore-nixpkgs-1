@@ -1,34 +1,39 @@
-From: =?utf-8?q?Joel_H=C3=B6ner?= <athre0z@zyantific.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_6: cherry-pick patch to fix VLC segfault
+Subject: [PATCH 1/3] qcad: 3.29.3.1 -> 3.29.4.1
 Date: Mon, 12 Feb 2024 21:52:03 +0000
-Message-ID: <288398.patch.1b96455bea2a@nixpkgs.nixlore.dev>
-In-Reply-To: <288398@nixpkgs.nixlore.dev>
-References: <288398@nixpkgs.nixlore.dev>
+Message-ID: <288399.patch.cad95ac98ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <288399@nixpkgs.nixlore.dev>
+References: <288399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288398/commits/1b96455bea2a7a4580921b227c15a2d2e7bc108a
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288399/commits/cad95ac98ed8fb4367c5ab53b71d7b42e2d041c9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/6.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/misc/qcad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/6.nix b/pkgs/development/libraries/ffmpeg/6.nix
-index 62d3919c0646..cebf17e071e9 100644
---- a/pkgs/development/libraries/ffmpeg/6.nix
-+++ b/pkgs/development/libraries/ffmpeg/6.nix
-@@ -1,4 +1,11 @@
- import ./generic.nix {
-   version = "6.1";
-   hash = "sha256-NzhD2D16bCVCyCXo0TRwZYp3Ta5eFSfoQPa+iRkeNZg=";
-+  extraPatches = [
-+    {
-+      name = "avcodec-decode-validate-hw-frames-ctx.patch";
-+      url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/e9c93009fc34ca9dfcf0c6f2ed90ef1df298abf7";
-+      hash = "sha256-aE9WN7a2INbss7oRys+AC9d9+yBzlJdeBRcwSDpG0Qw=";
-+    }
-+  ];
- }
+diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
+index 9ab33ad29492..ea54dc325885 100644
+--- a/pkgs/applications/misc/qcad/default.nix
++++ b/pkgs/applications/misc/qcad/default.nix
+@@ -18,14 +18,14 @@
+ 
+ mkDerivation rec {
+   pname = "qcad";
+-  version = "3.29.3.1";
++  version = "3.29.4.1";
+ 
+   src = fetchFromGitHub {
+     name = "qcad-${version}-src";
+     owner = "qcad";
+     repo = "qcad";
+     rev = "v${version}";
+-    sha256 = "sha256-QPBiEoOseNUzAWQHPEBq6O0jg8ed5dH+8xlyRCct0g4=";
++    sha256 = "sha256-00lPgiE3hsP3SL96ygBP91CaAWi1IGOYUO7zC/ORG1U=";
+   };
+ 
+   patches = [

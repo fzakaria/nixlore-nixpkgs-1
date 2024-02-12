@@ -1,29 +1,28 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guymager: init at 0.8.13
-Date: Mon, 12 Feb 2024 06:06:01 +0000
-Message-ID: <278529.rc1485775130@nixpkgs.nixlore.dev>
-In-Reply-To: <278529.rc1441159152@nixpkgs.nixlore.dev>
-References: <278529@nixpkgs.nixlore.dev> <278529.rc1441159152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Mon, 12 Feb 2024 10:02:30 +0000
+Message-ID: <278454.rc1485956938@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.rc1485677087@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.rc1485677087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1485775130
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1485956938
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guymager/package.nix b/pkgs/by-name/gu/guymager/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -0,0 +1,165 @@
 > [...]
+> +    packageOverrides = self: super: {
+> +      pydantic = self.pydantic_1;
+> +    };
+> +  };
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share}
-> +    make clean
-> +    rm -rf *.cpp *.h *.pro
-> +    cp -aR . "$out/share/guymager/"
-> +    makeWrapper $out/share/guymager/guymager $out/bin/${finalAttrs.meta.mainProgram}
+> +  crfpp = stdenv.mkDerivation {
+> +    pname = "mealie-crfpp";
+> +    version = "master";
 
-> This specific line goes better at the `postFixup` phase.
-> 
- The line to move to `postFixup is only 53 (makeWrapper)?
+I'm sorry I don't understand, I should add `crfpp` to the whole nixpkgs packages ?
+It's something fairly unmaintained, and here forked specifically for `mealie`, I don't really know if that's a wise choice

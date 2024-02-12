@@ -1,15 +1,27 @@
-From: "genevieve-me" <genevieve-me@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.eventlet: fix tests on kernel 6.6+
-Date: Mon, 12 Feb 2024 20:25:09 +0000
-Message-ID: <288357.c1939515583@nixpkgs.nixlore.dev>
-In-Reply-To: <288357@nixpkgs.nixlore.dev>
-References: <288357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.linear-garage-door: init at 0.2.9
+Date: Mon, 12 Feb 2024 20:25:16 +0000
+Message-ID: <288329.rc1486733450@nixpkgs.nixlore.dev>
+In-Reply-To: <288329.patch.734caabaf0cd@nixpkgs.nixlore.dev>
+References: <288329@nixpkgs.nixlore.dev> <288329.patch.734caabaf0cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288357#issuecomment-1939515583
-X-GitHub-Login: genevieve-me
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288329#discussion_r1486733450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/python-modules/linear-garage-door/default.nix b/pkgs/development/python-modules/linear-garage-door/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    aiohttp
+> +    dnspython
+> +    tenacity
+> +  ];
+> +
+> +  # Module doesn't have tests
+
+yeah, you can't call this tests https://github.com/IceBotYT/linear-garage-door/tree/main/tests

@@ -1,23 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: fix backport PR title format inconsistency
-Date: Mon, 12 Feb 2024 17:03:29 +0000
-Message-ID: <288328.rc1486501253@nixpkgs.nixlore.dev>
-In-Reply-To: <288328.patch.a1afb2cc9ac3@nixpkgs.nixlore.dev>
-References: <288328@nixpkgs.nixlore.dev> <288328.patch.a1afb2cc9ac3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfarranger: add libhandy
+Date: Mon, 12 Feb 2024 17:04:39 +0000
+Message-ID: <288272.rc1486502618@nixpkgs.nixlore.dev>
+In-Reply-To: <288272.patch.162234a4b630@nixpkgs.nixlore.dev>
+References: <288272@nixpkgs.nixlore.dev> <288272.patch.162234a4b630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1486501253
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288272#discussion_r1486502618
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -298,7 +298,7 @@ To manually create a backport pull request, follow [the standard pull request pr
->  > In the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
+> diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
+> @@ -4,16 +4,17 @@
+> [...]
 >  
->  - In the pull request description, link to the original pull request to `master`.
-> -  The pull request title should include `[YY.MM]` matching the release you're backporting to.
-> +  The pull request title should include `[Backport release-YY.MM]` matching the release you're backporting to.
+>    src = fetchFromGitHub {
+> -    owner = pname;
+> -    repo = pname;
+> -    rev = "refs/tags/${version}";
+> +    owner = "pdfarranger";
+> +    repo = "pdfarranger";
+> +    rev = version;
 
-I fail to see the value here. Also, this doesn't take into account the option to backport against stable staging branches.
+I think we should keep
+```suggestion
+    rev = "refs/tags/${version}";
+```

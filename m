@@ -1,15 +1,19 @@
-From: "Astavie" <Astavie@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ols: nightly-2023-11-04 -> nightly-2024-02-09
-Date: Mon, 12 Feb 2024 11:55:36 +0000
-Message-ID: <287577.c1938537550@nixpkgs.nixlore.dev>
-In-Reply-To: <287577@nixpkgs.nixlore.dev>
-References: <287577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invoiceplane: fix source hash
+Date: Mon, 12 Feb 2024 11:55:58 +0000
+Message-ID: <287572.c1938538050@nixpkgs.nixlore.dev>
+In-Reply-To: <287572@nixpkgs.nixlore.dev>
+References: <287572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287577#issuecomment-1938537550
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287572#issuecomment-1938538050
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #288276
+Result of `nixpkgs-review pr 287572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- invoiceplane

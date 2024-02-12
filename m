@@ -1,49 +1,49 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pstack: init at 2.4.6
-Date: Mon, 12 Feb 2024 10:31:38 +0000
-Message-ID: <288264@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux-rt_6_1: 6.1.75-rt23 -> 6.1.77-rt24
+Date: Mon, 12 Feb 2024 10:31:39 +0000
+Message-ID: <288263.patch.855961848da4@nixpkgs.nixlore.dev>
+In-Reply-To: <288263@nixpkgs.nixlore.dev>
+References: <288263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288264
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288263/commits/855961848da4d0d10467a9834b4a3bd33023d8ac
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding new tool `pstack` for printing stack traces from running processes, or core files.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 9d6cf38fb00077c1375db02a03cd199087696d63)
 ---
+ pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288264
-base-commit: 9bf9e3708e17e5c3b763b32e434e802acdfd4c1a
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+index bf8148c35c11..50d2115d9e1f 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
+ 
+ let
+-  version = "6.1.75-rt23"; # updated by ./update-rt.sh
++  version = "6.1.77-rt24"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -18,14 +18,14 @@ in buildLinux (args // {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
+-    sha256 = "0mis14ll6xmhw71vfpw1aahi5z207qysha7x316fq4qc6c899lbc";
++    sha256 = "07grng6rrgpy6c3465hwqhn3gcdam1c8rwya30vgpk8nfxbfqm1v";
+   };
+ 
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "0y88g4acq9vcxb169zficcih1dgq7ssl6v3f9740jr6r4l9ycv1x";
++      sha256 = "194fdr89020igfdcfwdrfrl3rn51aannadr5x4yhd7p4cma0iq0a";
+     };
+   }; in [ rt-patch ] ++ kernelPatches;
+ 

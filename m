@@ -1,48 +1,27 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovimUtils.buildNeovimPlugin: use version from derivation if missing
-Date: Mon, 12 Feb 2024 09:42:29 +0000
-Message-ID: <288251.patch.2a2fcce1209b@nixpkgs.nixlore.dev>
-In-Reply-To: <288251@nixpkgs.nixlore.dev>
-References: <288251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ext3grep: init at 0.10.2
+Date: Mon, 12 Feb 2024 09:43:42 +0000
+Message-ID: <288134.rc1485933400@nixpkgs.nixlore.dev>
+In-Reply-To: <288134.rc1485910791@nixpkgs.nixlore.dev>
+References: <288134@nixpkgs.nixlore.dev> <288134.rc1485910791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288251/commits/2a2fcce1209b55e4217d0d479018e75ef554b26b
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134#discussion_r1485933400
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to use:
-`plugin = pkgs.neovimUtils.buildNeovimPlugin { luaAttr = "rocks-nvim"; };`
+> diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    ./ext3grep-e2fsprogs-1.44.1.patch
+> +  ];
+> +
+> +  buildPhase = ''
+> +    ./configure --prefix=$out
+> +    make
+> +  '';
+> +
 
-fails with:
-
-```
-error: attribute 'version' missing
-
-at /nix/store/0ww4wsg5q5hmnzv06a0k1q32jc49y7gi-source/pkgs/applications/editors/neovim/build-neovim-plugin.nix:28:19:
-
-    27|         })).overrideAttrs (drv: {
-    28|         version = attrs.version;
-	|                   ^
-    29|         rockspecVersion = drv.rockspecVersion;
-```
-
-This PR fixes it.
----
- pkgs/applications/editors/neovim/build-neovim-plugin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
-index b99733523b87..251844aa87db 100644
---- a/pkgs/applications/editors/neovim/build-neovim-plugin.nix
-+++ b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
-@@ -25,7 +25,7 @@ in
-           lua_modules_path = "lua"
-         '';
-         })).overrideAttrs (drv: {
--        version = attrs.version;
-+        version = attrs.version or drv.version;
-         rockspecVersion = drv.rockspecVersion;
-       });
- 
+yes, i tested it. don't add autoreconfHook.

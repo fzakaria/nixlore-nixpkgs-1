@@ -1,24 +1,17 @@
-From: "lucasnethaj" <lucasnethaj@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib: 4.5.0 -> 5.0
-Date: Mon, 12 Feb 2024 07:48:33 +0000
-Message-ID: <284378.rc1485827108@nixpkgs.nixlore.dev>
-In-Reply-To: <284378.rc1485794776@nixpkgs.nixlore.dev>
-References: <284378@nixpkgs.nixlore.dev> <284378.rc1485794776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
+Date: Mon, 12 Feb 2024 08:10:59 +0000
+Message-ID: <284507.c1938206929@nixpkgs.nixlore.dev>
+In-Reply-To: <284507@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284378#discussion_r1485827108
-X-GitHub-Login: lucasnethaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#issuecomment-1938206929
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
-> @@ -56,18 +56,18 @@ stdenv.mkDerivation (finalAttrs: {
->    passthru.tests = [ raylib-games ];
->  
->    patches = [
-> -    # Patch version in CMakeList to 4.5.0
-> +    # Patch version in CMakeList to 5.0.0
->      # Remove this when updating to a new revision
+> @aaronmondal's PR should probably be merged first and this one rebased, AFAIU one cherry-picks from the other?
 
-I don't understand why this is better. it's only necessary to update if they forget to add the build revision again in the release
+Yes, this is correct. @aaronmondal's PR will get merged before this, and I'll rebase on top when that happens.

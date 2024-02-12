@@ -1,27 +1,23 @@
 From: "dev-nis" <dev-nis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Mon, 12 Feb 2024 08:08:23 +0000
-Message-ID: <287497.rc1485840546@nixpkgs.nixlore.dev>
-In-Reply-To: <287497.rc1484389779@nixpkgs.nixlore.dev>
-References: <287497@nixpkgs.nixlore.dev> <287497.rc1484389779@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 08:09:36 +0000
+Message-ID: <287497.rc1485841475@nixpkgs.nixlore.dev>
+In-Reply-To: <287497.rc1484395218@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev> <287497.rc1484395218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1485840546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1485841475
 X-GitHub-Login: dev-nis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/nis-one-click-backup/default.nix b/pkgs/applications/backup/nis-one-click-backup/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -41948,4 +41948,6 @@ with pkgs;
+>    insulator2 = callPackage ../applications/misc/insulator2 {};
+>  
+>    animdl = python3Packages.callPackage ../applications/video/animdl { };
 > +
-> +  meta = with lib; {
-> +    description = "Simple Program to backup folders to an external location by copying them";
-> +    homepage = "https://gitlab.com/dev-nis/nis-one-click-backup-qt";
-> +    changelog = "https://gitlab.com/dev-nis/nis-one-click-backup-qt/-/blob/${src.rev}/CHANGELOG.md";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ ];
+> +  one-click-backup = qt6Packages.callPackage ../applications/backup/nis-one-click-backup { };
 
-This should now be implemented with commit [5f21566](https://github.com/NixOS/nixpkgs/pull/287497/commits/5f2156658dc09abc546d38c65ff73661c6c0c075) .
+Okay, but where do I write this line? I thought with the by-name structure you don't define such things anywhere?

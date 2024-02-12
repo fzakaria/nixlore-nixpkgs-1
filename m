@@ -1,27 +1,80 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytraccar: 2.0.0 -> 2.1.0
-Date: Mon, 12 Feb 2024 07:28:59 +0000
-Message-ID: <288155.c1938166436@nixpkgs.nixlore.dev>
-In-Reply-To: <288155@nixpkgs.nixlore.dev>
-References: <288155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.levenshtein: 0.24.0 -> 0.25.0
+Date: Mon, 12 Feb 2024 07:34:33 +0000
+Message-ID: <288157.c1938171597@nixpkgs.nixlore.dev>
+In-Reply-To: <288157@nixpkgs.nixlore.dev>
+References: <288157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288155#issuecomment-1938166436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288157#issuecomment-1938171597
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 288157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  10 packages failed to build:
 
-- home-assistant-component-tests.traccar
-- home-assistant-component-tests.traccar_server
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey (python311Packages.pynitrokey)
+- pynitrokey.dist (python311Packages.pynitrokey.dist)
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.pdf2docx
+- python312Packages.pdf2docx.dist
+- python312Packages.videocr
+- python312Packages.videocr.dist
 
-  4 packages built:
+  49 packages built:
 
-- python311Packages.pytraccar
-- python311Packages.pytraccar.dist
-- python312Packages.pytraccar
-- python312Packages.pytraccar.dist
+- adl
+- anime-downloader
+- anime-downloader.dist
+- apostrophe
+- atomic-operator
+- atomic-operator.dist
+- creds
+- creds.dist
+- ibus-engines.uniemoji
+- knowsmore
+- knowsmore.dist
+- ledger-autosync
+- ledger-autosync.dist
+- puddletag
+- puddletag.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.fire
+- python311Packages.fire.dist
+- python311Packages.fuzzywuzzy
+- python311Packages.fuzzywuzzy.dist
+- python311Packages.levenshtein
+- python311Packages.levenshtein.dist
+- python311Packages.nkdfu
+- python311Packages.nkdfu.dist
+- python311Packages.pdf2docx
+- python311Packages.pdf2docx.dist
+- python311Packages.thefuzz
+- python311Packages.thefuzz.dist
+- trytond (python311Packages.trytond)
+- trytond.dist (python311Packages.trytond.dist)
+- python311Packages.videocr
+- python311Packages.videocr.dist
+- python312Packages.fire
+- python312Packages.fire.dist
+- python312Packages.fuzzywuzzy
+- python312Packages.fuzzywuzzy.dist
+- python312Packages.levenshtein
+- python312Packages.levenshtein.dist
+- python312Packages.nkdfu
+- python312Packages.nkdfu.dist
+- python312Packages.thefuzz
+- python312Packages.thefuzz.dist
+- python312Packages.trytond
+- python312Packages.trytond.dist
+- sublime-music
+- sublime-music.dist
+- ulauncher
+- ulauncher.dist

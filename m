@@ -1,17 +1,17 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] percona-server_8_0: 8.0.34 -> 8.0.35
-Date: Mon, 12 Feb 2024 06:33:23 +0000
-Message-ID: <287769.r1874605964@nixpkgs.nixlore.dev>
-In-Reply-To: <287769@nixpkgs.nixlore.dev>
-References: <287769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stlink: set darwin badPlatforms
+Date: Mon, 12 Feb 2024 07:25:38 +0000
+Message-ID: <287801.r1874647093@nixpkgs.nixlore.dev>
+In-Reply-To: <287801@nixpkgs.nixlore.dev>
+References: <287801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287769#pullrequestreview-1874605964
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287801#pullrequestreview-1874647093
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ctheune <ctheune@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

@@ -1,47 +1,69 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foundationdb: use msgpack-cxx instead of msgpack
-Date: Mon, 12 Feb 2024 02:27:22 +0000
-Message-ID: <288179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foundationdb: use msgpack-cxx instead of msgpack
+Date: Mon, 12 Feb 2024 02:27:23 +0000
+Message-ID: <288179.patch.0799b6de749b@nixpkgs.nixlore.dev>
+In-Reply-To: <288179@nixpkgs.nixlore.dev>
+References: <288179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288179/commits/0799b6de749b863c5a647a35d2a9a018860ba299
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/foundationdb/cmake.nix   |  4 ++--
+ pkgs/servers/foundationdb/default.nix | 10 ++++++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288179
-base-commit: 92464134e03c1713b2d05409959fc92b582d0cfb
+diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
+index 337d671275ad..bc0a17166631 100644
+--- a/pkgs/servers/foundationdb/cmake.nix
++++ b/pkgs/servers/foundationdb/cmake.nix
+@@ -2,7 +2,7 @@
+ 
+ { lib, fetchFromGitHub
+ , cmake, ninja, python3, openjdk8, mono, pkg-config
+-, msgpack, toml11
++, msgpack-cxx, toml11
+ 
+ , gccStdenv, llvmPackages
+ , useClang ? false
+@@ -37,7 +37,7 @@ let
+           inherit rev hash;
+         };
+ 
+-        buildInputs = [ ssl boost msgpack toml11 ];
++        buildInputs = [ ssl boost msgpack-cxx toml11 ];
+ 
+         nativeBuildInputs = [ pkg-config cmake ninja python3 openjdk8 mono ]
+           ++ lib.optionals useClang [ llvmPackages.lld ];
+diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+index b9157dda9e3e..966069e6ed6e 100644
+--- a/pkgs/servers/foundationdb/default.nix
++++ b/pkgs/servers/foundationdb/default.nix
+@@ -1,8 +1,8 @@
+ { gccStdenv, llvmPackages
+-, lib, fetchFromGitHub
++, lib, fetchFromGitHub, fetchpatch
+ 
+ , cmake, ninja, python3, openjdk8, mono, openssl, boost178
+-, pkg-config, msgpack, toml11
++, pkg-config, msgpack-cxx, toml11
+ }@args:
+ 
+ let
+@@ -19,6 +19,12 @@ in {
+       ./patches/don-t-run-tests-requiring-doctest.patch
+       ./patches/don-t-use-static-boost-libs.patch
+       ./patches/fix-open-with-O_CREAT.patch
++      # GetMsgpack: add 4+ versions of upstream
++      # https://github.com/apple/foundationdb/pull/10935
++      (fetchpatch {
++        url = "https://github.com/apple/foundationdb/commit/c35a23d3f6b65698c3b888d76de2d93a725bff9c.patch";
++        hash = "sha256-bneRoZvCzJp0Hp/G0SzAyUyuDrWErSpzv+ickZQJR5w=";
++      })
+     ];
+   };
+ }

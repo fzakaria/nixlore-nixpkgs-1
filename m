@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport master] tree-sitter: 0.20.8 -> 0.20.9
-Date: Mon, 12 Feb 2024 16:51:39 +0000
-Message-ID: <288314.merged.1707756699@nixpkgs.nixlore.dev>
-In-Reply-To: <288314@nixpkgs.nixlore.dev>
-References: <288314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiskmark: 3.0.0 -> 3.1.4
+Date: Mon, 12 Feb 2024 16:52:10 +0000
+Message-ID: <288153.c1939136394@nixpkgs.nixlore.dev>
+In-Reply-To: <288153@nixpkgs.nixlore.dev>
+References: <288153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288314
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288153#issuecomment-1939136394
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a783bc12a16c8e351b028c18b7deacdaa12fe600.
+The old version asked for password, then ran as root (and worked). The new version doesn't ask for password and fails with "Benchmark failed" and error `The name dev.jonmagon.kdiskmark.helperinterface was not provided by any .service files` when trying to run a benchmark.

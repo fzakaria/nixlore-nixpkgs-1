@@ -1,13 +1,13 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprland: 0.34.0 -> 0.35.0
-Date: Mon, 12 Feb 2024 16:46:49 +0000
-Message-ID: <287021.rc1486478391@nixpkgs.nixlore.dev>
-In-Reply-To: <287021.patch.f7b58a95d7c7@nixpkgs.nixlore.dev>
-References: <287021@nixpkgs.nixlore.dev> <287021.patch.f7b58a95d7c7@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 16:49:45 +0000
+Message-ID: <287021.rc1486482463@nixpkgs.nixlore.dev>
+In-Reply-To: <287021.rc1486478391@nixpkgs.nixlore.dev>
+References: <287021@nixpkgs.nixlore.dev> <287021.rc1486478391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287021#discussion_r1486478391
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287021#discussion_r1486482463
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        --suffix PATH : ${lib.makeBinPath [binutils pciutils]}
 > +        --suffix PATH : ${lib.makeBinPath [binutils pciutils stdenv.cc]}
 
-@fufexan I think this is significantly adding to the derivation according to `nix-tree` (gcc-wrapper-13.2.0 is now a dependency of hyprland-0.3.5 and adds 221.36MiB).
-
-Can this be avoided, e.g. by having it compiled by hydra and not locally?
+Hyprland has an open source license, it is already compiled by Hydra. And from my Nix knowledge, the compiler will be pulled in to the system as well, since it's an implicit dependency. Please correct me if I'm wrong.

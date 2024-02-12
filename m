@@ -1,140 +1,52 @@
-From: "Manuel Stahl" <thymythos@googlemail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail: 0.5.2 -> 0.5.3
-Date: Mon, 12 Feb 2024 09:04:50 +0000
-Message-ID: <288243.patch.cf1efc01d305@nixpkgs.nixlore.dev>
-In-Reply-To: <288243@nixpkgs.nixlore.dev>
-References: <288243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.ariadne: 0.21.0 -> 0.22.0
+Date: Mon, 12 Feb 2024 09:08:15 +0000
+Message-ID: <288244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288243/commits/cf1efc01d30593c4110e7b17b2ac3f17a4ed6c66
-X-GitHub-Login: ThyMYthOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2405.section.md    |  2 ++
- pkgs/servers/mail/stalwart/Cargo.lock          | 18 +++++++++---------
- pkgs/servers/mail/stalwart/default.nix         |  4 ++--
- 3 files changed, 13 insertions(+), 11 deletions(-)
+Changelog: https://github.com/mirumee/ariadne/releases/tag/022.0
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index becfa6d45ba1..7490829df80f 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -167,6 +167,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - `xxd` has been moved from `vim` default output to its own output to reduce closure size. The canonical way to reference it across all platforms is `unixtools.xxd`.
- 
-+- The `stalwart-mail` package has been updated to v0.5.3, which includes [breaking changes](https://github.com/stalwartlabs/mail-server/blob/v0.5.3/UPGRADING.md).
-+
- - `services.avahi.nssmdns` got split into `services.avahi.nssmdns4` and `services.avahi.nssmdns6` which enable the mDNS NSS switch for IPv4 and IPv6 respectively.
-   Since most mDNS responders only register IPv4 addresses, most users want to keep the IPv6 support disabled to avoid long timeouts.
- 
-diff --git a/pkgs/servers/mail/stalwart/Cargo.lock b/pkgs/servers/mail/stalwart/Cargo.lock
-index 9871da994f7b..c8ee279416c8 100644
---- a/pkgs/servers/mail/stalwart/Cargo.lock
-+++ b/pkgs/servers/mail/stalwart/Cargo.lock
-@@ -2551,7 +2551,7 @@ checksum = "029d73f573d8e8d63e6d5020011d3255b28c3ba85d6cf870a07184ed23de9284"
- 
- [[package]]
- name = "imap"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "ahash 0.8.7",
-  "dashmap",
-@@ -2728,7 +2728,7 @@ dependencies = [
- 
- [[package]]
- name = "jmap"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "aes",
-  "aes-gcm",
-@@ -3138,7 +3138,7 @@ dependencies = [
- 
- [[package]]
- name = "mail-server"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "directory",
-  "imap",
-@@ -3155,7 +3155,7 @@ dependencies = [
- 
- [[package]]
- name = "managesieve"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "ahash 0.8.7",
-  "bincode",
-@@ -3422,7 +3422,7 @@ dependencies = [
- 
- [[package]]
- name = "nlp"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "ahash 0.8.7",
-  "bincode",
-@@ -5385,7 +5385,7 @@ checksum = "4dccd0940a2dcdf68d092b8cbab7dc0ad8fa938bf95787e1b916b0e3d0e8e970"
- 
- [[package]]
- name = "smtp"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "ahash 0.8.7",
-  "bincode",
-@@ -5507,7 +5507,7 @@ dependencies = [
- 
- [[package]]
- name = "stalwart-cli"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "clap",
-  "console",
-@@ -5531,7 +5531,7 @@ dependencies = [
- 
- [[package]]
- name = "stalwart-install"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "base64 0.21.5",
-  "clap",
-@@ -6414,7 +6414,7 @@ checksum = "711b9620af191e0cdc7468a8d14e709c3dcdb115b36f838e601583af800a370a"
- 
- [[package]]
- name = "utils"
--version = "0.5.2"
-+version = "0.5.3"
- dependencies = [
-  "ahash 0.8.7",
-  "arc-swap",
-diff --git a/pkgs/servers/mail/stalwart/default.nix b/pkgs/servers/mail/stalwart/default.nix
-index 7c680a53e50f..0150434dcc1a 100644
---- a/pkgs/servers/mail/stalwart/default.nix
-+++ b/pkgs/servers/mail/stalwart/default.nix
-@@ -14,7 +14,7 @@
- }:
- 
- let
--  version = "0.5.2";
-+  version = "0.5.3";
- in
- rustPlatform.buildRustPackage {
-   pname = "stalwart-mail";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage {
-     owner = "stalwartlabs";
-     repo = "mail-server";
-     rev = "v${version}";
--    hash = "sha256-U53v123mLD9mGmsNKgHlad8+2vr9lzMXizT4KeOChJY=";
-+    hash = "sha256-Fbw2f/Q5ZLnQi8PuxbdIxDIyDayhAzvzdn3LMexnWgA=";
-     fetchSubmodules = true;
-   };
- 
+## Description of changes
+Fix build (https://hydra.nixos.org/build/249037437)
+
+Depends on  #288035
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288244
+base-commit: 4f78d8564d2104adb80ab1e0b24370aed54d8c9c

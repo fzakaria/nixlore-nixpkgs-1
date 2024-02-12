@@ -1,22 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: drop ensurePermissions option
-Date: Mon, 12 Feb 2024 20:10:01 +0000
-Message-ID: <287602.rc1486715875@nixpkgs.nixlore.dev>
-In-Reply-To: <287602.rc1485665738@nixpkgs.nixlore.dev>
-References: <287602@nixpkgs.nixlore.dev> <287602.rc1485665738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kerberos_server: use krb format generator, plus misc cleanup
+Date: Mon, 12 Feb 2024 20:10:13 +0000
+Message-ID: <287611.rc1486716047@nixpkgs.nixlore.dev>
+In-Reply-To: <287611.rc1486707159@nixpkgs.nixlore.dev>
+References: <287611@nixpkgs.nixlore.dev> <287611.rc1486707159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287602#discussion_r1486715875
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287611#discussion_r1486716047
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -161,33 +161,6 @@ in
->                '';
->              };
->  
-> -            ensurePermissions = mkOption {
+> diff --git a/nixos/modules/services/system/kerberos/heimdal.nix b/nixos/modules/services/system/kerberos/heimdal.nix
+> @@ -1,68 +1,87 @@
+> [...]
+> +  aclConfigs = lib.pipe cfg.settings.realms [
+> +    (mapAttrs (name: { acl, ... }: lib.concatMapStringsSep "\n" (
+> +      { principal, access, target, ... }:
+> +      "${principal}\t${lib.concatStringsSep "," (lib.toList access)}\t${target}"
+> +    ) acl))
+> +    (lib.mapAttrsToList (name: text:
+> +      {
+> +        dbname = "/var/heimdal/heimdal";
 
-@SuperSandro2000 do you know how to reasonably implement this for submodules? I'm not aware of any way sadly.
+Note to self that we should add a release note about this just in case

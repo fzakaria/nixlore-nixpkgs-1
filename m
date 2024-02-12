@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmtiles: 1.14.1 -> 1.17.0
-Date: Mon, 12 Feb 2024 09:44:41 +0000
-Message-ID: <288252.patch.d8b6ea056724@nixpkgs.nixlore.dev>
-In-Reply-To: <288252@nixpkgs.nixlore.dev>
-References: <288252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgbinder: 1.1.35 -> 1.1.36
+Date: Mon, 12 Feb 2024 09:44:46 +0000
+Message-ID: <288190.r1874843531@nixpkgs.nixlore.dev>
+In-Reply-To: <288190@nixpkgs.nixlore.dev>
+References: <288190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288252/commits/d8b6ea0567243fd5e41f28ab48f0c599e2e38f8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288190#pullrequestreview-1874843531
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pm/pmtiles/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pm/pmtiles/package.nix b/pkgs/by-name/pm/pmtiles/package.nix
-index 4e9cffd9173e..503b32dc22fa 100644
---- a/pkgs/by-name/pm/pmtiles/package.nix
-+++ b/pkgs/by-name/pm/pmtiles/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "pmtiles";
--  version = "1.14.1";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "protomaps";
-     repo = "go-pmtiles";
-     rev = "v${version}";
--    hash = "sha256-CnREcPXNehxOMZm/cuedkDeWtloc7TGWNmmoFZhSTZE=";
-+    hash = "sha256-BHzQMSIE94LW6SGcpaMdX/ztzVLlmWquwWMbruLAt00=";
-   };
- 
-   vendorHash = "sha256-tSQjCdgEXIGlSWcIB6lLQulAiEAebgW3pXL9Z2ujgIs=";
+Waydroid works without issue, LGTM.
+
+Reviewed-by: CajuM <CajuM@users.noreply.github.com>

@@ -1,27 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Mon, 12 Feb 2024 01:10:16 +0000
-Message-ID: <285660.rc1485704939@nixpkgs.nixlore.dev>
-In-Reply-To: <285660.rc1485597084@nixpkgs.nixlore.dev>
-References: <285660@nixpkgs.nixlore.dev> <285660.rc1485597084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifiscan: init at 1.5.2
+Date: Mon, 12 Feb 2024 13:13:26 +0000
+Message-ID: <285560.rc1486163731@nixpkgs.nixlore.dev>
+In-Reply-To: <285560.rc1475028489@nixpkgs.nixlore.dev>
+References: <285560@nixpkgs.nixlore.dev> <285560.rc1475028489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1485704939
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285560#discussion_r1486163731
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/xppen.nix b/nixos/modules/programs/xppen.nix
-> @@ -0,0 +1,44 @@
-> [...]
+> diff --git a/pkgs/by-name/hi/hifiscan/package.nix b/pkgs/by-name/hi/hifiscan/package.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, python3Packages
+> +, fetchPypi
+> +}:
+> +let
+> +  inherit (python3Packages) numpy sounddevice pyqt6 pyqt6-sip pyqtgraph;
 > +
-> +    environment.systemPackages = [
-> +      cfg.package
-> +    ];
-> +
-> +    services.udev.packages = [ cfg.package ];
-> +
-> +    systemd.services.xppen-create-config-dir = {
+> +  eventkit = let
 
-I'm just not familiar with systemd-tmpfiles that's why I'm asking:)
+Moved eventkit)

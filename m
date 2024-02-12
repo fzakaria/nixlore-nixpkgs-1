@@ -1,27 +1,21 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Mon, 12 Feb 2024 00:35:15 +0000
-Message-ID: <285660.rc1485699462@nixpkgs.nixlore.dev>
-In-Reply-To: <285660.rc1485597456@nixpkgs.nixlore.dev>
-References: <285660@nixpkgs.nixlore.dev> <285660.rc1485597456@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 00:45:48 +0000
+Message-ID: <285660.rc1485701077@nixpkgs.nixlore.dev>
+In-Reply-To: <285660.rc1485462055@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev> <285660.rc1485462055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1485699462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1485701077
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xp/xppen/package.nix b/pkgs/by-name/xp/xppen/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    rm -r $out/bin/doc
-> +    rm -r $out/bin/lib
-> +    rm -r $out/bin/platforms
-> +    runHook postInstall
-> +  '';
+> diff --git a/nixos/modules/programs/xppen.nix b/nixos/modules/programs/xppen.nix
+> @@ -0,0 +1,44 @@
+> +{ config, lib, pkgs, ... }:
 > +
-> +  postInstall = ''
-> +    sed -i 's#/usr/lib/pentablet#/var/lib/pentablet#g' $out/bin/PenTablet
+> +with lib; let
 
-I really did try substituteInPlace but I couldn't make two of them in a row work?? Any ideas why? I basically copied the substituteInPlace statement from the next line and it failed no matter what:/
+Great tip! I'll fix it soon

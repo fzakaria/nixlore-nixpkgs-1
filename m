@@ -1,15 +1,15 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: fix build on darwin
-Date: Mon, 12 Feb 2024 02:11:06 +0000
-Message-ID: <288082.c1937986190@nixpkgs.nixlore.dev>
-In-Reply-To: <288082@nixpkgs.nixlore.dev>
-References: <288082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.8.6 -> 5.8.8
+Date: Mon, 12 Feb 2024 02:19:09 +0000
+Message-ID: <288147.merged.1707704349@nixpkgs.nixlore.dev>
+In-Reply-To: <288147@nixpkgs.nixlore.dev>
+References: <288147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288082#issuecomment-1937986190
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288147
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed evaluations for me, thanks.
+Merged into master as 04612640cd89d6b5c6579f608fa3adaaba38b47b.

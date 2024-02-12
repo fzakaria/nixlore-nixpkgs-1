@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Mon, 12 Feb 2024 16:17:13 +0000
-Message-ID: <284507.rc1486430404@nixpkgs.nixlore.dev>
-In-Reply-To: <284507@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 16:17:43 +0000
+Message-ID: <284507.rc1486432496@nixpkgs.nixlore.dev>
+In-Reply-To: <284507.rc1486430404@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev> <284507.rc1486430404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1486430404
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1486432496
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            rm $RUNTIME_DIRECTORY/nvidia-container-toolkit.json
 > +          ''; in (lib.getExe script);
 
-Oh... is this necessary because of `RemainAfterExit`?
+Yes, exactly.

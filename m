@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-pytz: 2023.3.1.1 -> 2023.4.0.20240130
-Date: Sun, 11 Feb 2024 19:08:28 +0000
-Message-ID: <285075.merged.1707678508@nixpkgs.nixlore.dev>
-In-Reply-To: <285075@nixpkgs.nixlore.dev>
-References: <285075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] add pkgConfigModules metadata to some dependencies of gtk
+Date: Mon, 12 Feb 2024 20:37:59 +0000
+Message-ID: <285125.c1939533392@nixpkgs.nixlore.dev>
+In-Reply-To: <285125@nixpkgs.nixlore.dev>
+References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285075
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125#issuecomment-1939533392
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eca59022fd73ccdf9d98989f4d856625ccf12b3.
+Thanks both of you. I agree with @rvl's suggestions and PR and against this PR.

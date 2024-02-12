@@ -1,135 +1,51 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/nextcloud: Add test for object store
-Date: Mon, 12 Feb 2024 15:55:25 +0000
-Message-ID: <288323.patch.99702c819a03@nixpkgs.nixlore.dev>
-In-Reply-To: <288323@nixpkgs.nixlore.dev>
-References: <288323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.homeassistant-bring-api: init at 0.1.0
+Date: Mon, 12 Feb 2024 15:59:59 +0000
+Message-ID: <288324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288323/commits/99702c819a03f1e2981540e8e1d5a7d8db392efb
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nextcloud/default.nix          |  4 +
- nixos/tests/nextcloud/with-objectstore.nix | 94 ++++++++++++++++++++++
- 2 files changed, 98 insertions(+)
- create mode 100644 nixos/tests/nextcloud/with-objectstore.nix
+## Description of changes
 
-diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
-index 84ac37153727..13a81d91da11 100644
---- a/nixos/tests/nextcloud/default.nix
-+++ b/nixos/tests/nextcloud/default.nix
-@@ -20,6 +20,10 @@ foldl
-       inherit system pkgs;
-       nextcloudVersion = ver;
-     };
-+    "with-objectstore${toString ver}" = import ./with-objectstore.nix {
-+      inherit system pkgs;
-+      nextcloudVersion = ver;
-+    };
-   })
- { }
-   [ 26 27 28 ]
-diff --git a/nixos/tests/nextcloud/with-objectstore.nix b/nixos/tests/nextcloud/with-objectstore.nix
-new file mode 100644
-index 000000000000..6fec63b4aee2
---- /dev/null
-+++ b/nixos/tests/nextcloud/with-objectstore.nix
-@@ -0,0 +1,94 @@
-+args@{ pkgs, nextcloudVersion ? 28, ... }:
-+
-+(import ../make-test-python.nix ({ pkgs, ...}: let
-+  adminpass = "hunter2";
-+  adminuser = "root";
-+
-+  accessKey = "nextcloud";
-+  secretKey = "test12345";
-+
-+  rootCredentialsFile = pkgs.writeText "minio-credentials-full" ''
-+    MINIO_ROOT_USER=${accessKey}
-+    MINIO_ROOT_PASSWORD=${secretKey}
-+  '';
-+
-+in {
-+  name = "nextcloud-with-objectstore";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ onny ];
-+  };
-+
-+  nodes = {
-+    # The only thing the client needs to do is download a file.
-+    client = { ... }: {};
-+
-+    nextcloud = { config, pkgs, ... }: {
-+      networking.firewall.allowedTCPPorts = [ 9000 ];
-+
-+      services.nextcloud = {
-+        enable = true;
-+        hostName = "nextcloud";
-+        package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
-+        database.createLocally = true;
-+        # Don't try this at home!
-+        config.adminpassFile = "${pkgs.writeText "adminpass" adminpass}";
-+        config.objectstore.s3 = {
-+          enable = true;
-+          bucket = "nextcloud";
-+          autocreate = true;
-+          key = "nextcloud";
-+          secretFile = "${pkgs.writeText "secretKey" secretKey}";
-+          hostname = "nextcloud";
-+          useSsl = false;
-+          port = 9000;
-+          usePathStyle = true;
-+          region = "us-east-1";
-+        };
-+      };
-+
-+      services.minio = {
-+        enable = true;
-+        listenAddress = "0.0.0.0:9000";
-+        consoleAddress = "0.0.0.0:9001";
-+        inherit rootCredentialsFile;
-+      };
-+
-+    };
-+  };
-+
-+  testScript = let
-+    withRcloneEnv = pkgs.writeScript "with-rclone-env" ''
-+      #!${pkgs.runtimeShell}
-+      export RCLONE_CONFIG_NEXTCLOUD_TYPE=webdav
-+      export RCLONE_CONFIG_NEXTCLOUD_URL="http://nextcloud/remote.php/dav/files/${adminuser}"
-+      export RCLONE_CONFIG_NEXTCLOUD_VENDOR="nextcloud"
-+      export RCLONE_CONFIG_NEXTCLOUD_USER="${adminuser}"
-+      export RCLONE_CONFIG_NEXTCLOUD_PASS="$(${pkgs.rclone}/bin/rclone obscure ${adminpass})"
-+    '';
-+    copySharedFile = pkgs.writeScript "copy-shared-file" ''
-+      #!${pkgs.runtimeShell}
-+      echo 'hello world' | ${pkgs.rclone}/bin/rclone rcat nextcloud:test-shared-file
-+    '';
-+
-+    diffSharedFile = pkgs.writeScript "diff-shared-file" ''
-+      #!${pkgs.runtimeShell}
-+      export AWS_ACCESS_KEY_ID=${accessKey}
-+      export AWS_SECRET_ACCESS_KEY=${secretKey}
-+      ${pkgs.awscli2}/bin/aws s3 cp s3://nextcloud /tmp/. --recursive --endpoint-url http://nextcloud:9000 --region us-east-1
-+      grep -r "hello world" /tmp
-+    '';
-+  in ''
-+    start_all()
-+    nextcloud.wait_for_unit("multi-user.target")
-+    nextcloud.wait_for_unit("minio.service")
-+    nextcloud.wait_for_open_port(9000)
-+    nextcloud.succeed("curl -sSf http://nextcloud/login")
-+    nextcloud.succeed(
-+        "${withRcloneEnv} ${copySharedFile}"
-+    )
-+    client.wait_for_unit("multi-user.target")
-+    client.wait_until_succeeds(
-+        "${diffSharedFile}"
-+    )
-+  '';
-+})) args
+Module to access the Bring! shopping lists API with Home Assistant
+
+https://github.com/miaucl/homeassistant-bring-api
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288324
+base-commit: 29f575d7e680cae88c1863fb0a029accd0a1a01d

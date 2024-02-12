@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Mon, 12 Feb 2024 20:41:27 +0000
-Message-ID: <284507.rc1486748382@nixpkgs.nixlore.dev>
-In-Reply-To: <284507.rc1485696190@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev> <284507.rc1485696190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rwpspread: init at 0.1.8
+Date: Mon, 12 Feb 2024 20:53:35 +0000
+Message-ID: <284144.merged.1707771215@nixpkgs.nixlore.dev>
+In-Reply-To: <284144@nixpkgs.nixlore.dev>
+References: <284144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1486748382
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-
-The question isn't about new attributes (we don't have to introduce those), it's about why extend meaning of the existing ones
+Merged into master as b05b56d24858cfbc2064bda18d00a242bed5ddfb.

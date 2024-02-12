@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-releaser: 0.1.1 -> 0.1.2
-Date: Mon, 12 Feb 2024 13:36:06 +0000
-Message-ID: <277485.c1938693643@nixpkgs.nixlore.dev>
-In-Reply-To: <277485@nixpkgs.nixlore.dev>
-References: <277485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: don't export `multiPaths` attribute
+Date: Mon, 12 Feb 2024 23:04:28 +0000
+Message-ID: <277494.c1939754879@nixpkgs.nixlore.dev>
+In-Reply-To: <277494@nixpkgs.nixlore.dev>
+References: <277494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277485#issuecomment-1938693643
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277494#issuecomment-1939754879
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-277485-to-release-23.11 origin/release-23.11
-cd .worktree/backport-277485-to-release-23.11
-git switch --create backport-277485-to-release-23.11
-git cherry-pick -x 5c4673f7624c1f64c4531bdbdf2bfdb46903f994
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3430

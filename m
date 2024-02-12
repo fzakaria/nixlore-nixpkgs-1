@@ -1,20 +1,18 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: fix build on darwin
-Date: Mon, 12 Feb 2024 16:58:49 +0000
-Message-ID: <288082.c1939148069@nixpkgs.nixlore.dev>
-In-Reply-To: <288082@nixpkgs.nixlore.dev>
-References: <288082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: fix darwin builds
+Date: Mon, 12 Feb 2024 17:00:24 +0000
+Message-ID: <288313.c1939150840@nixpkgs.nixlore.dev>
+In-Reply-To: <288313@nixpkgs.nixlore.dev>
+References: <288313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288082#issuecomment-1939148069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288313#issuecomment-1939150840
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Considering MacOS isn't really XDG complaint, I believe it is not a good idea to add it in supported platforms even though the derivation builds.
-
-I won't swear it's the RightThing™️, but I confirmed the primary utility does sane things on macOS:
+I noted this elsewhere, but for posterity here's a comparison of output from the primary command on macOS
 ```console
 $ result/bin/xdg-user-dir PUBLICSHARE
 /Users/abathur/Public
@@ -38,7 +36,7 @@ $ result/bin/xdg-user-dir NOPE
 /Users/abathur
 ``` 
 
-Compare to NixOS:
+and NixOS:
 ```console
 $ xdg-user-dir DOWNLOAD
 /home/abathur/Downloads

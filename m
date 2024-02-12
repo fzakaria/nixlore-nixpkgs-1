@@ -1,31 +1,31 @@
-From: "James Landrein" <github@j4m3s.eu>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castnow: make meta.hostname a proper URL
-Date: Mon, 12 Feb 2024 23:20:55 +0000
-Message-ID: <288411.patch.31d0fedb4066@nixpkgs.nixlore.dev>
-In-Reply-To: <288411@nixpkgs.nixlore.dev>
-References: <288411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.3.0.post -> 1.3.1
+Date: Mon, 12 Feb 2024 23:23:10 +0000
+Message-ID: <288409.c1939773201@nixpkgs.nixlore.dev>
+In-Reply-To: <288409@nixpkgs.nixlore.dev>
+References: <288409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288411/commits/31d0fedb40663160fc47ce7a54adee59e2966e50
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288409#issuecomment-1939773201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/castnow/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 288409` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/castnow/default.nix b/pkgs/tools/networking/castnow/default.nix
-index 43a15a2c1c10..93f14b22888c 100644
---- a/pkgs/tools/networking/castnow/default.nix
-+++ b/pkgs/tools/networking/castnow/default.nix
-@@ -20,7 +20,7 @@ buildNpmPackage rec {
- 
-   meta = {
-     description = "Command-line Chromecast player";
--    homepage = "commandline chromecast player";
-+    homepage = "https://github.com/${src.owner}/${src.repo}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ];
-   };
+  6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  4 packages built:
+
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist

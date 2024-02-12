@@ -1,47 +1,56 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nix-julia" <nix-julia@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-pdf-outline: init at 0.1.4
-Date: Mon, 12 Feb 2024 14:49:33 +0000
-Message-ID: <288305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-pdf-outline: init at 0.1.4
+Date: Mon, 12 Feb 2024 14:49:34 +0000
+Message-ID: <288305.patch.b17969fe5a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <288305@nixpkgs.nixlore.dev>
+References: <288305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288305/commits/b17969fe5a4bb1974b5ea643722d0faa49fc1863
 X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/md/mdbook-pdf-outline/package.nix | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdbook-pdf-outline/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288305
-base-commit: 1ffb40b297e939ac640054712815c781510bf2b3
+diff --git a/pkgs/by-name/md/mdbook-pdf-outline/package.nix b/pkgs/by-name/md/mdbook-pdf-outline/package.nix
+new file mode 100644
+index 000000000000..fb46d6954aca
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-pdf-outline/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, python3Packages
++, fetchPypi
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "mdbook-pdf-outline";
++  version = "0.1.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-STi+54iT+5+Xi0IzGXv2dxVS91+T6fjg3xmbJjekpPE=";
++  };
++
++  nativeBuildInputs = [
++    python3Packages.setuptools
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.lxml
++    python3Packages.pypdf
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/HollowMan6/mdbook-pdf";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ nix-julia ];
++
++  };
++}

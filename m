@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.starlette-wtf: fix build
-Date: Mon, 12 Feb 2024 09:50:56 +0000
-Message-ID: <288035.merged.1707731456@nixpkgs.nixlore.dev>
-In-Reply-To: <288035@nixpkgs.nixlore.dev>
-References: <288035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abracadabra: 2.3.5 -> 2.4.0
+Date: Mon, 12 Feb 2024 09:51:34 +0000
+Message-ID: <287666.merged.1707731494@nixpkgs.nixlore.dev>
+In-Reply-To: <287666@nixpkgs.nixlore.dev>
+References: <287666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288035
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287666
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0c0a03fb12f7aea66b53ad5fca79d2a7a88a9d7.
+Merged into master as b2a95f20e5fe7feaad054e42c9c8aff1bbc2c23a.

@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ext3grep: init at 0.10.2
-Date: Mon, 12 Feb 2024 10:15:04 +0000
-Message-ID: <288134.rc1485974587@nixpkgs.nixlore.dev>
-In-Reply-To: <288134.rc1485954956@nixpkgs.nixlore.dev>
-References: <288134@nixpkgs.nixlore.dev> <288134.rc1485954956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: use version from derivation if missing
+Date: Mon, 12 Feb 2024 10:15:49 +0000
+Message-ID: <288251.c1938385842@nixpkgs.nixlore.dev>
+In-Reply-To: <288251@nixpkgs.nixlore.dev>
+References: <288251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134#discussion_r1485974587
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288251#issuecomment-1938385842
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A tool to investigate an ext3 file system for deleted content and possibly recover it";
-> +    mainProgram = "ext3grep";
-> +    homepage = "https://code.google.com/archive/p/ext3grep/";
-> +    maintainers = with maintainers; [ d3vil0p3r ];
-> +    platforms = platforms.unix;
-
-you can apply the patches and see if the CI succeeds or fails.
+I've been using this for a while and it has 0 impact so let's merge

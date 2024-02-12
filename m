@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] ipmicfg: update src url
-Date: Mon, 12 Feb 2024 15:03:25 +0000
-Message-ID: <288239.merged.1707750205@nixpkgs.nixlore.dev>
-In-Reply-To: <288239@nixpkgs.nixlore.dev>
-References: <288239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xknxproject: 3.5.0 -> 3.6.0
+Date: Mon, 12 Feb 2024 15:04:33 +0000
+Message-ID: <288232.merged.1707750273@nixpkgs.nixlore.dev>
+In-Reply-To: <288232@nixpkgs.nixlore.dev>
+References: <288232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288232
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 3030500a7c94ad9a7bcdc48316769d6b7eaea3d1.
+Merged into master as bf2ddcb9e92ca9f57d303b7acd83ae9215d8bb0a.

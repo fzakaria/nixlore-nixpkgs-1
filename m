@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.httpx: 0.25.2 -> 0.26.0
-Date: Sun, 11 Feb 2024 23:53:27 +0000
-Message-ID: <285940.c1937917930@nixpkgs.nixlore.dev>
-In-Reply-To: <285940@nixpkgs.nixlore.dev>
-References: <285940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Mon, 12 Feb 2024 00:32:22 +0000
+Message-ID: <285660.rc1485699030@nixpkgs.nixlore.dev>
+In-Reply-To: <285660.rc1485597084@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev> <285660.rc1485597084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285940#issuecomment-1937917930
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1485699030
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should have also updated the closely related httpx packages which is now done in #288046
+> diff --git a/nixos/modules/programs/xppen.nix b/nixos/modules/programs/xppen.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +    environment.systemPackages = [
+> +      cfg.package
+> +    ];
+> +
+> +    services.udev.packages = [ cfg.package ];
+> +
+> +    systemd.services.xppen-create-config-dir = {
+
+Unfortunately I don't think it can, those files are installed in /var because it's kind of a hack and are not temporary, those are user configuration files:///

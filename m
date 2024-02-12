@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yavko" <yavko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.{httpx-auth, httpx-socks}: update
-Date: Sun, 11 Feb 2024 23:56:15 +0000
-Message-ID: <288046.merged.1707695775@nixpkgs.nixlore.dev>
-In-Reply-To: <288046@nixpkgs.nixlore.dev>
-References: <288046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: 0.14.0 -> 0.14.1
+Date: Mon, 12 Feb 2024 00:13:53 +0000
+Message-ID: <287982.r1874467185@nixpkgs.nixlore.dev>
+In-Reply-To: <287982@nixpkgs.nixlore.dev>
+References: <287982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288046
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287982#pullrequestreview-1874467185
+X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9969aa079ad4e0518b83a248486411e4c76c061e.
+Approved.
+
+Reviewed-by: yavko <yavko@users.noreply.github.com>

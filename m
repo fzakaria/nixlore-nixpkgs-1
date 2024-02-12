@@ -1,20 +1,21 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.3.9 -> 1.3.10
-Date: Mon, 12 Feb 2024 18:19:17 +0000
-Message-ID: <287963.r1875898946@nixpkgs.nixlore.dev>
-In-Reply-To: <287963@nixpkgs.nixlore.dev>
-References: <287963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
+Date: Mon, 12 Feb 2024 18:36:47 +0000
+Message-ID: <287908.c1939315728@nixpkgs.nixlore.dev>
+In-Reply-To: <287908@nixpkgs.nixlore.dev>
+References: <287908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287963#pullrequestreview-1875898946
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-1939315728
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried running this package locally but the wrapper script doesn't appear to be installed correctly:
 
-Works for me.
-This release fixes setting power limits on Linux 6.7+ and it indeed works =)
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+```
+$ nix shell github:aikooo7/nixpkgs/add-sillytavern#sillytavern
+$ sillytavern
+sillytavern: command not found
+```

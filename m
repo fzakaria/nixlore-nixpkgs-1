@@ -1,31 +1,20 @@
-From: "storvik" <petterstorvik@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add missing = in hash
-Date: Mon, 12 Feb 2024 09:20:20 +0000
-Message-ID: <288247.patch.bf7512c83e35@nixpkgs.nixlore.dev>
-In-Reply-To: <288247@nixpkgs.nixlore.dev>
-References: <288247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] wifite2: 2.6.0 -> 2.7.0
+Date: Mon, 12 Feb 2024 09:21:43 +0000
+Message-ID: <288248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288247/commits/bf7512c83e35badf9c362b256007de9444ae60e5
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288248
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #287862.
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index 8cdc745da171..b30c7894308e 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -8,7 +8,7 @@ buildGoModule rec {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    hash = "sha256-6mwdDi9ltEKpDNa+GPEHiJdQO8csUg6MnuyiKQ02B80";
-+    hash = "sha256-6mwdDi9ltEKpDNa+GPEHiJdQO8csUg6MnuyiKQ02B80=";
-   };
- 
-   vendorHash = "sha256-Y+y3X0pGFYeAMpvRWFgzcWRpHQL+X9J3/ehiO2N2P2o=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288248
+base-commit: 7612e0f257237b4d6d29037e4b4ca318e154beec

@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsecret: 0.21.2 -> 0.21.3
-Date: Mon, 12 Feb 2024 05:04:38 +0000
-Message-ID: <288055.merged.1707714278@nixpkgs.nixlore.dev>
-In-Reply-To: <288055@nixpkgs.nixlore.dev>
-References: <288055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: fix build via a patch for newer cryptography
+Date: Mon, 12 Feb 2024 05:49:27 +0000
+Message-ID: <287804.rc1485768137@nixpkgs.nixlore.dev>
+In-Reply-To: <287804.rc1485640052@nixpkgs.nixlore.dev>
+References: <287804@nixpkgs.nixlore.dev> <287804.rc1485640052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288055
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287804#discussion_r1485768137
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 52a38bcf050abbb85bec35c24b86421e14f4c05f.
+> diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+> @@ -55,6 +55,15 @@ buildPythonPackage rec {
+> [...]
+>  
+> +    # Inheritance in newer cryptography is not possible anymore
+> +    # for `RSAPrivateNumbers` because of a Rust implementation.
+> +    # https://github.com/tpm2-software/tpm2-pytss/pull/562
+> +    (fetchpatch {
+> +      name = "fix-newer-cryptography-42-0-1-support.patch";
+> +      url = "https://github.com/tpm2-software/tpm2-pytss/commit/0fbb9d099370c0a7031dd13990986538f586836a.patch";
+> +      sha256 = "sha256-xnQIr4/iJra0+rn5estVqSvG8pXcuwWykmmayBpCzgw=";
+
+taken care of in https://github.com/NixOS/nixpkgs/pull/288186

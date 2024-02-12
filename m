@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredwg: 0.12.5.6313 -> 0.13.3
-Date: Mon, 12 Feb 2024 01:05:18 +0000
-Message-ID: <288144.c1937949357@nixpkgs.nixlore.dev>
-In-Reply-To: <288144@nixpkgs.nixlore.dev>
-References: <288144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check-by-name: Update pinned tooling
+Date: Mon, 12 Feb 2024 01:25:08 +0000
+Message-ID: <288173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288144#issuecomment-1937949357
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288173
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seem to be a lot of test failures on Linux, marked as draft now.
+## Description of changes
+
+Includes https://github.com/NixOS/nixpkgs/pull/287083
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288173
+base-commit: 7f0709f235f882768d8adc4a6dfe3468b29ee80b

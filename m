@@ -1,49 +1,77 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux-rt_6_1: 6.1.75-rt23 -> 6.1.77-rt24
+Subject: [PATCH 1/1] pstack: init at 2.4.6
 Date: Mon, 12 Feb 2024 10:31:39 +0000
-Message-ID: <288263.patch.855961848da4@nixpkgs.nixlore.dev>
-In-Reply-To: <288263@nixpkgs.nixlore.dev>
-References: <288263@nixpkgs.nixlore.dev>
+Message-ID: <288264.patch.0159920e4b98@nixpkgs.nixlore.dev>
+In-Reply-To: <288264@nixpkgs.nixlore.dev>
+References: <288264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288263/commits/855961848da4d0d10467a9834b4a3bd33023d8ac
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288264/commits/0159920e4b982d8d9548ec0a5c1f772685f12fb0
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d6cf38fb00077c1375db02a03cd199087696d63)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/pstack/default.nix | 38 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/tools/pstack/default.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-index bf8148c35c11..50d2115d9e1f 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
+diff --git a/pkgs/development/tools/pstack/default.nix b/pkgs/development/tools/pstack/default.nix
+new file mode 100644
+index 000000000000..1d986f3248b3
+--- /dev/null
++++ b/pkgs/development/tools/pstack/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, zlib
++, xz
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pstack";
++  version = "2.4.6";
++
++  src = fetchFromGitHub {
++    owner = "peadar";
++    repo = "pstack";
++    rev = "v${version}";
++    hash = "sha256-eM8zmUUijbhrXt7IhwT+IxNSkfpAUfafS9eFKKvUIYQ=";
++  };
++
++  buildInputs = [
++    zlib
++    xz
++  ];
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = with lib; {
++    description = "Print stack traces from running processes, or core files.";
++    homepage = "https://github.com/peadar/pstack";
++    changelog = "https://github.com/peadar/pstack/releases/tag/${version}";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ mbalatsko ];
++    mainProgram = "pstack";
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0905cbad2961..49bda01aab5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12349,6 +12349,8 @@ with pkgs;
  
- let
--  version = "6.1.75-rt23"; # updated by ./update-rt.sh
-+  version = "6.1.77-rt24"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
+   pulumictl = callPackage ../development/tools/pulumictl { };
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "0mis14ll6xmhw71vfpw1aahi5z207qysha7x316fq4qc6c899lbc";
-+    sha256 = "07grng6rrgpy6c3465hwqhn3gcdam1c8rwya30vgpk8nfxbfqm1v";
-   };
++  pstack = callPackage ../development/tools/pstack { };
++
+   pure-prompt = callPackage ../shells/zsh/pure-prompt { };
  
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0y88g4acq9vcxb169zficcih1dgq7ssl6v3f9740jr6r4l9ycv1x";
-+      sha256 = "194fdr89020igfdcfwdrfrl3rn51aannadr5x4yhd7p4cma0iq0a";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+   pv = callPackage ../tools/misc/pv { };

@@ -1,21 +1,19 @@
-From: "bbalp" <bbalp@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] glibc: 2.38-27 -> 2.38-44
-Date: Mon, 12 Feb 2024 15:48:35 +0000
-Message-ID: <285329.c1938940740@nixpkgs.nixlore.dev>
-In-Reply-To: <285329@nixpkgs.nixlore.dev>
-References: <285329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardopc: init at 2021-08-28
+Date: Mon, 12 Feb 2024 17:29:48 +0000
+Message-ID: <285376.c1939202910@nixpkgs.nixlore.dev>
+In-Reply-To: <285376@nixpkgs.nixlore.dev>
+References: <285376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285329#issuecomment-1938940740
-X-GitHub-Login: bbalp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285376#issuecomment-1939202910
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bbalp This PR addresses more than just the qsort vuln (note the change to the master patch).
+Result of `nixpkgs-review pr 285376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, I see it now, that's what confused me. I was focused on the text diffs, and didn't see the archive. Sorry for that.
+  1 package built:
 
-Regarding qsort, yes I agree it's rather an edge case, I had read the paragraph you cite.
-
-@shlevy Thank you for your answers, work and advice!
+- ardopc

@@ -1,270 +1,49 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localai: init at 2.8.0
-Date: Mon, 12 Feb 2024 11:19:42 +0000
-Message-ID: <288269.patch.8b0990fb5860@nixpkgs.nixlore.dev>
-In-Reply-To: <288269@nixpkgs.nixlore.dev>
-References: <288269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] envio: init at 0.5.0
+Date: Mon, 12 Feb 2024 11:22:57 +0000
+Message-ID: <288270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288269/commits/8b0990fb586099893bbad221bd7a0d923debc52e
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288270
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/localai/package.nix | 245 ++++++++++++++++++++++++++++
- 1 file changed, 245 insertions(+)
- create mode 100644 pkgs/by-name/lo/localai/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/lo/localai/package.nix b/pkgs/by-name/lo/localai/package.nix
-new file mode 100644
-index 000000000000..e19988debc71
---- /dev/null
-+++ b/pkgs/by-name/lo/localai/package.nix
-@@ -0,0 +1,245 @@
-+{
-+  # tinydream need to have at least gcc13
-+  gcc13Stdenv
-+, lib
-+, fetchpatch
-+, fetchFromGitHub
-+, ncurses
-+, abseil-cpp
-+, protobuf
-+, grpc
-+, openssl
-+, openblas
-+  # needed for audio-to-text
-+, ffmpeg
-+, opencv
-+, ncnn
-+, sonic
-+, spdlog
-+, fmt
-+, onnxruntime
-+, cmake
-+, buildGoModule
-+, pkg-config
-+, cudaPackages
-+, makeWrapper
-+, runCommand
-+, buildType ? ""
-+  # TODO: provide the right version of ncnn
-+, enableStablediffusion ? false
-+  # TODO: provide onnxruntime in the right way
-+, enableTts ? false
-+, enableTinydream ? false
-+}:
-+let
-+
-+  go-llama = fetchFromGitHub {
-+    owner = "go-skynet";
-+    repo = "go-llama.cpp";
-+    rev = "aeba71ee842819da681ea537e78846dc75949ac0";
-+    hash = "sha256-ELoaJg7wOHloQws+do6TZUo7zOxUP0E85v80BlpUOJA=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-llama-ggml = fetchFromGitHub {
-+    owner = "go-skynet";
-+    repo = "go-llama.cpp";
-+    rev = "50cee7712066d9e38306eccadcfbb44ea87df4b7";
-+    hash = "sha256-5qwUSg56fyHk5x8NgwLrgl+9Ibl2GTBP1Aq5sAvTs+s=";
-+    fetchSubmodules = true;
-+  };
-+
-+  llama_cpp = fetchFromGitHub {
-+    owner = "ggerganov";
-+    repo = "llama.cpp";
-+    rev = "4b7b38bef5addbd31f453871d79647fbae6bec8a";
-+    hash = "sha256-HkfvhgJ9nPIoNF1LHrEr/ICUNvGCm7lzZpqs7pQY/cY=";
-+    fetchSubmodules = true;
-+  };
-+
-+  llama_cpp' = runCommand "llama_cpp_src" { } ''
-+    cp -r --no-preserve=mode,ownership ${llama_cpp} $out
-+    sed -i $out/CMakeLists.txt \
-+      -e 's;pkg_check_modules(DepBLAS REQUIRED openblas);pkg_check_modules(DepBLAS REQUIRED openblas64);'
-+  '';
-+
-+  gpt4all = fetchFromGitHub {
-+    owner = "nomic-ai";
-+    repo = "gpt4all";
-+    rev = "27a8b020c36b0df8f8b82a252d261cda47cf44b8";
-+    hash = "sha256-djq1eK6ncvhkO3MNDgasDBUY/7WWcmZt/GJsHAulLdI=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-piper = fetchFromGitHub {
-+    owner = "mudler";
-+    repo = "go-piper";
-+    rev = "d6b6275ba037dabdba4a8b65dfdf6b2a73a67f07";
-+    hash = "sha256-p589giBsEPsoR+RQU7qfGfpfqpTdBI51lvnLs4DmE0Y=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-rwkv = fetchFromGitHub {
-+    owner = "donomii";
-+    repo = "go-rwkv.cpp";
-+    rev = "633c5a3485c403cb2520693dc0991a25dace9f0f";
-+    hash = "sha256-BECmBLbtAh5pdZZz0NBLbt+BX2TaC2NjHYwSEEAFPlI=";
-+    fetchSubmodules = true;
-+  };
-+
-+  whisper = fetchFromGitHub {
-+    owner = "ggerganov";
-+    repo = "whisper.cpp";
-+    rev = "9286d3f584240ba58bd44a1bd1e85141579c78d4";
-+    hash = "sha256-hLPtfJVYiopnSdDqu9n/k9Avb4ibgbjmrVr81BTWW/w=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-bert = fetchFromGitHub {
-+    owner = "go-skynet";
-+    repo = "go-bert.cpp";
-+    rev = "6abe312cded14042f6b7c3cd8edf082713334a4d";
-+    hash = "sha256-lh9cvXc032Eq31kysxFOkRd0zPjsCznRl0tzg9P2ygo=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-stable-diffusion = fetchFromGitHub {
-+    owner = "mudler";
-+    repo = "go-stable-diffusion";
-+    rev = "d5d2be8e7e395c2d73ceef61e6fe8d240f2cd831";
-+    hash = "sha256-MbVYeWQF/aJNsg2NpTMVx5tD31BK5pQ8Zg92uoWRkcU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-tiny-dream = fetchFromGitHub {
-+    owner = "M0Rf30";
-+    repo = "go-tiny-dream";
-+    rev = "772a9c0d9aaf768290e63cca3c904fe69faf677a";
-+    hash = "sha256-r+wzFIjaI6cxAm/eXN3q8LRZZz+lE5EA4lCTk5+ZnIY=";
-+    fetchSubmodules = true;
-+  };
-+
-+  go-tiny-dream' = runCommand "go_tiny_dream_src" { } ''
-+    cp -r --no-preserve=mode,ownership ${go-tiny-dream} $out
-+    sed -i $out/Makefile \
-+      -e 's;lib/libncnn;lib64/libncnn;g'
-+  '';
-+
-+  GO_TAGS = lib.optional enableTinydream "tinydream"
-+    ++ lib.optional enableTts "tts"
-+    ++ lib.optional enableStablediffusion "stablediffusion";
-+in
-+(buildGoModule.override { stdenv = gcc13Stdenv; }) rec {
-+  pname = "localai";
-+  version = "2.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "go-skynet";
-+    repo = "LocalAI";
-+    rev = "v${version}";
-+    hash = "sha256-JwJX/zpZUKC7arntGe/quN8YPSH2C4UL9KM7YhOFTGA=";
-+  };
-+
-+  patches = lib.optional (version == "2.8.0")
-+    (fetchpatch {
-+      name = "fix-drop-unused-code";
-+      url = "https://github.com/mudler/LocalAI/pull/1697/commits/a4d4c26ee821482cac89fefa511808e987434654.patch";
-+      hash = "sha256-37qURvdTI6lFkAepf7qsxhOVa1CXxIGSieorHxLSgRE=";
-+    });
-+
-+  vendorHash = "sha256-XmouAnK+N41SgdUdY1RUHrG5DKLlAZNpimQCvL50zKA=";
-+
-+  # Workaround for
-+  # `cc1plus: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]`
-+  # when building jtreg
-+  env.NIX_CFLAGS_COMPILE = "-Wformat"
-+    + lib.optionalString enableStablediffusion " -isystem ${opencv}/include/opencv4";
-+
-+  postPatch =
-+    let
-+      cp = "cp -r --no-preserve=mode,ownership";
-+    in
-+    ''
-+      sed -i Makefile \
-+        -e 's;git clone.*go-llama$;${cp} ${go-llama} sources/go-llama;' \
-+        -e 's;git clone.*go-llama-ggml$;${cp} ${go-llama-ggml} sources/go-llama-ggml;' \
-+        -e 's;git clone.*gpt4all$;${cp} ${gpt4all} sources/gpt4all;' \
-+        -e 's;git clone.*go-piper$;${cp} ${go-piper} sources/go-piper;' \
-+        -e 's;git clone.*go-rwkv$;${cp} ${go-rwkv} sources/go-rwkv;' \
-+        -e 's;git clone.*whisper\.cpp$;${cp} ${whisper} sources/whisper\.cpp;' \
-+        -e 's;git clone.*go-bert$;${cp} ${go-bert} sources/go-bert;' \
-+        -e 's;git clone.*diffusion$;${cp} ${go-stable-diffusion} sources/go-stable-diffusion;' \
-+        -e 's;git clone.*go-tiny-dream$;${cp} ${go-tiny-dream'} sources/go-tiny-dream;' \
-+        -e 's, && git checkout.*,,g' \
-+        -e '/mod download/ d' \
-+
-+      sed -i backend/cpp/llama/Makefile \
-+        -e 's;git clone.*llama\.cpp$;${cp} ${llama_cpp'} llama\.cpp;' \
-+        -e 's, && git checkout.*,,g' \
-+
-+    ''
-+  ;
-+
-+  modBuildPhase = ''
-+    mkdir sources
-+    make prepare-sources
-+    go mod tidy -v
-+  '';
-+
-+  proxyVendor = true;
-+
-+  buildPhase = ''
-+    mkdir sources
-+    make \
-+      VERSION=v${version} \
-+      BUILD_TYPE=${buildType} \
-+      GO_TAGS="${builtins.concatStringsSep " " GO_TAGS}" \
-+      build
-+  '';
-+
-+  installPhase = ''
-+    install -Dt $out/bin ${pname}
-+  '';
-+
-+  buildInputs = [
-+    abseil-cpp
-+    protobuf
-+    grpc
-+    openssl
-+  ]
-+  ++ lib.optionals enableStablediffusion [ opencv ncnn ]
-+  ++ lib.optionals enableTts [ sonic spdlog fmt onnxruntime ]
-+  ++ lib.optional (buildType == "cublas") cudaPackages.cudatoolkit
-+  ++ lib.optional (buildType == "openblas") openblas.dev
-+  ;
-+
-+  # patching rpath with patchelf doens't work. The execuable
-+  # raises an segmentation fault
-+  postFixup = ''
-+    wrapProgram $out/bin/${pname} \
-+  '' + lib.optionalString (buildType == "cublas") ''
-+    --prefix LD_LIBRARY_PATH : "${cudaPackages.libcublas}/lib:${cudaPackages.cuda_cudart}/lib:/run/opengl-driver/lib" \
-+  '' + lib.optionalString (buildType == "openblas") ''
-+    --prefix LD_LIBRARY_PATH : "${openblas}/lib" \
-+  '' + ''
-+    --prefix PATH : "${ffmpeg}/bin"
-+  '';
-+
-+  nativeBuildInputs = [
-+    ncurses
-+    cmake
-+    makeWrapper
-+  ]
-+  ++ lib.optional (buildType == "openblas") pkg-config
-+  ++ lib.optional (buildType == "cublas") cudaPackages.cuda_nvcc
-+  ;
-+
-+  meta = with lib; {
-+    description = "OpenAI alternative to run local LLMs, image and audio generation";
-+    homepage = "https://localai.io";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ onny ck3d ];
-+    platforms = platforms.linux;
-+  };
-+}
-+
+Add [envio](https://envio-cli.github.io/) _"a modern and secure CLI tool for managing environment variables."_
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288270
+base-commit: 56d0624e895363dcbd509cc927f20b2acda4866e

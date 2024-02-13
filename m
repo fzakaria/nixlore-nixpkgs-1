@@ -1,15 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restinio: 0.6.19 -> 0.7.1, refactor, adopt
-Date: Tue, 13 Feb 2024 21:41:24 +0000
-Message-ID: <285231.merged.1707860484@nixpkgs.nixlore.dev>
-In-Reply-To: <285231@nixpkgs.nixlore.dev>
-References: <285231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
+Date: Tue, 13 Feb 2024 22:29:24 +0000
+Message-ID: <285505.c1942745578@nixpkgs.nixlore.dev>
+In-Reply-To: <285505@nixpkgs.nixlore.dev>
+References: <285505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285231
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1942745578
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3891b2df99ab8834acab6a62e605ebd6672dd534.
+Result of `nixpkgs-review pr 285505` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- ns-3
+
+  16 packages built:
+
+- hepmc3
+- python311Packages.hepmc3
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.hepmc3
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- root.debug
+- xfitter
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root

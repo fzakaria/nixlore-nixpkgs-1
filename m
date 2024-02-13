@@ -1,15 +1,27 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: mingw support bugfix
-Date: Tue, 13 Feb 2024 23:34:53 +0000
-Message-ID: <288688.c1942854249@nixpkgs.nixlore.dev>
-In-Reply-To: <288688@nixpkgs.nixlore.dev>
-References: <288688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/navidrome: add user/group options, ensure dirs exist/are valid & format changes
+Date: Tue, 13 Feb 2024 23:39:49 +0000
+Message-ID: <288687.rc1488722512@nixpkgs.nixlore.dev>
+In-Reply-To: <288687.rc1488715522@nixpkgs.nixlore.dev>
+References: <288687@nixpkgs.nixlore.dev> <288687.rc1488715522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288688#issuecomment-1942854249
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288687#discussion_r1488722512
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank @Artturin
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -1,84 +1,140 @@
+> [...]
+> +
+> +      systemd = {
+> +        tmpfiles.settings.navidromeDirs = {
+> +          "${cfg.settings.DataFolder or WorkingDirectory}"."d" = {
+> +            mode = "700";
+> +            inherit (cfg) user group;
+> +          };
+> +          "${cfg.settings.CacheFolder or WorkingDirectory + "/cache"}"."d" = {
+
+`(WorkingDirectory + "/cache")` sound alright?

@@ -1,17 +1,15 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] stdenv: disregard xz exit status in order to fix subtle decompression isssues
-Date: Tue, 13 Feb 2024 16:28:55 +0000
-Message-ID: <288416.r1878432702@nixpkgs.nixlore.dev>
-In-Reply-To: <288416@nixpkgs.nixlore.dev>
-References: <288416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduvpn-client: 4.2.0 -> 4.2.1
+Date: Tue, 13 Feb 2024 16:29:50 +0000
+Message-ID: <288498.merged.1707841790@nixpkgs.nixlore.dev>
+In-Reply-To: <288498@nixpkgs.nixlore.dev>
+References: <288498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288416#pullrequestreview-1878432702
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288498
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: szlend <szlend@users.noreply.github.com>
+Merged into master as a331326466503777260c998194ce6971fdfd2389.

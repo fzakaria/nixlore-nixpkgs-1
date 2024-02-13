@@ -1,26 +1,35 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boschshcpy: 0.2.88 -> 0.2.89
-Date: Tue, 13 Feb 2024 14:46:05 +0000
-Message-ID: <288548.c1941677311@nixpkgs.nixlore.dev>
-In-Reply-To: <288548@nixpkgs.nixlore.dev>
-References: <288548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.fakeredis: 2.20.1 -> 2.21.0
+Date: Tue, 13 Feb 2024 14:46:17 +0000
+Message-ID: <288547.c1941677729@nixpkgs.nixlore.dev>
+In-Reply-To: <288547@nixpkgs.nixlore.dev>
+References: <288547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288548#issuecomment-1941677311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288547#issuecomment-1941677729
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 288547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build:
 
-- python312Packages.boschshcpy
-- python312Packages.boschshcpy.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
 
-  3 packages built:
+  12 packages built:
 
-- home-assistant-component-tests.bosch_shc
-- python311Packages.boschshcpy
-- python311Packages.boschshcpy.dist
+- baserow
+- baserow.dist
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
+- python312Packages.fakeredis
+- python312Packages.fakeredis.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist

@@ -1,49 +1,115 @@
-From: "JManch" <JManch@users.noreply.github.com>
+From: "Joshua Manchester" <JManch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] broadcast-box: init at 0-unstable-2025-06-04
-Date: Tue, 13 Feb 2024 03:53:50 +0000
-Message-ID: <288443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] broadcast-box: init at 2025-06-04
+Date: Tue, 13 Feb 2024 03:53:51 +0000
+Message-ID: <288443.patch.0cbfabfa486e@nixpkgs.nixlore.dev>
+In-Reply-To: <288443@nixpkgs.nixlore.dev>
+References: <288443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288443/commits/0cbfabfa486effc556366e3daecf4919f7a6c527
 X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds broadcast-box package and module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../br/broadcast-box/allow-no-env.patch       | 13 ++++
+ pkgs/by-name/br/broadcast-box/package.nix     | 69 +++++++++++++++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/br/broadcast-box/allow-no-env.patch
+ create mode 100644 pkgs/by-name/br/broadcast-box/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288443
-base-commit: 13188a62fae1a5376450109a3ec5f0c7b8c900fa
+diff --git a/pkgs/by-name/br/broadcast-box/allow-no-env.patch b/pkgs/by-name/br/broadcast-box/allow-no-env.patch
+new file mode 100644
+index 000000000000..cad4bbf5ff21
+--- /dev/null
++++ b/pkgs/by-name/br/broadcast-box/allow-no-env.patch
+@@ -0,0 +1,13 @@
++diff --git a/main.go b/main.go
++index 1814da0..2befc13 100644
++--- a/main.go
+++++ b/main.go
++@@ -175,6 +175,8 @@ func main() {
++ 		if os.Getenv("APP_ENV") == "development" {
++ 			log.Println("Loading `" + envFileDev + "`")
++ 			return godotenv.Load(envFileDev)
+++		} else if os.Getenv("APP_ENV") == "nixos" {
+++			return nil
++ 		} else {
++ 			if _, err := os.Stat("./web/build"); os.IsNotExist(err) {
++ 				return noBuildDirectoryErr
+diff --git a/pkgs/by-name/br/broadcast-box/package.nix b/pkgs/by-name/br/broadcast-box/package.nix
+new file mode 100644
+index 000000000000..a176bb35c510
+--- /dev/null
++++ b/pkgs/by-name/br/broadcast-box/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  nixosTests,
++  fetchFromGitHub,
++  buildNpmPackage,
++  buildGoModule,
++}:
++let
++  name = "broadcast-box";
++  version = "0-unstable-2025-06-04";
++
++  src = fetchFromGitHub {
++    repo = "broadcast-box";
++    owner = "Glimesh";
++    rev = "a091f147f750759084a2c9d25a12e815e2feebf8";
++    hash = "sha256-Evhye+DYtFM/VjxqmhH5kU32khvEFUxTUgH9DXytIbo=";
++  };
++
++  frontend = buildNpmPackage {
++    inherit version;
++    pname = "${name}-web";
++    src = "${src}/web";
++    npmDepsHash = "sha256-e1cCezmF20Q6JEXwPb1asRSXuC/GGaR+ImvrTabLl5c=";
++    preBuild = ''
++      # The VITE_API_PATH environment variable is needed
++      cp "${src}/.env.production" ../
++    '';
++    installPhase = ''
++      mkdir -p $out
++      cp -r build $out
++    '';
++  };
++in
++buildGoModule {
++  inherit version src frontend;
++  pname = name;
++  vendorHash = "sha256-Jpee7UmG9AB9SOoTv2fPP2l5BmkDPPdciGFu9Naq9h8=";
++  proxyVendor = true; # fixes darwin/linux hash mismatch
++
++  patches = [ ./allow-no-env.patch ];
++  postPatch = ''
++    substituteInPlace main.go \
++      --replace-fail './web/build' '${placeholder "out"}/share'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share
++    cp -r $frontend/build/* $out/share
++
++    install -Dm755 $GOPATH/bin/broadcast-box -t $out/bin
++
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) broadcast-box;
++  };
++
++  meta = {
++    description = "WebRTC broadcast server";
++    homepage = "https://github.com/Glimesh/broadcast-box";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ JManch ];
++    platforms = lib.platforms.unix;
++    mainProgram = "broadcast-box";
++  };
++}

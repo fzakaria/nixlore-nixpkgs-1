@@ -1,56 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boehmgc: 8.2.4 -> 8.2.6
-Date: Tue, 13 Feb 2024 02:22:17 +0000
-Message-ID: <288435.patch.ec3c6e104e1a@nixpkgs.nixlore.dev>
-In-Reply-To: <288435@nixpkgs.nixlore.dev>
-References: <288435@nixpkgs.nixlore.dev>
+Subject: fail2ban: `systemd.services.fail2ban.restartTriggers` should include actions and filters
+Date: Tue, 13 Feb 2024 02:25:16 +0000
+Message-ID: <288436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288435/commits/ec3c6e104e1a13a035b394ee5804d99ccd75d5ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288436
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boehmgc/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-index 4402b3af57bf..213d0ec9e3e3 100644
---- a/pkgs/by-name/bo/boehmgc/package.nix
-+++ b/pkgs/by-name/bo/boehmgc/package.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , autoreconfHook
--# doc: https://github.com/ivmai/bdwgc/blob/v8.2.4/doc/README.macros (LARGE_CONFIG)
-+# doc: https://github.com/ivmai/bdwgc/blob/v8.2.6/doc/README.macros (LARGE_CONFIG)
- , enableLargeConfig ? false
- , enableMmap ? true
- , enableStatic ? false
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "boehm-gc";
--  version = "8.2.4";
-+  version = "8.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "ivmai";
-     repo = "bdwgc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KHijT4BBKfDvTpHpwognN+3ZXoC6JabBTFSYFyOUT9o=";
-+    hash = "sha256-y6hU5qU4qO9VvQvKNH9dvReCrf3+Ih2HHbF6IS1V3WQ=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # not fix the problem the test failure will be a reminder to
-   # extend the set of versions requiring the workaround).
-   makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
--                  finalAttrs.version == "8.2.4")
-+                  finalAttrs.version == "8.2.6")
-     [
-       # do not use /proc primitives to track dirty bits; see:
-       # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
+`fail2ban` service won't restart on filter/action changes
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a new action
+    ```nix
+    environment.etc."fail2ban/action.d/ntfy.local".text = ''
+      [Definition]
+      actionban = cur -d "<jail>: <ip>" ntfy.sh/channel
+      norestored = true
+    '';
+    ```
+3. *errors in `journalctl -f`*
+4. Fix typo: `cur` -> `curl`
+5. Rebuild system: `sudo nixos-rebuild switch ...`
+6. Errors remain
+7. Restart the service manually: `sudo systemctl restart fail2ban`
+8. Everything works
+
+### Expected behavior
+
+`systemd.services.fail2ban.restartTriggers` should include files from `action.d` and `filter.d` fail2ban directories
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@eelcovisser @lovek323
+
+### Metadata
+
+- Nixpkgs: `unstable`
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 24.05 (Uakari), 24.05.20240210.d934204`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - channels(user): `""`
+ - nixpkgs: `not found`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288436

@@ -1,15 +1,27 @@
-From: "siddarthkay" <siddarthkay@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
-Date: Tue, 13 Feb 2024 10:08:59 +0000
-Message-ID: <286284.c1941044790@nixpkgs.nixlore.dev>
-In-Reply-To: <286284@nixpkgs.nixlore.dev>
-References: <286284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Tue, 13 Feb 2024 10:16:22 +0000
+Message-ID: <286522.rc1487547949@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478646278@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478646278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#issuecomment-1941044790
-X-GitHub-Login: siddarthkay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1487547949
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would be the next steps to get this merged?
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
+> @@ -0,0 +1,263 @@
+> [...]
+> +      # kde.enableKwallet = true;
+> +      kde = {};
+> +      kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
+> +      kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
+> +    };
+> +
+> +    programs.dconf.enable = true;
+> +    programs.firefox.nativeMessagingHosts.packages = [kdePackages.plasma-browser-integration];
+
+Done.

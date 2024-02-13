@@ -1,106 +1,70 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/virtualbox-host: expose option to run with KVM
-Date: Tue, 13 Feb 2024 14:59:32 +0000
-Message-ID: <288579.patch.a9822fa200f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.virtualbox: allow additional parameters for tests
+Date: Tue, 13 Feb 2024 14:59:33 +0000
+Message-ID: <288579.patch.77c7ac6c357c@nixpkgs.nixlore.dev>
 In-Reply-To: <288579@nixpkgs.nixlore.dev>
 References: <288579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288579/commits/a9822fa200f3976986698ba37adc856d50349bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288579/commits/77c7ac6c357c43342642efc62119fc58ad11031e
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualisation/virtualbox-host.nix        | 51 ++++++++++++++++---
- 1 file changed, 44 insertions(+), 7 deletions(-)
+ nixos/tests/virtualbox.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index 50a8f8189590..0ecf7f490cf6 100644
---- a/nixos/modules/virtualisation/virtualbox-host.nix
-+++ b/nixos/modules/virtualisation/virtualbox-host.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.virtualisation.virtualbox.host;
- 
-   virtualbox = cfg.package.override {
--    inherit (cfg) enableHardening headless enableWebService;
-+    inherit (cfg) enableHardening headless enableWebService enableKvm;
-     extensionPack = if cfg.enableExtensionPack then pkgs.virtualboxExtpack else null;
+diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
+index e522d0679e15..878d60c33f47 100644
+--- a/nixos/tests/virtualbox.nix
++++ b/nixos/tests/virtualbox.nix
+@@ -340,7 +340,7 @@ let
+     testExtensionPack.vmFlags = enableExtensionPackVMFlags;
    };
  
-@@ -81,13 +81,24 @@ in
-         Build VirtualBox web service tool (vboxwebsrv) to allow managing VMs via other webpage frontend tools. Useful for headless servers.
-       '';
+-  mkVBoxTest = useExtensionPack: vms: name: testScript: makeTest {
++  mkVBoxTest = vboxHostConfig: vms: name: testScript: makeTest {
+     name = "virtualbox-${name}";
+ 
+     nodes.machine = { lib, config, ... }: {
+@@ -350,13 +350,16 @@ let
+       in [ ./common/user-account.nix ./common/x11.nix ] ++ vmConfigs;
+       virtualisation.memorySize = 2048;
+       virtualisation.qemu.options = ["-cpu" "kvm64,svm=on,vmx=on"];
+-      virtualisation.virtualbox.host.enable = true;
+       test-support.displayManager.auto.user = "alice";
+       users.users.alice.extraGroups = let
+         inherit (config.virtualisation.virtualbox.host) enableHardening;
+-      in lib.mkIf enableHardening (lib.singleton "vboxusers");
+-      virtualisation.virtualbox.host.enableExtensionPack = useExtensionPack;
+-      nixpkgs.config.allowUnfree = useExtensionPack;
++      in lib.mkIf enableHardening [ "vboxusers" ];
++
++      virtualisation.virtualbox.host = {
++        enable = true;
++      } // vboxHostConfig;
++
++      nixpkgs.config.allowUnfree = config.virtualisation.virtualbox.host.enableExtensionPack;
      };
-+
-+    enableKvm = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = lib.mdDoc ''
-+        Enable KVM support for VirtualBox. This increases compatibility with Linux kernel versions, because the VirtualBox kernel modules
-+        are not required.
-+
-+        This option is incompatible with `enableHardening` and `addNetworkInterface`.
-+
-+        Note: This is experimental. Please check https://github.com/cyberus-technology/virtualbox-kvm/issues.
-+      '';
-+    };
+ 
+     testScript = ''
+@@ -390,7 +393,7 @@ let
+     };
    };
  
-   config = mkIf cfg.enable (mkMerge [{
-     warnings = mkIf (pkgs.config.virtualbox.enableExtensionPack or false)
-       ["'nixpkgs.virtualbox.enableExtensionPack' has no effect, please use 'virtualisation.virtualbox.host.enableExtensionPack'"];
--    boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
--    boot.extraModulePackages = [ kernelModules ];
-     environment.systemPackages = [ virtualbox ];
+-  unfreeTests = mapAttrs (mkVBoxTest true vboxVMsWithExtpack) {
++  unfreeTests = mapAttrs (mkVBoxTest { enableExtensionPack = true; } vboxVMsWithExtpack) {
+     enable-extension-pack = ''
+       create_vm_testExtensionPack()
+       vbm("startvm testExtensionPack")
+@@ -409,7 +412,7 @@ let
+     '';
+   };
  
-     security.wrappers = let
-@@ -114,17 +125,43 @@ in
- 
-     services.udev.extraRules =
-       ''
--        KERNEL=="vboxdrv",    OWNER="root", GROUP="vboxusers", MODE="0660", TAG+="systemd"
--        KERNEL=="vboxdrvu",   OWNER="root", GROUP="root",      MODE="0666", TAG+="systemd"
--        KERNEL=="vboxnetctl", OWNER="root", GROUP="vboxusers", MODE="0660", TAG+="systemd"
-         SUBSYSTEM=="usb_device", ACTION=="add", RUN+="${virtualbox}/libexec/virtualbox/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
-         SUBSYSTEM=="usb", ACTION=="add", ENV{DEVTYPE}=="usb_device", RUN+="${virtualbox}/libexec/virtualbox/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
-         SUBSYSTEM=="usb_device", ACTION=="remove", RUN+="${virtualbox}/libexec/virtualbox/VBoxCreateUSBNode.sh --remove $major $minor"
-         SUBSYSTEM=="usb", ACTION=="remove", ENV{DEVTYPE}=="usb_device", RUN+="${virtualbox}/libexec/virtualbox/VBoxCreateUSBNode.sh --remove $major $minor"
-       '';
-+  } (mkIf cfg.enableKvm {
-+    assertions = [
-+      {
-+        assertion = !cfg.addNetworkInterface;
-+        message = "VirtualBox KVM only supports standard NAT networking for VMs. Please turn off virtualisation.virtualbox.host.addNetworkInferface.";
-+      }
-+
-+      {
-+        assertion = !cfg.enableHardening;
-+        message = "VirtualBox KVM is not compatible with hardening: Please turn off virtualisation.virtualbox.host.enableHardening.";
-+      }
-+    ];
-+
-+    warnings = [
-+      ''
-+        KVM support in VirtualBox is experimental. Not all security features are available yet.
-+        See: https://github.com/cyberus-technology/virtualbox-kvm/issues/12
-+      ''
-+    ];
-+  }) (mkIf (!cfg.enableKvm) {
-+    boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
-+    boot.extraModulePackages = [ kernelModules ];
-+
-+    services.udev.extraRules =
-+      ''
-+        KERNEL=="vboxdrv",    OWNER="root", GROUP="vboxusers", MODE="0660", TAG+="systemd"
-+        KERNEL=="vboxdrvu",   OWNER="root", GROUP="root",      MODE="0666", TAG+="systemd"
-+        KERNEL=="vboxnetctl", OWNER="root", GROUP="vboxusers", MODE="0660", TAG+="systemd"
-+     '';
- 
-     # Since we lack the right setuid/setcap binaries, set up a host-only network by default.
--  } (mkIf cfg.addNetworkInterface {
-+  }) (mkIf cfg.addNetworkInterface {
-     systemd.services.vboxnet0 =
-       { description = "VirtualBox vboxnet0 Interface";
-         requires = [ "dev-vboxnetctl.device" ];
+-in mapAttrs (mkVBoxTest false vboxVMs) {
++in mapAttrs (mkVBoxTest {} vboxVMs) {
+   simple-gui = ''
+     # Home to select Tools, down to move to the VM, enter to start it.
+     def send_vm_startup():

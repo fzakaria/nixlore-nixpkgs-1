@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 24.2.0 -> 24.2.1
-Date: Tue, 13 Feb 2024 19:40:51 +0000
-Message-ID: <288539.c1942274171@nixpkgs.nixlore.dev>
-In-Reply-To: <288539@nixpkgs.nixlore.dev>
-References: <288539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: fix update{,-bin}.sh script
+Date: Tue, 13 Feb 2024 19:41:26 +0000
+Message-ID: <288287.r1878778971@nixpkgs.nixlore.dev>
+In-Reply-To: <288287@nixpkgs.nixlore.dev>
+References: <288287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288539#issuecomment-1942274171
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288287#pullrequestreview-1878778971
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test qownnotes
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

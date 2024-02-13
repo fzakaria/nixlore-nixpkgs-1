@@ -1,32 +1,55 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ldso: avoid instance of nixpkgs
-Date: Tue, 13 Feb 2024 12:33:32 +0000
-Message-ID: <288509.rc1487771421@nixpkgs.nixlore.dev>
-In-Reply-To: <288509.patch.a6deda408f42@nixpkgs.nixlore.dev>
-References: <288509@nixpkgs.nixlore.dev> <288509.patch.a6deda408f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] undervolt: 0.3.0 -> 0.4.0
+Date: Tue, 13 Feb 2024 12:34:37 +0000
+Message-ID: <288531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288509#discussion_r1487771421
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288531
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
-> @@ -6,9 +6,9 @@ let
-> [...]
->    ldsoBasename = builtins.unsafeDiscardStringContext (last (splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker));
->  
-> -  pkgs32 = pkgs.pkgsi686Linux;
-> -  libDir32 = pkgs32.stdenv.hostPlatform.libDir;
-> -  ldsoBasename32 = builtins.unsafeDiscardStringContext (last (splitString "/" pkgs32.stdenv.cc.bintools.dynamicLinker));
-> +  # Hard-code to avoid creating another instance of nixpkgs.
-> +  libDir32 = "/lib";
-> +  ldsoBasename32 = "ld-linux.so.2";
+## Description of changes
+- **undervolt**: 0.3.0 -> 0.4.0
+https://github.com/georgewhewell/undervolt/compare/0.3.0...0.4.0
 
-```suggestion
-  # Hard-code to avoid creating another instance of nixpkgs. Also avoids eval errors in some cases.
-  libDir32 = "lib"; # pkgs.pkgsi686Linux.stdenv.hostPlatform.libDir
-  ldsoBasename32 = "ld-linux.so.2"; # last (splitString "/" pkgs.pkgsi686Linux.stdenv.cc.bintools.dynamicLinker)
-```
-Note that `libDir` doesn't contain the leading `/`.
+- **nixos/undervolt**: added new option turbo
+
+Closes https://github.com/NixOS/nixpkgs/issues/288519
+
+I think this is correct, but I have no way of testing as I don't have Intel hardware.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288531
+base-commit: 40a7b182e0a00245d69f6b8c1dfd3ea4bfc6257c

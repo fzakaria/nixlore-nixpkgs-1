@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.ariadne: 0.21.0 -> 0.22.0
-Date: Tue, 13 Feb 2024 07:16:07 +0000
-Message-ID: <288244.merged.1707808567@nixpkgs.nixlore.dev>
-In-Reply-To: <288244@nixpkgs.nixlore.dev>
-References: <288244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp-202206: 20220623.1 -> 20220623.2
+Date: Tue, 13 Feb 2024 07:16:21 +0000
+Message-ID: <288464.c1940550276@nixpkgs.nixlore.dev>
+In-Reply-To: <288464@nixpkgs.nixlore.dev>
+References: <288464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288244
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288464#issuecomment-1940550276
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a571ce6b9856cf24208237858e66333a1d7723ec.
+Result of `nixpkgs-review pr 288464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- python312Packages.ortools
+- python312Packages.ortools.python
+- redpanda-server
+
+  4 packages built:
+
+- abseil-cpp_202206
+- openroad
+- or-tools
+- or-tools.python (python311Packages.ortools ,python311Packages.ortools.python)

@@ -1,61 +1,50 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/ferretdb: move default settings to options
-Date: Tue, 13 Feb 2024 09:57:02 +0000
-Message-ID: <288493.patch.ccd19c450354@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/ferretdb: set default value for PostgreSQL URL
+Date: Tue, 13 Feb 2024 09:57:03 +0000
+Message-ID: <288493.patch.3b3764df0987@nixpkgs.nixlore.dev>
 In-Reply-To: <288493@nixpkgs.nixlore.dev>
 References: <288493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288493/commits/ccd19c45035481a60f8b20e53a39d51033f7beb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288493/commits/3b3764df0987db25682798a17b7f9f9aa381c26f
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so that they are documented in the options list
+provides a nice default if the end user wants to use the PostgreSQL
+backend
 ---
- nixos/modules/services/databases/ferretdb.nix | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ nixos/modules/services/databases/ferretdb.nix | 6 ++++++
+ nixos/tests/ferretdb.nix                      | 1 -
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/databases/ferretdb.nix b/nixos/modules/services/databases/ferretdb.nix
-index a7e3fa81c48f..21754b3d1bbc 100644
+index 21754b3d1bbc..bc213095a91e 100644
 --- a/nixos/modules/services/databases/ferretdb.nix
 +++ b/nixos/modules/services/databases/ferretdb.nix
-@@ -19,8 +19,22 @@ in
-       };
- 
-       settings = lib.mkOption {
--        type =
--          lib.types.submodule { freeformType = with lib.types; attrsOf str; };
-+        type = lib.types.submodule {
-+          freeformType = with lib.types; attrsOf str;
-+          options = {
-+            FERRETDB_HANDLER  = lib.mkOption {
-+              type = lib.types.enum [ "sqlite" "pg" ];
-+              default = "sqlite";
-+              description = "Backend handler";
-+            };
+@@ -33,6 +33,12 @@ in
+               default = "file:/var/lib/ferretdb/";
+               description = "SQLite URI (directory) for 'sqlite' handler";
+             };
 +
-+            FERRETDB_SQLITE_URL = lib.mkOption {
++            FERRETDB_POSTGRESQL_URL = lib.mkOption {
 +              type = lib.types.str;
-+              default = "file:/var/lib/ferretdb/";
-+              description = "SQLite URI (directory) for 'sqlite' handler";
++              default = "postgres://ferretdb@localhost/ferretdb?host=/run/postgresql";
++              description = "PostgreSQL URL for 'pg' handler";
 +            };
-+          };
-+        };
+           };
+         };
          example = {
-           FERRETDB_LOG_LEVEL = "warn";
-           FERRETDB_MODE = "normal";
-@@ -36,11 +50,7 @@ in
+diff --git a/nixos/tests/ferretdb.nix b/nixos/tests/ferretdb.nix
+index 7251198af77d..8e6e7b6a3219 100644
+--- a/nixos/tests/ferretdb.nix
++++ b/nixos/tests/ferretdb.nix
+@@ -26,7 +26,6 @@ with import ../lib/testing-python.nix { inherit system; };
+           services.ferretdb = {
+             enable = true;
+             settings.FERRETDB_HANDLER = "pg";
+-            settings.FERRETDB_POSTGRESQL_URL = "postgres://ferretdb@localhost/ferretdb?host=/run/postgresql";
+           };
  
-   config = lib.mkIf cfg.enable
-     {
--
--      services.ferretdb.settings = {
--        FERRETDB_HANDLER = lib.mkDefault "sqlite";
--        FERRETDB_SQLITE_URL = lib.mkDefault "file:/var/lib/ferretdb/";
--      };
-+      services.ferretdb.settings = { };
- 
-       systemd.services.ferretdb = {
-         description = "FerretDB";
+           systemd.services.ferretdb.serviceConfig = {

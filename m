@@ -1,27 +1,20 @@
-From: "Arya-Elfren" <Arya-Elfren@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: GitButler
-Date: Tue, 13 Feb 2024 14:10:03 +0000
-Message-ID: <288567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] alsa-ucm-conf: 1.2.10 -> 1.2.11
+Date: Tue, 13 Feb 2024 14:14:30 +0000
+Message-ID: <288568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288567
-X-GitHub-Login: Arya-Elfren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288568
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `staging-23.11`, triggered by a label in #285173.
 
-GitButler is a git client that lets you work on multiple branches at the same time. It allows you to quickly organize file changes into separate branches while still having them applied to your working directory. You can then push branches individually to your remote, or directly create pull requests.
-
-In a nutshell, it's a more flexible version of git add -p and git rebase -i, allowing you to efficiently multitask across branches.
-
-**Metadata**
-
-* homepage URL: https://gitbutler.com/
-* source URL: https://github.com/gitbutlerapp/gitbutler
-* license: FSL-1.0-MIT
-* platforms: linux, darwin
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/288567
+GitHub: https://github.com/NixOS/nixpkgs/pull/288568
+base-commit: 663f52343956725e8e9b14e07b8c5d831b18d3a1

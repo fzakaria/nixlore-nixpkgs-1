@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 2105 -> 2135
-Date: Tue, 13 Feb 2024 10:39:42 +0000
-Message-ID: <288502.patch.aee29286145f@nixpkgs.nixlore.dev>
-In-Reply-To: <288502@nixpkgs.nixlore.dev>
-References: <288502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202301: 20230125.3 -> 20230125.4
+Date: Tue, 13 Feb 2024 10:40:05 +0000
+Message-ID: <288495.c1941141910@nixpkgs.nixlore.dev>
+In-Reply-To: <288495@nixpkgs.nixlore.dev>
+References: <288495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288502/commits/aee29286145f3ea703707d997e30d7b9d5e1b159
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288495#issuecomment-1941141910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 288495` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 3732947af710..57b7faf8d629 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -31,13 +31,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "2105";
-+  version = "2135";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-Xq/P7EN6dz2oW++bXhIMY7AhWgVk6hmuf4PmEaoVgMM=";
-+    hash = "sha256-rYK5YaqzJXlAaSNXz37cDMhAr+OEGprfzTdtpd4/6jY=";
-   };
- 
-   postPatch = ''
+  10 packages marked as broken and skipped:
+
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages.mivisionx-opencl
+- rocmPackages_5.migraphx
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+
+  12 packages failed to build:
+
+- deface
+- deface.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+
+  13 packages built:
+
+- abseil-cpp_202301
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist

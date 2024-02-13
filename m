@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.coinmetrics-api-client: 2024.1.17.17 -> 2024.2.6.16
-Date: Tue, 13 Feb 2024 16:41:08 +0000
-Message-ID: <288558.merged.1707842468@nixpkgs.nixlore.dev>
-In-Reply-To: <288558@nixpkgs.nixlore.dev>
-References: <288558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyoverkiz: 1.13.4 -> 1.13.6
+Date: Tue, 13 Feb 2024 16:41:17 +0000
+Message-ID: <288557.merged.1707842477@nixpkgs.nixlore.dev>
+In-Reply-To: <288557@nixpkgs.nixlore.dev>
+References: <288557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288557
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2810010baadaf8288125f84a5108f1438e490bd1.
+Merged into master as 87f045fc25648ed8786e95e123905789dcdc26a8.

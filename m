@@ -1,19 +1,32 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "agoodfellow123" <agoodfellow123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-scq30: init at 1.10.6
-Date: Tue, 13 Feb 2024 22:14:47 +0000
-Message-ID: <288656.c1942729775@nixpkgs.nixlore.dev>
-In-Reply-To: <288656@nixpkgs.nixlore.dev>
-References: <288656@nixpkgs.nixlore.dev>
+Subject: Package request: waterfox
+Date: Tue, 13 Feb 2024 22:25:27 +0000
+Message-ID: <288683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288656#issuecomment-1942729775
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288683
+X-GitHub-Login: agoodfellow123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288656` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Waterfox is an improved Firefox with security in mind.
 
-- open-scq30
+**Metadata**
+
+* homepage URL: https://www.waterfox.net/
+* source URL: https://github.com/WaterfoxCo/Waterfox
+* license: Mozilla Public License
+* platforms: Linux, (unsure of other platforms)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288683

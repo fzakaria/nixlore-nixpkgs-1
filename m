@@ -1,17 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.{serapi,coq-lsp}: {8.18.0+0.18.0,0.1.8+8.18.0} -> {8.19.0+0.19.0,0.1.8+8.19.0}
-Date: Tue, 13 Feb 2024 11:21:49 +0000
-Message-ID: <288185.r1877688794@nixpkgs.nixlore.dev>
-In-Reply-To: <288185@nixpkgs.nixlore.dev>
-References: <288185@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?odb_=EF=BC=8Clibodb-pgsql_and_libodb-boost_please?=
+Date: Tue, 13 Feb 2024 11:23:06 +0000
+Message-ID: <288511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288185#pullrequestreview-1877688794
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288511
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+**Metadata**
+
+* homepage URL:https://codesynthesis.com/products/odb/
+* source URL:https://codesynthesis.com/products/odb/
+
+ODB is an open-source, cross-platform, and cross-database object-relational mapping (ORM) system for C++. It allows you to persist C++ objects to a relational database without having to deal with tables, columns, or SQL and without manually writing any mapping code. ODB supports MySQL, SQLite, PostgreSQL, Oracle, and Microsoft SQL Server relational databases as well as C++98/03 and C++11 language standards. It also comes with optional profiles for Boost and Qt which allow you to seamlessly use value types, containers, and smart pointers from these libraries in your persistent C++ classes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288511

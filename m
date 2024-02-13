@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsda-launcher: init at 1.3.1-hotfix
-Date: Tue, 13 Feb 2024 18:28:16 +0000
-Message-ID: <281250.merged.1707848896@nixpkgs.nixlore.dev>
-In-Reply-To: <281250@nixpkgs.nixlore.dev>
-References: <281250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Allow redeploying to interactive tests
+Date: Tue, 13 Feb 2024 19:49:27 +0000
+Message-ID: <281331.c1942298848@nixpkgs.nixlore.dev>
+In-Reply-To: <281331@nixpkgs.nixlore.dev>
+References: <281331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281250
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#issuecomment-1942298848
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd9b9d02ba5752ad85a6533efacb6ecb6add2b88.
+Tagging some people who have touched the testing infrastructure recently, and therefore might be qualified to comment / advise
+
+@roberth @K900 @tfc

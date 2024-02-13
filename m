@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nxengine-evo: 2.6.4 -> 2.6.5-1
-Date: Tue, 13 Feb 2024 12:40:06 +0000
-Message-ID: <286570.c1941434162@nixpkgs.nixlore.dev>
-In-Reply-To: <286570@nixpkgs.nixlore.dev>
-References: <286570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: add support for XDP setups
+Date: Tue, 13 Feb 2024 12:45:04 +0000
+Message-ID: <286596.rc1487787468@nixpkgs.nixlore.dev>
+In-Reply-To: <286596.rc1486607943@nixpkgs.nixlore.dev>
+References: <286596@nixpkgs.nixlore.dev> <286596.rc1486607943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286570#issuecomment-1941434162
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596#discussion_r1487787468
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -142,20 +169,53 @@ let
+> [...]
+> +        description = ''
+> +          Extends the systemd unit with permissions to allow for the use of
+> +          the eXpress Data Path (XDP).
+> +
+> +          ::: {.note}
+> +            Make sure to read up on functional [limitations](https://www.knot-dns.cz/docs/3.3/html/operation.html#id21)
+> +            when running in XDP mode.
+> +          :::
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3434
+Went with latest, so we can keep building in the sandbox.

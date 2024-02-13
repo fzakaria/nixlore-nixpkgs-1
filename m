@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hypothesis-auto: fix build
-Date: Tue, 13 Feb 2024 13:33:52 +0000
-Message-ID: <288131.closed.1707831232@nixpkgs.nixlore.dev>
-In-Reply-To: <288131@nixpkgs.nixlore.dev>
-References: <288131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.12.30 -> 2.12.31
+Date: Tue, 13 Feb 2024 13:36:13 +0000
+Message-ID: <288410.merged.1707831373@nixpkgs.nixlore.dev>
+In-Reply-To: <288410@nixpkgs.nixlore.dev>
+References: <288410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288131
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288410
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as de4aced6f28697c4595e493be901e1b8608a9ffc.

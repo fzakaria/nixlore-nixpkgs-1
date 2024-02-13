@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dune_3: 3.13.1 -> 3.14.0
-Date: Tue, 13 Feb 2024 14:38:47 +0000
-Message-ID: <288510.c1941657489@nixpkgs.nixlore.dev>
-In-Reply-To: <288510@nixpkgs.nixlore.dev>
-References: <288510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft: add systemd hardening helpers
+Date: Tue, 13 Feb 2024 14:38:59 +0000
+Message-ID: <288418.rc1487978029@nixpkgs.nixlore.dev>
+In-Reply-To: <288418.rc1487733866@nixpkgs.nixlore.dev>
+References: <288418@nixpkgs.nixlore.dev> <288418.rc1487733866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288510#issuecomment-1941657489
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288418#discussion_r1487978029
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the tests of `dune-release` (see: https://github.com/tarides/dune-release/pull/486). It might be a good idea do disable said tests in `nixpkgs`.
+> diff --git a/nixos/modules/security/systemd-harden.nix b/nixos/modules/security/systemd-harden.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +
+> +        execOnlyNix = lib.mkOption {
+> +          type = types.bool;
+> +          default = true;
+> +          description = lib.mdDoc ''
+> +            Mark whole system as non-executable with exception for `/nix/store`.
+> +          '';
+> +        };
+
+I don't see how `mkEnableOption` would limit your docs in any way? The description is its one and only argument, it's just prefixed by "Whether to enable ..." which applies to all of them.

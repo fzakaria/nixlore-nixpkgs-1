@@ -1,74 +1,40 @@
 From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] grafanaPlugins: modify the update script to work for all systems
-Date: Tue, 13 Feb 2024 19:43:54 +0000
-Message-ID: <288642.patch.31483e284748@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] grafanaPlugins.grafana-clickhouse-datasource: 3.3.0 -> 4.4.0
+Date: Tue, 13 Feb 2024 19:43:55 +0000
+Message-ID: <288642.patch.6834e254a4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <288642@nixpkgs.nixlore.dev>
 References: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/31483e28474895b4c0a93bae87425c0dcf254975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/6834e254a4bd7039c074a4bd4126bc0d504f859a
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also now grabs checksums off the API which saves on downloads and
-such.
 ---
- .../grafana/plugins/update-grafana-plugin.sh  | 44 +++++++++++++++++--
- 1 file changed, 41 insertions(+), 3 deletions(-)
+ .../plugins/grafana-clickhouse-datasource/default.nix  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
-index dd8f050c633c..db1463c7333c 100755
---- a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
-+++ b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
-@@ -1,8 +1,46 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq common-updater-scripts
-+#!nix-shell -i bash -p nix curl jq common-updater-scripts
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
+index 2ebc9834e27b..b80f1bedcaa1 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
+@@ -2,12 +2,12 @@
  
- set -eu -o pipefail
- 
-+cd "${0%/*}"/../../../../../
-+
-+
- readonly plugin_name="$1"
--readonly latest_version="$(curl "https://grafana.com/api/plugins/${plugin_name}" | jq -r .version)"
--update-source-version "grafanaPlugins.${plugin_name}" "$latest_version"
-+readonly api_response="$(curl --silent "https://grafana.com/api/plugins/${plugin_name}")"
-+readonly latest_version="$(echo "$api_response" | jq -r .version)"
-+
-+update() {
-+    local system="${2:+--system=$2}"
-+    local pkg="$(echo "$api_response" | jq -e .packages.\""$1"\")"
-+    if echo "$pkg" | jq -er .sha256 > /dev/null; then
-+        local hash="$(echo "$pkg" | jq -er .sha256)"
-+    else
-+        # Some packages only have an md5 hash. Download the file for hash computation.
-+        local urlPath="$(echo "$pkg" | jq -er .downloadUrl)"
-+        local hash="$(nix-prefetch-url --type sha256 --name "$plugin_name" "https://grafana.com$urlPath")"
-+    fi
-+    hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash")"
-+    # Set version number to a random number first to force update to happen.
-+    #
-+    # `update-source-version` will exit early if it considers the version number to be the same.
-+    # However we have already downloaded the file and computed the hash, so it makes sense to set
-+    # the newly computed information unconditionally.
-+    #
-+    # As an example of a workflow that was made more complicated than strictly necessary is my own
-+    # attempts to improve this script where I spent multiple hours investigating why the update
-+    # script would refuse to update a hash that I intentionally malformed (in hopes to test the
-+    # operation of this script.)
-+    update-source-version $system "grafanaPlugins.${plugin_name}" $RANDOM "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-+    update-source-version $system "grafanaPlugins.${plugin_name}" "$latest_version" "$hash"
-+}
-+
-+if echo "$api_response" | jq -e .packages.any > /dev/null; then
-+    # the package contains an "any" package, so there should be only one zipHash.
-+    update "any"
-+else
-+    update "linux-amd64" "x86_64-linux"
-+    update "linux-arm64" "aarch64-linux"
-+    update "darwin-amd64" "x86_64-darwin"
-+    update "darwin-arm64" "aarch64-darwin"
-+fi
+ grafanaPlugin rec {
+   pname = "grafana-clickhouse-datasource";
+-  version = "3.3.0";
++  version = "4.4.0";
+   zipHash = {
+-    x86_64-linux = "sha256-FkOX/2vPmLtxe/oOISldlVhayy7AwfFxLeiwJ5TNgYY=";
+-    aarch64-linux = "sha256-4rCj+NaKPZbuVohlKmSf1M6n5ng9HZMrwzBCgLPdiok=";
+-    x86_64-darwin = "sha256-bpey6EwwAqXgxjvjJ6ou4rinidHCpUr+Z89YpAZK7z8=";
+-    aarch64-darwin = "sha256-u/U2lu4szf9JFt/zfhGmWKH2OUqpJDNaSI69EDdi1+w=";
++    x86_64-linux = "sha256-rh+oTJrW7WxLHG7jSkT1Pog+/tqhE+j/0jdbgaHu1a4=";
++    aarch64-linux = "sha256-uV+WKh3/jBgOwX2lrwC3Q7TGr3/BH83QZhwmtL4G3qo=";
++    x86_64-darwin = "sha256-Y6Xp4HCYF+Nkw8CNrfEMOtpNgKunMI/4oVqD8Wq5VEI=";
++    aarch64-darwin = "sha256-x/Z5BA9N5sZurQ5K1NQCYXQPZ/yF1p/372GPIeVU0ps=";
+   };
+   meta = with lib; {
+     description = "Connects Grafana to ClickHouse";

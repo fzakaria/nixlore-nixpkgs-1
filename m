@@ -1,15 +1,15 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skimpdf: init at 1.7.2
-Date: Tue, 13 Feb 2024 01:14:32 +0000
-Message-ID: <277052.c1940029857@nixpkgs.nixlore.dev>
-In-Reply-To: <277052@nixpkgs.nixlore.dev>
-References: <277052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune3d: init at 1.0.0
+Date: Tue, 13 Feb 2024 01:30:11 +0000
+Message-ID: <276931.merged.1707787811@nixpkgs.nixlore.dev>
+In-Reply-To: <276931@nixpkgs.nixlore.dev>
+References: <276931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277052#issuecomment-1940029857
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276931
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, @raspher, thank you very much for your suggestions. I have added them to the derivation and squashed the commits accordingly. This should hopefully be everything for this package. Thank you very much and have a very nice day/night 🙏
+Merged into master as 266cab6802cde0abcfbccb8a8077bb6b895e4d0a.

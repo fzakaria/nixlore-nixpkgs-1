@@ -1,21 +1,46 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ldso: avoid instance of nixpkgs
-Date: Tue, 13 Feb 2024 13:56:22 +0000
-Message-ID: <288509.c1941577853@nixpkgs.nixlore.dev>
-In-Reply-To: <288509@nixpkgs.nixlore.dev>
-References: <288509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.3a -> 3.4
+Date: Tue, 13 Feb 2024 14:01:13 +0000
+Message-ID: <288507.r1878009305@nixpkgs.nixlore.dev>
+In-Reply-To: <288507@nixpkgs.nixlore.dev>
+References: <288507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288509#issuecomment-1941577853
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288507#pullrequestreview-1878009305
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'm glad we managed to find some compromise. Given that it's legacy support, I don't expect those constants to change.
+Approved.
 
-Probably a better name for `environment.ldso32` would be `environment.ldso_legacy` or `environment.x86_64_fallback` given how environment-specific it is. But all of this is a bit of a puzzle.
+According to the [ChangeLog](https://raw.githubusercontent.com/tmux/tmux/3.4/CHANGES) tmux 3.4 _"Add[s] basic support for SIXEL if built with `--enable-sixel`"_
 
-> does it still make such a difference when other 32-bit libs are already being evaluated like...
+I'd find it convenient if the tmux nixpkgs would by default include support for sixel. Is the following patch something folks find acceptable and also see value in?
 
-It still saves 1.4% of GC in my non-scientific test. I'm also thinking of server scenarios where those options would not be enabled.
+```patch
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index 3cf6172891bd..a126832cd74c 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -10,6 +10,7 @@
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ , withUtf8proc ? true, utf8proc # gets Unicode updates faster than glibc
+ , withUtempter ? stdenv.isLinux && !stdenv.hostPlatform.isMusl, libutempter
++, withSixel ? true
+ }:
+ 
+ let
+@@ -58,7 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "--localstatedir=/var"
+   ] ++ lib.optionals withSystemd [ "--enable-systemd" ]
+   ++ lib.optionals withUtempter [ "--enable-utempter" ]
+-  ++ lib.optionals withUtf8proc [ "--enable-utf8proc" ];
++  ++ lib.optionals withUtf8proc [ "--enable-utf8proc" ]
++  ++ lib.optionals withSixel [ "--enable-sixel" ];
+ 
+   enableParallelBuilding = true;
+ 
+```
+
+Reviewed-by: afh <afh@users.noreply.github.com>

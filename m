@@ -1,51 +1,39 @@
-From: "oatbiscuits" <oatbiscuits@users.noreply.github.com>
+From: "oatbiscuits" <150420451+oatbiscuits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zotero_7: 7.0.0-beta.51+7c5600913 -> 7.0.0-beta.58+2665090aa
-Date: Tue, 13 Feb 2024 10:46:15 +0000
-Message-ID: <288503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update zotero_7.nix
+Date: Tue, 13 Feb 2024 10:46:16 +0000
+Message-ID: <288503.patch.52e01254505d@nixpkgs.nixlore.dev>
+In-Reply-To: <288503@nixpkgs.nixlore.dev>
+References: <288503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288503/commits/52e01254505d01613b52a712233c8553931e0f47
 X-GitHub-Login: oatbiscuits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Updated from build 51 to the latest beta build 58.
-
 Edited `version` to properly contain the build and commit hash.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/zotero/zotero_7.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288503
-base-commit: 971fbfd00a8e50c44d749b272c86bb54ff1b6576
+diff --git a/pkgs/applications/office/zotero/zotero_7.nix b/pkgs/applications/office/zotero/zotero_7.nix
+index 941581d22df0..4ca7f7550f2a 100644
+--- a/pkgs/applications/office/zotero/zotero_7.nix
++++ b/pkgs/applications/office/zotero/zotero_7.nix
+@@ -44,11 +44,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zotero";
+-  version = "7.0.0-beta";
++  version = "7.0.0-beta.58%2B2665090aa";
+ 
+   src = fetchurl {
+-    url = "https://download.zotero.org/client/beta/${version}.51%2B7c5600913/Zotero-${version}.51%2B7c5600913_linux-x86_64.tar.bz2";
+-    hash = "sha256-zJ+jG7zlvWq+WEYOPyMIhqHPfsUe9tn0cbRyibQ7bFw=";
++    url = "https://download.zotero.org/client/beta/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
++    hash = "sha256-FG/rsracFZrhFvd65Qulete3uHo8g3I8X0mYxMI5fHE=";
+   };
+ 
+   nativeBuildInputs = [

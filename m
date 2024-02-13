@@ -1,29 +1,55 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "iNode" <iNode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [release-23.11] llama-cpp: 1538 -> 2105; cuda fixes
-Date: Tue, 13 Feb 2024 12:52:00 +0000
-Message-ID: <288206.rc1487796766@nixpkgs.nixlore.dev>
-In-Reply-To: <288206.rc1486491888@nixpkgs.nixlore.dev>
-References: <288206@nixpkgs.nixlore.dev> <288206.rc1486491888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] yandex-browser-stable: 23.9.1.962-1 -> 24.1.1.940-1
+Date: Tue, 13 Feb 2024 12:52:27 +0000
+Message-ID: <288535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288206#discussion_r1487796766
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288535
+X-GitHub-Login: iNode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -105,18 +104,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    installPhase = ''
->      runHook preInstall
->  
->      mkdir -p $out/bin
-> +    ${lib.optionalString (!static) ''
-> +      mkdir $out/lib
-> +      cp libggml_shared.so $out/lib
-> +      cp libllama.so $out/lib
+## Description of changes
 
-> I've tried by just removing the step and they don't appear.
+Available since 2024-Feb-12 (no changelog available).
 
-H'm, I'd need to look into this. But do check out the flake's `package.nix`. It's got much clearer with Philip's PR upstream
+Discontinues PR #288050
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+
+CC for maintainers: @dan4ik605743, @ionutnechita - please take a look when you'll have some time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288535
+base-commit: 40a7b182e0a00245d69f6b8c1dfd3ea4bfc6257c

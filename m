@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.sphinxemoji: Fix missing propagated dependency on "setuptools"
-Date: Mon, 12 Feb 2024 18:35:08 +0000
-Message-ID: <282672.merged.1707762908@nixpkgs.nixlore.dev>
-In-Reply-To: <282672@nixpkgs.nixlore.dev>
-References: <282672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lingua: enable tests and Python 3.12 support
+Date: Tue, 13 Feb 2024 18:25:43 +0000
+Message-ID: <282877.c1942149189@nixpkgs.nixlore.dev>
+In-Reply-To: <282877@nixpkgs.nixlore.dev>
+References: <282877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282672
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282877#issuecomment-1942149189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59ff15c9e4a6ecb1b9a2173a507924cab88719ec.
+@ofborg build python312Packages.lingua python312Packages.mako python312Packages.holidays python311Packages.lingua python311Packages.mako

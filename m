@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.slowapi: 0.1.8 -> 0.1.9
-Date: Tue, 13 Feb 2024 10:37:50 +0000
-Message-ID: <287965.merged.1707820670@nixpkgs.nixlore.dev>
-In-Reply-To: <287965@nixpkgs.nixlore.dev>
-References: <287965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: use upstream naming for cli executable
+Date: Tue, 13 Feb 2024 11:22:30 +0000
+Message-ID: <287842.c1941274328@nixpkgs.nixlore.dev>
+In-Reply-To: <287842@nixpkgs.nixlore.dev>
+References: <287842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287842#issuecomment-1941274328
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e68f9b88364d91604e003ff7ff2c35a40dc886.
+@techknowlogick I would still like to remove `woodpecker-cli` the executable in the future, so I introduced a deprecation wrapper, rather than a simple link.

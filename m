@@ -1,33 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rebuild policy for tiny packages is unclear
-Date: Tue, 13 Feb 2024 11:35:41 +0000
-Message-ID: <288515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ldso: avoid instance of nixpkgs
+Date: Tue, 13 Feb 2024 11:45:51 +0000
+Message-ID: <288509.c1941309663@nixpkgs.nixlore.dev>
+In-Reply-To: <288509@nixpkgs.nixlore.dev>
+References: <288509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288515
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288509#issuecomment-1941309663
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Ran a quick benchmark on one of my desktop configs. The patch doesn't make a lot of difference, but disabling `environment.stub-ld.enable` saves a whopping 80MiB of evaluation. A 4% difference on my fairly complete desktop config.
 
-We have at least two package sets that contain a bunch of tiny packages which usually take mere seconds to build each, even on a slow machine. The emacsPackages contain ~6000 packages and vimPlugins ~1500.
-
-It has occurred multiple times that changes causing a rebuild of these were merged to master based on the assumption that the builds would progress very quickly despite the large absolute number because each build is *tiny*.  
-
-Extrapolating from a few spot-checks tells me that my NAS CPU (Celeron J4105) would be able to build all of them in less than a day in a local build scenario. It would therefore stand to reason that hydra with all of its builders that are each many times faster than my NAS CPU should be able to build all of these in mere hours which to me sounds acceptable for a master merge.
-
-That is a theory however and has not been validated in practice. The nature of remote builds which hydra employs has a significant overhead for each build, so it is possible that the mere seconds of local build time are not representative of the real build time that each build causes in a hydra setting.
-
-Until it has been demonstrated how significant the impact of thousands of tiny packages on the throughput of the build farm is, we should lay out a clear policy regarding this issue.
-
-Incidents I know of:
-
-https://github.com/NixOS/nixpkgs/pull/270558  
-https://github.com/NixOS/nixpkgs/pull/288314
-
-@vcunat @mweinelt @jian-lin @Kranzes @samueldr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288515
+![Screenshot from 2024-02-13 12-38-13](https://github.com/NixOS/nixpkgs/assets/3248/c23f0b70-06ed-4355-9ae4-fcf805fb59cc)

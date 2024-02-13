@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moar: 1.23.4 -> 1.23.5
-Date: Tue, 13 Feb 2024 13:27:53 +0000
-Message-ID: <288308.merged.1707830873@nixpkgs.nixlore.dev>
-In-Reply-To: <288308@nixpkgs.nixlore.dev>
-References: <288308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shfmt: 3.7.0 -> 3.8.0
+Date: Tue, 13 Feb 2024 13:28:28 +0000
+Message-ID: <288139.merged.1707830908@nixpkgs.nixlore.dev>
+In-Reply-To: <288139@nixpkgs.nixlore.dev>
+References: <288139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288308
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288139
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e55757c552c0a5161492773cf1c3366b538868f.
+Merged into master as 4ecc5733082f57f7951a57081bd3c8ef01fb5899.

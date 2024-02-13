@@ -1,38 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/7]_gnome.gnome-control-center:_45.2_=E2=86=92_45.3?=
-Date: Tue, 13 Feb 2024 18:47:41 +0000
-Message-ID: <288630.patch.99499da6daed@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/7]_gnome.gnome-music:_45.0_=E2=86=92_45.1?=
+Date: Tue, 13 Feb 2024 18:47:42 +0000
+Message-ID: <288630.patch.3f5786c9cff6@nixpkgs.nixlore.dev>
 In-Reply-To: <288630@nixpkgs.nixlore.dev>
 References: <288630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288630/commits/99499da6daed50517b3cc9e9786b198527558b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288630/commits/3f5786c9cff6ba7ecbb07ba32fdc7343936722f9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/45.2...45.3
-(cherry picked from commit ad9a891acb3a8f83df59e1b963bc4e5dba4a8a9d)
+https://gitlab.gnome.org/GNOME/gnome-music/-/compare/45.0...45.1
+(cherry picked from commit a68ed7d3ded8d0b95c2e23c74925362fc94c8d02)
 ---
- pkgs/desktops/gnome/core/gnome-control-center/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-music/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index 69feddaaa84b..1bbdc1f8df7b 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -68,11 +68,11 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+index ae1ffd394655..823d90a49af6 100644
+--- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+@@ -30,13 +30,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "45.2";
-+  version = "45.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
+-  version = "45.0";
++  version = "45.1";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-DPo8My1u2stz0GxrJv/KEHjob/WerIGbKTHglndT33A=";
-+    sha256 = "sha256-selJxOhsBiTsam7Q3wnJ+uKyKYPB3KYO2GrsjvCyQAQ=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "M+dwFmImp0U31MELFTjvqIQklP/pvyyQoWyrmKuZe98=";
++    sha256 = "lZWc24AkRASNUKGpHELbiyUWWgpoUzvAOJXrNyxN3gs=";
    };
  
-   patches = [
+   nativeBuildInputs = [

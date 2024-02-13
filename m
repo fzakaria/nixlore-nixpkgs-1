@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: build with webp & zstd support
-Date: Tue, 13 Feb 2024 10:07:12 +0000
-Message-ID: <286814.r1877460157@nixpkgs.nixlore.dev>
-In-Reply-To: <286814@nixpkgs.nixlore.dev>
-References: <286814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: 4.09c -> 4.10c
+Date: Tue, 13 Feb 2024 10:43:34 +0000
+Message-ID: <287024.c1941151126@nixpkgs.nixlore.dev>
+In-Reply-To: <287024@nixpkgs.nixlore.dev>
+References: <287024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286814#pullrequestreview-1877460157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287024#issuecomment-1941151126
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Build logs look good, so I think this is quite a safe update. Probably worth considering updating the used LLVM version, but not a big priority now.

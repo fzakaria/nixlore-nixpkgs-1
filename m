@@ -1,20 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: fix update{,-bin}.sh script
-Date: Tue, 13 Feb 2024 18:01:14 +0000
-Message-ID: <288287.rc1488347958@nixpkgs.nixlore.dev>
-In-Reply-To: <288287.patch.b6dd7c8c7b8f@nixpkgs.nixlore.dev>
-References: <288287@nixpkgs.nixlore.dev> <288287.patch.b6dd7c8c7b8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bee: refactor & update; bee{-unstable,-clef}: remove; maintainers: remove attila-lendvai
+Date: Tue, 13 Feb 2024 18:17:42 +0000
+Message-ID: <288401.c1942136562@nixpkgs.nixlore.dev>
+In-Reply-To: <288401@nixpkgs.nixlore.dev>
+References: <288401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288287#discussion_r1488347958
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288401#issuecomment-1942136562
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/osu-lazer/update.sh b/pkgs/games/osu-lazer/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -I nixpkgs=../../../. -i bash -p curl jq common-updater-scripts
+> @attila-lendvai Please leave a quick ack for your removal a maintainer.
 
-why?
+yep, fine with me.
+
+happy hacking!

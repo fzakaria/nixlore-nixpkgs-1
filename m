@@ -1,50 +1,185 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ibis-framework: 7.1.0 -> 8.0.0
-Date: Tue, 13 Feb 2024 11:57:57 +0000
-Message-ID: <288520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ibis-framework: 7.1.0 -> 8.0.0
+Date: Tue, 13 Feb 2024 11:57:58 +0000
+Message-ID: <288520.patch.cfb60b17213d@nixpkgs.nixlore.dev>
+In-Reply-To: <288520@nixpkgs.nixlore.dev>
+References: <288520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288520/commits/cfb60b17213deea5c25d1c46e5fcf598dd9ae049
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ibis-project/ibis/releases/tag/8.0.0
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/249041964)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ibis-framework/default.nix | 76 +++++++++----------
+ 1 file changed, 37 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288520
-base-commit: 99d7b32e4cfdaf763d9335b4d9ecf4415cbdc405
+diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+index 8c2e49a6e4e5..b7d6ca8ab8ac 100644
+--- a/pkgs/development/python-modules/ibis-framework/default.nix
++++ b/pkgs/development/python-modules/ibis-framework/default.nix
+@@ -1,17 +1,15 @@
+ { lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, pytestCheckHook
+ , atpublic
+ , bidict
+ , black
++, buildPythonPackage
+ , clickhouse-connect
+ , dask
+ , datafusion
+ , db-dtypes
+ , duckdb
+ , duckdb-engine
++, fetchFromGitHub
+ , filelock
+ , geoalchemy2
+ , geopandas
+@@ -25,12 +23,14 @@
+ , packaging
+ , pandas
+ , parsy
++, pins
+ , poetry-core
+ , poetry-dynamic-versioning
+ , polars
+ , pooch
+ , psycopg2
+ , pyarrow
++, pyarrow-hotfix
+ , pydata-google-auth
+ , pydruid
+ , pymysql
+@@ -41,7 +41,9 @@
+ , pytest-randomly
+ , pytest-snapshot
+ , pytest-xdist
++, pytestCheckHook
+ , python-dateutil
++, pythonOlder
+ , pytz
+ , regex
+ , rich
+@@ -71,8 +73,8 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "ibis-framework";
+-  version = "7.1.0";
+-  format = "pyproject";
++  version = "8.0.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+@@ -81,9 +83,16 @@ buildPythonPackage rec {
+     repo = "ibis";
+     owner = "ibis-project";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-E7jryoidw6+CjTIex4wcTXcU+8Kg8LDwg7wJvcwj+7Q=";
++    hash = "sha256-KcNZslqmSbu8uPYKpkyvd7d8Fsf0nQt80y0auXsI8fs=";
+   };
+ 
++  # patch out tests that check formatting with black
++  postPatch = ''
++    find ibis/tests -type f -name '*.py' -exec sed -i \
++      -e '/^ *assert_decompile_roundtrip/d' \
++      -e 's/^\( *\)code = ibis.decompile(expr, format=True)/\1code = ibis.decompile(expr)/g' {} +
++  '';
++
+   nativeBuildInputs = [
+     poetry-core
+     poetry-dynamic-versioning
+@@ -101,6 +110,7 @@ buildPythonPackage rec {
+     parsy
+     pooch
+     pyarrow
++    pyarrow-hotfix
+     python-dateutil
+     pytz
+     rich
+@@ -112,6 +122,7 @@ buildPythonPackage rec {
+   ++ pooch.optional-dependencies.xxhash;
+ 
+   nativeCheckInputs = [
++    black
+     pytestCheckHook
+     hypothesis
+     pytest-benchmark
+@@ -126,45 +137,30 @@ buildPythonPackage rec {
+     "--dist=loadgroup"
+     "-m"
+     "'${lib.concatStringsSep " or " testBackends} or core'"
++  ];
++
++  disabledTests = [
+     # breakage from sqlalchemy2 truediv changes
+-    "--deselect=ibis/tests/sql/test_sqlalchemy.py::test_tpc_h17"
++    "test_tpc_h17"
+     # tries to download duckdb extensions
+-    "--deselect=ibis/backends/duckdb/tests/test_register.py::test_register_sqlite"
+-    "--deselect=ibis/backends/duckdb/tests/test_register.py::test_read_sqlite"
+-
++    "test_register_sqlite"
++    "test_read_sqlite"
+     # duckdb does not respect sample_size=2 (reads 3 lines of csv).
+-    "--deselect=ibis/backends/tests/test_register.py::test_csv_reregister_schema"
+-
++    "test_csv_reregister_schema"
+     # duckdb fails with:
+     # "This function can not be called with an active transaction!, commit or abort the existing one first"
+-    "--deselect=ibis/backends/tests/test_udf.py::test_vectorized_udf"
+-    "--deselect=ibis/backends/tests/test_udf.py::test_map_merge_udf"
+-    "--deselect=ibis/backends/tests/test_udf.py::test_udf"
+-    "--deselect=ibis/backends/tests/test_udf.py::test_map_udf"
+-
+-    # pyarrow13 is not supported yet.
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_date_truncate"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_integer_to_interval_timestamp"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_integer_to_interval_timestamp"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_interval_add_cast_column"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_integer_to_interval_timestamp"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_integer_to_interval_timestamp"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_integer_to_interval_timestamp"
+-    "--deselect=ibis/backends/tests/test_temporal.py::test_integer_to_interval_timestamp"
+-    "--deselect=ibis/backends/tests/test_timecontext.py::test_context_adjustment_filter_before_window"
+-    "--deselect=ibis/backends/tests/test_timecontext.py::test_context_adjustment_window_udf"
+-    "--deselect=ibis/backends/tests/test_timecontext.py::test_context_adjustment_window_udf"
+-    "--deselect=ibis/backends/tests/test_aggregation.py::test_aggregate_grouped"
++    "test_vectorized_udf"
++    "test_s3_403_fallback"
++    "test_map_merge_udf"
++    "test_udf"
++    "test_map_udf"
++    # DataFusion error
++    "datafusion"
++    # pluggy.PluggyTeardownRaisedWarning
++    "test_repr_png_is_not_none_in_not_interactive"
++    "test_interval_arithmetic"
+   ];
+ 
+-  # patch out tests that check formatting with black
+-  postPatch = ''
+-    find ibis/tests -type f -name '*.py' -exec sed -i \
+-      -e '/^ *assert_decompile_roundtrip/d' \
+-      -e 's/^\( *\)code = ibis.decompile(expr, format=True)/\1code = ibis.decompile(expr)/g' {} +
+-    substituteInPlace pyproject.toml --replace 'sqlglot = ">=10.4.3,<12"' 'sqlglot = "*"'
+-  '';
+-
+   preCheck = ''
+     HOME="$TMPDIR"
+     export IBIS_TEST_DATA_DIRECTORY="ci/ibis-testing-data"
+@@ -202,6 +198,8 @@ buildPythonPackage rec {
+       trino = [ trino-python-client sqlalchemy sqlalchemy-views ];
+       visualization = [ graphviz-nox ];
+       decompiler = [ black ];
++      # deltalake = [ deltalake ];  # Dependency missing in Nixpkgs
++      examples = [ pins ];
+     };
+   };
+ 

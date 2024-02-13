@@ -1,22 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.23 -> 0.4.24
-Date: Tue, 13 Feb 2024 17:00:06 +0000
-Message-ID: <286948.rc1488256954@nixpkgs.nixlore.dev>
-In-Reply-To: <286948.rc1486759333@nixpkgs.nixlore.dev>
-References: <286948@nixpkgs.nixlore.dev> <286948.rc1486759333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpvc: 1.3 -> 1.4-unstable-2024-07-09
+Date: Tue, 13 Feb 2024 18:33:22 +0000
+Message-ID: <286590.c1942159780@nixpkgs.nixlore.dev>
+In-Reply-To: <286590@nixpkgs.nixlore.dev>
+References: <286590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286948#discussion_r1488256954
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286590#issuecomment-1942159780
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-> @@ -89,6 +89,8 @@ buildPythonPackage rec {
->      "testKde3"
->      "testKde5"
->      "testKde6"
-> +    # Invokes python manually in a subprocess, which does not have the correct dependencies
+Result of `nixpkgs-review pr 286590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ok fair enough, fine with me
+  2 packages built:
+
+- mpvc
+- mpvc.doc

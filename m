@@ -1,56 +1,55 @@
 From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] grafanaPlugins.marcusolsson-csv-datasource: init at 0.6.19
-Date: Tue, 13 Feb 2024 19:44:08 +0000
-Message-ID: <288642.patch.7928b64accd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] grafanaPlugins.marcusolsson-json-datasource: init at 1.3.17
+Date: Tue, 13 Feb 2024 19:44:09 +0000
+Message-ID: <288642.patch.33a745c4f7df@nixpkgs.nixlore.dev>
 In-Reply-To: <288642@nixpkgs.nixlore.dev>
 References: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/7928b64accd50519f77b4701fe8572cea41f08fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/33a745c4f7df2c174eb4d365803fbfdec948f749
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../marcusolsson-csv-datasource/default.nix    | 18 ++++++++++++++++++
- .../monitoring/grafana/plugins/plugins.nix     |  1 +
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/marcusolsson-csv-datasource/default.nix
+ .../marcusolsson-json-datasource/default.nix        | 13 +++++++++++++
+ pkgs/servers/monitoring/grafana/plugins/plugins.nix |  3 ++-
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-csv-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-csv-datasource/default.nix
+diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix
 new file mode 100644
-index 000000000000..bafa04400514
+index 000000000000..f2ca72a12134
 --- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-csv-datasource/default.nix
-@@ -0,0 +1,18 @@
++++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix
+@@ -0,0 +1,13 @@
 +{ grafanaPlugin, lib }:
 +
 +grafanaPlugin rec {
-+  pname = "marcusolsson-csv-datasource";
-+  version = "0.6.19";
-+  zipHash = {
-+    x86_64-linux = "sha256-HCwh8v9UeO7eeESZ78Hj6uvLext/x7bPfACe1u2BqTM=";
-+    aarch64-linux = "sha256-2Qtwe34fe8KlIye3RuuNLjlWWgXGJvAmwWUnZD8LdWE=";
-+    x86_64-darwin = "sha256-6sGA06INQbiRCd23ykdtUWAR+oA3YFh57KBT7zWUP44=";
-+    aarch64-darwin = "sha256-gzQRcPeRqLvl27SB18hTTtcHx/namT2V0NOgX5J1mbs=";
-+  };
++  pname = "marcusolsson-json-datasource";
++  version = "1.3.17";
++  zipHash = "sha256-L1G5s9fEEuvNs5AWXlT00f+dU2/2Rtjm4R3kpFc4NRg=";
 +  meta = with lib; {
-+    description = "The Grafana CSV Datasource plugin is designed to load CSV data into Grafana, expanding your capabilities to visualize and analyze data stored in CSV (Comma-Separated Values) format.";
++    description = "The Grafana JSON Datasource plugin empowers you to seamlessly integrate JSON data into Grafana.";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ nagisa ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index d2cb4b3424df..6718ea521ac2 100644
+index 6718ea521ac2..cd33e70b6387 100644
 --- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
 +++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -22,6 +22,7 @@
+@@ -20,9 +20,10 @@
+   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
+   grafana-polystat-panel = callPackage ./grafana-polystat-panel { };
    grafana-worldmap-panel = callPackage ./grafana-worldmap-panel { };
-   marcusolsson-dynamictext-panel = callPackage ./marcusolsson-dynamictext-panel { };
+-  marcusolsson-dynamictext-panel = callPackage ./marcusolsson-dynamictext-panel { };
    marcusolsson-calendar-panel = callPackage ./marcusolsson-calendar-panel { };
-+  marcusolsson-csv-datasource = callPackage ./marcusolsson-csv-datasource { };
+   marcusolsson-csv-datasource = callPackage ./marcusolsson-csv-datasource { };
++  marcusolsson-dynamictext-panel = callPackage ./marcusolsson-dynamictext-panel { };
++  marcusolsson-json-datasource = callPackage ./marcusolsson-json-datasource { };
    redis-app = callPackage ./redis-app { };
    redis-datasource = callPackage ./redis-datasource { };
    redis-explorer-app = callPackage ./redis-explorer-app { };

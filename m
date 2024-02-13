@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmlive: 5.3.1 -> 5.3.2
-Date: Tue, 13 Feb 2024 07:23:31 +0000
-Message-ID: <288319.r1877019068@nixpkgs.nixlore.dev>
-In-Reply-To: <288319@nixpkgs.nixlore.dev>
-References: <288319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.3.0.post -> 1.3.1
+Date: Tue, 13 Feb 2024 07:26:43 +0000
+Message-ID: <288409.c1940576116@nixpkgs.nixlore.dev>
+In-Reply-To: <288409@nixpkgs.nixlore.dev>
+References: <288409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288319#pullrequestreview-1877019068
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288409#issuecomment-1940576116
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 288409` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  4 packages built:
+
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist

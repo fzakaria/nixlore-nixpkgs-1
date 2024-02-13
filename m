@@ -1,23 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiowebostv: 0.3.3 -> 0.4.0
-Date: Tue, 13 Feb 2024 14:08:43 +0000
-Message-ID: <288555.c1941600921@nixpkgs.nixlore.dev>
-In-Reply-To: <288555@nixpkgs.nixlore.dev>
-References: <288555@nixpkgs.nixlore.dev>
+Subject: Re: `python311Packages.google-auth-oauthlib` build failure on x86_64-linux as of `8769e848`
+Date: Tue, 13 Feb 2024 14:13:24 +0000
+Message-ID: <288424.c1941609973@nixpkgs.nixlore.dev>
+In-Reply-To: <288424@nixpkgs.nixlore.dev>
+References: <288424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288555#issuecomment-1941600921
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288424#issuecomment-1941609973
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I could not reproduce this, when I built the package it worked. Could it perhaps be some impurities in those tests? It seems it is some kind of port conflict (which the test seems to test).
 
-  5 packages built:
-
-- home-assistant-component-tests.webostv
-- python311Packages.aiowebostv
-- python311Packages.aiowebostv.dist
-- python312Packages.aiowebostv
-- python312Packages.aiowebostv.dist
+Seems those tests have been reported to be flakey upstream a few times:
+https://github.com/googleapis/google-auth-library-python-oauthlib/issues?q=is%3Aissue+test_run_local_server_occupied_port+is%3Aclosed

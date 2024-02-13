@@ -1,52 +1,42 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "Mateusz Wykurz" <wykurz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rcp: 0.5.0 -> 0.6.0
-Date: Tue, 13 Feb 2024 05:13:16 +0000
-Message-ID: <288457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rcp: 0.5.0 -> 0.6.0
+Date: Tue, 13 Feb 2024 05:13:17 +0000
+Message-ID: <288457.patch.c1984a920f1e@nixpkgs.nixlore.dev>
+In-Reply-To: <288457@nixpkgs.nixlore.dev>
+References: <288457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288457/commits/c1984a920f1e34dad268451d18efb0a20b01b592
 X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `rcp` to version 0.6.0 brings in two features:
-- Add --summary option to all tools allowing to display the summary of what has been done
-- Improve performance of rlink when used with the --update flag by reducing the number of IO operations to the <src> directory filesystem
-See: https://github.com/wykurz/rcp/releases/tag/v0.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rc/rcp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288457
-base-commit: 266cab6802cde0abcfbccb8a8077bb6b895e4d0a
+diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
+index 109d81bec9f5..0a9661f2a97a 100644
+--- a/pkgs/by-name/rc/rcp/package.nix
++++ b/pkgs/by-name/rc/rcp/package.nix
+@@ -5,16 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rcp";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wykurz";
+     repo = "rcp";
+     rev = "v${version}";
+-    hash = "sha256-5CqQwTJAQhO9mLfMan6JhNY3N2gfwR6wmGtVBYzVxuc=";
++    hash = "sha256-a/gjphldS17W2OWUXpo+bayqaxINVLI7B27wlicT4Ks=";
+   };
+ 
+-  cargoHash = "sha256-sF7RjuVRNfJa3vw71S+BKIBLeWT6biekAE/56BsZYkw=";
++  cargoHash = "sha256-i8CrS0WlqlyXmI1waYrbiSFifAn5vqRW0YeQ1Izu0XE=";
+ 
+   checkFlags = [
+     # this test also sets setuid permissions on a test file (3oXXX) which doesn't work in a sandbox

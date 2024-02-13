@@ -1,31 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.3a -> 3.4
-Date: Tue, 13 Feb 2024 13:53:35 +0000
-Message-ID: <288507.rc1487898464@nixpkgs.nixlore.dev>
-In-Reply-To: <288507.patch.0976b724de72@nixpkgs.nixlore.dev>
-References: <288507@nixpkgs.nixlore.dev> <288507.patch.0976b724de72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ldso: avoid instance of nixpkgs
+Date: Tue, 13 Feb 2024 13:56:22 +0000
+Message-ID: <288509.c1941577853@nixpkgs.nixlore.dev>
+In-Reply-To: <288509@nixpkgs.nixlore.dev>
+References: <288509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288507#discussion_r1487898464
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288509#issuecomment-1941577853
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
-> @@ -25,21 +25,17 @@ in
-> [...]
->    outputs = [ "out" "man" ];
->  
->    src = fetchFromGitHub {
->      owner = "tmux";
->      repo = "tmux";
->      rev = finalAttrs.version;
-> -    sha256 = "sha256-SygHxTe7N4y7SdzKixPFQvqRRL57Fm8zWYHfTpW+yVY=";
-> +    sha256 = "sha256-RX3RZ0Mcyda7C7im1r4QgUxTnp95nfpGgQ2HRxr0s64=";
+Ok, I'm glad we managed to find some compromise. Given that it's legacy support, I don't expect those constants to change.
 
-Might be a good opportunity to modernize this package:
+Probably a better name for `environment.ldso32` would be `environment.ldso_legacy` or `environment.x86_64_fallback` given how environment-specific it is. But all of this is a bit of a puzzle.
 
-```suggestion
-    hash = "sha256-RX3RZ0Mcyda7C7im1r4QgUxTnp95nfpGgQ2HRxr0s64=";
-```
+> does it still make such a difference when other 32-bit libs are already being evaluated like...
+
+It still saves 1.4% of GC in my non-scientific test. I'm also thinking of server scenarios where those options would not be enabled.

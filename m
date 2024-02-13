@@ -1,47 +1,81 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.oauthlib: refactor
-Date: Tue, 13 Feb 2024 21:47:16 +0000
-Message-ID: <288675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.oauthlib: refactor
+Date: Tue, 13 Feb 2024 21:47:17 +0000
+Message-ID: <288675.patch.604d1e2530cf@nixpkgs.nixlore.dev>
+In-Reply-To: <288675@nixpkgs.nixlore.dev>
+References: <288675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288675/commits/604d1e2530cfc0d163d7bab9e8e1e6cf4409760c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/oauthlib/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288675
-base-commit: 8bbfcea60ecae84608909b377eff0c9a9c1e686e
+diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
+index 424e35c5d3a9..9f240535256a 100644
+--- a/pkgs/development/python-modules/oauthlib/default.nix
++++ b/pkgs/development/python-modules/oauthlib/default.nix
+@@ -7,6 +7,7 @@
+ , pyjwt
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ 
+ # for passthru.tests
+ , django-allauth
+@@ -18,27 +19,31 @@
+ buildPythonPackage rec {
+   pname = "oauthlib";
+   version = "3.2.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "oauthlib";
++    repo = "oauthlib";
+     rev = "v${version}";
+     hash = "sha256-KADS1pEaLYi86LEt2VVuz8FVTBANzxC8EeQLgGMxuBU=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    blinker
+-    cryptography
+-    pyjwt
++  nativeBuildInputs = [
++    setuptools
+   ];
+ 
++  passthru.optional-dependencies = {
++    rsa = [ cryptography ];
++    signedtoken = [ cryptography pyjwt ];
++    signals = [ blinker ];
++  };
++
+   nativeCheckInputs = [
+     mock
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "oauthlib"
+@@ -53,8 +58,9 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
++    changelog = "https://github.com/oauthlib/oauthlib/blob/${src.rev}/CHANGELOG.rst";
+     description = "Generic, spec-compliant, thorough implementation of the OAuth request-signing logic";
+-    homepage = "https://github.com/idan/oauthlib";
++    homepage = "https://github.com/oauthlib/oauthlib";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ prikhi ];
+   };

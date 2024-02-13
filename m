@@ -1,38 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
-Date: Mon, 12 Feb 2024 23:16:24 +0000
-Message-ID: <285505.c1939766808@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2024 02:44:27 +0000
+Message-ID: <285505.c1940329856@nixpkgs.nixlore.dev>
 In-Reply-To: <285505@nixpkgs.nixlore.dev>
 References: <285505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1939766808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1940329856
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285505` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- ns-3
-
-  16 packages built:
-
-- hepmc3
-- python311Packages.hepmc3
-- python311Packages.xrootd
-- python311Packages.xrootd.dist
-- python312Packages.hepmc3
-- python312Packages.xrootd
-- python312Packages.xrootd.dist
-- root
-- root.debug
-- xfitter
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
-- yoda-with-root
+I'll test locally/on LXPLUS these 2 days.

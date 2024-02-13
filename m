@@ -1,51 +1,74 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] grafanaPlugins: fix update script/add some interesting data source plugins
-Date: Tue, 13 Feb 2024 19:43:53 +0000
-Message-ID: <288642@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] grafanaPlugins: modify the update script to work for all systems
+Date: Tue, 13 Feb 2024 19:43:54 +0000
+Message-ID: <288642.patch.31483e284748@nixpkgs.nixlore.dev>
+In-Reply-To: <288642@nixpkgs.nixlore.dev>
+References: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/31483e28474895b4c0a93bae87425c0dcf254975
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds a bunch of additional data source plugins for grafana. Most of these are grafana-maintained. I only added sources I myself am interested in.
-
-One thing that came to mind is that this isn't something that needs to be manually maintained though. We could easily scrape the entire https://grafana.com/grafana/plugins/ on each update.nix invocation if we wanted to, I… think.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also now grabs checksums off the API which saves on downloads and
+such.
 ---
+ .../grafana/plugins/update-grafana-plugin.sh  | 44 +++++++++++++++++--
+ 1 file changed, 41 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288642
-base-commit: 225211d8031e252e5019bcc001554f971b7d0618
+diff --git a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
+index dd8f050c633c..db1463c7333c 100755
+--- a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
++++ b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
+@@ -1,8 +1,46 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq common-updater-scripts
++#!nix-shell -i bash -p nix curl jq common-updater-scripts
+ 
+ set -eu -o pipefail
+ 
++cd "${0%/*}"/../../../../../
++
++
+ readonly plugin_name="$1"
+-readonly latest_version="$(curl "https://grafana.com/api/plugins/${plugin_name}" | jq -r .version)"
+-update-source-version "grafanaPlugins.${plugin_name}" "$latest_version"
++readonly api_response="$(curl --silent "https://grafana.com/api/plugins/${plugin_name}")"
++readonly latest_version="$(echo "$api_response" | jq -r .version)"
++
++update() {
++    local system="${2:+--system=$2}"
++    local pkg="$(echo "$api_response" | jq -e .packages.\""$1"\")"
++    if echo "$pkg" | jq -er .sha256 > /dev/null; then
++        local hash="$(echo "$pkg" | jq -er .sha256)"
++    else
++        # Some packages only have an md5 hash. Download the file for hash computation.
++        local urlPath="$(echo "$pkg" | jq -er .downloadUrl)"
++        local hash="$(nix-prefetch-url --type sha256 --name "$plugin_name" "https://grafana.com$urlPath")"
++    fi
++    hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash")"
++    # Set version number to a random number first to force update to happen.
++    #
++    # `update-source-version` will exit early if it considers the version number to be the same.
++    # However we have already downloaded the file and computed the hash, so it makes sense to set
++    # the newly computed information unconditionally.
++    #
++    # As an example of a workflow that was made more complicated than strictly necessary is my own
++    # attempts to improve this script where I spent multiple hours investigating why the update
++    # script would refuse to update a hash that I intentionally malformed (in hopes to test the
++    # operation of this script.)
++    update-source-version $system "grafanaPlugins.${plugin_name}" $RANDOM "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
++    update-source-version $system "grafanaPlugins.${plugin_name}" "$latest_version" "$hash"
++}
++
++if echo "$api_response" | jq -e .packages.any > /dev/null; then
++    # the package contains an "any" package, so there should be only one zipHash.
++    update "any"
++else
++    update "linux-amd64" "x86_64-linux"
++    update "linux-arm64" "aarch64-linux"
++    update "darwin-amd64" "x86_64-darwin"
++    update "darwin-arm64" "aarch64-darwin"
++fi

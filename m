@@ -1,55 +1,38 @@
-From: "iNode" <iNode@users.noreply.github.com>
+From: "Stanislav Krupoderov" <369358+iNode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] yandex-browser-stable: 23.9.1.962-1 -> 24.1.1.940-1
-Date: Tue, 13 Feb 2024 12:52:27 +0000
-Message-ID: <288535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] yandex-browser-stable: 23.9.1.962-1 -> 24.1.1.917-1
+Date: Tue, 13 Feb 2024 12:52:28 +0000
+Message-ID: <288535.patch.b3fc061195c6@nixpkgs.nixlore.dev>
+In-Reply-To: <288535@nixpkgs.nixlore.dev>
+References: <288535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288535/commits/b3fc061195c6e56429c14c7b664f0c38bea02a1e
 X-GitHub-Login: iNode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Available since 2024-Feb-12 (no changelog available).
-
-Discontinues PR #288050
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/yandex-browser/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-
-CC for maintainers: @dan4ik605743, @ionutnechita - please take a look when you'll have some time.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288535
-base-commit: 40a7b182e0a00245d69f6b8c1dfd3ea4bfc6257c
+diff --git a/pkgs/applications/networking/browsers/yandex-browser/default.nix b/pkgs/applications/networking/browsers/yandex-browser/default.nix
+index 24148153cf89..8ec28cc15f01 100644
+--- a/pkgs/applications/networking/browsers/yandex-browser/default.nix
++++ b/pkgs/applications/networking/browsers/yandex-browser/default.nix
+@@ -56,13 +56,13 @@ let
+   version = {
+     corporate = "23.9.1.1016-1";
+     beta = "23.9.1.1028-1";
+-    stable = "23.9.1.962-1";
++    stable = "24.1.1.917-1";
+   }.${edition};
+ 
+   hash = {
+     corporate = "sha256-A/MjphA6vefDzPmShpPbgjDTl4WnCiZWuHofy1Djrzc=";
+     beta = "sha256-vnz1weMwR3V/mBNzrJ0iqnA/aifYTCucW+9kyy/0SnA=";
+-    stable = "sha256-VrDqFLvK7RdnV6Yt1DILu7mV1WFcilOH5+VKlCdpXjc=";
++    stable = "sha256-szi6rQs6K00Wrd/liYroMwD9OqwYWCrQFmZBjRTGESo=";
+   }.${edition};
+ 
+   app = {

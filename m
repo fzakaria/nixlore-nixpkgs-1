@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver: 5.7.0 -> 5.7.1
-Date: Tue, 13 Feb 2024 20:04:54 +0000
-Message-ID: <288564.c1942344556@nixpkgs.nixlore.dev>
-In-Reply-To: <288564@nixpkgs.nixlore.dev>
-References: <288564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.22.0 -> 0.23.0
+Date: Tue, 13 Feb 2024 20:07:27 +0000
+Message-ID: <288646.c1942352173@nixpkgs.nixlore.dev>
+In-Reply-To: <288646@nixpkgs.nixlore.dev>
+References: <288646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288564#issuecomment-1942344556
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288646#issuecomment-1942352173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #288647
+Result of `nixpkgs-review pr 288646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rye

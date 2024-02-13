@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ledfx: 2.0.92 -> 2.0.93
-Date: Tue, 13 Feb 2024 13:14:03 +0000
-Message-ID: <288543.patch.b6446633d7d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ledfx: fix formatting
+Date: Tue, 13 Feb 2024 13:14:04 +0000
+Message-ID: <288543.patch.46812072e8d7@nixpkgs.nixlore.dev>
 In-Reply-To: <288543@nixpkgs.nixlore.dev>
 References: <288543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288543/commits/b6446633d7d83cead2390b31fcdba44546aabdf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288543/commits/46812072e8d7b4416f94d8f546a9dbc7a8856d99
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/applications/audio/ledfx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/ledfx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
-index 3c6d807714bf..04380e22fdbf 100644
+index 04380e22fdbf..e4c9272ba2f8 100644
 --- a/pkgs/applications/audio/ledfx/default.nix
 +++ b/pkgs/applications/audio/ledfx/default.nix
-@@ -5,12 +5,12 @@
- 
+@@ -6,7 +6,7 @@
  python3.pkgs.buildPythonPackage rec {
    pname = "ledfx";
--  version = "2.0.92";
-+  version = "2.0.93";
-   pyproject= true;
+   version = "2.0.93";
+-  pyproject= true;
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-tt2D8pjU/SClweAn9vHYl+H1POdB1u2SQfrnZZvBQ7I=";
-+    hash = "sha256-A34GY7uhkHcrofjeFzK3l/Uzr+aoQQ5JERK+HUhoosM=";
-   };
- 
-   pythonRelaxDeps = true;

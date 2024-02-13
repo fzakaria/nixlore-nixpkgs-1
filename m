@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord: lock ozone wayland behind NIXOS_OZONE_WL envvar
-Date: Thu, 08 Feb 2024 23:01:40 +0000
-Message-ID: <262343.c1935067748@nixpkgs.nixlore.dev>
-In-Reply-To: <262343@nixpkgs.nixlore.dev>
-References: <262343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lomiri.morph-browser: init at 1.1.0
+Date: Tue, 13 Feb 2024 09:09:06 +0000
+Message-ID: <262433.c1940840694@nixpkgs.nixlore.dev>
+In-Reply-To: <262433@nixpkgs.nixlore.dev>
+References: <262433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262343#issuecomment-1935067748
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262433#issuecomment-1940840694
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@C0rn3j not really, the patch needs to go to chromium, and there's the -v1 vs -v3 distinction...
+Ping @SuperSandro2000, anything else?

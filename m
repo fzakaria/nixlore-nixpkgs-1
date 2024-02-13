@@ -1,109 +1,54 @@
-From: "Caleb Maclennan" <caleb@alerque.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages: Add maintainer flag for assorted LuaRocks I maintain upstream
-Date: Tue, 13 Feb 2024 21:09:29 +0000
-Message-ID: <288665.patch.c3ad924a7d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <288665@nixpkgs.nixlore.dev>
-References: <288665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmasq: 2.89 -> 2.90
+Date: Tue, 13 Feb 2024 21:10:05 +0000
+Message-ID: <288666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288665/commits/c3ad924a7d0b0fa6239f05e77a9605e94f294f9b
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288666
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All these are now Lunar Modules projects for which I am an upstream
-maintainer. Some of them I am now the primary active developer, some
-I am just the release manager, and some just a contributer with admin
-access. Since I both have an interest in distribution going smoothly and
-also use these downstream in nixpkgs it makes sense to be looped in.
----
- maintainers/scripts/luarocks-packages.csv | 26 +++++++++++------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 1eaef0621fbd..684fa2d028f0 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -6,12 +6,12 @@ basexx,,,,,,
- bcrypt,,,,,,ulysseszhan
- binaryheap,,,,,,vcunat
- bit32,,,,,5.1,lblasc
--busted,,,,,,
-+busted,,,,,,alerque
- busted-htest,,,,,,mrcjkb
- cassowary,,,,,,alerque
- cldr,,,,,,alerque
- commons.nvim,,,,,5.1,mrcjkb
--compat53,,,,,,vcunat
-+compat53,,,,,,vcunat alerque
- coop.nvim,,,,,,
- cosmo,,,,,,
- coxpcall,,,,1.17.0-1,,
-@@ -37,7 +37,7 @@ inspect,,,,,,
- jsregexp,,,,0.0.7-2,,
- kulala.nvim,,,,,,
- ldbus,,,https://luarocks.org/dev,,,
--ldoc,,,,,,
-+ldoc,,,,,,alerque
- lgi,,,,,,
- linenoise,https://raw.githubusercontent.com/hoelzro/lua-linenoise/master/linenoise-0.9-1.rockspec,,,,,
- ljsyscall,,,,,5.1,lblasc
-@@ -61,7 +61,7 @@ lua-cjson,,,,,,
- lua-cmsgpack,,,,,,
- lua-curl,,,,,,
- lua-ffi-zlib,,,,,,
--lua-iconv,,,,7.0.0,,
-+lua-iconv,,,,7.0.0,,alerque
- lua-lsp,,,,,,
- lua-messagepack,,,,,,
- lua-protobuf,,,,,,lockejan
-@@ -77,10 +77,10 @@ lua-toml,,,,,,
- lua-utils.nvim,,,,,,mrcjkb
- lua-yajl,,,,,,pstn
- lua-zlib,,,,,,koral
--lua_cliargs,,,,,,
-+lua_cliargs,,,,,,alerque
- luabitop,https://raw.githubusercontent.com/teto/luabitop/master/luabitop-1.0.2-3.rockspec,,,,,
--luacheck,,,,,,
--luacov,,,,,,
-+luacheck,,,,,,alerque
-+luacov,,,,,,alerque
- luacov-reporter-lcov,,,,,,ulysseszhan
- luadbi,,,,,,
- luadbi-mysql,,,,,,
-@@ -90,7 +90,7 @@ luaepnf,,,,,,
- luaevent,,,,,,
- luaexpat,,,,,,arobyn flosse
- luaffi,,,https://luarocks.org/dev,,,
--luafilesystem,,,,,,flosse
-+luafilesystem,,,,,,flosse alerque
- lualdap,,,,,,aanderse
- lualine.nvim,,,https://luarocks.org/dev,,,
- lualogging,,,,,,
-@@ -103,12 +103,12 @@ luarocks-build-rust-mlua,,,,,,mrcjkb
- luarocks-build-tree-sitter-cli,,,,,,
- luarocks-build-treesitter-parser,,,,,,mrcjkb
- luarocks-build-treesitter-parser-cpp,,,,,,mrcjkb
--luasec,,,,,,flosse
-+luasec,,,,,,flosse alerque
- luasnip,,,,,,
--luasocket,,,,,,
-+luasocket,,,,,,alerque
- luasql-sqlite3,,,,,,
--luassert,,,,,,
--luasystem,,,,,,
-+luassert,,,,,,alerque
-+luasystem,,,,,,alerque
- luatext,,,,,,
- luaunbound,,,,,,
- luaunit,,,,,,lockejan
-@@ -157,7 +157,7 @@ rocks-git.nvim,,,,,5.1,mrcjkb
- rocks.nvim,,,,,5.1,mrcjkb
- rtp.nvim,,,,,5.1,mrcjkb
- rustaceanvim,,,,,5.1,mrcjkb
--say,,,,,,
-+say,,,,,,alerque
- serpent,,,,,,lockejan
- sofa,,,,,,f4z3r
- sqlite,,,,,,
+Fixes CVE-2023-50387 and CVE-2023-50868.
+
+Announcement:
+https://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/2024q1/017430.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Built and tested on top of master.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288666
+base-commit: 040ea8261c8513986ad46f7ee4482a784cd3ac59

@@ -1,51 +1,51 @@
 From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/22] grafanaPlugins.bsull-console-datasource: init at 1.0.1
-Date: Tue, 13 Feb 2024 19:43:59 +0000
-Message-ID: <288642.patch.aaf91192fb22@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/22] grafanaPlugins.fetzerch-sunandmoon-datasource: init at 0.3.3
+Date: Tue, 13 Feb 2024 19:44:00 +0000
+Message-ID: <288642.patch.4a6dda0693cd@nixpkgs.nixlore.dev>
 In-Reply-To: <288642@nixpkgs.nixlore.dev>
 References: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/aaf91192fb223acacfbe8b33ef03ea12417a8d56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/4a6dda0693cdc7187fcdfc6a69c3ee47c12ffb5d
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/bsull-console-datasource/default.nix    | 13 +++++++++++++
+ .../fetzerch-sunandmoon-datasource/default.nix      | 13 +++++++++++++
  pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
  2 files changed, 14 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/bsull-console-datasource/default.nix
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/fetzerch-sunandmoon-datasource/default.nix
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/bsull-console-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/bsull-console-datasource/default.nix
+diff --git a/pkgs/servers/monitoring/grafana/plugins/fetzerch-sunandmoon-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/fetzerch-sunandmoon-datasource/default.nix
 new file mode 100644
-index 000000000000..30f38f1c4ae4
+index 000000000000..3c1c3410f248
 --- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/bsull-console-datasource/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/fetzerch-sunandmoon-datasource/default.nix
 @@ -0,0 +1,13 @@
 +{ grafanaPlugin, lib }:
 +
 +grafanaPlugin rec {
-+  pname = "bsull-console-datasource";
-+  version = "1.0.1";
-+  zipHash = "sha256-V6D/VIdwwQvG21nVMXD/xF86Uy8WRecL2RjyDTZr1wQ=";
++  pname = "fetzerch-sunandmoon-datasource";
++  version = "0.3.3";
++  zipHash = "sha256-IJe1OiPt9MxqqPymuH0K27jToSb92M0P4XGZXvk0paE=";
 +  meta = with lib; {
-+    description = "This is a streaming Grafana data source which can connect to the Tokio console subscriber.";
-+    license = licenses.asl20;
++    description = "SunAndMoon is a Datasource Plugin for Grafana that calculates the position of Sun and Moon as well as the Moon illumination using SunCalc.";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ nagisa ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index 94352fc12210..8e08d316f953 100644
+index 8e08d316f953..d72a4455c055 100644
 --- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
 +++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -4,6 +4,7 @@
+@@ -6,6 +6,7 @@
  
-   grafanaPlugin = callPackage ./grafana-plugin.nix { };
- 
-+  bsull-console-datasource = callPackage ./bsull-console-datasource { };
+   bsull-console-datasource = callPackage ./bsull-console-datasource { };
    doitintl-bigquery-datasource = callPackage ./doitintl-bigquery-datasource { };
++  fetzerch-sunandmoon-datasource = callPackage ./fetzerch-sunandmoon-datasource { };
    grafadruid-druid-datasource = callPackage ./grafadruid-druid-datasource { };
    grafana-clickhouse-datasource = callPackage ./grafana-clickhouse-datasource { };
+   grafana-clock-panel = callPackage ./grafana-clock-panel { };

@@ -1,94 +1,286 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] picom-next: alias to picom
-Date: Tue, 13 Feb 2024 21:14:57 +0000
-Message-ID: <288667.patch.e084adaf44bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] picom: migrate to by-name
+Date: Tue, 13 Feb 2024 21:14:58 +0000
+Message-ID: <288667.patch.51aca4dadd20@nixpkgs.nixlore.dev>
 In-Reply-To: <288667@nixpkgs.nixlore.dev>
 References: <288667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288667/commits/e084adaf44bbf0f4ae8bdfb24b03608fe05cb996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288667/commits/51aca4dadd20e3a0ff4908d3036a73c703e8a0fb
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since picom v11 there is no more reason to keep a separate picom
-derivation that tracks the `next` branch from upstream since the current
-release is basically the `next` branch.
-
-Also, picom-next right now is pointing to an old commit, so it is clear
-that nobody is maintaining it updated.
-
-If there is a necessity later, we can bring back the picom-next again.
 ---
- .../window-managers/picom/picom-next.nix      | 35 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/picom/picom-next.nix
+ .../window-managers/picom/default.nix         | 120 ------------------
+ pkgs/by-name/pi/picom/package.nix             | 120 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 120 insertions(+), 122 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/picom/default.nix
+ create mode 100644 pkgs/by-name/pi/picom/package.nix
 
-diff --git a/pkgs/applications/window-managers/picom/picom-next.nix b/pkgs/applications/window-managers/picom/picom-next.nix
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
 deleted file mode 100644
-index 22c748088074..000000000000
---- a/pkgs/applications/window-managers/picom/picom-next.nix
+index bf197ab08f35..000000000000
+--- a/pkgs/applications/window-managers/picom/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib
+@@ -1,120 +0,0 @@
+-{ asciidoc
+-, dbus
+-, docbook_xml_dtd_45
+-, docbook_xsl
 -, fetchFromGitHub
--, libXinerama
--, pcre
+-, lib
+-, libconfig
+-, libdrm
+-, libev
+-, libGL
+-, libepoxy
+-, libX11
+-, libxcb
+-, libxdg_basedir
+-, libXext
+-, libxml2
+-, libxslt
+-, makeWrapper
+-, meson
+-, ninja
 -, pcre2
--, picom
+-, pixman
+-, pkg-config
+-, stdenv
+-, uthash
 -, xcbutil
+-, xcbutilimage
+-, xcbutilrenderutil
+-, xorgproto
+-, xwininfo
+-, withDebug ? false
 -}:
 -
--picom.overrideAttrs (oldAttrs: {
--  pname = "picom-next";
--  version = "unstable-2023-08-03";
--
--  buildInputs = [
--    pcre2
--    xcbutil
--  ]
--  # remove dependencies that are not used anymore
--  ++ (lib.subtractLists [
--    libXinerama
--    pcre
--  ]
--    oldAttrs.buildInputs);
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "picom";
+-  version = "11.2";
 -
 -  src = fetchFromGitHub {
 -    owner = "yshui";
 -    repo = "picom";
--    rev = "5d6957d3da1bf99311a676eab94c69ef4276bedf";
--    hash = "sha256-Mzf0533roLSODjMCPKyGSMbP7lIbT+PoLTZfoIBAI6g=";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-7ohtI890CutwprPEY5njqWou0fD6T9eu51EBSQ2/lWs=";
+-    fetchSubmodules = true;
 -  };
 -
--  meta = oldAttrs.meta // {
--    maintainers = with lib.maintainers; oldAttrs.meta.maintainers ++ [ GKasparov ];
+-  nativeBuildInputs = [
+-    asciidoc
+-    docbook_xml_dtd_45
+-    docbook_xsl
+-    makeWrapper
+-    meson
+-    ninja
+-    pkg-config
+-    uthash
+-  ];
+-
+-  buildInputs = [
+-    dbus
+-    libconfig
+-    libdrm
+-    libev
+-    libGL
+-    libepoxy
+-    libX11
+-    libxcb
+-    libxdg_basedir
+-    libXext
+-    libxml2
+-    libxslt
+-    pcre2
+-    pixman
+-    xcbutil
+-    xcbutilimage
+-    xcbutilrenderutil
+-    xorgproto
+-  ];
+-
+-  # Use "debugoptimized" instead of "debug" so perhaps picom works better in
+-  # normal usage too, not just temporary debugging.
+-  mesonBuildType = if withDebug then "debugoptimized" else "release";
+-  dontStrip = withDebug;
+-
+-  mesonFlags = [
+-    "-Dwith_docs=true"
+-  ];
+-
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  # In debug mode, also copy src directory to store. If you then run `gdb picom`
+-  # in the bin directory of picom store path, gdb finds the source files.
+-  postInstall = ''
+-    wrapProgram $out/bin/picom-trans \
+-      --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
+-  '' + lib.optionalString withDebug ''
+-    cp -r ../src $out/
+-  '';
+-
+-  meta = with lib; {
+-    description = "A fork of XCompMgr, a sample compositing manager for X servers";
+-    longDescription = ''
+-      A fork of XCompMgr, which is a sample compositing manager for X
+-      servers supporting the XFIXES, DAMAGE, RENDER, and COMPOSITE
+-      extensions. It enables basic eye-candy effects. This fork adds
+-      additional features, such as additional effects, and a fork at a
+-      well-defined and proper place.
+-
+-      The package can be installed in debug mode as:
+-
+-        picom.override { withDebug = true; }
+-
+-      For gdb to find the source files, you need to run gdb in the bin directory
+-      of picom package in the nix store.
+-    '';
+-    license = licenses.mit;
+-    homepage = "https://github.com/yshui/picom";
+-    maintainers = with maintainers; [ ertes gepbird twey thiagokokada ];
+-    platforms = platforms.linux;
+-    mainProgram = "picom";
 -  };
 -})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6d88b72cfa66..6b22af8ae0fc 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -826,6 +826,7 @@ mapAliases ({
-   photoflow = throw "photoflow was removed because it was broken and unmaintained by upstream"; # Added 2023-03-10
-   picom-allusive = throw "picom-allusive was renamed to compfy and is being abandoned by upstream"; # Added 2024-02-13
-   picom-jonaburg = throw "picom-jonaburg was removed because it is unmaintained by upstream"; # Added 2024-02-13
-+  picom-next = picom; # Added 2024-02-13
- 
-   # Obsolete PHP version aliases
-   php80 = throw "php80 has been dropped due to the lack of maintenance from upstream for future releases"; # Added 2023-06-21
+diff --git a/pkgs/by-name/pi/picom/package.nix b/pkgs/by-name/pi/picom/package.nix
+new file mode 100644
+index 000000000000..bf197ab08f35
+--- /dev/null
++++ b/pkgs/by-name/pi/picom/package.nix
+@@ -0,0 +1,120 @@
++{ asciidoc
++, dbus
++, docbook_xml_dtd_45
++, docbook_xsl
++, fetchFromGitHub
++, lib
++, libconfig
++, libdrm
++, libev
++, libGL
++, libepoxy
++, libX11
++, libxcb
++, libxdg_basedir
++, libXext
++, libxml2
++, libxslt
++, makeWrapper
++, meson
++, ninja
++, pcre2
++, pixman
++, pkg-config
++, stdenv
++, uthash
++, xcbutil
++, xcbutilimage
++, xcbutilrenderutil
++, xorgproto
++, xwininfo
++, withDebug ? false
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "picom";
++  version = "11.2";
++
++  src = fetchFromGitHub {
++    owner = "yshui";
++    repo = "picom";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-7ohtI890CutwprPEY5njqWou0fD6T9eu51EBSQ2/lWs=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    asciidoc
++    docbook_xml_dtd_45
++    docbook_xsl
++    makeWrapper
++    meson
++    ninja
++    pkg-config
++    uthash
++  ];
++
++  buildInputs = [
++    dbus
++    libconfig
++    libdrm
++    libev
++    libGL
++    libepoxy
++    libX11
++    libxcb
++    libxdg_basedir
++    libXext
++    libxml2
++    libxslt
++    pcre2
++    pixman
++    xcbutil
++    xcbutilimage
++    xcbutilrenderutil
++    xorgproto
++  ];
++
++  # Use "debugoptimized" instead of "debug" so perhaps picom works better in
++  # normal usage too, not just temporary debugging.
++  mesonBuildType = if withDebug then "debugoptimized" else "release";
++  dontStrip = withDebug;
++
++  mesonFlags = [
++    "-Dwith_docs=true"
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  # In debug mode, also copy src directory to store. If you then run `gdb picom`
++  # in the bin directory of picom store path, gdb finds the source files.
++  postInstall = ''
++    wrapProgram $out/bin/picom-trans \
++      --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
++  '' + lib.optionalString withDebug ''
++    cp -r ../src $out/
++  '';
++
++  meta = with lib; {
++    description = "A fork of XCompMgr, a sample compositing manager for X servers";
++    longDescription = ''
++      A fork of XCompMgr, which is a sample compositing manager for X
++      servers supporting the XFIXES, DAMAGE, RENDER, and COMPOSITE
++      extensions. It enables basic eye-candy effects. This fork adds
++      additional features, such as additional effects, and a fork at a
++      well-defined and proper place.
++
++      The package can be installed in debug mode as:
++
++        picom.override { withDebug = true; }
++
++      For gdb to find the source files, you need to run gdb in the bin directory
++      of picom package in the nix store.
++    '';
++    license = licenses.mit;
++    homepage = "https://github.com/yshui/picom";
++    maintainers = with maintainers; [ ertes gepbird twey thiagokokada ];
++    platforms = platforms.linux;
++    mainProgram = "picom";
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24432cd2c974..1e52adad004d 100644
+index 1e52adad004d..d9258076db02 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36440,8 +36440,6 @@ with pkgs;
+@@ -36438,8 +36438,6 @@ with pkgs;
  
-   picom = callPackage ../applications/window-managers/picom { };
+   x-create-mouse-void = callPackage ../applications/window-managers/x-create-mouse-void { };
  
--  picom-next = callPackage ../applications/window-managers/picom/picom-next.nix { };
+-  picom = callPackage ../applications/window-managers/picom { };
 -
    xd = callPackage ../applications/networking/p2p/xd { };
  

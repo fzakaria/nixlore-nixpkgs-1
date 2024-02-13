@@ -1,51 +1,56 @@
 From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] grafanaPlugins.grafana-discourse-datasource: init at 2.0.2
-Date: Tue, 13 Feb 2024 19:44:02 +0000
-Message-ID: <288642.patch.bef04b440872@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] grafanaPlugins.grafana-github-datasource: init at 1.9.0
+Date: Tue, 13 Feb 2024 19:44:03 +0000
+Message-ID: <288642.patch.83abd0e7dca5@nixpkgs.nixlore.dev>
 In-Reply-To: <288642@nixpkgs.nixlore.dev>
 References: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/bef04b44087290e19a65af5daeecdbc23b317814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/83abd0e7dca5c6853c9ebfec235b883fd5a687f9
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana-discourse-datasource/default.nix        | 13 +++++++++++++
- pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/grafana-discourse-datasource/default.nix
+ .../grafana-github-datasource/default.nix      | 18 ++++++++++++++++++
+ .../monitoring/grafana/plugins/plugins.nix     |  1 +
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/grafana-github-datasource/default.nix
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-discourse-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-discourse-datasource/default.nix
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-github-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-github-datasource/default.nix
 new file mode 100644
-index 000000000000..a1250b353cf9
+index 000000000000..f76beec1866f
 --- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-discourse-datasource/default.nix
-@@ -0,0 +1,13 @@
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-github-datasource/default.nix
+@@ -0,0 +1,18 @@
 +{ grafanaPlugin, lib }:
 +
 +grafanaPlugin rec {
-+  pname = "grafana-discourse-datasource";
-+  version = "2.0.2";
-+  zipHash = "sha256-0MTxPe7RJHMA0SwjOcFlbi4VkhlLUFP+5r2DsHAaffc=";
++  pname = "grafana-github-datasource";
++  version = "1.9.0";
++  zipHash = {
++    x86_64-linux = "sha256-DQKb8VKa41bL6D9DN8OpL3sqBIlRCa1zgIjduD6AcQc=";
++    aarch64-linux = "sha256-RHFURMnBF14QCZhVxZQO3JJ3OP6JXD2Hfef8IyVOgBs=";
++    x86_64-darwin = "sha256-UBwc8CZRRHsEKpzTgn5PNXjxLzETyWKGsDFtXZnkRW4=";
++    aarch64-darwin = "sha256-xgQ7s3QP7Sq8ni0n54NE/nYlyALIESfXNKncruAWty0=";
++  };
 +  meta = with lib; {
-+    description = "The Discourse data source plugin allows users to search and view topics, posts, users, tags, categories, and reports on a given Discourse forum.";
++    description = "The GitHub datasource allows GitHub API data to be visually represented in Grafana dashboards.";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ nagisa ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index 5d7ced733e2f..ea3c895f23fa 100644
+index ea3c895f23fa..82c8a14d81fa 100644
 --- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
 +++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -11,6 +11,7 @@
-   grafadruid-druid-datasource = callPackage ./grafadruid-druid-datasource { };
+@@ -12,6 +12,7 @@
    grafana-clickhouse-datasource = callPackage ./grafana-clickhouse-datasource { };
    grafana-clock-panel = callPackage ./grafana-clock-panel { };
-+  grafana-discourse-datasource = callPackage ./grafana-discourse-datasource { };
+   grafana-discourse-datasource = callPackage ./grafana-discourse-datasource { };
++  grafana-github-datasource = callPackage ./grafana-github-datasource { };
    grafana-oncall-app = callPackage ./grafana-oncall-app { };
    grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
    grafana-polystat-panel = callPackage ./grafana-polystat-panel { };

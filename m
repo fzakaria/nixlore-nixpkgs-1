@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.1.0-unstable-2023-10-25 -> 4.1.10
-Date: Tue, 13 Feb 2024 21:10:28 +0000
-Message-ID: <287086.merged.1707858628@nixpkgs.nixlore.dev>
-In-Reply-To: <287086@nixpkgs.nixlore.dev>
-References: <287086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.62.156 -> 1.62.162
+Date: Tue, 13 Feb 2024 21:26:56 +0000
+Message-ID: <287248.r1878948795@nixpkgs.nixlore.dev>
+In-Reply-To: <287248@nixpkgs.nixlore.dev>
+References: <287248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287086
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287248#pullrequestreview-1878948795
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3455ba44dbb5a87701cd041ddcd47155d185f952.
+Approved.
+
+LGTM too, it "builds" and works fine.
+
+Result of `nixpkgs-review pr 287248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

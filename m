@@ -1,287 +1,51 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] picom: migrate to by-name
-Date: Tue, 13 Feb 2024 21:14:58 +0000
-Message-ID: <288667.patch.51aca4dadd20@nixpkgs.nixlore.dev>
-In-Reply-To: <288667@nixpkgs.nixlore.dev>
-References: <288667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pytmx: 3.31 -> 3.32
+Date: Tue, 13 Feb 2024 21:17:48 +0000
+Message-ID: <288668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288667/commits/51aca4dadd20e3a0ff4908d3036a73c703e8a0fb
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288668
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/picom/default.nix         | 120 ------------------
- pkgs/by-name/pi/picom/package.nix             | 120 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 120 insertions(+), 122 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/picom/default.nix
- create mode 100644 pkgs/by-name/pi/picom/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
-deleted file mode 100644
-index bf197ab08f35..000000000000
---- a/pkgs/applications/window-managers/picom/default.nix
-+++ /dev/null
-@@ -1,120 +0,0 @@
--{ asciidoc
--, dbus
--, docbook_xml_dtd_45
--, docbook_xsl
--, fetchFromGitHub
--, lib
--, libconfig
--, libdrm
--, libev
--, libGL
--, libepoxy
--, libX11
--, libxcb
--, libxdg_basedir
--, libXext
--, libxml2
--, libxslt
--, makeWrapper
--, meson
--, ninja
--, pcre2
--, pixman
--, pkg-config
--, stdenv
--, uthash
--, xcbutil
--, xcbutilimage
--, xcbutilrenderutil
--, xorgproto
--, xwininfo
--, withDebug ? false
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "picom";
--  version = "11.2";
--
--  src = fetchFromGitHub {
--    owner = "yshui";
--    repo = "picom";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-7ohtI890CutwprPEY5njqWou0fD6T9eu51EBSQ2/lWs=";
--    fetchSubmodules = true;
--  };
--
--  nativeBuildInputs = [
--    asciidoc
--    docbook_xml_dtd_45
--    docbook_xsl
--    makeWrapper
--    meson
--    ninja
--    pkg-config
--    uthash
--  ];
--
--  buildInputs = [
--    dbus
--    libconfig
--    libdrm
--    libev
--    libGL
--    libepoxy
--    libX11
--    libxcb
--    libxdg_basedir
--    libXext
--    libxml2
--    libxslt
--    pcre2
--    pixman
--    xcbutil
--    xcbutilimage
--    xcbutilrenderutil
--    xorgproto
--  ];
--
--  # Use "debugoptimized" instead of "debug" so perhaps picom works better in
--  # normal usage too, not just temporary debugging.
--  mesonBuildType = if withDebug then "debugoptimized" else "release";
--  dontStrip = withDebug;
--
--  mesonFlags = [
--    "-Dwith_docs=true"
--  ];
--
--  installFlags = [ "PREFIX=$(out)" ];
--
--  # In debug mode, also copy src directory to store. If you then run `gdb picom`
--  # in the bin directory of picom store path, gdb finds the source files.
--  postInstall = ''
--    wrapProgram $out/bin/picom-trans \
--      --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
--  '' + lib.optionalString withDebug ''
--    cp -r ../src $out/
--  '';
--
--  meta = with lib; {
--    description = "A fork of XCompMgr, a sample compositing manager for X servers";
--    longDescription = ''
--      A fork of XCompMgr, which is a sample compositing manager for X
--      servers supporting the XFIXES, DAMAGE, RENDER, and COMPOSITE
--      extensions. It enables basic eye-candy effects. This fork adds
--      additional features, such as additional effects, and a fork at a
--      well-defined and proper place.
--
--      The package can be installed in debug mode as:
--
--        picom.override { withDebug = true; }
--
--      For gdb to find the source files, you need to run gdb in the bin directory
--      of picom package in the nix store.
--    '';
--    license = licenses.mit;
--    homepage = "https://github.com/yshui/picom";
--    maintainers = with maintainers; [ ertes gepbird twey thiagokokada ];
--    platforms = platforms.linux;
--    mainProgram = "picom";
--  };
--})
-diff --git a/pkgs/by-name/pi/picom/package.nix b/pkgs/by-name/pi/picom/package.nix
-new file mode 100644
-index 000000000000..bf197ab08f35
---- /dev/null
-+++ b/pkgs/by-name/pi/picom/package.nix
-@@ -0,0 +1,120 @@
-+{ asciidoc
-+, dbus
-+, docbook_xml_dtd_45
-+, docbook_xsl
-+, fetchFromGitHub
-+, lib
-+, libconfig
-+, libdrm
-+, libev
-+, libGL
-+, libepoxy
-+, libX11
-+, libxcb
-+, libxdg_basedir
-+, libXext
-+, libxml2
-+, libxslt
-+, makeWrapper
-+, meson
-+, ninja
-+, pcre2
-+, pixman
-+, pkg-config
-+, stdenv
-+, uthash
-+, xcbutil
-+, xcbutilimage
-+, xcbutilrenderutil
-+, xorgproto
-+, xwininfo
-+, withDebug ? false
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "picom";
-+  version = "11.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "yshui";
-+    repo = "picom";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-7ohtI890CutwprPEY5njqWou0fD6T9eu51EBSQ2/lWs=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    asciidoc
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    makeWrapper
-+    meson
-+    ninja
-+    pkg-config
-+    uthash
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+    libconfig
-+    libdrm
-+    libev
-+    libGL
-+    libepoxy
-+    libX11
-+    libxcb
-+    libxdg_basedir
-+    libXext
-+    libxml2
-+    libxslt
-+    pcre2
-+    pixman
-+    xcbutil
-+    xcbutilimage
-+    xcbutilrenderutil
-+    xorgproto
-+  ];
-+
-+  # Use "debugoptimized" instead of "debug" so perhaps picom works better in
-+  # normal usage too, not just temporary debugging.
-+  mesonBuildType = if withDebug then "debugoptimized" else "release";
-+  dontStrip = withDebug;
-+
-+  mesonFlags = [
-+    "-Dwith_docs=true"
-+  ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  # In debug mode, also copy src directory to store. If you then run `gdb picom`
-+  # in the bin directory of picom store path, gdb finds the source files.
-+  postInstall = ''
-+    wrapProgram $out/bin/picom-trans \
-+      --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
-+  '' + lib.optionalString withDebug ''
-+    cp -r ../src $out/
-+  '';
-+
-+  meta = with lib; {
-+    description = "A fork of XCompMgr, a sample compositing manager for X servers";
-+    longDescription = ''
-+      A fork of XCompMgr, which is a sample compositing manager for X
-+      servers supporting the XFIXES, DAMAGE, RENDER, and COMPOSITE
-+      extensions. It enables basic eye-candy effects. This fork adds
-+      additional features, such as additional effects, and a fork at a
-+      well-defined and proper place.
-+
-+      The package can be installed in debug mode as:
-+
-+        picom.override { withDebug = true; }
-+
-+      For gdb to find the source files, you need to run gdb in the bin directory
-+      of picom package in the nix store.
-+    '';
-+    license = licenses.mit;
-+    homepage = "https://github.com/yshui/picom";
-+    maintainers = with maintainers; [ ertes gepbird twey thiagokokada ];
-+    platforms = platforms.linux;
-+    mainProgram = "picom";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e52adad004d..d9258076db02 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36438,8 +36438,6 @@ with pkgs;
- 
-   x-create-mouse-void = callPackage ../applications/window-managers/x-create-mouse-void { };
- 
--  picom = callPackage ../applications/window-managers/picom { };
--
-   xd = callPackage ../applications/networking/p2p/xd { };
- 
-   xdaliclock = callPackage ../tools/misc/xdaliclock { };
+Version bump.
+
+The latest release was not tagged. However, the changes of the current HEAD are part of the 3.32 release on PyPI. Thus, this commit was referenced.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288668
+base-commit: b44b70f8d07ca27e3b6e06ca2aee20adba3ab7a0

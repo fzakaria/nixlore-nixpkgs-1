@@ -1,58 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.igraph: specify optional dependencies
-Date: Tue, 13 Feb 2024 19:42:01 +0000
-Message-ID: <288639.patch.cfdc4dc0c937@nixpkgs.nixlore.dev>
-In-Reply-To: <288639@nixpkgs.nixlore.dev>
-References: <288639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-auth-oauthlib: disable flaky test
+Date: Tue, 13 Feb 2024 19:42:37 +0000
+Message-ID: <288640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288639/commits/cfdc4dc0c937df0603d614b9729f722f04b71e85
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288640
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/igraph/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
-index dd8fb0a42227..e2f555121f93 100644
---- a/pkgs/development/python-modules/igraph/default.nix
-+++ b/pkgs/development/python-modules/igraph/default.nix
-@@ -6,6 +6,9 @@
- , setuptools
- , igraph
- , texttable
-+, cairocffi
-+, matplotlib
-+, plotly
- , pytestCheckHook
- }:
- 
-@@ -41,6 +44,13 @@ buildPythonPackage rec {
-     texttable
-   ];
- 
-+  passthru.optional-dependencies = {
-+    cairo = [ cairocffi ];
-+    matplotlib = [ matplotlib ];
-+    plotly = [ plotly ];
-+    plotting = [ cairocffi ];
-+  };
-+
-   # NB: We want to use our igraph, not vendored igraph, but even with
-   # pkg-config on the PATH, their custom setup.py still needs to be explicitly
-   # told to do it. ~ C.
-@@ -48,6 +58,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
-+
-+  disabledTests = [
-+    "testAuthorityScore"
-+    "test_labels"
-   ];
- 
-   pythonImportsCheck = [ "igraph" ];
+Fix https://github.com/NixOS/nixpkgs/issues/288424. In particular, this is a follow up on https://github.com/NixOS/nixpkgs/issues/288424#issuecomment-1941609973.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288640
+base-commit: cc9d2e9ef15d15fa34d05f0d93de5fc85edd325d

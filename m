@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.django-model-utils: 4.3.1 -> 4.4.0
-Date: Tue, 13 Feb 2024 03:36:36 +0000
-Message-ID: <288438.patch.5706b7e8fcde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.django-model-utils: drop support for python 3.7
+Date: Tue, 13 Feb 2024 03:36:37 +0000
+Message-ID: <288438.patch.31ab96a69959@nixpkgs.nixlore.dev>
 In-Reply-To: <288438@nixpkgs.nixlore.dev>
 References: <288438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288438/commits/5706b7e8fcde2bedd3db962b63a27fac7a759f6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288438/commits/31ab96a6995978fe5105a40595597869e2ecded4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/django-model-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django-model-utils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/django-model-utils/default.nix b/pkgs/development/python-modules/django-model-utils/default.nix
-index 6c82422cf0e0..69385797b156 100644
+index 69385797b156..36003b6625c2 100644
 --- a/pkgs/development/python-modules/django-model-utils/default.nix
 +++ b/pkgs/development/python-modules/django-model-utils/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-model-utils";
--  version = "4.3.1";
-+  version = "4.4.0";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   version = "4.4.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "jazzband";
-     repo = "django-model-utils";
-     rev = "refs/tags/${version}";
--    hash = "sha256-p3/JO6wNwZPYX7MIgMj/0caHt5s+uL51Sxa28/VITxo=";
-+    hash = "sha256-/9gLovZGUwdoz3o3LZBfQ7iWr95cpTWq2YqFKoQC9kY=";
-   };
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "jazzband";

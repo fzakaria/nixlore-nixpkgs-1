@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.customisation: add makeOverridableGeneric
-Date: Tue, 13 Feb 2024 03:02:10 +0000
-Message-ID: <288431.c1940345954@nixpkgs.nixlore.dev>
-In-Reply-To: <288431@nixpkgs.nixlore.dev>
-References: <288431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vector: 1.1.1.post1 -> 1.2.0
+Date: Tue, 13 Feb 2024 03:15:11 +0000
+Message-ID: <288405.c1940357134@nixpkgs.nixlore.dev>
+In-Reply-To: <288405@nixpkgs.nixlore.dev>
+References: <288405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288431#issuecomment-1940345954
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288405#issuecomment-1940357134
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds similar to https://github.com/NixOS/nixpkgs/pull/234651
+@GrahamcOfBorg build python3Packages.vector

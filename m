@@ -1,20 +1,19 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
-Date: Tue, 13 Feb 2024 03:37:41 +0000
-Message-ID: <264513.c1940372237@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2024 03:39:20 +0000
+Message-ID: <264513.r1876821038@nixpkgs.nixlore.dev>
 In-Reply-To: <264513@nixpkgs.nixlore.dev>
 References: <264513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1940372237
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#pullrequestreview-1876821038
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+lets wait for CI to pass
 
-- menulibre
-- menulibre.dist
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

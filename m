@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc_cli: 1.61.0 -> 1.61.1
-Date: Tue, 13 Feb 2024 16:33:57 +0000
-Message-ID: <288479.merged.1707842037@nixpkgs.nixlore.dev>
-In-Reply-To: <288479@nixpkgs.nixlore.dev>
-References: <288479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rdme: 1.4.2 -> 1.4.3
+Date: Tue, 13 Feb 2024 16:34:26 +0000
+Message-ID: <288476.merged.1707842066@nixpkgs.nixlore.dev>
+In-Reply-To: <288476@nixpkgs.nixlore.dev>
+References: <288476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288476
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef06dda41e5f6fdbbca0e88332ea0266d9ae7ffa.
+Merged into master as 798120ebcd0e617c0516438ff14e179148c35a70.

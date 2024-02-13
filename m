@@ -1,51 +1,46 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netdata: 1.44.0 -> 1.44.3
-Date: Tue, 13 Feb 2024 17:51:56 +0000
-Message-ID: <288620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netdata: 1.44.0 -> 1.44.3
+Date: Tue, 13 Feb 2024 17:51:57 +0000
+Message-ID: <288620.patch.9d955937101c@nixpkgs.nixlore.dev>
+In-Reply-To: <288620@nixpkgs.nixlore.dev>
+References: <288620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288620/commits/9d955937101c7a7a2109bdbbaa69b537638a2775
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- https://github.com/netdata/netdata/releases/tag/v1.44.3
-- https://github.com/netdata/netdata/releases/tag/v1.44.2
-- https://github.com/netdata/netdata/releases/tag/v1.44.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/netdata/netdata/releases/tag/v1.44.3
+https://github.com/netdata/netdata/releases/tag/v1.44.2
+https://github.com/netdata/netdata/releases/tag/v1.44.1
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/tools/system/netdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288620
-base-commit: dd7b7a8f7b2943862403e40972e67823058f3525
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index 4248b00003ec..b2461760da70 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -19,7 +19,7 @@
+ 
+ stdenv.mkDerivation rec {
+   # Don't forget to update go.d.plugin.nix as well
+-  version = "1.44.0";
++  version = "1.44.3";
+   pname = "netdata";
+ 
+   src = fetchFromGitHub {
+@@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
+     repo = "netdata";
+     rev = "v${version}";
+     hash = if withCloudUi
+-      then "sha256-8kkOpMfcYPcHI3GuevZ2NYjJjlZvrvBgIs883Zsztgw="
+-      else "sha256-Kui3sV8OzBri4h47qD10snQgdvdi6yi/2z4cXWREcxE=";
++      then "sha256-ahWaq6geEoc6NZ2oU/Dqnb0bjRXd+q1zaRGOSIYVYok="
++      else "sha256-2Kvh2WuoJjJxsFKueMjCAbazqZdzoOTxakbPVsj9PBo=";
+     fetchSubmodules = true;
+ 
+     # Remove v2 dashboard distributed under NCUL1. Make sure an empty

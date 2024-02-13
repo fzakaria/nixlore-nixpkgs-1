@@ -1,19 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsda-launcher: init at 1.3.1-hotfix
-Date: Mon, 12 Feb 2024 23:05:14 +0000
-Message-ID: <281250.r1876504368@nixpkgs.nixlore.dev>
-In-Reply-To: <281250@nixpkgs.nixlore.dev>
-References: <281250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knossosnet: init at 1.0.0
+Date: Tue, 13 Feb 2024 10:12:33 +0000
+Message-ID: <281174.r1877481511@nixpkgs.nixlore.dev>
+In-Reply-To: <281174@nixpkgs.nixlore.dev>
+References: <281174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281250#pullrequestreview-1876504368
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281174#pullrequestreview-1877481511
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+didn't test this myself but the code changes LGTM
 
-- dsda-launcher
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

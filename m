@@ -1,27 +1,19 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/navidrome: add user/group options, ensure dirs exist/are valid & format changes
-Date: Tue, 13 Feb 2024 23:39:49 +0000
-Message-ID: <288687.rc1488722512@nixpkgs.nixlore.dev>
-In-Reply-To: <288687.rc1488715522@nixpkgs.nixlore.dev>
-References: <288687@nixpkgs.nixlore.dev> <288687.rc1488715522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] knot-resolver: 5.7.0 -> 5.7.1
+Date: Tue, 13 Feb 2024 23:41:28 +0000
+Message-ID: <288647.r1879137618@nixpkgs.nixlore.dev>
+In-Reply-To: <288647@nixpkgs.nixlore.dev>
+References: <288647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288687#discussion_r1488722512
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288647#pullrequestreview-1879137618
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-> @@ -1,84 +1,140 @@
-> [...]
-> +
-> +      systemd = {
-> +        tmpfiles.settings.navidromeDirs = {
-> +          "${cfg.settings.DataFolder or WorkingDirectory}"."d" = {
-> +            mode = "700";
-> +            inherit (cfg) user group;
-> +          };
-> +          "${cfg.settings.CacheFolder or WorkingDirectory + "/cache"}"."d" = {
+Approved.
 
-`(WorkingDirectory + "/cache")` sound alright?
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

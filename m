@@ -1,19 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ldso: avoid instance of nixpkgs
-Date: Tue, 13 Feb 2024 11:55:24 +0000
-Message-ID: <288509.c1941343808@nixpkgs.nixlore.dev>
-In-Reply-To: <288509@nixpkgs.nixlore.dev>
-References: <288509@nixpkgs.nixlore.dev>
+Subject: Re: Rebuild policy for tiny packages is unclear
+Date: Tue, 13 Feb 2024 11:56:24 +0000
+Message-ID: <288515.c1941346837@nixpkgs.nixlore.dev>
+In-Reply-To: <288515@nixpkgs.nixlore.dev>
+References: <288515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288509#issuecomment-1941343808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288515#issuecomment-1941346837
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I don't yet understand is why it would eval pkgsi686Linux when `lsdo = null`. Shouldn't it should remain a thunk in that case?
-
-Another thing we might look into is to see whether these variables we need are available through other means. Since this is x86_64-only, we could take `libDir` from `lib.systems.elaborate "i686-linux"` for instance.
-
-I don't like defining such values in multiple places. OTOH, this value is pretty much constant.
+I did not know that and probably others too. It'd be great of you could share some insights on these kinds of costs we might not be aware of.

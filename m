@@ -1,52 +1,78 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] picom-{allusive,jonaburg}: remove; picom-next: alias to picom; picom: migrate to by-name
-Date: Tue, 13 Feb 2024 21:14:54 +0000
-Message-ID: <288667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] picom-allusive: remove
+Date: Tue, 13 Feb 2024 21:14:55 +0000
+Message-ID: <288667.patch.f68c5bb998b4@nixpkgs.nixlore.dev>
+In-Reply-To: <288667@nixpkgs.nixlore.dev>
+References: <288667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288667/commits/f68c5bb998b47f22f9376b4f735b6e6d10373fef
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `picom-allusive` was renamed to `compfy` (see https://github.com/NixOS/nixpkgs/pull/277916 for adding it to nixpkgs), but the author is going to stop working on it and going to delete the repository soon: https://github.com/allusive-dev/compfy/issues/61. So let's just remove it for now
-- `picom-jonaburg` was not updated by upstream in a while, so I am assuming it is abandoned
-- `picom-next` was introduced as a more up-to-date version of `picom` when upstream had lots of changes in its `next` branch (this is where the name comes from) but no release in many years. This was fixed in the recent v11 release, so there is no more reason to keep it. Also, the derivation was not updated in a while so we had the strange issue where `picom` was newer than `picom-next`. Aliasing `picom = picom-next` for now
-- Move `picom` itself to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/picom/picom-allusive.nix  | 26 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/picom/picom-allusive.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288667
-base-commit: c5b544922979418b8ed0d25f66fe344c9ef96fa7
+diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
+deleted file mode 100644
+index e0086142f1c3..000000000000
+--- a/pkgs/applications/window-managers/picom/picom-allusive.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ picom, lib, fetchFromGitHub, installShellFiles, pcre }:
+-
+-picom.overrideAttrs (oldAttrs: rec {
+-  pname = "picom-allusive";
+-  version = "1.2.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "allusive-dev";
+-    repo = "picom-allusive";
+-    rev = version;
+-    hash = "sha256-yM4TJjoVs+i33m/u/oWlx1TDKJrgwlfiGu72DOL/tl8=";
+-  };
+-
+-  nativeBuildInputs = [ installShellFiles pcre ] ++ oldAttrs.nativeBuildInputs;
+-
+-  postInstall = ''
+-    installManPage $src/man/picom.1.gz
+-  '' + (lib.optionalString (oldAttrs ? postInstall) oldAttrs.postInstall);
+-
+-  meta = (builtins.removeAttrs oldAttrs.meta [ "longDescription" ]) // {
+-    description = "A fork of picom featuring improved animations and other features";
+-    homepage = "https://github.com/allusive-dev/picom-allusive";
+-    license = with lib.licenses; [ mit mpl20 ];
+-    maintainers = with lib.maintainers; [ allusive iogamaster ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d94efa53ea09..20a460de7909 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -824,6 +824,7 @@ mapAliases ({
+   pharo-spur64 = pharo; # Added 2022-08-03
+   phodav_2_0 = throw "'phodav_2_0' has been renamed to/replaced by 'phodav'"; # Added 2023-02-21
+   photoflow = throw "photoflow was removed because it was broken and unmaintained by upstream"; # Added 2023-03-10
++  picom-allusive = throw "picom-allusive was renamed to compfy and is being abandoned by upstream"; # Added 2024-02-13
+ 
+   # Obsolete PHP version aliases
+   php80 = throw "php80 has been dropped due to the lack of maintenance from upstream for future releases"; # Added 2023-06-21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b36b4132b3c2..0c8111de497b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36440,8 +36440,6 @@ with pkgs;
+ 
+   picom = callPackage ../applications/window-managers/picom { };
+ 
+-  picom-allusive = callPackage ../applications/window-managers/picom/picom-allusive.nix { };
+-
+   picom-jonaburg = callPackage ../applications/window-managers/picom/picom-jonaburg.nix { };
+ 
+   picom-next = callPackage ../applications/window-managers/picom/picom-next.nix { };

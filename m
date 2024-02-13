@@ -1,78 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.fakeredis: refactor
-Date: Tue, 13 Feb 2024 13:19:13 +0000
-Message-ID: <288547.patch.59cc65262f66@nixpkgs.nixlore.dev>
-In-Reply-To: <288547@nixpkgs.nixlore.dev>
-References: <288547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.boschshcpy: 0.2.88 -> 0.2.89
+Date: Tue, 13 Feb 2024 13:19:17 +0000
+Message-ID: <288548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288547/commits/59cc65262f66dd00faaaf1f5d141fe4f775aacf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288548
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix license (is BSD 3-Clause not MIT)
-- add more extra
----
- .../python-modules/fakeredis/default.nix          | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Diff: https://github.com/tschamm/boschshcpy/compare/refs/tags/0.2.88...0.2.89
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index 97849371f0cd..df8e34dafffe 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -6,19 +6,19 @@
- , lupa
- , poetry-core
- , pybloom-live
-+, pyprobables
- , pytest-asyncio
- , pytest-mock
- , pytestCheckHook
- , pythonOlder
- , redis
--, six
- , sortedcontainers
- }:
- 
- buildPythonPackage rec {
-   pname = "fakeredis";
-   version = "2.21.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -35,7 +35,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     redis
--    six
-     sortedcontainers
-   ];
- 
-@@ -54,7 +53,13 @@ buildPythonPackage rec {
-       aioredis
-     ];
-     bf = [
--      pybloom-live
-+      pyprobables
-+    ];
-+    cf = [
-+      pyprobables
-+    ];
-+    probabilistic = [
-+      pyprobables
-     ];
-   };
- 
-@@ -66,7 +71,7 @@ buildPythonPackage rec {
-     description = "Fake implementation of Redis API";
-     homepage = "https://github.com/dsoftwareinc/fakeredis-py";
-     changelog = "https://github.com/cunla/fakeredis-py/releases/tag/v${version}";
--    license = with licenses; [ mit ];
-+    license = with licenses; [ bsd3 ];
-     maintainers = with maintainers; [ fab ];
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288548
+base-commit: 3a8f6368cab051d648c08316d86e4f49fe2074f8

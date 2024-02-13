@@ -1,15 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timeloop: unstable-2022-11-29 -> 3.0.3, fix `gcc-13` build failure
-Date: Tue, 13 Feb 2024 08:26:13 +0000
-Message-ID: <288000.c1940724805@nixpkgs.nixlore.dev>
-In-Reply-To: <288000@nixpkgs.nixlore.dev>
-References: <288000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unix-privesc-check: init at 1.4
+Date: Tue, 13 Feb 2024 09:25:24 +0000
+Message-ID: <287629.c1940888828@nixpkgs.nixlore.dev>
+In-Reply-To: <287629@nixpkgs.nixlore.dev>
+References: <287629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288000#issuecomment-1940724805
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287629#issuecomment-1940888828
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `timeloop: unstable-2022-11-29 -> 3.0.3` commit on top (in case we need to back it out).
+Alternatively could you run `which` in your shell, to check whether your `Path` already contains the `file` and `strings` programs.
+```
+$ which which
+which: shell built-in command
+$ which file
+file not found
+$ which strings
+strings not found
+```

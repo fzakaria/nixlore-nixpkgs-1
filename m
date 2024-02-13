@@ -1,30 +1,37 @@
-From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python11Packages.pyocr: add self to maintainers
+Subject: [PATCH 1/1] checkpolicy: 3.5 -> 3.6
 Date: Tue, 13 Feb 2024 04:47:54 +0000
-Message-ID: <288455.patch.e8e0f9d2689a@nixpkgs.nixlore.dev>
-In-Reply-To: <288455@nixpkgs.nixlore.dev>
-References: <288455@nixpkgs.nixlore.dev>
+Message-ID: <288456.patch.13dc069c6fdb@nixpkgs.nixlore.dev>
+In-Reply-To: <288456@nixpkgs.nixlore.dev>
+References: <288456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288455/commits/e8e0f9d2689a7047f1648744cf6e21c91065a9de
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288456/commits/13dc069c6fdb891a91a6db09ba005b0937b5e8d6
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyocr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/checkpolicy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyocr/default.nix b/pkgs/development/python-modules/pyocr/default.nix
-index b86dfc6d7235..0d87538a1ce4 100644
---- a/pkgs/development/python-modules/pyocr/default.nix
-+++ b/pkgs/development/python-modules/pyocr/default.nix
-@@ -50,6 +50,6 @@ buildPythonPackage rec {
-     changelog = "https://gitlab.gnome.org/World/OpenPaperwork/pyocr/-/blob/${version}/ChangeLog";
-     description = "A Python wrapper for Tesseract and Cuneiform";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ symphorien ];
-+    maintainers = with maintainers; [ symphorien tomodachi94 ];
+diff --git a/pkgs/os-specific/linux/checkpolicy/default.nix b/pkgs/os-specific/linux/checkpolicy/default.nix
+index 5b08739667d5..7e5f1e496522 100644
+--- a/pkgs/os-specific/linux/checkpolicy/default.nix
++++ b/pkgs/os-specific/linux/checkpolicy/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "checkpolicy";
+-  version = "3.5";
++  version = "3.6";
+   inherit (libsepol) se_url;
+ 
+   src = fetchurl {
+     url = "${se_url}/${version}/checkpolicy-${version}.tar.gz";
+-    sha256 = "sha256-eqSKsiIqC5iBER1tf3DDAU09kziCfZ4C3xBaaMDfXbw=";
++    sha256 = "sha256-GzRrPN1PinihV2J7rWSjs0ecZ7ahnRXm1chpRiDq28E=";
    };
- }
+ 
+   nativeBuildInputs = [ bison flex ];

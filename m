@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: remove vrthra from maintainers
-Date: Tue, 13 Feb 2024 12:40:04 +0000
-Message-ID: <287346.c1941434125@nixpkgs.nixlore.dev>
-In-Reply-To: <287346@nixpkgs.nixlore.dev>
-References: <287346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
+Date: Tue, 13 Feb 2024 14:00:59 +0000
+Message-ID: <287236.rc1487911963@nixpkgs.nixlore.dev>
+In-Reply-To: <287236.patch.57cad5cb7274@nixpkgs.nixlore.dev>
+References: <287236@nixpkgs.nixlore.dev> <287236.patch.57cad5cb7274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287346#issuecomment-1941434125
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1487911963
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+> @@ -1,171 +1,336 @@
+> [...]
+> +                  As of 2024-02-13 it is not possible to start a Netbird client daemon without immediately
+> +                  connecting to the network, but it is [planned for a near future](https://github.com/netbirdio/netbird/projects/2#card-91718018).
+> +                '';
+> +              };
+> +
+> +              openFirewall = mkOption {
+> +                type = bool;
+> +                default = true;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3434
+I would set the default value to `false`, the opening of a port in the firewall should be a conscious decision

@@ -1,38 +1,49 @@
-From: "Sylvain Fankhauser" <sephi@fhtagn.top>
+From: "tarneaux" <tarneaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild: fix --specialisation with remote builder and target
-Date: Tue, 13 Feb 2024 17:10:51 +0000
-Message-ID: <288610.patch.a77bfd0f1528@nixpkgs.nixlore.dev>
-In-Reply-To: <288610@nixpkgs.nixlore.dev>
-References: <288610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat-extras: 2023.06.15 -> 2024.02.12
+Date: Tue, 13 Feb 2024 17:12:13 +0000
+Message-ID: <288611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288610/commits/a77bfd0f1528be2e885e4c4c8d41e70dfa6bae0d
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288611
+X-GitHub-Login: tarneaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #286066.
----
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 2051368a49f6..3ac165f95c75 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -791,7 +791,13 @@ if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" =
-     else
-         cmd+=("$pathToConfig/specialisation/$specialisation/bin/switch-to-configuration")
- 
--        if [[ ! -f "${cmd[-1]}" ]]; then
-+        if [ -z "$targetHost" ]; then
-+            specialisationExists=$(test -f "${cmd[-1]}")
-+        else
-+            specialisationExists=$(targetHostCmd test -f "${cmd[-1]}")
-+        fi
-+
-+        if ! $specialisationExists; then
-             log "error: specialisation not found: $specialisation"
-             exit 1
-         fi
+The most notable change in this version is the fix of `batman` making an infinite recursion when $BAT_PAGER is set.
+See https://github.com/eth-p/bat-extras/releases/tag/v2024.02.12
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288611
+base-commit: a009772b6fdba0771a1b283e5c42c1d788d2615f

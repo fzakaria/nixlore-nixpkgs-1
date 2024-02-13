@@ -1,71 +1,51 @@
-From: "imrejonk" <imrejonk@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GnuCash reports viewer broken with nvidia on Xorg (workaround available)
-Date: Tue, 13 Feb 2024 19:43:35 +0000
-Message-ID: <288641@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] grafanaPlugins: fix update script/add some interesting data source plugins
+Date: Tue, 13 Feb 2024 19:43:53 +0000
+Message-ID: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288641
-X-GitHub-Login: imrejonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Opening any report yields a blank page. Fiddling with report options doesn't help.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install 'gnucash' package from nixos-23.11 channel.
-2. Open a GnuCash file with some transactions, for example the test file below.
-3. Navigate using the menu bar to Reports -> Income & Expense -> Cash Flow. Witness a blank page.
+This adds a bunch of additional data source plugins for grafana. Most of these are grafana-maintained. I only added sources I myself am interested in.
 
-Test file (gzip-compressed in order to pass GitHub upload restrictions):  
-[test.gnucash.gz](https://github.com/NixOS/nixpkgs/files/14271301/test.gnucash.gz)
+One thing that came to mind is that this isn't something that needs to be manually maintained though. We could easily scrape the entire https://grafana.com/grafana/plugins/ on each update.nix invocation if we wanted to, I… think.
 
-### Expected behavior
-The page should look like this:
+## Things done
 
-![gnucash-working](https://github.com/NixOS/nixpkgs/assets/48715395/b1e1d9b2-77f1-4875-a0df-b68e1b5c3520)
-
-### Screenshots
-But on NixOS 23.11, it looks like this:
-
-![gnucash-broken](https://github.com/NixOS/nixpkgs/assets/48715395/e79985f9-05df-47f5-8334-4d97e575d5c6)
-
-### Additional context
-WORKAROUND: start GnuCash with this environment variable:
-```
-WEBKIT_DISABLE_COMPOSITING_MODE=1 gnucash test.gnucash
-```
-Possibly related information I've found online:
-- https://askubuntu.com/a/1409671
-- https://github.com/NixOS/nixpkgs/issues/14105
-- https://github.com/NixOS/nixpkgs/issues/37962
-
-### Notify maintainers
-
-@domenkozar @AndersonTorres @rski @nevivurn
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[imre@oyster:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.77, NixOS, 23.11 (Tapir), 23.11.4195.809cca784b9f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/288641
+GitHub: https://github.com/NixOS/nixpkgs/pull/288642
+base-commit: 225211d8031e252e5019bcc001554f971b7d0618

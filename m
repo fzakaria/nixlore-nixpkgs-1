@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satty: 0.8.3 -> 0.9.0
-Date: Tue, 13 Feb 2024 19:39:17 +0000
-Message-ID: <288482.merged.1707853157@nixpkgs.nixlore.dev>
-In-Reply-To: <288482@nixpkgs.nixlore.dev>
-References: <288482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.2.0 -> 24.2.1
+Date: Tue, 13 Feb 2024 19:40:17 +0000
+Message-ID: <288539.c1942272306@nixpkgs.nixlore.dev>
+In-Reply-To: <288539@nixpkgs.nixlore.dev>
+References: <288539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288482
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288539#issuecomment-1942272306
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1787f86614ad1bc2d5d727d0de2f05722d7566c6.
+That's weird, it doesn't make sense to me... Could we please restart the tests?

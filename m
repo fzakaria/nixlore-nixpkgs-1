@@ -1,31 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
-Date: Tue, 13 Feb 2024 03:29:07 +0000
-Message-ID: <264513.rc1487115546@nixpkgs.nixlore.dev>
-In-Reply-To: <264513.patch.0fb4434d0e90@nixpkgs.nixlore.dev>
-References: <264513@nixpkgs.nixlore.dev> <264513.patch.0fb4434d0e90@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2024 03:37:41 +0000
+Message-ID: <264513.c1940372237@nixpkgs.nixlore.dev>
+In-Reply-To: <264513@nixpkgs.nixlore.dev>
+References: <264513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#discussion_r1487115546
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1940372237
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/menulibre/package.nix b/pkgs/by-name/me/menulibre/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +, intltool
-> +, gobject-introspection
-> +, wrapGAppsHook
-> +, testers
-> +, menulibre
-> +}:
-> +
-> +python3Packages.buildPythonPackage rec {
+Result of `nixpkgs-review pr 264513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-python3Packages.buildPythonApplication rec {
-```
+  2 packages built:
 
-sorry, hopefully this is last change
+- menulibre
+- menulibre.dist

@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.62.156 -> 1.62.162
-Date: Tue, 13 Feb 2024 21:27:40 +0000
-Message-ID: <287248.c1942594610@nixpkgs.nixlore.dev>
-In-Reply-To: <287248@nixpkgs.nixlore.dev>
-References: <287248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.mlflow: 2.10.2 -> 2.11.1
+Date: Tue, 13 Feb 2024 22:14:14 +0000
+Message-ID: <287099.rc1488651438@nixpkgs.nixlore.dev>
+In-Reply-To: <287099.patch.f51256cc653c@nixpkgs.nixlore.dev>
+References: <287099@nixpkgs.nixlore.dev> <287099.patch.f51256cc653c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287248#issuecomment-1942594610
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287099#discussion_r1488651438
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #288671
+> diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+> @@ -38,14 +38,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "mlflow";
+> -  version = "2.8.1";
+> +  version = "2.10.1";
+>    format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```

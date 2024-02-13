@@ -1,59 +1,54 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picom: 11.1 -> 11.2
-Date: Tue, 13 Feb 2024 18:43:01 +0000
-Message-ID: <288629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picom: 11.1 -> 11.2
+Date: Tue, 13 Feb 2024 18:43:02 +0000
+Message-ID: <288629.patch.b3af565a7562@nixpkgs.nixlore.dev>
+In-Reply-To: <288629@nixpkgs.nixlore.dev>
+References: <288629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288629/commits/b3af565a75629383085dd9e2acf2b1355c47f06c
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/yshui/picom/compare/v11.1...v11.2
-Changelog: https://github.com/yshui/picom/releases/tag/v11.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/picom/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- picom
-- picom-allusive
-- picom-jonaburg
-- picom-next
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288629
-base-commit: bf7c95ce73d652d045a441403c06b4fbceaba179
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
+index ade2c1e0ddfe..bf197ab08f35 100644
+--- a/pkgs/applications/window-managers/picom/default.nix
++++ b/pkgs/applications/window-managers/picom/default.nix
+@@ -8,6 +8,7 @@
+ , libdrm
+ , libev
+ , libGL
++, libepoxy
+ , libX11
+ , libxcb
+ , libxdg_basedir
+@@ -32,13 +33,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "picom";
+-  version = "11.1";
++  version = "11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "yshui";
+     repo = "picom";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-vdR3HzBZxtth3zJD3vMSlrnBTbopidw7FGKOk69S0R0=";
++    hash = "sha256-7ohtI890CutwprPEY5njqWou0fD6T9eu51EBSQ2/lWs=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libdrm
+     libev
+     libGL
++    libepoxy
+     libX11
+     libxcb
+     libxdg_basedir

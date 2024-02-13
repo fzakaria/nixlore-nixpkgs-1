@@ -1,40 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.19.0 -> 1.19.1
-Date: Tue, 13 Feb 2024 20:18:25 +0000
-Message-ID: <288652.patch.062ee05a5784@nixpkgs.nixlore.dev>
-In-Reply-To: <288652@nixpkgs.nixlore.dev>
-References: <288652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.1.0
+Date: Tue, 13 Feb 2024 20:19:37 +0000
+Message-ID: <288602.c1942387733@nixpkgs.nixlore.dev>
+In-Reply-To: <288602@nixpkgs.nixlore.dev>
+References: <288602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288652/commits/062ee05a5784dfb8be2e7c951f4f5e3ea575b158
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288602#issuecomment-1942387733
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-50387 and CVE-2023-50868.
+> Once you push an updated commit (preferably with the above issue fixed 😆 ) the GHA "No channel PR" check should succeed.
 
-Changes:
-https://nlnetlabs.nl/news/2024/Feb/13/unbound-1.19.1-released/
----
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index d2e657e4e13f..0c7d378eb2a0 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -51,11 +51,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.19.0";
-+  version = "1.19.1";
- 
-   src = fetchurl {
-     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
--    hash = "sha256-qXUyRohUxhwt5IykFw3oVP07yVyAQ7sM+w/iZgWWZiQ=";
-+    hash = "sha256-vB1Xbz3YRqBzmtxB/6pwJATGdn0rYILeufL5fLsko6k=";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+I know, but the workflow should re-run if the target branch is changed.

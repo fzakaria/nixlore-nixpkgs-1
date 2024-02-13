@@ -1,34 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.1.0
-Date: Tue, 13 Feb 2024 19:53:46 +0000
-Message-ID: <288602.r1878799591@nixpkgs.nixlore.dev>
-In-Reply-To: <288602@nixpkgs.nixlore.dev>
-References: <288602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ZLUDA: init at 3
+Date: Tue, 13 Feb 2024 19:53:49 +0000
+Message-ID: <288644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288602#pullrequestreview-1878799591
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Description of changes
 
-```
-Running phase: patchPhase
-applying patch /nix/store/8h2qqpp7gxahrglqchs20l7kdr8lsy9k-0001-Define-configs-with-env-vars.patch
-patching file app.php
-Hunk #1 FAILED at 12 (different line endings).
-Hunk #2 FAILED at 64 (different line endings).
-Hunk #3 FAILED at 106 (different line endings).
-3 out of 3 hunks FAILED -- saving rejects to file app.php.rej
-patching file services/DatabaseService.php
-Hunk #1 succeeded at 137 (offset 12 lines).
-patching file services/FilesService.php
-Hunk #1 FAILED at 10 (different line endings).
-1 out of 1 hunk FAILED -- saving rejects to file services/FilesService.php.rej
-patching file services/StockService.php
-Hunk #1 FAILED at 1761.
-1 out of 1 hunk FAILED -- saving rejects to file services/StockService.php.rej
-error: builder for '/nix/store/8hwcg76i60hcz8sdhir8lj8mhhdwba8a-grocy-4.1.0.drv' failed with exit code 1;
-```
+Goal is to provide package for ZLUDA ( https://github.com/NixOS/nixpkgs/issues/288392 ), letting you run unmodified CUDA applications with AMD GPUs.
+
+See comment below for current issue blocking the build.
+
+~~In addition: as this is only providing /lib contents, should this be named `libzluda` or similar?~~
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288644
+base-commit: c15240aa329cfe4d61413eb8656c5b99b51ae9e5

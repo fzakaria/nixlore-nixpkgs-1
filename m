@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.yasi: use buildPythonPackage, fypp: move python application out of python-modules
-Date: Mon, 12 Feb 2024 21:34:37 +0000
-Message-ID: <278394.merged.1707773677@nixpkgs.nixlore.dev>
-In-Reply-To: <278394@nixpkgs.nixlore.dev>
-References: <278394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Libedit: update and adopt
+Date: Tue, 13 Feb 2024 12:46:52 +0000
+Message-ID: <278061.c1941445269@nixpkgs.nixlore.dev>
+In-Reply-To: <278061@nixpkgs.nixlore.dev>
+References: <278061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278394
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278061#issuecomment-1941445269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c650314a432bc1cbd602a6740752c96b3a8341.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3435

@@ -1,19 +1,15 @@
-From: "gdinh" <gdinh@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timeloop: unstable-2022-11-29 -> 3.0.3, fix `gcc-13` build failure
-Date: Tue, 13 Feb 2024 03:47:32 +0000
-Message-ID: <288000.c1940377765@nixpkgs.nixlore.dev>
-In-Reply-To: <288000@nixpkgs.nixlore.dev>
-References: <288000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonCatchConflictsHook: scan $out, not sys.path (2)
+Date: Tue, 13 Feb 2024 07:22:54 +0000
+Message-ID: <287957.merged.1707808974@nixpkgs.nixlore.dev>
+In-Reply-To: <287957@nixpkgs.nixlore.dev>
+References: <287957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288000#issuecomment-1940377765
-X-GitHub-Login: gdinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287957
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any chance you could do a version bump as well?
-
-They seem to be doing regular releases again, e.g. https://github.com/NVlabs/timeloop/releases/tag/v3.0.3
-
-Thanks!
+Merged into staging as 38905fc7ee10bf0e4178adcec6349c5d9179a708.

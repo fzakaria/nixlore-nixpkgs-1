@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft: add systemd hardening helpers
-Date: Tue, 13 Feb 2024 14:38:59 +0000
-Message-ID: <288418.rc1487978029@nixpkgs.nixlore.dev>
-In-Reply-To: <288418.rc1487733866@nixpkgs.nixlore.dev>
-References: <288418@nixpkgs.nixlore.dev> <288418.rc1487733866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich: 4.1.2 -> 4.2.0
+Date: Tue, 13 Feb 2024 14:39:46 +0000
+Message-ID: <288333.merged.1707835186@nixpkgs.nixlore.dev>
+In-Reply-To: <288333@nixpkgs.nixlore.dev>
+References: <288333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288418#discussion_r1487978029
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288333
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/systemd-harden.nix b/nixos/modules/security/systemd-harden.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +
-> +        execOnlyNix = lib.mkOption {
-> +          type = types.bool;
-> +          default = true;
-> +          description = lib.mdDoc ''
-> +            Mark whole system as non-executable with exception for `/nix/store`.
-> +          '';
-> +        };
-
-I don't see how `mkEnableOption` would limit your docs in any way? The description is its one and only argument, it's just prefixed by "Whether to enable ..." which applies to all of them.
+Merged into master as 7bb70d47013ac3d71c5c3979ade92b0536d12258.

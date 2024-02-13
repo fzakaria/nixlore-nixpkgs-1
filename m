@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knossosnet: init at 1.0.0
-Date: Tue, 13 Feb 2024 10:12:33 +0000
-Message-ID: <281174.r1877481511@nixpkgs.nixlore.dev>
-In-Reply-To: <281174@nixpkgs.nixlore.dev>
-References: <281174@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dnss
+Date: Tue, 13 Feb 2024 16:55:53 +0000
+Message-ID: <281194.c1942003804@nixpkgs.nixlore.dev>
+In-Reply-To: <281194@nixpkgs.nixlore.dev>
+References: <281194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281174#pullrequestreview-1877481511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281194#issuecomment-1942003804
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-didn't test this myself but the code changes LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@devvythelopper Upstream has system services. Is there a need to include these modules (services) within this package? I would prefer not to include them if there is no need, because `ddns` is not actively developed and has not released a single stable version yet.

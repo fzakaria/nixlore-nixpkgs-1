@@ -1,56 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python311Packages.nbconvert: 7.14.2 -> 7.16.0
-Date: Tue, 13 Feb 2024 15:27:32 +0000
-Message-ID: <288582.patch.5a096e16528f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python311Packages.notebook: 7.0.7 -> 7.0.8
+Date: Tue, 13 Feb 2024 15:27:33 +0000
+Message-ID: <288582.patch.bbfff3d2623b@nixpkgs.nixlore.dev>
 In-Reply-To: <288582@nixpkgs.nixlore.dev>
 References: <288582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288582/commits/5a096e16528ff8cd66435c6f81264a7e8fb0b55d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288582/commits/bbfff3d2623b439f7d516a51da26957edc35e91d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter/nbconvert/blob/v7.16.0/CHANGELOG.md
+Changelog: https://github.com/jupyter/notebook/blob/v7.0.8/CHANGELOG.md
 ---
- pkgs/development/python-modules/nbconvert/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/notebook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-index f816abc1d740..27d977173e3e 100644
---- a/pkgs/development/python-modules/nbconvert/default.nix
-+++ b/pkgs/development/python-modules/nbconvert/default.nix
-@@ -20,6 +20,7 @@
- , traitlets
- , importlib-metadata
- , flaky
-+, ipykernel
- , ipywidgets
- , pytestCheckHook
- }:
-@@ -32,14 +33,14 @@ let
-   };
- in buildPythonPackage rec {
-   pname = "nbconvert";
--  version = "7.14.2";
-+  version = "7.16.0";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 10b02d1bb620..f10bbe9dc1fa 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -16,14 +16,14 @@
  
+ buildPythonPackage rec {
+   pname = "notebook";
+-  version = "7.0.7";
++  version = "7.0.8";
    disabled = pythonOlder "3.8";
+ 
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-p/iAj9TggkMWc6xThAAhjdRe/QdvvrB8xuWqWjpOlJ4=";
-+    hash = "sha256-gT5lU3ljYkia5XLjm6G/+XhTYZL7UY4QgmsOjK3wPsg=";
+-    hash = "sha256-O8/wDBezrBQu9fQ21QY32TaydM+gtB9qwBdTY96bTgk=";
++    hash = "sha256-OVfs2VYFawAUZ3r8dtO7RMLS8pZJ+Hsk0TYG/x0Yk48=";
    };
  
-   # Add $out/share/jupyter to the list of paths that are used to search for
-@@ -84,6 +85,7 @@ in buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     flaky
-+    ipykernel
-     ipywidgets
-     pytestCheckHook
-   ];
+   postPatch = ''

@@ -1,36 +1,63 @@
-From: "Kenny MacDermid" <kenny@macdermid.ca>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: Add vscodium:// URL handling
-Date: Tue, 13 Feb 2024 00:31:57 +0000
-Message-ID: <288425.patch.11769cba5fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <288425@nixpkgs.nixlore.dev>
-References: <288425@nixpkgs.nixlore.dev>
+Subject: Build failure: `yark`
+Date: Tue, 13 Feb 2024 00:41:25 +0000
+Message-ID: <288426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288425/commits/11769cba5fcf6e5a08a329a61001f31e1ae1aed0
-X-GitHub-Login: KenMacD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288426
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In cases where the resulting executable isn't 'code', add a separate
-x-scheme-handler for the executable name. This fixes an issue where
-attempting to oauth a Gitpod results in an invalid URL because the
-callback starts with vscodium://.
----
- pkgs/applications/editors/vscode/generic.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 5000393913c1..501457cc2b2d 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -150,7 +150,8 @@ in
-     icon = "vs${executableName}";
-     startupNotify = true;
-     categories = [ "Utility" "TextEditor" "Development" "IDE" ];
--    mimeTypes = [ "x-scheme-handler/vscode" ];
-+    mimeTypes = [ "x-scheme-handler/vscode"
-+    ] ++ lib.optional (executableName != "code") "x-scheme-handler/vs${executableName}";
-     keywords = [ "vscode" ];
-     noDisplay = true;
-   };
+Steps to reproduce the behavior:
+1. build `python3Packages.yark`
+
+### Build log
+```
+...
+OK
+/build/yark-1.2.10
+Finished executing pypaBuildPhase
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for yark-1.2.10-py3-none-any.whl
+  - flask<3.0.0,>=2.3.1 not satisfied by version 3.0.1
+  - yt-dlp==2023.10.13 not satisfied by version 2023.12.30
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+There are no maintainers at the moment. @fabaff touched it last.
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.0-0-MANJARO, Manjaro Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixpkgs"`
+ - channels(anton): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+Those are not really relevant, since I built it on my clone of nixpkgs on the master branch.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288426

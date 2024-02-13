@@ -1,17 +1,15 @@
-From: "flemzord" <flemzord@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.20.1 -> 1.21.4
-Date: Tue, 13 Feb 2024 09:57:46 +0000
-Message-ID: <286959.r1877420920@nixpkgs.nixlore.dev>
-In-Reply-To: <286959@nixpkgs.nixlore.dev>
-References: <286959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrpc: 3.2.0 -> 3.3.0
+Date: Tue, 13 Feb 2024 10:02:42 +0000
+Message-ID: <286659.merged.1707818562@nixpkgs.nixlore.dev>
+In-Reply-To: <286659@nixpkgs.nixlore.dev>
+References: <286659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286959#pullrequestreview-1877420920
-X-GitHub-Login: flemzord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286659
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: flemzord <flemzord@users.noreply.github.com>
+Merged into master as dac62f0a4b325f35082e689fff435ead3515141e.

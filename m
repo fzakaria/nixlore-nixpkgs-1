@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: fix update{,-bin}.sh script
-Date: Tue, 13 Feb 2024 19:41:59 +0000
-Message-ID: <288287.merged.1707853319@nixpkgs.nixlore.dev>
-In-Reply-To: <288287@nixpkgs.nixlore.dev>
-References: <288287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.2.0 -> 24.2.1
+Date: Tue, 13 Feb 2024 19:42:43 +0000
+Message-ID: <288539.c1942279764@nixpkgs.nixlore.dev>
+In-Reply-To: <288539@nixpkgs.nixlore.dev>
+References: <288539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288287
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288539#issuecomment-1942279764
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc9d2e9ef15d15fa34d05f0d93de5fc85edd325d.
+@NickCao, thank you... Can everyone do an `@ofborg test` (e.g. me)?

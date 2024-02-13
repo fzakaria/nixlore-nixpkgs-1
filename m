@@ -1,49 +1,67 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waylock: 0.6.4 -> 0.6.5
-Date: Tue, 13 Feb 2024 14:24:37 +0000
-Message-ID: <288569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waylock: 0.6.4 -> 0.6.5
+Date: Tue, 13 Feb 2024 14:24:38 +0000
+Message-ID: <288569.patch.3e46618ac64e@nixpkgs.nixlore.dev>
+In-Reply-To: <288569@nixpkgs.nixlore.dev>
+References: <288569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288569/commits/3e46618ac64e283ebeb8c7dea6eb021bbf26157f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://codeberg.org/ifreund/waylock/releases/tag/v0.6.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/waylock/default.nix | 9 ++++++---
+ pkgs/applications/misc/waylock/update.nu   | 5 +++++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/applications/misc/waylock/update.nu
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288569
-base-commit: fcb6b1da096df78c6bc0c08ca26bca1848f69999
+diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
+index e20ebb7e35a7..e07c2b7ed53c 100644
+--- a/pkgs/applications/misc/waylock/default.nix
++++ b/pkgs/applications/misc/waylock/default.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waylock";
+-  version = "0.6.4";
++  version = "0.6.5";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "waylock";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-RSAUSlsBB9IphvdSiFqJIvyhhJoAKKb+KyGhdoTa3vs=";
++    hash = "sha256-wvZrRPZobDh+rB3RSaRrz0xDHuYwT2eoQEu3AbYKn8Y=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -38,8 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   zigBuildFlags = [ "-Dman-pages" ];
+ 
++  passthru.updateScript = ./update.nu;
++
+   meta = {
+-    homepage = "https://github.com/ifreund/waylock";
++    homepage = "https://codeberg.org/ifreund/waylock";
++    changelog = "https://codeberg.org/ifreund/waylock/releases/tag/v${finalAttrs.version}";
+     description = "A small screenlocker for Wayland compositors";
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ adamcstephens jordanisaacs ];
+diff --git a/pkgs/applications/misc/waylock/update.nu b/pkgs/applications/misc/waylock/update.nu
+new file mode 100755
+index 000000000000..514a755db1a3
+--- /dev/null
++++ b/pkgs/applications/misc/waylock/update.nu
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i nu -p nushell common-updater-scripts
++
++let latest_tag = list-git-tags --url=https://codeberg.org/ifreund/waylock | lines | sort --natural | str replace v '' | last
++update-source-version waylock $latest_tag

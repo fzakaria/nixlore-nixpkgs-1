@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] virglrenderer: 1.0.0 -> 1.0.1
-Date: Tue, 13 Feb 2024 10:34:04 +0000
-Message-ID: <288488.merged.1707820444@nixpkgs.nixlore.dev>
-In-Reply-To: <288488@nixpkgs.nixlore.dev>
-References: <288488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp-202206: 20220623.1 -> 20220623.2
+Date: Tue, 13 Feb 2024 10:37:51 +0000
+Message-ID: <288464.c1941132253@nixpkgs.nixlore.dev>
+In-Reply-To: <288464@nixpkgs.nixlore.dev>
+References: <288464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288488
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288464#issuecomment-1941132253
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d4d6b034dd6f8c971c6d9cbda278c71bc9b7c62c.
+> Result of `nixpkgs-review pr 288464` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+`openroad-unstable-2023-08-26-aarch64-linux` also fails to build on `master`. This is not a regression introduced by this update.

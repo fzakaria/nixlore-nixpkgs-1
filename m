@@ -1,30 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-01-29 -> 2024-02-19
-Date: Tue, 13 Feb 2024 03:58:33 +0000
-Message-ID: <286537.r1876835023@nixpkgs.nixlore.dev>
-In-Reply-To: <286537@nixpkgs.nixlore.dev>
-References: <286537@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-web: how to customize config.json?
+Date: Tue, 13 Feb 2024 05:45:41 +0000
+Message-ID: <286503.c1940463779@nixpkgs.nixlore.dev>
+In-Reply-To: <286503@nixpkgs.nixlore.dev>
+References: <286503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286537#pullrequestreview-1876835023
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286503#issuecomment-1940463779
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> my approach was to override the jellyfin packages `jellyfin-web` to change that file before its copied to `$out` in the install phase.. that just _feels_ stupid.
 
-Works with nvim/coc.nvim.
-
----
-
-Result of `nixpkgs-review pr 286537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+That's a pretty common approach. (If you want to avoid the needless JS bundling and whatnot, make a separate derivation that copies the compiled jellyfin-web as well as your modified config to `$out`.)

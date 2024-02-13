@@ -1,53 +1,61 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] FerretDB document defaults, PostgreSQL default URL, disable telemetry
-Date: Tue, 13 Feb 2024 09:57:01 +0000
-Message-ID: <288493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/ferretdb: move default settings to options
+Date: Tue, 13 Feb 2024 09:57:02 +0000
+Message-ID: <288493.patch.ccd19c450354@nixpkgs.nixlore.dev>
+In-Reply-To: <288493@nixpkgs.nixlore.dev>
+References: <288493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288493/commits/ccd19c45035481a60f8b20e53a39d51033f7beb2
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Move the default settings into options, so that they are documented in the options list
-- set a default value for the PostgreSQL URL, to provide a nice default if the end user wants to use the PostgreSQL backend
-- Disable telemetry by default
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @JulienMalka @camillemndn
-
+so that they are documented in the options list
 ---
+ nixos/modules/services/databases/ferretdb.nix | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288493
-base-commit: 54547d2b551144ce8b76b275b4580ad497340bf5
+diff --git a/nixos/modules/services/databases/ferretdb.nix b/nixos/modules/services/databases/ferretdb.nix
+index a7e3fa81c48f..21754b3d1bbc 100644
+--- a/nixos/modules/services/databases/ferretdb.nix
++++ b/nixos/modules/services/databases/ferretdb.nix
+@@ -19,8 +19,22 @@ in
+       };
+ 
+       settings = lib.mkOption {
+-        type =
+-          lib.types.submodule { freeformType = with lib.types; attrsOf str; };
++        type = lib.types.submodule {
++          freeformType = with lib.types; attrsOf str;
++          options = {
++            FERRETDB_HANDLER  = lib.mkOption {
++              type = lib.types.enum [ "sqlite" "pg" ];
++              default = "sqlite";
++              description = "Backend handler";
++            };
++
++            FERRETDB_SQLITE_URL = lib.mkOption {
++              type = lib.types.str;
++              default = "file:/var/lib/ferretdb/";
++              description = "SQLite URI (directory) for 'sqlite' handler";
++            };
++          };
++        };
+         example = {
+           FERRETDB_LOG_LEVEL = "warn";
+           FERRETDB_MODE = "normal";
+@@ -36,11 +50,7 @@ in
+ 
+   config = lib.mkIf cfg.enable
+     {
+-
+-      services.ferretdb.settings = {
+-        FERRETDB_HANDLER = lib.mkDefault "sqlite";
+-        FERRETDB_SQLITE_URL = lib.mkDefault "file:/var/lib/ferretdb/";
+-      };
++      services.ferretdb.settings = { };
+ 
+       systemd.services.ferretdb = {
+         description = "FerretDB";

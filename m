@@ -1,49 +1,32 @@
-From: "LuigiPiucco" <LuigiPiucco@users.noreply.github.com>
+From: "Luigi Sartor Piucco" <luigipiucco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: mark avr-none as supported on >=11
-Date: Tue, 13 Feb 2024 17:16:34 +0000
-Message-ID: <288612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: mark avr-none as supported on >=11
+Date: Tue, 13 Feb 2024 17:16:35 +0000
+Message-ID: <288612.patch.f41cc4eef9ba@nixpkgs.nixlore.dev>
+In-Reply-To: <288612@nixpkgs.nixlore.dev>
+References: <288612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288612/commits/f41cc4eef9ba261b745953cfe230e0ee321bd526
 X-GitHub-Login: LuigiPiucco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-LLVM has merged the AVR target as official since release 11, see [here](https://prereleases.llvm.org/11.0.0/rc1/docs/ReleaseNotes.html#changes-to-the-avr-target). While it is still somewhat unstable, enabling it as supported helps
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common/common-let.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288612
-base-commit: 7e7671fdc324b94614a4eaddaf74183cf9c4867a
+diff --git a/pkgs/development/compilers/llvm/common/common-let.nix b/pkgs/development/compilers/llvm/common/common-let.nix
+index 31360f5b98b9..5a79788e3278 100644
+--- a/pkgs/development/compilers/llvm/common/common-let.nix
++++ b/pkgs/development/compilers/llvm/common/common-let.nix
+@@ -21,7 +21,8 @@ rec {
+       lib.platforms.wasi ++
+       lib.platforms.x86 ++
+       lib.optionals (lib.versionAtLeast release_version "7") lib.platforms.riscv ++
+-      lib.optionals (lib.versionAtLeast release_version "14") lib.platforms.m68k;
++      lib.optionals (lib.versionAtLeast release_version "14") lib.platforms.m68k ++
++      lib.optionals (lib.versionAtLeast release_version "11") ["avr-none"];
+   };
+ 
+   releaseInfo =

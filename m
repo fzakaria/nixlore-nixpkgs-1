@@ -1,50 +1,78 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hyprland, vesktop, gtkclipblock: avoid gcc13 stdenv
-Date: Tue, 13 Feb 2024 08:39:35 +0000
-Message-ID: <288481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hyprland: use `stdenv` instead of `gcc13Stdenv`
+Date: Tue, 13 Feb 2024 08:39:36 +0000
+Message-ID: <288481.patch.fc63f763d439@nixpkgs.nixlore.dev>
+In-Reply-To: <288481@nixpkgs.nixlore.dev>
+References: <288481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288481/commits/fc63f763d43914f4be7a7324e885f7df8100ee4b
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 `gcc-13` as a default now. Let's switch to use it to ease migration to
 future migration to `gcc-14`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/hyprwm/hyprland/plugins.nix        |  4 ++--
+ pkgs/top-level/all-packages.nix                        | 10 +---------
+ 2 files changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288481
-base-commit: 27ca7f6a0439d8b71e24c6527fa763c5bdf02887
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+index 00acdef9b7ab..71ac28ca749d 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+@@ -1,13 +1,13 @@
+ { lib
+ , callPackage
+ , pkg-config
+-, gcc13Stdenv
++, stdenv
+ , hyprland
+ }:
+ let
+   mkHyprlandPlugin =
+     args@{ pluginName, ... }:
+-    gcc13Stdenv.mkDerivation (args // {
++    stdenv.mkDerivation (args // {
+       pname = "${pluginName}";
+       nativeBuildInputs = [ pkg-config ] ++ args.nativeBuildInputs or [ ];
+       buildInputs = [ hyprland ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b97b92a2b661..a951ea5b2823 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5664,7 +5664,6 @@ with pkgs;
+   hyprdim = callPackage ../applications/misc/hyprdim { };
+ 
+   hyprland = callPackage ../applications/window-managers/hyprwm/hyprland {
+-    stdenv = gcc13Stdenv;
+     wlroots = callPackage ../applications/window-managers/hyprwm/hyprland/wlroots.nix { };
+     udis86 = callPackage ../applications/window-managers/hyprwm/hyprland/udis86.nix { };
+   };
+@@ -5675,15 +5674,9 @@ with pkgs;
+ 
+   hyprland-protocols = callPackage ../applications/window-managers/hyprwm/hyprland-protocols { };
+ 
+-  hyprlang = callPackage ../by-name/hy/hyprlang/package.nix {
+-    stdenv = gcc13Stdenv;
+-  };
+-
+   hyprnome = callPackage ../applications/misc/hyprnome { };
+ 
+-  hyprpaper = callPackage ../applications/window-managers/hyprwm/hyprpaper {
+-    stdenv = gcc13Stdenv;
+-  };
++  hyprpaper = callPackage ../applications/window-managers/hyprwm/hyprpaper { };
+ 
+   hyprpicker = callPackage ../applications/window-managers/hyprwm/hyprpicker {
+     wlroots = wlroots_0_16;
+@@ -36463,7 +36456,6 @@ with pkgs;
+   xdg-desktop-portal-gtk = callPackage ../development/libraries/xdg-desktop-portal-gtk { };
+ 
+   xdg-desktop-portal-hyprland = callPackage ../applications/window-managers/hyprwm/xdg-desktop-portal-hyprland {
+-    stdenv = gcc13Stdenv;
+     inherit (qt6) qtbase qttools qtwayland wrapQtAppsHook;
+   };
+ 

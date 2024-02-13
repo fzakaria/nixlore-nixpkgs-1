@@ -1,36 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_libgit2_1.7.1_=E2=86=92_1.7.2?=
-Date: Tue, 13 Feb 2024 10:04:06 +0000
-Message-ID: <288497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202308: 20230802.1 -> 20230802.2
+Date: Tue, 13 Feb 2024 10:04:16 +0000
+Message-ID: <288491.c1941024540@nixpkgs.nixlore.dev>
+In-Reply-To: <288491@nixpkgs.nixlore.dev>
+References: <288491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288497
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288491#issuecomment-1941024540
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: libgit2
-- Latest released version: 1.7.2
+Result of `nixpkgs-review pr 288491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 1.7.1
-- Current version on the stable/release channel: 1.7.1
+  2 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@SuperSandro2000
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288497
+- abseil-cpp_202308
+- protobuf_25

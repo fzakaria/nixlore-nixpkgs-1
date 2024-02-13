@@ -1,15 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nikita-skakun" <nikita-skakun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cloudflare: 2.18.1 -> 2.18.2
-Date: Tue, 13 Feb 2024 19:54:16 +0000
-Message-ID: <288623.merged.1707854056@nixpkgs.nixlore.dev>
-In-Reply-To: <288623@nixpkgs.nixlore.dev>
-References: <288623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python311Packages.httpx-socks_0.8.0_=E2=86=92_0?= =?utf-8?q?.8.1?=
+Date: Tue, 13 Feb 2024 19:54:35 +0000
+Message-ID: <288645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288623
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288645
+X-GitHub-Login: nikita-skakun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 069debb93c48947933e723f2c2fb562013c07148.
+- Package name: python311Packages.httpx-socks
+- Latest released version: 0.8.1
+
+- Current version on the unstable channel: 0.8.0
+- Current version on the stable/release channel: 0.8.0
+
+- [ x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@SuperSandro2000
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288645

@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.levenshtein: 0.24.0 -> 0.25.0
-Date: Tue, 13 Feb 2024 07:15:35 +0000
-Message-ID: <288157.merged.1707808535@nixpkgs.nixlore.dev>
-In-Reply-To: <288157@nixpkgs.nixlore.dev>
-References: <288157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.ariadne: 0.21.0 -> 0.22.0
+Date: Tue, 13 Feb 2024 07:16:07 +0000
+Message-ID: <288244.merged.1707808567@nixpkgs.nixlore.dev>
+In-Reply-To: <288244@nixpkgs.nixlore.dev>
+References: <288244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288244
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 377d45a3a8c57a60c65ec280187996f7813681e2.
+Merged into master as a571ce6b9856cf24208237858e66333a1d7723ec.

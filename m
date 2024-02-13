@@ -1,36 +1,48 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] megapixels: 1.7.0 -> 1.8.0
-Date: Tue, 13 Feb 2024 10:16:37 +0000
-Message-ID: <288292.rc1487548304@nixpkgs.nixlore.dev>
-In-Reply-To: <288292.rc1486698456@nixpkgs.nixlore.dev>
-References: <288292@nixpkgs.nixlore.dev> <288292.rc1486698456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgit2: 1.7.1 -> 1.7.2
+Date: Tue, 13 Feb 2024 10:17:28 +0000
+Message-ID: <288499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288292#discussion_r1487548304
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288499
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/megapixels/package.nix b/pkgs/by-name/me/megapixels/package.nix
-> @@ -27,15 +27,15 @@ let
->      ++ optionals jpgSupport [ graphicsmagick exiftool ]
->    );
->  in
-> -stdenv.mkDerivation rec {
-> -  pname = "megapixels";
-> -  version = "1.7.0";
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "Megapixels";
+## Description of changes
+Fixes #288497
 
-From https://github.com/NixOS/nixpkgs/blob/c9dda2db28825cb690dc647b74c6cd7dde795d89/pkgs/README.md:
-"The `pname` attribute _should_ be identical to the upstream package name."
-But you're right, I can't follow that advice since the next sentence prohibits uppercase letters:
-"The `pname` and the `version` attribute _must not_ contain uppercase letters — e.g., `"mplayer"` instead of `"MPlayer"`."
-I traced it back to eb9ff07031d8b1845d6d84579d1b19481977e319 where Eelco added in 2009:
-"Don’t use uppercase letters in the `name` attribute — e.g., `"mplayer-1.0rc2"` instead of `"MPlayer-1.0rc2"`."
-What I'm missing though is an explanation of _why_ this is important. Any ideas?
-In my personal opinion it is more important to follow the upstream name than to change the package name to conform to the convention.
-There are also many packages that don't follow this rule, for example the R package or SDL.
-Anyways, I changed `pname` back to lowercase.
-Instead I decided to rename the package attribute name and add an alias since I couldn't find any rules regarding the package attribute name. What are your opinions on that change?
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288499
+base-commit: bb49848f26f08ed93215bc64d9b32b18edb576b0

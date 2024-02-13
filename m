@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
-Date: Mon, 12 Feb 2024 21:48:49 +0000
-Message-ID: <263345.c1939645450@nixpkgs.nixlore.dev>
-In-Reply-To: <263345@nixpkgs.nixlore.dev>
-References: <263345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
+Date: Tue, 13 Feb 2024 13:27:25 +0000
+Message-ID: <263108.c1941514279@nixpkgs.nixlore.dev>
+In-Reply-To: <263108@nixpkgs.nixlore.dev>
+References: <263108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#issuecomment-1939645450
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#issuecomment-1941514279
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/hugo-missing-dependency-already-packaged-but-broken-dart-sass-embedded/39693/2
+I have a slight preference for removing the patch, so that all the fixup happens in `wrapProgram`

@@ -1,56 +1,51 @@
 From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] grafanaPlugins.grafana-opensearch-datasource: init at 2.19.0
-Date: Tue, 13 Feb 2024 19:44:06 +0000
-Message-ID: <288642.patch.0ab0fe0fc70e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] grafanaPlugins.marcusolsson-calendar-panel: init at 3.7.0
+Date: Tue, 13 Feb 2024 19:44:07 +0000
+Message-ID: <288642.patch.f8d3ae98e62c@nixpkgs.nixlore.dev>
 In-Reply-To: <288642@nixpkgs.nixlore.dev>
 References: <288642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/0ab0fe0fc70e9a931bc7acbed4a0b6718d040900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642/commits/f8d3ae98e62c581c3515f100861966c87e09e919
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana-opensearch-datasource/default.nix  | 18 ++++++++++++++++++
- .../monitoring/grafana/plugins/plugins.nix     |  1 +
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
+ .../plugins/marcusolsson-calendar-panel/default.nix | 13 +++++++++++++
+ pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/marcusolsson-calendar-panel/default.nix
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
+diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-calendar-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-calendar-panel/default.nix
 new file mode 100644
-index 000000000000..3a5955efcb4c
+index 000000000000..cdf6b85c2a81
 --- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
-@@ -0,0 +1,18 @@
++++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-calendar-panel/default.nix
+@@ -0,0 +1,13 @@
 +{ grafanaPlugin, lib }:
 +
 +grafanaPlugin rec {
-+  pname = "grafana-opensearch-datasource";
-+  version = "2.19.0";
-+  zipHash = {
-+    x86_64-linux = "sha256-jTeiIbaM2wPBTxFyXPQhBXxxzgRZbaXkqeN9+tHgWPc=";
-+    aarch64-linux = "sha256-8ti5CibWbycAO9o3Wse/CuE07JjwV1Quhy/Vm6BDmyM=";
-+    x86_64-darwin = "sha256-6rqdTsYcqjqcXtM20ekJguT42w5dr4EUHvNuRDIU6k0=";
-+    aarch64-darwin = "sha256-Z4ISwwkFJXXdVcLOspAK8euI4yor4Ii08K7zZffY9tM=";
-+  };
++  pname = "marcusolsson-calendar-panel";
++  version = "3.7.0";
++  zipHash = "sha256-O8EvkS+lWq2qaIj1HJzPagRGhrEENvY1YDBusvUejM0=";
 +  meta = with lib; {
-+    description = "The Grafana JSON Datasource plugin empowers you to seamlessly integrate JSON data into Grafana.";
++    description = "Calendar Panel is a Grafana plugin that displays events from various data sources.";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ nagisa ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index 1c7f04502fe7..0da18cf81461 100644
+index 0da18cf81461..d2cb4b3424df 100644
 --- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
 +++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -16,6 +16,7 @@
-   grafana-googlesheets-datasource = callPackage ./grafana-googlesheets-datasource { };
-   grafana-mqtt-datasource = callPackage ./grafana-mqtt-datasource { };
-   grafana-oncall-app = callPackage ./grafana-oncall-app { };
-+  grafana-opensearch-datasource = callPackage ./grafana-opensearch-datasource { };
-   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
+@@ -21,6 +21,7 @@
    grafana-polystat-panel = callPackage ./grafana-polystat-panel { };
    grafana-worldmap-panel = callPackage ./grafana-worldmap-panel { };
+   marcusolsson-dynamictext-panel = callPackage ./marcusolsson-dynamictext-panel { };
++  marcusolsson-calendar-panel = callPackage ./marcusolsson-calendar-panel { };
+   redis-app = callPackage ./redis-app { };
+   redis-datasource = callPackage ./redis-datasource { };
+   redis-explorer-app = callPackage ./redis-explorer-app { };

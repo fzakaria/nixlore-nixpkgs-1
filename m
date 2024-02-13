@@ -1,15 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numbat: 1.9.0 -> 1.10.1
-Date: Tue, 13 Feb 2024 14:05:18 +0000
-Message-ID: <288528.merged.1707833118@nixpkgs.nixlore.dev>
-In-Reply-To: <288528@nixpkgs.nixlore.dev>
-References: <288528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.7.0 -> 2.7.1
+Date: Tue, 13 Feb 2024 14:08:22 +0000
+Message-ID: <288554.c1941600288@nixpkgs.nixlore.dev>
+In-Reply-To: <288554@nixpkgs.nixlore.dev>
+References: <288554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288528
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288554#issuecomment-1941600288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45069973995893aecb9472233b726b2dba801ca4.
+Result of `nixpkgs-review pr 288554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pip-audit
+- pip-audit.dist

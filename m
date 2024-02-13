@@ -1,56 +1,82 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] avogadro2: 1.98.1 -> 1.99.0
-Date: Tue, 13 Feb 2024 11:32:18 +0000
-Message-ID: <288514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openbabel-unstable: 3.1.1 -> unstable-06-12-23
+Date: Tue, 13 Feb 2024 11:32:19 +0000
+Message-ID: <288514.patch.34a0ebd030a3@nixpkgs.nixlore.dev>
+In-Reply-To: <288514@nixpkgs.nixlore.dev>
+References: <288514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288514/commits/34a0ebd030a322f757826ee2380fb22cdeddd137
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates to the latest avogadrolibs and avogadroapp versions:
-https://github.com/OpenChemistry/avogadrolibs/releases/tag/1.99.0
-https://github.com/OpenChemistry/avogadroapp/releases/tag/1.99.0
-
-This release should include fixes for Avogadro on Wayland.
-
-I've also added `openbabel-unstable` and `python3Packages.openbabel-bindings-unstable`. The last OpenBabel release is nearly 4 years old but OpenBabel has been under steady development since then. Consumers like avogadro startet using new features, most importantly chemical JSON and are not working properly anymore with the latest stable release (e.g. can not export molecules to any helpful file format with old OpenBabel versions).
-I'm not sure if this is the best approach, but it's the best I came up with :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openbabel/default.nix | 16 +++++++++-------
+ .../openbabel-bindings/default.nix               |  3 +--
+ 2 files changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288514
-base-commit: 57ce23c7300c09a71d06855748750ad43e3750f0
+diff --git a/pkgs/development/libraries/openbabel/default.nix b/pkgs/development/libraries/openbabel/default.nix
+index fe12bbffa531..f472f7b06364 100644
+--- a/pkgs/development/libraries/openbabel/default.nix
++++ b/pkgs/development/libraries/openbabel/default.nix
+@@ -1,21 +1,21 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, zlib, libxml2, eigen, python, cairo, pcre, pkg-config, swig, rapidjson }:
++{ stdenv, lib, fetchFromGitHub, cmake, perl, zlib, libxml2, eigen, python, cairo, pcre, pkg-config, swig, rapidjson }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openbabel";
+-  version = "3.1.1";
++  version = "unstable-06-12-23";
+ 
+   src = fetchFromGitHub {
+     owner = "openbabel";
+-    repo = "openbabel";
+-    rev = "openbabel-${lib.replaceStrings ["."] ["-"] version}";
+-    sha256 = "sha256-wQpgdfCyBAoh4pmj9j7wPTlMtraJ62w/EShxi/olVMY=";
++    repo = pname;
++    rev = "32cf131444c1555c749b356dab44fb9fe275271f";
++    hash = "sha256-V0wrZVrojCZ9Knc5H6cPzPoYWVosRZ6Sn4PX+UFEfHY=";
+   };
+ 
+   postPatch = ''
+     sed '1i#include <ctime>' -i include/openbabel/obutil.h # gcc12
+   '';
+ 
+-  buildInputs = [ zlib libxml2 eigen python cairo pcre swig rapidjson ];
++  buildInputs = [ perl zlib libxml2 eigen python cairo pcre swig rapidjson ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+@@ -26,13 +26,15 @@ stdenv.mkDerivation rec {
+     "-DPYTHON_BINDINGS=ON"
+   ];
+ 
++  # Setuptools only accepts PEP 440 version strings. The "unstable" identifier
++  # can not be used. Instead we pretend to be the 3.2 beta release.
+   postFixup = ''
+     cat <<EOF > $out/lib/python$pythonMajorMinor/site-packages/setup.py
+     from distutils.core import setup
+ 
+     setup(
+         name = 'pyopenbabel',
+-        version = '${version}',
++        version = '3.2b1',
+         packages = ['openbabel'],
+         package_data = {'openbabel' : ['_openbabel.so']}
+     )
+diff --git a/pkgs/development/python-modules/openbabel-bindings/default.nix b/pkgs/development/python-modules/openbabel-bindings/default.nix
+index fad677987bf4..6cac1fb385b2 100644
+--- a/pkgs/development/python-modules/openbabel-bindings/default.nix
++++ b/pkgs/development/python-modules/openbabel-bindings/default.nix
+@@ -1,8 +1,7 @@
+ { lib, openbabel, python, buildPythonPackage }:
+ 
+ buildPythonPackage rec {
+-  pname = "openbabel";
+-  version = "3.1.1";
++  inherit (openbabel) pname version;
+ 
+   src = "${openbabel}/lib/python${python.sourceVersion.major}.${python.sourceVersion.minor}/site-packages";
+ 

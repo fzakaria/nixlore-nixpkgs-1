@@ -1,15 +1,17 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.3.2 -> 2023.3.3
-Date: Tue, 13 Feb 2024 16:13:24 +0000
-Message-ID: <285272.closed.1707840804@nixpkgs.nixlore.dev>
-In-Reply-To: <285272@nixpkgs.nixlore.dev>
-References: <285272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.celery: disable failing test
+Date: Tue, 13 Feb 2024 16:15:19 +0000
+Message-ID: <285554.c1941926434@nixpkgs.nixlore.dev>
+In-Reply-To: <285554@nixpkgs.nixlore.dev>
+References: <285554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285272
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285554#issuecomment-1941926434
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> On high cores I am still running into this. Seems like hydra can build it with less cores but since I have some overlays which bust the cache I run into this.
+
+Better make this clear in the comments?

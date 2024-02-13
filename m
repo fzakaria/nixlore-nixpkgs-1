@@ -1,32 +1,15 @@
-From: "Dawid Dziurla" <dawidd0811@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yark: fix build by relaxing some deps
-Date: Tue, 13 Feb 2024 10:00:18 +0000
-Message-ID: <288496.patch.01f43df8d879@nixpkgs.nixlore.dev>
-In-Reply-To: <288496@nixpkgs.nixlore.dev>
-References: <288496@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.magic-mime:_1.2.0_=E2=86=92_1.3.1?=
+Date: Tue, 13 Feb 2024 10:03:11 +0000
+Message-ID: <288480.c1941021585@nixpkgs.nixlore.dev>
+In-Reply-To: <288480@nixpkgs.nixlore.dev>
+References: <288480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288496/commits/01f43df8d8799ef085b2399d73cb7b0297e680cf
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288480#issuecomment-1941021585
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yark/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-index 83e1b909793e..7bbf5288cf26 100644
---- a/pkgs/development/python-modules/yark/default.nix
-+++ b/pkgs/development/python-modules/yark/default.nix
-@@ -25,7 +25,9 @@ buildPythonPackage rec {
-   };
- 
-   pythonRelaxDeps = [
-+    "flask"
-     "requests"
-+    "yt-dlp"
-   ];
- 
-   nativeBuildInputs = [
+@GrahamcOfBorg build comby  dune-release gradescope-submit ligo opam-publish

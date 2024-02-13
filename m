@@ -1,17 +1,15 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "h3x3d" <h3x3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrpc: 3.2.0 -> 3.3.0
-Date: Tue, 13 Feb 2024 04:05:52 +0000
-Message-ID: <286659.r1876839938@nixpkgs.nixlore.dev>
-In-Reply-To: <286659@nixpkgs.nixlore.dev>
-References: <286659@nixpkgs.nixlore.dev>
+Subject: Re: symbol lookup error: UC_PROPERTY_BIDK_CONTROL
+Date: Tue, 13 Feb 2024 07:25:49 +0000
+Message-ID: <286640.c1940573954@nixpkgs.nixlore.dev>
+In-Reply-To: <286640@nixpkgs.nixlore.dev>
+References: <286640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286659#pullrequestreview-1876839938
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286640#issuecomment-1940573954
+X-GitHub-Login: h3x3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: itslychee <itslychee@users.noreply.github.com>
+Issue fixed after updating to d934204a0f8d9198e1e4515dd6fec76a139c87f0

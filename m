@@ -1,35 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: only depend on xdg-utils on Linux
-Date: Tue, 13 Feb 2024 07:45:47 +0000
-Message-ID: <288471.patch.1d45b144611a@nixpkgs.nixlore.dev>
-In-Reply-To: <288471@nixpkgs.nixlore.dev>
-References: <288471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202401: 20240116.0 -> 20240116.1
+Date: Tue, 13 Feb 2024 07:49:33 +0000
+Message-ID: <288469.rc1487351597@nixpkgs.nixlore.dev>
+In-Reply-To: <288469.patch.f1fba94949ab@nixpkgs.nixlore.dev>
+References: <288469@nixpkgs.nixlore.dev> <288469.patch.f1fba94949ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288471/commits/1d45b144611a65f25ae40b101badcd19061cadf0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288469#discussion_r1487351597
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is technically not entirely correct (for BSDs etc), but there are other
-isLinux checks in the file so let's just do this to unblock Darwin users for now.
+> diff --git a/pkgs/development/libraries/abseil-cpp/202401.nix b/pkgs/development/libraries/abseil-cpp/202401.nix
+> @@ -9,13 +9,13 @@
+> [...]
+> +  version = "20240116.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "abseil";
+>      repo = "abseil-cpp";
+>      rev = "refs/tags/${finalAttrs.version}";
+> -    hash = "sha256-HtJh2oYGx87bNT6Ll3WLeYPPxH1f9JwVqCXGErykGnE=";
+> +    hash = "";
 
-Fixes #288468.
----
- pkgs/applications/terminal-emulators/alacritty/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
-index 4bcc6ee72b60..2141d9246dae 100644
---- a/pkgs/applications/terminal-emulators/alacritty/default.nix
-+++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
-@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage rec {
- 
-   outputs = [ "out" "terminfo" ];
- 
--  postPatch = lib.optionalString (!xdg-utils.meta.broken) ''
-+  postPatch = lib.optionalString stdenv.isLinux ''
-     substituteInPlace alacritty/src/config/ui_config.rs \
-       --replace xdg-open ${xdg-utils}/bin/xdg-open
-   '';
+This doesn't look right.

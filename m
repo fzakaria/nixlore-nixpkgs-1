@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.google-auth: 2.21.0 -> 2.27.0
-Date: Tue, 13 Feb 2024 20:13:45 +0000
-Message-ID: <288101.c1942370746@nixpkgs.nixlore.dev>
-In-Reply-To: <288101@nixpkgs.nixlore.dev>
-References: <288101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] imagemagick: 7.1.1-27 -> 7.1.1-28
+Date: Tue, 13 Feb 2024 20:18:38 +0000
+Message-ID: <288225.merged.1707855518@nixpkgs.nixlore.dev>
+In-Reply-To: <288225@nixpkgs.nixlore.dev>
+References: <288225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101#issuecomment-1942370746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288225
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even it is optional, it should be added to `propagatedBuildInputs`, right? Haven't seen this convention before, but it makes sense, so one can override the optional build dependencies if you just want the lib?
-
-See https://nixos.org/manual/nixpkgs/unstable/#python-optional-dependencies
+Merged into staging-23.11 as 515db9270a71a7b1c10d7937d1b96f3e0487c69d.

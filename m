@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] imagemagick: 7.1.1-27 -> 7.1.1-28
-Date: Tue, 13 Feb 2024 20:18:38 +0000
-Message-ID: <288225.merged.1707855518@nixpkgs.nixlore.dev>
-In-Reply-To: <288225@nixpkgs.nixlore.dev>
-References: <288225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2024.01.04 -> 2024.02.11
+Date: Tue, 13 Feb 2024 20:20:17 +0000
+Message-ID: <288334.merged.1707855617@nixpkgs.nixlore.dev>
+In-Reply-To: <288334@nixpkgs.nixlore.dev>
+References: <288334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288334
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 515db9270a71a7b1c10d7937d1b96f3e0487c69d.
+Merged into master as e108e4a7dcb24eafc336abd299a9b3a47667d06f.

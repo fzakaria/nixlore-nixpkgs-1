@@ -1,49 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-bacon: init at 2024-02-12
-Date: Tue, 13 Feb 2024 20:47:45 +0000
-Message-ID: <288660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-bacon: init at 2024-02-12
+Date: Tue, 13 Feb 2024 20:47:46 +0000
+Message-ID: <288660.patch.fa1cc6fbfdab@nixpkgs.nixlore.dev>
+In-Reply-To: <288660@nixpkgs.nixlore.dev>
+References: <288660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288660/commits/fa1cc6fbfdabe94e96224ab252ca421e360457c2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add plugin [nvim-bacon](https://github.com/Canop/nvim-bacon).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288660
-base-commit: bb661ae246ca22ae40757223ab90251a95a7757c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 88eb709a96d4..4b53333fda72 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16503,5 +16503,17 @@ final: prev:
+     meta.homepage = "https://github.com/m00qek/baleia.nvim/";
+   };
+ 
++  nvim-bacon = buildVimPlugin {
++    pname = "nvim-bacon";
++    version = "2024-02-12";
++    src = fetchFromGitHub {
++      owner = "Canop";
++      repo = "nvim-bacon";
++      rev = "3f8e7a80a0e715952a3066fefe7447f1347207ca";
++      sha256 = "sha256-jIoRzMjOZlTHR7q4piyY7MjEUgZIR5pjobfOdY/IpeM=";
++    };
++    meta.homepage = "https://github.com/Canop/nvim-bacon";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 606f8cf6e121..d5c4b6cdb8f5 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -581,6 +581,7 @@ https://github.com/catppuccin/nvim/,,catppuccin-nvim
+ https://github.com/AckslD/nvim-FeMaco.lua/,HEAD,
+ https://github.com/nathanmsmith/nvim-ale-diagnostic/,,
+ https://github.com/windwp/nvim-autopairs/,,
++https://github.com/Canop/nvim-bacon/,HEAD,
+ https://github.com/RRethy/nvim-base16/,,
+ https://github.com/code-biscuits/nvim-biscuits/,HEAD,
+ https://github.com/kevinhwang91/nvim-bqf/,,

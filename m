@@ -1,17 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.google-auth: 2.21.0 -> 2.27.0
-Date: Tue, 13 Feb 2024 21:38:23 +0000
-Message-ID: <288101.c1942654543@nixpkgs.nixlore.dev>
-In-Reply-To: <288101@nixpkgs.nixlore.dev>
-References: <288101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitsign: 0.8.0 -> 0.8.1
+Date: Tue, 13 Feb 2024 21:56:44 +0000
+Message-ID: <288330.r1879004677@nixpkgs.nixlore.dev>
+In-Reply-To: <288330@nixpkgs.nixlore.dev>
+References: <288330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101#issuecomment-1942654543
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288330#pullrequestreview-1879004677
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cool, still should be optionally added to the `propagatedBuildInputs`. Otherwise the tool won't work. Right now it is optionally added to the `nativeCheckInputs`
+Approved.
 
-Feel free to create a top-level attribute for the tool which does so.
+Works as expected.
+
+Result of `nixpkgs-review pr 288330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitsign
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

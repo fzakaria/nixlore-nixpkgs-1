@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jsonargparse: 4.27.4 -> 4.27.5
-Date: Tue, 13 Feb 2024 16:44:41 +0000
-Message-ID: <288546.merged.1707842681@nixpkgs.nixlore.dev>
-In-Reply-To: <288546@nixpkgs.nixlore.dev>
-References: <288546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.6.0 -> 1.6.1
+Date: Tue, 13 Feb 2024 16:45:05 +0000
+Message-ID: <288545.merged.1707842705@nixpkgs.nixlore.dev>
+In-Reply-To: <288545@nixpkgs.nixlore.dev>
+References: <288545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288545
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1eefb9148c227daeead94967ecf1b13f1dd18fe.
+Merged into master as 4329e3ea7b8ccb7be5b8e9b50c18e6a8c6b275eb.

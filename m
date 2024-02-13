@@ -1,15 +1,15 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ZLUDA
-Date: Tue, 13 Feb 2024 20:00:17 +0000
-Message-ID: <288392.c1942331011@nixpkgs.nixlore.dev>
-In-Reply-To: <288392@nixpkgs.nixlore.dev>
-References: <288392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.google-auth: 2.21.0 -> 2.27.0
+Date: Tue, 13 Feb 2024 20:06:53 +0000
+Message-ID: <288101.c1942350516@nixpkgs.nixlore.dev>
+In-Reply-To: <288101@nixpkgs.nixlore.dev>
+References: <288101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288392#issuecomment-1942331011
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101#issuecomment-1942350516
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a draft PR with my current progress. For some reason creating a nix-shell with the same buildinputs and running the cargo command manually builds fine. If someone has good ideas check the PR and the comment I added there.
+Even it is optional, it should be added to `propagatedBuildInputs`, right? Haven't seen this convention before, but it makes sense, so one can override the optional build dependencies if you just want the lib?

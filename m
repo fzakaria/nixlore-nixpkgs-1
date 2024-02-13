@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libedit: update and adopt
-Date: Tue, 13 Feb 2024 12:46:52 +0000
-Message-ID: <278061.c1941445269@nixpkgs.nixlore.dev>
-In-Reply-To: <278061@nixpkgs.nixlore.dev>
-References: <278061@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nvidia-ctk
+Date: Tue, 13 Feb 2024 14:23:06 +0000
+Message-ID: <278155.closed.1707834186@nixpkgs.nixlore.dev>
+In-Reply-To: <278155@nixpkgs.nixlore.dev>
+References: <278155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278061#issuecomment-1941445269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278155
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3435
+Closed.

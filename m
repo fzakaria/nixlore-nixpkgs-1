@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp-202206: 20220623.1 -> 20220623.2
-Date: Tue, 13 Feb 2024 07:16:21 +0000
-Message-ID: <288464.c1940550276@nixpkgs.nixlore.dev>
-In-Reply-To: <288464@nixpkgs.nixlore.dev>
-References: <288464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.shap: disable tests and reduce pythonImportsCheck
+Date: Tue, 13 Feb 2024 07:16:40 +0000
+Message-ID: <288261.merged.1707808600@nixpkgs.nixlore.dev>
+In-Reply-To: <288261@nixpkgs.nixlore.dev>
+References: <288261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288464#issuecomment-1940550276
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288261
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- python312Packages.ortools
-- python312Packages.ortools.python
-- redpanda-server
-
-  4 packages built:
-
-- abseil-cpp_202206
-- openroad
-- or-tools
-- or-tools.python (python311Packages.ortools ,python311Packages.ortools.python)
+Merged into master as 2678b7996e3414aa5fb770133ca9f9ce021cf3d9.

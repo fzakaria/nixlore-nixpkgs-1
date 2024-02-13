@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tschai-yim" <tschai-yim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp-202206: 20220623.1 -> 20220623.2
-Date: Tue, 13 Feb 2024 07:40:38 +0000
-Message-ID: <288464.c1940608801@nixpkgs.nixlore.dev>
-In-Reply-To: <288464@nixpkgs.nixlore.dev>
-References: <288464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_6: cherry-pick patch to fix VLC segfault
+Date: Tue, 13 Feb 2024 07:43:04 +0000
+Message-ID: <288398.c1940614807@nixpkgs.nixlore.dev>
+In-Reply-To: <288398@nixpkgs.nixlore.dev>
+References: <288398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288464#issuecomment-1940608801
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288398#issuecomment-1940614807
+X-GitHub-Login: tschai-yim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288464` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python312Packages.ortools
-- python312Packages.ortools.python
-
-  3 packages built:
-
-- abseil-cpp_202206
-- or-tools
-- or-tools.python (python311Packages.ortools ,python311Packages.ortools.python)
+Had my VLC segfault before and this PR fixes the issue :+1: Thx for the research!

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mesa: reword expression
-Date: Tue, 13 Feb 2024 12:40:04 +0000
-Message-ID: <286071.c1941434109@nixpkgs.nixlore.dev>
-In-Reply-To: <286071@nixpkgs.nixlore.dev>
-References: <286071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: fix fhsenv etc entries
+Date: Tue, 13 Feb 2024 13:05:51 +0000
+Message-ID: <286360.c1941476166@nixpkgs.nixlore.dev>
+In-Reply-To: <286360@nixpkgs.nixlore.dev>
+References: <286360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071#issuecomment-1941434109
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286360#issuecomment-1941476166
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3434
+No, that issue seems to be unrelated, based on the explanation given in the response.

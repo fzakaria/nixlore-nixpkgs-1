@@ -1,35 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.14.0+20240130git6e173a1bb -> 1.14.0+20240212git8eb88bb9c
-Date: Tue, 13 Feb 2024 06:56:15 +0000
-Message-ID: <288467.patch.247ec3ea92b9@nixpkgs.nixlore.dev>
-In-Reply-To: <288467@nixpkgs.nixlore.dev>
-References: <288467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.qcodes: fix src, wheel version
+Date: Tue, 13 Feb 2024 06:57:54 +0000
+Message-ID: <288404.c1940527788@nixpkgs.nixlore.dev>
+In-Reply-To: <288404@nixpkgs.nixlore.dev>
+References: <288404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288467/commits/247ec3ea92b9b93207d4f20ec65b2e7fc859a6b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288404#issuecomment-1940527788
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > flaky test should be disabled and reported upstream
+> 
+> As a bunch of tests have this issue ([microsoft/Qcodes#5551](https://github.com/microsoft/Qcodes/issues/5551), [microsoft/Qcodes#5418](https://github.com/microsoft/Qcodes/issues/5418)), I don't think it's effective to simply disable one test here.
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index 14d384563bcc..680df83aa093 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,10 +7,10 @@
-   inherit buildUnstable;
- }).overrideAttrs (finalAttrs: _: {
-   pname = "renode-unstable";
--  version = "1.14.0+20240130git6e173a1bb";
-+  version = "1.14.0+20240212git8eb88bb9c";
- 
-   src = fetchurl {
-     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
--    hash = "sha256-D4DjZYsvtlJXgoAHkYb7qPqbNfpidXHmEozEj6nPPqA=";
-+    hash = "sha256-WwsIiyKF6hskv6NSTPiyY80nE3q97xzH359wFmN0OkU=";
-   };
- })
+ok, then disable multiple tests? disabling flaky tests is discussed in https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md
+
+[edit] x64 linux is now [failing](https://logs.ofborg.org/?key=nixos/nixpkgs.288404&attempt_id=cd0196c7-ff57-4511-b313-45ca7452ec9d) in a different location.

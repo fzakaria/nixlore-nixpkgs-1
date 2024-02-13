@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft: add systemd hardening helpers
-Date: Tue, 13 Feb 2024 12:06:39 +0000
-Message-ID: <288418.rc1487735475@nixpkgs.nixlore.dev>
-In-Reply-To: <288418.patch.3011b7708b26@nixpkgs.nixlore.dev>
-References: <288418@nixpkgs.nixlore.dev> <288418.patch.3011b7708b26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.7.1 -> 1.7.2
+Date: Tue, 13 Feb 2024 12:06:44 +0000
+Message-ID: <288499.c1941371270@nixpkgs.nixlore.dev>
+In-Reply-To: <288499@nixpkgs.nixlore.dev>
+References: <288499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288418#discussion_r1487735475
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288499#issuecomment-1941371270
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/systemd-harden.nix b/nixos/modules/security/systemd-harden.nix
-> @@ -0,0 +1,115 @@
-> +
-
-Nit:
-
-```suggestion
-```
+Needs to go to staging

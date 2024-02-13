@@ -1,37 +1,67 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dune_3: add dune-release as reverse dependency to passthru.tests
-Date: Tue, 13 Feb 2024 11:05:18 +0000
-Message-ID: <288510.patch.f8fed3799f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <288510@nixpkgs.nixlore.dev>
-References: <288510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202301: 20230125.3 -> 20230125.4
+Date: Tue, 13 Feb 2024 11:05:51 +0000
+Message-ID: <288495.c1941230653@nixpkgs.nixlore.dev>
+In-Reply-To: <288495@nixpkgs.nixlore.dev>
+References: <288495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288510/commits/f8fed3799f9c7bb3f8cd67ee46c4ce9847f1bb62
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288495#issuecomment-1941230653
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/dune/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 288495` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index 1faa3ba79f10..780739c83004 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, ocaml, findlib, darwin, ocaml-lsp }:
-+{ lib, stdenv, fetchurl, ocaml, findlib, darwin, ocaml-lsp, dune-release }:
- 
- if lib.versionOlder ocaml.version "4.08"
- then throw "dune 3 is not available for OCaml ${ocaml.version}"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   installFlags = [ "PREFIX=${placeholder "out"}" "LIBDIR=$(OCAMLFIND_DESTDIR)" ];
- 
-   passthru.tests = {
--    inherit ocaml-lsp;
-+    inherit ocaml-lsp dune-release;
-   };
- 
-   meta = {
+  20 packages marked as broken and skipped:
+
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.onnx
+- python312Packages.onnx.dist
+- python312Packages.onnxconverter-common
+- python312Packages.onnxconverter-common.dist
+- python312Packages.onnxmltools
+- python312Packages.onnxmltools.dist
+- python312Packages.onnxruntime-tools
+- python312Packages.onnxruntime-tools.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.skl2onnx
+- python312Packages.skl2onnx.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+
+  14 packages failed to build:
+
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+
+  9 packages built:
+
+- abseil-cpp_202301
+- deface
+- deface.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist

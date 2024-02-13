@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] virglrenderer: 1.0.0 -> 1.0.1
-Date: Tue, 13 Feb 2024 10:19:27 +0000
-Message-ID: <288488.c1941079822@nixpkgs.nixlore.dev>
-In-Reply-To: <288488@nixpkgs.nixlore.dev>
-References: <288488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202308: 20230802.1 -> 20230802.2
+Date: Tue, 13 Feb 2024 10:19:57 +0000
+Message-ID: <288491.r1877511149@nixpkgs.nixlore.dev>
+In-Reply-To: <288491@nixpkgs.nixlore.dev>
+References: <288491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288488#issuecomment-1941079822
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288491#pullrequestreview-1877511149
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build crosvm qemu
+Approved.
+
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,27 +1,24 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krita: wrap with plugins, krita-plugin-gmic init at 3.2.4.1
-Date: Tue, 13 Feb 2024 05:17:16 +0000
-Message-ID: <285177.rc1487197850@nixpkgs.nixlore.dev>
-In-Reply-To: <285177.patch.1816172445bb@nixpkgs.nixlore.dev>
-References: <285177@nixpkgs.nixlore.dev> <285177.patch.1816172445bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
+Date: Tue, 13 Feb 2024 09:04:41 +0000
+Message-ID: <285233.c1940828629@nixpkgs.nixlore.dev>
+In-Reply-To: <285233@nixpkgs.nixlore.dev>
+References: <285233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177#discussion_r1487197850
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#issuecomment-1940828629
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
-> @@ -0,0 +1,27 @@
-> [...]
-> +list of default plugins at via `pkgs.krita.plugins`:
-> +
-> +```nix
-> +(pkgs.krita.override {
-> +    plugins = pkgs.krita.plugins ++ [
-> +        pkgs.krita-plugin-gmic
-> +        your-other-plugin
-> +    ];
+the removal of `mimetype` seems to degrade some mime associations. i notice this with one of my PDFs:
+```sh
+$ xdg-mime query filetype ./my.pdf
+application/octet-stream
+$ PATH=$PATH:/nix/store/r1p31hqim9yx1iw916cp5hzc395k3za9-perl5.38.2-File-MimeInfo-0.33/bin xdg-mime query filetype ./my.pdf
+application/pdf
+```
+the mime definition for pdf is on my system, at /run/current-system/sw/share/mime/application/pdf.xml. i guess `file --mime-type` maybe doesn't read those.
 
-I think this should simply be `plugins = [ pkgs.krita-plugin-gmic your-other-plugin ];`?
+anyway, watch out for this. this affects `xdg-open` as well, naturally. if it's replicable, might be worth bringing back `mimetype`.

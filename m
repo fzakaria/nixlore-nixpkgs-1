@@ -1,51 +1,63 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytmx: 3.31 -> 3.32
-Date: Tue, 13 Feb 2024 21:17:48 +0000
-Message-ID: <288668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytmx: 3.31 -> 3.32
+Date: Tue, 13 Feb 2024 21:17:49 +0000
+Message-ID: <288668.patch.df001468e892@nixpkgs.nixlore.dev>
+In-Reply-To: <288668@nixpkgs.nixlore.dev>
+References: <288668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288668/commits/df001468e8928d622154cb3e82311861827c976b
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bump.
-
-The latest release was not tagged. However, the changes of the current HEAD are part of the 3.32 release on PyPI. Thus, this commit was referenced.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The latest release was not tagged. However, the changes of the current
+HEAD are part of the 3.32 release on PyPI. Thus, this commit was
+referenced.
 ---
+ .../python-modules/pytmx/default.nix          | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288668
-base-commit: b44b70f8d07ca27e3b6e06ca2aee20adba3ab7a0
+diff --git a/pkgs/development/python-modules/pytmx/default.nix b/pkgs/development/python-modules/pytmx/default.nix
+index 77e3656e2f29..7d4588da7397 100644
+--- a/pkgs/development/python-modules/pytmx/default.nix
++++ b/pkgs/development/python-modules/pytmx/default.nix
+@@ -7,23 +7,31 @@
+   pysdl2,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytmx";
+-  version = "3.31";
+-  format = "setuptools";
++  version = "3.32";
+ 
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcraft";
+     repo = "PyTMX";
+-    rev = "v${version}";
+-    sha256 = "05v8zv06fymvgv332g48kcing4k4ncy2iwgpy1qmxrpin1avyynx";
++    # Latest release was not tagged. However, the changes of this commit - the
++    # current HEAD - are part of the 3.32 release on PyPI.
++    rev = "7af805bc916e666fdf7165d5d6ba4c0eddfcde18";
++    hash = "sha256-zRrMk812gAZoCAeYq4Uz/1RwJ0lJc7szyZ3IQDYZOd4=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools-scm
++  ];
++
++  dependencies = [
+     pygame
+     pyglet
+     pysdl2

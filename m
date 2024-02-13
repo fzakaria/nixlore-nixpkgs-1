@@ -1,15 +1,39 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
-Date: Tue, 13 Feb 2024 19:44:06 +0000
-Message-ID: <263108.c1942283648@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2024 21:28:16 +0000
+Message-ID: <263108.r1878953916@nixpkgs.nixlore.dev>
 In-Reply-To: <263108@nixpkgs.nixlore.dev>
 References: <263108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#issuecomment-1942283648
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#pullrequestreview-1878953916
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so I've incorporated @ogoid 's changes as well, and tested it everything seems to be working fine. Also squashed all the commits into one :smile:
+Approved.
+
+Looks good, thanks a lot!
+
+---
+
+Result of `nixpkgs-review pr 263108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+
+  8 packages built:
+
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

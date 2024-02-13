@@ -1,15 +1,27 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.archive: added dependency
-Date: Tue, 13 Feb 2024 09:23:29 +0000
-Message-ID: <287244.c1940883209@nixpkgs.nixlore.dev>
-In-Reply-To: <287244@nixpkgs.nixlore.dev>
-References: <287244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
+Date: Tue, 13 Feb 2024 10:02:47 +0000
+Message-ID: <287236.rc1487525138@nixpkgs.nixlore.dev>
+In-Reply-To: <287236.rc1486864451@nixpkgs.nixlore.dev>
+References: <287236@nixpkgs.nixlore.dev> <287236.rc1486864451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287244#issuecomment-1940883209
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1487525138
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, should be good to go now
+> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+> @@ -1,171 +1,418 @@
+> [...]
+>        default = { };
+>        description = ''
+> -        Attribute set of Netbird tunnels, each one will spawn a daemon listening on ...
+> +        Attribute set of Netbird clients, each one will spawn an daemon listening on a chosen UDP port.
+> +
+> +        A single daemon is fully operational.
+> +
+> +        Multiple daemons will interfere with each other's DNS resolution, but otherwise should remain operational.
+
+It is when you self-host your server

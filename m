@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] chromium: 121.0.6167.160 -> 121.0.6167.184
-Date: Wed, 14 Feb 2024 01:36:08 +0000
-Message-ID: <288696.patch.9bb6dc139dae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ungoogled-chromium: 121.0.6167.160-1 -> 121.0.6167.184-1
+Date: Wed, 14 Feb 2024 01:36:09 +0000
+Message-ID: <288696.patch.246a3db24d72@nixpkgs.nixlore.dev>
 In-Reply-To: <288696@nixpkgs.nixlore.dev>
 References: <288696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288696/commits/9bb6dc139dae38fb7043eb2c9308aa2de23ac2d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288696/commits/246a3db24d7266a97af0ff6bdce64f7cf722cba6
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,21 @@ https://chromereleases.googleblog.com/2024/02/stable-channel-update-for-desktop_
 
 This update includes 1 security fix.
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 00a9e8af67e3..0e819abb4adb 100644
+index 0e819abb4adb..6711701fe3f9 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
+@@ -28,12 +28,12 @@
          version = "2023-11-28";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-qwMQoJEJxNjDEdqzSMBTozv8+wl+SbBmzIm/VbiGxKw=";
+-        rev = "121.0.6167.160-1";
++        hash = "sha256-nJDLCVynuGFRIjLBV0NmC0zHeEDHjzFM16FKAv2QyNY=";
++        rev = "121.0.6167.184-1";
        };
      };
 -    hash = "sha256-mncN1Np/70r0oMnJ4oV7PU6Ivi5AiRar5O2G8bNdwY8=";
@@ -34,5 +40,4 @@ index 00a9e8af67e3..0e819abb4adb 100644
 +    hash_deb_amd64 = "sha256-UDgO1sJ7bggFTe7C36CnHYXjG9rM+ZqFCOzNyIDpQ0Y=";
 +    version = "121.0.6167.184";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

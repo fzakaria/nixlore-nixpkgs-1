@@ -1,69 +1,49 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elinks: 0.16.1.1 -> 0.17.0
-Date: Wed, 14 Feb 2024 10:07:02 +0000
-Message-ID: <288759.patch.8f6459834064@nixpkgs.nixlore.dev>
-In-Reply-To: <288759@nixpkgs.nixlore.dev>
-References: <288759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.uqbar: 0.7.0 -> 0.7.1
+Date: Wed, 14 Feb 2024 10:08:50 +0000
+Message-ID: <288760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288759/commits/8f6459834064e3f26a3e6396ed72fec8b9f3320b
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/elinks/default.nix    | 20 +++++--------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+Changelog: https://github.com/josiah-wolf-oberholtzer/uqbar/releases/tag/v0.7.1
 
-diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
-index 914bfec7fad4..35f33c997294 100644
---- a/pkgs/applications/networking/browsers/elinks/default.nix
-+++ b/pkgs/applications/networking/browsers/elinks/default.nix
-@@ -5,7 +5,6 @@
-   enableGuile        ? false,                                         guile ? null
- , enablePython       ? false,                                         python ? null
- , enablePerl         ? (!stdenv.isDarwin) && (stdenv.hostPlatform == stdenv.buildPlatform), perl ? null
--, fetchpatch
- # re-add javascript support when upstream supports modern spidermonkey
- }:
- 
-@@ -14,24 +13,15 @@ assert enablePython -> python != null;
- 
- stdenv.mkDerivation rec {
-   pname = "elinks";
--  version = "0.16.1.1";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "rkd77";
--    repo = "felinks";
-+    repo = "elinks";
-     rev = "v${version}";
--    sha256 = "sha256-u6QGhfi+uWeIzSUFuYHAH3Xu0Fky0yw2h4NOKgYFLsM=";
-+    hash = "sha256-JeUiMHAqSZxxBe8DplzmzHzsY6KqoBqba0y8GDwaR0Y=";
-   };
- 
--  patches = [
--    # Fix build bug with perl 5.38.0. Backport of https://github.com/rkd77/elinks/pull/243 by gentoo:
--    # https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=dfefaa456bd69bc14e3a1c2c6c1b0cc19c6b0869
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/www-client/elinks/files/elinks-0.16.1.1-perl-5.38.patch?id=dfefaa456bd69bc14e3a1c2c6c1b0cc19c6b0869";
--      hash = "sha256-bHP9bc/l7VEw7oXlkSUQhhuq8rT2QTahh9SM7ZJgK5w=";
--    })
--  ];
--
-   buildInputs = [
-     ncurses libX11 bzip2 zlib brotli zstd xz
-     openssl libidn tre expat libev
-@@ -64,8 +54,8 @@ stdenv.mkDerivation rec {
-     ;
- 
-   meta = with lib; {
--    description = "Full-featured text-mode web browser (package based on the fork felinks)";
--    homepage = "https://github.com/rkd77/felinks";
-+    description = "Full-featured text-mode web browser";
-+    homepage = "https://github.com/rkd77/elinks";
-     license = licenses.gpl2;
-     platforms = with platforms; linux ++ darwin;
-     maintainers = with maintainers; [ iblech gebner ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288760
+base-commit: 850b3bfcb6e8612e5f2f609f3b476b8db465183b

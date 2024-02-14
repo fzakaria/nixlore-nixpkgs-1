@@ -1,22 +1,21 @@
-From: "neodix42" <neodix42@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
-Date: Wed, 14 Feb 2024 08:05:29 +0000
-Message-ID: <288624.c1943254392@nixpkgs.nixlore.dev>
-In-Reply-To: <288624@nixpkgs.nixlore.dev>
-References: <288624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.30.0 -> 1.30.1
+Date: Wed, 14 Feb 2024 08:13:17 +0000
+Message-ID: <288714.r1879625361@nixpkgs.nixlore.dev>
+In-Reply-To: <288714@nixpkgs.nixlore.dev>
+References: <288714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-1943254392
-X-GitHub-Login: neodix42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288714#pullrequestreview-1879625361
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An interesting observation. Maybe it is not only static linking issue. If I change above the section and remove flags for ./configure the build fails with same error.
-```
-  configurePhase = ''
-   ./configure
-  '';
-```
+Approved.
 
-at the same time if I completely remove configurePhase section, the readline compiles ok, but no static library gets created.
+LGTM
+
+I tested the new 1.30.1 version and all looks fine. The application starts and I tested a few sub-commands that all work as expected.
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>

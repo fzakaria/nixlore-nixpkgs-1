@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.3a -> 3.4
-Date: Wed, 14 Feb 2024 03:44:18 +0000
-Message-ID: <288507.merged.1707882258@nixpkgs.nixlore.dev>
-In-Reply-To: <288507@nixpkgs.nixlore.dev>
-References: <288507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: replace `rec {}` with `finalAttrs` & make overriding possible
+Date: Wed, 14 Feb 2024 03:47:25 +0000
+Message-ID: <288463.c1943040036@nixpkgs.nixlore.dev>
+In-Reply-To: <288463@nixpkgs.nixlore.dev>
+References: <288463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288507
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288463#issuecomment-1943040036
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f3ed2fc042eb57da9c60572f72579a59458acc4.
+ok, i see
+```
+(ruby.overrideAttrs({name= "fooby";})).gems.actioncable
+«derivation /nix/store/qis0w9xax9b9xizigsq1x3p5jml6gdaq-fooby-actioncable-7.1.3.drv»
+```
+
+I know python has to use a local binding to avoid this issue. 
+
+```
+  localPython = python3.override {
+    self = localPython;
+  }
+```

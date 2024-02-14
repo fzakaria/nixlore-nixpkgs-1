@@ -1,72 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.hishel: 0.0.22 -> 0.0.24
-Date: Wed, 14 Feb 2024 22:11:40 +0000
-Message-ID: <288881.patch.c3d62a365022@nixpkgs.nixlore.dev>
-In-Reply-To: <288881@nixpkgs.nixlore.dev>
-References: <288881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python311Packages.georss-ign-sismologia-client: 0.6 -> 0.8
+Date: Wed, 14 Feb 2024 22:12:12 +0000
+Message-ID: <288882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288881/commits/c3d62a3650223c5d809c8fb2a05788b9160f17b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288882
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/karpetrosyan/hishel/blob/0.0.24/CHANGELOG.md
----
- pkgs/development/python-modules/hishel/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Diff: https://github.com/exxamalte/python-georss-ign-sismologia-client/compare/refs/tags/v0.6...v0.8
 
-diff --git a/pkgs/development/python-modules/hishel/default.nix b/pkgs/development/python-modules/hishel/default.nix
-index de75f1e46b17..4f8dae862c55 100644
---- a/pkgs/development/python-modules/hishel/default.nix
-+++ b/pkgs/development/python-modules/hishel/default.nix
-@@ -1,10 +1,12 @@
- { lib
- , anysqlite
-+, boto3
- , buildPythonPackage
- , fetchFromGitHub
- , hatch-fancy-pypi-readme
- , hatchling
- , httpx
-+, moto
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -15,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "hishel";
--  version = "0.0.22";
-+  version = "0.0.24";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +26,7 @@ buildPythonPackage rec {
-     owner = "karpetrosyan";
-     repo = "hishel";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2GboU1J0jvZUz20+KpDYnfDqc+qi0tmlypbWeOoYjX0=";
-+    hash = "sha256-wup1rQ5MHjsBaTdfueP9y7QhutoO0xYeexZPDQpUEJk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,6 +42,9 @@ buildPythonPackage rec {
-     redis = [
-       redis
-     ];
-+    s3 = [
-+      boto3
-+    ];
-     sqlite = [
-       anysqlite
-     ];
-@@ -49,6 +54,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
-+    moto
-     pytest-asyncio
-     pytestCheckHook
-     trio
+Changelog: https://github.com/exxamalte/python-georss-ign-sismologia-client/blob/v0.6/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288882
+base-commit: 93b79d7fa2f18e73ec304ebdb39a87201ba1b346

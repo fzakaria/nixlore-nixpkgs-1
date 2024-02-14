@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.connexion: 3.0.5 -> 3.0.6
-Date: Wed, 14 Feb 2024 09:00:14 +0000
-Message-ID: <288749.patch.fe36c13a9142@nixpkgs.nixlore.dev>
-In-Reply-To: <288749@nixpkgs.nixlore.dev>
-References: <288749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-23.11] discord: 0.0.42 -> 0.0.43
+Date: Wed, 14 Feb 2024 09:00:34 +0000
+Message-ID: <288750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288749/commits/fe36c13a9142ec880c034ead5132daf1a30be915
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288750
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/connexion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #288634.
 
-diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-index 40a166c14be4..aa5b58570478 100644
---- a/pkgs/development/python-modules/connexion/default.nix
-+++ b/pkgs/development/python-modules/connexion/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "connexion";
--  version = "3.0.5";
-+  version = "3.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "spec-first";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-VaHdUxZ72JCm9zFMSEg3EW1uwfn+IIYy3yrtW9qC6rA=";
-+    hash = "sha256-0EaJwxT80qLqlrxYk4H7Pf/UKq2pA/8HGL8OiqNA/2s=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288750
+base-commit: 35ff4e6b60b631bbf28ba1e5fe7ce0aff281b431

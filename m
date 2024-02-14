@@ -1,49 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.unidecode: 1.3.6 -> 1.3.8
-Date: Wed, 14 Feb 2024 09:53:09 +0000
-Message-ID: <288758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.unidecode: 1.3.6 -> 1.3.8
+Date: Wed, 14 Feb 2024 09:53:10 +0000
+Message-ID: <288758.patch.05137505f701@nixpkgs.nixlore.dev>
+In-Reply-To: <288758@nixpkgs.nixlore.dev>
+References: <288758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288758/commits/05137505f701e9d99bc8793e43b9c2975bfb159b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/avian2/unidecode/blob/unidecode-1.3.8/ChangeLog
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/unidecode/default.nix          | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288758
-base-commit: b167b2862e29e16bd609168e0d6ddc459f2a8b1b
+diff --git a/pkgs/development/python-modules/unidecode/default.nix b/pkgs/development/python-modules/unidecode/default.nix
+index 5fcf87e9ced9..3e39c28eabd4 100644
+--- a/pkgs/development/python-modules/unidecode/default.nix
++++ b/pkgs/development/python-modules/unidecode/default.nix
+@@ -3,22 +3,27 @@
+ , fetchFromGitHub
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "unidecode";
+-  version = "1.3.6";
+-  format = "setuptools";
++  version = "1.3.8";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "avian2";
+-    repo = pname;
+-    rev = "${pname}-${version}";
+-    hash = "sha256-75E2OlrGIxvwR9MeZEB4bDLdFd1SdprCVcBIJCPS3hM=";
++    repo = "unidecode";
++    rev = "refs/tags/${pname}-${version}";
++    hash = "sha256-OoJSY+dNNISyVwKuRboMH7Je8nYFKxus2c4v3VsmyRE=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];

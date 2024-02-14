@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.67.5 -> 3.67.6
-Date: Wed, 14 Feb 2024 21:12:27 +0000
-Message-ID: <288867.patch.80feb21628e7@nixpkgs.nixlore.dev>
-In-Reply-To: <288867@nixpkgs.nixlore.dev>
-References: <288867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robo: 4.0.4 -> 4.0.6
+Date: Wed, 14 Feb 2024 21:15:34 +0000
+Message-ID: <288862.r1881322894@nixpkgs.nixlore.dev>
+In-Reply-To: <288862@nixpkgs.nixlore.dev>
+References: <288862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288867/commits/80feb21628e7ed3a3641359ea241b604352b1278
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288862#pullrequestreview-1881322894
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index cfb6fb85b82b..c986dbab98cf 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.67.5";
-+  version = "3.67.6";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-163tIYqWUvfbN4Vh+nqQ98nHHFwEg0esJplBB5ivqOY=";
-+    hash = "sha256-LKnFlgMbgp47mNkER+gE4PwEpqBY1txmhDpmcPCXH24=";
-   };
- 
--  vendorHash = "sha256-Kp78cAg3zpxZkJlVAvaxbq6GvUH/4HTH6Xz9EIo9tc0=";
-+  vendorHash = "sha256-/DKly5ZFrySYrjGywjsyQd5Ky1bQ+ZIJll0io6XC5+s=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: drupol <drupol@users.noreply.github.com>

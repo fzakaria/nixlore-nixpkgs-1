@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/qemu-vm: add option to specify security model to use for a shared directory
-Date: Wed, 14 Feb 2024 07:58:49 +0000
-Message-ID: <287821.r1879589889@nixpkgs.nixlore.dev>
-In-Reply-To: <287821@nixpkgs.nixlore.dev>
-References: <287821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.3.2 -> 4.3.3
+Date: Wed, 14 Feb 2024 08:42:08 +0000
+Message-ID: <287941.merged.1707900128@nixpkgs.nixlore.dev>
+In-Reply-To: <287941@nixpkgs.nixlore.dev>
+References: <287941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287821#pullrequestreview-1879589889
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287941
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as fc5fc2f6d8bc538b3b51dae1163effe90400cc86.

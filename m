@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6: 6.6.1 -> 6.6.2
-Date: Wed, 14 Feb 2024 19:58:21 +0000
-Message-ID: <288842.rc1489991547@nixpkgs.nixlore.dev>
-In-Reply-To: <288842.patch.3d538ec73caf@nixpkgs.nixlore.dev>
-References: <288842@nixpkgs.nixlore.dev> <288842.patch.3d538ec73caf@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 19:59:52 +0000
+Message-ID: <288842.rc1489993101@nixpkgs.nixlore.dev>
+In-Reply-To: <288842.rc1489991547@nixpkgs.nixlore.dev>
+References: <288842@nixpkgs.nixlore.dev> <288842.rc1489991547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842#discussion_r1489991547
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842#discussion_r1489993101
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    # FIXME: remove for 6.7
 > -    ../patches/qtwebengine-libxml-2.12.patch
 
-Patch file needs deleted too
+Done.

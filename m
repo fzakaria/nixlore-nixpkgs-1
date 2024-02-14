@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.4.1 -> 3.4.2
-Date: Wed, 14 Feb 2024 10:55:11 +0000
-Message-ID: <287393.c1943524551@nixpkgs.nixlore.dev>
-In-Reply-To: <287393@nixpkgs.nixlore.dev>
-References: <287393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clifm: 1.16 -> 1.17
+Date: Wed, 14 Feb 2024 13:37:09 +0000
+Message-ID: <287484.merged.1707917829@nixpkgs.nixlore.dev>
+In-Reply-To: <287484@nixpkgs.nixlore.dev>
+References: <287484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287393#issuecomment-1943524551
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287484
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/7
+Merged into master as d407f2e73e557a0adde9ee412a6aef9e36af1a72.

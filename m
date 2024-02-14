@@ -1,31 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] minimalOCamlVersion
-Date: Wed, 14 Feb 2024 13:14:17 +0000
-Message-ID: <288786.patch.c1eceba049b0@nixpkgs.nixlore.dev>
-In-Reply-To: <288786@nixpkgs.nixlore.dev>
-References: <288786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.25.7 -> 0.25.8
+Date: Wed, 14 Feb 2024 13:15:06 +0000
+Message-ID: <288735.merged.1707916506@nixpkgs.nixlore.dev>
+In-Reply-To: <288735@nixpkgs.nixlore.dev>
+References: <288735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288786/commits/c1eceba049b0beb7e2b79079233cb90c482bf855
-X-GitHub-Login: maximedenes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288735
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ninja_utils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/ocaml-modules/ninja_utils/default.nix b/pkgs/development/ocaml-modules/ninja_utils/default.nix
-index 914a3a828d10..2510cc93abbc 100644
---- a/pkgs/development/ocaml-modules/ninja_utils/default.nix
-+++ b/pkgs/development/ocaml-modules/ninja_utils/default.nix
-@@ -4,6 +4,8 @@ buildDunePackage rec {
-   pname = "ninja_utils";
-   version = "0.9.0";
- 
-+  minimalOCamlVersion = "4.12";
-+
-   src = fetchzip {
-     url = "https://github.com/CatalaLang/ninja_utils/archive/refs/tags/${version}.tar.gz";
-     hash = "sha256-VSj1IXfczoI3lSAtOqQPIqsxX+HgyxKzlssKd7By/Lo=";
+Merged into master as 0ec26f2f27c4c30dc0ecfc9f733175b826ebc044.

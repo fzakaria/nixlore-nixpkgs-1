@@ -1,19 +1,25 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jaxlib-bin: cudatoolkit -> redist packages
-Date: Wed, 14 Feb 2024 18:52:28 +0000
-Message-ID: <288829.rc1489924740@nixpkgs.nixlore.dev>
-In-Reply-To: <288829.rc1489878965@nixpkgs.nixlore.dev>
-References: <288829@nixpkgs.nixlore.dev> <288829.rc1489878965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akku: Add akkuPackages, introduce deps.toml
+Date: Wed, 14 Feb 2024 18:56:52 +0000
+Message-ID: <288691.r1881033565@nixpkgs.nixlore.dev>
+In-Reply-To: <288691@nixpkgs.nixlore.dev>
+References: <288691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288829#discussion_r1489924740
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288691#pullrequestreview-1881033565
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/test_cuda.py b/pkgs/development/python-modules/jaxlib/test_cuda.py
+Let me start with some higher level notes.
 
-GPU access isn't possible inside the Nix sandbox unless you relax it, but you can package a script which, when run _outside_ the sandbox our inside a relaxed one, would test jaxlib for the GPU support: `nix run .#python3Packages.jaxlibWithCuda.passthru.test_cuda`.
+A rewrite of the python script into a scheme script would be the most important issue. As in the chicken package parser, the `read` function of scheme would do the most heavy lifting. That should also cut the length of that update script in more than half.
 
-Later we can also reuse this script to expose a `passthru.tests`-like check with the `requiredSystemFeatures = [ "cuda" ]`
+We have a commented line `# akku update` in the update script. Who ever runs that update script should have a recent copy of the index, but I am not a fan of modifying user home directory files from an updater script.
+
+I have found that the url, that `akku update` uses to pull the index is just https://archive.akkuscm.org/archive/Akku-index.scm . We could use something like `curl -sSf https://archive.akkuscm.org/archive/Akku-index.scm | ./parse_akku.scm` to generate the toml file. That has the advantage to not leave files around but once that url moves, the script will break. I doubt, that this url will change that often though.
+
+At the end, one test would be great where some package pulls in at least one dependency. Just to verify the basic functionality. A possible usage of these packages from chicken would also be great, but we can leave that up for later. And it also deserves a release note, once we are done.
+
+And you can also add me as a maintainer here.

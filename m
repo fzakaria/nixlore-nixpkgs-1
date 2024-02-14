@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks: add luarocks-admin completion
-Date: Wed, 14 Feb 2024 19:57:44 +0000
-Message-ID: <288761.merged.1707940664@nixpkgs.nixlore.dev>
-In-Reply-To: <288761@nixpkgs.nixlore.dev>
-References: <288761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: 6.6.1 -> 6.6.2
+Date: Wed, 14 Feb 2024 19:58:21 +0000
+Message-ID: <288842.rc1489991547@nixpkgs.nixlore.dev>
+In-Reply-To: <288842.patch.3d538ec73caf@nixpkgs.nixlore.dev>
+References: <288842@nixpkgs.nixlore.dev> <288842.patch.3d538ec73caf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288761
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842#discussion_r1489991547
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 08b62a0025ee9331067d6f4c478699e6a82bd33d.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+> @@ -134,10 +134,6 @@ qtModule {
+>  
+>      # Override locales install path so they go to QtWebEngine's $out
+>      ../patches/qtwebengine-locales-path.patch
+> -
+> -    # Cherry-pick libxml 2.12 build fix
+> -    # FIXME: remove for 6.7
+> -    ../patches/qtwebengine-libxml-2.12.patch
+
+Patch file needs deleted too

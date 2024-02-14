@@ -1,71 +1,36 @@
-From: "Anton Bulakh" <self@necauqua.dev>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] starsector: fix the icon symlink
-Date: Wed, 14 Feb 2024 03:44:27 +0000
-Message-ID: <288705.patch.9854d63ff8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <288705@nixpkgs.nixlore.dev>
-References: <288705@nixpkgs.nixlore.dev>
+Subject: Package request: inochi2d
+Date: Wed, 14 Feb 2024 03:45:20 +0000
+Message-ID: <288706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288705/commits/9854d63ff8cb7b978cd4735cf19edd74aa81d988
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288706
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a81bc8cd2c8483937d0e641ac78e67930cf579c)
+**Project description**
 
-Reason: Without this fix, the game icon is not linked properly, and thus
-the app has no icon.
+Open Source Real-time 2D Animation
+
+inochi-creator, inochi-session should be packaged as separated packages.
+
+There was some debate about Inochi2D in #170315 initiated by its author. If you want to package it, read the mentioned issue first. It seems that the debate was settled: the author agrees that nixpkgs can package Inoshi2D under complying their demands. However, no PR packaging Inochi2D was opened after that, so I am opening this issue.
+
+**Metadata**
+
+* homepage URL: https://inochi2d.com/
+* source URL: https://github.com/Inochi2D/inochi-session, https://github.com/Inochi2D/inochi-creator
+* license: bsd 2-clause (not including proprietary assets)
+* platforms: unix
+
 ---
- pkgs/games/starsector/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-index 2dbb0ed54791..f40ae8857366 100644
---- a/pkgs/games/starsector/default.nix
-+++ b/pkgs/games/starsector/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchzip
--, libXxf86vm
- , libGL
- , makeWrapper
- , openal
-@@ -48,7 +47,8 @@ stdenv.mkDerivation rec {
-     cp -r ./* $out/share/starsector
- 
-     mkdir -p $out/share/icons/hicolor/64x64/apps
--    ln -s $out/graphics/ui/s_icon64.png $out/share/icons/hicolor/64x64/apps/starsector.png
-+    ln -s $out/share/starsector/graphics/ui/s_icon64.png \
-+      $out/share/icons/hicolor/64x64/apps/starsector.png
- 
-     wrapProgram $out/share/starsector/starsector.sh \
-       --prefix PATH : ${lib.makeBinPath [ openjdk xorg.xrandr ]} \
-@@ -71,14 +71,6 @@ stdenv.mkDerivation rec {
-       --replace "-XX:+CompilerThreadHintNoPreempt" "-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+CMSConcurrentMTEnabled -XX:+DisableExplicitGC"
-   '';
- 
--  meta = with lib; {
--    description = "Open-world single-player space-combat, roleplaying, exploration, and economic game";
--    homepage = "https://fractalsoftworks.com";
--    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ bbigras rafaelrc ];
--  };
--
-   passthru.updateScript = writeScript "starsector-update-script" ''
-     #!/usr/bin/env nix-shell
-     #!nix-shell -i bash -p curl gnugrep common-updater-scripts
-@@ -86,4 +78,12 @@ stdenv.mkDerivation rec {
-     version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)" | head -1)
-     update-source-version ${pname} "$version" --file=./pkgs/games/starsector/default.nix
-   '';
-+
-+  meta = with lib; {
-+    description = "Open-world single-player space-combat, roleplaying, exploration, and economic game";
-+    homepage = "https://fractalsoftworks.com";
-+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ bbigras rafaelrc ];
-+  };
- }
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288706

@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpdocumentor: 3.4.1 -> 3.4.3, fix the build
+Subject: [PATCH 0/1] [Backport release-23.11] phpPackages.composer: apply patch for CVE-2024-24821
 Date: Wed, 14 Feb 2024 21:16:38 +0000
-Message-ID: <288864.c1944619081@nixpkgs.nixlore.dev>
-In-Reply-To: <288864@nixpkgs.nixlore.dev>
-References: <288864@nixpkgs.nixlore.dev>
+Message-ID: <288868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288864#issuecomment-1944619081
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288868
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build phpdocumentor
+Bot-based backport to `release-23.11`, triggered by a label in #288858.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288868
+base-commit: a94892ad746fbdbe498553a76f898490a85900dd

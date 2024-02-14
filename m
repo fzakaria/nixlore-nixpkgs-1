@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-container-toolkit: 1.9.0 -> 1.15.0-rc.3
-Date: Tue, 13 Feb 2024 15:58:25 +0000
-Message-ID: <278969.c1941863999@nixpkgs.nixlore.dev>
-In-Reply-To: <278969@nixpkgs.nixlore.dev>
-References: <278969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [staging] libmicrohttpd: 0.9.74 -> 0.9.77, several unpinnings
+Date: Wed, 14 Feb 2024 10:46:34 +0000
+Message-ID: <278920.c1943506972@nixpkgs.nixlore.dev>
+In-Reply-To: <278920@nixpkgs.nixlore.dev>
+References: <278920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278969#issuecomment-1941863999
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278920#issuecomment-1943506972
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, I screwed up. Ofborg didn't actually rebuild anything, and my commit updating ldflags broke the whole thing because I assumed the wrong `ld`...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1447

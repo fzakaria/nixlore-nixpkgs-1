@@ -1,16 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
-Date: Wed, 14 Feb 2024 12:19:51 +0000
-Message-ID: <280062.c1943661594@nixpkgs.nixlore.dev>
-In-Reply-To: <280062@nixpkgs.nixlore.dev>
-References: <280062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwsteamgtk: init at 0.6.9
+Date: Wed, 14 Feb 2024 15:27:01 +0000
+Message-ID: <280103.r1880603776@nixpkgs.nixlore.dev>
+In-Reply-To: <280103@nixpkgs.nixlore.dev>
+References: <280103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#issuecomment-1943661594
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280103#pullrequestreview-1880603776
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider using `proj.[passthru.]withProjData` instead of function parameter (see: https://github.com/NixOS/nixpkgs/pull/281739 
- for example).
+Approved.
+
+Lgtm, thank you for this package!
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

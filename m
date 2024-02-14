@@ -1,39 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
-Date: Tue, 13 Feb 2024 21:28:16 +0000
-Message-ID: <263108.r1878953916@nixpkgs.nixlore.dev>
-In-Reply-To: <263108@nixpkgs.nixlore.dev>
-References: <263108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainbowcrack: init at 1.8-0kali1
+Date: Wed, 14 Feb 2024 22:28:45 +0000
+Message-ID: <263057.closed.1707949725@nixpkgs.nixlore.dev>
+In-Reply-To: <263057@nixpkgs.nixlore.dev>
+References: <263057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#pullrequestreview-1878953916
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263057
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thanks a lot!
-
----
-
-Result of `nixpkgs-review pr 263108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-
-  8 packages built:
-
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Closed without merging.

@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules.doRename: Add doc comments
-Date: Wed, 14 Feb 2024 16:32:12 +0000
-Message-ID: <286544.rc1489759403@nixpkgs.nixlore.dev>
-In-Reply-To: <286544.rc1480768316@nixpkgs.nixlore.dev>
-References: <286544@nixpkgs.nixlore.dev> <286544.rc1480768316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Wed, 14 Feb 2024 18:38:25 +0000
+Message-ID: <286522.rc1489910497@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478583093@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544#discussion_r1489759403
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1489910497
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1256,7 +1256,68 @@ let
+> diff --git a/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix b/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    visible,
-> +    # Whether to warn when a value is defined for the old option.
-> +    # NOTE: This requires the NixOS assertions module to be imported, so
-> +    #        - this generally does not work in submodules
-> +    #        - this may or may not work outside NixOS
-> +    warn,
-> +    # A function that is applied to the merged option value, to form the value
-> +    # of the old `from` option. Example: ``lib.warn "Obsolete option `${opt.old}' is used. Use `${opt.to}' instead."``
+> +    cmake
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Implementation of the FreeDesktop specifications to be used in c++ projects";
+> +    homepage = "https://github.com/azubieta/xdg-utils-cxx";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [];
 
-https://github.com/NixOS/nixpkgs/compare/4833d64733a846ec0e89209af386878e62f3ad3a..fe36252019a7b21c951825f7028d4ef7b46c99a8
+https://github.com/NixOS/nixpkgs/pull/288844

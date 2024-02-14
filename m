@@ -1,15 +1,38 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: Wrap executables in environment containing numpy
-Date: Wed, 14 Feb 2024 12:05:42 +0000
-Message-ID: <285391.merged.1707912342@nixpkgs.nixlore.dev>
-In-Reply-To: <285391@nixpkgs.nixlore.dev>
-References: <285391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
+Date: Wed, 14 Feb 2024 16:14:29 +0000
+Message-ID: <285505.c1944154309@nixpkgs.nixlore.dev>
+In-Reply-To: <285505@nixpkgs.nixlore.dev>
+References: <285505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285391
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1944154309
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2881b6b08fbc99c5c3d1cc3be4549c94794720a7.
+Result of `nixpkgs-review pr 285505` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- xfitter
+
+  16 packages built:
+
+- hepmc3
+- ns-3
+- python311Packages.hepmc3
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.hepmc3
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- scitokens-cpp
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root

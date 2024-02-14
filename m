@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lingua: enable tests and Python 3.12 support
-Date: Tue, 13 Feb 2024 18:25:43 +0000
-Message-ID: <282877.c1942149189@nixpkgs.nixlore.dev>
-In-Reply-To: <282877@nixpkgs.nixlore.dev>
-References: <282877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.Libsystem: add missing Darwin.apinotes
+Date: Wed, 14 Feb 2024 11:34:19 +0000
+Message-ID: <282851.r1880055414@nixpkgs.nixlore.dev>
+In-Reply-To: <282851@nixpkgs.nixlore.dev>
+References: <282851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282877#issuecomment-1942149189
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282851#pullrequestreview-1880055414
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.lingua python312Packages.mako python312Packages.holidays python311Packages.lingua python311Packages.mako
+Approved.
+
+Seems like a reasonable change.
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>

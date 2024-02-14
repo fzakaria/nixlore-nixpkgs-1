@@ -1,23 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "neodix42" <neodix42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymicrobot: 0.0.12 -> 0.0.15
-Date: Wed, 14 Feb 2024 07:59:19 +0000
-Message-ID: <288745.c1943247096@nixpkgs.nixlore.dev>
-In-Reply-To: <288745@nixpkgs.nixlore.dev>
-References: <288745@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
+Date: Wed, 14 Feb 2024 08:05:29 +0000
+Message-ID: <288624.c1943254392@nixpkgs.nixlore.dev>
+In-Reply-To: <288624@nixpkgs.nixlore.dev>
+References: <288624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288745#issuecomment-1943247096
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-1943254392
+X-GitHub-Login: neodix42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+An interesting observation. Maybe it is not only static linking issue. If I change above the section and remove flags for ./configure the build fails with same error.
+```
+  configurePhase = ''
+   ./configure
+  '';
+```
 
-  5 packages built:
-
-- home-assistant-component-tests.keymitt_ble
-- python311Packages.pymicrobot
-- python311Packages.pymicrobot.dist
-- python312Packages.pymicrobot
-- python312Packages.pymicrobot.dist
+at the same time if I completely remove configurePhase section, the readline compiles ok, but no static library gets created.

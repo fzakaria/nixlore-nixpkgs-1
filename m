@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tigerbeetle: 0.14.178 -> 0.14.179
-Date: Wed, 14 Feb 2024 13:58:36 +0000
-Message-ID: <288791.patch.375ac25b0eee@nixpkgs.nixlore.dev>
-In-Reply-To: <288791@nixpkgs.nixlore.dev>
-References: <288791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/k3s: add etcd backend
+Date: Wed, 14 Feb 2024 14:03:51 +0000
+Message-ID: <288790.rc1489514886@nixpkgs.nixlore.dev>
+In-Reply-To: <288790.patch.1930ecaa743a@nixpkgs.nixlore.dev>
+References: <288790@nixpkgs.nixlore.dev> <288790.patch.1930ecaa743a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288791/commits/375ac25b0eee27e63d7a660f18ac311862dd9165
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#discussion_r1489514886
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tigerbeetle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/k3s/etcd.nix b/nixos/tests/k3s/etcd.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +          "--datastore-endpoint=\"http://192.168.1.1:2379\""
+> +          "--disable" "coredns"
+> +          "--disable" "local-storage"
+> +          "--disable" "metrics-server"
+> +          "--disable" "servicelb"
+> +          "--disable" "traefik"
+> +          "--node-ip" "192.168.1.2"
+> +          "--pause-image" "test.local/pause:local"
 
-diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index 8baa7488c396..3ee09ae74ac0 100644
---- a/pkgs/by-name/ti/tigerbeetle/package.nix
-+++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.14.178";
-+  version = "0.14.179";
- 
-   src = fetchFromGitHub {
-     owner = "tigerbeetle";
-     repo = "tigerbeetle";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-QbNfy9S+h+o6WJTMdNzGsGZhrfCTGTyhcO3psbmQKaU=";
-+    hash = "sha256-232BCwWWpNTy/bX7kXuaNZEBQKYWrnt/eepXhl/PgZ8=";
-   };
- 
-   nativeBuildInputs = [ custom_zig_hook ];
+```suggestion
+          "--pause-image" "test.local/pause:local"
+```
+@euank Thoughts?

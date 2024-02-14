@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pex: 2.1.162 -> 2.2.1
-Date: Wed, 14 Feb 2024 14:41:15 +0000
-Message-ID: <288798.patch.d08413cc170b@nixpkgs.nixlore.dev>
-In-Reply-To: <288798@nixpkgs.nixlore.dev>
-References: <288798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] brave: 1.62.156 -> 1.62.162
+Date: Wed, 14 Feb 2024 14:41:50 +0000
+Message-ID: <288671.merged.1707921710@nixpkgs.nixlore.dev>
+In-Reply-To: <288671@nixpkgs.nixlore.dev>
+References: <288671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288798/commits/d08413cc170b8a848b38732ca0b9678c6894fff2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288671
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index a5c5ff601bcd..dd00edd5b0e1 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.162";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XeAOEhmNEACr+KrIYaclDH7EW2XQeobIAQvm99hn24M=";
-+    hash = "sha256-I63eX9BDn9RGitEFZiulsjEYVAsmYyvSNi3+2tIrGv8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-23.11 as 74018147b92a63b11e79d32e937648e5e701e462.

@@ -1,50 +1,38 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: add native pipewire sound output
-Date: Wed, 14 Feb 2024 18:35:45 +0000
-Message-ID: <288843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: add native pipewire sound output
+Date: Wed, 14 Feb 2024 18:35:46 +0000
+Message-ID: <288843.patch.e788ecf5bd16@nixpkgs.nixlore.dev>
+In-Reply-To: <288843@nixpkgs.nixlore.dev>
+References: <288843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288843/commits/e788ecf5bd16d5a8981c1e92d45323f5d4c85636
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add support for the native pipewire protocol, providing an alternative to pulseaudio and alsa. I enabled it by default, as the size change should be small.
-I tested that Kodi actually can use pipewire with this change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kodi/unwrapped.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288843
-base-commit: b46cd6cfe0d6ca7d7c1fd6023dbd514d816efba2
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 0728fb73bb26..ec84aa9ff6b3 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -23,6 +23,7 @@
+ , joystickSupport ? true, cwiid
+ , nfsSupport ? true, libnfs
+ , pulseSupport ? true, libpulseaudio
++, pipewireSupport ? true, pipewire
+ , rtmpSupport ? true, rtmpdump
+ , sambaSupport ? true, samba
+ , udevSupport ? true, udev
+@@ -140,6 +141,7 @@ in stdenv.mkDerivation {
+     ++ lib.optional  joystickSupport cwiid
+     ++ lib.optional  nfsSupport      libnfs
+     ++ lib.optional  pulseSupport    libpulseaudio
++    ++ lib.optional  pipewireSupport pipewire
+     ++ lib.optional  rtmpSupport     rtmpdump
+     ++ lib.optional  sambaSupport    samba
+     ++ lib.optional  udevSupport     udev

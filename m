@@ -1,15 +1,23 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: replace `rec {}` with `finalAttrs` & make overriding possible
-Date: Wed, 14 Feb 2024 02:39:35 +0000
-Message-ID: <288463.c1942999799@nixpkgs.nixlore.dev>
-In-Reply-To: <288463@nixpkgs.nixlore.dev>
-References: <288463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: install shell completion
+Date: Wed, 14 Feb 2024 02:40:44 +0000
+Message-ID: <288460.rc1488820064@nixpkgs.nixlore.dev>
+In-Reply-To: <288460.rc1488775881@nixpkgs.nixlore.dev>
+References: <288460@nixpkgs.nixlore.dev> <288460.rc1488775881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288463#issuecomment-1942999799
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288460#discussion_r1488820064
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @marsam Review please? :)
+> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+> @@ -76,6 +78,14 @@ buildPythonApplication rec {
+>      truststore
+>    ];
+>  
+> +  postInstall = ''
+> +    export PDM_CHECK_UPDATE=0
+
+sure, let's do it!

@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] nixos/dockerTools: fix includeStorePaths when enableFakechroot
-Date: Wed, 14 Feb 2024 22:40:19 +0000
-Message-ID: <288893.reopened.1707950419@nixpkgs.nixlore.dev>
-In-Reply-To: <288893@nixpkgs.nixlore.dev>
-References: <288893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZLUDA: init at 3
+Date: Wed, 14 Feb 2024 22:40:33 +0000
+Message-ID: <288644.rc1490152741@nixpkgs.nixlore.dev>
+In-Reply-To: <288644@nixpkgs.nixlore.dev>
+References: <288644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288893
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1490152741
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/zl/zluta/package.nix b/pkgs/by-name/zl/zluta/package.nix
+
+zluta? zluda?

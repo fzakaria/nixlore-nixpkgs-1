@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.modules.doRename: Add doc comments
-Date: Wed, 14 Feb 2024 16:32:00 +0000
-Message-ID: <286544.rc1489759130@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 16:32:12 +0000
+Message-ID: <286544.rc1489759403@nixpkgs.nixlore.dev>
 In-Reply-To: <286544.rc1480768316@nixpkgs.nixlore.dev>
 References: <286544@nixpkgs.nixlore.dev> <286544.rc1480768316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544#discussion_r1489759130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544#discussion_r1489759403
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # A function that is applied to the merged option value, to form the value
 > +    # of the old `from` option. Example: ``lib.warn "Obsolete option `${opt.old}' is used. Use `${opt.to}' instead."``
 
-It referred to the merging of definitions, but that's implied in "option value" (singular), so I've removed this distraction.
-
-I've added the identity as an example, along with some prose.
+https://github.com/NixOS/nixpkgs/compare/4833d64733a846ec0e89209af386878e62f3ad3a..fe36252019a7b21c951825f7028d4ef7b46c99a8

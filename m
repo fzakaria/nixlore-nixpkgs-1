@@ -1,30 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.4.28 -> 2.4.33
-Date: Wed, 14 Feb 2024 00:20:21 +0000
-Message-ID: <288617.rc1488746229@nixpkgs.nixlore.dev>
-In-Reply-To: <288617.patch.0ccb43352969@nixpkgs.nixlore.dev>
-References: <288617@nixpkgs.nixlore.dev> <288617.patch.0ccb43352969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrr: 0.5.0 -> 0.5.2
+Date: Wed, 14 Feb 2024 00:23:14 +0000
+Message-ID: <288689.c1942896973@nixpkgs.nixlore.dev>
+In-Reply-To: <288689@nixpkgs.nixlore.dev>
+References: <288689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288617#discussion_r1488746229
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288689#issuecomment-1942896973
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-> @@ -7,13 +7,13 @@
-> [...]
->  buildGoModule rec {
->    pname = "clickhouse-backup";
-> -  version = "2.4.28";
-> +  version = "2.4.30";
->  
->    src = fetchFromGitHub {
->      owner = "AlexAkulov";
->      repo = pname;
+Result of `nixpkgs-review pr 288689` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    repo = "clickhouse-backup";
-```
-#277994
+  1 package built:
+
+- nrr

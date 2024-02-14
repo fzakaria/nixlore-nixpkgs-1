@@ -1,22 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.10.3 -> 5.10.4
-Date: Wed, 14 Feb 2024 20:43:11 +0000
-Message-ID: <288766.c1944560197@nixpkgs.nixlore.dev>
-In-Reply-To: <288766@nixpkgs.nixlore.dev>
-References: <288766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] envoy: 1.27.1 -> 1.27.3
+Date: Wed, 14 Feb 2024 20:45:18 +0000
+Message-ID: <288850.rc1490044030@nixpkgs.nixlore.dev>
+In-Reply-To: <288850.rc1489966515@nixpkgs.nixlore.dev>
+References: <288850@nixpkgs.nixlore.dev> <288850.rc1489966515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288766#issuecomment-1944560197
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288850#discussion_r1490044030
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+> @@ -62,6 +69,12 @@ buildBazelPackage rec {
+>  
+>      # use system C/C++ tools
+>      ./0003-nixpkgs-use-system-C-C-toolchains.patch
+> +
+> +    # bump proxy-wasm-cpp-host until > 1.27.3/1.28.0
+> +    (fetchpatch {
+> +      url = "https://github.com/envoyproxy/envoy/pull/31451.patch";
 
-  4 packages built:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
+I agree, it's already merged though so I don't think it's possible for the patch to change.

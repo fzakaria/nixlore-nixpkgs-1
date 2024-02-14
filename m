@@ -1,15 +1,29 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Wed, 14 Feb 2024 15:53:34 +0000
-Message-ID: <286496.r1880655686@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules.doRename: Add doc comments
+Date: Wed, 14 Feb 2024 16:32:00 +0000
+Message-ID: <286544.rc1489759130@nixpkgs.nixlore.dev>
+In-Reply-To: <286544.rc1480768316@nixpkgs.nixlore.dev>
+References: <286544@nixpkgs.nixlore.dev> <286544.rc1480768316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#pullrequestreview-1880655686
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544#discussion_r1489759130
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some thoughts.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1256,7 +1256,68 @@ let
+> [...]
+> +    visible,
+> +    # Whether to warn when a value is defined for the old option.
+> +    # NOTE: This requires the NixOS assertions module to be imported, so
+> +    #        - this generally does not work in submodules
+> +    #        - this may or may not work outside NixOS
+> +    warn,
+> +    # A function that is applied to the merged option value, to form the value
+> +    # of the old `from` option. Example: ``lib.warn "Obsolete option `${opt.old}' is used. Use `${opt.to}' instead."``
+
+It referred to the merging of definitions, but that's implied in "option value" (singular), so I've removed this distraction.
+
+I've added the identity as an example, along with some prose.

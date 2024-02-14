@@ -1,26 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boschshcpy: 0.2.89 -> 0.2.90
-Date: Wed, 14 Feb 2024 21:59:58 +0000
-Message-ID: <288874.c1944747531@nixpkgs.nixlore.dev>
-In-Reply-To: <288874@nixpkgs.nixlore.dev>
-References: <288874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.9.2 -> 4.9.3
+Date: Wed, 14 Feb 2024 22:02:07 +0000
+Message-ID: <288792.r1881387415@nixpkgs.nixlore.dev>
+In-Reply-To: <288792@nixpkgs.nixlore.dev>
+References: <288792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288874#issuecomment-1944747531
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288792#pullrequestreview-1881387415
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
+Looks good, tests are passing and the changelog is pretty minimal.
 
-- python312Packages.boschshcpy
-- python312Packages.boschshcpy.dist
+Result of `nixpkgs-review pr 288792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- home-assistant-component-tests.bosch_shc
-- python311Packages.boschshcpy
-- python311Packages.boschshcpy.dist
+- pdns-recursor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

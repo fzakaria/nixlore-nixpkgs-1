@@ -1,33 +1,17 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: Support notify-reload service Type
-Date: Wed, 14 Feb 2024 16:58:08 +0000
-Message-ID: <288821.patch.1cd71881f26f@nixpkgs.nixlore.dev>
-In-Reply-To: <288821@nixpkgs.nixlore.dev>
-References: <288821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.10.3 -> 5.10.4
+Date: Wed, 14 Feb 2024 17:00:45 +0000
+Message-ID: <288766.rc1489799336@nixpkgs.nixlore.dev>
+In-Reply-To: <288766.patch.2668b101b501@nixpkgs.nixlore.dev>
+References: <288766@nixpkgs.nixlore.dev> <288766.patch.2668b101b501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288821/commits/1cd71881f26f6b52b921933a4f09ffdf68db0716
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288766#discussion_r1489799336
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for this was added in systemd 253:
-https://github.com/systemd/systemd/releases/tag/v253
----
- nixos/lib/systemd-unit-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
 
-diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
-index df05d165d9e8..bc7880da9fe0 100644
---- a/nixos/lib/systemd-unit-options.nix
-+++ b/nixos/lib/systemd-unit-options.nix
-@@ -6,7 +6,7 @@ with lib;
- let
-   checkService = checkUnitConfig "Service" [
-     (assertValueOneOf "Type" [
--      "exec" "simple" "forking" "oneshot" "dbus" "notify" "idle"
-+      "exec" "simple" "forking" "oneshot" "dbus" "notify" "notify-reload" "idle"
-     ])
-     (assertValueOneOf "Restart" [
-       "no" "on-success" "on-failure" "on-abnormal" "on-abort" "always"
+https://logs.ofborg.org/?key=nixos/nixpkgs.288766&attempt_id=1ac9ba0f-3040-49ed-b8c9-a36961aad765

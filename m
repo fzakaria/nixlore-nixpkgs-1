@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] last: 1540 -> 1541
-Date: Wed, 14 Feb 2024 15:57:44 +0000
-Message-ID: <288810.patch.55fab6dfd9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <288810@nixpkgs.nixlore.dev>
-References: <288810@nixpkgs.nixlore.dev>
+Subject: networkd RouteTable required to be an int
+Date: Wed, 14 Feb 2024 15:57:48 +0000
+Message-ID: <288811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288810/commits/55fab6dfd9d0d4abbcd318f9d8dbc3c04203de5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288811
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/last/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The networkd module requires `RouteTable` to be an int:
 
-diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
-index 96182dc835d5..a3faca60c2a6 100644
---- a/pkgs/applications/science/biology/last/default.nix
-+++ b/pkgs/applications/science/biology/last/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "last";
--  version = "1540";
-+  version = "1541";
- 
-   src = fetchFromGitLab {
-     owner = "mcfrith";
-     repo = "last";
-     rev = "refs/tags/${version}";
--    hash = "sha256-oGGpPWWQ5EVK9n5BLQwt1Wch2Xn24B+NrKg6+VrsUMY=";
-+    hash = "sha256-gEesPeGY2RozoViZpBWNTXFJriKVb/r0Efw9XEXwXmM=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/blob/ceef74d11f9d836129d643d37ce9912cabcd0123/nixos/modules/system/boot/networkd.nix#L838-L839
+
+However the [`systemd.network` documentation](https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#RouteTable=num) indicates it can also be a string:
+
+>The table identifier for DHCP routes. Takes one of predefined names "default", "main", and "local", and names defined in RouteTable= in [networkd.conf(5)](https://www.freedesktop.org/software/systemd/man/latest/networkd.conf.html#), or a number between 1…4294967295.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set `systemd.network.networks."10-example".dhcpV4Config.RouteTable` to a string
+2. See `error: cannot compare a string with an integer` error
+
+The error is actually caused by the `assertRange` check, as it's trying to compare a string to an integer.
+
+### Expected behavior
+`RouteTable` should be allowed to be an int or a string
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.76, NixOS, 24.05 (Uakari), 24.05.20240212.2d627a2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(jack): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288811

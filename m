@@ -1,46 +1,20 @@
-From: "Florian Sesser" <florian@private.storage>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: 2.49.0 -> 2.49.1
-Date: Wed, 14 Feb 2024 16:29:31 +0000
-Message-ID: <288817.patch.1fa2fa89cf7e@nixpkgs.nixlore.dev>
-In-Reply-To: <288817@nixpkgs.nixlore.dev>
-References: <288817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-23.11] unbound: 1.18.0 -> 1.19.0
+Date: Wed, 14 Feb 2024 16:41:42 +0000
+Message-ID: <288818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288817/commits/1fa2fa89cf7ed5b49818ca1c1c189673bab3b124
-X-GitHub-Login: hacklschorsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288818
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prometheus/prometheus/compare/v2.49.0...v2.49.1
-Changelog: https://github.com/prometheus/prometheus/blob/v2.49.1/CHANGELOG.md
----
- pkgs/servers/monitoring/prometheus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-23.11`, triggered by a label in #266299.
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 01945f08ccdf..b511faf42fb6 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -31,10 +31,10 @@
- }:
- 
- let
--  version = "2.49.0";
-+  version = "2.49.1";
-   webUiStatic = fetchurl {
-     url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
--    hash = "sha256-VchnXJ+WBHDywjwXtsT4q8CZLnGHkMbcU7MpShe5d78=";
-+    hash = "sha256-cHMzu7/WquRvbCUlAs4U6PrLP4PAigdYOyNbvxNoeIA=";
-   };
- in
- buildGoModule rec {
-@@ -47,7 +47,7 @@ buildGoModule rec {
-     owner = "prometheus";
-     repo = "prometheus";
-     rev = "v${version}";
--    hash = "sha256-l8gjOrDCQbglXc3wVvN4BriW9qw9sPVXmlYr6VVRXas=";
-+    hash = "sha256-cqUyjRL+T7ARGcUWMCaeWMo7DR1gvPp08maNz9a3RG0=";
-   };
- 
-   vendorHash = "sha256-fDT7YrnUfS93yseo+1mLrSGPBewm7CpcHPCz1kxM6Uo=";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288818
+base-commit: a4e99960f15b752a2f8fbd84de404ed91e834c37

@@ -1,21 +1,38 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: add extensions and update script
-Date: Wed, 14 Feb 2024 12:13:30 +0000
-Message-ID: <281739.r1880128700@nixpkgs.nixlore.dev>
-In-Reply-To: <281739@nixpkgs.nixlore.dev>
-References: <281739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector-contrib: 0.87.0 -> 0.96.0
+Date: Wed, 14 Feb 2024 13:31:45 +0000
+Message-ID: <281809.rc1489468011@nixpkgs.nixlore.dev>
+In-Reply-To: <281809.patch.08b58d78541a@nixpkgs.nixlore.dev>
+References: <281809@nixpkgs.nixlore.dev> <281809.patch.08b58d78541a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281739#pullrequestreview-1880128700
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281809#discussion_r1489468011
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
+> @@ -41,16 +42,21 @@ buildGoModule rec {
+> [...]
+> -  checkFlags = lib.optionals stdenv.isDarwin
+> -    [ "-skip" "TestDefaultExtensions/memory_ballast" ];
+> +  checkFlags = [
+> +    # collectd test tries and fails to bind to port 8081
+> +    # mezo test tries to reach external service
+> +    # memory_ballast test fails on darwin for mysterious reasons.
+> +    "-skip=TestDefaultReceivers/collectd|TestDefaultExporters/mezmo${if stdenv.isDarwin then "|TestDefaultExtensions/memory_ballast" else ""}"
+> +  ];
 
-I tried to build the package with and without extensions, tried to run update script and checked the code. I like the usage of the `geoserver.[passthru.]withExtensions`. 
+```suggestion
+  checkFlags = [
+    # collectd test tries and fails to bind to port 8081
+    # mezmo test tries to reach external service
+    "-skip=TestDefaultReceivers/collectd|TestDefaultExporters/mezmo"
+  ] ++ lib.optionals stdenv.isDarwin [
+    # memory_ballast test fails on darwin for mysterious reasons
+    "-skip=TestDefaultExtensions/memory_ballast"
+  ];
+```
 
-Looks good OK to me. Thank you @rollf .
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Different formatting to be a bit more readable and fixed a spelling issue in the comments

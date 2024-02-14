@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Wed, 14 Feb 2024 09:44:50 +0000
-Message-ID: <287852.c1943403146@nixpkgs.nixlore.dev>
-In-Reply-To: <287852@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev>
+Subject: Re: tandoor-recipes: Import error when running manage.py
+Date: Wed, 14 Feb 2024 10:12:02 +0000
+Message-ID: <287956.c1943448064@nixpkgs.nixlore.dev>
+In-Reply-To: <287956@nixpkgs.nixlore.dev>
+References: <287956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#issuecomment-1943403146
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287956#issuecomment-1943448064
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@l0b0 you can't have a package depend on the module.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3438
+This is the way it's done for all Django service in NixOS (paperless, photoprism, etc...).

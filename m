@@ -1,49 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quicktype: 23.0.81 -> 23.0.103
-Date: Wed, 14 Feb 2024 18:47:45 +0000
-Message-ID: <288847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quicktype: 23.0.81 -> 23.0.104
+Date: Wed, 14 Feb 2024 18:47:46 +0000
+Message-ID: <288847.patch.aa92767273eb@nixpkgs.nixlore.dev>
+In-Reply-To: <288847@nixpkgs.nixlore.dev>
+References: <288847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288847/commits/aa92767273eb956360cdca4d6556d7b380961613
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/glideapps/quicktype/compare/838c5e0e63a50d7c7790dc81118e664480fc4a80...bb5f03357df2ccf3bc2c263d07d59e7f357d443c
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/glideapps/quicktype/compare/838c5e0e63a50d7c7790dc81118e664480fc4a80...916cd94a9d4fdeab870b6a12f42ad43ebaedf314
 ---
+ pkgs/by-name/qu/quicktype/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288847
-base-commit: 6e283c3087008c77f9d8c2cdf04bf770d58183db
+diff --git a/pkgs/by-name/qu/quicktype/package.nix b/pkgs/by-name/qu/quicktype/package.nix
+index 585dd1ebf471..7e2772df95b5 100644
+--- a/pkgs/by-name/qu/quicktype/package.nix
++++ b/pkgs/by-name/qu/quicktype/package.nix
+@@ -2,13 +2,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "quicktype";
+-  version = "23.0.81"; # version from https://npm.im/quicktype
++  version = "23.0.104"; # version from https://npm.im/quicktype
+ 
+   src = fetchFromGitHub {
+     owner = "glideapps";
+     repo = "quicktype";
+-    rev = "838c5e0e63a50d7c7790dc81118e664480fc4a80"; # version not tagged
+-    hash = "sha256-+VMkfkBSomxxlkuOeMqBCySe7VCx2K5bIdF/tmVgK/Y=";
++    rev = "916cd94a9d4fdeab870b6a12f42ad43ebaedf314"; # version not tagged
++    hash = "sha256-PI9YgFVy7Mlln9+7IAU9vzyvK606PuAJ32st3NDwXIw=";
+   };
+ 
+   postPatch = ''

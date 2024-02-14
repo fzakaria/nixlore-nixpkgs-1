@@ -1,17 +1,18 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "Jingles52" <Jingles52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Wed, 14 Feb 2024 03:34:59 +0000
-Message-ID: <287236.c1943033121@nixpkgs.nixlore.dev>
-In-Reply-To: <287236@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.15.8 -> 1.16.0
+Date: Wed, 14 Feb 2024 03:44:30 +0000
+Message-ID: <287151.c1943038518@nixpkgs.nixlore.dev>
+In-Reply-To: <287151@nixpkgs.nixlore.dev>
+References: <287151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#issuecomment-1943033121
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287151#issuecomment-1943038518
+X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-moving back to Draft until I resolve following:
-- fix polkit rules
-- create `netbird-ui` wrappers
+```
+3 packages built:
+intel-compute-runtime intel-compute-runtime.drivers level-zero
+```

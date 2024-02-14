@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.10.5.4116 -> 1.13.3.4273
-Date: Wed, 14 Feb 2024 08:58:34 +0000
-Message-ID: <288529.merged.1707901114@nixpkgs.nixlore.dev>
-In-Reply-To: <288529@nixpkgs.nixlore.dev>
-References: <288529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.7.1 -> 1.7.2
+Date: Wed, 14 Feb 2024 08:59:18 +0000
+Message-ID: <288499.c1943330426@nixpkgs.nixlore.dev>
+In-Reply-To: <288499@nixpkgs.nixlore.dev>
+References: <288499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288529
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288499#issuecomment-1943330426
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cfdaa0dd02c504ec1dffabc8f8a776c94e07d3b.
+> Needs to go to staging
+
+Is there anything I have to do for that?

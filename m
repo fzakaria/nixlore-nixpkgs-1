@@ -1,15 +1,16 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `scikit-learn`
-Date: Wed, 14 Feb 2024 20:46:13 +0000
-Message-ID: <288851.c1944564335@nixpkgs.nixlore.dev>
-In-Reply-To: <288851@nixpkgs.nixlore.dev>
-References: <288851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] picom-{allusive,jonaburg}: remove; picom-next: alias to picom; picom: migrate to by-name
+Date: Wed, 14 Feb 2024 20:50:37 +0000
+Message-ID: <288667.r1881287484@nixpkgs.nixlore.dev>
+In-Reply-To: <288667@nixpkgs.nixlore.dev>
+References: <288667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288851#issuecomment-1944564335
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288667#pullrequestreview-1881287484
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://search.nixos.org/packages?query=scikit%2Dlearn
+Pinging everyone that is probably affected by this PR:
+@IogaMaster @michaelBelsanti @GKasparov

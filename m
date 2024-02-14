@@ -1,49 +1,136 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "Vladimir Pouzanov" <farcaller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: 4.2.5 -> 4.2.6
-Date: Wed, 14 Feb 2024 15:24:41 +0000
-Message-ID: <288806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.2.5 -> 4.2.6
+Date: Wed, 14 Feb 2024 15:24:42 +0000
+Message-ID: <288806.patch.fca54ccbf526@nixpkgs.nixlore.dev>
+In-Reply-To: <288806@nixpkgs.nixlore.dev>
+References: <288806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288806/commits/fca54ccbf52650f380b59185cec6f14c4ad2a209
 X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes [a bunch of CVEs](https://github.com/mastodon/mastodon/releases/tag/v4.2.6)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mastodon/gemset.nix | 28 ++++++++++++++--------------
+ pkgs/servers/mastodon/source.nix |  4 ++--
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288806
-base-commit: fcd1520abbd63136584dd4aee968aabdd3d1e3a4
+diff --git a/pkgs/servers/mastodon/gemset.nix b/pkgs/servers/mastodon/gemset.nix
+index 537b865fc649..7279f61bac72 100644
+--- a/pkgs/servers/mastodon/gemset.nix
++++ b/pkgs/servers/mastodon/gemset.nix
+@@ -610,10 +610,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0krcwb6mn0iklajwngwsg850nk8k9b35dhmc2qkbdqvmifdi2y9q";
++      sha256 = "1qh1b14jwbbj242klkyz5fc7npd4j0mvndz62gajhvl1l3wd7zc2";
+       type = "gem";
+     };
+-    version = "1.2.2";
++    version = "1.2.3";
+   };
+   connection_pool = {
+     groups = ["default" "test"];
+@@ -1723,10 +1723,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "02mj8mpd6ck5gpcnsimx5brzggw5h5mmmpq2djdypfq16wcw82qq";
++      sha256 = "1kl9c3kdchjabrihdqfmcplk3lq4cw1rr9f378y6q22qwy5dndvs";
+       type = "gem";
+     };
+-    version = "2.8.4";
++    version = "2.8.5";
+   };
+   minitest = {
+     groups = ["default" "development" "pam_authentication" "production" "test"];
+@@ -1881,10 +1881,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0k9w2z0953mnjrsji74cshqqp08q7m1r6zhadw1w0g34xzjh3a74";
++      sha256 = "173zavvxlwyi48lfskk48wcrdbkvjlhjhvy4jpcrfx72rpjjx4k8";
+       type = "gem";
+     };
+-    version = "1.15.4";
++    version = "1.16.2";
+   };
+   nsa = {
+     dependencies = ["activesupport" "concurrent-ruby" "sidekiq" "statsd-ruby"];
+@@ -2170,10 +2170,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "11v3l46mwnlzlc371wr3x6yylpgafgwdf0q7hc7c1lzx6r414r5g";
++      sha256 = "01b9662zd2x9bp4rdjfid07h09zxj7kvn7f5fghbqhzc625ap1dp";
+       type = "gem";
+     };
+-    version = "1.7.1";
++    version = "1.7.3";
+   };
+   rack = {
+     groups = ["default" "development" "pam_authentication" "production" "test"];
+@@ -2781,10 +2781,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0w9a1cwv86c9zb3hj1m42gbjk6r7rgs5ismalr9c9nx365yyj90i";
++      sha256 = "0zqr9is8y7mg5dfs1q8w5jl9spwvqkhbi9r6np8208n40hi3pydl";
+       type = "gem";
+     };
+-    version = "6.5.10";
++    version = "6.5.12";
+   };
+   sidekiq-bulk = {
+     dependencies = ["sidekiq"];
+@@ -2814,10 +2814,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "02f91b24hrrn688wqvxb13lwvcgqb7g9k3sxylnydd6v89wr8mcg";
++      sha256 = "1am17wfx023z1x9sxq90cyjarcmcwb95mi456mcf13m783r4n190";
+       type = "gem";
+     };
+-    version = "7.1.29";
++    version = "7.1.33";
+   };
+   simple-navigation = {
+     dependencies = ["activesupport"];
+@@ -3025,10 +3025,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0k7j2wn14h1pl4smibasw0bp66kg626drxb59z7rzflch99cd4rg";
++      sha256 = "1hx77jxkrwi66yvs10wfxqa8s25ds25ywgrrf66acm9nbfg7zp0s";
+       type = "gem";
+     };
+-    version = "1.2.2";
++    version = "1.3.0";
+   };
+   tilt = {
+     groups = ["default" "development"];
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index 06c07c09df5b..bb1a11ac7e60 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -1,7 +1,7 @@
+ # This file was generated by pkgs.mastodon.updateScript.
+ { fetchFromGitHub, applyPatches, patches ? [] }:
+ let
+-  version = "4.2.5";
++  version = "4.2.6";
+ in
+ (
+   applyPatches {
+@@ -9,7 +9,7 @@ in
+       owner = "mastodon";
+       repo = "mastodon";
+       rev = "v${version}";
+-      hash = "sha256-dgC5V/CVE9F1ORTjPWUWc/JVcWCEj/pb4eWpDV0WliY=";
++      hash = "sha256-xUJiyQN3xsl/8+D/kaky+iYunY0ctlSbjkftN2+NQNw=";
+     };
+     patches = patches ++ [];
+   }) // {

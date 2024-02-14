@@ -1,21 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
-Date: Tue, 13 Feb 2024 23:55:52 +0000
-Message-ID: <285505.r1879148846@nixpkgs.nixlore.dev>
-In-Reply-To: <285505@nixpkgs.nixlore.dev>
-References: <285505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.kaggle: 1.6.3 -> 1.6.6
+Date: Wed, 14 Feb 2024 01:23:38 +0000
+Message-ID: <285446.c1942944687@nixpkgs.nixlore.dev>
+In-Reply-To: <285446@nixpkgs.nixlore.dev>
+References: <285446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#pullrequestreview-1879148846
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285446#issuecomment-1942944687
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- XRootD.client.file works in python
-- xrdcp works
-- TFile works in ROOT
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+The source code in GitHub is still at 1.6.3. Is the development not open?
+https://github.com/Kaggle/kaggle-api

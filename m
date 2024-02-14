@@ -1,16 +1,19 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-rs: fix darwin build
-Date: Wed, 14 Feb 2024 16:03:34 +0000
-Message-ID: <288804.c1944134049@nixpkgs.nixlore.dev>
-In-Reply-To: <288804@nixpkgs.nixlore.dev>
-References: <288804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chia-desktop-bin: init at 2.1.4
+Date: Wed, 14 Feb 2024 16:05:54 +0000
+Message-ID: <288653.r1880697096@nixpkgs.nixlore.dev>
+In-Reply-To: <288653@nixpkgs.nixlore.dev>
+References: <288653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288804#issuecomment-1944134049
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288653#pullrequestreview-1880697096
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's weird, it's normal on my aarch64 darwin, let me see if I'm doing something wrong.
-log: https://pastb.in/udlardichi
+Approved.
+
+Tested a bit, seems pretty smooth! Bonus points for arm support. No reason it wouldn't work for the CLI as well.
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>

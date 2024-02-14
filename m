@@ -1,27 +1,20 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Wed, 14 Feb 2024 21:34:49 +0000
-Message-ID: <288644.rc1490094444@nixpkgs.nixlore.dev>
-In-Reply-To: <288644.rc1489977424@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev> <288644.rc1489977424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] metals: 1.1.0 -> 1.2.0
+Date: Wed, 14 Feb 2024 21:35:45 +0000
+Message-ID: <288872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1490094444
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288872
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zluta/package.nix b/pkgs/by-name/zl/zluta/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    rocmPackages.rocblas
-> +    rocmPackages.hipblas
-> +    rocmPackages.rocm-cmake
-> +    rocmPackages.hipfft
-> +    python3
-> +    cargo
-> +    rustc
-> +    cmake
+Bot-based backport to `release-23.11`, triggered by a label in #274243.
 
-True. Apart from most of the rocmPackages, there are things that are only needed at build time. Though even for the rocm ones it might make sense to only have them as nativeBuildInputs and let the user decide which ones they want to have, as it depends on what they use zluda for afaik.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288872
+base-commit: a94892ad746fbdbe498553a76f898490a85900dd

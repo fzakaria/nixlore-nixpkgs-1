@@ -1,15 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] metals: 1.1.0 -> 1.2.0
-Date: Wed, 14 Feb 2024 23:28:01 +0000
-Message-ID: <288872.merged.1707953281@nixpkgs.nixlore.dev>
-In-Reply-To: <288872@nixpkgs.nixlore.dev>
-References: <288872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] metals: 1.2.0 -> 1.2.1
+Date: Wed, 14 Feb 2024 23:28:46 +0000
+Message-ID: <288900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288872
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288900
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as ce403b10116c6721064e7750088bec40daf39cdc.
+Bot-based backport to `release-23.11`, triggered by a label in #287002.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288900
+base-commit: ce403b10116c6721064e7750088bec40daf39cdc

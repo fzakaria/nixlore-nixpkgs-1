@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.32.8.7639-fb6452ebf -> 1.40.0.7998-c29d4c0c8
-Date: Wed, 14 Feb 2024 00:02:28 +0000
-Message-ID: <288664.merged.1707868948@nixpkgs.nixlore.dev>
-In-Reply-To: <288664@nixpkgs.nixlore.dev>
-References: <288664@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GitButler
+Date: Wed, 14 Feb 2024 00:03:28 +0000
+Message-ID: <288567.c1942878174@nixpkgs.nixlore.dev>
+In-Reply-To: <288567@nixpkgs.nixlore.dev>
+References: <288567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288664
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288567#issuecomment-1942878174
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcb191a142ce68e4d17aff4e58940ddd6fe1ee44.
+`cinny-desktop` is also a Tauri app so the packaging is likely similar: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix

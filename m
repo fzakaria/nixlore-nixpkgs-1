@@ -1,61 +1,66 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] `lib/` flake: fix `lib.version`
-Date: Wed, 14 Feb 2024 16:00:28 +0000
-Message-ID: <288812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib flake: Fix version
+Date: Wed, 14 Feb 2024 16:00:29 +0000
+Message-ID: <288812.patch.17117cf5658c@nixpkgs.nixlore.dev>
+In-Reply-To: <288812@nixpkgs.nixlore.dev>
+References: <288812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288812/commits/17117cf5658c107df9f7ffdda1999c668ea67ecc
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Manually tested with
 
-Afaik, this makes the `lib/` flake fully functional even when the parent directory is dropped, which can be done with:
-- `"${./lib}"`
-- a `path:` flakeref
-- a possible Flakes or `fetchTree` feature
-- a custom flakeref, such as the community-maintained lib mirrors
-
-The latter could be simplified and ideally be made redundant.
-
-This PR is implemented in two commits, for bisection if needed:
-- a conservative change that does not touch `<nixpkgs/.version>`, and
-- a slightly easier to maintain change that changes it to a symlink.
-
-The third commit tests the `version` attribute in an isolated `lib/` tree.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nix-repl> :lf path:lib
+nix-repl> lib.version
 ---
+ lib/.version                | 1 +
+ lib/tests/test-with-nix.nix | 9 +++++++++
+ lib/trivial.nix             | 2 +-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 lib/.version
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288812
-base-commit: 31c53f104be7c9b598149f3eaaadeee36caf9e6f
+diff --git a/lib/.version b/lib/.version
+new file mode 100644
+index 000000000000..420f61e8c7f6
+--- /dev/null
++++ b/lib/.version
+@@ -0,0 +1 @@
++24.05
+\ No newline at end of file
+diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+index fd2e7532e697..9bc160a4682a 100644
+--- a/lib/tests/test-with-nix.nix
++++ b/lib/tests/test-with-nix.nix
+@@ -49,6 +49,15 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
+ 
+   nix-store --init
+ 
++  # nixpkgs/lib/.version is a copy of nixpkgs/.version, so that the lib
++  # subtree is valid in isolation (except for the tests, but that's ok)
++  cp ${../../.version} nixpkgs-.version
++  cp ${../.version} nixpkgs-lib-.version
++  diff -U3 nixpkgs-.version nixpkgs-lib-.version || {
++    echo '<nixpkgs/.version> and <nixpkgs/lib/.version> must match.'
++    exit 1
++  }
++
+   cp -r ${../.} lib
+   echo "Running lib/tests/modules.sh"
+   bash lib/tests/modules.sh
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 58620006de15..d88f41f4123a 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -174,7 +174,7 @@ in {
+   version = release + versionSuffix;
+ 
+   /* Returns the current nixpkgs release number as string. */
+-  release = lib.strings.fileContents ../.version;
++  release = lib.strings.fileContents ./.version;
+ 
+   /* The latest release that is supported, at the time of release branch-off,
+      if applicable.

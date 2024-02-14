@@ -1,35 +1,61 @@
-From: "Sean Link" <sean.link@lightdeckdx.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xvidcore: add mingw support Part of a larger effort to get mingw support for qtmultimedia
-Date: Wed, 14 Feb 2024 21:46:51 +0000
-Message-ID: <288877.patch.a354fe4b2f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <288877@nixpkgs.nixlore.dev>
-References: <288877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: remove "-dev" suffix from `-version` output
+Date: Wed, 14 Feb 2024 21:47:52 +0000
+Message-ID: <288878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288877/commits/a354fe4b2f7b78ad2291beb8cfd1ea210511607a
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288878
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xvidcore/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/xvidcore/default.nix b/pkgs/development/libraries/xvidcore/default.nix
-index 4af898d4d12f..5ec3d44dfb62 100644
---- a/pkgs/development/libraries/xvidcore/default.nix
-+++ b/pkgs/development/libraries/xvidcore/default.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-     rm $out/lib/*.a
-   '';
- 
-+  # Dependants of xvidcore don't know to look in bin for dependecies. Link them
-+  # in lib so other depedants of xvidcore can find the dlls.
-+  postFixup = lib.optionalString stdenv.hostPlatform.isMinGW ''
-+    ln -s $out/bin/*.dll $out/lib
-+  '';
-+
-   meta = with lib; {
-     description = "MPEG-4 video codec for PC";
-     homepage = "https://www.xvid.com/";
+Currently:
+```
+> result/bin/terraform -version
+Terraform v1.7.3-dev
+on darwin_arm64
+
+Your version of Terraform is out of date! The latest version
+is 1.7.3. You can update by downloading from https://www.terraform.io/downloads.html
+```
+With this change:
+```
+> result/bin/terraform -version
+Terraform v1.7.3
+on darwin_arm64
+```## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- ~~[ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~~
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - ~~[ ] (Package updates) Added a release notes entry if the change is major or breaking~~
+  - ~~[ ] (Module updates) Added a release notes entry if the change is significant~~
+  - ~~[ ] (Module addition) Added a release notes entry if adding a new NixOS module~~
+- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).~~
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288878
+base-commit: b9b2eb52d6f5248e5018c282e558e5e711ef8eff

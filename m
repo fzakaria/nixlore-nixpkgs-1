@@ -1,41 +1,29 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomplate: unpin go1.20
-Date: Wed, 14 Feb 2024 14:52:16 +0000
-Message-ID: <288800.patch.ef4cfeb30b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <288800@nixpkgs.nixlore.dev>
-References: <288800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust: 2.10.0 -> 3.0.0-alpha
+Date: Wed, 14 Feb 2024 14:52:23 +0000
+Message-ID: <288779.c1943966589@nixpkgs.nixlore.dev>
+In-Reply-To: <288779@nixpkgs.nixlore.dev>
+References: <288779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288800/commits/ef4cfeb30b5fe92a27e2cdd6b1a7266f2a019aab
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288779#issuecomment-1943966589
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gomplate/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+# Reviewed points
 
-diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
-index 28f9d8341fb4..d9268a40386b 100644
---- a/pkgs/development/tools/gomplate/default.nix
-+++ b/pkgs/development/tools/gomplate/default.nix
-@@ -1,16 +1,9 @@
--# Gomplate 3.x does not build with go > 1.20.
--# Version 4 of gomplate (yet unreleased) should not have this issue.
--#
--# see https://github.com/hairyhenderson/gomplate/issues/1872
--
- { lib
--#, buildGoModule
--, buildGo120Module
-+, buildGoModule
- , fetchFromGitHub
- }:
- 
--# buildGoModule rec {
--buildGo120Module rec {
-+buildGoModule rec {
-   pname = "gomplate";
-   version = "3.11.7";
- 
+Result of `nixpkgs-review pr 288779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wallust
+
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package builds on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] all depending packages build
+- [X] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [X] patches that are remotely available are fetched rather than vendored

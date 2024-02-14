@@ -1,39 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinact: unpin go1.20
-Date: Wed, 14 Feb 2024 14:46:27 +0000
-Message-ID: <288799.patch.86025874d5c3@nixpkgs.nixlore.dev>
-In-Reply-To: <288799@nixpkgs.nixlore.dev>
-References: <288799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.uqbar: 0.7.0 -> 0.7.1
+Date: Wed, 14 Feb 2024 14:47:15 +0000
+Message-ID: <288760.merged.1707922035@nixpkgs.nixlore.dev>
+In-Reply-To: <288760@nixpkgs.nixlore.dev>
+References: <288760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288799/commits/86025874d5c303d1c024ef4a61477e360cff84f8
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288760
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinact/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-index 7e5b90100ee3..a5cee76cd9c6 100644
---- a/pkgs/by-name/pi/pinact/package.nix
-+++ b/pkgs/by-name/pi/pinact/package.nix
-@@ -1,6 +1,6 @@
- { lib
- , fetchFromGitHub
--, buildGo120Module
-+, buildGoModule
- , testers
- , pinact
- }:
-@@ -15,7 +15,7 @@ let
-     hash = "sha256-OQo21RHk0c+eARKrA2qB4NAWWanb94DOZm4b9lqDz8o=";
-   };
- in
--buildGo120Module {
-+buildGoModule {
-   inherit pname version src;
- 
-   vendorHash = "sha256-g7rdIE+w/pn70i8fOmAo/QGjpla3AUWm7a9MOhNmrgE=";
+Merged into master as c60755d528367a940d8b5e041029e50232d42b7d.

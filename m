@@ -1,54 +1,57 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rpcs3: add `USE_SDL` and `USE_DISCORD_RPC` flags
-Date: Wed, 14 Feb 2024 22:25:22 +0000
-Message-ID: <288890.patch.e468e3b9e297@nixpkgs.nixlore.dev>
-In-Reply-To: <288890@nixpkgs.nixlore.dev>
-References: <288890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {ungoogled-,}chromium: 121.0.6167.160 -> 121.0.6167.184
+Date: Wed, 14 Feb 2024 22:27:43 +0000
+Message-ID: <288696.c1944830940@nixpkgs.nixlore.dev>
+In-Reply-To: <288696@nixpkgs.nixlore.dev>
+References: <288696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288890/commits/e468e3b9e2979fb10bb9783964d9d720a46ff155
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288696#issuecomment-1944830940
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 288696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index d65e6bfad137..058d95bb4414 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -22,6 +22,7 @@
- , flatbuffers
- , llvm_16
- , cubeb
-+, enableDiscordRpc ? false
- , faudioSupport ? true
- , faudio
- , SDL2
-@@ -72,9 +73,11 @@ stdenv.mkDerivation {
-     (lib.cmakeBool "USE_SYSTEM_PUGIXML" true)
-     (lib.cmakeBool "USE_SYSTEM_FLATBUFFERS" true)
-     (lib.cmakeBool "USE_SYSTEM_SDL" true)
-+    (lib.cmakeBool "USE_SDL" true)
-     (lib.cmakeBool "WITH_LLVM" true)
-     (lib.cmakeBool "BUILD_LLVM" false)
-     (lib.cmakeBool "USE_NATIVE_INSTRUCTIONS" false)
-+    (lib.cmakeBool "USE_DISCORD_RPC" enableDiscordRpc)
-     (lib.cmakeBool "USE_FAUDIO" faudioSupport)
-   ];
- 
-@@ -82,9 +85,9 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     qtbase qtmultimedia openal glew vulkan-headers vulkan-loader libpng ffmpeg
--    libevdev zlib libusb1 curl wolfssl python3 pugixml flatbuffers llvm_16 libSM
-+    libevdev zlib libusb1 curl wolfssl python3 pugixml SDL2 flatbuffers llvm_16 libSM
-   ] ++ cubeb.passthru.backendLibs
--    ++ lib.optionals faudioSupport [ faudio SDL2 ]
-+    ++ lib.optional faudioSupport faudio
-     ++ lib.optionals waylandSupport [ wayland qtwayland ];
- 
-   postInstall = ''
+  4 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+
+  2 packages failed to build:
+
+- sharedown
+- sitespeed-io
+
+  17 packages built:
+
+- aws-azure-login
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+
+~~~bash
+# git describe --abbrev=40
+24.05-pre-32953-gfcd1520abbd63136584dd4aee968aabdd3d1e3a4
+# nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/biyjyf6diqzd53i5yp9hg8p45n3wl8jz-vm-test-run-chromium-ungoogled
+/nix/store/ywkfxdqq7m76p3a6qmmycdx28859l3zc-vm-test-run-chromium-stable
+~~~

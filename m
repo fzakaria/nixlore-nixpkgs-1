@@ -1,15 +1,15 @@
-From: "genevieve-me" <genevieve-me@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openai (fails 2 tests)
-Date: Wed, 14 Feb 2024 18:40:25 +0000
-Message-ID: <288420.c1944392407@nixpkgs.nixlore.dev>
-In-Reply-To: <288420@nixpkgs.nixlore.dev>
-References: <288420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland, vesktop, gtkclipblock: avoid gcc13 stdenv
+Date: Wed, 14 Feb 2024 19:02:40 +0000
+Message-ID: <288481.merged.1707937360@nixpkgs.nixlore.dev>
+In-Reply-To: <288481@nixpkgs.nixlore.dev>
+References: <288481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288420#issuecomment-1944392407
-X-GitHub-Login: genevieve-me
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288481
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this can be closed.
+Merged into master as c2507ad16ba743d62e6b67691e7b69e06229116e.

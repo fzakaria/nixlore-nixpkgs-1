@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.1.0
-Date: Wed, 14 Feb 2024 14:17:32 +0000
-Message-ID: <288602.c1943871525@nixpkgs.nixlore.dev>
-In-Reply-To: <288602@nixpkgs.nixlore.dev>
-References: <288602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.9.2 -> 4.9.3
+Date: Wed, 14 Feb 2024 14:17:56 +0000
+Message-ID: <288792.c1943872209@nixpkgs.nixlore.dev>
+In-Reply-To: <288792@nixpkgs.nixlore.dev>
+References: <288792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288602#issuecomment-1943871525
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288792#issuecomment-1943872209
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-creating dos patch files is pain on my system (or I'm just not experienced in it), lets see if this works
+@GrahamcOfBorg build pdns-recursor

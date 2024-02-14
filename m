@@ -1,47 +1,61 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] onionshare: fix build failure
-Date: Wed, 14 Feb 2024 23:00:38 +0000
-Message-ID: <288897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] onionshare: change url_quote import source
+Date: Wed, 14 Feb 2024 23:00:39 +0000
+Message-ID: <288897.patch.d963d854c79a@nixpkgs.nixlore.dev>
+In-Reply-To: <288897@nixpkgs.nixlore.dev>
+References: <288897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288897/commits/d963d854c79aa925707b4d53423dcf1372a63abf
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- change url_quote dependency since it imports from a deprecated werkzeug vesrion
--  add setuptools
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/onionshare/default.nix         |  1 +
+ .../networking/onionshare/url_quote.patch     | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/networking/onionshare/url_quote.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288897
-base-commit: fe2dd4c09fc843549a8d507b413fe76d3a7af02c
+diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
+index 6cb15ad685d9..9c28571d789f 100644
+--- a/pkgs/applications/networking/onionshare/default.nix
++++ b/pkgs/applications/networking/onionshare/default.nix
+@@ -77,6 +77,7 @@ rec {
+         inherit tor meek obfs4 snowflake;
+         inherit (tor) geoip;
+       })
++      ./url_quote.patch
+     ];
+     propagatedBuildInputs = [
+       colorama
+diff --git a/pkgs/applications/networking/onionshare/url_quote.patch b/pkgs/applications/networking/onionshare/url_quote.patch
+new file mode 100644
+index 000000000000..990b204eb5f7
+--- /dev/null
++++ b/pkgs/applications/networking/onionshare/url_quote.patch
+@@ -0,0 +1,23 @@
++--- a/onionshare_cli/web/send_base_mode.py
+++++ b/onionshare_cli/web/send_base_mode.py
++@@ -25,8 +25,7 @@ import mimetypes
++ import gzip
++ from flask import Response, request
++ from unidecode import unidecode
++-from werkzeug.urls import url_quote
++-
+++from urllib.parse import quote as url_quote
++ 
++ class SendBaseModeWeb:
++     """
++--- a/onionshare_cli/web/share_mode.py
+++++ b/onionshare_cli/web/share_mode.py
++@@ -29,7 +29,7 @@ from datetime import datetime, timezone
++ from flask import Response, request, render_template, make_response, abort
++ from unidecode import unidecode
++ from werkzeug.http import parse_date, http_date
++-from werkzeug.urls import url_quote
+++from urllib.parse import quote as url_quote
++ 
++ from .send_base_mode import SendBaseModeWeb
++ 

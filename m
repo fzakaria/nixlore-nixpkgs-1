@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elegant-sddm: init at unstable-2024-02-08
-Date: Wed, 14 Feb 2024 21:34:00 +0000
-Message-ID: <287243.c1944671147@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 21:34:29 +0000
+Message-ID: <287243.merged.1707946469@nixpkgs.nixlore.dev>
 In-Reply-To: <287243@nixpkgs.nixlore.dev>
 References: <287243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287243#issuecomment-1944671147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287243
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build elegant-sddm
+Merged into master as 1ed4fc5d60fe21098ef64f07f6e1f6c6e53951f9.

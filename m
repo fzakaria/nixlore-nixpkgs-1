@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cotp: 1.3.0 -> 1.4.1
-Date: Wed, 14 Feb 2024 23:35:53 +0000
-Message-ID: <288902.patch.936f08a09a1f@nixpkgs.nixlore.dev>
-In-Reply-To: <288902@nixpkgs.nixlore.dev>
-References: <288902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Wed, 14 Feb 2024 23:35:56 +0000
+Message-ID: <288841.r1881493002@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288902/commits/936f08a09a1fdf4578801ca0ad429e213bcbf262
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#pullrequestreview-1881493002
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cotp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The author claims to have a trademark on "inochi2d" in at least the context of 2D character rigging software. Even if that trademark was not enforceable in our context, they have explicitly wished for us to not use official branding in any way and we should honour it, regardless of trademarks.
 
-diff --git a/pkgs/applications/misc/cotp/default.nix b/pkgs/applications/misc/cotp/default.nix
-index 054823b86f2a..dddbc43c2884 100644
---- a/pkgs/applications/misc/cotp/default.nix
-+++ b/pkgs/applications/misc/cotp/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cotp";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "replydev";
-     repo = "cotp";
-     rev = "v${version}";
--    hash = "sha256-IGk7akmHGQXLHfCCq6GXOIUnh63/sE2Ds+8H91uMKnw=";
-+    hash = "sha256-NGasyAhODvV/tYifhlkfZ3cEIBDD/3PaASCDbBK3JsI=";
-   };
- 
--  cargoHash = "sha256-2SD62zlWck+DPFs8bQipd8G09134L6LotrzfAiM1Pc8=";
-+  cargoHash = "sha256-5olA78kYjeqFMy8ObRkcPOnYjqaTZqVCefmNkTi3VYs=";
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libxcb ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit ];
+Yes, trade marks extend to package names (see i.e. Debian's Iceweasel (Firefox)); it must be changed. No mentions of of "inochi" except for the source repo (unavoidable and not part of the package's public interface) and perhaps a mention in the description that this is an unbranded unofficial version of inochi.
+
+Eventhough it'd technically still violate the trademark, the authors might also be fine with something along the lines of `inochi-session-unofficial` because their primary concern appears to be their reputation.  
+You'll have to discuss that with them directly and we'll need written verifiable consent from them in that case.
+
+Other than that, the diff looks pretty good to me. I can't test this though.

@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `arrow-cpp` build failure on x86_64-linux as of `fb15daf1`
-Date: Wed, 14 Feb 2024 13:06:37 +0000
-Message-ID: <284878.closed.1707915997@nixpkgs.nixlore.dev>
-In-Reply-To: <284878@nixpkgs.nixlore.dev>
-References: <284878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obsidian: fix wayland support
+Date: Wed, 14 Feb 2024 15:26:38 +0000
+Message-ID: <284971.r1880602827@nixpkgs.nixlore.dev>
+In-Reply-To: <284971@nixpkgs.nixlore.dev>
+References: <284971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284878
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284971#pullrequestreview-1880602827
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Works for me
+
+Reviewed-by: niknetniko <niknetniko@users.noreply.github.com>

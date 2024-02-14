@@ -1,17 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Wed, 14 Feb 2024 09:47:33 +0000
-Message-ID: <278454.c1943407435@nixpkgs.nixlore.dev>
-In-Reply-To: <278454@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 09:48:34 +0000
+Message-ID: <278454.rc1489193145@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.rc1486174178@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.rc1486174178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1943407435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1489193145
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this PR is OK for you, let's merge this with the patches for now, and when a new release is made, at the same time as bumping the version I'll remove the patches ?
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -28,7 +28,7 @@ let
+>  
+>    crfpp = stdenv.mkDerivation {
+>      pname = "mealie-crfpp";
+> -    version = "master";
+> +    version = "unstable-2024-02-12";
 
-Yup, that's the way to go.
+You accidentally reverted this.

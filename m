@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envoy: 1.27.2 -> 1.27.3
-Date: Wed, 14 Feb 2024 03:00:57 +0000
-Message-ID: <288701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envoy: 1.27.2 -> 1.27.3
+Date: Wed, 14 Feb 2024 03:00:58 +0000
+Message-ID: <288701.patch.238be6ca1173@nixpkgs.nixlore.dev>
+In-Reply-To: <288701@nixpkgs.nixlore.dev>
+References: <288701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288701/commits/238be6ca117317d84c6f94aed82fdfaabc185757
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,39 +20,49 @@ https://github.com/envoyproxy/envoy/security/advisories/GHSA-5m7c-mrwr-pm26
 https://github.com/envoyproxy/envoy/security/advisories/GHSA-6p83-mfmh-qv38
 https://github.com/envoyproxy/envoy/security/advisories/GHSA-x278-4w4x-r7ch
 https://github.com/envoyproxy/envoy/security/advisories/GHSA-4h5x-x9vh-m29j
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/envoy/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288701
-base-commit: 89653a03e0915e4a872788d10680e7eec92f8600
+diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+index 87379c4d7df1..9a50c3063eb3 100644
+--- a/pkgs/servers/http/envoy/default.nix
++++ b/pkgs/servers/http/envoy/default.nix
+@@ -25,15 +25,15 @@ let
+     # However, the version string is more useful for end-users.
+     # These are contained in a attrset of their own to make it obvious that
+     # people should update both.
+-    version = "1.27.2";
+-    rev = "ae07f9a11715245f7d25d2a13699c260c2ae8ebb";
+-    hash = "sha256-VgP3st26Wkx51tTM++tKAZX7+BmPGgy1MIJFGLDu4JU=";
++    version = "1.27.3";
++    rev = "0fd81ee7ffcd7cfc864094b24dc9b5c3ade89ff2";
++    hash = "sha256-WNyyUw3517oKqMd1sJMk9CiLa/V7UrhwlRS+AWNNOOo=";
+   };
+ 
+   # these need to be updated for any changes to fetchAttrs
+   depsHash = {
+-    x86_64-linux = "sha256-389CaxJ3F66eMID7+KgwzCdlT2QPOTkKPLnqpmM49ig=";
+-    aarch64-linux = "sha256-ui7AUzWouAn2DZ7kUpp1huNxPGBqzKXqtwcuRZUhmqo=";
++    x86_64-linux = "sha256-wTGHfeFkCuijPdX//lT5GPspaxZsxzBHJffH1tpVM2w=";
++    aarch64-linux = "sha256-9/Wem+Gk/7bFeMNFC4J3mdTm3mrNmyMxiu5oadQcovU=";
+   }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+ in
+ buildBazelPackage {
+@@ -70,7 +70,7 @@ buildBazelPackage {
+     # use system C/C++ tools
+     ./0003-nixpkgs-use-system-C-C-toolchains.patch
+ 
+-    # bump proxy-wasm-cpp-host until > 1.27.2/1.28.0
++    # bump proxy-wasm-cpp-host until > 1.27.3/1.28.0
+     (fetchpatch {
+       url = "https://github.com/envoyproxy/envoy/pull/31451.patch";
+       hash = "sha256-n8k7bho3B8Gm0dJbgf43kU7ymvo15aGJ2Twi2xR450g=";
+@@ -191,6 +191,7 @@ buildBazelPackage {
+ 
+   meta = with lib; {
+     homepage = "https://envoyproxy.io";
++    changelog = "https://github.com/envoyproxy/envoy/releases/tag/v${version}";
+     description = "Cloud-native edge and service proxy";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ lukegb ];

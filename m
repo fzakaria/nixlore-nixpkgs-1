@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.9.20 -> 0.9.22
-Date: Wed, 14 Feb 2024 04:00:26 +0000
-Message-ID: <281974.merged.1707883226@nixpkgs.nixlore.dev>
-In-Reply-To: <281974@nixpkgs.nixlore.dev>
-References: <281974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: add extensions and update script
+Date: Wed, 14 Feb 2024 10:55:13 +0000
+Message-ID: <281739.c1943524595@nixpkgs.nixlore.dev>
+In-Reply-To: <281739@nixpkgs.nixlore.dev>
+References: <281739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281974
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281739#issuecomment-1943524595
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b93efd67031e901ba10dbbc692ca5d0b24008f33.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/7

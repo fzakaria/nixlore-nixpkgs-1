@@ -1,32 +1,15 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Kanboard
-Date: Wed, 14 Feb 2024 13:23:14 +0000
-Message-ID: <288788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.334 -> 0.0.338
+Date: Wed, 14 Feb 2024 13:24:04 +0000
+Message-ID: <288615.merged.1707917044@nixpkgs.nixlore.dev>
+In-Reply-To: <288615@nixpkgs.nixlore.dev>
+References: <288615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288788
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288615
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-kanban is a bit like trello, but open source and with support for multiple different database connections.
-By github stars it is the most widespread kanban viewer for databases.
-
-**Metadata**
-
-* homepage URL: https://kanboard.org/
-* source URL: https://github.com/kanboard/kanboard
-* license: mit
-* platforms: linux, freebsd, windows (see https://docs.kanboard.org/v1/admin/requirements/)
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288788
+Merged into master as f9b6345138e2d156a77e7dda5a1aa5da2feadc5a.

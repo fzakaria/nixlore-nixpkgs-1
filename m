@@ -1,15 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.16.0 -> 0.16.2
-Date: Tue, 13 Feb 2024 22:10:06 +0000
-Message-ID: <280172.closed.1707862206@nixpkgs.nixlore.dev>
-In-Reply-To: <280172@nixpkgs.nixlore.dev>
-References: <280172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwsteamgtk: init at 0.6.9
+Date: Wed, 14 Feb 2024 02:10:11 +0000
+Message-ID: <280103.rc1488804325@nixpkgs.nixlore.dev>
+In-Reply-To: <280103.patch.4e949b80155c@nixpkgs.nixlore.dev>
+References: <280103@nixpkgs.nixlore.dev> <280103.patch.4e949b80155c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280172
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280103#discussion_r1488804325
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ad/adwsteamgtk/package.nix b/pkgs/by-name/ad/adwsteamgtk/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    ninja
+> +    wrapGAppsHook
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    python3Packages.packaging
+> +    python3Packages.pygobject3
+> +  ];
+
+Overall lgtm, just a minor suggestion so we stay DRY (don't repeat yourself).
+```suggestion
+  propagatedBuildInputs = with python3Packages; [
+    packaging
+    pygobject3
+  ];
+```

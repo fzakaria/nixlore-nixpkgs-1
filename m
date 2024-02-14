@@ -1,50 +1,57 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rpcs3: add `USE_SDL` and `USE_DISCORD_RPC` flags
-Date: Wed, 14 Feb 2024 22:25:20 +0000
-Message-ID: <288890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rpcs3: use lib.cmakeBool
+Date: Wed, 14 Feb 2024 22:25:21 +0000
+Message-ID: <288890.patch.038eedd6cb4d@nixpkgs.nixlore.dev>
+In-Reply-To: <288890@nixpkgs.nixlore.dev>
+References: <288890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288890/commits/038eedd6cb4d45f853dafaa5edf2d3f302e38182
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-They are enabled in the [official builds](https://github.com/RPCS3/rpcs3/blob/master/.ci/build-linux.sh), so it makes sense to enable them here too.
-These are enabled unconditionally: tell me if it'd be better to have a `useX` option for them.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rp/rpcs3/package.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288890
-base-commit: 6a8eb2099d3464274ea2f5c82da606f2f89cd958
+diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
+index fc139584c6e7..d65e6bfad137 100644
+--- a/pkgs/by-name/rp/rpcs3/package.nix
++++ b/pkgs/by-name/rp/rpcs3/package.nix
+@@ -62,20 +62,20 @@ stdenv.mkDerivation {
+   '';
+ 
+   cmakeFlags = [
+-    "-DUSE_SYSTEM_ZLIB=ON"
+-    "-DUSE_SYSTEM_LIBUSB=ON"
+-    "-DUSE_SYSTEM_LIBPNG=ON"
+-    "-DUSE_SYSTEM_FFMPEG=ON"
+-    "-DUSE_SYSTEM_CURL=ON"
+-    "-DUSE_SYSTEM_WOLFSSL=ON"
+-    "-DUSE_SYSTEM_FAUDIO=ON"
+-    "-DUSE_SYSTEM_PUGIXML=ON"
+-    "-DUSE_SYSTEM_FLATBUFFERS=ON"
+-    "-DUSE_SYSTEM_SDL=ON"
+-    "-DWITH_LLVM=ON"
+-    "-DBUILD_LLVM=OFF"
+-    "-DUSE_NATIVE_INSTRUCTIONS=OFF"
+-    "-DUSE_FAUDIO=${if faudioSupport then "ON" else "OFF"}"
++    (lib.cmakeBool "USE_SYSTEM_ZLIB" true)
++    (lib.cmakeBool "USE_SYSTEM_LIBUSB" true)
++    (lib.cmakeBool "USE_SYSTEM_LIBPNG" true)
++    (lib.cmakeBool "USE_SYSTEM_FFMPEG" true)
++    (lib.cmakeBool "USE_SYSTEM_CURL" true)
++    (lib.cmakeBool "USE_SYSTEM_WOLFSSL" true)
++    (lib.cmakeBool "USE_SYSTEM_FAUDIO" true)
++    (lib.cmakeBool "USE_SYSTEM_PUGIXML" true)
++    (lib.cmakeBool "USE_SYSTEM_FLATBUFFERS" true)
++    (lib.cmakeBool "USE_SYSTEM_SDL" true)
++    (lib.cmakeBool "WITH_LLVM" true)
++    (lib.cmakeBool "BUILD_LLVM" false)
++    (lib.cmakeBool "USE_NATIVE_INSTRUCTIONS" false)
++    (lib.cmakeBool "USE_FAUDIO" faudioSupport)
+   ];
+ 
+   nativeBuildInputs = [ cmake pkg-config git wrapQtAppsHook ];

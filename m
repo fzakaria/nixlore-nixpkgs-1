@@ -1,62 +1,33 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.19.0_=E2=86=92_2.20.0?=
-Date: Wed, 14 Feb 2024 20:09:30 +0000
-Message-ID: <288859.patch.dc25d29e5f29@nixpkgs.nixlore.dev>
-In-Reply-To: <288859@nixpkgs.nixlore.dev>
-References: <288859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jaxlib: fix #282184 and migrate to cuda redist packages
+Date: Wed, 14 Feb 2024 20:10:01 +0000
+Message-ID: <288857.rc1490003016@nixpkgs.nixlore.dev>
+In-Reply-To: <288857.rc1489995479@nixpkgs.nixlore.dev>
+References: <288857@nixpkgs.nixlore.dev> <288857.rc1489995479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288859/commits/dc25d29e5f29e8b9cc17cdb5aa54ab119a1e3731
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288857#discussion_r1490003016
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -204,40 +213,60 @@ let
+> [...]
+> -      build:cuda --action_env TF_CUDA_COMPUTE_CAPABILITIES="${builtins.concatStringsSep "," cudaFlags.realArches}"
+> -    '' + ''
+> -      CFG
+> -    '';
+> +      # TODO: test whether we still need this
+> +      ''
+> +        mkdir dummy-ldconfig
+> +        echo "#!${backendStdenv.shell}" > dummy-ldconfig/ldconfig
 
-diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
-index 1812dc690e18..194ac57d2cbf 100644
---- a/pkgs/tools/networking/mozillavpn/default.nix
-+++ b/pkgs/tools/networking/mozillavpn/default.nix
-@@ -26,13 +26,13 @@
- 
- let
-   pname = "mozillavpn";
--  version = "2.19.0";
-+  version = "2.20.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-aXfxUtGm+vq8U3jYTxYhOP7UXL6ukCJgmGQO2Wsqobo=";
-+    hash = "sha256-pPc7++m21DO349VJsaJZRk3xY+qqzgv6Jj5cwYQI3NI=";
-   };
-   patches = [ ];
- 
-@@ -46,19 +46,19 @@ let
-     inherit src patches;
-     name = "${pname}-${version}-extension-bridge";
-     preBuild = "cd extension/bridge";
--    hash = "sha256-23GTXsbjL8qfGA5NdPlrbdaA8rg8vOZsZCXvevi7Chc=";
-+    hash = "sha256-wXr9+eyHBQcwEHy/DLixLZ/0DnFHhtiqrbl5q/7qx0U=";
-   };
-   signatureDeps = rustPlatform.fetchCargoTarball {
-     inherit src patches;
-     name = "${pname}-${version}-signature";
-     preBuild = "cd signature";
--    hash = "sha256-TB172hVIilDTl+y0shNp55if+FhrXjWSaGNF7K6GSH8=";
-+    hash = "sha256-7Gz4T5wF/xpbNJZqudEaEs67q1Y6NMUuXe6u34FWqIA=";
-   };
-   qtgleanDeps = rustPlatform.fetchCargoTarball {
-     inherit src patches;
-     name = "${pname}-${version}-qtglean";
-     preBuild = "cd qtglean";
--    hash = "sha256-tfQ2ogSDDXNPeygBy+el+71iwcafSfY78hvYPHurKPE=";
-+    hash = "sha256-CTubwS4O3az8AHGa5YQgvjXQfh1j9w6jFmiX37aYjOw=";
-   };
- 
- in
+1. > assuming that this ought to be backendStdenv.shell instead of stdenv.shell
+
+   in principle, this shouldn't matter, I think they refer to the same shell in practice
+2. > There are also a number of other instances where stdenv is used in the derivation
+
+   ...would be nice to be consistent, e.g. the way our opencv derivation does it (defines the `effectiveStdenv`, and hides the old `stdenv` with the new `throw` definition)
+3. ...but would also be nice to kill the `backendStdenv` off

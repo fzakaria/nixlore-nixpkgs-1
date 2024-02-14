@@ -1,17 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opentelemetry-collector-contrib: 0.87.0 -> 0.96.0
-Date: Wed, 14 Feb 2024 13:33:59 +0000
-Message-ID: <281809.r1880286087@nixpkgs.nixlore.dev>
-In-Reply-To: <281809@nixpkgs.nixlore.dev>
-References: <281809@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 13:45:24 +0000
+Message-ID: <281809.rc1489487332@nixpkgs.nixlore.dev>
+In-Reply-To: <281809.rc1489468011@nixpkgs.nixlore.dev>
+References: <281809@nixpkgs.nixlore.dev> <281809.rc1489468011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281809#pullrequestreview-1880286087
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281809#discussion_r1489487332
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+> diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
+> @@ -41,16 +42,21 @@ buildGoModule rec {
+> [...]
+> -  checkFlags = lib.optionals stdenv.isDarwin
+> -    [ "-skip" "TestDefaultExtensions/memory_ballast" ];
+> +  checkFlags = [
+> +    # collectd test tries and fails to bind to port 8081
+> +    # mezo test tries to reach external service
+> +    # memory_ballast test fails on darwin for mysterious reasons.
+> +    "-skip=TestDefaultReceivers/collectd|TestDefaultExporters/mezmo${if stdenv.isDarwin then "|TestDefaultExtensions/memory_ballast" else ""}"
+> +  ];
 
-Some comments
+Unfortunately you can't pass the -skip flag multiple times, it overwrites previous calls.

@@ -1,54 +1,40 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmtx-utils: 0.7.6 -> 0.7.6-unstable-2023-09-21
-Date: Wed, 14 Feb 2024 03:55:18 +0000
-Message-ID: <288708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmtx-utils: 0.7.6 -> 0.7.6-unstable-2023-09-21
+Date: Wed, 14 Feb 2024 03:55:19 +0000
+Message-ID: <288708.patch.b77dcf46286a@nixpkgs.nixlore.dev>
+In-Reply-To: <288708@nixpkgs.nixlore.dev>
+References: <288708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288708/commits/b77dcf46286a9213e1f62700fb2b9ab1ca882d96
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes a buffer overflow detected by hardening and breaking dmtxwrite
-
-## Description of changes
-
-Upstream merges PRs but doesn't tag releases. This update includes various fixes. The previous state had a completely broken `dmtxwrite`. 
-
-Will self-merge after CI passes.
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/dmtx-utils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288708
-base-commit: 7f3ed2fc042eb57da9c60572f72579a59458acc4
+diff --git a/pkgs/tools/graphics/dmtx-utils/default.nix b/pkgs/tools/graphics/dmtx-utils/default.nix
+index f4cc746a24f3..f03f38742e19 100644
+--- a/pkgs/tools/graphics/dmtx-utils/default.nix
++++ b/pkgs/tools/graphics/dmtx-utils/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dmtx-utils";
+-  version = "0.7.6";
++  version = "0.7.6-unstable-2023-09-21";
+ 
+   src = fetchFromGitHub {
+     owner = "dmtx";
+     repo = "dmtx-utils";
+-    rev = "v${version}";
+-    sha256 = "06m3qncqdlcnmw83n95yrx2alaq6bld320ax26z4ndnla41yk0p4";
++    rev = "057faa00143c152e8e21c29a36137f771614daed";
++    hash = "sha256-uXzPAv6DappyHBNmsTg6qRUvtUUdP1IPOdDvIcevfco=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];

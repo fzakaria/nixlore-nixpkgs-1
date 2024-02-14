@@ -1,60 +1,51 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoxide: unstable-2023-11-20 -> 0.9.3
-Date: Wed, 14 Feb 2024 02:00:06 +0000
-Message-ID: <288698.patch.fa9b05bc7907@nixpkgs.nixlore.dev>
-In-Reply-To: <288698@nixpkgs.nixlore.dev>
-References: <288698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul: 1.17.2 -> 1.17.3
+Date: Wed, 14 Feb 2024 02:13:23 +0000
+Message-ID: <288699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288698/commits/fa9b05bc7907af726f4d1a3d9f168b2d45f4b872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288699
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ajeetdsouza/zoxide/compare/3022cf3686b85288e6fbecb2bd23ad113fd83f3b...v0.9.3
+Diff: https://github.com/hashicorp/consul/compare/refs/tags/v1.17.2...v1.17.3
 
-Changelog: https://github.com/ajeetdsouza/zoxide/blob/v0.9.3/CHANGELOG.md
+Changelog: https://github.com/hashicorp/consul/releases/tag/v1.17.3
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/zoxide/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 44863361a088..36b677aa20ba 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "unstable-2023-11-20";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
--    rev = "3022cf3686b85288e6fbecb2bd23ad113fd83f3b";
--    sha256 = "sha256-ut+/F7cQ5Xamb7T45a78i0mjqnNG9/73jPNaDLxzAx8=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dxdBXoV9X2oA5ig6PK/GuNLRRzO1E0zHJwVFQp7GY2g=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoSha256 = "sha256-JRWlHwPFqNC/IIKQqRQszx4HHW1XsmROA67KmnxkmWQ=";
-+  cargoHash = "sha256-fNAS2pCt3Oxz8qyn6GnJpx3Tq/EyPzbwns28tKeMqf0=";
- 
-   postInstall = ''
-     installManPage man/man*/*
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A fast cd command that learns your habits";
-     homepage = "https://github.com/ajeetdsouza/zoxide";
--    # changelog = "https://github.com/ajeetdsouza/zoxide/raw/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ajeetdsouza/zoxide/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ ysndr cole-h SuperSandro2000 ];
-     mainProgram = "zoxide";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288699
+base-commit: 009e4ff8e380b87d6c752ec5343f3ec6e2c1e626

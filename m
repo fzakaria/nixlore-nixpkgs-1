@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit: 310.2 -> 311
-Date: Wed, 14 Feb 2024 19:20:55 +0000
-Message-ID: <288853.patch.943a0a26d265@nixpkgs.nixlore.dev>
-In-Reply-To: <288853@nixpkgs.nixlore.dev>
-References: <288853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.anova-wifi: 0.11.6 -> 0.11.7
+Date: Wed, 14 Feb 2024 19:30:07 +0000
+Message-ID: <288840.c1944459938@nixpkgs.nixlore.dev>
+In-Reply-To: <288840@nixpkgs.nixlore.dev>
+References: <288840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288853/commits/943a0a26d265ecd14a2b23d420dc1ef8e16035e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288840#issuecomment-1944459938
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 288840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 4e979fa2cdad..b5cee2033ddd 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -44,13 +44,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "cockpit";
--  version = "310.2";
-+  version = "311";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VaH34UT8kXKZbRPTNvL1afeONb3n6vK0UB1UgWeNRWY=";
-+    hash = "sha256-RsOLYvwLu0eNmSZJoCi1dcB2a3JqMbus/gOyL74kCB4=";
-     fetchSubmodules = true;
-   };
- 
+  2 packages marked as broken and skipped:
+
+- python312Packages.anova-wifi
+- python312Packages.anova-wifi.dist
+
+  2 packages built:
+
+- python311Packages.anova-wifi
+- python311Packages.anova-wifi.dist

@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-spotify: unstable-2024-01-02 -> unstable-2024-02-11
-Date: Wed, 14 Feb 2024 12:11:32 +0000
-Message-ID: <288778.patch.13c42afcd20b@nixpkgs.nixlore.dev>
-In-Reply-To: <288778@nixpkgs.nixlore.dev>
-References: <288778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.catalogue: 2.0.8 -> 2.0.10
+Date: Wed, 14 Feb 2024 12:13:54 +0000
+Message-ID: <288777.c1943652818@nixpkgs.nixlore.dev>
+In-Reply-To: <288777@nixpkgs.nixlore.dev>
+References: <288777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288778/commits/13c42afcd20b96e04281eb63feeb1a6f699c9a6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288777#issuecomment-1943652818
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/spotify.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 288777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index 2e793df95efa..474088572883 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "unstable-2024-01-02";
-+  version = "unstable-2024-02-11";
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-spotify";
--    rev = "ede555c4c6e5f198659a979b85c69294d148c8f3";
--    hash = "sha256-G2SPzMAfJK3mOUJ+odmaugMoAyIAU1J6OXk25J/oXI0=";
-+    rev = "fc6ffb3bbbae9224316e2a888db08ef56608966a";
-+    hash = "sha256-V1SW8OyuBKLbUoQ4O5iiS4mq3MOXidcVKpiw125vxjQ=";
-   };
- 
-   propagatedBuildInputs = [
+  12 packages failed to build:
+
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+
+  20 packages built:
+
+- python311Packages.catalogue
+- python311Packages.catalogue.dist
+- python311Packages.confection
+- python311Packages.confection.dist
+- python311Packages.spacy-pkuseg
+- python311Packages.spacy-pkuseg.dist
+- python311Packages.srsly
+- python311Packages.srsly.dist
+- python311Packages.thinc
+- python311Packages.thinc.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist
+- python312Packages.catalogue
+- python312Packages.catalogue.dist
+- python312Packages.confection
+- python312Packages.confection.dist
+- python312Packages.spacy-pkuseg
+- python312Packages.spacy-pkuseg.dist
+- python312Packages.srsly
+- python312Packages.srsly.dist

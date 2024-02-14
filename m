@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rpds-py: 0.10.6 -> 0.17.1
-Date: Wed, 14 Feb 2024 08:07:17 +0000
-Message-ID: <286037.c1943256597@nixpkgs.nixlore.dev>
-In-Reply-To: <286037@nixpkgs.nixlore.dev>
-References: <286037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcc: 4.2.0 -> 4.4.0
+Date: Wed, 14 Feb 2024 08:27:11 +0000
+Message-ID: <285784.c1943281368@nixpkgs.nixlore.dev>
+In-Reply-To: <285784@nixpkgs.nixlore.dev>
+References: <285784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286037#issuecomment-1943256597
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285784#issuecomment-1943281368
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.rpds-py python312Packages.referencing python312Packages.jsonschema python311Packages.referencing python311Packages.jsonschema python311Packages.rpds-py
+Duplicated by https://github.com/NixOS/nixpkgs/pull/265651

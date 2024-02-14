@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.universal-pathlib: 0.1.4 -> 0.2.1
-Date: Wed, 14 Feb 2024 09:42:59 +0000
-Message-ID: <288628.c1943400224@nixpkgs.nixlore.dev>
-In-Reply-To: <288628@nixpkgs.nixlore.dev>
-References: <288628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.11] discord: 0.0.42 -> 0.0.43
+Date: Wed, 14 Feb 2024 09:52:34 +0000
+Message-ID: <288750.merged.1707904354@nixpkgs.nixlore.dev>
+In-Reply-To: <288750@nixpkgs.nixlore.dev>
+References: <288750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288628#issuecomment-1943400224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288750
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages failed to build:
-
-- browsr
-- browsr.dist
-- python311Packages.textual-universal-directorytree
-- python311Packages.textual-universal-directorytree.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-
-  4 packages built:
-
-- python311Packages.universal-pathlib
-- python311Packages.universal-pathlib.dist
-- python312Packages.universal-pathlib
-- python312Packages.universal-pathlib.dist
+Merged into release-23.11 as 371654ee5718f315531e0c5019fdc4f5c0ad3d06.

@@ -1,15 +1,15 @@
-From: "techyporcupine" <techyporcupine@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dump1090: Web UI not functional
-Date: Wed, 14 Feb 2024 18:32:59 +0000
-Message-ID: <288695.c1944382150@nixpkgs.nixlore.dev>
-In-Reply-To: <288695@nixpkgs.nixlore.dev>
-References: <288695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: 6.6.1 -> 6.6.2
+Date: Wed, 14 Feb 2024 18:34:44 +0000
+Message-ID: <288842.c1944384735@nixpkgs.nixlore.dev>
+In-Reply-To: <288842@nixpkgs.nixlore.dev>
+References: <288842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288695#issuecomment-1944382150
-X-GitHub-Login: techyporcupine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842#issuecomment-1944384735
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installed by adding `dump1090` to my Home-Manager package list. It outputs to the CLI with planes in my area and info about them.
+`qbittorrent` runs fine too.

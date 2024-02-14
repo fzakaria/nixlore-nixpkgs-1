@@ -1,25 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-23.11] envoy: 1.27.1 -> 1.27.3
-Date: Wed, 14 Feb 2024 20:45:18 +0000
-Message-ID: <288850.rc1490044030@nixpkgs.nixlore.dev>
-In-Reply-To: <288850.rc1489966515@nixpkgs.nixlore.dev>
-References: <288850@nixpkgs.nixlore.dev> <288850.rc1489966515@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 20:45:32 +0000
+Message-ID: <288850.merged.1707943532@nixpkgs.nixlore.dev>
+In-Reply-To: <288850@nixpkgs.nixlore.dev>
+References: <288850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288850#discussion_r1490044030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288850
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
-> @@ -62,6 +69,12 @@ buildBazelPackage rec {
->  
->      # use system C/C++ tools
->      ./0003-nixpkgs-use-system-C-C-toolchains.patch
-> +
-> +    # bump proxy-wasm-cpp-host until > 1.27.3/1.28.0
-> +    (fetchpatch {
-> +      url = "https://github.com/envoyproxy/envoy/pull/31451.patch";
-
-I agree, it's already merged though so I don't think it's possible for the patch to change.
+Merged into release-23.11 as a94892ad746fbdbe498553a76f898490a85900dd.

@@ -1,37 +1,15 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appflowy: 0.4.6 -> 0.4.9
-Date: Wed, 14 Feb 2024 20:29:40 +0000
-Message-ID: <288863.patch.2ce738fea7f2@nixpkgs.nixlore.dev>
-In-Reply-To: <288863@nixpkgs.nixlore.dev>
-References: <288863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: apply patch for CVE-2024-24821
+Date: Wed, 14 Feb 2024 20:31:54 +0000
+Message-ID: <288858.c1944545175@nixpkgs.nixlore.dev>
+In-Reply-To: <288858@nixpkgs.nixlore.dev>
+References: <288858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288863/commits/2ce738fea7f2e60b14967b3fcb548cd406275e53
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288858#issuecomment-1944545175
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.4.9
----
- pkgs/applications/office/appflowy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
-index 05b6171a07fc..dd0438f0b955 100644
---- a/pkgs/applications/office/appflowy/default.nix
-+++ b/pkgs/applications/office/appflowy/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "appflowy";
--  version = "0.4.6";
-+  version = "0.4.9";
- 
-   src = fetchzip {
-     url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${version}/AppFlowy-${version}-linux-x86_64.tar.gz";
--    hash = "sha256-496uXlJ/3ID8fnW/LKwk0Waca4gSQBuKIFMJ4EJGcsA=";
-+    hash = "sha256-+Olmp2z5cLDgZikY2n9LI2A9W03pYdCtUE9hdr9Tp2Q=";
-     stripRoot = false;
-   };
- 
+@ofborg build phpPackages.composer

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 3.34.2 -> 3.34.3
-Date: Wed, 14 Feb 2024 10:55:07 +0000
-Message-ID: <285031.c1943524434@nixpkgs.nixlore.dev>
-In-Reply-To: <285031@nixpkgs.nixlore.dev>
-References: <285031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.28.14 -> 3.28.15
+Date: Wed, 14 Feb 2024 10:55:08 +0000
+Message-ID: <285033.c1943524471@nixpkgs.nixlore.dev>
+In-Reply-To: <285033@nixpkgs.nixlore.dev>
+References: <285033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285031#issuecomment-1943524434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285033#issuecomment-1943524471
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

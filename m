@@ -1,15 +1,17 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dufs: 0.38.0 -> 0.39.0
-Date: Wed, 14 Feb 2024 06:30:25 +0000
-Message-ID: <280259.closed.1707892225@nixpkgs.nixlore.dev>
-In-Reply-To: <280259@nixpkgs.nixlore.dev>
-References: <280259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: add java bindings
+Date: Wed, 14 Feb 2024 10:55:06 +0000
+Message-ID: <280279.c1943524394@nixpkgs.nixlore.dev>
+In-Reply-To: <280279@nixpkgs.nixlore.dev>
+References: <280279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280259
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#issuecomment-1943524394
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/7

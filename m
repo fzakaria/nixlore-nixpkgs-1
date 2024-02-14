@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.posthog: 3.4.0 -> 3.4.1
-Date: Wed, 14 Feb 2024 09:26:52 +0000
-Message-ID: <288736.merged.1707902812@nixpkgs.nixlore.dev>
-In-Reply-To: <288736@nixpkgs.nixlore.dev>
-References: <288736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raft-canonical: 0.18.0 -> 0.18.1
+Date: Wed, 14 Feb 2024 09:36:38 +0000
+Message-ID: <288720.r1879795623@nixpkgs.nixlore.dev>
+In-Reply-To: <288720@nixpkgs.nixlore.dev>
+References: <288720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288736
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288720#pullrequestreview-1879795623
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b167b2862e29e16bd609168e0d6ddc459f2a8b1b.
+Approved.
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

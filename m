@@ -1,23 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Wed, 14 Feb 2024 09:48:34 +0000
-Message-ID: <278454.rc1489193145@nixpkgs.nixlore.dev>
-In-Reply-To: <278454.rc1486174178@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev> <278454.rc1486174178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_keybase/kbfs/keybase-gui_6.2.3_=E2=86=92_6.?= =?utf-8?q?2.4?=
+Date: Wed, 14 Feb 2024 22:27:42 +0000
+Message-ID: <278277.c1944830896@nixpkgs.nixlore.dev>
+In-Reply-To: <278277@nixpkgs.nixlore.dev>
+References: <278277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1489193145
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278277#issuecomment-1944830896
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-> @@ -28,7 +28,7 @@ let
->  
->    crfpp = stdenv.mkDerivation {
->      pname = "mealie-crfpp";
-> -    version = "master";
-> +    version = "unstable-2024-02-12";
+> Ah, it was the reverse, @kf5grd said commenting it out helped, i.e setting it to `false` (I guess that is the deafult).
 
-You accidentally reverted this.
+Is there a simple way to do so on a regular NixOS setup?

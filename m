@@ -1,42 +1,38 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] chromium: use hashes in upstream-info.nix for tarballs in update script
-Date: Wed, 14 Feb 2024 01:36:07 +0000
-Message-ID: <288696.patch.9e33ff71831d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] chromium: 121.0.6167.160 -> 121.0.6167.184
+Date: Wed, 14 Feb 2024 01:36:08 +0000
+Message-ID: <288696.patch.9bb6dc139dae@nixpkgs.nixlore.dev>
 In-Reply-To: <288696@nixpkgs.nixlore.dev>
 References: <288696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288696/commits/9e33ff71831da6106fa01de7c617d495fdfd60c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288696/commits/9bb6dc139dae38fb7043eb2c9308aa2de23ac2d7
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this patch teaches the update script to use the hash for a recompressed
-chromium source tarball from the upstream-info.nix file instead of
-recompressing a new tarball for an already hashed version.
----
- pkgs/applications/networking/browsers/chromium/update.py | 5 +++++
- 1 file changed, 5 insertions(+)
+https://chromereleases.googleblog.com/2024/02/stable-channel-update-for-desktop_13.html
 
-diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-index dc1e31e81eaf..c1d893e0cff9 100755
---- a/pkgs/applications/networking/browsers/chromium/update.py
-+++ b/pkgs/applications/networking/browsers/chromium/update.py
-@@ -243,11 +243,16 @@ with urlopen(RELEASES_URL) as resp:
- 
-         try:
-             version = release["version"]
-+            existing_releases = dict(map(lambda channel: (channel[1]['version'], channel[1]['hash']), last_channels.items()))
- 
-             if version in src_hash_cache:
-                 print(f'Already got hash {src_hash_cache[version]} for {version}, skipping FOD prefetch for {channel_name_to_attr_name(channel_name)}')
- 
-                 channel["hash"] = src_hash_cache[version]
-+            elif version in existing_releases:
-+                print(f'Already got hash {existing_releases[version]} for {version} (from upstream-info.nix), skipping FOD prefetch for {channel_name_to_attr_name(channel_name)}')
-+
-+                channel["hash"] = existing_releases[version]
-             else:
-                 channel["hash"] = prefetch_src_sri_hash(
-                     channel_name_to_attr_name(channel_name),
+This update includes 1 security fix.
+---
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 00a9e8af67e3..0e819abb4adb 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -15,9 +15,9 @@
+         version = "2023-11-28";
+       };
+     };
+-    hash = "sha256-mncN1Np/70r0oMnJ4oV7PU6Ivi5AiRar5O2G8bNdwY8=";
+-    hash_deb_amd64 = "sha256-t/5Mx3P3LaH/6GjwMFP+lVoz7xq7jqAKYxLqlWBnwIE=";
+-    version = "121.0.6167.160";
++    hash = "sha256-mLXBaW4KBieOiz2gRXfgA/KPdmUnNlpUIOqdj7CywcY=";
++    hash_deb_amd64 = "sha256-UDgO1sJ7bggFTe7C36CnHYXjG9rM+ZqFCOzNyIDpQ0Y=";
++    version = "121.0.6167.184";
+   };
+   ungoogled-chromium = {
+     deps = {

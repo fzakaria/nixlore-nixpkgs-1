@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.28.14 -> 3.28.15
-Date: Wed, 14 Feb 2024 10:55:08 +0000
-Message-ID: <285033.c1943524471@nixpkgs.nixlore.dev>
-In-Reply-To: <285033@nixpkgs.nixlore.dev>
-References: <285033@nixpkgs.nixlore.dev>
+Subject: Re: `arrow-cpp` build failure on x86_64-linux as of `fb15daf1`
+Date: Wed, 14 Feb 2024 13:06:37 +0000
+Message-ID: <284878.closed.1707915997@nixpkgs.nixlore.dev>
+In-Reply-To: <284878@nixpkgs.nixlore.dev>
+References: <284878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285033#issuecomment-1943524471
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284878
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/7
+Closed.

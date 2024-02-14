@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File set library tracking issue and feature requests
-Date: Tue, 13 Feb 2024 11:53:09 +0000
-Message-ID: <266356.c1941337272@nixpkgs.nixlore.dev>
-In-Reply-To: <266356@nixpkgs.nixlore.dev>
-References: <266356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unbound: 1.18.0 -> 1.19.0
+Date: Wed, 14 Feb 2024 16:41:43 +0000
+Message-ID: <266299.c1944204570@nixpkgs.nixlore.dev>
+In-Reply-To: <266299@nixpkgs.nixlore.dev>
+References: <266299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266356#issuecomment-1941337272
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266299#issuecomment-1944204570
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/umport-automatic-import-of-modules/39455/4
+Successfully created backport PR for `staging-23.11`:
+- #288818

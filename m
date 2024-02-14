@@ -1,35 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pandoc-cli: install man pages
-Date: Wed, 14 Feb 2024 14:29:55 +0000
-Message-ID: <288794.patch.9138508275cc@nixpkgs.nixlore.dev>
-In-Reply-To: <288794@nixpkgs.nixlore.dev>
-References: <288794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.89 -> 2.90
+Date: Wed, 14 Feb 2024 14:31:14 +0000
+Message-ID: <288666.c1943905426@nixpkgs.nixlore.dev>
+In-Reply-To: <288666@nixpkgs.nixlore.dev>
+References: <288666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288794/commits/9138508275cc7962e195282155887ff8c2f864c0
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288666#issuecomment-1943905426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index eb286419a37d..6cc22008ab8b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1889,7 +1889,11 @@ self: super: {
-       skylighting-core = self.skylighting-core_0_14;
-     };
-   in {
--    pandoc-cli = super.pandoc-cli.overrideScope pandoc-cli-overlay;
-+    pandoc-cli = overrideCabal (old: {
-+      postInstall = ''
-+        install -Dm 555 '${self.pandoc}'/share/man/man1/* -t "$out"/share/man/man1/
-+      '' + (old.postInstall or "");
-+    }) (super.pandoc-cli.overrideScope pandoc-cli-overlay);
-     pandoc_3_1_9 = doDistribute (super.pandoc_3_1_9.overrideScope pandoc-cli-overlay);
-     pandoc-lua-engine = super.pandoc-lua-engine.overrideScope pandoc-cli-overlay;
-   })
+Build tested after rebasing it on master. Builds on the four supported platforms. Static fails somewhere in nftables. The passthru tests are fine, except for the kubernetes ones, that fail elsewhere.

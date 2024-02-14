@@ -1,47 +1,22 @@
-From: "schrottkatze" <schrottkatze@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: fido2luks
-Date: Wed, 14 Feb 2024 20:42:35 +0000
-Message-ID: <288865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.10.3 -> 5.10.4
+Date: Wed, 14 Feb 2024 20:43:11 +0000
+Message-ID: <288766.c1944560197@nixpkgs.nixlore.dev>
+In-Reply-To: <288766@nixpkgs.nixlore.dev>
+References: <288766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288865
-X-GitHub-Login: schrottkatze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288766#issuecomment-1944560197
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 288766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-Enable `boot.initrd.luks.fido2Support` or run `nix shell nixpkgs#fido2luks`
+  4 packages built:
 
-### Build log
-
-[gist link](https://gist.github.com/schrottkatze/c1d61f587c6fc68688fa342186936dc4)
-
-### Notify maintainers
-
-@prusnak @mmahut
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.3-zen1, NixOS, 24.05 (Uakari), 24.05.20240205.faf912b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos, nixos-unstable-small"`
- - channels(jade): `"nixpkgs"`
- - nixpkgs: `/home/jade/.nix-defexpr/channels/nixpkgs`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288865
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist

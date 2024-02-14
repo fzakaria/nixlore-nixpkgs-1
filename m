@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xdg-utils on aarch64-apple-darwin
-Date: Wed, 14 Feb 2024 12:16:09 +0000
-Message-ID: <288468.closed.1707912969@nixpkgs.nixlore.dev>
-In-Reply-To: <288468@nixpkgs.nixlore.dev>
-References: <288468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmvs: 2.2.0 -> 2.3.0
+Date: Wed, 14 Feb 2024 12:18:20 +0000
+Message-ID: <288492.c1943659285@nixpkgs.nixlore.dev>
+In-Reply-To: <288492@nixpkgs.nixlore.dev>
+References: <288492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288468
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288492#issuecomment-1943659285
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Unfortunately there seems to be an error in the new version in the linux tests: https://github.com/cdcseacave/openMVS/issues/1107

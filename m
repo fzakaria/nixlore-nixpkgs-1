@@ -1,15 +1,17 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmvs: 2.2.0 -> 2.3.0
-Date: Wed, 14 Feb 2024 12:18:20 +0000
-Message-ID: <288492.c1943659285@nixpkgs.nixlore.dev>
-In-Reply-To: <288492@nixpkgs.nixlore.dev>
-References: <288492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft: add systemd hardening helpers
+Date: Wed, 14 Feb 2024 12:57:03 +0000
+Message-ID: <288418.c1943718786@nixpkgs.nixlore.dev>
+In-Reply-To: <288418@nixpkgs.nixlore.dev>
+References: <288418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288492#issuecomment-1943659285
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288418#issuecomment-1943718786
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately there seems to be an error in the new version in the linux tests: https://github.com/cdcseacave/openMVS/issues/1107
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/pre-rfc-systemd-hardening/39772/1

@@ -1,46 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] robo: 4.0.4 -> 4.0.6
-Date: Wed, 14 Feb 2024 20:19:42 +0000
-Message-ID: <288862.patch.d0d9d482fc7f@nixpkgs.nixlore.dev>
-In-Reply-To: <288862@nixpkgs.nixlore.dev>
-References: <288862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: init at 0.1.1
+Date: Wed, 14 Feb 2024 20:27:27 +0000
+Message-ID: <288861.c1944539329@nixpkgs.nixlore.dev>
+In-Reply-To: <288861@nixpkgs.nixlore.dev>
+References: <288861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288862/commits/d0d9d482fc7fe540d382b32395ba64f8713c2426
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288861#issuecomment-1944539329
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also fixes the build.
-
-Changes:
-https://github.com/consolidation/robo/compare/4.0.4...4.0.6
----
- pkgs/by-name/ro/robo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ro/robo/package.nix b/pkgs/by-name/ro/robo/package.nix
-index 3caf4f7ee5b4..7310488376dd 100644
---- a/pkgs/by-name/ro/robo/package.nix
-+++ b/pkgs/by-name/ro/robo/package.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "robo";
--  version = "4.0.4";
-+  version = "4.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "consolidation";
-     repo = "robo";
-     rev = finalAttrs.version;
--    hash = "sha256-4sQc3ec34F5eBy9hquTqmzUgvFCTlml3LJdP39gPim4=";
-+    hash = "sha256-rpCs24Q15XM4BdW1+IfysFR/8/ZU4o5b4MyJL48uDaU=";
-   };
- 
--  vendorHash = "sha256-QX7AFtW6Vm9P0ABOuTs1U++nvWBzpvtxhTbK40zDYqc=";
-+  vendorHash = "sha256-Ul8XjH0Nav37UVpNQslOkF2bkiyqUAEZiIbcSW2tGkQ=";
- 
-   meta = {
-     changelog = "https://github.com/consolidation/robo/blob/${finalAttrs.version}/CHANGELOG.md";
+Currently has some issues, working on fixing it

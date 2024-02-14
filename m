@@ -1,15 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python311Packages.qcodes specifies version 0.0 in METADATA
-Date: Wed, 14 Feb 2024 00:19:48 +0000
-Message-ID: <288158.closed.1707869988@nixpkgs.nixlore.dev>
-In-Reply-To: <288158@nixpkgs.nixlore.dev>
-References: <288158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiowebostv: 0.3.3 -> 0.4.0
+Date: Wed, 14 Feb 2024 00:28:57 +0000
+Message-ID: <288555.rc1488751487@nixpkgs.nixlore.dev>
+In-Reply-To: <288555.patch.703691abb247@nixpkgs.nixlore.dev>
+References: <288555@nixpkgs.nixlore.dev> <288555.patch.703691abb247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288158
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288555#discussion_r1488751487
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
+> @@ -7,7 +7,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "aiowebostv";
+> -  version = "0.3.3";
+> +  version = "0.4.0";
+>    format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```

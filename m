@@ -1,31 +1,17 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "WesleyAC" <WesleyAC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.25.3 -> 1.25.4
-Date: Wed, 14 Feb 2024 18:03:44 +0000
-Message-ID: <288837.patch.b4c120b65fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <288837@nixpkgs.nixlore.dev>
-References: <288837@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `playwright-driver`: package Firefox and Webkit
+Date: Wed, 14 Feb 2024 18:05:14 +0000
+Message-ID: <288826.c1944339099@nixpkgs.nixlore.dev>
+In-Reply-To: <288826@nixpkgs.nixlore.dev>
+References: <288826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288837/commits/b4c120b65fd9f54f2c2d00412f0d754a46a186e1
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288826#issuecomment-1944339099
+X-GitHub-Login: WesleyAC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, that makes sense. I recall using https://github.com/ludiosarchive/nixos-playwright in the past, so that approach may be applicable.
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 39877f115d8c..ddb9c14740bb 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.25.3";
--  hash = "sha256-ZMW5dcooeTnoKDA/qFfSLxQrJR8XgI3+QXM1EtnN7YY=";
-+  version = "1.25.4";
-+  hash = "sha256-dgcpkBrLqlF5luaB7m6iWQMpheN8J2i+74DfOod97tk=";
- }
+Do you know if Webkit also requires patches?

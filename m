@@ -1,52 +1,62 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.19.0_=E2=86=92_2.20.0?=
-Date: Wed, 14 Feb 2024 20:09:29 +0000
-Message-ID: <288859@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.19.0_=E2=86=92_2.20.0?=
+Date: Wed, 14 Feb 2024 20:09:30 +0000
+Message-ID: <288859.patch.dc25d29e5f29@nixpkgs.nixlore.dev>
+In-Reply-To: <288859@nixpkgs.nixlore.dev>
+References: <288859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288859/commits/dc25d29e5f29e8b9cc17cdb5aa54ab119a1e3731
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade the Mozilla VPN client from 2.19.0 to 2.20.0.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.20.0
-https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.19.0...v2.20.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288859
-base-commit: f7e8132daca31b1e3859ac0fb49741754375ac3d
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index 1812dc690e18..194ac57d2cbf 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -26,13 +26,13 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.19.0";
++  version = "2.20.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-aXfxUtGm+vq8U3jYTxYhOP7UXL6ukCJgmGQO2Wsqobo=";
++    hash = "sha256-pPc7++m21DO349VJsaJZRk3xY+qqzgv6Jj5cwYQI3NI=";
+   };
+   patches = [ ];
+ 
+@@ -46,19 +46,19 @@ let
+     inherit src patches;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-23GTXsbjL8qfGA5NdPlrbdaA8rg8vOZsZCXvevi7Chc=";
++    hash = "sha256-wXr9+eyHBQcwEHy/DLixLZ/0DnFHhtiqrbl5q/7qx0U=";
+   };
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-TB172hVIilDTl+y0shNp55if+FhrXjWSaGNF7K6GSH8=";
++    hash = "sha256-7Gz4T5wF/xpbNJZqudEaEs67q1Y6NMUuXe6u34FWqIA=";
+   };
+   qtgleanDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}-qtglean";
+     preBuild = "cd qtglean";
+-    hash = "sha256-tfQ2ogSDDXNPeygBy+el+71iwcafSfY78hvYPHurKPE=";
++    hash = "sha256-CTubwS4O3az8AHGa5YQgvjXQfh1j9w6jFmiX37aYjOw=";
+   };
+ 
+ in

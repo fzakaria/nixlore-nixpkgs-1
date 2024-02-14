@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {ungoogled-,}chromium: 121.0.6167.160 -> 121.0.6167.184
-Date: Wed, 14 Feb 2024 22:27:58 +0000
-Message-ID: <288696.merged.1707949678@nixpkgs.nixlore.dev>
-In-Reply-To: <288696@nixpkgs.nixlore.dev>
-References: <288696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] phpPackages.composer: apply patch for CVE-2024-24821
+Date: Wed, 14 Feb 2024 22:28:23 +0000
+Message-ID: <288868.merged.1707949703@nixpkgs.nixlore.dev>
+In-Reply-To: <288868@nixpkgs.nixlore.dev>
+References: <288868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288696
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288868
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 087f43a1fa052b17efd441001c4581813c34bc19.
+Merged into release-23.11 as 058336b2b3a1cfef76fa84487aca3f4def26cf2d.

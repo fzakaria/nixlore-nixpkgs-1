@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.neoteroi-mkdocs: init at 1.0.4
-Date: Tue, 13 Feb 2024 20:27:42 +0000
-Message-ID: <285561.rc1488534988@nixpkgs.nixlore.dev>
-In-Reply-To: <285561.patch.7782d26fb9aa@nixpkgs.nixlore.dev>
-References: <285561@nixpkgs.nixlore.dev> <285561.patch.7782d26fb9aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pydeck: fix build
+Date: Wed, 14 Feb 2024 00:25:28 +0000
+Message-ID: <285953.c1942898793@nixpkgs.nixlore.dev>
+In-Reply-To: <285953@nixpkgs.nixlore.dev>
+References: <285953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561#discussion_r1488534988
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285953#issuecomment-1942898793
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/essentials-openapi/default.nix b/pkgs/development/python-modules/essentials-openapi/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  flask,
-> +  hatchling,
-> +  httpx,
-> +  jinja2,
-> +  markupsafe,
-> +  pydantic,
-> +  pytestCheckHook,
-> +  pythonImportsCheckHook,
-
-```suggestion
-```
+@ofborg build python311Packages.pydeck

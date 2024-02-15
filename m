@@ -1,19 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/k3s: add etcd backend
-Date: Thu, 15 Feb 2024 08:59:27 +0000
-Message-ID: <288790.r1882154081@nixpkgs.nixlore.dev>
-In-Reply-To: <288790@nixpkgs.nixlore.dev>
-References: <288790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.10.3 -> 5.10.4
+Date: Thu, 15 Feb 2024 09:07:33 +0000
+Message-ID: <288766.rc1490669593@nixpkgs.nixlore.dev>
+In-Reply-To: <288766.rc1489799336@nixpkgs.nixlore.dev>
+References: <288766@nixpkgs.nixlore.dev> <288766.rc1489799336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#pullrequestreview-1882154081
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288766#discussion_r1490669593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
 
-Very good!
-
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Hmmm weird, as `nixpkgs-review` does not report any error...

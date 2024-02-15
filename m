@@ -1,15 +1,15 @@
-From: "bburdette" <bburdette@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel regression: keyboard issue with 6.6.13 and higher
-Date: Thu, 15 Feb 2024 19:57:19 +0000
-Message-ID: <286044.c1947179896@nixpkgs.nixlore.dev>
-In-Reply-To: <286044@nixpkgs.nixlore.dev>
-References: <286044@nixpkgs.nixlore.dev>
+Subject: Re: Upstream change (or not) discussion: curl-impersonate
+Date: Thu, 15 Feb 2024 20:28:12 +0000
+Message-ID: <285618.c1947281963@nixpkgs.nixlore.dev>
+In-Reply-To: <285618@nixpkgs.nixlore.dev>
+References: <285618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286044#issuecomment-1947179896
-X-GitHub-Login: bburdette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285618#issuecomment-1947281963
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone thinks to post back here when this fix makes its way to the nixos channels that'd be great.
+Oh, that's nice. We'll see what happens with curl 8.5.0+…

@@ -1,31 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
-Date: Thu, 15 Feb 2024 13:58:32 +0000
-Message-ID: <289044.rc1491051099@nixpkgs.nixlore.dev>
-In-Reply-To: <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
-References: <289044@nixpkgs.nixlore.dev> <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedtest-rs: fix darwin build
+Date: Thu, 15 Feb 2024 13:58:41 +0000
+Message-ID: <288804.r1882841988@nixpkgs.nixlore.dev>
+In-Reply-To: <288804@nixpkgs.nixlore.dev>
+References: <288804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#discussion_r1491051099
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288804#pullrequestreview-1882841988
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-idzip/default.nix b/pkgs/development/python-modules/python-idzip/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +, fetchFromGitHub
-> +
-> +, setuptools
-> +
-> +, pytestCheckHook
-> +, pytest-cov
-> +}:
-> +buildPythonPackage rec {
+Approved.
 
-```suggestion
-}:
+Builds for me on aarch64 and x86_64 darwin.
 
-buildPythonPackage rec {
-```
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

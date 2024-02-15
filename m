@@ -1,32 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml: 1.2024.1 -> 1.2024.2
-Date: Thu, 15 Feb 2024 21:46:36 +0000
-Message-ID: <288919.c1947391482@nixpkgs.nixlore.dev>
-In-Reply-To: <288919@nixpkgs.nixlore.dev>
-References: <288919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grip: apply upstream patch to fix build failure
+Date: Thu, 15 Feb 2024 21:47:14 +0000
+Message-ID: <288869.r1883943849@nixpkgs.nixlore.dev>
+In-Reply-To: <288869@nixpkgs.nixlore.dev>
+References: <288869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288919#issuecomment-1947391482
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288869#pullrequestreview-1883943849
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.sphinxcontrib-plantuml
-- python312Packages.sphinxcontrib-plantuml.dist
-
-  9 packages built:
-
-- plantuml
-- plantuml-c4
-- python311Packages.plantuml-markdown
-- python311Packages.plantuml-markdown.dist
-- python311Packages.sphinxcontrib-plantuml
-- python311Packages.sphinxcontrib-plantuml.dist
-- python312Packages.plantuml-markdown
-- python312Packages.plantuml-markdown.dist
-- vscode-extensions.jebbs.plantuml
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

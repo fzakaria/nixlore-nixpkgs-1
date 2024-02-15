@@ -1,46 +1,56 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sitespeed-io: add `passthru.updateScript`
-Date: Thu, 15 Feb 2024 01:02:32 +0000
-Message-ID: <288928.patch.82f3ee85d50d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sitespeed-io: 27.3.1 -> 33.0.0
+Date: Thu, 15 Feb 2024 01:02:33 +0000
+Message-ID: <288928.patch.f36635be5f18@nixpkgs.nixlore.dev>
 In-Reply-To: <288928@nixpkgs.nixlore.dev>
 References: <288928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288928/commits/82f3ee85d50d7ec778fdb1b62e1bf741e2309fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288928/commits/f36635be5f1890b7407b189d3515642fc42d9a68
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package lacks maintainance.
-Likely due to the past build failures.
+warning: there a many releases between 27.3.1 and 33.0.0 I won't
+individually link to here. The changelog further down below, however,
+lists all of them.
 
-Let's try adding a confirmed working updateScript based on nix-update,
-so potential automations are able to pick this up easier.
+https://github.com/sitespeedio/sitespeed.io/releases/tag/v33.0.0i
+
+changelog: https://github.com/sitespeedio/sitespeed.io/blob/v33.0.0/CHANGELOG.md
+
+diff: https://github.com/sitespeedio/sitespeed.io/compare/v27.3.1...v33.0.0
 ---
- pkgs/tools/networking/sitespeed-io/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/networking/sitespeed-io/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/networking/sitespeed-io/default.nix b/pkgs/tools/networking/sitespeed-io/default.nix
-index 5d9cd8112608..70553fac2a14 100644
+index 70553fac2a14..846e386ced3b 100644
 --- a/pkgs/tools/networking/sitespeed-io/default.nix
 +++ b/pkgs/tools/networking/sitespeed-io/default.nix
-@@ -9,6 +9,7 @@
- , procps
- , python3
- , xorg
-+, nix-update-script
+@@ -24,13 +24,13 @@
+ assert (!withFirefox && !withChromium) -> throw "Either `withFirefox` or `withChromium` must be enabled.";
+ buildNpmPackage rec {
+   pname = "sitespeed-io";
+-  version = "27.3.1";
++  version = "33.0.0";
  
- # chromedriver is more efficient than geckodriver, but is available on less platforms.
+   src = fetchFromGitHub {
+     owner = "sitespeedio";
+     repo = "sitespeed.io";
+     rev = "v${version}";
+-    hash = "sha256-Z4U4ZIw5Du/VSHIsGKdgu7wRv/6XVh/nMFDs8aYwkOQ=";
++    hash = "sha256-UmviwcxL67fn8B4ruJH9yKdcYVqmxqKSImQszKhDHZ0=";
+   };
  
-@@ -81,6 +82,10 @@ buildNpmPackage rec {
-         ${lib.optionalString (withFirefox && !withChromium) "--add-flags '-b firefox'"}
-     '';
+   nodejs = nodejs_18;
+@@ -46,7 +46,7 @@ buildNpmPackage rec {
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = with lib; {
-     description = "An open source tool that helps you monitor, analyze and optimize your website speed and performance";
-     homepage = "https://sitespeed.io";
+   dontNpmBuild = true;
+   npmInstallFlags = [ "--omit=dev" ];
+-  npmDepsHash = "sha256-RfZlXE8hnAJKiiWdOGFsAFGcxwgnLNvLrXeIinABFb0=";
++  npmDepsHash = "sha256-FggwOnuQ+azgdLxfc6EUAsbl0+il6/2+p1t7MCrTNgE=";
+ 
+   postInstall = ''
+     mv $out/bin/sitespeed{.,-}io

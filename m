@@ -1,27 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] links2: fix darwin build
-Date: Thu, 15 Feb 2024 20:21:41 +0000
-Message-ID: <288767.rc1491618997@nixpkgs.nixlore.dev>
-In-Reply-To: <288767.rc1491451666@nixpkgs.nixlore.dev>
-References: <288767@nixpkgs.nixlore.dev> <288767.rc1491451666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mingw support xvidcore staging
+Date: Thu, 15 Feb 2024 20:27:07 +0000
+Message-ID: <288877.r1883809016@nixpkgs.nixlore.dev>
+In-Reply-To: <288877@nixpkgs.nixlore.dev>
+References: <288877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288767#discussion_r1491618997
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288877#pullrequestreview-1883809016
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
-> @@ -1,23 +1,23 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
->    version = "2.29";
->    pname = "links2";
->  
->    src = fetchurl {
-> -    url = "${meta.homepage}/download/links-${version}.tar.bz2";
-> -    sha256 = "sha256-IqqWwLOOGm+PftnXpBZ6R/w3JGCXdZ72BZ7Pj56teZg=";
-> +    url = "${finalAttrs.meta.homepage}/download/links-${finalAttrs.version}.tar.bz2";
+Approved.
 
-Sure thing, @kirillrdy, here's the PR: #289130
+Reviewed-by: wegank <wegank@users.noreply.github.com>

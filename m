@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] cirrus-cli: 0.110.3 -> 0.110.4
-Date: Thu, 15 Feb 2024 15:13:06 +0000
-Message-ID: <289073.patch.b932bfb839e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] cotp: 1.3.0 -> 1.4.1
+Date: Thu, 15 Feb 2024 15:13:07 +0000
+Message-ID: <289073.patch.936f08a09a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <289073@nixpkgs.nixlore.dev>
 References: <289073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/b932bfb839e2042d7e810681b2e37261b75f8882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/936f08a09a1fdf4578801ca0ad429e213bcbf262
 X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/cirrus-cli/default.nix     | 6 +++---
+ pkgs/applications/misc/cotp/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index 2890e157d0ed..83346ba9882a 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/applications/misc/cotp/default.nix b/pkgs/applications/misc/cotp/default.nix
+index 054823b86f2a..dddbc43c2884 100644
+--- a/pkgs/applications/misc/cotp/default.nix
++++ b/pkgs/applications/misc/cotp/default.nix
+@@ -8,16 +8,16 @@
  
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.110.3";
-+  version = "0.110.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "cotp";
+-  version = "1.3.0";
++  version = "1.4.1";
  
    src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
+     owner = "replydev";
+     repo = "cotp";
      rev = "v${version}";
--    sha256 = "sha256-+OzBWooLpI4WnyBPRlwLGZVFrckXGeoDJilsEE00slk=";
-+    sha256 = "sha256-+RPXzOaOR+LQWS/p19fZKFW3zhzvhhfusB6K5q4Am8Y=";
+-    hash = "sha256-IGk7akmHGQXLHfCCq6GXOIUnh63/sE2Ds+8H91uMKnw=";
++    hash = "sha256-NGasyAhODvV/tYifhlkfZ3cEIBDD/3PaASCDbBK3JsI=";
    };
  
--  vendorHash = "sha256-xJnBMSfYwx6uHuMjyR9IWGHwt3fNajDr6DW8o+J+lj8=";
-+  vendorHash = "sha256-j7C2pKjTX9EVMRV+D8fNQB2RE3YJ7l/vdwrfjo2TQIM=";
+-  cargoHash = "sha256-2SD62zlWck+DPFs8bQipd8G09134L6LotrzfAiM1Pc8=";
++  cargoHash = "sha256-5olA78kYjeqFMy8ObRkcPOnYjqaTZqVCefmNkTi3VYs=";
  
-   ldflags = [
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${version}"
+   buildInputs = lib.optionals stdenv.isLinux [ libxcb ]
+     ++ lib.optionals stdenv.isDarwin [ AppKit ];

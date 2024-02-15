@@ -1,15 +1,27 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elinks: 0.16.1.1 -> 0.17.0
-Date: Thu, 15 Feb 2024 19:43:13 +0000
-Message-ID: <288759.c1947128850@nixpkgs.nixlore.dev>
-In-Reply-To: <288759@nixpkgs.nixlore.dev>
-References: <288759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] links2: fix darwin build
+Date: Thu, 15 Feb 2024 19:45:13 +0000
+Message-ID: <288767.rc1491554621@nixpkgs.nixlore.dev>
+In-Reply-To: <288767.rc1491451666@nixpkgs.nixlore.dev>
+References: <288767@nixpkgs.nixlore.dev> <288767.rc1491451666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288759#issuecomment-1947128850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288767#discussion_r1491554621
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging, @SuperSandro2000, much appreciated 🙂
+> diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
+> @@ -1,23 +1,23 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+>    version = "2.29";
+>    pname = "links2";
+>  
+>    src = fetchurl {
+> -    url = "${meta.homepage}/download/links-${version}.tar.bz2";
+> -    sha256 = "sha256-IqqWwLOOGm+PftnXpBZ6R/w3JGCXdZ72BZ7Pj56teZg=";
+> +    url = "${finalAttrs.meta.homepage}/download/links-${finalAttrs.version}.tar.bz2";
+
+That makes sense, @SuperSandro, is this important enough to you, that you'd accept a PR for it or it is something that should rather be addressed with the next update to the package?

@@ -1,196 +1,28 @@
-From: "RudiOnTheAir" <47517341+RudiOnTheAir@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stereotool: init at 10.21
-Date: Thu, 15 Feb 2024 08:43:17 +0000
-Message-ID: <288992.patch.29a5680fda42@nixpkgs.nixlore.dev>
-In-Reply-To: <288992@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-applibrary: unstable-2024-01-03 -> 0-unstable-2024-02-09
+Date: Thu, 15 Feb 2024 08:45:32 +0000
+Message-ID: <288987.rc1490641191@nixpkgs.nixlore.dev>
+In-Reply-To: <288987.rc1490617970@nixpkgs.nixlore.dev>
+References: <288987@nixpkgs.nixlore.dev> <288987.rc1490617970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992/commits/29a5680fda42c0fbd5757cd7ba3e0c941f3a46bf
-X-GitHub-Login: RudiOnTheAir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288987#discussion_r1490641191
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stereotool/package.nix | 171 +++++++++++++++++++++++++
- 1 file changed, 171 insertions(+)
- create mode 100644 pkgs/by-name/st/stereotool/package.nix
+> diff --git a/pkgs/by-name/co/cosmic-applibrary/package.nix b/pkgs/by-name/co/cosmic-applibrary/package.nix
+> @@ -1,43 +1,52 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "pop-os";
+>      repo = pname;
+> -    rev = "889cb6078c05cdf3eb94f19f64db552fa2be32dc";
+> -    hash = "sha256-qLAFSHA7YdOWr7ZmLCkQ+aGWb2schANfgdD2BxsrvaE=";
+> +    rev = "e214e9867876c96b24568d8a45aaca2936269d9b";
+> +    sha256 = "sha256-fZxDRktiHHmj7X3e5VyJJMO081auOpSMSsBnJdhhtR8=";
 
-diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-new file mode 100644
-index 000000000000..f1c4ea0d8e52
---- /dev/null
-+++ b/pkgs/by-name/st/stereotool/package.nix
-@@ -0,0 +1,171 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, libX11
-+, libXpm
-+, alsa-lib
-+, bzip2
-+, zlib
-+, libsForQt5
-+, libgcc
-+, makeWrapper
-+, copyDesktopItems
-+, makeDesktopItem
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "stereotool";
-+  version = "10.21";
-+
-+  srcs =
-+    let
-+      versionNoPoint = lib.replaceStrings [ "." ] [ "" ] version;
-+    in
-+    [
-+      (fetchurl {
-+        name = "stereo-tool-icon.png";
-+        url = "https://download.thimeo.com/stereo_tool_icon_${versionNoPoint}.png";
-+        hash = "sha256-dcivH6Cc7pdQ99m80vS4E5mp/SHtTlNu1EHc+0ALIGM=";
-+      })
-+    ] ++ (
-+      {
-+        # Alsa version for 64bits.
-+        x86_64-linux = [
-+          (fetchurl {
-+            name = "alsa";
-+            url = "https://download.thimeo.com/stereo_tool_gui_64_${versionNoPoint}";
-+            hash = "sha256-ByRguhZ29ertQM3q+TPUUT1BMnAJGbwNe8WbNxLhcmk=";
-+          })
-+          # Jack version for 64bits.
-+          (fetchurl {
-+            name = "jack";
-+            url = "https://download.thimeo.com/stereo_tool_gui_jack_64_${versionNoPoint}";
-+            hash = "sha256-ByRguhZ29ertQM3q+TPUUT1BMnAJGbwNe8WbNxLhcmk=";
-+          })
-+          # Cmd version for 64bits
-+          (fetchurl {
-+            name = "cmd";
-+            url = "https://download.thimeo.com/stereo_tool_cmd_64_${versionNoPoint}";
-+            hash = "sha256-PGheJfOQJzI1gs05qW9vcAMoVnCPIHR2qS0GIg5V6vw=";
-+          })
-+        ];
-+        # Sources if the system is aarch64-linux
-+        aarch64-linux = [
-+          (fetchurl {
-+            name = "alsa";
-+            url = "https://download.thimeo.com/stereo_tool_gui_pi2_64_${versionNoPoint}";
-+            hash = "sha256-iwoc6c+ox+2DSqmiz8mpDotDjqki7iL0jgqc7Z1htNI=";
-+          })
-+          (fetchurl {
-+            name = "jack";
-+            url = "https://download.thimeo.com/stereo_tool_gui_jack_pi2_64_${versionNoPoint}";
-+            hash = "sha256-iwoc6c+ox+2DSqmiz8mpDotDjqki7iL0jgqc7Z1htNI==";
-+          })
-+          (fetchurl {
-+            name = "cmd";
-+            url = "https://download.thimeo.com/stereo_tool_pi2_64_${versionNoPoint}";
-+            hash = "sha256-bIFnQkJB9XoEKo7IG+MSMvx/ia1C8i97Cw7EX4EDizk=";
-+          })
-+        ];
-+        # Sources if the system is aarch32-linux
-+        aarch32-linux = [
-+          (fetchurl {
-+            name = "alsa";
-+            url = "https://download.thimeo.com/stereo_tool_gui_pi2_${versionNoPoint}";
-+            hash = "sha256-922yqmis5acvASU2rEi5YzFLAUuDO7BiEiW49RKfcoU=";
-+          })
-+          (fetchurl {
-+            name = "jack";
-+            url = "https://download.thimeo.com/stereo_tool_gui_jack_pi2_${versionNoPoint}";
-+            hash = "sha256-922yqmis5acvASU2rEi5YzFLAUuDO7BiEiW49RKfcoU=";
-+          })
-+          (fetchurl {
-+            name = "cmd";
-+            url = "https://download.thimeo.com/stereo_tool_pi2_${versionNoPoint}";
-+            hash = "sha256-xKM5Mg6gEAvbp63rd81ssnx2Bj1hUylCo36mQBYwIvg=";
-+          })
-+        ];
-+        # Sources if the system is 32bits i686
-+        i686-linux = [
-+          (fetchurl {
-+            # The name is the name of this source in the build directory
-+            name = "alsa";
-+            url = "https://download.thimeo.com/stereo_tool_gui_${versionNoPoint}";
-+            hash = "sha256-iEPqJvmXKXD4AVbM+1QZeUOwpMjMT7ROYNQpmhRVZyw=";
-+          })
-+          (fetchurl {
-+            name = "jack";
-+            url = "https://download.thimeo.com/stereo_tool_gui_jack_${versionNoPoint}";
-+            hash = "sha256-iEPqJvmXKXD4AVbM+1QZeUOwpMjMT7ROYNQpmhRVZyw=";
-+          })
-+          (fetchurl {
-+            name = "cmd";
-+            url = "https://download.thimeo.com/stereo_tool_cmd_${versionNoPoint}";
-+            hash = "sha256-sk13wj7XvuwTDWWW6tMYHdTV9XjPeHe6hHv2JPBxBLA=";
-+          })
-+        ];
-+      }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}"));
-+
-+  unpackPhase = ''
-+    for srcFile in $srcs; do
-+      cp $srcFile $(stripHash $srcFile)
-+    done
-+  '';
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "stereotool-alsa";
-+      desktopName = "Stereotool-Alsa";
-+      exec = "stereo_tool_gui";
-+      icon = "stereo-tool-icon";
-+      comment = "Broadcast Audio Processing";
-+      categories = [ "AudioVideo" "Audio" "AudioVideoEditing" ];
-+    })
-+    (makeDesktopItem {
-+      name = "stereotool-jack";
-+      desktopName = "Stereotool-Jack";
-+      exec = "stereo_tool_gui_jack";
-+      icon = "stereo-tool-icon";
-+      comment = "Broadcast Audio Processing";
-+      categories = [ "AudioVideo" "Audio" "AudioVideoEditing" ];
-+    })
-+  ];
-+
-+  buildInputs = [
-+    libX11
-+    alsa-lib
-+    bzip2
-+    zlib
-+    libXpm
-+    libgcc
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 alsa $out/bin/stereo_tool_gui
-+    wrapProgram $out/bin/stereo_tool_gui --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-+    install -Dm755 jack $out/bin/stereo_tool_gui_jack
-+    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-+    install -Dm755 cmd $out/bin/stereo_tool_cmd
-+    mkdir -p $out/share/icons/hicolor/48x48/apps
-+    cp stereo-tool-icon.png $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.thimeo.com/stereo-tool/";
-+    description = "Stereo Tool is a software-based audio processor which offers outstanding audio quality and comes with many unique features.";
-+    license = licenses.unfree;
-+    mainProgram = "stereo_tool_gui";
-+    platforms = [ "aarch64-linux" "aarch32-linux" "x86_64-linux" "i686-linux" ];
-+    maintainers = with maintainers; [ RudiOnTheAir ];
-+  };
-+
-+}
+Good point, I'll try switching it back to hash.
+No, I actually got an error with hash itself earlier, but it seems to work now?

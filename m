@@ -1,38 +1,15 @@
-From: "yellowhat" <yellowhat46@gmail.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.28.4 -> 1.28.7
-Date: Thu, 15 Feb 2024 20:45:56 +0000
-Message-ID: <289132.patch.21e8590115dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.28.4 -> 1.28.7
+Date: Thu, 15 Feb 2024 20:47:43 +0000
+Message-ID: <289132.c1947316242@nixpkgs.nixlore.dev>
 In-Reply-To: <289132@nixpkgs.nixlore.dev>
 References: <289132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289132/commits/21e8590115dc1d4c13dd35326e3d2f7c35a03e67
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289132#issuecomment-1947316242
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index f67d650e77a5..2f6654671a76 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -20,13 +20,13 @@
- 
- buildGoModule rec {
-   pname = "kubernetes";
--  version = "1.28.4";
-+  version = "1.28.7";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    hash = "sha256-aaGcAIyy0hFJGFfOq5FaF0qAlygXcs2WcwgvMe5dkbo=";
-+    hash = "sha256-Qhx5nB4S5a8NlRhxQrD1U4oOCMLxJ9XUk2XemwAwe5k=";
-   };
- 
-   vendorHash = null;
+Target branch must be "release-23.11".

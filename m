@@ -1,31 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.types-aiobotocore-macie: 2.6.0 -> 2.7.0
-Date: Thu, 15 Feb 2024 17:30:59 +0000
-Message-ID: <289106.patch.44e65a4aa1e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.types-aiobotocore: refactor
+Date: Thu, 15 Feb 2024 17:31:00 +0000
+Message-ID: <289106.patch.11abdddc81f5@nixpkgs.nixlore.dev>
 In-Reply-To: <289106@nixpkgs.nixlore.dev>
 References: <289106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289106/commits/44e65a4aa1e1d13ff8e67afc40fe294a9369a62c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289106/commits/11abdddc81f5e8c37ea0d82d3a3f2ea97b93a5f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-aiobotocore-packages/default.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../types-aiobotocore-packages/default.nix          | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-index be51829af3a3..c80a349f6e7c 100644
+index c80a349f6e7c..47f06b4741fe 100644
 --- a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
 +++ b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-@@ -448,7 +448,7 @@ rec {
+@@ -1,10 +1,11 @@
+ { lib
+-, buildPythonPackage
+-, pythonOlder
+ , aiobotocore
+ , botocore
+-, typing-extensions
++, buildPythonPackage
+ , fetchPypi
++, pythonOlder
++, setuptools
++, typing-extensions
+ }:
+ let
+   toUnderscore = str: builtins.replaceStrings [ "-" ] [ "_" ] str;
+@@ -13,7 +14,7 @@ let
+     buildPythonPackage rec {
+       pname = "types-aiobotocore-${serviceName}";
+       inherit version;
+-      format = "setuptools";
++      pyproject = true;
  
-   types-aiobotocore-machinelearning = buildTypesAiobotocorePackage "machinelearning" "2.11.2" "sha256-CKCC7W5h6qKv3Zya/e+WcVoWdOtCqoWKRlJFHSTdxaI=";
+       disabled = pythonOlder "3.7";
  
--  types-aiobotocore-macie = buildTypesAiobotocorePackage "macie" "2.6.0" "sha256-gbl7jEgjk4twoxGM+WRg4MZ/nkGg7btiPOsPptR7yfw=";
-+  types-aiobotocore-macie = buildTypesAiobotocorePackage "macie" "2.7.0" "sha256-hJJtGsK2b56nKX1ZhiarC+ffyjHYWRiC8II4oyDZWWw=";
+@@ -21,6 +22,10 @@ let
+         inherit pname version hash;
+       };
  
-   types-aiobotocore-macie2 = buildTypesAiobotocorePackage "macie2" "2.11.2" "sha256-zg/QhW+4Chugyg6rG5HtrE1GAhbWUaveJpaJFemoN94=";
- 
++      nativeBuildInputs = [
++        setuptools
++      ];
++
+       propagatedBuildInputs = [
+         aiobotocore
+         botocore

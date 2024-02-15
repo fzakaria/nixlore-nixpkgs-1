@@ -1,42 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuznetsss" <kuznetsss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.qcodes-contrib-drivers: 0.18.0 -> 0.21.0
-Date: Thu, 15 Feb 2024 18:21:10 +0000
-Message-ID: <289112.patch.48db807d6995@nixpkgs.nixlore.dev>
-In-Reply-To: <289112@nixpkgs.nixlore.dev>
-References: <289112@nixpkgs.nixlore.dev>
+Subject: python312Full is broken on macOS
+Date: Thu, 15 Feb 2024 18:21:50 +0000
+Message-ID: <289113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289112/commits/48db807d69952f9410dcc555ece6fdd438191a98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289113
+X-GitHub-Login: kuznetsss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qcodes-contrib-drivers/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Can't install or run a shell with `python312Full` package on macOS. Same with `python311Full` and `python310Full`.
 
-diff --git a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-index e26745e77566..c50def28bc11 100644
---- a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-+++ b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "qcodes-contrib-drivers";
--  version = "0.18.0";
-+  version = "0.21.0";
- 
-   disabled = pythonOlder "3.8";
-   format = "pyproject";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "QCoDeS";
-     repo = "Qcodes_contrib_drivers";
--    rev = "v${version}";
--    sha256 = "sha256-hg3jSiuOkiuOInnUzzlKtBeoP5zkCDBQ3xP6KCwq+lU=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-7WkG6Bq4J4PU4eWX52RaupQ8cNzE+sJ7s3PoXFRxG2w=";
-   };
- 
-   nativeBuildInputs = [ setuptools versioningit ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. On macOS run `nix shell nixpkgs#python312Full`
+2. Got an error 
+```
+error:
+       … while calling a functor (an attribute set with a '__functor' attribute)
+
+         at /nix/store/703ww0gf0h85460pd58h0mc1g33swz4y-source/pkgs/top-level/all-packages.nix:17776:19:
+
+        17775|   };
+        17776|   python312Full = python312.override {
+             |                   ^
+        17777|     self = python312Full;
+
+       … while calling a functor (an attribute set with a '__functor' attribute)
+
+         at /nix/store/703ww0gf0h85460pd58h0mc1g33swz4y-source/lib/customisation.nix:104:43:
+
+          103|       # Re-call the function but with different arguments
+          104|       overrideArgs = mirrorArgs (newArgs: makeOverridable f (overrideWith newArgs));
+             |                                           ^
+          105|       # Change the result of the function call by applying g to it
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: Bluez support is only available on Linux.
+  ```
+
+### Expected behavior
+No error and a shell with python 3.12.
+
+### Screenshots
+
+
+### Additional context
+
+
+### Notify maintainers
+
+@FRidh
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.3.0, macOS 14.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289113

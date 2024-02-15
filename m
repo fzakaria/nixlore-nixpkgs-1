@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cxxopts: 3.1.1 -> 3.2.0
-Date: Thu, 15 Feb 2024 12:38:43 +0000
-Message-ID: <289031.patch.b386fe7ca83d@nixpkgs.nixlore.dev>
-In-Reply-To: <289031@nixpkgs.nixlore.dev>
-References: <289031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] lxd-container-image: set mode of configuration.nix
+Date: Thu, 15 Feb 2024 12:48:35 +0000
+Message-ID: <289032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289031/commits/b386fe7ca83da30a092500d2da9f22e54b24cff4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289032
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cxxopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #287100.
 
-diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
-index e4d1df23b7e5..f587cf33308d 100644
---- a/pkgs/development/libraries/cxxopts/default.nix
-+++ b/pkgs/development/libraries/cxxopts/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cxxopts";
--  version = "3.1.1";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "jarro2783";
-     repo = "cxxopts";
-     rev = "v${version}";
--    sha256 = "sha256-lJPMaXBfrCeUhhXha5f7zmOGtyEDzU3oPTMirPTFZzQ=";
-+    sha256 = "sha256-tOO0YCIG3MxSJZhurNcDR1pWIUEO/Har9mrCrZs3iVk=";
-   };
- 
-   buildInputs = lib.optionals enableUnicodeHelp [ icu.dev ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289032
+base-commit: 55e1662831276c9a83cf52f7b59cd7bddad5e7a0

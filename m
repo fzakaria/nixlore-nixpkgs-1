@@ -1,17 +1,17 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: add `USE_SDL` and `USE_DISCORD_RPC` flags
-Date: Thu, 15 Feb 2024 10:20:18 +0000
-Message-ID: <288890.r1882371989@nixpkgs.nixlore.dev>
-In-Reply-To: <288890@nixpkgs.nixlore.dev>
-References: <288890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.baleia-nvim: init at 2024-01-06
+Date: Thu, 15 Feb 2024 10:25:07 +0000
+Message-ID: <289001.r1882381153@nixpkgs.nixlore.dev>
+In-Reply-To: <289001@nixpkgs.nixlore.dev>
+References: <289001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288890#pullrequestreview-1882371989
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289001#pullrequestreview-1882381153
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
+Reviewed-by: teto <teto@users.noreply.github.com>

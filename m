@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw support xvidcore staging
-Date: Thu, 15 Feb 2024 20:29:18 +0000
-Message-ID: <288877.c1947285762@nixpkgs.nixlore.dev>
-In-Reply-To: <288877@nixpkgs.nixlore.dev>
-References: <288877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapper: 3.0.0 -> 3.5.3, add darwin platform
+Date: Thu, 15 Feb 2024 20:29:33 +0000
+Message-ID: <288608.rc1491629415@nixpkgs.nixlore.dev>
+In-Reply-To: <288608.rc1491566385@nixpkgs.nixlore.dev>
+References: <288608@nixpkgs.nixlore.dev> <288608.rc1491566385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288877#issuecomment-1947285762
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288608#discussion_r1491629415
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, each build takes at most one hour, which is usually not enough time to build LLVM on darwin.
+> diff --git a/pkgs/tools/inputmethods/keymapper/default.nix b/pkgs/tools/inputmethods/keymapper/default.nix
+> @@ -2,34 +2,47 @@
+> [...]
+>      repo = "keymapper";
+>      rev = finalAttrs.version;
+> -    hash = "sha256-X2Qk/cAczdkteB+6kyURGjvm1Ryio6WHj3Ga2POosCA=";
+> +    hash = "sha256-CfZdLeWgeNwy9tEJ3UDRplV0sRcKE4J6d3CxC9gqdmE=";
+>    };
+>  
+> -  # all the following must be in nativeBuildInputs
+> +  patches = lib.optional stdenv.isDarwin [
+
+Thanks. Didn't notice that.

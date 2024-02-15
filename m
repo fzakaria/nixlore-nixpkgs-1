@@ -1,24 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "AshleyYakeley" <AshleyYakeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Thu, 15 Feb 2024 18:26:22 +0000
-Message-ID: <284874.rc1491439227@nixpkgs.nixlore.dev>
-In-Reply-To: <284874.rc1491038103@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev> <284874.rc1491038103@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 20:34:53 +0000
+Message-ID: <284874.c1947298858@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#discussion_r1491439227
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1947298858
+X-GitHub-Login: AshleyYakeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -1,8 +1,23 @@
->  { stdenv, nixosTests, lib, edk2, util-linux, nasm, acpica-tools, llvmPackages
-> +, fetchurl, python3, pexpect, xorriso, qemu, dosfstools, mtools
->  , csmSupport ? false, seabios
->  , fdSize2MB ? csmSupport
-> -, fdSize4MB ? false
-> +, fdSize4MB ? secureBoot
+> @AshleyYakeley are you able or have you tested this to ensure it meets your needs?
 
-My understanding, which is sketchy, is that this just increases the (maximum?) size of the image on disk and of course gives more room for NVRAM data
+Yes, this works for me. I used `"${packages.OVMFFull.fd}/FV/OVMF_CODE.ms.fd"` and `"${packages.OVMFFull.fd}/FV/OVMF_VARS.ms.fd"` from shlevy's branch, and I could get past the hardware check of the Windows 11 installer.

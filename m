@@ -1,92 +1,106 @@
 From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/miniflux: add option to disable configuring a local postgresql db
-Date: Thu, 15 Feb 2024 10:33:18 +0000
-Message-ID: <289009.patch.1f8385d6d14c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/miniflux: add test for external database
+Date: Thu, 15 Feb 2024 10:33:19 +0000
+Message-ID: <289009.patch.cb5f2a8e872a@nixpkgs.nixlore.dev>
 In-Reply-To: <289009@nixpkgs.nixlore.dev>
 References: <289009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289009/commits/1f8385d6d14c59fd927d606016e8c52f708864da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289009/commits/cb5f2a8e872ae88f33ea5baf028c9f06bd9d30ab
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/miniflux.nix | 27 ++++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ nixos/modules/services/web-apps/miniflux.nix |  1 +
+ nixos/tests/miniflux.nix                     | 47 +++++++++++++++++++-
+ 2 files changed, 47 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-index 1a5b7d0c24e9..6951aa34a94a 100644
+index 6951aa34a94a..16b6fb0d655d 100644
 --- a/nixos/modules/services/web-apps/miniflux.nix
 +++ b/nixos/modules/services/web-apps/miniflux.nix
-@@ -16,10 +16,20 @@ in
+@@ -140,6 +140,7 @@ in
+         include "${pkgs.apparmorRulesFromClosure { name = "miniflux"; } cfg.package}"
+         r ${cfg.package}/bin/miniflux,
+         r @{sys}/kernel/mm/transparent_hugepage/hpage_pmd_size,
++        rw /run/miniflux/**,
+       }
+     '';
+   };
+diff --git a/nixos/tests/miniflux.nix b/nixos/tests/miniflux.nix
+index 1ee3c9ceed93..6d38224448ed 100644
+--- a/nixos/tests/miniflux.nix
++++ b/nixos/tests/miniflux.nix
+@@ -15,6 +15,10 @@ let
+             ADMIN_USERNAME=${username}
+             ADMIN_PASSWORD=${password}
+           '';
++  postgresPassword = "correcthorsebatterystaple";
++  postgresPasswordFile = pkgs.writeText "pgpass" ''
++    *:*:*:*:${postgresPassword}
++  '';
+ 
+ in
  {
-   options = {
-     services.miniflux = {
--      enable = mkEnableOption (lib.mdDoc "miniflux and creates a local postgres database for it");
-+      enable = mkEnableOption (lib.mdDoc "miniflux");
- 
-       package = mkPackageOption pkgs "miniflux" { };
- 
-+      createDatabaseLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Whether a PostgreSQL database should be automatically created and
-+          configured on the local host. If set to `false`, you need provision a
-+          database yourself and make sure to create the hstore extension in it.
+@@ -56,6 +60,40 @@ in
+           adminCredentialsFile = customAdminCredentialsFile;
+         };
+       };
++
++    postgresTcp = { config, pkgs, lib, ... }: {
++      services.postgresql = {
++        enable = true;
++        initialScript = pkgs.writeText "init-postgres" ''
++          CREATE USER miniflux WITH PASSWORD '${postgresPassword}';
++          CREATE DATABASE miniflux WITH OWNER miniflux;
++        '';
++        enableTCPIP = true;
++        authentication = ''
++          host sameuser miniflux samenet scram-sha-256
 +        '';
 +      };
-+
-       config = mkOption {
-         type = with types; attrsOf (oneOf [ str int ]);
-         example = literalExpression ''
-@@ -38,7 +48,7 @@ in
-         '';
-       };
- 
--      adminCredentialsFile = mkOption  {
-+      adminCredentialsFile = mkOption {
-         type = types.path;
-         description = lib.mdDoc ''
-           File containing the ADMIN_USERNAME and
-@@ -51,14 +61,14 @@ in
++      systemd.services.postgresql.postStart = lib.mkAfter ''
++        $PSQL -tAd miniflux -c 'CREATE EXTENSION hstore;'
++      '';
++      networking.firewall.allowedTCPPorts = [ config.services.postgresql.port ];
++    };
++    externalDb = { ... }: {
++      security.apparmor.enable = true;
++      services.miniflux = {
++        enable = true;
++        createDatabaseLocally = false;
++        inherit adminCredentialsFile;
++        config = {
++          DATABASE_URL = "user=miniflux host=postgresTcp dbname=miniflux sslmode=disable";
++          PGPASSFILE = "/run/miniflux/pgpass";
++        };
++      };
++      systemd.services.miniflux.preStart = ''
++        cp ${postgresPasswordFile} /run/miniflux/pgpass
++        chmod 600 /run/miniflux/pgpass
++      '';
++    };
    };
+   testScript = ''
+     def runTest(machine, port, user):
+@@ -67,10 +105,17 @@ in
+       )
+       machine.fail('journalctl -b --no-pager --grep "^audit: .*apparmor=\\"DENIED\\""')
  
-   config = mkIf cfg.enable {
--    services.miniflux.config =  {
-+    services.miniflux.config = {
-       LISTEN_ADDR = mkDefault defaultAddress;
--      DATABASE_URL = "user=miniflux host=/run/postgresql dbname=miniflux";
-+      DATABASE_URL = lib.mkIf cfg.createDatabaseLocally "user=miniflux host=/run/postgresql dbname=miniflux";
-       RUN_MIGRATIONS = 1;
-       CREATE_ADMIN = 1;
-     };
+-    start_all()
++    default.start()
++    withoutSudo.start()
++    customized.start()
++    postgresTcp.start()
  
--    services.postgresql = {
-+    services.postgresql = lib.mkIf cfg.createDatabaseLocally {
-       enable = true;
-       ensureUsers = [ {
-         name = "miniflux";
-@@ -67,7 +77,7 @@ in
-       ensureDatabases = [ "miniflux" ];
-     };
- 
--    systemd.services.miniflux-dbsetup = {
-+    systemd.services.miniflux-dbsetup = lib.mkIf cfg.createDatabaseLocally {
-       description = "Miniflux database setup";
-       requires = [ "postgresql.service" ];
-       after = [ "network.target" "postgresql.service" ];
-@@ -81,8 +91,9 @@ in
-     systemd.services.miniflux = {
-       description = "Miniflux service";
-       wantedBy = [ "multi-user.target" ];
--      requires = [ "miniflux-dbsetup.service" ];
--      after = [ "network.target" "postgresql.service" "miniflux-dbsetup.service" ];
-+      requires = lib.optional cfg.createDatabaseLocally "miniflux-dbsetup.service";
-+      after = [ "network.target" ]
-+        ++ lib.optionals cfg.createDatabaseLocally [ "postgresql.service" "miniflux-dbsetup.service" ];
- 
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/miniflux";
+     runTest(default, ${toString defaultPort}, "${defaultUsername}:${defaultPassword}")
+     runTest(withoutSudo, ${toString defaultPort}, "${defaultUsername}:${defaultPassword}")
+     runTest(customized, ${toString port}, "${username}:${password}")
++
++    postgresTcp.wait_for_unit("postgresql.service")
++    externalDb.start()
++    runTest(externalDb, ${toString defaultPort}, "${defaultUsername}:${defaultPassword}")
+   '';
+ })

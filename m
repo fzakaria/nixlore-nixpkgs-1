@@ -1,34 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fable: 4.11.0 -> 4.12.2
-Date: Thu, 15 Feb 2024 18:46:13 +0000
-Message-ID: <289118.patch.c5ac4e79a03e@nixpkgs.nixlore.dev>
-In-Reply-To: <289118@nixpkgs.nixlore.dev>
-References: <289118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ptouch-driver: init at 1.7.0
+Date: Thu, 15 Feb 2024 18:51:57 +0000
+Message-ID: <289111.rc1491469057@nixpkgs.nixlore.dev>
+In-Reply-To: <289111.patch.c7639264630e@nixpkgs.nixlore.dev>
+References: <289111@nixpkgs.nixlore.dev> <289111.patch.c7639264630e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289118/commits/c5ac4e79a03ef62d9dc59974403d869b3c7a0273
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289111#discussion_r1491469057
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pt/ptouch-driver/package.nix b/pkgs/by-name/pt/ptouch-driver/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [ cups cups-filters foomatic-db foomatic-db-engine ghostscript libpng libxml2 ];
+> +  nativeBuildInputs = [
+> +    autoconf
+> +    automake
+> +    foomatic-db-engine
+> +    perl
 
-diff --git a/pkgs/development/tools/fable/default.nix b/pkgs/development/tools/fable/default.nix
-index 10447afe20f3..6fc044fbc77a 100644
---- a/pkgs/development/tools/fable/default.nix
-+++ b/pkgs/development/tools/fable/default.nix
-@@ -2,9 +2,9 @@
- 
- buildDotnetGlobalTool {
-   pname = "fable";
--  version = "4.11.0";
-+  version = "4.12.2";
- 
--  nugetSha256 = "sha256-AOsCthGk4YiTcKjIdCE1nnADWLqfd80vPFMmo9YLGUA=";
-+  nugetSha256 = "sha256-HgGQRHmyZGaG3HZdzUAP/WwWAR+VoS+UpnApvgxtwXU=";
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
+```suggestion
+```
+
+Already included transitively through the below.

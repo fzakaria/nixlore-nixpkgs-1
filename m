@@ -1,17 +1,24 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "GillesRamstein" <GillesRamstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: where-is-my-sddm theme doesn't display background image
-Date: Thu, 15 Feb 2024 15:27:22 +0000
-Message-ID: <289060.c1946323696@nixpkgs.nixlore.dev>
-In-Reply-To: <289060@nixpkgs.nixlore.dev>
-References: <289060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Point to official TA-Lib github repo
+Date: Thu, 15 Feb 2024 15:28:25 +0000
+Message-ID: <289077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289060#issuecomment-1946323696
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289077
+X-GitHub-Login: GillesRamstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's the same image as the repo of "where-is-my-sddm" README
+## Description of changes
 
-yeah, I think the problem is in permissions or picture
+Build from the offical TA-Lib github repo instead of an outdated svn mirror.
+
+## Things done
+
+- Built on platform(s)
+  - [ x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289077
+base-commit: 74cee3ebc1a20828d39aac31a0129c815b3f87e6

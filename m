@@ -1,49 +1,69 @@
-From: "aiotter" <aiotter@users.noreply.github.com>
+From: "aiotter" <git@aiotter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] git-filter-repo: fix broken --help option
-Date: Thu, 15 Feb 2024 09:39:09 +0000
-Message-ID: <288999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] git-filter-repo: fix broken --help option
+Date: Thu, 15 Feb 2024 09:39:10 +0000
+Message-ID: <288999.patch.5ce9c53cdbaf@nixpkgs.nixlore.dev>
+In-Reply-To: <288999@nixpkgs.nixlore.dev>
+References: <288999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999/commits/5ce9c53cdbaf57e3b37088df16998cd1dd0a1830
 X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`git filter-repo --help` is broken because man page is not installed.
-This PR adds man page.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/git-filter-repo/default.nix  | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288999
-base-commit: 815d93dcff66cc6edd60a8f8a6911bf7e18a2e1f
+diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
+index 5f4fede287d1..3b3bb1d2e258 100644
+--- a/pkgs/development/python-modules/git-filter-repo/default.nix
++++ b/pkgs/development/python-modules/git-filter-repo/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+-, fetchpatch
++, fetchFromGitHub
+ , fetchPypi
++, fetchpatch
++, installShellFiles
+ , pythonOlder
+ , setuptools-scm
+ }:
+@@ -9,6 +11,7 @@
+ buildPythonPackage rec {
+   pname = "git-filter-repo";
+   version = "2.38.0";
++  docs_version = "01ead411966a83dfcfb35f9d2e8a9f7f215eaa65";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.5";
+@@ -18,6 +21,13 @@ buildPythonPackage rec {
+     hash = "sha256-/hdT4Y8L1tPJtXhoyAEa59BWpuurcGcGOWoV71MScl4=";
+   };
+ 
++  docs = fetchFromGitHub {
++    owner = "newren";
++    repo = pname;
++    rev = docs_version;
++    hash = "sha256-Z/3w3Rguo8sfuc/OQ25eFbMfiOHjxQqPY6S32zuvoY4=";
++  };
++
+   patches = [
+     # https://github.com/newren/git-filter-repo/pull/498
+     (fetchpatch {
+@@ -28,8 +38,13 @@ buildPythonPackage rec {
+     })
+   ];
+ 
++  postInstall = ''
++    installManPage ${docs}/man1/git-filter-repo.1
++  '';
++
+   nativeBuildInputs = [
+     setuptools-scm
++    installShellFiles
+   ];
+ 
+   # Project has no tests

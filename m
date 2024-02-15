@@ -1,16 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: single entry point for test runners (ofborg, hydra, github actions, etc)
-Date: Wed, 14 Feb 2024 16:20:59 +0000
-Message-ID: <272591.c1944166459@nixpkgs.nixlore.dev>
-In-Reply-To: <272591@nixpkgs.nixlore.dev>
-References: <272591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
+Date: Thu, 15 Feb 2024 09:10:12 +0000
+Message-ID: <272838.c1945657214@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272591#issuecomment-1944166459
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-1945657214
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does Nixpkgs package set evaluation still need to hijack the `lib` tests?
-It creates an impossibly long iteration cycle for working on `lib`.
+Hey @zeuner.
+Do you want some help with this ? It would be very valuable to get the latest version of `tensorflow`.
+Some packages seems not to work with 2.13 (like the latest version of keras for instance).

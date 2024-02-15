@@ -1,47 +1,115 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.argparse-manpage: init at 4.5
-Date: Thu, 15 Feb 2024 19:10:40 +0000
-Message-ID: <289120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.argparse-manpage: init at 4.5
+Date: Thu, 15 Feb 2024 19:10:41 +0000
+Message-ID: <289120.patch.9c3c63a10d6f@nixpkgs.nixlore.dev>
+In-Reply-To: <289120@nixpkgs.nixlore.dev>
+References: <289120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289120/commits/9c3c63a10d6fdb82c3fa37a171fd4fd386420e85
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../argparse-manpage/default.nix              | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/argparse-manpage/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289120
-base-commit: 97f78162e9419391af3c6d73eda8b6a0c359804d
+diff --git a/pkgs/development/python-modules/argparse-manpage/default.nix b/pkgs/development/python-modules/argparse-manpage/default.nix
+new file mode 100644
+index 000000000000..59a303e0237b
+--- /dev/null
++++ b/pkgs/development/python-modules/argparse-manpage/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, packaging
++, tomli
++, pytestCheckHook
++, pip
++}:
++
++buildPythonPackage rec {
++  pname = "argparse-manpage";
++  version = "4.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "praiskup";
++    repo = "argparse-manpage";
++    rev = "v${version}";
++    hash = "sha256-9lriW+Yx/6ysoumloQglDm5JEcKNUWm422B3P6IE/EE=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    packaging
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
++  ];
++
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.11") [
++    tomli
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pip
++  ];
++
++  disabledTests = [
++    # TypeError: dist must be a Distribution instance
++    "test_old_example"
++    "test_old_example_file_name"
++  ];
++
++  pythonImportsCheck = [
++    "argparse_manpage"
++  ];
++
++  passthru.optional-dependencies = {
++    setuptools = [ setuptools ];
++  };
++
++  meta = with lib; {
++    description = "Automatically build man-pages for your Python project";
++    homepage = "https://github.com/praiskup/argparse-manpage";
++    changelog = "https://github.com/praiskup/argparse-manpage/blob/${src.rev}/NEWS";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ nickcao ];
++    mainProgram = "argparse-manpage";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f978d8f3867b..033f9a418aaf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20425,6 +20425,8 @@ with pkgs;
+ 
+   argparse = callPackage ../development/libraries/argparse { };
+ 
++  argparse-manpage = with python3Packages; toPythonApplication argparse-manpage;
++
+   argp-standalone = callPackage ../development/libraries/argp-standalone { };
+ 
+   aribb25 = callPackage ../development/libraries/aribb25 {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5ab985d51f0d..9dc33db122d9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -721,6 +721,8 @@ self: super: with self; {
+ 
+   argparse-dataclass = callPackage ../development/python-modules/argparse-dataclass { };
+ 
++  argparse-manpage = callPackage ../development/python-modules/argparse-manpage { };
++
+   args = callPackage ../development/python-modules/args { };
+ 
+   aria2p = callPackage ../development/python-modules/aria2p { };

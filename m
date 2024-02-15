@@ -1,27 +1,27 @@
 From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Thu, 15 Feb 2024 20:56:19 +0000
-Message-ID: <287852.rc1491659862@nixpkgs.nixlore.dev>
-In-Reply-To: <287852.rc1491447746@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev> <287852.rc1491447746@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 21:36:18 +0000
+Message-ID: <287852.rc1491699126@nixpkgs.nixlore.dev>
+In-Reply-To: <287852.rc1491442490@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev> <287852.rc1491442490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1491659862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1491699126
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/unwrapped.nix b/pkgs/development/compilers/factor-lang/unwrapped.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
+> @@ -0,0 +1,143 @@
 > [...]
-> +    runHook preInstall
-> +    mkdir -p $out/lib/factor
-> +    cp -r factor factor.image libfactor.a libfactor-ffi-test.so \
-> +        LICENSE.txt README.md basis core extra misc $out/lib/factor
 > +
-> +    # install fuel mode for emacs
-> +    mkdir -p $out/share/emacs/site-lisp
-> +    (cd $out/share/emacs/site-lisp; ln -s ../../../lib/factor/misc/fuel/*.el .)
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = optional guiSupport gdk-pixbuf;
+> +
+> +  dontUnpack = true;
+> +  dontPatch = true;
+> +  dontConfigure = true;
+> +  dontBuild = true;
 
-AFAIK, the fixup phase repairs those links, making them relative again. I took this as the hint to not link them to absolute paths.
+Done.

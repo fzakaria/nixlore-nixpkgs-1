@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgbouncer: systemd support
-Date: Thu, 15 Feb 2024 11:58:54 +0000
-Message-ID: <285866.c1945955520@nixpkgs.nixlore.dev>
-In-Reply-To: <285866@nixpkgs.nixlore.dev>
-References: <285866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.3.4 -> 24.0.0
+Date: Thu, 15 Feb 2024 12:30:23 +0000
+Message-ID: <285595.c1946005099@nixpkgs.nixlore.dev>
+In-Reply-To: <285595@nixpkgs.nixlore.dev>
+References: <285595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285866#issuecomment-1945955520
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285595#issuecomment-1946005099
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3443
+There are more potential quirks here: at the very least, we want to build NVK now, which makes Rust (and a bunch of crates) a proper dependency, and then there's potential implications for musl and cross builds that I'm still looking into.

@@ -1,27 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Wed, 14 Feb 2024 18:38:25 +0000
-Message-ID: <286522.rc1489910497@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.rc1478583093@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.rc1478583093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gerbolyze: init at v3.1.7, gerbonara: init at v1.2.0
+Date: Thu, 15 Feb 2024 00:11:03 +0000
+Message-ID: <286368.rc1490215226@nixpkgs.nixlore.dev>
+In-Reply-To: <286368.patch.a9ae08ce3d8c@nixpkgs.nixlore.dev>
+References: <286368@nixpkgs.nixlore.dev> <286368.patch.a9ae08ce3d8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1489910497
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368#discussion_r1490215226
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix b/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/ge/gerbolyze/package.nix b/pkgs/by-name/ge/gerbolyze/package.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +    cmake
-> +  ];
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "Implementation of the FreeDesktop specifications to be used in c++ projects";
-> +    homepage = "https://github.com/azubieta/xdg-utils-cxx";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [];
+> +  svg-flatten = stdenv.mkDerivation rec {
+> +    inherit version src;
+> +    pname = "svg-flatten";
+> +
+> +    sourceRoot = "source/svg-flatten";
 
-https://github.com/NixOS/nixpkgs/pull/288844
+```suggestion
+    sourceRoot = "${src.name}/svg-flatten";
+```

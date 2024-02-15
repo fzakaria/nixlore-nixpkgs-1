@@ -1,21 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro: improve update_cores.py script
-Date: Thu, 15 Feb 2024 04:30:18 +0000
-Message-ID: <287812.r1881734957@nixpkgs.nixlore.dev>
-In-Reply-To: <287812@nixpkgs.nixlore.dev>
-References: <287812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.20.2 -> 1.20.3
+Date: Thu, 15 Feb 2024 06:05:16 +0000
+Message-ID: <287670.r1881860038@nixpkgs.nixlore.dev>
+In-Reply-To: <287670@nixpkgs.nixlore.dev>
+References: <287670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287812#pullrequestreview-1881734957
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287670#pullrequestreview-1881860038
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-took a quick look at the diff and looks fine to me 👍 
+Diff and Ofborg LGTM.
 
-as always thanks @thiagokokada
+Thanks bot!
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>

@@ -1,112 +1,96 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/48] wayfirePlugins.firedecor: init at 2023-10-23
-Date: Thu, 15 Feb 2024 14:47:07 +0000
-Message-ID: <289062.patch.148aa398b78a@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/48] mate.mate-wayland-session: init at 1.28.3
+Date: Thu, 15 Feb 2024 14:47:08 +0000
+Message-ID: <289062.patch.6865836c3def@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/148aa398b78a88ec6f4cd871907c9513b63146c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/6865836c3def7d19993a7242bef2ed23ace21926
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mntmn/Firedecor is the fork used for Debian packaging.
 ---
- .../window-managers/wayfire/firedecor.nix     | 73 +++++++++++++++++++
- .../window-managers/wayfire/plugins.nix       |  1 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/applications/window-managers/wayfire/firedecor.nix
+ pkgs/desktops/mate/default.nix                |  1 +
+ .../mate/mate-wayland-session/default.nix     | 58 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mate-wayland-session/default.nix
 
-diff --git a/pkgs/applications/window-managers/wayfire/firedecor.nix b/pkgs/applications/window-managers/wayfire/firedecor.nix
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index 219d9d3648a9..79d929907f05 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -50,6 +50,7 @@ let
+     mate-user-guide = callPackage ./mate-user-guide { };
+     mate-user-share = callPackage ./mate-user-share { };
+     mate-utils = callPackage ./mate-utils { };
++    mate-wayland-session = callPackage ./mate-wayland-session { };
+     mozo = callPackage ./mozo { };
+     pluma = callPackage ./pluma { };
+     python-caja = callPackage ./python-caja { };
+diff --git a/pkgs/desktops/mate/mate-wayland-session/default.nix b/pkgs/desktops/mate/mate-wayland-session/default.nix
 new file mode 100644
-index 000000000000..ce42f6fc6886
+index 000000000000..b803caa7048f
 --- /dev/null
-+++ b/pkgs/applications/window-managers/wayfire/firedecor.nix
-@@ -0,0 +1,73 @@
-+{ stdenv
++++ b/pkgs/desktops/mate/mate-wayland-session/default.nix
+@@ -0,0 +1,58 @@
++{ stdenvNoCC
 +, lib
 +, fetchFromGitHub
 +, meson
 +, ninja
-+, pkg-config
-+, boost
-+, cairo
 +, glib
-+, libGL
-+, libinput
-+, librsvg
-+, libxkbcommon
-+, pango
-+, udev
++, mate-polkit
++, mate-notification-daemon
 +, wayfire
-+, wayland
-+, wf-config
-+, xcbutilwm
-+, mate
++, wayfirePlugins
++, gitUpdater
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "firedecor";
-+  version = "2023-10-23";
++stdenvNoCC.mkDerivation rec {
++  pname = "mate-wayland-session";
++  version = "1.28.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "mntmn";
-+    repo = "Firedecor";
-+    rev = finalAttrs.version;
-+    hash = "sha256-7or8HkmIZnLpXEZzUhJ3u8SIPfIQFgn32Ju/5OzK06Y=";
++    owner = "mate-desktop";
++    repo = "mate-wayland-session";
++    rev = "v${version}";
++    hash = "sha256-sUAq2BylsvjYn8Lt+nm4yIfVhzIEefxKZYnhJnuxjs0=";
 +  };
 +
 +  nativeBuildInputs = [
 +    meson
 +    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    cairo
 +    glib
-+    libGL
-+    libinput
-+    librsvg
-+    libxkbcommon
-+    pango
-+    udev
-+    wayfire
-+    wayland
-+    wf-config
-+    xcbutilwm
 +  ];
 +
 +  postPatch = ''
-+    substituteInPlace src/firedecor-theme.cpp \
-+      --replace-fail "/usr/share" "/run/current-system/sw/share"
++    substituteInPlace session/mate-wayland-components.sh \
++      --replace-fail "polkit-mate-authentication-agent-1" "${mate-polkit}/libexec/polkit-mate-authentication-agent-1" \
++      --replace-fail "mate-notification-daemon" "${mate-notification-daemon}/libexec/mate-notification-daemon" \
++      --replace-fail "cat /usr/bin/blueman-applet" "command -v blueman-applet" \
++      --replace-fail "cat /usr/bin/gnome-keyring-daemon" "command -v gnome-keyring-daemon"
++
++    # Ensure wayfire.ini is writable, as this script tries to modify it later.
++    substituteInPlace session/mate-wayland.sh \
++      --replace-fail "cp /usr/share/doc/wayfire/examples/wayfire.ini" "cp --no-preserve=mode,ownership ${wayfire.src}/wayfire.ini" \
++      --replace-fail "/usr/share/doc/wayfire/examples/wayfire.ini" "${wayfire.src}/wayfire.ini" \
++      --replace-fail "/usr/lib/x86_64-linux-gnu/wayfire/libfiredecor.so" "${wayfirePlugins.firedecor}/lib/wayfire/libfiredecor.so" \
++      --replace-fail "/usr/share/doc/firedecor/firedecor.config" "$out/share/doc/firedecor/firedecor.config"
 +  '';
 +
-+  env = {
-+    PKG_CONFIG_WAYFIRE_PLUGINDIR = "${placeholder "out"}/lib/wayfire";
-+    PKG_CONFIG_WAYFIRE_METADATADIR = "${placeholder "out"}/share/wayfire/metadata";
++  passthru = {
++    providedSessions = [ "MATE" ];
++    updateScript = gitUpdater { rev-prefix = "v"; };
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/mntmn/Firedecor";
-+    description = "Advanced window decoration plugin for the Wayfire window manager";
-+    license = licenses.mit;
-+    inherit (mate.mate-wayland-session.meta) maintainers;
-+    inherit (wayfire.meta) platforms;
++    description = "Wayland session using Wayfire for the MATE desktop";
++    homepage = "https://mate-desktop.org";
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = teams.mate.members;
 +  };
-+})
-diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
-index 86f522cdd68d..b8af85aafd0d 100644
---- a/pkgs/applications/window-managers/wayfire/plugins.nix
-+++ b/pkgs/applications/window-managers/wayfire/plugins.nix
-@@ -4,6 +4,7 @@ lib.makeScope pkgs.newScope (self:
-   let
-     inherit (self) callPackage;
-   in {
-+    firedecor = callPackage ./firedecor.nix { };
-     wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
-     wcm = callPackage ./wcm.nix { };
-     wf-shell = callPackage ./wf-shell.nix { };
++}

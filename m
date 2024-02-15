@@ -1,31 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_esr: 3.90.1 -> 3.90.2
-Date: Thu, 15 Feb 2024 23:45:43 +0000
-Message-ID: <289162.patch.2e06e4d3dfdb@nixpkgs.nixlore.dev>
-In-Reply-To: <289162@nixpkgs.nixlore.dev>
-References: <289162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Thu, 15 Feb 2024 23:45:55 +0000
+Message-ID: <289108.c1947518949@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289162/commits/2e06e4d3dfdb75ac95e85d501b1c4368d0fdc298
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1947518949
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/0mGqYctJ0EQ
-Fixes CVE-2023-5388
----
- pkgs/development/libraries/nss/esr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index 63308f385036..95c9aa0e1997 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "3.90.1";
--  hash = "sha256-5Fx0p2WP/LbGIqfhm6+zEab71UZPWBubCUGBEKQIsX8=";
-+  version = "3.90.2";
-+  hash = "sha256-4r/LhKilkSeEhw/rl2IRAn5xMJ74W5ACg7fX0e4GQxA=";
- }
+If the packaged version doesn’t work, it might be possible to override its `src` to use the commit pended by ollama. It’ll depend on how ollama integrates it with its own build process.

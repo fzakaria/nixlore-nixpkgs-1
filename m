@@ -1,58 +1,49 @@
-From: "CatakinSleepwalker" <CatakinSleepwalker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect download link for Postman Version: 10.18.6 package
-Date: Thu, 15 Feb 2024 04:59:00 +0000
-Message-ID: <288957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] c2ffi: unstable-2021-06-15 -> 0-unstable-2023-11-18
+Date: Thu, 15 Feb 2024 05:02:03 +0000
+Message-ID: <288958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288957
-X-GitHub-Login: CatakinSleepwalker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288958
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-An error occurs when running nix-shell -p postman (or nix-env or add postman in configuration.nix).
-When building the package, a request to https://dl.pstmn.io/download/version/10.18.6/linux64 is returned with error code 404.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run nix-shell -p postman
+update to https://github.com/rpav/c2ffi unpin llvm11
 
-### Expected behavior
-Error: cannot download postman-10.18.6.tar.gz from any mirror
+## Things done
 
-### Notify maintainers
-
-@johnrichardrinehart
-
-### Metadata
-
-```console
-[user@sleepwalker:~]$ nix-shell -p postman
-these 2 derivations will be built:
-  /nix/store/nzl4ag6cn13jzh8zbmsrg8sxi6vcri18-postman-10.18.6.tar.gz.drv
-  /nix/store/zclfad3mxvvp9ksrzss4iczddh212js4-postman-10.18.6.drv
-building '/nix/store/nzl4ag6cn13jzh8zbmsrg8sxi6vcri18-postman-10.18.6.tar.gz.drv'...
-
-trying https://dl.pstmn.io/download/version/10.18.6/linux64
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download postman-10.18.6.tar.gz from any mirror
-error: builder for '/nix/store/nzl4ag6cn13jzh8zbmsrg8sxi6vcri18-postman-10.18.6.tar.gz.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://dl.pstmn.io/download/version/10.18.6/linux64
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download postman-10.18.6.tar.gz from any mirror
-       For full logs, run 'nix-store -l /nix/store/nzl4ag6cn13jzh8zbmsrg8sxi6vcri18-postman-10.18.6.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/zclfad3mxvvp9ksrzss4iczddh212js4-postman-10.18.6.drv' failed to build
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/288957
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288958
+base-commit: f893cc7daacb331292b4bb7788846329b5fe79da

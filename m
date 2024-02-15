@@ -1,15 +1,18 @@
-From: "lxsameer" <lxsameer@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add MLIR package to llvm 17
-Date: Thu, 15 Feb 2024 15:44:36 +0000
-Message-ID: <280572.c1946364312@nixpkgs.nixlore.dev>
-In-Reply-To: <280572@nixpkgs.nixlore.dev>
-References: <280572@nixpkgs.nixlore.dev>
+Subject: Re: [BUG] buildDotnetModule fails to publish with `-p:PublishAot=true`
+Date: Thu, 15 Feb 2024 15:59:24 +0000
+Message-ID: <280923.c1946397514@nixpkgs.nixlore.dev>
+In-Reply-To: <280923@nixpkgs.nixlore.dev>
+References: <280923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280572#issuecomment-1946364312
-X-GitHub-Login: lxsameer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280923#issuecomment-1946397514
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rather to keep it here, since it needs a lot of testing and moving to a stable branch right now might not be a good idea
+   I might be using the PR then. Would have to check later.   On Tue, Feb 13, 2024 at 2:20 PM, Adam C. Stephens ***@***.***> wrote:  
+That's a different restore than I was using, but it doesn't make a difference. Unless I use #267743 the build fails. Here's my reproducer repo: https://codeberg.org/adamcstephens/fsharpplay
+
+—Reply to this email directly, view it on GitHub, or unsubscribe.You are receiving this because you authored the thread.Message ID: ***@***.***>

@@ -1,148 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.coffea: 2024.1.0 -> 2024.2.1
-Date: Thu, 15 Feb 2024 10:42:52 +0000
-Message-ID: <289012.patch.3c1ac8730cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <289012@nixpkgs.nixlore.dev>
-References: <289012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] halloy: run under wayland, if available
+Date: Thu, 15 Feb 2024 10:47:42 +0000
+Message-ID: <289013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289012/commits/3c1ac8730cbecaf861c1a09905361712d8b5cf55
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289013
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: CoffeaTeam/coffea@refs/tags/v2024.1.0...v2024.2.1
+Allows halloy to use it's wayland backend, if available.
 
-Changelog: https://github.com/CoffeaTeam/coffea/releases/tag/v2024.2.1
+NOT yet tested for darwin!
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/coffea/default.nix         | 71 ++++++++++---------
- 1 file changed, 37 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
-index b990801ab564..74c9f9114c9c 100644
---- a/pkgs/development/python-modules/coffea/default.nix
-+++ b/pkgs/development/python-modules/coffea/default.nix
-@@ -1,49 +1,52 @@
- { lib
--, buildPythonPackage
--, fetchFromGitHub
--, hatchling
--, hatch-vcs
- , awkward
--, uproot
-+, buildPythonPackage
-+, cachetools
-+, cloudpickle
-+, correctionlib
- , dask
- , dask-awkward
- , dask-histogram
--, correctionlib
--, pyarrow
--, fsspec
-+, distributed
-+, fetchFromGitHub
-+, fsspec-xrootd
-+, hatch-vcs
-+, hatchling
-+, hist
-+, lz4
- , matplotlib
-+, mplhep
- , numba
- , numpy
--, scipy
--, tqdm
--, lz4
--, cloudpickle
--, toml
--, mplhep
- , packaging
- , pandas
--, hist
--, cachetools
--, distributed
-+, pyarrow
- , pyinstrument
- , pytestCheckHook
-+, pythonOlder
-+, scipy
-+, toml
-+, tqdm
-+, uproot
- }:
- 
- buildPythonPackage rec {
-   pname = "coffea";
--  version = "2024.1.0";
-+  version = "2024.2.1";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "CoffeaTeam";
-     repo = "coffea";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jw8ACKXJZhj4fE7oppTxLUR4mhi+gh2ZD7lnUT3pcwc=";
-+    hash = "sha256-TQ0aC2iFPWh24ce1WoVRluPvnwvBscLtFl8/wcW/Clg=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "numba>=0.58.1" "numba"
-+      --replace-fail "numba>=0.58.1" "numba"
-   '';
- 
-   nativeBuildInputs = [
-@@ -53,28 +56,27 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     awkward
--    uproot
-+    cachetools
-+    cloudpickle
-+    correctionlib
-     dask
--    dask.optional-dependencies.array
-     dask-awkward
-     dask-histogram
--    correctionlib
--    pyarrow
--    fsspec
-+    fsspec-xrootd
-+    hist
-+    lz4
-     matplotlib
-+    mplhep
-     numba
-     numpy
--    scipy
--    tqdm
--    lz4
--    cloudpickle
--    toml
--    mplhep
-     packaging
-     pandas
--    hist
--    cachetools
--  ];
-+    pyarrow
-+    scipy
-+    toml
-+    tqdm
-+    uproot
-+  ] ++ dask.optional-dependencies.array;
- 
-   nativeCheckInputs = [
-     distributed
-@@ -89,6 +91,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Basic tools and wrappers for enabling not-too-alien syntax when running columnar Collider HEP analysis";
-     homepage = "https://github.com/CoffeaTeam/coffea";
-+    changelog = "https://github.com/CoffeaTeam/coffea/releases/tag/v${version}";
-     license = with licenses; [ bsd3 ];
-     maintainers = with maintainers; [ veprbl ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289013
+base-commit: 557b9754bcad48f9365fef304abce7ecfae23442

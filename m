@@ -1,15 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.40 -> 1.34.42
-Date: Thu, 15 Feb 2024 10:55:10 +0000
-Message-ID: <288983.merged.1707994510@nixpkgs.nixlore.dev>
-In-Reply-To: <288983@nixpkgs.nixlore.dev>
-References: <288983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.coffea: 2024.1.0 -> 2024.2.1
+Date: Thu, 15 Feb 2024 10:58:21 +0000
+Message-ID: <289012.c1945851808@nixpkgs.nixlore.dev>
+In-Reply-To: <289012@nixpkgs.nixlore.dev>
+References: <289012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289012#issuecomment-1945851808
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f1af5ac1691dc40c78a12a2279d2a368a508ac1.
+Result of `nixpkgs-review pr 289012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.fsspec-xrootd
+- python311Packages.fsspec-xrootd.dist
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist

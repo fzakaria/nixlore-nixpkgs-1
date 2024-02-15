@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xfitter: fix for recent clang
-Date: Thu, 15 Feb 2024 13:56:35 +0000
-Message-ID: <288908.merged.1708005395@nixpkgs.nixlore.dev>
-In-Reply-To: <288908@nixpkgs.nixlore.dev>
-References: <288908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedb-cli: 0.41.0 -> 0.42.0
+Date: Thu, 15 Feb 2024 13:56:53 +0000
+Message-ID: <288909.merged.1708005413@nixpkgs.nixlore.dev>
+In-Reply-To: <288909@nixpkgs.nixlore.dev>
+References: <288909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288909
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4e01ae0989da952ebd79a6ff4c0a1e84d0b41f5c.
+Merged into master as 4427cf004bb79a2c9d54a140bae1904198f7a399.

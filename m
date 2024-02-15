@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml-server: 1.2024.1 -> 1.2024.2
+Subject: [PATCH 1/1] gtkcord4: 0.0.18 -> 0.0.19
 Date: Thu, 15 Feb 2024 00:15:07 +0000
-Message-ID: <288917.patch.7e1b918a949e@nixpkgs.nixlore.dev>
-In-Reply-To: <288917@nixpkgs.nixlore.dev>
-References: <288917@nixpkgs.nixlore.dev>
+Message-ID: <288918.patch.33e0cb83ab0c@nixpkgs.nixlore.dev>
+In-Reply-To: <288918@nixpkgs.nixlore.dev>
+References: <288918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288917/commits/7e1b918a949eef5340643d102b3b7be6c148aacf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288918/commits/33e0cb83ab0cf3b750841525b95d56fa518a3e67
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/plantuml-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/gtkcord4/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/plantuml-server/default.nix b/pkgs/tools/misc/plantuml-server/default.nix
-index 5e3e4623c4cf..2ef853e0dee6 100644
---- a/pkgs/tools/misc/plantuml-server/default.nix
-+++ b/pkgs/tools/misc/plantuml-server/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl, nixosTests }:
+diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
+index a70d1bf2fcbf..e75e27e7d792 100644
+--- a/pkgs/applications/audio/gtkcord4/default.nix
++++ b/pkgs/applications/audio/gtkcord4/default.nix
+@@ -18,13 +18,13 @@
  
- let
--  version = "1.2024.1";
-+  version = "1.2024.2";
- in
- stdenv.mkDerivation rec {
-   pname = "plantuml-server";
-   inherit version;
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml-server/releases/download/v${version}/plantuml-v${version}.war";
--    sha256 = "sha256-Wx6q/1ApsM0WcXIHjvHqr2CUMsN3puAu+REgTKescVk=";
-+    sha256 = "sha256-0OXP61ndJ2PSXJnqn7+vxJgrUqRkYgAmFmGJiaElMmU=";
+ buildGoModule rec {
+   pname = "gtkcord4";
+-  version = "0.0.18";
++  version = "0.0.19";
+ 
+   src = fetchFromGitHub {
+     owner = "diamondburned";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-J76MkbXtlrRIyQEbNlHFNpAW9+mXcOcrx9ahMQ61NL4=";
++    hash = "sha256-TOrAUTYS4J4W1wZvP1TxZf5Nel29YCPoWPN7GYNomkc=";
    };
  
-   dontUnpack = true;
+   nativeBuildInputs = [
+@@ -56,7 +56,7 @@ buildGoModule rec {
+     install -D -m 444 internal/icons/hicolor/scalable/apps/logo.svg $out/share/icons/hicolor/scalable/apps/gtkcord4.svg
+   '';
+ 
+-  vendorHash = "sha256-BDR67P4Gxveg2FpxijT0eWjUciGDO+l02QmBUxVb99c=";
++  vendorHash = "sha256-dJm+v7/2+TQWoU7G1uOpie6KN5W0JqfLU4mF8mghV4A=";
+ 
+   meta = with lib; {
+     description = "GTK4 Discord client in Go, attempt #4";

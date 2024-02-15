@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdlog: 1.12.0 -> 1.13.0
-Date: Thu, 15 Feb 2024 19:53:11 +0000
-Message-ID: <282449.r1883727547@nixpkgs.nixlore.dev>
-In-Reply-To: <282449@nixpkgs.nixlore.dev>
-References: <282449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] macOS support for NixOS tests
+Date: Thu, 15 Feb 2024 20:10:18 +0000
+Message-ID: <282401.c1947223532@nixpkgs.nixlore.dev>
+In-Reply-To: <282401@nixpkgs.nixlore.dev>
+References: <282401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282449#pullrequestreview-1883727547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401#issuecomment-1947223532
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-build failures are unrelated
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/getting-nixos-to-work-macos-m1-2-3-aarch64-darwin/39510/2

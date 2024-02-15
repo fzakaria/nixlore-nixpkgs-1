@@ -1,53 +1,75 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "Danilo Reyes" <CaptainJawZ@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rclone-python: init at 0.1.12
-Date: Thu, 15 Feb 2024 04:28:44 +0000
-Message-ID: <288952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.rclone-python: init at 0.1.12
+Date: Thu, 15 Feb 2024 04:28:45 +0000
+Message-ID: <288952.patch.09fa1c430715@nixpkgs.nixlore.dev>
+In-Reply-To: <288952@nixpkgs.nixlore.dev>
+References: <288952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288952/commits/09fa1c430715479f5e4923f59d58a268aa126348
 X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A python module
-
-> A python wrapper for rclone that makes rclone's functionality usable in python. rclone needs to be installed on the system for the wrapper to work.
-
-pretty straight forward, I added rclone as a propagated build input, as this is a module required for it, however if the recommended way is for the user to install it separately, I can adjust the code as required.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
+ .../python-modules/rclone-python/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rclone-python/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288952
-base-commit: 893e5bd84c21a86c271864e6c26944f228d1ddb1
+diff --git a/pkgs/development/python-modules/rclone-python/default.nix b/pkgs/development/python-modules/rclone-python/default.nix
+new file mode 100644
+index 000000000000..f6f378d1301b
+--- /dev/null
++++ b/pkgs/development/python-modules/rclone-python/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  rich,
++  rclone,
++}:
++
++buildPythonPackage rec {
++  pname = "rclone-python";
++  version = "0.1.12";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "kqHSHF4iVXTbQ4kIpCUi7/l+Rn8L/uvSAHyDcjqDSos=";
++  };
++
++  propagatedBuildInputs = [
++    rclone
++    rich
++  ];
++
++  # tests require working internet connection
++  doCheck = false;
++
++  pythonImportsCheck = [ "rclone_python" ];
++
++  meta = {
++    description = "Python wrapper for rclone";
++    homepage = "https://github.com/Johannes11833/rclone_python";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ CaptainJawZ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 92354bbb789b..a35d65ec46e1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12495,6 +12495,8 @@ self: super: with self; {
+ 
+   rchitect = callPackage ../development/python-modules/rchitect { };
+ 
++  rclone-python = callPackage ../development/python-modules/rclone-python { };
++
+   rcssmin = callPackage ../development/python-modules/rcssmin { };
+ 
+   rdflib = callPackage ../development/python-modules/rdflib { };

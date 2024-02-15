@@ -1,36 +1,32 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php83: 8.3.2 -> 8.3.3
-Date: Thu, 15 Feb 2024 22:31:28 +0000
-Message-ID: <289154.patch.f6af76f43dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <289154@nixpkgs.nixlore.dev>
-References: <289154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Thu, 15 Feb 2024 22:32:57 +0000
+Message-ID: <289108.c1947447146@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289154/commits/f6af76f43dd657d9ab398d1bcfd34d2609d94732
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1947447146
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/php/php-src/compare/php-8.3.2..php-8.3.3
-Changelog: https://github.com/php/php-src/blob/3a832a2aad405466c24a5e8e5798cf9de14fda14/NEWS#L3
-(cherry picked from commit 7323b4ae7257295f802c692de5c9f83b64eec283)
----
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> g++ is not available on Darwin ?
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index 877bde775262..ee2bf413a426 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.2";
--    hash = "sha256-WCs8g3qNlS7//idKXklwbEOojBYoMMKow1gIn+dEkoQ=";
-+    version = "8.3.3";
-+    hash = "sha256-qvthO6eVlKI/5yL46QrUczAGEL+A50uKpS2pysLcTio=";
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+It is kind of, it's just clang under the covers.
+```console
+$ sw_vers
+ProductName:            macOS
+ProductVersion:         14.2.1
+BuildVersion:           23C71
+$ arch
+arm64
+$ file /usr/bin/g++
+/usr/bin/g++: Mach-O universal binary with 2 architectures: [x86_64:\012- Mach-O 64-bit x86_64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|PIE>] [\012- arm64e (caps: 0x2):\012- Mach-O 64-bit arm64e (caps: PAC00) executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|PIE>]
+$ /usr/bin/g++ --version
+Apple clang version 15.0.0 (clang-1500.1.0.2.5)
+Target: arm64-apple-darwin23.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+```

@@ -1,28 +1,51 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinyproxy: fix the quotes around the filter path
-Date: Thu, 15 Feb 2024 13:00:06 +0000
-Message-ID: <289025.rc1490974239@nixpkgs.nixlore.dev>
-In-Reply-To: <289025.rc1490940615@nixpkgs.nixlore.dev>
-References: <289025@nixpkgs.nixlore.dev> <289025.rc1490940615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperless-ngx: 2.5.0 -> 2.5.2
+Date: Thu, 15 Feb 2024 13:02:20 +0000
+Message-ID: <289036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289025#discussion_r1490974239
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289036
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
-> @@ -4,9 +4,11 @@ with lib;
->  
->  let
->    cfg = config.services.tinyproxy;
-> +  containsPath = value: if builtins.isString value then lib.hasPrefix "/" value else false;
->    mkValueStringTinyproxy = with lib; v:
->          if true  ==         v then "yes"
->          else if false ==    v then "no"
-> +        else if containsPath v then ''"${v}"''
 
-The containsPath is the function I've defined above :)
-It's far from perfect but tinyproxy has a weird config file syntax. 
-I'll test your proposal but I'm not sure it will work because I tried with some type checking and since it's not really a path but a string containing a path it was not working.
+## Description of changes
+
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.5.2
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.5.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289036
+base-commit: 7727237a78b92a32a8cea8396ea0a011217e13ee

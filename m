@@ -1,22 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-rs: fix darwin build
-Date: Thu, 15 Feb 2024 07:14:24 +0000
-Message-ID: <288804.r1881955064@nixpkgs.nixlore.dev>
-In-Reply-To: <288804@nixpkgs.nixlore.dev>
-References: <288804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: remove "-dev" suffix from `-version` output
+Date: Thu, 15 Feb 2024 07:15:20 +0000
+Message-ID: <288878.r1881956283@nixpkgs.nixlore.dev>
+In-Reply-To: <288878@nixpkgs.nixlore.dev>
+References: <288878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288804#pullrequestreview-1881955064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288878#pullrequestreview-1881956283
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-> ofborg build successed.
+LGTM 😉
 
-Oh all right.
-`nix build github:ocfox/nixpkgs/speedtest-rs#speedtest-rs -L --refresh --system aarch64-darwin` still fails for me but if it works on ofborg, then I think that we should go on and merge.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

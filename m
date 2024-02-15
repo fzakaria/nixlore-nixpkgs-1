@@ -1,60 +1,96 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: freenginx: init at 1.24.0
-Date: Thu, 15 Feb 2024 10:15:26 +0000
-Message-ID: <289006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freenginx: init at 1.24.0
+Date: Thu, 15 Feb 2024 10:15:27 +0000
+Message-ID: <289006.patch.350d22d28a14@nixpkgs.nixlore.dev>
+In-Reply-To: <289006@nixpkgs.nixlore.dev>
+References: <289006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289006/commits/350d22d28a1411c528a5bdc060db925dbd7a2210
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://mailman.nginx.org/pipermail/nginx-devel/2024-February/K5IC6VYO2PB7N4HRP2FUQIBIBCGP4WAU.html
-
-cc: @fpletz @raitobezarius @ajs124 @dasJ
-
-Hello nginx maintainers. The project has been forked by one of the core developers Maxim Dounin.
-I don't see why we wouldn't package both for any interested users.
-I'm mostly opening this PR to trigger discussion about how similar or separate to keep things.
-I guess it could be kept the same (build and modules) until divergence is necessary.
-
-I'm happy to help out with maintaining freenginx.
-
-As a note current stable is the exact same as original nginx. I've not checked the mainline as I just wanted to kick things off now.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/generic.nix     | 14 ++++++++++----
+ pkgs/servers/http/nginx/stable-free.nix |  8 ++++++++
+ pkgs/top-level/all-packages.nix         | 11 +++++++++++
+ 3 files changed, 29 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/http/nginx/stable-free.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289006
-base-commit: ad67cfaa3ac4acb221b4b2ecab4755bcf2777515
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 81e785e4ec73..1eaa442f4d71 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -18,6 +18,7 @@ outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre, libxml2, libxslt
+ , nginxVersion ? version
+ , src ? null # defaults to upstream nginx ${version}
+ , hash ? null # when not specifying src
++, freenginx ? false
+ , configureFlags ? []
+ , nativeBuildInputs ? []
+ , buildInputs ? []
+@@ -54,10 +55,15 @@ stdenv.mkDerivation {
+ 
+   outputs = [ "out" "doc" ];
+ 
+-  src = if src != null then src else fetchurl {
+-    url = "https://nginx.org/download/nginx-${version}.tar.gz";
+-    inherit hash;
+-  };
++  src =
++    let
++      domain = if freenginx then "freenginx.org" else "nginx.org";
++    in
++    if src != null then src else
++    fetchurl {
++      url = "https://${domain}/download/nginx-${version}.tar.gz";
++      inherit hash;
++    };
+ 
+   nativeBuildInputs = [
+     installShellFiles
+diff --git a/pkgs/servers/http/nginx/stable-free.nix b/pkgs/servers/http/nginx/stable-free.nix
+new file mode 100644
+index 000000000000..045bb879e58e
+--- /dev/null
++++ b/pkgs/servers/http/nginx/stable-free.nix
+@@ -0,0 +1,8 @@
++{ callPackage, ... } @ args:
++
++callPackage ./generic.nix args {
++  pname = "freenginx";
++  version = "1.24.0";
++  freenginx = true;
++  hash = "sha256-d6JUFje5KmIePudndsi3tAz21wfmm6U6lAKD4w/y9V0=";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0792f2808ad6..30b1453b6fea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26576,6 +26576,8 @@ with pkgs;
+ 
+   nginx = nginxStable;
+ 
++  freenginx = freenginxStable;
++
+   nginx-doc = callPackage ../data/documentation/nginx-doc { };
+ 
+   nginxQuic = callPackage ../servers/http/nginx/quic.nix {
+@@ -26596,6 +26598,15 @@ with pkgs;
+     modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+   };
+ 
++  freenginxStable = callPackage ../servers/http/nginx/stable-free.nix {
++    zlib = zlib-ng.override { withZlibCompat = true; };
++    withPerl = false;
++    # We don't use `with` statement here on purpose!
++    # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
++    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
++  };
++
++
+   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+     withKTLS = true;

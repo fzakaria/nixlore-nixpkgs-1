@@ -1,17 +1,17 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.3.4 -> 24.0.0
-Date: Thu, 15 Feb 2024 10:44:15 +0000
-Message-ID: <285595.c1945821002@nixpkgs.nixlore.dev>
-In-Reply-To: <285595@nixpkgs.nixlore.dev>
-References: <285595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgbouncer: systemd support
+Date: Thu, 15 Feb 2024 11:58:54 +0000
+Message-ID: <285866.c1945955520@nixpkgs.nixlore.dev>
+In-Reply-To: <285866@nixpkgs.nixlore.dev>
+References: <285866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285595#issuecomment-1945821002
-X-GitHub-Login: jalil-salame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285866#issuecomment-1945955520
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this is sufficient to base and test on a merge-base of master and staging. (except any other updates to the mesa expression)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I had to delete another patch file (it was deleted after this PR was made so I got a conflict). I left my computer running. I'm busy for the next 4h or so, when I come back it it hopefully done c:
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3443

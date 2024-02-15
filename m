@@ -1,96 +1,147 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/48] mate.mate-wayland-session: init at 1.28.3
-Date: Thu, 15 Feb 2024 14:47:08 +0000
-Message-ID: <289062.patch.6865836c3def@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/48] nixos/mate: Add enableWaylandSession option
+Date: Thu, 15 Feb 2024 14:47:09 +0000
+Message-ID: <289062.patch.398cce395cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/6865836c3def7d19993a7242bef2ed23ace21926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/398cce395cc4d41864c6ddbd7ec4b0226b1e25bd
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Make this an opt-in for now since the session is in early stage
+and introduces a new set of wayfire closure.
 ---
- pkgs/desktops/mate/default.nix                |  1 +
- .../mate/mate-wayland-session/default.nix     | 58 +++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-wayland-session/default.nix
+ .../services/x11/desktop-managers/mate.nix    | 111 ++++++++++--------
+ 1 file changed, 61 insertions(+), 50 deletions(-)
 
-diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 219d9d3648a9..79d929907f05 100644
---- a/pkgs/desktops/mate/default.nix
-+++ b/pkgs/desktops/mate/default.nix
-@@ -50,6 +50,7 @@ let
-     mate-user-guide = callPackage ./mate-user-guide { };
-     mate-user-share = callPackage ./mate-user-share { };
-     mate-utils = callPackage ./mate-utils { };
-+    mate-wayland-session = callPackage ./mate-wayland-session { };
-     mozo = callPackage ./mozo { };
-     pluma = callPackage ./pluma { };
-     python-caja = callPackage ./python-caja { };
-diff --git a/pkgs/desktops/mate/mate-wayland-session/default.nix b/pkgs/desktops/mate/mate-wayland-session/default.nix
-new file mode 100644
-index 000000000000..b803caa7048f
---- /dev/null
-+++ b/pkgs/desktops/mate/mate-wayland-session/default.nix
-@@ -0,0 +1,58 @@
-+{ stdenvNoCC
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, glib
-+, mate-polkit
-+, mate-notification-daemon
-+, wayfire
-+, wayfirePlugins
-+, gitUpdater
-+}:
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 0aa96143994d..957eac7848e7 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -34,6 +34,8 @@ in
+         type = types.listOf types.package;
+         description = lib.mdDoc "Extra extensions to add to caja.";
+       };
 +
-+stdenvNoCC.mkDerivation rec {
-+  pname = "mate-wayland-session";
-+  version = "1.28.3";
++      enableWaylandSession = mkEnableOption (lib.mdDoc "MATE Wayland session");
+     };
+ 
+     environment.mate.excludePackages = mkOption {
+@@ -45,54 +47,63 @@ in
+ 
+   };
+ 
+-  config = mkIf cfg.enable {
+-
+-    services.xserver.displayManager.sessionPackages = [
+-      pkgs.mate.mate-session-manager
+-    ];
+-
+-    # Debugging
+-    environment.sessionVariables.MATE_SESSION_DEBUG = mkIf cfg.debug "1";
+-
+-    environment.systemPackages = utils.removePackagesByName
+-      (pkgs.mate.basePackages ++
+-      pkgs.mate.extraPackages ++
+-      [
+-        (pkgs.mate.caja-with-extensions.override {
+-          extensions = cfg.extraCajaExtensions;
+-        })
+-        (pkgs.mate.mate-panel-with-applets.override {
+-          applets = cfg.extraPanelApplets;
+-        })
+-        pkgs.desktop-file-utils
+-        pkgs.glib
+-        pkgs.gtk3.out
+-        pkgs.shared-mime-info
+-        pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
+-        pkgs.yelp # for 'Contents' in 'Help' menus
+-      ])
+-      config.environment.mate.excludePackages;
+-
+-    programs.dconf.enable = true;
+-    # Shell integration for VTE terminals
+-    programs.bash.vteIntegration = mkDefault true;
+-    programs.zsh.vteIntegration = mkDefault true;
+-
+-    # Mate uses this for printing
+-    programs.system-config-printer.enable = (mkIf config.services.printing.enable (mkDefault true));
+-
+-    services.gnome.at-spi2-core.enable = true;
+-    services.gnome.gnome-keyring.enable = true;
+-    services.udev.packages = [ pkgs.mate.mate-settings-daemon ];
+-    services.gvfs.enable = true;
+-    services.upower.enable = config.powerManagement.enable;
+-    services.xserver.libinput.enable = mkDefault true;
+-
+-    security.pam.services.mate-screensaver.unixAuth = true;
+-
+-    xdg.portal.configPackages = mkDefault [ pkgs.mate.mate-desktop ];
+-
+-    environment.pathsToLink = [ "/share" ];
+-  };
+-
++  config = mkMerge [
++    (mkIf (cfg.enable || cfg.enableWaylandSession) {
++      services.xserver.displayManager.sessionPackages = [
++        pkgs.mate.mate-session-manager
++      ];
 +
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "mate-wayland-session";
-+    rev = "v${version}";
-+    hash = "sha256-sUAq2BylsvjYn8Lt+nm4yIfVhzIEefxKZYnhJnuxjs0=";
-+  };
++      # Debugging
++      environment.sessionVariables.MATE_SESSION_DEBUG = mkIf cfg.debug "1";
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    glib
++      environment.systemPackages = utils.removePackagesByName
++        (pkgs.mate.basePackages ++
++        pkgs.mate.extraPackages ++
++        [
++          (pkgs.mate.caja-with-extensions.override {
++            extensions = cfg.extraCajaExtensions;
++          })
++          (pkgs.mate.mate-panel-with-applets.override {
++            applets = cfg.extraPanelApplets;
++          })
++          pkgs.desktop-file-utils
++          pkgs.glib
++          pkgs.gtk3.out
++          pkgs.shared-mime-info
++          pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
++          pkgs.yelp # for 'Contents' in 'Help' menus
++        ])
++        config.environment.mate.excludePackages;
++
++      programs.dconf.enable = true;
++      # Shell integration for VTE terminals
++      programs.bash.vteIntegration = mkDefault true;
++      programs.zsh.vteIntegration = mkDefault true;
++
++      # Mate uses this for printing
++      programs.system-config-printer.enable = (mkIf config.services.printing.enable (mkDefault true));
++
++      services.gnome.at-spi2-core.enable = true;
++      services.gnome.gnome-keyring.enable = true;
++      services.udev.packages = [ pkgs.mate.mate-settings-daemon ];
++      services.gvfs.enable = true;
++      services.upower.enable = config.powerManagement.enable;
++      services.xserver.libinput.enable = mkDefault true;
++
++      security.pam.services.mate-screensaver.unixAuth = true;
++
++      xdg.portal.configPackages = mkDefault [ pkgs.mate.mate-desktop ];
++
++      environment.pathsToLink = [ "/share" ];
++    })
++    (mkIf cfg.enableWaylandSession {
++      programs.wayfire.enable = true;
++      programs.wayfire.plugins = [ pkgs.wayfirePlugins.firedecor ];
++
++      environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${pkgs.mate.mate-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
++
++      environment.systemPackages = [ pkgs.mate.mate-wayland-session ];
++      services.xserver.displayManager.sessionPackages = [ pkgs.mate.mate-wayland-session ];
++    })
 +  ];
-+
-+  postPatch = ''
-+    substituteInPlace session/mate-wayland-components.sh \
-+      --replace-fail "polkit-mate-authentication-agent-1" "${mate-polkit}/libexec/polkit-mate-authentication-agent-1" \
-+      --replace-fail "mate-notification-daemon" "${mate-notification-daemon}/libexec/mate-notification-daemon" \
-+      --replace-fail "cat /usr/bin/blueman-applet" "command -v blueman-applet" \
-+      --replace-fail "cat /usr/bin/gnome-keyring-daemon" "command -v gnome-keyring-daemon"
-+
-+    # Ensure wayfire.ini is writable, as this script tries to modify it later.
-+    substituteInPlace session/mate-wayland.sh \
-+      --replace-fail "cp /usr/share/doc/wayfire/examples/wayfire.ini" "cp --no-preserve=mode,ownership ${wayfire.src}/wayfire.ini" \
-+      --replace-fail "/usr/share/doc/wayfire/examples/wayfire.ini" "${wayfire.src}/wayfire.ini" \
-+      --replace-fail "/usr/lib/x86_64-linux-gnu/wayfire/libfiredecor.so" "${wayfirePlugins.firedecor}/lib/wayfire/libfiredecor.so" \
-+      --replace-fail "/usr/share/doc/firedecor/firedecor.config" "$out/share/doc/firedecor/firedecor.config"
-+  '';
-+
-+  passthru = {
-+    providedSessions = [ "MATE" ];
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-+  meta = with lib; {
-+    description = "Wayland session using Wayfire for the MATE desktop";
-+    homepage = "https://mate-desktop.org";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = teams.mate.members;
-+  };
-+}
+ }

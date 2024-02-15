@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: unstable-2024-01-06 -> unstable-2024-02-13
-Date: Thu, 15 Feb 2024 17:32:54 +0000
-Message-ID: <289026.merged.1708018374@nixpkgs.nixlore.dev>
-In-Reply-To: <289026@nixpkgs.nixlore.dev>
-References: <289026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.228.0 -> 0.229.0
+Date: Thu, 15 Feb 2024 17:33:32 +0000
+Message-ID: <288948.merged.1708018412@nixpkgs.nixlore.dev>
+In-Reply-To: <288948@nixpkgs.nixlore.dev>
+References: <288948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289026
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288948
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4714eaa14b3f80ed97028590974a0dee08f7efdd.
+Merged into master as 0f380da795bf5fdabfcf5158a32307c00291cde8.

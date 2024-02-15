@@ -1,57 +1,80 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/48] mate.mate-user-share: 1.26.0 -> 1.28.0
-Date: Thu, 15 Feb 2024 14:47:05 +0000
-Message-ID: <289062.patch.9e31001c4b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/48] nixos/mate: Add extraPanelApplets, extraCajaExtensions option
+Date: Thu, 15 Feb 2024 14:47:06 +0000
+Message-ID: <289062.patch.b45faa98347c@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/9e31001c4b6f77eef7697267c50ef8639462ca73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/b45faa98347c82d4744d578e34bb72949322c97d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-user-share/compare/v1.26.0...v1.28.0
+Hopefully this is more user-friendly.
 ---
- pkgs/desktops/mate/mate-user-share/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../services/x11/desktop-managers/mate.nix    | 20 +++++++++++++++++++
+ pkgs/desktops/mate/default.nix                |  3 +--
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-user-share/default.nix b/pkgs/desktops/mate/mate-user-share/default.nix
-index 84204e3e34be..3e33e4fd47a4 100644
---- a/pkgs/desktops/mate/mate-user-share/default.nix
-+++ b/pkgs/desktops/mate/mate-user-share/default.nix
-@@ -5,6 +5,7 @@
- , gettext
- , itstool
- , gtk3
-+, caja
- , dbus-glib
- , libnotify
- , libxml2
-@@ -21,11 +22,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mate-user-share";
--  version = "1.26.0";
-+  version = "1.28.0";
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 2eec827e2585..0aa96143994d 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -20,6 +20,20 @@ in
+       };
  
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1wh0b4qw5wzpl7sg44lpwjb9r6xllch3xfz8c2cchl8rcgbh2kph";
-+    sha256 = "iYVgmZkXllE0jkl+8I81C4YIG5expKcwQHfurlc5rjg=";
-   };
+       debug = mkEnableOption (lib.mdDoc "mate-session debug messages");
++
++      extraPanelApplets = mkOption {
++        default = [ ];
++        example = literalExpression "with pkgs.mate; [ mate-applets ]";
++        type = types.listOf types.package;
++        description = lib.mdDoc "Extra applets to add to mate-panel.";
++      };
++
++      extraCajaExtensions = mkOption {
++        default = [ ];
++        example = lib.literalExpression "with pkgs.mate; [ caja-extensions ]";
++        type = types.listOf types.package;
++        description = lib.mdDoc "Extra extensions to add to caja.";
++      };
+     };
  
-   nativeBuildInputs = [
-@@ -38,10 +39,10 @@ stdenv.mkDerivation rec {
+     environment.mate.excludePackages = mkOption {
+@@ -44,6 +58,12 @@ in
+       (pkgs.mate.basePackages ++
+       pkgs.mate.extraPackages ++
+       [
++        (pkgs.mate.caja-with-extensions.override {
++          extensions = cfg.extraCajaExtensions;
++        })
++        (pkgs.mate.mate-panel-with-applets.override {
++          applets = cfg.extraPanelApplets;
++        })
+         pkgs.desktop-file-utils
+         pkgs.glib
+         pkgs.gtk3.out
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index 18c019cf3f99..219d9d3648a9 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -54,8 +54,8 @@ let
+     pluma = callPackage ./pluma { };
+     python-caja = callPackage ./python-caja { };
  
-   buildInputs = [
-     gtk3
-+    caja
-     dbus-glib
-     libnotify
-     libcanberra-gtk3
--    mate.caja
-     hicolor-icon-theme
-     # Should mod_dnssd and apacheHttpd be runtime dependencies?
-     # In gnome-user-share they are not.
++    # Caja and mate-panel are managed in NixOS module.
+     basePackages = [
+-      caja-with-extensions
+       libmatekbd
+       libmatemixer
+       libmateweather
+@@ -66,7 +66,6 @@ let
+       mate-icon-theme
+       mate-menus
+       mate-notification-daemon
+-      mate-panel-with-applets
+       mate-polkit
+       mate-session-manager
+       mate-settings-daemon

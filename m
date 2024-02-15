@@ -1,10 +1,10 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildBazelPackage: make dependency injection possible
-Date: Thu, 15 Feb 2024 11:08:05 +0000
-Message-ID: <289015@nixpkgs.nixlore.dev>
+Subject: buildBazelPackage: fetchAttrs: ${name}-deps.tar.gz is platform-dependent
+Date: Thu, 15 Feb 2024 11:14:30 +0000
+Message-ID: <289016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289016
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,13 +12,11 @@ Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-From what I see, the way we package jaxlib and tensorflow is unsustainable. One of the symptoms is the deeply nested conditional expressions for the hashes of the vendored dependencies (`fetchAttrs`). Besides, `fetchAttrs` is potentially a bootstrap, package set consistency, and security issue.
+Related to https://github.com/NixOS/nixpkgs/issues/289015 and https://github.com/NixOS/nixpkgs/issues/224446, `buildBazelPackage` currently fetches only the current platform's/current configuration's vendored dependencies. This leads to expressions like this: https://github.com/NixOS/nixpkgs/blob/4f1af5ac1691dc40c78a12a2279d2a368a508ac1/pkgs/development/python-modules/tensorflow/default.nix#L420-L429
 
-Consider if it's feasible to automatically generate something like "bazel repositories" that ingest pkg-config/cmake exports from `buildInputs`, and if it's possible to substitute bazel's "source builds" of the vendored dependencies with the ingested targets in a generic manner
-
-Possibly a relevant discussion upstream, limited to bzlmod: https://github.com/bazelbuild/bazel/discussions/20581
+Consider if it's possible to fetch dependencies in (1) a platform-agnostic way, and (2) configuration (in case of tensorflow: cpu, cuda, rocm) agnostic way
 
 CC  @NixOS/bazel @zeuner @layus @aaronmondal @NixOS/cuda-maintainers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/289015
+GitHub: https://github.com/NixOS/nixpkgs/issues/289016

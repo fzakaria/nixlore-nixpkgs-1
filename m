@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitmagnet: 0.6.2 -> 0.7.0
-Date: Thu, 15 Feb 2024 09:22:44 +0000
-Message-ID: <288994.patch.21f77255c17b@nixpkgs.nixlore.dev>
-In-Reply-To: <288994@nixpkgs.nixlore.dev>
-References: <288994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-applibrary: unstable-2024-01-03 -> 0-unstable-2024-02-09
+Date: Thu, 15 Feb 2024 09:23:14 +0000
+Message-ID: <288987.c1945679074@nixpkgs.nixlore.dev>
+In-Reply-To: <288987@nixpkgs.nixlore.dev>
+References: <288987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288994/commits/21f77255c17b90297813cffb9d99df0902b3fad6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288987#issuecomment-1945679074
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitmagnet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+sorry cant get it working, but I understand that it shouldn't block this PR
+```
+ ./results/cosmic-applibrary/bin/cosmic-app-library 
+ ERROR cosmic_app_library::app > NoConfigDirectory
+Error getting config: com.system76.CosmicTheme.Dark [NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory, NoConfigDirectory]
 
-diff --git a/pkgs/by-name/bi/bitmagnet/package.nix b/pkgs/by-name/bi/bitmagnet/package.nix
-index f09920f77785..3c8f5b6c7605 100644
---- a/pkgs/by-name/bi/bitmagnet/package.nix
-+++ b/pkgs/by-name/bi/bitmagnet/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "bitmagnet";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitmagnet-io";
-     repo = "bitmagnet";
-     rev = "v${version}";
--    hash = "sha256-17jRktEqBCAXiddx8FnqHg3+c/03nqKHC8BQc9AhQA0=";
-+    hash = "sha256-lomTfG6Fo4IywI8VMRvv4mBNRxLCq6IQGIuaR61UwOE=";
-   };
- 
--  vendorHash = "sha256-YfsSz72CeHdrh5610Ilo1NYxlCT993hxWRWh0OsvEQc=";
-+  vendorHash = "sha256-tKU4GoaEwwdbpWjojx+Z/mWxXKjceJPYRg5UTpYzad4=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+```

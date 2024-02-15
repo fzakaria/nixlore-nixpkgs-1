@@ -1,15 +1,17 @@
-From: "tarantoj" <tarantoj@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typos-lsp: init at 0.1.12
-Date: Thu, 15 Feb 2024 12:53:30 +0000
-Message-ID: <289022.c1946042196@nixpkgs.nixlore.dev>
-In-Reply-To: <289022@nixpkgs.nixlore.dev>
-References: <289022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] lxd-container-image: set mode of configuration.nix
+Date: Thu, 15 Feb 2024 12:53:59 +0000
+Message-ID: <289032.r1882695240@nixpkgs.nixlore.dev>
+In-Reply-To: <289032@nixpkgs.nixlore.dev>
+References: <289032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022#issuecomment-1946042196
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289032#pullrequestreview-1882695240
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, will address shortly
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

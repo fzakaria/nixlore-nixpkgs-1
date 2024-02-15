@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
-Date: Thu, 15 Feb 2024 15:10:49 +0000
-Message-ID: <285505.c1946290793@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 17:19:22 +0000
+Message-ID: <285505.c1946654149@nixpkgs.nixlore.dev>
 In-Reply-To: <285505@nixpkgs.nixlore.dev>
 References: <285505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1946290793
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1946654149
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs` happens to be part of the `<pkg>.override` interface, which is a common anti-pattern that makes it difficult to override the pakage.
+> > ~~I'll test locally/on LXPLUS these 2 days.~~
+> 
+> ~~I tried PyXRootD today. It largely works with LD_LIBRARY_PATH set to `${xrootd.out}/lib`. However, I haven't got a way to write a Python-based `xrdcp` alternative for `passthru.tests`.~~
 
-The purpose of such `pkgs` in the current expression is to access `pkgs.xrootd` instead of `pythonPackages.xrootd`. In this case, it seems to be a common practice to just name the argument `xrootd`, and specify `{ inherit (pkgs) xrootd; }` for `callPackage`. Just opened #289072 to fix it.
+~~About LD_LIBRARY_PATH, I did not need it this time. What is a trigger for it? Is there a reproducer with a public URL?~~

@@ -1,80 +1,112 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/48] nixos/mate: Add extraPanelApplets, extraCajaExtensions option
-Date: Thu, 15 Feb 2024 14:47:06 +0000
-Message-ID: <289062.patch.b45faa98347c@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/48] wayfirePlugins.firedecor: init at 2023-10-23
+Date: Thu, 15 Feb 2024 14:47:07 +0000
+Message-ID: <289062.patch.148aa398b78a@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/b45faa98347c82d4744d578e34bb72949322c97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/148aa398b78a88ec6f4cd871907c9513b63146c6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully this is more user-friendly.
+mntmn/Firedecor is the fork used for Debian packaging.
 ---
- .../services/x11/desktop-managers/mate.nix    | 20 +++++++++++++++++++
- pkgs/desktops/mate/default.nix                |  3 +--
- 2 files changed, 21 insertions(+), 2 deletions(-)
+ .../window-managers/wayfire/firedecor.nix     | 73 +++++++++++++++++++
+ .../window-managers/wayfire/plugins.nix       |  1 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wayfire/firedecor.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-index 2eec827e2585..0aa96143994d 100644
---- a/nixos/modules/services/x11/desktop-managers/mate.nix
-+++ b/nixos/modules/services/x11/desktop-managers/mate.nix
-@@ -20,6 +20,20 @@ in
-       };
- 
-       debug = mkEnableOption (lib.mdDoc "mate-session debug messages");
+diff --git a/pkgs/applications/window-managers/wayfire/firedecor.nix b/pkgs/applications/window-managers/wayfire/firedecor.nix
+new file mode 100644
+index 000000000000..ce42f6fc6886
+--- /dev/null
++++ b/pkgs/applications/window-managers/wayfire/firedecor.nix
+@@ -0,0 +1,73 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, boost
++, cairo
++, glib
++, libGL
++, libinput
++, librsvg
++, libxkbcommon
++, pango
++, udev
++, wayfire
++, wayland
++, wf-config
++, xcbutilwm
++, mate
++}:
 +
-+      extraPanelApplets = mkOption {
-+        default = [ ];
-+        example = literalExpression "with pkgs.mate; [ mate-applets ]";
-+        type = types.listOf types.package;
-+        description = lib.mdDoc "Extra applets to add to mate-panel.";
-+      };
++stdenv.mkDerivation (finalAttrs: {
++  pname = "firedecor";
++  version = "2023-10-23";
 +
-+      extraCajaExtensions = mkOption {
-+        default = [ ];
-+        example = lib.literalExpression "with pkgs.mate; [ caja-extensions ]";
-+        type = types.listOf types.package;
-+        description = lib.mdDoc "Extra extensions to add to caja.";
-+      };
-     };
- 
-     environment.mate.excludePackages = mkOption {
-@@ -44,6 +58,12 @@ in
-       (pkgs.mate.basePackages ++
-       pkgs.mate.extraPackages ++
-       [
-+        (pkgs.mate.caja-with-extensions.override {
-+          extensions = cfg.extraCajaExtensions;
-+        })
-+        (pkgs.mate.mate-panel-with-applets.override {
-+          applets = cfg.extraPanelApplets;
-+        })
-         pkgs.desktop-file-utils
-         pkgs.glib
-         pkgs.gtk3.out
-diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 18c019cf3f99..219d9d3648a9 100644
---- a/pkgs/desktops/mate/default.nix
-+++ b/pkgs/desktops/mate/default.nix
-@@ -54,8 +54,8 @@ let
-     pluma = callPackage ./pluma { };
-     python-caja = callPackage ./python-caja { };
- 
-+    # Caja and mate-panel are managed in NixOS module.
-     basePackages = [
--      caja-with-extensions
-       libmatekbd
-       libmatemixer
-       libmateweather
-@@ -66,7 +66,6 @@ let
-       mate-icon-theme
-       mate-menus
-       mate-notification-daemon
--      mate-panel-with-applets
-       mate-polkit
-       mate-session-manager
-       mate-settings-daemon
++  src = fetchFromGitHub {
++    owner = "mntmn";
++    repo = "Firedecor";
++    rev = finalAttrs.version;
++    hash = "sha256-7or8HkmIZnLpXEZzUhJ3u8SIPfIQFgn32Ju/5OzK06Y=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost
++    cairo
++    glib
++    libGL
++    libinput
++    librsvg
++    libxkbcommon
++    pango
++    udev
++    wayfire
++    wayland
++    wf-config
++    xcbutilwm
++  ];
++
++  postPatch = ''
++    substituteInPlace src/firedecor-theme.cpp \
++      --replace-fail "/usr/share" "/run/current-system/sw/share"
++  '';
++
++  env = {
++    PKG_CONFIG_WAYFIRE_PLUGINDIR = "${placeholder "out"}/lib/wayfire";
++    PKG_CONFIG_WAYFIRE_METADATADIR = "${placeholder "out"}/share/wayfire/metadata";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/mntmn/Firedecor";
++    description = "Advanced window decoration plugin for the Wayfire window manager";
++    license = licenses.mit;
++    inherit (mate.mate-wayland-session.meta) maintainers;
++    inherit (wayfire.meta) platforms;
++  };
++})
+diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
+index 86f522cdd68d..b8af85aafd0d 100644
+--- a/pkgs/applications/window-managers/wayfire/plugins.nix
++++ b/pkgs/applications/window-managers/wayfire/plugins.nix
+@@ -4,6 +4,7 @@ lib.makeScope pkgs.newScope (self:
+   let
+     inherit (self) callPackage;
+   in {
++    firedecor = callPackage ./firedecor.nix { };
+     wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
+     wcm = callPackage ./wcm.nix { };
+     wf-shell = callPackage ./wf-shell.nix { };

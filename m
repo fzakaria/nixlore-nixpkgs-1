@@ -1,62 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/48] mate.mate-gsettings-overrides: init
-Date: Thu, 15 Feb 2024 14:47:10 +0000
-Message-ID: <289062.patch.14877de6ad51@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/48] nixosTests.mate: Add trivial tests for MATE 1.28 changes
+Date: Thu, 15 Feb 2024 14:47:11 +0000
+Message-ID: <289062.patch.abd9d0bec5f2@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/14877de6ad51b3f9ebb46ee431c870af233353cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/abd9d0bec5f2e8229f1d48592669beb0b442593d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix                |  1 +
- .../mate/mate-gsettings-overrides/default.nix | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-gsettings-overrides/default.nix
+ nixos/tests/mate.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 79d929907f05..da8c8e065789 100644
---- a/pkgs/desktops/mate/default.nix
-+++ b/pkgs/desktops/mate/default.nix
-@@ -27,6 +27,7 @@ let
-     mate-common = callPackage ./mate-common { };
-     mate-control-center = callPackage ./mate-control-center { };
-     mate-desktop = callPackage ./mate-desktop { };
-+    mate-gsettings-overrides = callPackage ./mate-gsettings-overrides { };
-     mate-icon-theme = callPackage ./mate-icon-theme { };
-     mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
-     mate-indicator-applet = callPackage ./mate-indicator-applet { };
-diff --git a/pkgs/desktops/mate/mate-gsettings-overrides/default.nix b/pkgs/desktops/mate/mate-gsettings-overrides/default.nix
-new file mode 100644
-index 000000000000..e9e2c3c3b0b9
---- /dev/null
-+++ b/pkgs/desktops/mate/mate-gsettings-overrides/default.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, runCommand
-+, gsettings-desktop-schemas
-+, mate-wayland-session
-+, glib
-+}:
+diff --git a/nixos/tests/mate.nix b/nixos/tests/mate.nix
+index 48582e18d520..1252ec43cf3d 100644
+--- a/nixos/tests/mate.nix
++++ b/nixos/tests/mate.nix
+@@ -54,6 +54,15 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+           machine.wait_for_text('(Applications|Places|System)')
+           machine.wait_for_text('(Computer|Home|Trash)')
+ 
++      with subtest("Check if various environment variables are set"):
++          machine.succeed("xargs --null --max-args=1 echo < /proc/$(pgrep -xf marco)/environ | grep 'XDG_CURRENT_DESKTOP' | grep 'MATE'")
++          # From mate-panel-with-applets packaging
++          machine.succeed("xargs --null --max-args=1 echo < /proc/$(pgrep -xf mate-panel)/environ | grep 'MATE_PANEL_APPLETS_DIR' | grep '${pkgs.mate.mate-panel-with-applets.pname}'")
 +
-+let
-+  gsettingsOverridePackages = [
-+    gsettings-desktop-schemas
-+    mate-wayland-session
-+  ];
-+in
-+runCommand "mate-gsettings-overrides" { preferLocalBuild = true; } ''
-+  data_dir="$out/share/gsettings-schemas/nixos-gsettings-overrides"
-+  schema_dir="$data_dir/glib-2.0/schemas"
-+  mkdir -p "$schema_dir"
++      with subtest("Check if applets are built with in-process support"):
++          # This is needed for Wayland support
++          machine.fail("pgrep -fa clock-applet")
 +
-+  ${lib.concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"${glib.getSchemaPath pkg}\"/*.gschema.override \"$schema_dir\"") gsettingsOverridePackages}
-+
-+  chmod -R a+w "$data_dir"
-+
-+  ${glib.dev}/bin/glib-compile-schemas --strict "$schema_dir"
-+''
+       with subtest("Lock the screen"):
+           machine.wait_until_succeeds("su - ${user.name} -c '${env} mate-screensaver-command -q' | grep 'The screensaver is inactive'")
+           machine.succeed("su - ${user.name} -c '${env} mate-screensaver-command -l >&2 &'")

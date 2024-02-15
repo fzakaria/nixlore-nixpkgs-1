@@ -1,47 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.scrapy: refactor
-Date: Thu, 15 Feb 2024 00:47:13 +0000
-Message-ID: <288923.patch.c389b763534d@nixpkgs.nixlore.dev>
-In-Reply-To: <288923@nixpkgs.nixlore.dev>
-References: <288923@nixpkgs.nixlore.dev>
+Subject: Package request: fzf-bluetooth
+Date: Thu, 15 Feb 2024 00:52:21 +0000
+Message-ID: <288924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288923/commits/c389b763534d9656136e2f3c6b48d06fd6ba69fd
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288924
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scrapy/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index d6516a890de9..9548f9136e8c 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -21,6 +21,7 @@
- , pythonOlder
- , queuelib
- , service-identity
-+, setuptools
- , sybil
- , testfixtures
- , tldextract
-@@ -32,7 +33,7 @@
- buildPythonPackage rec {
-   pname = "scrapy";
-   version = "2.11.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -44,6 +45,7 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     installShellFiles
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
+An awesome fzf + rofi menu to manage Bluetooth devices.
+
+**Metadata**
+
+* homepage URL: https://github.com/varbhat/fzf-bluetooth
+* source URL: https://github.com/varbhat/fzf-bluetooth
+* license: GPL-3
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288924

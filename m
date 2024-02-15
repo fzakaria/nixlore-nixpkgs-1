@@ -1,60 +1,38 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] zoxide: unstable-2023-11-20 -> 0.9.3
-Date: Thu, 15 Feb 2024 15:12:24 +0000
-Message-ID: <289073.patch.fa9b05bc7907@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] cockpit: 310.2 -> 311
+Date: Thu, 15 Feb 2024 15:12:25 +0000
+Message-ID: <289073.patch.943a0a26d265@nixpkgs.nixlore.dev>
 In-Reply-To: <289073@nixpkgs.nixlore.dev>
 References: <289073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/fa9b05bc7907af726f4d1a3d9f168b2d45f4b872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/943a0a26d265ecd14a2b23d420dc1ef8e16035e6
 X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ajeetdsouza/zoxide/compare/3022cf3686b85288e6fbecb2bd23ad113fd83f3b...v0.9.3
-
-Changelog: https://github.com/ajeetdsouza/zoxide/blob/v0.9.3/CHANGELOG.md
 ---
- pkgs/tools/misc/zoxide/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/co/cockpit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 44863361a088..36b677aa20ba 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index 4e979fa2cdad..b5cee2033ddd 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -44,13 +44,13 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "unstable-2023-11-20";
-+  version = "0.9.3";
+ stdenv.mkDerivation rec {
+   pname = "cockpit";
+-  version = "310.2";
++  version = "311";
  
    src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
--    rev = "3022cf3686b85288e6fbecb2bd23ad113fd83f3b";
--    sha256 = "sha256-ut+/F7cQ5Xamb7T45a78i0mjqnNG9/73jPNaDLxzAx8=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dxdBXoV9X2oA5ig6PK/GuNLRRzO1E0zHJwVFQp7GY2g=";
+     owner = "cockpit-project";
+     repo = "cockpit";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-VaH34UT8kXKZbRPTNvL1afeONb3n6vK0UB1UgWeNRWY=";
++    hash = "sha256-RsOLYvwLu0eNmSZJoCi1dcB2a3JqMbus/gOyL74kCB4=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoSha256 = "sha256-JRWlHwPFqNC/IIKQqRQszx4HHW1XsmROA67KmnxkmWQ=";
-+  cargoHash = "sha256-fNAS2pCt3Oxz8qyn6GnJpx3Tq/EyPzbwns28tKeMqf0=";
- 
-   postInstall = ''
-     installManPage man/man*/*
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A fast cd command that learns your habits";
-     homepage = "https://github.com/ajeetdsouza/zoxide";
--    # changelog = "https://github.com/ajeetdsouza/zoxide/raw/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ajeetdsouza/zoxide/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ ysndr cole-h SuperSandro2000 ];
-     mainProgram = "zoxide";

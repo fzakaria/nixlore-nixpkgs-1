@@ -1,51 +1,49 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "binarycat" <binarycat@envs.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua: fix longstanding bug in lua envHook causing relative module imports to stop working
-Date: Thu, 15 Feb 2024 20:58:09 +0000
-Message-ID: <289135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua*: support relative modules even when there are system modules
+Date: Thu, 15 Feb 2024 20:58:10 +0000
+Message-ID: <289135.patch.ca6452f8edba@nixpkgs.nixlore.dev>
+In-Reply-To: <289135@nixpkgs.nixlore.dev>
+References: <289135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135/commits/ca6452f8edba8aaf9252b692ac821f1313ec9e7a
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-originally thought to only affect luajit, this bug can also affect lua5, such as when running via
-`nix-shell -p lua luaPackages.toml`.
+previously, when the lua setup hook found a system lua module,
+it would simply add that library to LUA_PATH, meaning the default
+path would no longer be used.
 
-this bug was caused by the lua envHook overriding the default package path whenever it found a module.
+for luajit, this bug would always occur, due to it having
+several inbuilt libraries such as luabitop.
 
-## Things done
+lua5 still passed unit tests, simply because the test
+environment doesn't include any system lua libaries,
+but the bug would still occur if lua5 was used in a derivation with
+a buildInput from luaPackages, since that package would be found by
+the envHook and overwrite the default path.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+now, the setup hook will use any system module paths in addition to
+the default path, instead of overriding it.
 ---
+ pkgs/development/interpreters/lua-5/hooks/setup-hook.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289135
-base-commit: 1b0e18a2ffdda52014e282e9c84e525c067ba176
+diff --git a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
+index 1c445b82afde..f5843d888247 100644
+--- a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
++++ b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
+@@ -22,6 +22,11 @@ addToLuaSearchPathWithCustomDelimiter() {
+   # export only if we haven't already got this dir in the search path
+   if [[ ${!varName-} == *"$absPattern"* ]]; then return; fi
+ 
++  # if the path variable has not yet been set, initialize it to ";;"
++  # this is a magic value that will be replaced by the default,
++  # allowing relative modules to be used even when there are system modules.
++  if [[ -v "${varName}" ]]; then export "${varName}=;;"; fi
++
+   export "${varName}=${!varName:+${!varName};}${absPattern}"
+ }
+ 

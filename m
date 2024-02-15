@@ -1,27 +1,15 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentelemetry-collector-contrib: 0.87.0 -> 0.96.0
-Date: Wed, 14 Feb 2024 13:47:11 +0000
-Message-ID: <281809.rc1489490154@nixpkgs.nixlore.dev>
-In-Reply-To: <281809.rc1489470037@nixpkgs.nixlore.dev>
-References: <281809@nixpkgs.nixlore.dev> <281809.rc1489470037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: add extensions and update script
+Date: Thu, 15 Feb 2024 05:58:34 +0000
+Message-ID: <281739.c1945420436@nixpkgs.nixlore.dev>
+In-Reply-To: <281739@nixpkgs.nixlore.dev>
+References: <281739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281809#discussion_r1489490154
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281739#issuecomment-1945420436
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-> @@ -41,16 +42,21 @@ buildGoModule rec {
-> [...]
->  
->    ldflags = [
->      "-s"
->      "-w"
->      "-X github.com/open-telemetry/opentelemetry-collector-contrib/internal/version.Version=v${version}"
->    ];
->  
-> +  passthru.updateScript = nix-update-script { };
-
-Ah TIL, I didn't know that. I guess it just wasn't creating the PRs automatically because the tests were failing
+Okay, thank you @imincik . I had seen before the label `of borg internal error`. I think this was me when I polished the PR (I don't remember correctly what it was, maybe I added a syntax error or so). I will remove this label now by hand because the `ofborg-eval` has been "pending" now for several days.

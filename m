@@ -1,15 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-plugins: add libsamplerate and ffmpeg plugins
-Date: Thu, 15 Feb 2024 00:13:59 +0000
-Message-ID: <288916.c1945121453@nixpkgs.nixlore.dev>
-In-Reply-To: <288916@nixpkgs.nixlore.dev>
-References: <288916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.32.1 -> 0.32.2
+Date: Thu, 15 Feb 2024 00:14:59 +0000
+Message-ID: <288892.c1945124142@nixpkgs.nixlore.dev>
+In-Reply-To: <288892@nixpkgs.nixlore.dev>
+References: <288892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288916#issuecomment-1945121453
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288892#issuecomment-1945124142
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarcWeber In case you prefer these to be put in a separate package, we might reconsider.
+Looks good, builds fine for me. I think I might have something set up incorrectly on my end, can you run it properly?

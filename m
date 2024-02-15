@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: 6.6.1 -> 6.6.2
-Date: Thu, 15 Feb 2024 10:36:44 +0000
-Message-ID: <288842.merged.1707993404@nixpkgs.nixlore.dev>
-In-Reply-To: <288842@nixpkgs.nixlore.dev>
-References: <288842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stereotool: init at 10.21
+Date: Thu, 15 Feb 2024 10:39:49 +0000
+Message-ID: <288992.c1945807284@nixpkgs.nixlore.dev>
+In-Reply-To: <288992@nixpkgs.nixlore.dev>
+References: <288992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#issuecomment-1945807284
+X-GitHub-Login: RudiOnTheAir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2db104ae41dea06fe130b621755dbc71213918d.
+> ... followed the above instructions
+
+Done that. Looks better. And i hope that the future maintanance of this package makes u not so much work (for you)

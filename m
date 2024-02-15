@@ -1,15 +1,15 @@
-From: "thq919" <thq919@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
-Date: Thu, 15 Feb 2024 14:58:17 +0000
-Message-ID: <289044.c1946266694@nixpkgs.nixlore.dev>
-In-Reply-To: <289044@nixpkgs.nixlore.dev>
-References: <289044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.25.3 -> 1.25.4
+Date: Thu, 15 Feb 2024 14:59:19 +0000
+Message-ID: <288837.merged.1708009159@nixpkgs.nixlore.dev>
+In-Reply-To: <288837@nixpkgs.nixlore.dev>
+References: <288837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#issuecomment-1946266694
-X-GitHub-Login: thq919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288837
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is very important to me, you can trust the author
+Merged into master as 3a6b98d5804b6a937bf7da25543c154aa32442c1.

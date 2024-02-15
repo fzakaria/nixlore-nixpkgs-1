@@ -1,105 +1,117 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/48] mate.mate-panel: 1.26.4 -> 1.28.0
-Date: Thu, 15 Feb 2024 14:46:50 +0000
-Message-ID: <289062.patch.2f977d185f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/48] mate.mate-panel-with-applets: init
+Date: Thu, 15 Feb 2024 14:46:51 +0000
+Message-ID: <289062.patch.cbe14f0baf04@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/2f977d185f0acd2df30c6fb27eb133673aaa48b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/cbe14f0baf048e48d93ce101b303ed44f1380c3c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-panel/compare/v1.26.4...v1.28.0
-
-Also enables wayland support.
 ---
- pkgs/desktops/mate/mate-panel/default.nix | 37 +++++++++++++++++------
- 1 file changed, 27 insertions(+), 10 deletions(-)
+ pkgs/desktops/mate/default.nix                | 12 ++++
+ .../desktops/mate/mate-panel/with-applets.nix | 61 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mate-panel/with-applets.nix
 
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 214e1767f25b..75340bf4dc96 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -5,25 +5,31 @@
- , gettext
- , itstool
- , glib
-+, gnome
-+, gtk-layer-shell
-+, gtk3
-+, libmateweather
- , libwnck
- , librsvg
- , libxml2
- , dconf
--, gtk3
--, mate
-+, mate-desktop
-+, mate-menus
- , hicolor-icon-theme
-+, wayland
- , gobject-introspection
- , wrapGAppsHook
-+, marco
- , mateUpdateScript
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "mate-panel";
--  version = "1.26.4";
-+  version = "1.28.0";
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "IHD51RVlfl3c2g2H73KXE9upy3sq0GIjvWdKIcxrPa8=";
-+    sha256 = "s70EoJTQ61vX3DOA728MSdmp1SCXM9fM17RtBmogjLo=";
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index bbd9f8c09989..7c65e36d13db 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -35,6 +35,7 @@ let
+     mate-netbook = callPackage ./mate-netbook { };
+     mate-notification-daemon = callPackage ./mate-notification-daemon { };
+     mate-panel = callPackage ./mate-panel { };
++    mate-panel-with-applets = callPackage ./mate-panel/with-applets.nix { };
+     mate-polkit = callPackage ./mate-polkit { };
+     mate-power-manager = callPackage ./mate-power-manager { };
+     mate-sensors-applet = callPackage ./mate-sensors-applet { };
+@@ -99,6 +100,17 @@ let
+     cajaExtensions = [
+       caja-extensions
+     ];
++
++    panelApplets = [
++      mate-applets
++      mate-indicator-applet
++      mate-netbook
++      mate-notification-daemon
++      mate-media
++      mate-power-manager
++      mate-sensors-applet
++      mate-utils
++    ];
    };
  
-   nativeBuildInputs = [
-@@ -35,18 +41,29 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    glib
-+    gtk-layer-shell
-+    libmateweather
-     libwnck
-     librsvg
-     libxml2
--    gtk3
-     dconf
--    mate.libmateweather
--    mate.mate-desktop
--    mate.mate-menus
-+    mate-desktop
-+    mate-menus
-     hicolor-icon-theme
-+    wayland
-   ];
- 
-+  propagatedBuildInputs = [
+ in lib.makeScope pkgs.newScope packages
+diff --git a/pkgs/desktops/mate/mate-panel/with-applets.nix b/pkgs/desktops/mate/mate-panel/with-applets.nix
+new file mode 100644
+index 000000000000..e3f76645aa7c
+--- /dev/null
++++ b/pkgs/desktops/mate/mate-panel/with-applets.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, lib
++, glib
++, wrapGAppsHook
++, xorg
++, marco
++, mate-panel
++, panelApplets
++, applets ? [ ]
++, useDefaultApplets ? true
++}:
++
++let
++  selectedApplets = applets ++ (lib.optionals useDefaultApplets panelApplets);
++in
++stdenv.mkDerivation {
++  pname = "${mate-panel.pname}-with-applets";
++  version = mate-panel.version;
++
++  src = null;
++
++  paths = [ mate-panel ] ++ selectedApplets;
++  passAsFile = [ "paths" ];
++
++  nativeBuildInputs = [
 +    glib
-+    gtk3
-+    # See https://github.com/mate-desktop/mate-panel/issues/1402
-+    # This is propagated for mate_panel_applet_settings_new and applet's wrapGAppsHook
-+    gnome.dconf-editor
++    wrapGAppsHook
 +  ];
 +
-+  # Needed for Wayland support.
-+  configureFlags = [ "--with-in-process-applets=all" ];
++  buildInputs = lib.forEach selectedApplets (x: x.buildInputs) ++ selectedApplets
++    ++ [ mate-panel ] ++ mate-panel.buildInputs ++ mate-panel.propagatedBuildInputs;
 +
-   env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
- 
-   makeFlags = [
-@@ -57,7 +74,7 @@ stdenv.mkDerivation rec {
-   preFixup = ''
-     gappsWrapperArgs+=(
-       # Workspace switcher settings, works only when passed after gtk3 schemas in the wrapper for some reason
--      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath mate.marco}"
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  preferLocalBuild = true;
++  allowSubstitutes = false;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    for i in $(cat $pathsPath); do
++      ${xorg.lndir}/bin/lndir -silent $i $out
++    done
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --set MATE_PANEL_APPLETS_DIR "$out/share/mate-panel/applets"
++      --set MATE_PANEL_EXTRA_MODULES "$out/lib/mate-panel/applets"
++      # Workspace switcher settings
 +      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath marco}"
-     )
-   '';
- 
++    )
++  '';
++
++  inherit (mate-panel.meta);
++}

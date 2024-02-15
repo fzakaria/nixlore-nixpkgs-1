@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cjbayliss" <cjbayliss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.14.0 -> 3.14.1
-Date: Thu, 15 Feb 2024 01:05:28 +0000
-Message-ID: <288910.merged.1707959128@nixpkgs.nixlore.dev>
-In-Reply-To: <288910@nixpkgs.nixlore.dev>
-References: <288910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.32.1 -> 0.32.2
+Date: Thu, 15 Feb 2024 01:05:59 +0000
+Message-ID: <288892.c1945201431@nixpkgs.nixlore.dev>
+In-Reply-To: <288892@nixpkgs.nixlore.dev>
+References: <288892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288910
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288892#issuecomment-1945201431
+X-GitHub-Login: cjbayliss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b47343cc42b305f46f910f3f0b8fea9a708e79c0.
+yes, it runs fine for me on NixOS x86_64. maybe try `kitty -c NONE` to disable any config you have?

@@ -1,73 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.urwidgets: 0.1.1 -> 0.2.0
-Date: Thu, 15 Feb 2024 09:31:36 +0000
-Message-ID: <288996.patch.d3723e4d812a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.urwid: 2.5.3 -> 2.6.1
+Date: Thu, 15 Feb 2024 09:31:37 +0000
+Message-ID: <288996.patch.7cf1ab2c4957@nixpkgs.nixlore.dev>
 In-Reply-To: <288996@nixpkgs.nixlore.dev>
 References: <288996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288996/commits/d3723e4d812aada188285879bc46062637fe09d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288996/commits/7cf1ab2c49573fc2b6771372ecf832eb6b505bdd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AnonymouX47/urwidgets/compare/refs/tags/v0.1.1...v0.2.0
+Diff: https://github.com/urwid/urwid/compare/refs/tags/2.5.3...2.6.1
 
-Changelog: https://github.com/AnonymouX47/urwidgets/releases/tag/v0.2.0
+Changelog: https://github.com/urwid/urwid/releases/tag/2.6.1
 ---
- .../python-modules/urwidgets/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/urwid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urwidgets/default.nix b/pkgs/development/python-modules/urwidgets/default.nix
-index 9b6f33c0bd7c..82e4eee38379 100644
---- a/pkgs/development/python-modules/urwidgets/default.nix
-+++ b/pkgs/development/python-modules/urwidgets/default.nix
-@@ -1,39 +1,41 @@
- { lib
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
-+, pythonOlder
- , setuptools
- , urwid
--, wheel
- }:
+diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+index df901d6eb2c2..b59d7845b210 100644
+--- a/pkgs/development/python-modules/urwid/default.nix
++++ b/pkgs/development/python-modules/urwid/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "urwidgets";
--  version = "0.1.1";
-+  version = "0.2.0";
+   pname = "urwid";
+-  version = "2.5.3";
++  version = "2.6.1";
    pyproject = true;
-+
+ 
    disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "AnonymouX47";
-     repo = "urwidgets";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0aZLL0NutptPkuLHv3bTzR1/SNqLgMdUYWET6mLE0IU=";
-+    hash = "sha256-ultlfNeCGFTqKaMeXu0+NihkN5/6NtMewk33YfIzhu8=";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "urwid";
+     repo = "urwid";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-NtgfB/5gY9nCC2ZdV5WABxsj/2tcXTheToKpxTuKdKI=";
++    hash = "sha256-D/ZxN9hVVmAgHGdLGrSD2VAMSd4II8z6GzO1VDuyw9M=";
    };
  
-   nativeBuildInputs = [
-     setuptools
--    wheel
-   ];
- 
-   propagatedBuildInputs = [
-     urwid
-   ];
- 
--  pythonImportsCheck = [ "urwidgets" ];
-+  pythonImportsCheck = [
-+    "urwidgets"
-+  ];
- 
-   meta = with lib; {
-     description = "A collection of widgets for urwid";
-     homepage = "https://github.com/AnonymouX47/urwidgets";
-+    changelog = "https://github.com/AnonymouX47/urwidgets/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ huyngo ];
-   };
+   postPatch = ''

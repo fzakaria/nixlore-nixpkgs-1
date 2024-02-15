@@ -1,50 +1,78 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrootd: fix plugin loading on Linux
-Date: Thu, 15 Feb 2024 21:06:39 +0000
-Message-ID: <289140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrootd: fix plugin loading on Linux
+Date: Thu, 15 Feb 2024 21:06:40 +0000
+Message-ID: <289140.patch.215457f55bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <289140@nixpkgs.nixlore.dev>
+References: <289140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289140/commits/215457f55bbc000bafab80a92acefc52c66d4834
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves: #169677
-Closes: #200830
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/root/default.nix |  8 ++------
+ pkgs/tools/networking/xrootd/default.nix        | 15 +++------------
+ 2 files changed, 5 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289140
-base-commit: c9baf8cc2611c1f7ecf3d8e059e617804adc7e4a
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 7c9d6f5cb0a6..9548db1c7c47 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -214,13 +214,10 @@ stdenv.mkDerivation rec {
+   # suppress warnings from compilation of the vendored clang to avoid running into log limits on the Hydra
+   NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [ "-Wno-shadow" "-Wno-maybe-uninitialized" ];
+ 
+-  # Workaround the xrootd runpath bug #169677 by prefixing [DY]LD_LIBRARY_PATH with ${lib.makeLibraryPath xrootd}.
+-  # TODO: Remove the [DY]LDLIBRARY_PATH prefix for xrootd when #200830 get merged.
+   postInstall = ''
+     for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
+       wrapProgram "$out/bin/$prog" \
+-        --set PYTHONPATH "$out/lib" \
+-        --set ${lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH "$out/lib:${lib.makeLibraryPath [ xrootd ]}"
++        --set PYTHONPATH "$out/lib"
+     done
+ 
+     # Make ldd and sed available to the ROOT executable by prefixing PATH.
+@@ -229,8 +226,7 @@ stdenv.mkDerivation rec {
+         gnused # sed
+         stdenv.cc # c++ ld etc.
+         stdenv.cc.libc # ldd
+-      ]}" \
+-      --prefix ${lib.optionalString stdenv.hostPlatform.isDarwin "DY"}LD_LIBRARY_PATH : "${lib.makeLibraryPath [ xrootd ]}"
++      ]}"
+ 
+     # Patch thisroot.{sh,csh,fish}
+ 
+diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
+index 991b9039860e..1ceb6380aaa1 100644
+--- a/pkgs/tools/networking/xrootd/default.nix
++++ b/pkgs/tools/networking/xrootd/default.nix
+@@ -135,22 +135,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DENABLE_VOMS=${if stdenv.isLinux then "TRUE" else "FALSE"}"
+   ];
+ 
+-  # Workaround the library-not-found issue
+-  # happening to binaries compiled with xrootd libraries.
+-  # See #169677
+-  preFixup = ''
+-    makeWrapperArgs+=("--prefix" "${lib.optionalString stdenv.hostPlatform.isDarwin "DY"}LD_LIBRARY_PATH" ":" "${placeholder "out"}/lib")
+-  '';
+-
+-  postFixup = ''
+-    while IFS= read -r FILE; do
+-      wrapProgram "$FILE" "''${makeWrapperArgs[@]}"
+-    done < <(find "$bin/bin" -mindepth 1 -maxdepth 1 -type f,l -perm -a+x)
+-  '' + lib.optionalString (externalEtc != null) ''
++  postFixup = lib.optionalString (externalEtc != null) ''
+     moveToOutput etc "$etc"
+     ln -s ${lib.escapeShellArg externalEtc} "$out/etc"
+   '';
+ 
++  dontPatchELF = true; # shrinking rpath will cause runtime failures in dlopen
++
+   meta = with lib; {
+     description = "High performance, scalable fault tolerant data access";
+     homepage = "https://xrootd.slac.stanford.edu";

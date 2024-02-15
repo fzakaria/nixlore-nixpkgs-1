@@ -1,61 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/48] mate.marco: 1.26.2 -> 1.28.1
-Date: Thu, 15 Feb 2024 14:46:32 +0000
-Message-ID: <289062.patch.ce68cafc54ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/48] mate.mate-calc: 1.26.0 -> 1.28.0
+Date: Thu, 15 Feb 2024 14:46:33 +0000
+Message-ID: <289062.patch.4d40b2ed752d@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/ce68cafc54ca06ff22f5b1e0fb3f34bbbd18e4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/4d40b2ed752d9cc356dee139e7bd440614a4ff0e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/marco/compare/v1.26.2...v1.28.1
+https://github.com/mate-desktop/mate-calc/compare/v1.26.0...v1.28.0
 ---
- pkgs/desktops/mate/marco/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/desktops/mate/mate-calc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
-index 0e71a9a86fd6..598cc51eca46 100644
---- a/pkgs/desktops/mate/marco/default.nix
-+++ b/pkgs/desktops/mate/marco/default.nix
-@@ -14,6 +14,7 @@
- , gnome
- , glib
- , gtk3
-+, mate-desktop
- , mate-settings-daemon
- , wrapGAppsHook
- , mateUpdateScript
-@@ -21,11 +22,11 @@
+diff --git a/pkgs/desktops/mate/mate-calc/default.nix b/pkgs/desktops/mate/mate-calc/default.nix
+index cdb743cac665..4a4d6db2a3b3 100644
+--- a/pkgs/desktops/mate/mate-calc/default.nix
++++ b/pkgs/desktops/mate/mate-calc/default.nix
+@@ -14,11 +14,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "marco";
--  version = "1.26.2";
-+  version = "1.28.1";
+   pname = "mate-calc";
+-  version = "1.26.0";
++  version = "1.28.0";
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "EvGiVP4QcvAwSIRxHgiaVoJ4CgEVk0Au043muUgOB6M=";
-+    sha256 = "JJbl5A7pgM1oSUk6w+D4/Q3si4HGdNqNm6GaV38KwuE=";
+-    sha256 = "0mddfh9ixhh60nfgx5kcprcl9liavwqyina11q3pnpfs3n02df3y";
++    sha256 = "gEsSXR4oZLHnSvgW2psquLGUcrmvl0Q37nNVraXmKPU=";
    };
  
    nativeBuildInputs = [
-@@ -45,9 +46,15 @@ stdenv.mkDerivation rec {
-     libstartup_notification
-     gtk3
-     gnome.zenity
-+    mate-desktop
-     mate-settings-daemon
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace src/core/util.c \
-+      --replace-fail 'argvl[i++] = "zenity"' 'argvl[i++] = "${gnome.zenity}/bin/zenity"'
-+  '';
-+
-   env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
- 
-   enableParallelBuilding = true;

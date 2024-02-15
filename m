@@ -1,50 +1,60 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nix-prefetch-github: v7.0.0 -> v7.1.0
-Date: Thu, 15 Feb 2024 19:39:13 +0000
-Message-ID: <289125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nix-prefetch-github: v7.0.0 -> v7.1.0
+Date: Thu, 15 Feb 2024 19:39:14 +0000
+Message-ID: <289125.patch.d1ee8af620dd@nixpkgs.nixlore.dev>
+In-Reply-To: <289125@nixpkgs.nixlore.dev>
+References: <289125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289125/commits/d1ee8af620dd96cb410625810b5399677ccddf77
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The package in question `nix-prefetch-github` had a new release. This PR updates the packaging instructions accordingly. Furthermore there is now a new build output `man` that contains a basic man page for `nix-prefetch-github` and its available commands.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @thiagokokada
 ---
+ .../nix-prefetch-github/default.nix           | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289125
-base-commit: 4225d178a06c877d5daef8b5f084206182aef342
+diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+index ca2183e82a4c..6424c5a7bc0f 100644
+--- a/pkgs/development/python-modules/nix-prefetch-github/default.nix
++++ b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+@@ -5,23 +5,32 @@
+ , which
+ , pythonOlder
+ , unittestCheckHook
++, sphinxHook
++, sphinx-argparse
++, parameterized
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "nix-prefetch-github";
+-  version = "7.0.0";
+-  format = "setuptools";
++  version = "7.1.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  outputs = [ "out" "man" ];
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "seppeljordan";
+     repo = "nix-prefetch-github";
+     rev = "v${version}";
+-    hash = "sha256-oIR2iEiOBQ1VKouJTLqEiWWNzrMSJcnxK+m/j9Ia/m8=";
++    hash = "sha256-eQd/MNlnuzXzgFzvwUMchvHoIvkIrbpGKV7iknO14Cc=";
+   };
+ 
+-  nativeCheckInputs = [ unittestCheckHook git which ];
++  nativeBuildInputs = [ sphinxHook sphinx-argparse setuptools ];
++  nativeCheckInputs = [ unittestCheckHook git which parameterized ];
++
++  sphinxBuilders = [ "man" ];
++  sphinxRoot = "docs";
+ 
+   # ignore tests which are impure
+   DISABLED_TESTS = "network requires_nix_build";

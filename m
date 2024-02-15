@@ -1,48 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.accelerate: disable failing test
-Date: Thu, 15 Feb 2024 10:50:50 +0000
-Message-ID: <289014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.accelerate: equalize content
+Date: Thu, 15 Feb 2024 10:50:51 +0000
+Message-ID: <289014.patch.6252113c3ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <289014@nixpkgs.nixlore.dev>
+References: <289014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289014/commits/6252113c3ee69774ae19467b95d74525df111192
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/249623951)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/accelerate/default.nix     | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289014
-base-commit: 29af0e8474037fa06ce2f1640ca988ddb1e7528b
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index f9a7be69f561..9d800b93aeba 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -1,20 +1,20 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
++, evaluate
+ , fetchFromGitHub
+ , fetchpatch
+-, pythonAtLeast
+-, pythonOlder
+-, pytestCheckHook
+-, setuptools
+ , numpy
+ , packaging
++, parameterized
+ , psutil
++, pytestCheckHook
++, pythonAtLeast
++, pythonOlder
+ , pyyaml
+ , safetensors
++, setuptools
+ , torch
+-, evaluate
+-, parameterized
+ , transformers
+ }:
+ 
+@@ -27,12 +27,14 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+-    repo = pname;
++    repo = "accelerate";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-l0RSBVAa2u3bGDLbg/e/1UP5WO8z2+YBqzwdviAcMA0=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   propagatedBuildInputs = [
+     numpy
+@@ -49,11 +51,16 @@ buildPythonPackage rec {
+     pytestCheckHook
+     transformers
+   ];
++
+   preCheck = ''
+     export HOME=$(mktemp -d)
+     export PATH=$out/bin:$PATH
+   '';
+-  pytestFlagsArray = [ "tests" ];
++
++  pytestFlagsArray = [
++    "tests"
++  ];
++
+   disabledTests = [
+     # try to download data:
+     "FeatureExamplesTests"

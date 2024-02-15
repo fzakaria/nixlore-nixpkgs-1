@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 13.15 -> 13.16
-Date: Thu, 15 Feb 2024 10:06:55 +0000
-Message-ID: <289004.patch.c4dee7b41c80@nixpkgs.nixlore.dev>
-In-Reply-To: <289004@nixpkgs.nixlore.dev>
-References: <289004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restinio_0_6: init at 0.6.19
+Date: Thu, 15 Feb 2024 10:10:48 +0000
+Message-ID: <288997.c1945757348@nixpkgs.nixlore.dev>
+In-Reply-To: <288997@nixpkgs.nixlore.dev>
+References: <288997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289004/commits/c4dee7b41c8052c91fee0b896f3f4c455f9bdbaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288997#issuecomment-1945757348
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index fc756f7cd747..896cf02dc887 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "13.15";
-+  version = "13.16";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = finalAttrs.version;
--    hash = "sha256-+JxxJKHOCz1Ccii27II4L4owo/qvb7RQ6STqJ+PEEBA=";
-+    hash = "sha256-rw+I7Re1hqZ1k1flIAr7kW8Wst7pVdmFcqtQTg6L/9Y=";
-   };
- 
-   buildInputs = [
+I believe you put the old expression into `pkgs/by-name/re/restino_0_6/package.nix` and override `opendht` and `jami` in `all-packages.nix` as described in https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults.

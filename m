@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_24: 24.3.4.15 -> 24.3.4.16
-Date: Thu, 15 Feb 2024 10:17:25 +0000
-Message-ID: <288942.merged.1707992245@nixpkgs.nixlore.dev>
-In-Reply-To: <288942@nixpkgs.nixlore.dev>
-References: <288942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: add `USE_SDL` and `USE_DISCORD_RPC` flags
+Date: Thu, 15 Feb 2024 10:19:15 +0000
+Message-ID: <288890.c1945770567@nixpkgs.nixlore.dev>
+In-Reply-To: <288890@nixpkgs.nixlore.dev>
+References: <288890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288942
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288890#issuecomment-1945770567
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c5f133d3e1f5369da9836649cf469c849558466.
+@ofborg build rpcs3

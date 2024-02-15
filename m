@@ -1,32 +1,39 @@
-From: "Yuto Oguchi" <git@aiotter.com>
+From: "fmassot" <fmassot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] git-filter-repo: do not use pname as repo name
-Date: Thu, 15 Feb 2024 09:39:14 +0000
-Message-ID: <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
-In-Reply-To: <288999@nixpkgs.nixlore.dev>
-References: <288999@nixpkgs.nixlore.dev>
+Subject: quickwit: Include and reference default config file
+Date: Thu, 15 Feb 2024 09:39:33 +0000
+Message-ID: <289000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999/commits/f3fbb9d016f3c3a0360fc1f2d1f0a482bb19a9dd
-X-GitHub-Login: aiotter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289000
+X-GitHub-Login: fmassot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- pkgs/development/python-modules/git-filter-repo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
-index 2594781ae260..1cc7efe76e7b 100644
---- a/pkgs/development/python-modules/git-filter-repo/default.nix
-+++ b/pkgs/development/python-modules/git-filter-repo/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   docs = fetchFromGitHub {
-     owner = "newren";
--    repo = pname;
-+    repo = "git-filter-repo";
-     rev = docs_version;
-     hash = "sha256-Z/3w3Rguo8sfuc/OQ25eFbMfiOHjxQqPY6S32zuvoY4=";
-   };
+Quickwit 0.6.4 is already present ([last PR](https://github.com/NixOS/nixpkgs/pull/259085)), 0.7.1 was recently released.
+
+Changes from 0.6.4 to 0.7.1: https://github.com/quickwit-oss/quickwit/compare/v0.6.4...v0.7.1
+
+Also, we recently received [feedback](https://github.com/quickwit-oss/quickwit/discussions/4534) from a nix user who installed Quickwit:
+
+```
+nix-shell -p quickwit
+
+quickwit run
+✘ Command failed: Failed to load node config.
+
+Caused by:
+    0: StorageError(kind=NotFound, source=No such file or directory (os error 2))
+    1: No such file or directory (os error 2)
+    2: Failed to read file file:///home/niklas/tmp/quickwit/config/quickwit.yaml
+
+```
+
+It could be nice to get this config file installed so the user can just run `quickwit run` without this error. However, I'm not a nix user so I don't know if this is good practice or not.
+
+Thanks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289000

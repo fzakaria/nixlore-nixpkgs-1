@@ -1,58 +1,47 @@
-From: "James Taranto" <taranto.james@gmail.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] typos-lsp: init at 0.1.12
-Date: Thu, 15 Feb 2024 11:45:09 +0000
-Message-ID: <289022.patch.cba91a90cc09@nixpkgs.nixlore.dev>
-In-Reply-To: <289022@nixpkgs.nixlore.dev>
-References: <289022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qwalkingpad: init at 0.1-git.556bca7
+Date: Thu, 15 Feb 2024 11:45:54 +0000
+Message-ID: <289023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022/commits/cba91a90cc09c8d81ec83ee50f08944c660d14bb
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289023
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tekumara/typos-lsp
----
- pkgs/by-name/ty/typos-lsp/package.nix | 32 +++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ty/typos-lsp/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-new file mode 100644
-index 000000000000..b1fafeb70158
---- /dev/null
-+++ b/pkgs/by-name/ty/typos-lsp/package.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "typos-lsp";
-+  version = "0.1.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "tekumara";
-+    repo = "typos-lsp";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-LzemgHVCuLkLaJyyrJhIsOOn+OnYuiJsMSxITNz6R8g=";
-+  };
-+
-+  cargoHash = "sha256-LFRg/Y/nudrdPw/o3WUH6aM+ThE8N/HII5J0Ikid8GI=";
-+
-+  # fix for compilation on aarch64
-+  # see https://github.com/NixOS/nixpkgs/issues/145726
-+  prePatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
-+  meta = with lib; {
-+    description = "Source code spell checker";
-+    homepage = "https://github.com/tekumara/typos-lsp";
-+    changelog = "https://github.com/tekumara/typos-lsp/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ tarantoj ];
-+    mainProgram = "typos-lsp";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289023
+base-commit: 446a9051f2749a7321c7487eeadb5be068b26519

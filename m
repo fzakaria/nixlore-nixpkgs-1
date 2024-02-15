@@ -1,47 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM does not accept password
-Date: Wed, 14 Feb 2024 19:05:17 +0000
-Message-ID: <283135.c1944426952@nixpkgs.nixlore.dev>
-In-Reply-To: <283135@nixpkgs.nixlore.dev>
-References: <283135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mmengine: disable failing tests
+Date: Thu, 15 Feb 2024 17:44:24 +0000
+Message-ID: <283162.c1946737154@nixpkgs.nixlore.dev>
+In-Reply-To: <283162@nixpkgs.nixlore.dev>
+References: <283162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283135#issuecomment-1944426952
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283162#issuecomment-1946737154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDDM only works when it is unthemed, but fails when it is themed. Here's my sddm snippet:
-```
-services.xserver = {
-  enable = true;
-  xkb.layout = "us";
-  displayManager = {
-    defaultSession = "hyprland";
-    sddm = {
-      enable = true;
-      wayland.enable = true;
-      theme = "where_is_my_sddm_theme";
-      settings = {
-        Item = {
-          id = "cursor";
-          visible = "false";
-        };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-        X11 = {
-          ServerArguments = "-nocursor -nolisten tcp";
-        };
-      };
-    };
-  };
-};
-
-environment.systemPackages = [
-  (pkgs.where-is-my-sddm-theme.override {
-    themeConfig.General = {
-      passwordFontSize = 45;
-    };
-  })
-];
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3448

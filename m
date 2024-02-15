@@ -1,19 +1,15 @@
-From: "mnaser" <mnaser@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.black: 23.11.0 -> 24.1.1
-Date: Wed, 14 Feb 2024 19:42:03 +0000
-Message-ID: <285340.c1944477950@nixpkgs.nixlore.dev>
-In-Reply-To: <285340@nixpkgs.nixlore.dev>
-References: <285340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krita: wrap with plugins, krita-plugin-gmic init at 3.2.4.1
+Date: Thu, 15 Feb 2024 03:32:09 +0000
+Message-ID: <285177.c1945309942@nixpkgs.nixlore.dev>
+In-Reply-To: <285177@nixpkgs.nixlore.dev>
+References: <285177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285340#issuecomment-1944477950
-X-GitHub-Login: mnaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177#issuecomment-1945309942
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your contribution!
-> 
-> Could you please read `CONTRIBUTING.md` and retarget to `staging`? Thanks. https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions
-
-Sorry for the delay, that's done!
+I renamed the `plugins` attribute to `binaryPlugins` because we may one day add `pythonPlugins`.

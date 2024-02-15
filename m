@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: 6.6.1 -> 6.6.2
-Date: Thu, 15 Feb 2024 08:21:40 +0000
-Message-ID: <288842.r1882071672@nixpkgs.nixlore.dev>
-In-Reply-To: <288842@nixpkgs.nixlore.dev>
-References: <288842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.8.0 -> 10.8.1
+Date: Thu, 15 Feb 2024 08:22:51 +0000
+Message-ID: <288905.c1945578359@nixpkgs.nixlore.dev>
+In-Reply-To: <288905@nixpkgs.nixlore.dev>
+References: <288905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842#pullrequestreview-1882071672
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288905#issuecomment-1945578359
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 288905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff LGTM
+  1 package built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- fastly

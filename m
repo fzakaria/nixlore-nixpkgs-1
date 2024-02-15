@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Docs: Fix syntax error in darwin-builder.section.md
-Date: Thu, 15 Feb 2024 15:14:39 +0000
-Message-ID: <288681.merged.1708010079@nixpkgs.nixlore.dev>
-In-Reply-To: <288681@nixpkgs.nixlore.dev>
-References: <288681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/k3s: add etcd backend
+Date: Thu, 15 Feb 2024 15:19:46 +0000
+Message-ID: <288790.rc1491180743@nixpkgs.nixlore.dev>
+In-Reply-To: <288790.rc1490461972@nixpkgs.nixlore.dev>
+References: <288790@nixpkgs.nixlore.dev> <288790.rc1490461972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288681
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#discussion_r1491180743
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882a2fb83fcce3f47b306ada85d82cef3d0d397a.
+> diff --git a/nixos/tests/k3s/etcd.nix b/nixos/tests/k3s/etcd.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    with subtest("should wait for etcdctl endpoint status to succeed"):
+> +        etcd.wait_until_succeeds("etcdctl endpoint status")
+> +
+> +    with subtest("should start k3s"):
+> +        k3s.start()
+> +        k3s.wait_for_unit("k3s")
+> +
+> +    with subtest("should test if kubectl works"):
+
+No need.

@@ -1,15 +1,55 @@
-From: "ironicbadger" <ironicbadger@users.noreply.github.com>
+From: "Alex Kretzschmar" <alexktz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] Merge branch 'NixOS:master' into master
-Date: Thu, 15 Feb 2024 22:19:31 +0000
-Message-ID: <289152.patch.d70b61122008@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] adds package for figurine
+Date: Thu, 15 Feb 2024 22:19:32 +0000
+Message-ID: <289152.patch.0633620a92ab@nixpkgs.nixlore.dev>
 In-Reply-To: <289152@nixpkgs.nixlore.dev>
 References: <289152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289152/commits/d70b61122008cf825b9c952182e45f1e12f6a513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289152/commits/0633620a92ab59e582b3f39f6b78492739a3ae8a
 X-GitHub-Login: ironicbadger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d70b61122008cf825b9c952182e45f1e12f6a513 is a merge and has no patch of its own.]
+---
+ pkgs/tools/text/figurine/default.nix | 29 ++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/text/figurine/default.nix
+
+diff --git a/pkgs/tools/text/figurine/default.nix b/pkgs/tools/text/figurine/default.nix
+new file mode 100644
+index 000000000000..df369b684753
+--- /dev/null
++++ b/pkgs/tools/text/figurine/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildGoModule
++}:
++
++let
++  version = "1.3.0";
++in
++buildGoModule {
++  pname = "figurine";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "arsham";
++    repo = "figurine";
++    rev = "v${version}";
++    hash = "sha256-1q6Y7oEntd823nWosMcKXi6c3iWsBTxPnSH4tR6+XYs=";
++  };
++
++  vendorSha256 = "sha256-mLdAaYkQH2RHcZft27rDW1AoFCWKiUZhh2F0DpqZELw=";
++  
++  meta = with lib; {
++    homepage = "https://github.com/arsham/figurine";
++    description = "Print your name in style";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ironicbadger ];
++  };
++}
+\ No newline at end of file

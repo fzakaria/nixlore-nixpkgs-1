@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-bacon: init at 2024-02-12
-Date: Thu, 15 Feb 2024 10:33:57 +0000
-Message-ID: <288660.rc1490786841@nixpkgs.nixlore.dev>
-In-Reply-To: <288660.rc1489182339@nixpkgs.nixlore.dev>
-References: <288660@nixpkgs.nixlore.dev> <288660.rc1489182339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.baleia-nvim: init at 2024-01-06
+Date: Thu, 15 Feb 2024 10:34:11 +0000
+Message-ID: <289001.merged.1707993251@nixpkgs.nixlore.dev>
+In-Reply-To: <289001@nixpkgs.nixlore.dev>
+References: <289001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288660#discussion_r1490786841
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289001
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -16479,5 +16479,17 @@ final: prev:
->      meta.homepage = "https://github.com/jhradilek/vim-snippets/";
->    };
->  
-> +  nvim-bacon = buildVimPlugin {
-> +    pname = "nvim-bacon";
-> +    version = "2024-02-12";
-
-Addressed in #289008
+Merged into master as bb661ae246ca22ae40757223ab90251a95a7757c.

@@ -1,48 +1,63 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.scrapy: 2.11.0 -> 2.11.1
-Date: Thu, 15 Feb 2024 00:47:11 +0000
-Message-ID: <288923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.scrapy: 2.11.0 -> 2.11.1
+Date: Thu, 15 Feb 2024 00:47:12 +0000
+Message-ID: <288923.patch.daf29b1ebad3@nixpkgs.nixlore.dev>
+In-Reply-To: <288923@nixpkgs.nixlore.dev>
+References: <288923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288923/commits/daf29b1ebad3ab95676901c7fe5a31272bbee55f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/scrapy/scrapy/releases/tag/2.11.1
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/scrapy/scrapy/raw/2.11.1/docs/news.rst
 ---
+ .../python-modules/scrapy/default.nix           | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288923
-base-commit: 755d153a7a01e7270f807bacfa516efa292d096a
+diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+index 72a3957723ea..d6516a890de9 100644
+--- a/pkgs/development/python-modules/scrapy/default.nix
++++ b/pkgs/development/python-modules/scrapy/default.nix
+@@ -5,7 +5,6 @@
+ , cryptography
+ , cssselect
+ , fetchPypi
+-, fetchpatch
+ , glibcLocales
+ , installShellFiles
+ , itemadapter
+@@ -32,7 +31,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "scrapy";
+-  version = "2.11.0";
++  version = "2.11.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -40,21 +39,9 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "Scrapy";
+-    hash = "sha256-PL3tzgw/DgSC1hvi10WGg758188UsO5q37rduA9bNqU=";
++    hash = "sha256-czoDnHQj5StpvygQtTMgk9TkKoSEYDWcB7Auz/j3Pr4=";
+   };
+ 
+-  patches = [
+-    # Fix compatiblity with Twisted>=23.8. Remove with the next release.
+-    (fetchpatch {
+-      url = "https://github.com/scrapy/scrapy/commit/aa95ada42cdf570f840f55c463375f8a81b303f8.patch";
+-      hash = "sha256-LuhA5BqtjSUgkotplvUCtvGNYOTrl0MJRCXiSBMDFzY=";
+-      excludes = [
+-        "tests/CrawlerProcess/sleeping.py"
+-        "tests/test_crawler.py"
+-      ];
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     installShellFiles
+   ];

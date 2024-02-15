@@ -1,149 +1,15 @@
-From: "Tochiaha" <tochipreciousahan@gmail.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] ophcrack: init at 3.8.0
-Date: Thu, 15 Feb 2024 07:29:34 +0000
-Message-ID: <288975.patch.cbe348ee8c33@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] ophcrack: init at 3.8.0
+Date: Thu, 15 Feb 2024 07:29:35 +0000
+Message-ID: <288975.patch.430bcf658f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <288975@nixpkgs.nixlore.dev>
 References: <288975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288975/commits/cbe348ee8c33eaa4a0f47d29b16f73324fb0b69b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288975/commits/430bcf658f1e8ec63c45e36e302d6d3ee9b089a2
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/ophcrack/package.nix     | 58 ------------------------
- pkgs/tools/security/ophcrack/default.nix | 58 ++++++++++++++++++++++++
- 2 files changed, 58 insertions(+), 58 deletions(-)
- delete mode 100644 pkgs/by-name/op/ophcrack/package.nix
- create mode 100644 pkgs/tools/security/ophcrack/default.nix
-
-diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
-deleted file mode 100644
-index cf0c58fecfd9..000000000000
---- a/pkgs/by-name/op/ophcrack/package.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitLab
--, autoreconfHook
--, libtool
--, zlib
--, openssl
--, freetype
--, fontconfig
--, libpthreadstubs
--, gcc
--, makeWrapper
--, pkg-config
--, expat
--, qtcharts
--, qtbase
--, wrapQtAppsHook
--, cmake
--}:
--
--stdenv.mkDerivation rec {
--  pname = "ophcrack";
--  version = "3.8.0-3";
--
--  src = fetchFromGitLab {
--    domain = "salsa.debian.org";
--    owner = "pkg-security-team";
--    repo = "ophcrack";
--    rev = "debian/${version}";
--    hash = "sha256-94zEr7aBeqMjy5Ma50W3qv1S5yx090bYuTieoZaXFcc=";
--  };
--
-- nativeBuildInputs = [ autoreconfHook libtool wrapQtAppsHook ];
--
-- buildInputs = [ pkg-config zlib openssl freetype fontconfig libpthreadstubs gcc expat qtcharts qtbase ];
--
-- configPhase = ''
--    ./config
-- '';
--
-- buildPhase = ''
--   make
-- '';
--
-- installPhase = ''
--   make install
-- '';
--
--  meta = with lib; {
--    description = "Ophcrack packaging";
--    homepage = "https://salsa.debian.org/pkg-security-team/ophcrack";
--    changelog = "https://salsa.debian.org/pkg-security-team/ophcrack/-/blob/${src.rev}/ChangeLog";
--    license = with licenses; [ openssl gpl2Only ];
--    maintainers = with maintainers; [ tochiaha ];
--    mainProgram = "ophcrack";
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/tools/security/ophcrack/default.nix b/pkgs/tools/security/ophcrack/default.nix
-new file mode 100644
-index 000000000000..89ca4df3e8d4
---- /dev/null
-+++ b/pkgs/tools/security/ophcrack/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, autoreconfHook
-+, libtool
-+, zlib
-+, openssl
-+, freetype
-+, fontconfig
-+, libpthreadstubs
-+, gcc
-+, makeWrapper
-+, pkg-config
-+, expat
-+, qtcharts
-+, wrapQtAppsHook
-+, cmake
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ophcrack";
-+  version = "3.8.0-3";
-+
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "pkg-security-team";
-+    repo = "ophcrack";
-+    rev = "debian/${version}";
-+    hash = "sha256-94zEr7aBeqMjy5Ma50W3qv1S5yx090bYuTieoZaXFcc=";
-+  };
-+
-+ buildInputs = [ pkg-config zlib openssl freetype fontconfig libpthreadstubs gcc expat qtcharts ];
-+ 
-+ nativeBuildInputs = [ autoreconfHook libtool wrapQtAppsHook];
-+
-+ configPhase = ''
-+   CFLAGS="-I/usr/include/libxml2/libxml"
-+    ./configure
-+ '';
-+
-+ buildPhase = ''
-+   make
-+ '';
-+
-+ installPhase = ''
-+   make install
-+ '';
-+
-+  meta = with lib; {
-+    description = "Ophcrack packaging";
-+    homepage = "https://salsa.debian.org/pkg-security-team/ophcrack";
-+    changelog = "https://salsa.debian.org/pkg-security-team/ophcrack/-/blob/${src.rev}/ChangeLog";
-+    license = with licenses; [ openssl gpl2Only ];
-+    maintainers = with maintainers; [ tochiaha ];
-+    mainProgram = "ophcrack";
-+    platforms = platforms.all;
-+  };
-+}
+[nixlore: commit 430bcf658f1e8ec63c45e36e302d6d3ee9b089a2 is a merge and has no patch of its own.]

@@ -1,15 +1,27 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.4
-Date: Thu, 15 Feb 2024 22:35:04 +0000
-Message-ID: <287495.c1947449617@nixpkgs.nixlore.dev>
-In-Reply-To: <287495@nixpkgs.nixlore.dev>
-References: <287495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
+Date: Thu, 15 Feb 2024 22:46:47 +0000
+Message-ID: <287497.rc1491754841@nixpkgs.nixlore.dev>
+In-Reply-To: <287497.patch.ee28c27e50ce@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev> <287497.patch.ee28c27e50ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287495#issuecomment-1947449617
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1491754841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stepbrobd Yup, I'll update it right away ^^. So PR is up-to-date
+> diff --git a/pkgs/by-name/on/one-click-backup/package.nix b/pkgs/by-name/on/one-click-backup/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    cmake
+> +    ninja
+> +    qt6.wrapQtAppsHook
+> +  ];
+> +
+> +   buildInputs = [
+> +    qt6.qtdeclarative
+> +    extra-cmake-modules
+
+extra-cmake-modules goes to nativeBuildInputs in my experience

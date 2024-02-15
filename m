@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] kubernetes-helm: 3.14.0 -> 3.14.1
-Date: Thu, 15 Feb 2024 15:13:11 +0000
-Message-ID: <289073.patch.200cff93e703@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] xfitter: fix for recent clang (#288816)
+Date: Thu, 15 Feb 2024 15:13:12 +0000
+Message-ID: <289073.patch.3b27f2ac6eba@nixpkgs.nixlore.dev>
 In-Reply-To: <289073@nixpkgs.nixlore.dev>
 References: <289073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/200cff93e7030b7c7a0535c144575500463362e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/3b27f2ac6eba07a4c9bbbfb963fb020b25438bec
 X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/physics/xfitter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 474eb557c6b7..3d2c2ffbf3ee 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/science/physics/xfitter/default.nix b/pkgs/applications/science/physics/xfitter/default.nix
+index 1852ef3ff1c8..77b57e08e2bb 100644
+--- a/pkgs/applications/science/physics/xfitter/default.nix
++++ b/pkgs/applications/science/physics/xfitter/default.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation rec {
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.hostPlatform.libc == "glibc") "-I${libtirpc.dev}/include/tirpc";
+   NIX_LDFLAGS = lib.optional (stdenv.hostPlatform.libc == "glibc") "-ltirpc";
  
- buildGoModule rec {
-   pname = "kubernetes-helm";
--  version = "3.14.0";
-+  version = "3.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = "helm";
-     rev = "v${version}";
--    sha256 = "sha256-xkMPROdhZ6mq839aMkpCvYIU8SVt48K0n17WnYFfQ+0=";
-+    sha256 = "sha256-J7hREQMPN1RrnPmOyK2XgfvbAH2dl2H5TopnH8fF1V8=";
-   };
-   vendorHash = "sha256-pYB9J7Zf6MApGpFL7HzqIDcC/vERiVE4z8SsipIeJ7c=";
- 
++  hardeningDisable = [ "format" ];
++
+   # workaround wrong library IDs
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     ln -sv "$out/lib/xfitter/"* "$out/lib/"

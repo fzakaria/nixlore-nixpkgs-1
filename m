@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.vallox-websocket-api: 4.1.0 -> 4.2.0
-Date: Thu, 15 Feb 2024 08:38:05 +0000
-Message-ID: <288991.patch.ae65dbf89288@nixpkgs.nixlore.dev>
-In-Reply-To: <288991@nixpkgs.nixlore.dev>
-References: <288991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Fix impurity without sandbox
+Date: Thu, 15 Feb 2024 08:42:54 +0000
+Message-ID: <288972.c1945614759@nixpkgs.nixlore.dev>
+In-Reply-To: <288972@nixpkgs.nixlore.dev>
+References: <288972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288991/commits/ae65dbf892883ce50db1f5bf98dbed2af3e4cdf9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288972#issuecomment-1945614759
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vallox-websocket-api/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Doesn't this make it more difficult to use `cmake` as a build tool on non-NixOS systems?
 
-diff --git a/pkgs/development/python-modules/vallox-websocket-api/default.nix b/pkgs/development/python-modules/vallox-websocket-api/default.nix
-index 8d4aaea83371..1caf7ed4c5d9 100644
---- a/pkgs/development/python-modules/vallox-websocket-api/default.nix
-+++ b/pkgs/development/python-modules/vallox-websocket-api/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "vallox-websocket-api";
--  version = "4.1.0";
-+  version = "4.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "yozik04";
-     repo = "vallox_websocket_api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-w2mke37hYfBCT1W2OUCH5AtrnV3RF4eAgNyUSQlSmcE=";
-+    hash = "sha256-e05MP130okj8j20yMn8a7P6PYZ4PKwCOlAf0ZlUR5aI=";
-   };
- 
-   nativeBuildInputs = [
+Good point, I hadn't thought of that.
+
+> Afaik `CMAKE_INSTALL_LIBDIR` is passed explicitly by `cmakeConfigurePhase`, so the default shouldn't be an issue for derivations.
+
+Yes, I was having trouble with something that called `cmake` deep in a script.
+
+I'll just patch that, thanks.

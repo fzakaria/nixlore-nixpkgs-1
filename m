@@ -1,177 +1,414 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krane: 3.4.2 -> 3.5.0
-Date: Thu, 15 Feb 2024 03:04:29 +0000
-Message-ID: <288940.patch.56fd54d5fc15@nixpkgs.nixlore.dev>
-In-Reply-To: <288940@nixpkgs.nixlore.dev>
-References: <288940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: 6.6.1 -> 6.6.2
+Date: Thu, 15 Feb 2024 03:09:40 +0000
+Message-ID: <288842.c1945294806@nixpkgs.nixlore.dev>
+In-Reply-To: <288842@nixpkgs.nixlore.dev>
+References: <288842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288940/commits/56fd54d5fc150ce3beb00b84b713ad44f4761037
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288842#issuecomment-1945294806
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Shopify/krane/blob/v3.5.0/CHANGELOG.md
----
- .../networking/cluster/krane/Gemfile.lock     | 17 ++++++-----
- .../networking/cluster/krane/gemset.nix       | 30 +++++++++----------
- 2 files changed, 24 insertions(+), 23 deletions(-)
+Result of `nixpkgs-review pr 288842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/krane/Gemfile.lock b/pkgs/applications/networking/cluster/krane/Gemfile.lock
-index 81217037a353..c462e4d1d602 100644
---- a/pkgs/applications/networking/cluster/krane/Gemfile.lock
-+++ b/pkgs/applications/networking/cluster/krane/Gemfile.lock
-@@ -32,18 +32,19 @@ GEM
-       rake
-     google-cloud-env (2.1.1)
-       faraday (>= 1.0, < 3.a)
--    googleauth (1.9.2)
-+    googleauth (1.11.0)
-       faraday (>= 1.0, < 3.a)
-       google-cloud-env (~> 2.1)
-       jwt (>= 1.4, < 3.0)
-       multi_json (~> 1.11)
-       os (>= 0.9, < 2.0)
-       signet (>= 0.16, < 2.a)
--    http (5.1.1)
-+    http (5.2.0)
-       addressable (~> 2.8)
-+      base64 (~> 0.1)
-       http-cookie (~> 1.0)
-       http-form_data (~> 2.2)
--      llhttp-ffi (~> 0.4.0)
-+      llhttp-ffi (~> 0.5.0)
-     http-accept (1.7.0)
-     http-cookie (1.0.5)
-       domain_name (~> 0.5)
-@@ -53,7 +54,7 @@ GEM
-     jsonpath (1.1.5)
-       multi_json
-     jwt (2.7.1)
--    krane (3.4.2)
-+    krane (3.5.0)
-       activesupport (>= 5.0)
-       colorize (~> 0.8)
-       concurrent-ruby (~> 1.1)
-@@ -69,13 +70,13 @@ GEM
-       jsonpath (~> 1.0)
-       recursive-open-struct (~> 1.1, >= 1.1.1)
-       rest-client (~> 2.0)
--    llhttp-ffi (0.4.0)
-+    llhttp-ffi (0.5.0)
-       ffi-compiler (~> 1.0)
-       rake (~> 13.0)
-     mime-types (3.5.2)
-       mime-types-data (~> 3.2015)
--    mime-types-data (3.2023.1205)
--    minitest (5.21.2)
-+    mime-types-data (3.2024.0206)
-+    minitest (5.22.2)
-     multi_json (1.15.0)
-     mutex_m (0.2.0)
-     net-http (0.4.1)
-@@ -91,7 +92,7 @@ GEM
-       mime-types (>= 1.16, < 4.0)
-       netrc (~> 0.8)
-     ruby2_keywords (0.0.5)
--    signet (0.18.0)
-+    signet (0.19.0)
-       addressable (~> 2.8)
-       faraday (>= 0.17.5, < 3.a)
-       jwt (>= 1.5, < 3.0)
-diff --git a/pkgs/applications/networking/cluster/krane/gemset.nix b/pkgs/applications/networking/cluster/krane/gemset.nix
-index 16634bfff85b..9f0aad62cc5d 100644
---- a/pkgs/applications/networking/cluster/krane/gemset.nix
-+++ b/pkgs/applications/networking/cluster/krane/gemset.nix
-@@ -162,21 +162,21 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1qpvsvcag90nw2fjws12m96hsicpmcv04v35j9aiik9rmxxvlk9h";
-+      sha256 = "15knmk2fcyqxdpppc3wb5lc6xapbx5hax4lma0iclc2p55aa2kkl";
-       type = "gem";
-     };
--    version = "1.9.2";
-+    version = "1.11.0";
-   };
-   http = {
--    dependencies = ["addressable" "http-cookie" "http-form_data" "llhttp-ffi"];
-+    dependencies = ["addressable" "base64" "http-cookie" "http-form_data" "llhttp-ffi"];
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1bzb8p31kzv6q5p4z5xq88mnqk414rrw0y5rkhpnvpl29x5c3bpw";
-+      sha256 = "05b1khh7wxga9jviy9yi8z1nckxbm3svlzv40y0zvq3nag3d77mr";
-       type = "gem";
-     };
--    version = "5.1.1";
-+    version = "5.2.0";
-   };
-   http-accept = {
-     groups = ["default"];
-@@ -247,10 +247,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0lgl5x8b0wwih6h609sglp5zfdg8ymbmh8yv4vp1lcxvf885riyz";
-+      sha256 = "1j4vrb55akvpg08vfwvfawf9qbjv9dyiw32g57va89yq371qjasp";
-       type = "gem";
-     };
--    version = "3.4.2";
-+    version = "3.5.0";
-   };
-   kubeclient = {
-     dependencies = ["http" "jsonpath" "recursive-open-struct" "rest-client"];
-@@ -269,10 +269,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "00dh6zmqdj59rhcya0l4b9aaxq6n8xizfbil93k0g06gndyk5xz5";
-+      sha256 = "1yph78m8w8l6i9833fc7shy5krk4mnqjc7ys0bg9kgxw8jnl0vs9";
-       type = "gem";
-     };
--    version = "0.4.0";
-+    version = "0.5.0";
-   };
-   mime-types = {
-     dependencies = ["mime-types-data"];
-@@ -290,20 +290,20 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "08ja4k3yjczzz7n6rp1f3qvz4v45bc6fy04clnvdxbq3kfr7jk4c";
-+      sha256 = "0zpn5brxdf5akh7ij511bkrd30fxd7697shmxxszahqj9m62zvn5";
-       type = "gem";
-     };
--    version = "3.2023.1205";
-+    version = "3.2024.0206";
-   };
-   minitest = {
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1hmszq7p4zp2ha3qjv1axam602rgnqhlz5zfzil7yk4nvfwcv1bn";
-+      sha256 = "0667vf0zglacry87nkcl3ns8421aydvz71vfa3g3yjhiq8zh19f5";
-       type = "gem";
-     };
--    version = "5.21.2";
-+    version = "5.22.2";
-   };
-   multi_json = {
-     groups = ["default"];
-@@ -413,10 +413,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0fzakk5y7zzii76zlkynpp1c764mzkkfg4mpj18f5pf2xp1aikb6";
-+      sha256 = "0cfxa11wy1nv9slmnzjczkdgld0gqizajsb03rliy53zylwkjzsk";
-       type = "gem";
-     };
--    version = "0.18.0";
-+    version = "0.19.0";
-   };
-   statsd-instrument = {
-     groups = ["default"];
+  4 packages marked as broken and skipped:
+
+- katagoTensorRT
+- python311Packages.theanoWithCuda
+- python311Packages.theanoWithCuda.dist
+- truecrack-cuda
+
+  50 packages failed to build:
+
+- colmapWithCuda
+- cudaPackages.cuda-samples (tests.cuda.cudaPackages.cuda-samples ,tests.cuda.cudaPackages_12.cuda-samples ,tests.cuda.cudaPackages_12_2.cuda-samples)
+- cudatoolkit (cudaPackages.cudatoolkit)
+- cudatoolkit.doc (cudaPackages.cudatoolkit.doc)
+- cudatoolkit.lib (cudaPackages.cudatoolkit.lib)
+- cudaPackages.nsight_compute (cudaPackages.nsight_compute.bin)
+- cutter
+- cutterPlugins.rz-ghidra
+- gpu-burn
+- gwe
+- jami
+- katagoWithCuda
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- nitrokey-app2
+- nitrokey-app2.dist
+- nvtop
+- nvtop-nvidia
+- obs-studio-plugins.advanced-scene-switcher
+- pgmodeler
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pynvml
+- python311Packages.pynvml.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip ,rocmPackages_5.mivisionx ,rocmPackages_5.mivisionx-hip)
+- rocmPackages.mivisionx-cpu (rocmPackages_5.mivisionx-cpu)
+- rocmPackages.mivisionx-opencl (rocmPackages_5.mivisionx-opencl)
+- tests.cuda.cudaPackages_12_0.cuda-samples
+- tests.cuda.cudaPackages_12_1.cuda-samples
+- tests.cuda.cudaPackages_12_3.cuda-samples
+- xgboostWithCuda
+- xpraWithNvenc
+- xpraWithNvenc.dist
+- yandex-browser
+- yandex-browser-beta
+- yandex-browser-corporate
+
+  336 packages built:
+
+- abracadabra
+- activitywatch
+- adwaita-qt6
+- adwaita-qt6.dev
+- albert
+- alice-tools-qt6
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- ao (libfive ,python311Packages.libfive)
+- ausweisapp
+- aw-qt
+- aw-qt.dist
+- bambootracker-qt6
+- beamerpresenter (beamerpresenter-mupdf)
+- beamerpresenter-poppler
+- bloom
+- calcmysky
+- calibre
+- citra-canary
+- citra-nightly
+- comic-mandown
+- comic-mandown.dist
+- contour
+- contour.terminfo
+- copyq
+- cudaPackages.nsight_systems (cudaPackages.nsight_systems.bin)
+- cudaPackages_11.cuda-samples (cudaPackagesGoogle.cuda-samples ,tests.cuda.cudaPackagesGoogle.cuda-samples ,tests.cuda.cudaPackages_11.cuda-samples ,tests.cuda.cudaPackages_11_8.cuda-samples)
+- cudatoolkit_11 (cudaPackages_11.cudatoolkit)
+- cudatoolkit_11.doc (cudaPackages_11.cudatoolkit.doc)
+- cudatoolkit_11.lib (cudaPackages_11.cudatoolkit.lib)
+- cudaPackages_11.nsight_compute (cudaPackagesGoogle.nsight_compute ,cudaPackages_11.nsight_compute.bin)
+- cudaPackages_11.nsight_systems (cudaPackagesGoogle.nsight_systems ,cudaPackages_11.nsight_systems.bin)
+- cutemaze
+- discord-screenaudio
+- dolphin-emu
+- dsda-launcher
+- dsview
+- duckstation
+- emacsPackages.ac-mozc
+- emacsPackages.mozc
+- emacsPackages.mozc-cand-posframe
+- emacsPackages.mozc-im
+- emacsPackages.mozc-popup
+- emacsPackages.mozc-temp
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-skk-qt
+- fcitx5-unikey
+- fcitx5-with-addons
+- feather
+- focuswriter
+- fritzing
+- gammaray
+- goldendict-ng
+- gpt4all-chat
+- gpxsee-qt6
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- gyroflow
+- haka
+- hydrus
+- hydrus.doc
+- ibus-engines.mozc
+- in-formant
+- ipe
+- jasp-desktop
+- kdsingleapplication
+- kemai
+- kime
+- ladybird
+- libre-graph-api-cpp-qt-client
+- libremines
+- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
+- maestral-gui
+- maestral-gui.dist
+- maskromtool
+- mediaelch-qt6
+- mediawriter
+- miniaudicle
+- minizincide
+- mkvtoolnix
+- mkvtoolnix-cli
+- mnemosyne
+- mnemosyne.dist
+- mozillavpn
+- mpc-qt
+- mpvScripts.convert
+- multipass
+- nanovna-saver
+- nanovna-saver.dist
+- normcap
+- normcap.dist
+- notes
+- obs-studio
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-rgb-levels-filter
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-webkitgtk
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- olive-editor
+- onedrivegui
+- onedrivegui.dist
+- opera
+- organicmaps
+- ostinato
+- owncloud-client
+- passes
+- path-of-building
+- pcsx2
+- photoqt
+- pineapple-pictures
+- pokefinder
+- prismlauncher
+- prismlauncher-unwrapped
+- punes-qt6
+- python311Packages.echo
+- python311Packages.echo.dist
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
+- python311Packages.openusd
+- python311Packages.openusd.doc
+- python311Packages.pyqt6
+- python311Packages.pyqt6-charts
+- python311Packages.pyqt6-charts.dist
+- python311Packages.pyqt6-webengine
+- python311Packages.pyqt6-webengine.dev
+- python311Packages.pyqt6-webengine.dist
+- python311Packages.pyqt6.dev
+- python311Packages.pyqt6.dist
+- python311Packages.pyside6
+- python311Packages.shiboken6
+- python312Packages.libfive
+- python312Packages.pyside6
+- python312Packages.shiboken6
+- qMasterPassword
+- qMasterPassword-wayland
+- qadwaitadecorations-qt6
+- qalculate-qt
+- qbittorrent
+- qbittorrent-nox
+- qcm
+- qgnomeplatform-qt6
+- qlog
+- qmmp
+- qownnotes
+- qpwgraph
+- qt6.full (qt6Packages.full ,yuzuPackages.full)
+- qt6.qmake (qt6Packages.qmake ,yuzuPackages.qmake)
+- qt6.qt3d (qt6Packages.qt3d ,yuzuPackages.qt3d)
+- qt6.qt3d.dev (qt6Packages.qt3d.dev ,yuzuPackages.qt3d.dev)
+- qt6.qt5compat (qt6Packages.qt5compat ,yuzuPackages.qt5compat)
+- qt6.qt5compat.dev (qt6Packages.qt5compat.dev ,yuzuPackages.qt5compat.dev)
+- qt6.qtbase (qt6Packages.qtbase ,yuzuPackages.qtbase)
+- qt6.qtbase.dev (qt6Packages.qtbase.dev ,yuzuPackages.qtbase.dev)
+- qt6.qtcharts (qt6Packages.qtcharts ,yuzuPackages.qtcharts)
+- qt6.qtcharts.dev (qt6Packages.qtcharts.dev ,yuzuPackages.qtcharts.dev)
+- qt6.qtconnectivity (qt6Packages.qtconnectivity ,yuzuPackages.qtconnectivity)
+- qt6.qtconnectivity.dev (qt6Packages.qtconnectivity.dev ,yuzuPackages.qtconnectivity.dev)
+- qt6.qtdatavis3d (qt6Packages.qtdatavis3d ,yuzuPackages.qtdatavis3d)
+- qt6.qtdatavis3d.dev (qt6Packages.qtdatavis3d.dev ,yuzuPackages.qtdatavis3d.dev)
+- qt6.qtdeclarative (qt6Packages.qtdeclarative ,yuzuPackages.qtdeclarative)
+- qt6.qtdeclarative.dev (qt6Packages.qtdeclarative.dev ,yuzuPackages.qtdeclarative.dev)
+- qt6.qtdoc (qt6Packages.qtdoc ,yuzuPackages.qtdoc)
+- qt6.qtgraphs (qt6Packages.qtgraphs ,yuzuPackages.qtgraphs)
+- qt6.qtgraphs.dev (qt6Packages.qtgraphs.dev ,yuzuPackages.qtgraphs.dev)
+- qt6.qtgrpc (qt6Packages.qtgrpc ,yuzuPackages.qtgrpc)
+- qt6.qtgrpc.dev (qt6Packages.qtgrpc.dev ,yuzuPackages.qtgrpc.dev)
+- qt6.qthttpserver (qt6Packages.qthttpserver ,yuzuPackages.qthttpserver)
+- qt6.qthttpserver.dev (qt6Packages.qthttpserver.dev ,yuzuPackages.qthttpserver.dev)
+- qt6.qtimageformats (qt6Packages.qtimageformats ,yuzuPackages.qtimageformats)
+- qt6.qtimageformats.dev (qt6Packages.qtimageformats.dev ,yuzuPackages.qtimageformats.dev)
+- qt6.qtlanguageserver (qt6Packages.qtlanguageserver ,yuzuPackages.qtlanguageserver)
+- qt6.qtlanguageserver.dev (qt6Packages.qtlanguageserver.dev ,yuzuPackages.qtlanguageserver.dev)
+- qt6.qtlocation (qt6Packages.qtlocation ,yuzuPackages.qtlocation)
+- qt6.qtlocation.dev (qt6Packages.qtlocation.dev ,yuzuPackages.qtlocation.dev)
+- qt6.qtlottie (qt6Packages.qtlottie ,yuzuPackages.qtlottie)
+- qt6.qtlottie.dev (qt6Packages.qtlottie.dev ,yuzuPackages.qtlottie.dev)
+- qt6.qtmqtt (qt6Packages.qtmqtt ,yuzuPackages.qtmqtt)
+- qt6.qtmqtt.dev (qt6Packages.qtmqtt.dev ,yuzuPackages.qtmqtt.dev)
+- qt6.qtmultimedia (qt6Packages.qtmultimedia ,yuzuPackages.qtmultimedia)
+- qt6.qtmultimedia.dev (qt6Packages.qtmultimedia.dev ,yuzuPackages.qtmultimedia.dev)
+- qt6.qtnetworkauth (qt6Packages.qtnetworkauth ,yuzuPackages.qtnetworkauth)
+- qt6.qtnetworkauth.dev (qt6Packages.qtnetworkauth.dev ,yuzuPackages.qtnetworkauth.dev)
+- qt6.qtpositioning (qt6Packages.qtpositioning ,yuzuPackages.qtpositioning)
+- qt6.qtpositioning.dev (qt6Packages.qtpositioning.dev ,yuzuPackages.qtpositioning.dev)
+- qt6.qtquick3d (qt6Packages.qtquick3d ,yuzuPackages.qtquick3d)
+- qt6.qtquick3d.dev (qt6Packages.qtquick3d.dev ,yuzuPackages.qtquick3d.dev)
+- qt6.qtquick3dphysics (qt6Packages.qtquick3dphysics ,yuzuPackages.qtquick3dphysics)
+- qt6.qtquick3dphysics.dev (qt6Packages.qtquick3dphysics.dev ,yuzuPackages.qtquick3dphysics.dev)
+- qt6.qtquickeffectmaker (qt6Packages.qtquickeffectmaker ,yuzuPackages.qtquickeffectmaker)
+- qt6.qtquickeffectmaker.dev (qt6Packages.qtquickeffectmaker.dev ,yuzuPackages.qtquickeffectmaker.dev)
+- qt6.qtquicktimeline (qt6Packages.qtquicktimeline ,yuzuPackages.qtquicktimeline)
+- qt6.qtquicktimeline.dev (qt6Packages.qtquicktimeline.dev ,yuzuPackages.qtquicktimeline.dev)
+- qt6.qtremoteobjects (qt6Packages.qtremoteobjects ,yuzuPackages.qtremoteobjects)
+- qt6.qtremoteobjects.dev (qt6Packages.qtremoteobjects.dev ,yuzuPackages.qtremoteobjects.dev)
+- qt6.qtscxml (qt6Packages.qtscxml ,yuzuPackages.qtscxml)
+- qt6.qtscxml.dev (qt6Packages.qtscxml.dev ,yuzuPackages.qtscxml.dev)
+- qt6.qtsensors (qt6Packages.qtsensors ,yuzuPackages.qtsensors)
+- qt6.qtsensors.dev (qt6Packages.qtsensors.dev ,yuzuPackages.qtsensors.dev)
+- qt6.qtserialbus (qt6Packages.qtserialbus ,yuzuPackages.qtserialbus)
+- qt6.qtserialbus.dev (qt6Packages.qtserialbus.dev ,yuzuPackages.qtserialbus.dev)
+- qt6.qtserialport (qt6Packages.qtserialport ,yuzuPackages.qtserialport)
+- qt6.qtserialport.dev (qt6Packages.qtserialport.dev ,yuzuPackages.qtserialport.dev)
+- qt6.qtshadertools (qt6Packages.qtshadertools ,yuzuPackages.qtshadertools)
+- qt6.qtshadertools.dev (qt6Packages.qtshadertools.dev ,yuzuPackages.qtshadertools.dev)
+- qt6.qtspeech (qt6Packages.qtspeech ,yuzuPackages.qtspeech)
+- qt6.qtspeech.dev (qt6Packages.qtspeech.dev ,yuzuPackages.qtspeech.dev)
+- qt6.qtsvg (qt6Packages.qtsvg ,yuzuPackages.qtsvg)
+- qt6.qtsvg.dev (qt6Packages.qtsvg.dev ,yuzuPackages.qtsvg.dev)
+- qt6.qttools (qt6Packages.qttools ,yuzuPackages.qttools)
+- qt6.qttools.dev (qt6Packages.qttools.dev ,yuzuPackages.qttools.dev)
+- qt6.qttranslations (qt6Packages.qttranslations ,yuzuPackages.qttranslations)
+- qt6.qtvirtualkeyboard (qt6Packages.qtvirtualkeyboard ,yuzuPackages.qtvirtualkeyboard)
+- qt6.qtvirtualkeyboard.dev (qt6Packages.qtvirtualkeyboard.dev ,yuzuPackages.qtvirtualkeyboard.dev)
+- qt6.qtwayland (qt6Packages.qtwayland ,yuzuPackages.qtwayland)
+- qt6.qtwayland.dev (qt6Packages.qtwayland.dev ,yuzuPackages.qtwayland.dev)
+- qt6.qtwebchannel (qt6Packages.qtwebchannel ,yuzuPackages.qtwebchannel)
+- qt6.qtwebchannel.dev (qt6Packages.qtwebchannel.dev ,yuzuPackages.qtwebchannel.dev)
+- qt6.qtwebengine (qt6Packages.qtwebengine ,yuzuPackages.qtwebengine)
+- qt6.qtwebengine.dev (qt6Packages.qtwebengine.dev ,yuzuPackages.qtwebengine.dev)
+- qt6.qtwebsockets (qt6Packages.qtwebsockets ,yuzuPackages.qtwebsockets)
+- qt6.qtwebsockets.dev (qt6Packages.qtwebsockets.dev ,yuzuPackages.qtwebsockets.dev)
+- qt6.qtwebview (qt6Packages.qtwebview ,yuzuPackages.qtwebview)
+- qt6.qtwebview.dev (qt6Packages.qtwebview.dev ,yuzuPackages.qtwebview.dev)
+- qt6Packages.appstream-qt (yuzuPackages.appstream-qt)
+- qt6Packages.appstream-qt.dev (yuzuPackages.appstream-qt.dev)
+- qt6Packages.appstream-qt.installedTests (yuzuPackages.appstream-qt.installedTests)
+- qt6Packages.futuresql (yuzuPackages.futuresql)
+- qt6Packages.kdsoap (yuzuPackages.kdsoap)
+- qt6Packages.kdsoap.dev (yuzuPackages.kdsoap.dev)
+- qt6Packages.kquickimageedit (yuzuPackages.kquickimageedit)
+- qt6Packages.libqaccessibilityclient (yuzuPackages.libqaccessibilityclient)
+- qt6Packages.libqaccessibilityclient.dev (yuzuPackages.libqaccessibilityclient.dev)
+- qt6Packages.libquotient (yuzuPackages.libquotient)
+- qt6Packages.libquotient.dev (yuzuPackages.libquotient.dev)
+- qt6Packages.mlt (yuzuPackages.mlt)
+- qt6Packages.mlt.dev (yuzuPackages.mlt.dev)
+- qt6Packages.packagekit-qt (yuzuPackages.packagekit-qt)
+- qt6Packages.poppler (yuzuPackages.poppler)
+- qt6Packages.poppler.dev (yuzuPackages.poppler.dev)
+- qt6Packages.qca (yuzuPackages.qca)
+- qt6Packages.qcoro (yuzuPackages.qcoro)
+- qt6Packages.qcoro.dev (yuzuPackages.qcoro.dev)
+- qt6Packages.qgpgme (yuzuPackages.qgpgme)
+- qt6Packages.qgpgme.dev (yuzuPackages.qgpgme.dev)
+- qt6Packages.qgpgme.info (yuzuPackages.qgpgme.info)
+- qt6Packages.qscintilla (yuzuPackages.qscintilla)
+- qt6Packages.qt6ct (yuzuPackages.qt6ct)
+- qt6Packages.qt6gtk2 (yuzuPackages.qt6gtk2)
+- qt6Packages.qtforkawesome (yuzuPackages.qtforkawesome)
+- qt6Packages.qtkeychain (yuzuPackages.qtkeychain)
+- qt6Packages.qtpbfimageplugin (yuzuPackages.qtpbfimageplugin)
+- qt6Packages.qtstyleplugin-kvantum (yuzuPackages.qtstyleplugin-kvantum)
+- qt6Packages.qtutilities (yuzuPackages.qtutilities)
+- qt6Packages.quazip (yuzuPackages.quazip)
+- qt6Packages.quazip.dev (yuzuPackages.quazip.dev)
+- qt6Packages.qwlroots (yuzuPackages.qwlroots)
+- qt6Packages.qxlsx (yuzuPackages.qxlsx)
+- qt6Packages.qzxing (yuzuPackages.qzxing)
+- qt6Packages.sddm (yuzuPackages.sddm)
+- qt6Packages.waylib (yuzuPackages.waylib)
+- qt6Packages.waylib.bin (yuzuPackages.waylib.bin)
+- qt6Packages.waylib.dev (yuzuPackages.waylib.dev)
+- qt6Packages.wayqt (yuzuPackages.wayqt)
+- qt6Packages.wayqt.dev (yuzuPackages.wayqt.dev)
+- qtcreator
+- qtractor
+- qtwirediff
+- qucs-s
+- qutebrowser
+- qutebrowser.dist
+- retext
+- retext.dist
+- retool
+- retool.dist
+- rmg
+- rpcs3
+- shotcut
+- smb3-foundry
+- stellarium
+- strawberry-qt6
+- streamdeck-ui
+- streamdeck-ui.dist
+- syncplay
+- telegram-desktop
+- texstudio
+- texturepacker
+- texworks
+- translatelocally
+- unbook
+- valeronoi
+- waycheck
+- wireshark (wireshark-qt)
+- wireshark.dev (wireshark-qt.dev)
+- xdg-desktop-portal-hyprland
+- yuzuPackages.early-access
+- yuzuPackages.mainline
+- zapzap
+- zapzap.dist
+- zeal-qt6
+- zint
+- zint.dev

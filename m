@@ -1,20 +1,27 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Thu, 15 Feb 2024 14:10:40 +0000
-Message-ID: <286134.r1882829680@nixpkgs.nixlore.dev>
-In-Reply-To: <286134@nixpkgs.nixlore.dev>
-References: <286134@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 14:22:00 +0000
+Message-ID: <286134.rc1491085062@nixpkgs.nixlore.dev>
+In-Reply-To: <286134.rc1491060800@nixpkgs.nixlore.dev>
+References: <286134@nixpkgs.nixlore.dev> <286134.rc1491060800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#pullrequestreview-1882829680
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1491085062
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Specifying aspnetcore as runtime is still awkward. Maybe this should be a dedicated flag on buildDotnetModule or something like buildAspnetcoreModule?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -915,30 +915,22 @@ with pkgs;
+> [...]
+> -  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+> -  dotnet-runtime = dotnetCorePackages.runtime_6_0;
+> -  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_6_0;
+> -
+> -  buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { };
+> -  nuget-to-nix = callPackage ../build-support/dotnet/nuget-to-nix { };
+> +  buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { dotnetPackages = dotnetPackages_6; };
+> +  nuget-to-nix = callPackage ../build-support/dotnet/nuget-to-nix { dotnetPackages = dotnetPackages_6; };
 
-I'd go with a dedicated flag:
-- Default runtime is the normal runtime
-- `buildDotnetModule { runtime = "aspnetcore"; }` selects the aspnetcore runtime
-- `buildDotnetModule { runtime = "sdk"; }` uses the SDK as the runtime (used by fsautocomplete, but maybe we can have it use the normal runtime instead)
+I don't think there's a reason to keep them.  I can move them to aliases.

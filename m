@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] links2: fix darwin build
-Date: Thu, 15 Feb 2024 19:45:13 +0000
-Message-ID: <288767.rc1491554621@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 19:47:06 +0000
+Message-ID: <288767.rc1491557739@nixpkgs.nixlore.dev>
 In-Reply-To: <288767.rc1491451666@nixpkgs.nixlore.dev>
 References: <288767@nixpkgs.nixlore.dev> <288767.rc1491451666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288767#discussion_r1491554621
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288767#discussion_r1491557739
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-IqqWwLOOGm+PftnXpBZ6R/w3JGCXdZ72BZ7Pj56teZg=";
 > +    url = "${finalAttrs.meta.homepage}/download/links-${finalAttrs.version}.tar.bz2";
 
-That makes sense, @SuperSandro, is this important enough to you, that you'd accept a PR for it or it is something that should rather be addressed with the next update to the package?
+feel free to make PR now, me or @SuperSandro2000 happy to have a look at it

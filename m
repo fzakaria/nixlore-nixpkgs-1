@@ -1,25 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sharedown: unbreak build, sitespeed-io: unbreak build, add `passthru.updateScript`, 27.3.1 -> 33.0.0
-Date: Thu, 15 Feb 2024 11:54:35 +0000
-Message-ID: <288928.c1945949174@nixpkgs.nixlore.dev>
-In-Reply-To: <288928@nixpkgs.nixlore.dev>
-References: <288928@nixpkgs.nixlore.dev>
+Subject: Re: Update request: power-profiles-daemon 0.13 -> 0.20
+Date: Thu, 15 Feb 2024 11:54:51 +0000
+Message-ID: <289019.c1945949562@nixpkgs.nixlore.dev>
+In-Reply-To: <289019@nixpkgs.nixlore.dev>
+References: <289019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288928#issuecomment-1945949174
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289019#issuecomment-1945949562
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg times out (1h limit) because it has to build `chromium` as well.
-This is because I merged `chromium` only a few hours before creating this PR and thus `chromium` hasn't been built by hydra.nixos.org yet back then.
+I had a quick go at updating:
 
-@ofborg eval
-
-Result of `nixpkgs-review pr 288928` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- sharedown
-- sitespeed-io
+- there's a new build dependency on argparse-manpage, which I [couldn't find packaged](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20argparse-manpage&type=code)
+- disabling manpages with the meson opt `-Dmanpage=disabled` got further, but the build tests failed

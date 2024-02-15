@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rokuecp: 0.19.0 -> 0.19.1
-Date: Thu, 15 Feb 2024 14:09:23 +0000
-Message-ID: <288947.merged.1708006163@nixpkgs.nixlore.dev>
-In-Reply-To: <288947@nixpkgs.nixlore.dev>
-References: <288947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
+Date: Thu, 15 Feb 2024 14:09:36 +0000
+Message-ID: <289044.rc1491066731@nixpkgs.nixlore.dev>
+In-Reply-To: <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
+References: <289044@nixpkgs.nixlore.dev> <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288947
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#discussion_r1491066731
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 581de7ffbab6609ce6d630e67867d75e18139293.
+> diff --git a/pkgs/development/python-modules/python-idzip/default.nix b/pkgs/development/python-modules/python-idzip/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "python-idzip";
+> +    rev = "${version}";
+> +    hash = "sha256-ChzwC/Afn0qeo5anq4anIu2eI9i6XDnSvB7jAwY7rSw=";
+> +  };
+> +
+> +  patches = [
+> +    # fix collision
+> +    ./patches/fix-bin-folder-collisions.patch
+
+Please upstream the patch. This way other distribution could benefit from it.

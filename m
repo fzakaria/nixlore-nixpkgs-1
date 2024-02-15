@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-packages: add `rebase-editor`
-Date: Thu, 15 Feb 2024 00:24:44 +0000
-Message-ID: <275379.c1945150243@nixpkgs.nixlore.dev>
-In-Reply-To: <275379@nixpkgs.nixlore.dev>
-References: <275379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvr: 1.26.7 -> 2.2.3, gamescope: 3.13.19 -> 3.14.1
+Date: Thu, 15 Feb 2024 06:55:07 +0000
+Message-ID: <275372.c1945468808@nixpkgs.nixlore.dev>
+In-Reply-To: <275372@nixpkgs.nixlore.dev>
+References: <275372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275379#issuecomment-1945150243
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275372#issuecomment-1945468808
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `buildNpmPackage`. See #229475.
+3.14.1 is out

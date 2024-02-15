@@ -1,54 +1,38 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rakudo: 2023.08 -> 2024.01
-Date: Thu, 15 Feb 2024 02:50:06 +0000
-Message-ID: <288939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nqp: 2023.08 -> 2024.01
+Date: Thu, 15 Feb 2024 02:50:07 +0000
+Message-ID: <288939.patch.701fdc64c7bb@nixpkgs.nixlore.dev>
+In-Reply-To: <288939@nixpkgs.nixlore.dev>
+References: <288939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288939/commits/701fdc64c7bb71985eceff80e80b5bb19c1c8490
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-updated nqp and rakudo to 2024.01
-
-the release pages can be found here:
-
-- [nqp](https://github.com/Raku/nqp/releases/tag/2024.01)
-- [rakudo](https://github.com/rakudo/rakudo/releases/tag/2024.01)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/rakudo/nqp.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288939
-base-commit: aa37fffc7c8ebf82f00202476272159166743df5
+diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
+index c774a65d01c4..75d4964d15b9 100644
+--- a/pkgs/development/interpreters/rakudo/nqp.nix
++++ b/pkgs/development/interpreters/rakudo/nqp.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nqp";
+-  version = "2023.08";
++  version = "2024.01";
+ 
+   src = fetchFromGitHub {
+     owner = "raku";
+     repo = "nqp";
+     rev = version;
+-    hash = "sha256-kVNj6zDT0z6eFxtTovpT1grbl0pygsPKkFoVcFW7baI=";
++    hash = "sha256-vcGj+PKCpCRLyjS158+U42BppJ0Yl53srZCde+fng0c=";
+     fetchSubmodules = true;
+   };
+ 

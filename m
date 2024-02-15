@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymapper: 3.0.0 -> 3.5.3, add darwin platform
-Date: Thu, 15 Feb 2024 19:14:19 +0000
-Message-ID: <288608.r1883621600@nixpkgs.nixlore.dev>
-In-Reply-To: <288608@nixpkgs.nixlore.dev>
-References: <288608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Thu, 15 Feb 2024 19:16:30 +0000
+Message-ID: <288841.c1947031356@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288608#pullrequestreview-1883621600
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#issuecomment-1947031356
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It seems like the CI check is complaining about this not using `pkgs/by-name`. As I am using a generic builder, I believe this should be ignored, though I am not 100% sure.

@@ -1,35 +1,58 @@
 From: "James Taranto" <taranto.james@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tarantoj
-Date: Thu, 15 Feb 2024 11:45:08 +0000
-Message-ID: <289022.patch.1a5fce43cf3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] typos-lsp: init at 0.1.12
+Date: Thu, 15 Feb 2024 11:45:09 +0000
+Message-ID: <289022.patch.cba91a90cc09@nixpkgs.nixlore.dev>
 In-Reply-To: <289022@nixpkgs.nixlore.dev>
 References: <289022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022/commits/1a5fce43cf3ebb9ddf64b7975ce3eb25b375f711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022/commits/cba91a90cc09c8d81ec83ee50f08944c660d14bb
 X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tekumara/typos-lsp
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ty/typos-lsp/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ty/typos-lsp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3af8afa989dc..009b916391a3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18566,6 +18566,12 @@
-     githubId = 11619234;
-     name = "Sergey Volkov";
-   };
-+  tarantoj = {
-+    email = "taranto.james@gmail.com";
-+    github = "tarantoj";
-+    githubId = 13129552;
-+    name = "James Taranto";
+diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
+new file mode 100644
+index 000000000000..b1fafeb70158
+--- /dev/null
++++ b/pkgs/by-name/ty/typos-lsp/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "typos-lsp";
++  version = "0.1.12";
++
++  src = fetchFromGitHub {
++    owner = "tekumara";
++    repo = "typos-lsp";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-LzemgHVCuLkLaJyyrJhIsOOn+OnYuiJsMSxITNz6R8g=";
 +  };
-   tari = {
-     email = "peter@taricorp.net";
-     github = "tari";
++
++  cargoHash = "sha256-LFRg/Y/nudrdPw/o3WUH6aM+ThE8N/HII5J0Ikid8GI=";
++
++  # fix for compilation on aarch64
++  # see https://github.com/NixOS/nixpkgs/issues/145726
++  prePatch = ''
++    rm .cargo/config.toml
++  '';
++
++  meta = with lib; {
++    description = "Source code spell checker";
++    homepage = "https://github.com/tekumara/typos-lsp";
++    changelog = "https://github.com/tekumara/typos-lsp/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tarantoj ];
++    mainProgram = "typos-lsp";
++  };
++}

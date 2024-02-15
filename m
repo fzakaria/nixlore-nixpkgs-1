@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/k3s: add etcd backend
-Date: Thu, 15 Feb 2024 15:19:46 +0000
-Message-ID: <288790.rc1491180743@nixpkgs.nixlore.dev>
-In-Reply-To: <288790.rc1490461972@nixpkgs.nixlore.dev>
-References: <288790@nixpkgs.nixlore.dev> <288790.rc1490461972@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_flashmq:_1.8.4_=E2=86=92_1.9.1?=
+Date: Thu, 15 Feb 2024 15:32:32 +0000
+Message-ID: <288594.merged.1708011152@nixpkgs.nixlore.dev>
+In-Reply-To: <288594@nixpkgs.nixlore.dev>
+References: <288594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#discussion_r1491180743
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288594
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/etcd.nix b/nixos/tests/k3s/etcd.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    with subtest("should wait for etcdctl endpoint status to succeed"):
-> +        etcd.wait_until_succeeds("etcdctl endpoint status")
-> +
-> +    with subtest("should start k3s"):
-> +        k3s.start()
-> +        k3s.wait_for_unit("k3s")
-> +
-> +    with subtest("should test if kubectl works"):
-
-No need.
+Merged into master as 8e299f950a46707a10a1152ff34c13d3691800a8.

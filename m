@@ -1,19 +1,21 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_29: 1.29.0+k3s1 -> 1.29.1+k3s2
-Date: Thu, 15 Feb 2024 02:24:58 +0000
-Message-ID: <287792.r1881650805@nixpkgs.nixlore.dev>
-In-Reply-To: <287792@nixpkgs.nixlore.dev>
-References: <287792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro: improve update_cores.py script
+Date: Thu, 15 Feb 2024 04:30:18 +0000
+Message-ID: <287812.r1881734957@nixpkgs.nixlore.dev>
+In-Reply-To: <287812@nixpkgs.nixlore.dev>
+References: <287812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287792#pullrequestreview-1881650805
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287812#pullrequestreview-1881734957
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+took a quick look at the diff and looks fine to me 👍 
 
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+as always thanks @thiagokokada
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>

@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] kde/gear: 23.08.4 -> 23.08.5
-Date: Thu, 15 Feb 2024 15:18:37 +0000
-Message-ID: <289076.merged.1708010317@nixpkgs.nixlore.dev>
-In-Reply-To: <289076@nixpkgs.nixlore.dev>
-References: <289076@nixpkgs.nixlore.dev>
+Subject: Re: where-is-my-sddm theme doesn't display background image
+Date: Thu, 15 Feb 2024 15:19:01 +0000
+Message-ID: <289060.c1946306871@nixpkgs.nixlore.dev>
+In-Reply-To: <289060@nixpkgs.nixlore.dev>
+References: <289060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289076
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289060#issuecomment-1946306871
+X-GitHub-Login: ElrohirGT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 0ca77ade2a34c5466be6d54f1267507860c95da8.
+> Also, using full paths is not the nix way. It is better to put a background image near to your configuration and specify the path to it relative to the file in which you specify it.
+> 
+> ```nix
+> # /etc/nixos/configuration.nix
+> (where-is-my-sddm-theme.override {
+>     themeConfig.General = {
+>         background = ./login-background.jpg;
+>         backgroundMode = "fill";
+>     };
+> })
+> ```
+> 
+> The background should be located at `/etc/nixos/login-background.jpg`
+
+I didn't know that, gonna try it! Probably would be good to add that to the docs just to help newbies like me hehe

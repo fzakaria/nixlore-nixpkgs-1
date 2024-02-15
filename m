@@ -1,87 +1,105 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/48] mate.mate-media: 1.26.2 -> 1.28.1
-Date: Thu, 15 Feb 2024 14:46:49 +0000
-Message-ID: <289062.patch.dbf14ea76919@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/48] mate.mate-panel: 1.26.4 -> 1.28.0
+Date: Thu, 15 Feb 2024 14:46:50 +0000
+Message-ID: <289062.patch.2f977d185f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/dbf14ea76919f233aeae6f1f731a0c7bae5df1bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/2f977d185f0acd2df30c6fb27eb133673aaa48b9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-media/compare/v1.26.2...v1.28.1
+https://github.com/mate-desktop/mate-panel/compare/v1.26.4...v1.28.0
 
 Also enables wayland support.
 ---
- pkgs/desktops/mate/mate-media/default.nix | 36 ++++++++++++++---------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ pkgs/desktops/mate/mate-panel/default.nix | 37 +++++++++++++++++------
+ 1 file changed, 27 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-media/default.nix b/pkgs/desktops/mate/mate-media/default.nix
-index 0b5eae0172e0..4b2590088e1d 100644
---- a/pkgs/desktops/mate/mate-media/default.nix
-+++ b/pkgs/desktops/mate/mate-media/default.nix
-@@ -4,32 +4,27 @@
- , pkg-config
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 214e1767f25b..75340bf4dc96 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -5,25 +5,31 @@
  , gettext
- , libtool
--, libxml2
--, libcanberra-gtk3
+ , itstool
+ , glib
++, gnome
 +, gtk-layer-shell
- , gtk3
++, gtk3
++, libmateweather
+ , libwnck
+ , librsvg
+ , libxml2
+ , dconf
+-, gtk3
 -, mate
-+, libcanberra-gtk3
-+, libmatemixer
-+, libxml2
 +, mate-desktop
-+, mate-panel
++, mate-menus
+ , hicolor-icon-theme
 +, wayland
+ , gobject-introspection
  , wrapGAppsHook
++, marco
  , mateUpdateScript
  }:
  
  stdenv.mkDerivation rec {
-   pname = "mate-media";
--  version = "1.26.2";
-+  version = "1.28.1";
+   pname = "mate-panel";
+-  version = "1.26.4";
++  version = "1.28.0";
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "r0ZjlXTMOIUTCJyhC7FB/8Pm0awz5zDkII21dZZChQ8=";
-+    sha256 = "vNwQLiL2P1XmMWbVxwjpHBE1cOajCodDRaiGCeg6mRI=";
+-    sha256 = "IHD51RVlfl3c2g2H73KXE9upy3sq0GIjvWdKIcxrPa8=";
++    sha256 = "s70EoJTQ61vX3DOA728MSdmp1SCXM9fM17RtBmogjLo=";
    };
  
--  buildInputs = [
--    libxml2
--    libcanberra-gtk3
--    gtk3
--    mate.libmatemixer
--    mate.mate-panel
--    mate.mate-desktop
--  ];
--
    nativeBuildInputs = [
-     pkg-config
-     gettext
-@@ -37,6 +32,19 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
+@@ -35,18 +41,29 @@ stdenv.mkDerivation rec {
    ];
  
-+  buildInputs = [
+   buildInputs = [
+-    glib
 +    gtk-layer-shell
-+    gtk3
-+    libcanberra-gtk3
-+    libmatemixer
-+    libxml2
++    libmateweather
+     libwnck
+     librsvg
+     libxml2
+-    gtk3
+     dconf
+-    mate.libmateweather
+-    mate.mate-desktop
+-    mate.mate-menus
 +    mate-desktop
-+    mate-panel
++    mate-menus
+     hicolor-icon-theme
 +    wayland
+   ];
+ 
++  propagatedBuildInputs = [
++    glib
++    gtk3
++    # See https://github.com/mate-desktop/mate-panel/issues/1402
++    # This is propagated for mate_panel_applet_settings_new and applet's wrapGAppsHook
++    gnome.dconf-editor
 +  ];
 +
-+  configureFlags = [ "--enable-in-process" ];
++  # Needed for Wayland support.
++  configureFlags = [ "--with-in-process-applets=all" ];
 +
-   enableParallelBuilding = true;
+   env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
  
-   passthru.updateScript = mateUpdateScript { inherit pname; };
+   makeFlags = [
+@@ -57,7 +74,7 @@ stdenv.mkDerivation rec {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       # Workspace switcher settings, works only when passed after gtk3 schemas in the wrapper for some reason
+-      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath mate.marco}"
++      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath marco}"
+     )
+   '';
+ 

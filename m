@@ -1,17 +1,53 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainbowcrack: init at 1.8
-Date: Thu, 15 Feb 2024 16:56:36 +0000
-Message-ID: <288895.r1883327084@nixpkgs.nixlore.dev>
-In-Reply-To: <288895@nixpkgs.nixlore.dev>
-References: <288895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] virtualboxKvm: init
+Date: Thu, 15 Feb 2024 17:00:46 +0000
+Message-ID: <288579.c1946589641@nixpkgs.nixlore.dev>
+In-Reply-To: <288579@nixpkgs.nixlore.dev>
+References: <288579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288895#pullrequestreview-1883327084
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288579#issuecomment-1946589641
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 288579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The precompiled binaries don't run and need to be `patchelf`'d to set the correct linker path and rpath.
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  31 packages built:
+
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxKernel.packages.linux_4_19_hardened.virtualbox
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxKernel.packages.linux_5_10_hardened.virtualbox
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxKernel.packages.linux_5_15_hardened.virtualbox
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxKernel.packages.linux_5_4_hardened.virtualbox
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_1_hardened.virtualbox)
+- linuxKernel.packages.linux_6_5.virtualbox
+- linuxKernel.packages.linux_6_5_hardened.virtualbox
+- linuxKernel.packages.linux_6_6.virtualbox
+- linuxKernel.packages.linux_6_6_hardened.virtualbox
+- linuxKernel.packages.linux_6_7.virtualbox
+- linuxKernel.packages.linux_6_7_hardened.virtualbox
+- linuxKernel.packages.linux_latest_libre.virtualbox
+- linuxKernel.packages.linux_libre.virtualbox
+- linuxKernel.packages.linux_lqx.virtualbox
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
+- linuxKernel.packages.linux_zen.virtualbox
+- virtualbox
+- virtualbox.modsrc
+- virtualboxHardened
+- virtualboxHardened.modsrc
+- virtualboxHeadless
+- virtualboxHeadless.modsrc
+- virtualboxKvm
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc

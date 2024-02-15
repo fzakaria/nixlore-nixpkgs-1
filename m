@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glibc: 2.38-44 -> 2.39-5
-Date: Thu, 15 Feb 2024 09:26:17 +0000
-Message-ID: <287594.c1945684171@nixpkgs.nixlore.dev>
-In-Reply-To: <287594@nixpkgs.nixlore.dev>
-References: <287594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
+Date: Thu, 15 Feb 2024 17:49:06 +0000
+Message-ID: <287565.c1946752461@nixpkgs.nixlore.dev>
+In-Reply-To: <287565@nixpkgs.nixlore.dev>
+References: <287565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287594#issuecomment-1945684171
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#issuecomment-1946752461
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libpng thing is unrelated.  I'll deal with that and restart failures after it succeeds.  EDIT: done now.
+Okay I tried to fix everything, tell me if you want explanations on what I did

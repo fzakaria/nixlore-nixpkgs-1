@@ -1,132 +1,47 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.urwid: 2.4.3 -> 2.5.3
-Date: Thu, 15 Feb 2024 09:36:41 +0000
-Message-ID: <288996.c1945700869@nixpkgs.nixlore.dev>
-In-Reply-To: <288996@nixpkgs.nixlore.dev>
-References: <288996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.awsiotpythonsdk: 1.5.2 -> 1.5.4
+Date: Thu, 15 Feb 2024 09:37:18 +0000
+Message-ID: <288998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288996#issuecomment-1945700869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288998
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  34 packages marked as broken and skipped:
+## Things done
 
-- python312Packages.bpython
-- python312Packages.bpython.dist
-- python312Packages.configshell
-- python312Packages.configshell.dist
-- python312Packages.hachoir
-- python312Packages.hachoir.dist
-- python312Packages.netapp-ontap
-- python312Packages.netapp-ontap.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- python312Packages.pijuice
-- python312Packages.pijuice.dist
-- python312Packages.pudb
-- python312Packages.pudb.dist
-- python312Packages.pytest-pudb
-- python312Packages.pytest-pudb.dist
-- python312Packages.python-fx
-- python312Packages.python-fx.dist
-- python312Packages.python-openzwave
-- python312Packages.python-openzwave.dist
-- python312Packages.qiling
-- python312Packages.qiling.dist
-- python312Packages.recline
-- python312Packages.recline.dist
-- python312Packages.upass
-- python312Packages.upass.dist
-- python312Packages.urwid
-- python312Packages.urwid-readline
-- python312Packages.urwid-readline.dist
-- python312Packages.urwid.dist
-- python312Packages.urwidgets
-- python312Packages.urwidgets.dist
-- python312Packages.urwidtrees
-- python312Packages.urwidtrees.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  4 packages failed to build:
+---
 
-- alot
-- alot.dist
-- stig
-- stig.dist
+Add a :+1: [reaction] to [pull requests you find important].
 
-  70 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- deltachat-cursed
-- deltachat-cursed.dist
-- hachoir (python311Packages.hachoir)
-- hachoir.dist (python311Packages.hachoir.dist)
-- khal
-- khal.dist
-- mongoaudit
-- mongoaudit.dist
-- nvmet-cli
-- nvmet-cli.dist
-- pijuice (python311Packages.pijuice)
-- pijuice.dist (python311Packages.pijuice.dist)
-- python311Packages.bpython
-- python311Packages.bpython.dist
-- python311Packages.configshell
-- python311Packages.configshell.dist
-- python311Packages.netapp-ontap
-- python311Packages.netapp-ontap.dist
-- python311Packages.nomadnet
-- python311Packages.nomadnet.dist
-- python311Packages.pudb
-- python311Packages.pudb.dist
-- python311Packages.pytest-pudb
-- python311Packages.pytest-pudb.dist
-- python311Packages.python-fx
-- python311Packages.python-fx.dist
-- python311Packages.python-openzwave
-- python311Packages.python-openzwave.dist
-- python311Packages.qiling
-- python311Packages.qiling.dist
-- python311Packages.recline
-- python311Packages.recline.dist
-- python311Packages.upass
-- python311Packages.upass.dist
-- python311Packages.urwid
-- python311Packages.urwid-readline
-- python311Packages.urwid-readline.dist
-- python311Packages.urwid.dist
-- python311Packages.urwidgets
-- python311Packages.urwidgets.dist
-- python311Packages.urwidtrees
-- python311Packages.urwidtrees.dist
-- qemu-python-utils
-- qemu-python-utils.dist
-- s-tui
-- s-tui.dist
-- scli
-- scriv
-- scriv.dist
-- targetcli
-- targetcli.dist
-- todoman
-- todoman.dist
-- toot
-- toot.dist
-- topydo
-- topydo.dist
-- trackma-curses
-- trackma-curses.dist
-- turses
-- turses.dist
-- urlscan
-- urlscan.dist
-- vit
-- vit.dist
-- wikicurses
-- wikicurses.dist
-- wikicurses.man
-- zulip-term
-- zulip-term.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288998
+base-commit: 88503a941ba91fa4f11e28cd98f2b1aaf44ac181

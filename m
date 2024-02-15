@@ -1,157 +1,49 @@
-From: "abysssol" <abysssol@pm.me>
+From: "GillesRamstein" <GillesRamstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ollama: add support for gpu acceleration
-Date: Thu, 15 Feb 2024 17:47:43 +0000
-Message-ID: <289108.patch.30a7446a159f@nixpkgs.nixlore.dev>
-In-Reply-To: <289108@nixpkgs.nixlore.dev>
-References: <289108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ta-lib: change build source to official github repo
+Date: Thu, 15 Feb 2024 17:54:11 +0000
+Message-ID: <289109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108/commits/30a7446a159f3869d4e75f559e42f5f6cb3c6865
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289109
+X-GitHub-Login: GillesRamstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ollama/default.nix | 108 ++++++++++++++++++++++++++++-
- 1 file changed, 106 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-index d89be5bf67da..6ce576644d49 100644
---- a/pkgs/tools/misc/ollama/default.nix
-+++ b/pkgs/tools/misc/ollama/default.nix
-@@ -2,14 +2,43 @@
- , buildGoModule
- , fetchFromGitHub
- , fetchpatch
-+, buildEnv
-+, linkFarm
-+, overrideCC
-+, makeWrapper
-+, stdenv
- 
- , cmake
-+, gcc12
-+, clblast
-+, libdrm
-+, rocmPackages
-+, cudaPackages
-+, linuxPackages
-+, darwin
-+
-+, enableRocm ? false
-+, enableCuda ? false
- }:
- 
- let
-   pname = "ollama";
-   version = "0.1.24";
- 
-+  warnIfNotLinux = warning: (lib.warnIfNot stdenv.isLinux warning stdenv.isLinux);
-+  gpuWarning = api: "building ollama with ${api} is only supported on linux; falling back to cpu";
-+  rocmIsEnabled = enableRocm && (warnIfNotLinux (gpuWarning "rocm"));
-+  cudaIsEnabled = enableCuda && (warnIfNotLinux (gpuWarning "cuda"));
-+  enableLinuxGpu = rocmIsEnabled || cudaIsEnabled;
-+
-+  appleFrameworks = darwin.apple_sdk_11_0.frameworks;
-+  metalFrameworks = [
-+    appleFrameworks.Accelerate
-+    appleFrameworks.Metal
-+    appleFrameworks.MetalKit
-+    appleFrameworks.MetalPerformanceShaders
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "jmorganca";
-     repo = "ollama";
-@@ -28,7 +57,12 @@ let
-     inherit pname version src;
-     vendorHash = "sha256-wXRbfnkbeXPTOalm7SFLvHQ9j46S/yLNbFy+OWNSamQ=";
- 
--    nativeBuildInputs = [ cmake ];
-+    nativeBuildInputs = [
-+      cmake
-+    ] ++ lib.optionals enableLinuxGpu [
-+      makeWrapper
-+    ] ++ lib.optionals stdenv.isDarwin
-+      metalFrameworks;
- 
-     patches = [
-       # remove uses of `git` in the `go generate` script
-@@ -74,5 +108,75 @@ let
-       maintainers = with maintainers; [ abysssol dit7ya elohmeier ];
-     };
-   };
-+
-+
-+  rocmClang = linkFarm "rocm-clang" {
-+    llvm = rocmPackages.llvm.clang;
-+  };
-+  rocmPath = buildEnv {
-+    name = "rocm-path";
-+    paths = [
-+      rocmPackages.rocm-device-libs
-+      rocmClang
-+    ];
-+  };
-+  rocmVars = {
-+    ROCM_PATH = rocmPath;
-+    CLBlast_DIR = "${clblast}/lib/cmake/CLBlast";
-+  };
-+
-+  cudaToolkit = buildEnv {
-+    name = "cuda-toolkit";
-+    ignoreCollisions = true; # FIXME: find a cleaner way to do this without ignoring collisions
-+    paths = [
-+      cudaPackages.cudatoolkit
-+      cudaPackages.cuda_cudart
-+    ];
-+  };
-+  cudaVars = {
-+    CUDA_LIB_DIR = "${cudaToolkit}/lib";
-+    CUDACXX = "${cudaToolkit}/bin/nvcc";
-+    CUDAToolkit_ROOT = cudaToolkit;
-+  };
-+
-+  linuxGpuLibs = {
-+    buildInputs = lib.optionals rocmIsEnabled [
-+      rocmPackages.clr
-+      rocmPackages.hipblas
-+      rocmPackages.rocblas
-+      rocmPackages.rocsolver
-+      rocmPackages.rocsparse
-+      libdrm
-+    ] ++ lib.optionals cudaIsEnabled [
-+      cudaPackages.cuda_cudart
-+    ];
-+  };
-+
-+  appleGpuLibs = { buildInputs = metalFrameworks; };
-+
-+  runtimeLibs = lib.optionals rocmIsEnabled [
-+    rocmPackages.rocm-smi
-+  ] ++ lib.optionals cudaIsEnabled [
-+    linuxPackages.nvidia_x11
-+  ];
-+  runtimeLibWrapper = {
-+    postFixup = ''
-+      mv "$out/bin/${pname}" "$out/bin/.${pname}-unwrapped"
-+      makeWrapper "$out/bin/.${pname}-unwrapped" "$out/bin/${pname}" \
-+        --suffix LD_LIBRARY_PATH : '${lib.makeLibraryPath runtimeLibs}'
-+    '';
-+  };
-+
-+  goBuild =
-+    if cudaIsEnabled then
-+      buildGoModule.override { stdenv = overrideCC stdenv gcc12; }
-+    else
-+      buildGoModule;
- in
--buildGoModule ollama
-+goBuild (ollama
-+  // (lib.optionalAttrs rocmIsEnabled rocmVars)
-+  // (lib.optionalAttrs cudaIsEnabled cudaVars)
-+  // (lib.optionalAttrs enableLinuxGpu linuxGpuLibs)
-+  // (lib.optionalAttrs enableLinuxGpu runtimeLibWrapper)
-+
-+  // (lib.optionalAttrs stdenv.isDarwin appleGpuLibs))
+Changed build source from an (outdated?) svn mirror to the official TA-Lib github repo.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289109
+base-commit: f9798440511a644ba4ca23db6b6df15d11553b24

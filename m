@@ -1,36 +1,40 @@
-From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestro: 1.35.0 -> 1.36.0
-Date: Thu, 15 Feb 2024 15:12:04 +0000
-Message-ID: <289074.patch.6facde83928c@nixpkgs.nixlore.dev>
-In-Reply-To: <289074@nixpkgs.nixlore.dev>
-References: <289074@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] renode-dts2repl: unstable-2024-02-08 -> unstable-2024-02-14
+Date: Thu, 15 Feb 2024 15:12:05 +0000
+Message-ID: <289073.patch.aaefde6b8eb0@nixpkgs.nixlore.dev>
+In-Reply-To: <289073@nixpkgs.nixlore.dev>
+References: <289073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289074/commits/6facde83928c80d3e3d2dc0566ef4f7688443d15
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289073/commits/aaefde6b8eb01cfea742f984018c97bd9ebe66b7
+X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/maestro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/mobile/maestro/default.nix b/pkgs/development/mobile/maestro/default.nix
-index 6b0ef4613e2a..2b7e22255e19 100644
---- a/pkgs/development/mobile/maestro/default.nix
-+++ b/pkgs/development/mobile/maestro/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
+index 4726ee47421a..1d589de2aa65 100644
+--- a/pkgs/by-name/re/renode-dts2repl/package.nix
++++ b/pkgs/by-name/re/renode-dts2repl/package.nix
+@@ -6,14 +6,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "maestro";
--  version = "1.35.0";
-+  version = "1.36.0";
+ python3.pkgs.buildPythonApplication {
+   pname = "renode-dts2repl";
+-  version = "unstable-2024-02-08";
++  version = "unstable-2024-02-14";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${version}/maestro.zip";
--    sha256 = "1rr3ihirga9jjw1n9z45hby6j68d0q11alzhqz4yv2ibvrjykzai";
-+    sha256 = "18zffmqz32dfb66yy48z3dl258rlfc8m2r4021hbrbixvk7k3qb7";
+   src = fetchFromGitHub {
+     owner = "antmicro";
+     repo = "dts2repl";
+-    rev = "6e8ab15760db19614122bd54c8bb39217fbcb318";
+-    hash = "sha256-bJFqAcEdjMyHSk0iji4jc0Vw45zEAmCqDWjAOIZfXWs=";
++    rev = "b31d32ff4d02577f17bad214d8d7d17f0a5d0466";
++    hash = "sha256-BgbCS4wRoV4/Rt+nLPQGQh25YEnXMqIz3RXEbQEmZuE=";
    };
  
-   dontUnpack = true;
+   nativeBuildInputs = [

@@ -1,16 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 10.3.1 -> 10.3.3
-Date: Thu, 15 Feb 2024 19:50:15 +0000
-Message-ID: <288755.c1947154988@nixpkgs.nixlore.dev>
-In-Reply-To: <288755@nixpkgs.nixlore.dev>
-References: <288755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapper: 3.0.0 -> 3.5.3, add darwin platform
+Date: Thu, 15 Feb 2024 19:51:00 +0000
+Message-ID: <288608.rc1491563934@nixpkgs.nixlore.dev>
+In-Reply-To: <288608.rc1491498450@nixpkgs.nixlore.dev>
+References: <288608@nixpkgs.nixlore.dev> <288608.rc1491498450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288755#issuecomment-1947154988
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288608#discussion_r1491563934
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because of https://grafana.com/blog/2024/02/14/grafana-security-release-medium-severity-security-fix-for-cve-2023-6152/.
-Going to patch 23.11 later tonight.
+> diff --git a/pkgs/tools/inputmethods/keymapper/default.nix b/pkgs/tools/inputmethods/keymapper/default.nix
+> @@ -2,43 +2,58 @@
+> [...]
+> -    pkg-config
+> -    dbus
+> -    wayland
+> -    libX11
+> -    udev
+> -    libusb1
+> +  patches = lib.optional stdenv.isDarwin [
+> +    ./dont-fetch-asio.patch
+
+What do you mean?

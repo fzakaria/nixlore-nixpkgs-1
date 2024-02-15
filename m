@@ -1,8 +1,8 @@
 From: "head-gardener" <head-gardener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dmenu: add conf option
-Date: Thu, 15 Feb 2024 20:12:08 +0000
-Message-ID: <287317.closed.1708027928@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 20:12:35 +0000
+Message-ID: <287317.reopened.1708027955@nixpkgs.nixlore.dev>
 In-Reply-To: <287317@nixpkgs.nixlore.dev>
 References: <287317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

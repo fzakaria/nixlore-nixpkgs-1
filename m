@@ -1,27 +1,15 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinyproxy: fix the quotes around the filter path
-Date: Thu, 15 Feb 2024 14:21:45 +0000
-Message-ID: <289025.rc1491084667@nixpkgs.nixlore.dev>
-In-Reply-To: <289025.rc1490940615@nixpkgs.nixlore.dev>
-References: <289025@nixpkgs.nixlore.dev> <289025.rc1490940615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengrok: 1.13.2 -> 1.13.3
+Date: Thu, 15 Feb 2024 14:22:21 +0000
+Message-ID: <289038.merged.1708006941@nixpkgs.nixlore.dev>
+In-Reply-To: <289038@nixpkgs.nixlore.dev>
+References: <289038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289025#discussion_r1491084667
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289038
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
-> @@ -4,9 +4,11 @@ with lib;
->  
->  let
->    cfg = config.services.tinyproxy;
-> +  containsPath = value: if builtins.isString value then lib.hasPrefix "/" value else false;
->    mkValueStringTinyproxy = with lib; v:
->          if true  ==         v then "yes"
->          else if false ==    v then "no"
-> +        else if containsPath v then ''"${v}"''
-
-Indeed ! Just always hard to find the existing function in nix. 
-I'll change that.
+Merged into master as e1a94a9e014cc9d2d57663a5e9d02364188c118f.

@@ -1,15 +1,15 @@
-From: "yanns" <yanns@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vscode
-Date: Thu, 15 Feb 2024 21:23:08 +0000
-Message-ID: <288838.closed.1708032188@nixpkgs.nixlore.dev>
-In-Reply-To: <288838@nixpkgs.nixlore.dev>
-References: <288838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plantuml: 1.2024.1 -> 1.2024.2
+Date: Thu, 15 Feb 2024 21:30:16 +0000
+Message-ID: <288919.c1947371305@nixpkgs.nixlore.dev>
+In-Reply-To: <288919@nixpkgs.nixlore.dev>
+References: <288919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288838
-X-GitHub-Login: yanns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288919#issuecomment-1947371305
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build plantuml

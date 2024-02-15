@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Thu, 15 Feb 2024 21:00:43 +0000
-Message-ID: <287497.c1947331930@nixpkgs.nixlore.dev>
-In-Reply-To: <287497@nixpkgs.nixlore.dev>
-References: <287497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.furo: 2023.9.10 -> 2024.1.29
+Date: Thu, 15 Feb 2024 21:42:49 +0000
+Message-ID: <287539.c1947386716@nixpkgs.nixlore.dev>
+In-Reply-To: <287539@nixpkgs.nixlore.dev>
+References: <287539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#issuecomment-1947331930
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287539#issuecomment-1947386716
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Give it a day or so and it should (hopefully) work again, fix has been merged.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3452

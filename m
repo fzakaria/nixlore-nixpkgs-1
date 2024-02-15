@@ -1,101 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/48] nixosTests.mate-wayland: init
-Date: Thu, 15 Feb 2024 14:47:12 +0000
-Message-ID: <289062.patch.596f75bf1f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/48] nixos/rl-2405: Mention desktop environment updates I've done so far
+Date: Thu, 15 Feb 2024 14:47:13 +0000
+Message-ID: <289062.patch.dff5e178f65f@nixpkgs.nixlore.dev>
 In-Reply-To: <289062@nixpkgs.nixlore.dev>
 References: <289062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/596f75bf1f6e4af81b3f64b19a123981d35f66f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062/commits/dff5e178f65fe60d35992888473f01d8609ddb25
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Too lazy to open a new PR for Cinnamon, hopefully fine since I maintain both DEs.
 ---
- nixos/tests/all-tests.nix    |  1 +
- nixos/tests/mate-wayland.nix | 63 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/tests/mate-wayland.nix
+ nixos/doc/manual/release-notes/rl-2405.section.md | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ac64b85dd486..2655e1cfd649 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -513,6 +513,7 @@ in {
-   mastodon = discoverTests (import ./web-apps/mastodon { inherit handleTestOn; });
-   pixelfed = discoverTests (import ./web-apps/pixelfed { inherit handleTestOn; });
-   mate = handleTest ./mate.nix {};
-+  mate-wayland = handleTest ./mate-wayland.nix {};
-   matter-server = handleTest ./matter-server.nix {};
-   matomo = handleTest ./matomo.nix {};
-   matrix-appservice-irc = handleTest ./matrix/appservice-irc.nix {};
-diff --git a/nixos/tests/mate-wayland.nix b/nixos/tests/mate-wayland.nix
-new file mode 100644
-index 000000000000..df39ead286e1
---- /dev/null
-+++ b/nixos/tests/mate-wayland.nix
-@@ -0,0 +1,63 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-+  name = "mate-wayland";
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 0905337de94d..966b15ffcb22 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -308,7 +308,12 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - `addDriverRunpath` has been added to facilitate the deprecation of the old `addOpenGLRunpath` setuphook. This change is motivated by the evolution of the setuphook to include all hardware acceleration.
+ 
+-- Cinnamon has been updated to 6.0. Please beware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release.
++- Cinnamon has been updated to 6.0. Please beware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release and could potentially [affect Xorg sessions](https://blog.linuxmint.com/?p=4639). We suggest a reboot when switching between sessions.
 +
-+  meta.maintainers = lib.teams.mate.members;
-+
-+  nodes.machine = { ... }: {
-+    imports = [
-+      ./common/user-account.nix
-+    ];
-+
-+    services.xserver.enable = true;
-+    services.xserver.displayManager = {
-+      sddm.enable = true; # https://github.com/canonical/lightdm/issues/63
-+      sddm.wayland.enable = true;
-+      defaultSession = "MATE";
-+      autoLogin = {
-+        enable = true;
-+        user = "alice";
-+      };
-+    };
-+    services.xserver.desktopManager.mate.enableWaylandSession = true;
-+
-+    hardware.pulseaudio.enable = true;
-+
-+    # Need to switch to a different GPU driver than the default one (-vga std) so that wayfire can launch:
-+    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
-+  };
-+
-+  enableOCR = true;
-+
-+  testScript = { nodes, ... }:
-+    let
-+      user = nodes.machine.users.users.alice;
-+    in
-+    ''
-+      machine.wait_for_unit("display-manager.service")
-+
-+      with subtest("Wait for Wayland server"):
-+          machine.wait_for_file("/run/user/${toString user.uid}/wayland-1")
-+
-+      with subtest("Check if MATE session components actually start"):
-+          for i in ["wayfire", "mate-panel", "mate-wayland.sh", "mate-wayland-components.sh"]:
-+              machine.wait_until_succeeds(f"pgrep -f {i}")
-+          machine.wait_for_text('(Applications|Places|System)')
-+          # It is expected that this applet doesn't work in Wayland
-+          machine.wait_for_text('WorkspaceSwitcherApplet')
-+
-+      with subtest("Check if various environment variables are set"):
-+          cmd = "xargs --null --max-args=1 echo < /proc/$(pgrep -xf mate-panel)/environ"
-+          machine.succeed(f"{cmd} | grep 'XDG_SESSION_TYPE' | grep 'wayland'")
-+          machine.succeed(f"{cmd} | grep 'XDG_SESSION_DESKTOP' | grep 'MATE'")
-+          machine.succeed(f"{cmd} | grep 'MATE_PANEL_APPLETS_DIR' | grep '${pkgs.mate.mate-panel-with-applets.pname}'")
-+
-+      with subtest("Check if Wayfire config is properly configured"):
-+          for i in ["button_style = mate", "firedecor", "mate-wayland-components.sh"]:
-+              machine.wait_until_succeeds(f"cat /home/${user.name}/.config/mate/wayfire.ini | grep '{i}'")
-+
-+      with subtest("Check if Wayfire has ever coredumped"):
-+          machine.fail("coredumpctl --json=short | grep wayfire")
-+          machine.sleep(10)
-+          machine.screenshot("screen")
-+    '';
-+})
++- MATE has been updated to 1.28.
++  - To properly support panel plugins built with Wayland (in-process) support, we are introducing `services.xserver.desktopManager.mate.extraPanelApplets` option, please use that for installing panel applets.
++  - Similarly, please use `services.xserver.desktopManager.mate.extraCajaExtensions` option for installing Caja extensions.
++  - To use the Wayland session, enable `services.xserver.desktopManager.mate.enableWaylandSession`. This is opt-in for now as it is in early stage and introduces a new set of Wayfire closure. Due to [known issues with LightDM](https://github.com/canonical/lightdm/issues/63), we suggest using SDDM for display manager.
+ 
+ - New `boot.loader.systemd-boot.xbootldrMountPoint` allows setting up a separate [XBOOTLDR partition](https://uapi-group.org/specifications/specs/boot_loader_specification/) to store boot files. Useful on systems with a small EFI System partition that cannot be easily repartitioned.
+ 

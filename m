@@ -1,47 +1,75 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "Aldwin Vlasblom" <aldwin@avaq.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qwalkingpad: init at 0.1-git.556bca7
-Date: Thu, 15 Feb 2024 11:45:54 +0000
-Message-ID: <289023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qwalkingpad: init at 0.1-git.556bca7
+Date: Thu, 15 Feb 2024 11:45:55 +0000
+Message-ID: <289023.patch.061831c67a31@nixpkgs.nixlore.dev>
+In-Reply-To: <289023@nixpkgs.nixlore.dev>
+References: <289023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289023/commits/061831c67a31828f9c4d0a2884a4fceef2122b60
 X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/misc/qwalkingpad/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/qwalkingpad/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289023
-base-commit: 446a9051f2749a7321c7487eeadb5be068b26519
+diff --git a/pkgs/applications/misc/qwalkingpad/default.nix b/pkgs/applications/misc/qwalkingpad/default.nix
+new file mode 100644
+index 000000000000..8f12ea448dc6
+--- /dev/null
++++ b/pkgs/applications/misc/qwalkingpad/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, lib
++, qtbase
++, qtconnectivity
++, wrapQtAppsHook
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "qwalkingpad";
++  version = "0.1-git.556bca7";
++
++  src = fetchFromGitHub {
++    owner = "DorianRudolph";
++    repo = "QWalkingPad";
++    rev = "556bca7e610c863aab33f9b8d66f98b574272fac";
++    sha256 = "neMr94MyVrnKs+W2jh3YqBw/7tCa58hk14df/w/aDRg=";
++    fetchSubmodules = true;
++  };
++
++  buildInputs = [ qtbase qtconnectivity ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook ];
++
++  installPhase = ''
++    install -D /build/source/build/qwalkinkpad2 "$out/bin/qwalkingpad"
++  '';
++
++  meta = with lib; {
++    description = "Desktop Application for the Kingsmith WalkingPad";
++    homepage = "https://github.com/DorianRudolph/QWalkingPad";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ avaq ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index caaeccf78133..b2e5932d36f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38013,6 +38013,8 @@ with pkgs;
+ 
+   quantumminigolf = callPackage ../games/quantumminigolf { };
+ 
++  qwalkingpad = qt6.callPackage ../applications/misc/qwalkingpad { };
++
+   r2mod_cli = callPackage ../games/r2mod_cli { };
+ 
+   r2modman = callPackage ../games/r2modman { };

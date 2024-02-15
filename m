@@ -1,17 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
-Date: Thu, 15 Feb 2024 21:45:51 +0000
-Message-ID: <289108.rc1491707297@nixpkgs.nixlore.dev>
-In-Reply-To: <289108.rc1491704963@nixpkgs.nixlore.dev>
-References: <289108@nixpkgs.nixlore.dev> <289108.rc1491704963@nixpkgs.nixlore.dev>
+Subject: Re: python312Full is broken on macOS
+Date: Thu, 15 Feb 2024 21:46:23 +0000
+Message-ID: <289113.c1947391229@nixpkgs.nixlore.dev>
+In-Reply-To: <289113@nixpkgs.nixlore.dev>
+References: <289113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#discussion_r1491707297
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289113#issuecomment-1947391229
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-
-You'll also have to add `darwin` as an argument
+Has always been that way, only now the assertion is more verbose. There is no point in using the `full` variant, since it gives you nothing that is supported on darwin anyway.

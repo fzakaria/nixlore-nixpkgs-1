@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
-Date: Thu, 15 Feb 2024 14:09:36 +0000
-Message-ID: <289044.rc1491066731@nixpkgs.nixlore.dev>
-In-Reply-To: <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
-References: <289044@nixpkgs.nixlore.dev> <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.52 -> 3.0.53
+Date: Thu, 15 Feb 2024 14:10:01 +0000
+Message-ID: <288946.merged.1708006201@nixpkgs.nixlore.dev>
+In-Reply-To: <288946@nixpkgs.nixlore.dev>
+References: <288946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#discussion_r1491066731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288946
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-idzip/default.nix b/pkgs/development/python-modules/python-idzip/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    repo = "python-idzip";
-> +    rev = "${version}";
-> +    hash = "sha256-ChzwC/Afn0qeo5anq4anIu2eI9i6XDnSvB7jAwY7rSw=";
-> +  };
-> +
-> +  patches = [
-> +    # fix collision
-> +    ./patches/fix-bin-folder-collisions.patch
-
-Please upstream the patch. This way other distribution could benefit from it.
+Merged into master as 3f995b60e2dc9cfb31b507b0c5f7aa5a7829feab.

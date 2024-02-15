@@ -1,81 +1,55 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "dougkeiller" <dougkeiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kind: 0.20.0 -> 0.22.0
-Date: Thu, 15 Feb 2024 05:06:37 +0000
-Message-ID: <288961.patch.6682fa75267f@nixpkgs.nixlore.dev>
-In-Reply-To: <288961@nixpkgs.nixlore.dev>
-References: <288961@nixpkgs.nixlore.dev>
+Subject: Planify fonts invisible
+Date: Thu, 15 Feb 2024 05:10:20 +0000
+Message-ID: <288962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288961/commits/6682fa75267f9a9415f7fa4ec86ebc14e5cfd12a
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288962
+X-GitHub-Login: dougkeiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kind/default.nix | 34 +++++++++++++------------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+### Describe the bug
+Unable to read any text in the Planify pkg GUI
 
-diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
-index 1f58fd637a6d..6896e953abde 100644
---- a/pkgs/development/tools/kind/default.nix
-+++ b/pkgs/development/tools/kind/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kind";
--  version = "0.20.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
--    rev    = "v${version}";
--    owner  = "kubernetes-sigs";
--    repo   = "kind";
--    sha256 = "sha256-5yDoxrsnmz8N0Y35juItLtyclTz+pSb75B1P716XPxU=";
-+    rev = "v${version}";
-+    owner = "kubernetes-sigs";
-+    repo = "kind";
-+    hash = "sha256-DJTsyGEQA36MSmW5eWYTV1Tk6JOBIVJrEARA/x70S0U=";
-   };
- 
-   patches = [
-@@ -18,26 +18,28 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-J/sJd2LLMBr53Z3sGrWgnWA8Ry+XqqfCEObqFyUD96g=";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  subPackages = [ "." ];
-+
-   CGO_ENABLED = 0;
--  GOFLAGS = [ "-trimpath" ];
--  ldflags = [ "-w" ];
- 
--  doCheck = false;
-+  ldflags = [ "-s" "-w" ];
- 
--  subPackages = [ "." ];
-+  doCheck = false;
- 
--  nativeBuildInputs = [ installShellFiles ];
-   postInstall = ''
--    for shell in bash fish zsh; do
--      $out/bin/kind completion $shell > kind.$shell
--      installShellCompletion kind.$shell
--    done
-+    installShellCompletion --cmd kind \
-+      --bash <($out/bin/kind completion bash) \
-+      --fish <($out/bin/kind completion fish) \
-+      --zsh <($out/bin/kind completion zsh)
-   '';
- 
-   meta = with lib; {
-     description = "Kubernetes IN Docker - local clusters for testing Kubernetes";
--    homepage    = "https://github.com/kubernetes-sigs/kind";
-+    homepage = "https://github.com/kubernetes-sigs/kind";
-     maintainers = with maintainers; [ offline rawkode ];
--    license     = licenses.asl20;
-+    license = licenses.asl20;
-+    mainProgram = "kind";
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install Planify using configuration.nix
+2. open planify
+3. ...
+
+### Expected behavior
+Be able to read text in app
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/128188043/998a58fa-f833-4329-9be0-2602779cd17e)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@dtzWill @davidak @bobby285271
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 23.11 (Tapir), 23.11.4248.01885a071465`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288962

@@ -1,17 +1,15 @@
-From: "Vaisakhkm2625" <Vaisakhkm2625@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: marker
-Date: Thu, 15 Feb 2024 14:18:17 +0000
-Message-ID: <288635.c1946188364@nixpkgs.nixlore.dev>
-In-Reply-To: <288635@nixpkgs.nixlore.dev>
-References: <288635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] fastly: 10.8.0 -> 10.8.1
+Date: Thu, 15 Feb 2024 14:18:59 +0000
+Message-ID: <288995.merged.1708006739@nixpkgs.nixlore.dev>
+In-Reply-To: <288995@nixpkgs.nixlore.dev>
+References: <288995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288635#issuecomment-1946188364
-X-GitHub-Login: Vaisakhkm2625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288995
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Further to the above, marker doesn't work with fish shell. Perhaps [intelli-shell](https://github.com/lasantosr/intelli-shell) might be a better package?. Written in rust in 2023 with the same functionality as marker but with wider compatibility.
-
-Thanks for suggestion... yes, it's better to have intelli-shell...
+Merged into release-23.11 as b7a1c002847a5a0ea99cea1a241d18bc8f435986.

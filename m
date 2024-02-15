@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tcheronneau" <tcheronneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koka: 3.0.4 -> 3.1.0
-Date: Thu, 15 Feb 2024 12:59:51 +0000
-Message-ID: <289035.patch.11d00dfaa27a@nixpkgs.nixlore.dev>
-In-Reply-To: <289035@nixpkgs.nixlore.dev>
-References: <289035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tinyproxy: fix the quotes around the filter path
+Date: Thu, 15 Feb 2024 13:00:06 +0000
+Message-ID: <289025.rc1490974239@nixpkgs.nixlore.dev>
+In-Reply-To: <289025.rc1490940615@nixpkgs.nixlore.dev>
+References: <289025@nixpkgs.nixlore.dev> <289025.rc1490940615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289035/commits/11d00dfaa27a1b53afe42cf81640217a69119c86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289025#discussion_r1490974239
+X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/koka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
+> @@ -4,9 +4,11 @@ with lib;
+>  
+>  let
+>    cfg = config.services.tinyproxy;
+> +  containsPath = value: if builtins.isString value then lib.hasPrefix "/" value else false;
+>    mkValueStringTinyproxy = with lib; v:
+>          if true  ==         v then "yes"
+>          else if false ==    v then "no"
+> +        else if containsPath v then ''"${v}"''
 
-diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
-index e3462c826c76..4057ec157eba 100644
---- a/pkgs/development/compilers/koka/default.nix
-+++ b/pkgs/development/compilers/koka/default.nix
-@@ -31,12 +31,12 @@
- }:
- 
- let
--  version = "3.0.4";
-+  version = "3.1.0";
-   src = fetchFromGitHub {
-     owner = "koka-lang";
-     repo = "koka";
-     rev = "v${version}";
--    sha256 = "sha256-U8BW1Aq9t3je0YDV8NkE0MzdnjwXBJQbmekh5ufOs3k=";
-+    sha256 = "sha256-Twm2Hr8BQ0xTdA30e2Az/57525jTUkmv2Zs/+SNiQns=";
-     fetchSubmodules = true;
-   };
-   kklib = stdenv.mkDerivation {
+The containsPath is the function I've defined above :)
+It's far from perfect but tinyproxy has a weird config file syntax. 
+I'll test your proposal but I'm not sure it will work because I tried with some type checking and since it's not really a path but a string containing a path it was not working.

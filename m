@@ -1,15 +1,27 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel regression: keyboard issue with 6.6.13 and higher
-Date: Thu, 15 Feb 2024 18:45:46 +0000
-Message-ID: <286044.c1946933099@nixpkgs.nixlore.dev>
-In-Reply-To: <286044@nixpkgs.nixlore.dev>
-References: <286044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgbouncer: systemd support
+Date: Thu, 15 Feb 2024 18:47:41 +0000
+Message-ID: <285866.rc1491464470@nixpkgs.nixlore.dev>
+In-Reply-To: <285866.patch.f6278d4f6a85@nixpkgs.nixlore.dev>
+References: <285866@nixpkgs.nixlore.dev> <285866.patch.f6278d4f6a85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286044#issuecomment-1946933099
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285866#discussion_r1491464470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should the issue stay open till it's fixed in nixos-unstable's default kernel?
+> diff --git a/nixos/modules/services/databases/pgbouncer.nix b/nixos/modules/services/databases/pgbouncer.nix
+> @@ -601,22 +597,21 @@ in {
+> [...]
+>        wantedBy = [ "multi-user.target" ];
+>        serviceConfig = {
+> -        Type = "forking";
+> +        Type = "notify";
+>          User = cfg.user;
+>          Group = cfg.group;
+> -        ExecStart = "${pkgs.pgbouncer}/bin/pgbouncer -d ${confFile}";
+> +        ExecStart = "${pkgs.pgbouncer}/bin/pgbouncer ${confFile}";
+
+We could maybe use lib.getExe here

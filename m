@@ -1,45 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typos-lsp: init at 0.1.12
-Date: Thu, 15 Feb 2024 14:38:45 +0000
-Message-ID: <289022.rc1491117805@nixpkgs.nixlore.dev>
-In-Reply-To: <289022.patch.cba91a90cc09@nixpkgs.nixlore.dev>
-References: <289022@nixpkgs.nixlore.dev> <289022.patch.cba91a90cc09@nixpkgs.nixlore.dev>
+Subject: Re: buildBazelPackage: make dependency injection possible
+Date: Thu, 15 Feb 2024 14:40:00 +0000
+Message-ID: <289015.c1946231149@nixpkgs.nixlore.dev>
+In-Reply-To: <289015@nixpkgs.nixlore.dev>
+References: <289015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022#discussion_r1491117805
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289015#issuecomment-1946231149
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
+Possibly related: bazel includes a `--override_repository` flag that allows one to override the vendoring of third party code (eg pulled in via `http_archive`, `local_repository`, etc). This could be a nice alternative to some otherwise pretty hairy patching. A notable caveat being that this requires the source, not build artifacts, meaning that although we could abstract the XLA source out of both the JAX and TF builds, we would repeat the XLA build twice as a constituent of both the JAX and TF builds.
 
-How did you format this file? If you use `nixpkgs-fmt` you'll get something like this:
-
-```nix
-{ lib
-, rustPlatform
-, fetchFromGitHub
-}:
-rustPlatform.buildRustPackage rec {
-  pname = "typos-lsp";
-  version = "0.1.12";
-
-  src = fetchFromGitHub {
-    owner = "tekumara";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-LzemgHVCuLkLaJyyrJhIsOOn+OnYuiJsMSxITNz6R8g=";
-  };
-
-  cargoHash = "sha256-LFRg/Y/nudrdPw/o3WUH6aM+ThE8N/HII5J0Ikid8GI=";
-
-  meta = with lib; {
-    description = "Source code spell checker";
-    homepage = "https://github.com/tekumara/typos-lsp";
-    changelog = "https://github.com/tekumara/typos-lsp/blob/${src.rev}/CHANGELOG.md";
-    license = licenses.mit;
-    maintainers = with maintainers; [ tarantoj ];
-  };
-}
-```
+The other issue being that I have yet to get it to work successfully in jaxlib :P

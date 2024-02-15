@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grip: apply upstream patch to fix build failure
-Date: Thu, 15 Feb 2024 21:47:22 +0000
-Message-ID: <288869.merged.1708033642@nixpkgs.nixlore.dev>
-In-Reply-To: <288869@nixpkgs.nixlore.dev>
-References: <288869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: accept structured luarocks config
+Date: Thu, 15 Feb 2024 21:48:53 +0000
+Message-ID: <288669.rc1491709832@nixpkgs.nixlore.dev>
+In-Reply-To: <288669.rc1491697794@nixpkgs.nixlore.dev>
+References: <288669@nixpkgs.nixlore.dev> <288669.rc1491697794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288869
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288669#discussion_r1491709832
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d3593bffb0967eeab0ad42762bbec257b32ac48.
+> diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+> @@ -116,23 +117,36 @@ let
+> [...]
+> +    luarocksConfig' = lib.recursiveUpdate luarocksConfig
+> +      (lib.optionalAttrs (attrs ? extraVariables) (lib.warn "extraVariables in buildLuarocksPackage is deprecated, use luarocksConfig instead"
+> +      {
+> +        inherit (attrs) extraVariables;
+> +      }))
+> +    ;
+> +  in lib.recursiveUpdate generatedConfig luarocksConfig';
+> +
+
+indeed !

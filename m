@@ -1,29 +1,46 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "alecandido" <alecandido@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: power-profiles-daemon 0.13 -> 0.20
-Date: Thu, 15 Feb 2024 11:26:11 +0000
-Message-ID: <289019@nixpkgs.nixlore.dev>
+Subject: Prevent Brave browser to request autoupdate
+Date: Thu, 15 Feb 2024 11:28:53 +0000
+Message-ID: <289020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289019
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289020
+X-GitHub-Login: alecandido
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package name: power-profiles-daemon
+## Issue description
 
-- Latest released version: [0.20](https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/0d3030b6109156a093b73c66aea2ef3118a79650)
-- Current version on the unstable channel: 0.13
-- Current version on the stable/release channel: 0.13
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Brave browser keeps reporting a failed autoupdate.
 
-Notify maintainers
+![image](https://github.com/NixOS/nixpkgs/assets/10830876/4d7dd906-c6e6-46e7-97d7-dd6e5b2a2f89)
 
-@mvnetbiz
+It should be possible to avoid it just adding a CLI option in the `.desktop` entry:
+```
+Exec=... --disable-features=OutdatedBuildDetector
+```
+https://github.com/brave/brave-browser/issues/5576
+
+### Steps to reproduce
+
+- install the `brave` package
+- open "Brave Web Browser" from the Gnome applications menu
+- click the menu button (it is displaying an alert even before clicking) 
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```sh
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11.20231105.15492dd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/289019
+GitHub: https://github.com/NixOS/nixpkgs/issues/289020

@@ -1,32 +1,31 @@
 From: "Alex Kretzschmar" <alexktz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] moved into misc category
-Date: Thu, 15 Feb 2024 22:19:29 +0000
-Message-ID: <289152.patch.bc4fb3289524@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] pr suggestions
+Date: Thu, 15 Feb 2024 22:19:30 +0000
+Message-ID: <289152.patch.750499bae8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <289152@nixpkgs.nixlore.dev>
 References: <289152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289152/commits/bc4fb3289524dff8c5b8fbf5f99e5e511da645c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289152/commits/750499bae8a3b2b86972b03d99565bf7ebcb56a0
 X-GitHub-Login: ironicbadger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/figurine/default.nix | 29 ++++++++++++++++++++++++++++
- pkgs/tools/text/figurine/default.nix | 29 ----------------------------
- 2 files changed, 29 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/tools/misc/figurine/default.nix
- delete mode 100644 pkgs/tools/text/figurine/default.nix
+ pkgs/by-name/fi/figurine/package.nix | 35 ++++++++++++++++++++++++++++
+ pkgs/tools/misc/figurine/default.nix | 29 -----------------------
+ 2 files changed, 35 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/by-name/fi/figurine/package.nix
+ delete mode 100644 pkgs/tools/misc/figurine/default.nix
 
-diff --git a/pkgs/tools/misc/figurine/default.nix b/pkgs/tools/misc/figurine/default.nix
+diff --git a/pkgs/by-name/fi/figurine/package.nix b/pkgs/by-name/fi/figurine/package.nix
 new file mode 100644
-index 000000000000..e26bb6617234
+index 000000000000..06b23c7b664b
 --- /dev/null
-+++ b/pkgs/tools/misc/figurine/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/by-name/fi/figurine/package.nix
+@@ -0,0 +1,35 @@
 +{ lib
-+, stdenv
 +, fetchFromGitHub
 +, buildGoModule
 +}:
@@ -34,7 +33,7 @@ index 000000000000..e26bb6617234
 +let
 +  version = "1.3.0";
 +in
-+buildGoModule {
++buildGoModule rec {
 +  pname = "figurine";
 +  inherit version;
 +
@@ -45,7 +44,14 @@ index 000000000000..e26bb6617234
 +    hash = "sha256-1q6Y7oEntd823nWosMcKXi6c3iWsBTxPnSH4tR6+XYs=";
 +  };
 +
-+  vendorSha256 = "sha256-mLdAaYkQH2RHcZft27rDW1AoFCWKiUZhh2F0DpqZELw=";
++  vendorHash = "sha256-mLdAaYkQH2RHcZft27rDW1AoFCWKiUZhh2F0DpqZELw=";
++
++  ldflags = [
++      "-s"
++      "-w"
++      "-X main.version=${version}"
++      "-X main.currentSha=${src.rev}"
++  ];
 +
 +  meta = with lib; {
 +    homepage = "https://github.com/arsham/figurine";
@@ -54,10 +60,10 @@ index 000000000000..e26bb6617234
 +    maintainers = with maintainers; [ ironicbadger ];
 +  };
 +}
-diff --git a/pkgs/tools/text/figurine/default.nix b/pkgs/tools/text/figurine/default.nix
+diff --git a/pkgs/tools/misc/figurine/default.nix b/pkgs/tools/misc/figurine/default.nix
 deleted file mode 100644
 index e26bb6617234..000000000000
---- a/pkgs/tools/text/figurine/default.nix
+--- a/pkgs/tools/misc/figurine/default.nix
 +++ /dev/null
 @@ -1,29 +0,0 @@
 -{ lib

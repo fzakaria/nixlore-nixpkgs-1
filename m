@@ -1,49 +1,47 @@
-From: "GillesRamstein" <GillesRamstein@users.noreply.github.com>
+From: "Gilles Ramstein" <gilles.ramstein@neuronomics.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ta-lib: change build source to official github repo
-Date: Thu, 15 Feb 2024 17:54:11 +0000
-Message-ID: <289109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Build from official TA-Lib github repo
+Date: Thu, 15 Feb 2024 17:54:12 +0000
+Message-ID: <289109.patch.72984b4ce504@nixpkgs.nixlore.dev>
+In-Reply-To: <289109@nixpkgs.nixlore.dev>
+References: <289109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289109/commits/72984b4ce5042f588484d5758d8eaaa3f2a92281
 X-GitHub-Login: GillesRamstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changed build source from an (outdated?) svn mirror to the official TA-Lib github repo.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ta-lib/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289109
-base-commit: f9798440511a644ba4ca23db6b6df15d11553b24
+diff --git a/pkgs/development/libraries/ta-lib/default.nix b/pkgs/development/libraries/ta-lib/default.nix
+index ea5ec66cf169..94bdaa95b4b7 100644
+--- a/pkgs/development/libraries/ta-lib/default.nix
++++ b/pkgs/development/libraries/ta-lib/default.nix
+@@ -1,14 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config }:
++{ lib, stdenv, fetchurl, autoreconfHook, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ta-lib";
+   version = "0.4.0";
+-  src = fetchFromGitHub {
+-    owner = "rafa-dot-el";
+-    repo = "talib";
+-    rev = version;
+-    sha256 = "sha256-bIzN8f9ZiOLaVzGAXcZUHUh/v9z1U+zY+MnyjJr1lSw=";
++  src = fetchurl {
++    url = "https://github.com/TA-Lib/ta-lib/releases/download/v0.4.0/ta-lib-0.4.0-src.tar.gz";
++    hash = "sha256-n/Qe/LHAEaS0tt/JFhCwbjmx15c+1dTe5VApoKxNxlE=";
+   };
++  # src = fetchFromGitHub {
++  #   owner = "TA-Lib";
++  #   repo = "ta-lib";
++  #   rev = "v${version}";
++  #   sha256 = "sha256-wRpf3X8JWx+X2u0fCOivUSDCu03eZidYEBci8kibR54=";
++  # };
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   hardeningDisable = [ "format" ];

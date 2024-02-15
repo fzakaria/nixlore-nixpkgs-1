@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncons: init at 0.173.4
-Date: Thu, 15 Feb 2024 18:25:52 +0000
-Message-ID: <287518.merged.1708021552@nixpkgs.nixlore.dev>
-In-Reply-To: <287518@nixpkgs.nixlore.dev>
-References: <287518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
+Date: Thu, 15 Feb 2024 18:25:58 +0000
+Message-ID: <287497.c1946870691@nixpkgs.nixlore.dev>
+In-Reply-To: <287497@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287518
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#issuecomment-1946870691
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58f563b14d2b474a41efc65bf05bc86ae329fed1.
+I would expect `qtdeclarative` to depend on `qtbase`, so I'm not sure if this really fixes the situation, but I guess there's no harm in removing it.

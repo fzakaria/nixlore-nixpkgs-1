@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.spacy: 3.7.3 -> 3.7.2
-Date: Thu, 15 Feb 2024 09:44:33 +0000
-Message-ID: <288014.c1945713870@nixpkgs.nixlore.dev>
-In-Reply-To: <288014@nixpkgs.nixlore.dev>
-References: <288014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] percona-server_8_0: 8.0.34 -> 8.0.35
+Date: Thu, 15 Feb 2024 12:31:26 +0000
+Message-ID: <287769.merged.1708000286@nixpkgs.nixlore.dev>
+In-Reply-To: <287769@nixpkgs.nixlore.dev>
+References: <287769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288014#issuecomment-1945713870
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287769
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We (upstream) pulled 3.7.3 due to a small issue. 3.7.4 should be out soon with a fix.
+Merged into release-23.11 as 55e1662831276c9a83cf52f7b59cd7bddad5e7a0.

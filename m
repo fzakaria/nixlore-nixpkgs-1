@@ -1,17 +1,17 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokuwiki: 2023-04-04a -> 2024-02-06a
-Date: Thu, 15 Feb 2024 14:24:51 +0000
-Message-ID: <286907.r1882918939@nixpkgs.nixlore.dev>
-In-Reply-To: <286907@nixpkgs.nixlore.dev>
-References: <286907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shot-scraper: 1.3 -> 1.4
+Date: Thu, 15 Feb 2024 16:03:59 +0000
+Message-ID: <286605.r1883221322@nixpkgs.nixlore.dev>
+In-Reply-To: <286605@nixpkgs.nixlore.dev>
+References: <286605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286907#pullrequestreview-1882918939
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286605#pullrequestreview-1883221322
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

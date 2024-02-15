@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpdf: 4.04 -> 4.05
-Date: Thu, 15 Feb 2024 13:10:47 +0000
-Message-ID: <288080.merged.1708002647@nixpkgs.nixlore.dev>
-In-Reply-To: <288080@nixpkgs.nixlore.dev>
-References: <288080@nixpkgs.nixlore.dev>
+Subject: Re: auto-multiple-choice needs imagemagick
+Date: Thu, 15 Feb 2024 13:59:40 +0000
+Message-ID: <288249.c1946152173@nixpkgs.nixlore.dev>
+In-Reply-To: <288249@nixpkgs.nixlore.dev>
+References: <288249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288080
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288249#issuecomment-1946152173
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 799f854a11a25730a792d9ab637a79dfe8552ef7.
+It does work as expected with graphicsmagick-imagemagick-compat installed, @thblt

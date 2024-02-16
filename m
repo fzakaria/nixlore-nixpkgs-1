@@ -1,27 +1,15 @@
-From: "milomg" <milomg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spoof: init at 2.0.4
-Date: Fri, 16 Feb 2024 04:21:08 +0000
-Message-ID: <285855.rc1491940173@nixpkgs.nixlore.dev>
-In-Reply-To: <285855.rc1481221663@nixpkgs.nixlore.dev>
-References: <285855@nixpkgs.nixlore.dev> <285855.rc1481221663@nixpkgs.nixlore.dev>
+Subject: Re: Upstream change (or not) discussion: curl-impersonate
+Date: Fri, 16 Feb 2024 05:18:39 +0000
+Message-ID: <285618.c1947774711@nixpkgs.nixlore.dev>
+In-Reply-To: <285618@nixpkgs.nixlore.dev>
+References: <285618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285855#discussion_r1491940173
-X-GitHub-Login: milomg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285618#issuecomment-1947774711
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoof/package.nix b/pkgs/by-name/sp/spoof/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  dontNpmBuild = true;
-> +
-> +  meta = {
-> +    description = "Easily spoof your MAC address in OS X & Linux";
-> +    homepage = "https://github.com/feross/spoof";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "spoof";
-> +    maintainers = with lib.maintainers; [ ];
-
-Sure, will add myself this weekend
+It has curl-8.1.1 instead of curl-7.x, which is not enough but a good improvement. It also has fresher Chrome signatures. So it has regained parity with the fork w.r.t. the main issues.

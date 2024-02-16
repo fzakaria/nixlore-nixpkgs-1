@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atmos: 1.60.0 -> 1.63.0
-Date: Fri, 16 Feb 2024 05:13:21 +0000
-Message-ID: <289216.patch.a9c4c97afc5c@nixpkgs.nixlore.dev>
-In-Reply-To: <289216@nixpkgs.nixlore.dev>
-References: <289216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tritty: init at 1.0+12
+Date: Fri, 16 Feb 2024 05:17:47 +0000
+Message-ID: <289098.rc1491968275@nixpkgs.nixlore.dev>
+In-Reply-To: <289098.rc1491924717@nixpkgs.nixlore.dev>
+References: <289098@nixpkgs.nixlore.dev> <289098.rc1491924717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289216/commits/a9c4c97afc5c8ea7c7dedd34c56584dd21dcee4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289098#discussion_r1491968275
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/atmos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/tr/tritty/package.nix b/pkgs/by-name/tr/tritty/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      This is useful for testing the robustness and efficiency of terminal applications. It can uncover problems such as excessive redraws of progress bars, or other inefficient use of the terminal.
+> +
+> +      Note that upstream names the package "trickle", but that name was already taken by another package in Nixpkgs.
+> +    '';
+> +    # Arguably upstream would pick trickle as the main program, but we can't name it that; see longDescription.
+> +    # So we pick tritty as the main program instead, for a consistent experience.
+> +    mainProgram = "tritty";
+> +    maintainer = with lib.maintainers; [ roberth ];
 
-diff --git a/pkgs/applications/networking/cluster/atmos/default.nix b/pkgs/applications/networking/cluster/atmos/default.nix
-index 20b02e7d1200..7f43c1b4657a 100644
---- a/pkgs/applications/networking/cluster/atmos/default.nix
-+++ b/pkgs/applications/networking/cluster/atmos/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "atmos";
--  version = "1.60.0";
-+  version = "1.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudposse";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sc0tKOv5J4lF00Zzs2X6ff1EC1xrTRbDvVopq+1Wn6Y=";
-+    sha256 = "sha256-3XmRTboq8DSIV4w6EFsbgl21eY3QA5DicE9nM5sAZOQ=";
-   };
- 
--  vendorHash = "sha256-wmpFWySQ9MaRGT3yw4gUQEWsF4MNbSDUu68/LHjE28w=";
-+  vendorHash = "sha256-i7m9YXPlWqHtvC4Df7v5bLWt2tqeT933t2+Xit5RQxg=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/cloudposse/atmos/cmd.Version=v${version}" ];
- 
+Amended. Thanks!

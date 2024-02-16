@@ -1,15 +1,15 @@
-From: "dracdavamp" <dracdavamp@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: aylurs-gtk-shell
-Date: Fri, 16 Feb 2024 10:57:59 +0000
-Message-ID: <289099.closed.1708081079@nixpkgs.nixlore.dev>
-In-Reply-To: <289099@nixpkgs.nixlore.dev>
-References: <289099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyprecice: 2.5.0.4 -> 3.0.0.0
+Date: Fri, 16 Feb 2024 11:00:46 +0000
+Message-ID: <289210.c1948182434@nixpkgs.nixlore.dev>
+In-Reply-To: <289210@nixpkgs.nixlore.dev>
+References: <289210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289099
-X-GitHub-Login: dracdavamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289210#issuecomment-1948182434
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@NixOS/nixpkgs-merge-bot merge

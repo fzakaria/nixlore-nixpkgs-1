@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] last: 1540 -> 1541
-Date: Fri, 16 Feb 2024 01:26:05 +0000
-Message-ID: <288810.merged.1708046765@nixpkgs.nixlore.dev>
-In-Reply-To: <288810@nixpkgs.nixlore.dev>
-References: <288810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.1.1 -> 1.1.3
+Date: Fri, 16 Feb 2024 01:49:24 +0000
+Message-ID: <288984.merged.1708048164@nixpkgs.nixlore.dev>
+In-Reply-To: <288984@nixpkgs.nixlore.dev>
+References: <288984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288810
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288984
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db83508472b0ffe936a8534730a999848245a044.
+Merged into master as d49be0bcb5d0b82b75bf84f3abd80a3079595f07.

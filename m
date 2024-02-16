@@ -1,84 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.pyprobables: init at 0.6.0
-Date: Fri, 16 Feb 2024 12:49:32 +0000
-Message-ID: <289274.patch.6015114aa03d@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python311Packages.fakeredis: refactor
+Date: Fri, 16 Feb 2024 12:49:33 +0000
+Message-ID: <289274.patch.41841a9af710@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/6015114aa03d4bc5b33c47cfabdbeb952801b61f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/41841a9af710546d0d1f50e325d5d87c4fec8ad9
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probabilistic data structures
-
-https://github.com/barrust/pyprobables
+- fix license (is BSD 3-Clause not MIT)
+- add more extra
 ---
- .../python-modules/pyprobables/default.nix    | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyprobables/default.nix
+ .../python-modules/fakeredis/default.nix          | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyprobables/default.nix b/pkgs/development/python-modules/pyprobables/default.nix
-new file mode 100644
-index 000000000000..be4410cce276
---- /dev/null
-+++ b/pkgs/development/python-modules/pyprobables/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyprobables";
-+  version = "0.6.0";
+diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+index 97849371f0cd..df8e34dafffe 100644
+--- a/pkgs/development/python-modules/fakeredis/default.nix
++++ b/pkgs/development/python-modules/fakeredis/default.nix
+@@ -6,19 +6,19 @@
+ , lupa
+ , poetry-core
+ , pybloom-live
++, pyprobables
+ , pytest-asyncio
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
+ , redis
+-, six
+ , sortedcontainers
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fakeredis";
+   version = "2.21.0";
+-  format = "pyproject";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "barrust";
-+    repo = "pyprobables";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-maikrZlBzhv35zPXmKqdJzAz6eZDmluLUvkOkaPTCDU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "probables"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Probabilistic data structures";
-+    homepage = "https://github.com/barrust/pyprobables";
-+    changelog = "https://github.com/barrust/pyprobables/blob/${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96c6b16a3f59..cf5e720a1215 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9341,6 +9341,8 @@ self: super: with self; {
  
-   pyprecice = callPackage ../development/python-modules/pyprecice { };
+   disabled = pythonOlder "3.7";
  
-+  pyprobables = callPackage ../development/python-modules/pyprobables { };
-+
-   pyproject-api = callPackage ../development/python-modules/pyproject-api { };
+@@ -35,7 +35,6 @@ buildPythonPackage rec {
  
-   pyproject-hooks = callPackage ../development/python-modules/pyproject-hooks { };
+   propagatedBuildInputs = [
+     redis
+-    six
+     sortedcontainers
+   ];
+ 
+@@ -54,7 +53,13 @@ buildPythonPackage rec {
+       aioredis
+     ];
+     bf = [
+-      pybloom-live
++      pyprobables
++    ];
++    cf = [
++      pyprobables
++    ];
++    probabilistic = [
++      pyprobables
+     ];
+   };
+ 
+@@ -66,7 +71,7 @@ buildPythonPackage rec {
+     description = "Fake implementation of Redis API";
+     homepage = "https://github.com/dsoftwareinc/fakeredis-py";
+     changelog = "https://github.com/cunla/fakeredis-py/releases/tag/v${version}";
+-    license = with licenses; [ mit ];
++    license = with licenses; [ bsd3 ];
+     maintainers = with maintainers; [ fab ];
+   };
+ }

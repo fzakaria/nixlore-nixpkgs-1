@@ -1,58 +1,55 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] exiv2: 0.28.1 -> 0.28.2
-Date: Fri, 16 Feb 2024 12:49:38 +0000
-Message-ID: <289274.patch.dab09871e3d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] rye: 0.23.0 -> 0.24.0
+Date: Fri, 16 Feb 2024 12:49:39 +0000
+Message-ID: <289274.patch.99cb3b27bc68@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/dab09871e3d1911896e1c29f48c6f882b14fb81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/99cb3b27bc68d63c08de6d0a93ee9acf3daa1b04
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/exiv2/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.23.0...0.24.0
 
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index fb2db6a963e7..f080bd804b48 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -20,7 +20,7 @@
+Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.24.0
+---
+ pkgs/development/tools/rye/Cargo.lock  | 2 +-
+ pkgs/development/tools/rye/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rye/Cargo.lock b/pkgs/development/tools/rye/Cargo.lock
+index 0ff5c5f4afe4..85583e506891 100644
+--- a/pkgs/development/tools/rye/Cargo.lock
++++ b/pkgs/development/tools/rye/Cargo.lock
+@@ -1792,7 +1792,7 @@ dependencies = [
  
- stdenv.mkDerivation rec {
-   pname = "exiv2";
--  version = "0.28.1";
-+  version = "0.28.2";
+ [[package]]
+ name = "rye"
+-version = "0.23.0"
++version = "0.24.0"
+ dependencies = [
+  "age",
+  "anyhow",
+diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
+index d8702db89cc9..3c625b1edb3e 100644
+--- a/pkgs/development/tools/rye/default.nix
++++ b/pkgs/development/tools/rye/default.nix
+@@ -12,13 +12,13 @@
  
-   outputs = [ "out" "lib" "dev" "doc" "man" ];
+ rustPlatform.buildRustPackage rec {
+   pname = "rye";
+-  version = "0.23.0";
++  version = "0.24.0";
  
-@@ -28,16 +28,9 @@ stdenv.mkDerivation rec {
-     owner = "exiv2";
-     repo = "exiv2";
-     rev = "v${version}";
--    hash = "sha256-Jim8vYWyCa16LAJ1GuP8cCzhXIc2ouo6hVsHg3UQbdg=";
-+    hash = "sha256-0TgvIiuHMeohStIwmHOq4yvTj2H07wyx4w3iIdkrLTc=";
+   src = fetchFromGitHub {
+     owner = "mitsuhiko";
+     repo = "rye";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0sbfqiPxo68429q676hs3vB3wRNmF/+OO7Ykg2x7HIQ=";
++    hash = "sha256-OiChd0qwgs3Wi4Xky27/99vBwaKNsq+4E+gpu5zwFqs=";
    };
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/Exiv2/exiv2/commit/c351c7cce317571934abf693055779a59df30d6e.patch";
--      hash = "sha256-fWJT4IUBrAELl6ku0M1iTzGFX74le8Z0UzTJLU/gYls=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     doxygen
-@@ -94,7 +87,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   preFixup = ''
--    remove-references-to -t ${stdenv.cc.cc} $lib/lib/*.so.*.*.* $out/bin/exiv2 $static/lib/*.a
-+    remove-references-to -t ${stdenv.cc.cc} $lib/lib/*.so.*.*.* $out/bin/exiv2
-   '';
- 
-   disallowedReferences = [ stdenv.cc.cc ];
+   cargoLock = {

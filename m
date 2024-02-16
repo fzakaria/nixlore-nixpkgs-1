@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.25.0 -> 0.26.0
-Date: Fri, 16 Feb 2024 15:11:10 +0000
-Message-ID: <289189.merged.1708096270@nixpkgs.nixlore.dev>
-In-Reply-To: <289189@nixpkgs.nixlore.dev>
-References: <289189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbe: 1.1 -> 1.2
+Date: Fri, 16 Feb 2024 15:11:21 +0000
+Message-ID: <289276.c1948567089@nixpkgs.nixlore.dev>
+In-Reply-To: <289276@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289189
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276#issuecomment-1948567089
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ffd774e0c57605bab121573da97b20916c30280.
+Result of `nixpkgs-review pr 289276` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qbe

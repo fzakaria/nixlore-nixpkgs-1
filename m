@@ -1,17 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bolt: add a services.hardware.bolt.package option
-Date: Fri, 16 Feb 2024 23:35:31 +0000
-Message-ID: <289401.r1886227342@nixpkgs.nixlore.dev>
-In-Reply-To: <289401@nixpkgs.nixlore.dev>
-References: <289401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] jam: set std=c89
+Date: Fri, 16 Feb 2024 23:43:05 +0000
+Message-ID: <289409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289401#pullrequestreview-1886227342
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289409
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #277024.
 
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289409
+base-commit: 1d1817869c47682a6bee85b5b0a6537b6c0fba26

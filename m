@@ -1,49 +1,64 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mariadb: 1.1.4 -> 1.1.10
-Date: Fri, 16 Feb 2024 10:55:17 +0000
-Message-ID: <289256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mariadb: 1.1.4 -> 1.1.10
+Date: Fri, 16 Feb 2024 10:55:18 +0000
+Message-ID: <289256.patch.631add00abcf@nixpkgs.nixlore.dev>
+In-Reply-To: <289256@nixpkgs.nixlore.dev>
+References: <289256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289256/commits/631add00abcf312bbbf3892ecbd8eab38dec9aa4
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@VergeDX is so lazy, so I'll help her to unbreak it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mariadb/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289256
-base-commit: 88d829e52cfbeee71d81704ce28f5b439f6dea16
+diff --git a/pkgs/development/python-modules/mariadb/default.nix b/pkgs/development/python-modules/mariadb/default.nix
+index a2027a59f02f..0e5a30755fb5 100644
+--- a/pkgs/development/python-modules/mariadb/default.nix
++++ b/pkgs/development/python-modules/mariadb/default.nix
+@@ -3,24 +3,24 @@
+   fetchPypi,
+   libmysqlclient,
+   lib,
+-  pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mariadb";
+-  version = "1.1.4";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
++  version = "1.1.10";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-c6CsvSrOOB7BvPxhztenmlGeZsAsJOEq5tJ7qgNxeHY=";
+-    extension = "zip";
++    hash = "sha256-ozKJPj73zreXCrS9fIRLy0vWigUcpRMTVm+YCNdBHy0=";
+   };
+ 
++  # Should be in buildInputs, but was found by its executables
+   nativeBuildInputs = [ libmysqlclient ];
+ 
++  dependencies = [ setuptools ];
++
+   # Requires a running MariaDB instance
+   doCheck = false;
+ 
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "MariaDB Connector/Python";
+     homepage = "https://github.com/mariadb-corporation/mariadb-connector-python";
+-    license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ vanilla ];
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ ];
+   };
+ }

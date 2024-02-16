@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_esr: 3.90.1 -> 3.90.2
-Date: Fri, 16 Feb 2024 12:48:53 +0000
-Message-ID: <289162.merged.1708087733@nixpkgs.nixlore.dev>
-In-Reply-To: <289162@nixpkgs.nixlore.dev>
-References: <289162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] cacert: 3.95 -> 3.98
+Date: Fri, 16 Feb 2024 12:49:02 +0000
+Message-ID: <289273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289162
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289273
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a2ac5d65b4264d0ba037e6dd5469ce81689ae3e1.
+Bot-based backport to `staging-23.11`, triggered by a label in #289160.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289273
+base-commit: c9c73c6ee82abbd180324a14c9fd4809aba574e6

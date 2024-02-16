@@ -1,99 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.msgraph-sdk: init at 1.1.0
-Date: Fri, 16 Feb 2024 09:59:07 +0000
-Message-ID: <289246.patch.82f1bfba2d41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] prowler: 3.12.1 -> 3.13.0
+Date: Fri, 16 Feb 2024 09:59:08 +0000
+Message-ID: <289246.patch.2dd1ea182977@nixpkgs.nixlore.dev>
 In-Reply-To: <289246@nixpkgs.nixlore.dev>
 References: <289246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246/commits/82f1bfba2d41ae260f497af3d96152059cae6ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246/commits/2dd1ea1829772522a529c5ef2f7df68782dcaecd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Microsoft Graph SDK for Python
-
-https://github.com/microsoftgraph/msgraph-sdk-python
+Changelog: https://github.com/prowler-cloud/prowler/releases/tag/3.13.0
 ---
- .../python-modules/msgraph-sdk/default.nix    | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/msgraph-sdk/default.nix
+ pkgs/by-name/pr/prowler/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-new file mode 100644
-index 000000000000..a3ad7b98b356
---- /dev/null
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, azure-identity
-+, buildPythonPackage
-+, fetchFromGitHub
-+, microsoft-kiota-abstractions
-+, microsoft-kiota-authentication-azure
-+, microsoft-kiota-http
-+, microsoft-kiota-serialization-json
-+, microsoft-kiota-serialization-text
-+, msgraph-core
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "msgraph-sdk";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoftgraph";
-+    repo = "msgraph-sdk-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-fAchReqVhkVhT48UrTnBUQerHmgB7qxpey0xrgxIVDs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    azure-identity
-+    microsoft-kiota-abstractions
-+    microsoft-kiota-authentication-azure
-+    microsoft-kiota-http
-+    microsoft-kiota-serialization-json
-+    microsoft-kiota-serialization-text
-+    msgraph-core
-+  ];
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "msgraph"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Microsoft Graph SDK for Python";
-+    homepage = "https://github.com/microsoftgraph/msgraph-sdk-python";
-+    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python/blob/${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b0a2b5aaf06..6b47600195ae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9554,6 +9554,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
+index 702d78b78a79..d45502552432 100644
+--- a/pkgs/by-name/pr/prowler/package.nix
++++ b/pkgs/by-name/pr/prowler/package.nix
+@@ -5,14 +5,14 @@
  
-   msgraph-core = callPackage ../development/python-modules/msgraph-core { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "prowler";
+-  version = "3.12.1";
++  version = "3.13.0";
+   pyproject = true;
  
-+  msgraph-sdk = callPackage ../development/python-modules/msgraph-sdk { };
-+
-   multipart = callPackage ../development/python-modules/multipart { };
+   src = fetchFromGitHub {
+     owner = "prowler-cloud";
+     repo = "prowler";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-QauDqeCa499AcZurGjn2Yv4GH04F/pahAH2ms7gAca4=";
++    hash = "sha256-19B6b+xR+f7dIu/6eINsxs7UxuV96QdsNncodC8/N3Q=";
+   };
  
-   netmap = callPackage ../development/python-modules/netmap { };
+   pythonRelaxDeps = [
+@@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication rec {
+     "boto3"
+     "botocore"
+     "google-api-python-client"
++    "jsonschema"
++    "pydantic"
+     "slack-sdk"
+     "pydantic"
+   ];
+@@ -33,7 +35,10 @@ python3.pkgs.buildPythonApplication rec {
+     alive-progress
+     awsipranges
+     azure-identity
++    azure-mgmt-applicationinsights
+     azure-mgmt-authorization
++    azure-mgmt-cosmosdb
++    azure-mgmt-rdbms
+     azure-mgmt-security
+     azure-mgmt-sql
+     azure-mgmt-storage
+@@ -46,7 +51,7 @@ python3.pkgs.buildPythonApplication rec {
+     google-api-python-client
+     google-auth-httplib2
+     jsonschema
+-    msgraph-core
++    msgraph-sdk
+     msrestazure
+     pydantic_1
+     schema

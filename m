@@ -1,12 +1,12 @@
 From: "Ryze312" <50497128+ryze312@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vinegar: update sigregrevert patch
-Date: Fri, 16 Feb 2024 15:35:19 +0000
-Message-ID: <289310.patch.d1d3ed2b3e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vinegar: 1.6.1 -> 1.7.3
+Date: Fri, 16 Feb 2024 15:35:20 +0000
+Message-ID: <289310.patch.2d75cd4dfe25@nixpkgs.nixlore.dev>
 In-Reply-To: <289310@nixpkgs.nixlore.dev>
 References: <289310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289310/commits/d1d3ed2b3e6cc8b3e4e0922ab7576646d80b10ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289310/commits/2d75cd4dfe25bce9de95e68762ea01e10488c543
 X-GitHub-Login: ryze312
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
-index a20b0ff024ee..382f00e8edc3 100644
+index 382f00e8edc3..895a9f615bea 100644
 --- a/pkgs/by-name/vi/vinegar/package.nix
 +++ b/pkgs/by-name/vi/vinegar/package.nix
-@@ -21,8 +21,8 @@ let
-         # Here are the currently applied patches for Roblox to run under WINE:
-         (fetchpatch {
-           name = "vinegar-wine-segrevert.patch";
--          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/8fc153c492542a522d6cc2dff7d1af0e030a529a/patches/wine/temp.patch";
--          hash = "sha256-AnEBBhB8leKP0xCSr6UsQK7CN0NDbwqhe326tJ9dDjc=";
-+          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/segregrevert.patch";
-+          hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
-         })
-       ];
-   });
-@@ -57,7 +57,7 @@ buildGoModule rec {
+@@ -29,16 +29,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "vinegar";
+-  version = "1.6.1";
++  version = "1.7.3";
  
-   postInstall = ''
-     wrapProgram $out/bin/vinegar \
--      --prefix PATH : ${lib.makeBinPath [wine]}
-+      --prefix PATH : ${lib.makeBinPath [ wine ]}
-   '';
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     rev = "v${version}";
+-    hash = "sha256-uRdWE5NwRVSuUZyU5B5u5DfJOxu/gUqwM682eORTDOs=";
++    hash = "sha256-aKL+4jw/uMbbvLRCBHstCTrcQ1PTYSCwMNgXTvSvMeY=";
+   };
  
-   meta = with lib; {
+-  vendorHash = "sha256-Ex6PRd3rD2jbLXlY36koNvZF3P+gAZTE9hExIfOw9CE=";
++  vendorHash = "sha256-OaMfWecOPQh6quXjYkZLyBDHZ9TINSA7Ue/Y0sz5ZYY=";
+ 
+   nativeBuildInputs = [ pkg-config makeBinaryWrapper ];
+   buildInputs = [ libGL libxkbcommon xorg.libX11 xorg.libXcursor xorg.libXfixes wayland vulkan-headers wine ];

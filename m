@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongoc: 1.25.4 -> 1.26.0
-Date: Fri, 16 Feb 2024 14:29:42 +0000
-Message-ID: <289290.patch.0b791e61e30d@nixpkgs.nixlore.dev>
-In-Reply-To: <289290@nixpkgs.nixlore.dev>
-References: <289290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fakeredis: 2.21.0 -> 2.21.1
+Date: Fri, 16 Feb 2024 14:33:29 +0000
+Message-ID: <289259.c1948490274@nixpkgs.nixlore.dev>
+In-Reply-To: <289259@nixpkgs.nixlore.dev>
+References: <289259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289290/commits/0b791e61e30d7ed28c32b914b78052b51457c95a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289259#issuecomment-1948490274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mongoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 289259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
-index 16e7830a3547..85b41061228e 100644
---- a/pkgs/development/libraries/mongoc/default.nix
-+++ b/pkgs/development/libraries/mongoc/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mongoc";
--  version = "1.25.4";
-+  version = "1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-c-driver";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4Bz6sftXSZDDV8PlTQG8ndOwwp+QHXtzacJ1BXfJAkQ=";
-+    hash = "sha256-uXHCd7KDnx3n6KO0opoITpf8LtUS67bc94tPHioeb4o=";
-   };
- 
-   nativeBuildInputs = [
+  14 packages built:
+
+- baserow
+- baserow.dist
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python312Packages.fakeredis
+- python312Packages.fakeredis.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist

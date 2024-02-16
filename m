@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alexander Lash" <167740+abl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] jam: set std=c89
-Date: Fri, 16 Feb 2024 23:43:05 +0000
-Message-ID: <289409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jam: set std=c89
+Date: Fri, 16 Feb 2024 23:43:06 +0000
+Message-ID: <289409.patch.a9149010cddb@nixpkgs.nixlore.dev>
+In-Reply-To: <289409@nixpkgs.nixlore.dev>
+References: <289409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289409/commits/a9149010cddbcbf1d0f09413a6d976802b2d754e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #277024.
+jam relies on c89 conventions; this restores the ability to build on recent Darwin.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 40a19c1d4745b3882a113132bed40e65f9c30ccf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/289409
-base-commit: 1d1817869c47682a6bee85b5b0a6537b6c0fba26
+ pkgs/development/tools/build-managers/jam/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
+index 2a40c5970984..bf06954df4de 100644
+--- a/pkgs/development/tools/build-managers/jam/default.nix
++++ b/pkgs/development/tools/build-managers/jam/default.nix
+@@ -7,6 +7,9 @@ let
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+     nativeBuildInputs = [ bison ];
+ 
++    # Jam uses c89 conventions
++    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-std=c89";
++
+     # Jambase expects ar to have flags.
+     preConfigure = ''
+       export AR="$AR rc"

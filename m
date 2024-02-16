@@ -1,49 +1,99 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] prowler: 3.12.1 -> 3.13.0, python311Packages.msgraph-sdk: init at 1.1.0
-Date: Fri, 16 Feb 2024 09:59:06 +0000
-Message-ID: <289246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python311Packages.msgraph-sdk: init at 1.1.0
+Date: Fri, 16 Feb 2024 09:59:07 +0000
+Message-ID: <289246.patch.82f1bfba2d41@nixpkgs.nixlore.dev>
+In-Reply-To: <289246@nixpkgs.nixlore.dev>
+References: <289246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246/commits/82f1bfba2d41ae260f497af3d96152059cae6ba6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/3.13.0
+Microsoft Graph SDK for Python
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/microsoftgraph/msgraph-sdk-python
 ---
+ .../python-modules/msgraph-sdk/default.nix    | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msgraph-sdk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289246
-base-commit: c841de7569eb84d531e7a52c8f34099d22cfe521
+diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
+new file mode 100644
+index 000000000000..a3ad7b98b356
+--- /dev/null
++++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, azure-identity
++, buildPythonPackage
++, fetchFromGitHub
++, microsoft-kiota-abstractions
++, microsoft-kiota-authentication-azure
++, microsoft-kiota-http
++, microsoft-kiota-serialization-json
++, microsoft-kiota-serialization-text
++, msgraph-core
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "msgraph-sdk";
++  version = "1.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "microsoftgraph";
++    repo = "msgraph-sdk-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-fAchReqVhkVhT48UrTnBUQerHmgB7qxpey0xrgxIVDs=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    azure-identity
++    microsoft-kiota-abstractions
++    microsoft-kiota-authentication-azure
++    microsoft-kiota-http
++    microsoft-kiota-serialization-json
++    microsoft-kiota-serialization-text
++    msgraph-core
++  ];
++
++  # Module doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "msgraph"
++  ];
++
++  meta = with lib; {
++    description = "Microsoft Graph SDK for Python";
++    homepage = "https://github.com/microsoftgraph/msgraph-sdk-python";
++    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b0a2b5aaf06..6b47600195ae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9554,6 +9554,8 @@ self: super: with self; {
+ 
+   msgraph-core = callPackage ../development/python-modules/msgraph-core { };
+ 
++  msgraph-sdk = callPackage ../development/python-modules/msgraph-sdk { };
++
+   multipart = callPackage ../development/python-modules/multipart { };
+ 
+   netmap = callPackage ../development/python-modules/netmap { };

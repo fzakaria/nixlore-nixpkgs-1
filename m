@@ -1,74 +1,40 @@
-From: "emilylange" <git@emilylange.de>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] sharedown: unbreak build
-Date: Fri, 16 Feb 2024 12:50:06 +0000
-Message-ID: <289274.patch.ec882223118a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] preserves-tools: 4.992.2 -> 4.994.0
+Date: Fri, 16 Feb 2024 12:50:07 +0000
+Message-ID: <289274.patch.0b4ad1e08f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/ec882223118a1f9871ab0a2404d5f1705ff3f6d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/0b4ad1e08f4de1c8de03ee48840318b84a6d1012
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is essentially a partial revert of
-c271196d42a99c038472994b0fd0bfd9028b4423 which was a successful attempt
-at unbreaking this build back in November 2023.
-
-That workaround, however, no longer, well.. works.
-
-Instead I figured out what was wrong with the initial version and fixed
-that.
-Hopefully this fix lasts longer than the one before.
-
-The important bit that was missing is that `export npm_config_nodedir`
-line.
-
-The code in question is copied from
-https://nixos.org/manual/nixpkgs/unstable/#javascript-yarn2nix-pitfalls
-https://github.com/NixOS/nixpkgs/blob/d176767c02cb2a048e766215078c3d231e666091/doc/languages-frameworks/javascript.section.md#pitfalls-javascript-yarn2nix-pitfalls)
-
-I suggest following the link for even more links as to why some commands
-from there are the way they are.
 ---
- pkgs/tools/misc/sharedown/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/preserves-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/sharedown/default.nix b/pkgs/tools/misc/sharedown/default.nix
-index 5d1d31b35ac1..c3e87328c1fb 100644
---- a/pkgs/tools/misc/sharedown/default.nix
-+++ b/pkgs/tools/misc/sharedown/default.nix
-@@ -6,7 +6,7 @@
- , libsecret
- , python3
- , pkg-config
--, nodePackages
-+, nodejs
- , electron
- , makeWrapper
- , makeDesktopItem
-@@ -63,7 +63,6 @@ stdenvNoCC.mkDerivation rec {
-             nativeBuildInputs = [
-               python3
-               pkg-config
--              nodePackages.node-gyp
-             ];
-             buildInputs = [
-               libsecret
-@@ -76,6 +75,15 @@ stdenvNoCC.mkDerivation rec {
-           };
-         };
+diff --git a/pkgs/by-name/pr/preserves-tools/package.nix b/pkgs/by-name/pr/preserves-tools/package.nix
+index 7b8407aea02f..170184efe72f 100644
+--- a/pkgs/by-name/pr/preserves-tools/package.nix
++++ b/pkgs/by-name/pr/preserves-tools/package.nix
+@@ -2,14 +2,14 @@
  
-+        # needed for node-gyp, copied from https://nixos.org/manual/nixpkgs/unstable/#javascript-yarn2nix-pitfalls
-+        # permalink: https://github.com/NixOS/nixpkgs/blob/d176767c02cb2a048e766215078c3d231e666091/doc/languages-frameworks/javascript.section.md#pitfalls-javascript-yarn2nix-pitfalls
-+        preBuild = ''
-+          mkdir -p $HOME/.node-gyp/${nodejs.version}
-+          echo 9 > $HOME/.node-gyp/${nodejs.version}/installVersion
-+          ln -sfv ${nodejs}/include $HOME/.node-gyp/${nodejs.version}
-+          export npm_config_nodedir=${nodejs}
-+        '';
-+
-         packageJSON = "${src}/package.json";
-         yarnLock = ./yarn.lock;
+ rustPlatform.buildRustPackage rec {
+   pname = "preserves-tools";
+-  version = "4.992.2";
++  version = "4.994.0";
  
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-1IX6jTAH6qWE8X7YtIka5Z4y70obiVotOXzRnu+Z6a0=";
++    hash = "sha256-+I2uxdAe4SHg8ZLRvkIUr862FH6GvCwnyhxcCPD3JBA=";
+   };
+ 
+-  cargoHash = "sha256-D/ZCKRqZtPoCJ9t+5+q1Zm79z3K6Rew4eyuyDiGVGUs=";
++  cargoHash = "sha256-09uxXD9EZzzk42tBYbuqaLRFyGmOUuvC7G0XMDjsK6E=";
+ 
+   meta = {
+     description =

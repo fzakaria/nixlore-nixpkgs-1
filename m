@@ -1,49 +1,62 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qbe: 1.1 -> 1.2
-Date: Fri, 16 Feb 2024 12:52:08 +0000
-Message-ID: <289276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qbe: 1.1 -> 1.2
+Date: Fri, 16 Feb 2024 12:52:09 +0000
+Message-ID: <289276.patch.f6714d1f9701@nixpkgs.nixlore.dev>
+In-Reply-To: <289276@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276/commits/f6714d1f9701bbfecefa0d9abc654fb66e8d79b2
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://c9x.me/compile/releases.html).
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/qbe/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289276
-base-commit: 6d70c386d9855c0e9e95074d06db859d71c2b480
+diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
+index ee075ec04056..f79e09dc5c67 100644
+--- a/pkgs/development/compilers/qbe/default.nix
++++ b/pkgs/development/compilers/qbe/default.nix
+@@ -1,15 +1,16 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchzip
+ , callPackage
++,
+ }:
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "qbe";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchzip {
+-    url = "https://c9x.me/compile/release/qbe-${version}.tar.xz";
+-    sha256 = "sha256-yFZ3cpp7eLjf7ythKFTY1YEJYyfeg2en4/D8+9oM1B4=";
++    url = "https://c9x.me/compile/release/qbe-${finalAttrs.version}.tar.xz";
++    hash = "sha256-UgtJnZF/YtD54OBy9HzGRAEHx5tC9Wo2YcUidGwrv+s=";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -17,7 +18,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   passthru = {
+-    tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix {};
++    tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix { };
+   };
+ 
+   meta = with lib; {
+@@ -26,5 +27,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ fgaz ];
+     license = licenses.mit;
+     platforms = platforms.all;
++    mainProgram = "qbe";
+   };
+-}
++})

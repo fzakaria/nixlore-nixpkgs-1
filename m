@@ -1,39 +1,31 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-generate: Fix description
-Date: Fri, 16 Feb 2024 18:40:36 +0000
-Message-ID: <289360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-generate: Fix description
+Date: Fri, 16 Feb 2024 18:40:37 +0000
+Message-ID: <289360.patch.a2f71e1161b4@nixpkgs.nixlore.dev>
+In-Reply-To: <289360@nixpkgs.nixlore.dev>
+References: <289360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289360/commits/a2f71e1161b4c99207d04da7512387055491685a
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed typo in `pkgs.cargo-generate.meta.description`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  Drv output unchanged
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  Drv output unchanged
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-generate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289360
-base-commit: c267e823b7cf49e3ec88517ffcd108c4c14f0ecd
+diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
+index 869a0c8bbbc3..f29943a6eada 100644
+--- a/pkgs/development/tools/rust/cargo-generate/default.nix
++++ b/pkgs/development/tools/rust/cargo-generate/default.nix
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "A tool to generaet a new Rust project by leveraging a pre-existing git repository as a template";
++    description = "A tool to generate a new Rust project by leveraging a pre-existing git repository as a template";
+     homepage = "https://github.com/cargo-generate/cargo-generate";
+     changelog = "https://github.com/cargo-generate/cargo-generate/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ asl20 /* or */ mit ];

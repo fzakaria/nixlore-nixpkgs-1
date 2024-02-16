@@ -1,15 +1,17 @@
-From: "camini" <camini@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linuxPackages.nvidiaPackages.production 535.129.03 -> 535.154.05
-Date: Fri, 16 Feb 2024 16:20:47 +0000
-Message-ID: <289292.c1948791739@nixpkgs.nixlore.dev>
-In-Reply-To: <289292@nixpkgs.nixlore.dev>
-References: <289292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbe: 1.1 -> 1.2
+Date: Fri, 16 Feb 2024 16:21:01 +0000
+Message-ID: <289276.c1948792366@nixpkgs.nixlore.dev>
+In-Reply-To: <289276@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289292#issuecomment-1948791739
-X-GitHub-Login: camini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276#issuecomment-1948792366
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks you, i will check!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3458

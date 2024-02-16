@@ -1,23 +1,33 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sharedown: unbreak build, sitespeed-io: unbreak build, add `passthru.updateScript`, 27.3.1 -> 33.0.0
-Date: Fri, 16 Feb 2024 12:43:16 +0000
-Message-ID: <288928.r1885040752@nixpkgs.nixlore.dev>
-In-Reply-To: <288928@nixpkgs.nixlore.dev>
-References: <288928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat-extras: 2023.06.15 -> 2024.02.12
+Date: Fri, 16 Feb 2024 13:07:19 +0000
+Message-ID: <288611.rc1492431590@nixpkgs.nixlore.dev>
+In-Reply-To: <288611.patch.92d048aec6be@nixpkgs.nixlore.dev>
+References: <288611@nixpkgs.nixlore.dev> <288611.patch.92d048aec6be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288928#pullrequestreview-1885040752
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288611#discussion_r1492431590
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
+> @@ -28,13 +28,13 @@ let
+> [...]
+> +    version = "2024.02.12";
+>  
+>      src = fetchFromGitHub {
+>        owner  = "eth-p";
+>        repo   = pname;
+>        rev    = "v${version}";
+> -      sha256 = "sha256-dBrnUIG3EuEgDZBbzrspP5UReiUKjrMSYIe5QtZ0/tU=";
+> +      sha256 = "sha256-EPDGQkwwxYFTJPJtwSkVrpBf27+VlMd/nqEkJupHlyA=";
 
-Hey! Thanks a lot for fixing and improving the sitespeed-io package, I actually didn't realize it was broken.
+Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
 
-Changes look good to me! Did some local testing, and all seems to be working as expected.
+Since there could be different hashing algorithms in use, this make sense.
 
-PS: It's kinda crazy how fast it updated in less than a year. Having the automatic update script set up should help out a lot.
+More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
 
-Reviewed-by: Misterio77 <Misterio77@users.noreply.github.com>
+> Nixpkgs contributors are currently recommended to use hash.

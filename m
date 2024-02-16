@@ -1,61 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python311Packages.datapoint: refactor
-Date: Fri, 16 Feb 2024 20:46:37 +0000
-Message-ID: <289376.patch.ea8a197f17ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python311Packages.datapoint: fix dist version
+Date: Fri, 16 Feb 2024 20:46:38 +0000
+Message-ID: <289376.patch.bbd0198a441f@nixpkgs.nixlore.dev>
 In-Reply-To: <289376@nixpkgs.nixlore.dev>
 References: <289376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289376/commits/ea8a197f17ca4aae175665b5a6fc43b6798f3e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289376/commits/bbd0198a441f3bb4b192c1412bbe96212fd7dcc3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datapoint/default.nix            | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/datapoint/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/python-modules/datapoint/default.nix b/pkgs/development/python-modules/datapoint/default.nix
-index 4142198bd36f..247456ef831a 100644
+index 247456ef831a..9f9c0b55c235 100644
 --- a/pkgs/development/python-modules/datapoint/default.nix
 +++ b/pkgs/development/python-modules/datapoint/default.nix
-@@ -6,20 +6,28 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch2
+ , appdirs
+ , pytz
  , requests
- , pytestCheckHook
- , requests-mock
-+, pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "datapoint";
-   version = "0.9.9";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "ejep";
-     repo = "datapoint-python";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
+@@ -24,6 +25,14 @@ buildPythonPackage rec {
      hash = "sha256-zUvwfBwJe8SaB96/Jz7Qeanz1mHmLVp2JW9qkR2dRnY=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
++  patches = [
++    (fetchpatch2 {
++      # Hardcode version (instead of using versioneer)
++      url = "https://github.com/EJEP/datapoint-python/commit/57e649b26ecf39fb11f507eb920b1d059d433721.patch";
++      hash = "sha256-trOPtwlaJDeA4Kau4fwZCxqJiw96+T/le461t09O8io=";
++    })
 +  ];
 +
-   propagatedBuildInputs = [
-     appdirs
-     pytz
-@@ -38,6 +46,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python interface to the Met Office's Datapoint API";
-     homepage = "https://github.com/ejep/datapoint-python";
-+    changelog = "https://github.com/EJEP/datapoint-python/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+   nativeBuildInputs = [
+     setuptools
+   ];

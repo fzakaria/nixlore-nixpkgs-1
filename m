@@ -1,19 +1,16 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "sudoforge" <sudoforge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: enable vulkan in small variant
-Date: Thu, 15 Feb 2024 16:10:50 +0000
-Message-ID: <281753.r1883246696@nixpkgs.nixlore.dev>
-In-Reply-To: <281753@nixpkgs.nixlore.dev>
-References: <281753@nixpkgs.nixlore.dev>
+Subject: Re: trezor-suite fails to see device
+Date: Fri, 16 Feb 2024 03:41:43 +0000
+Message-ID: <281975.c1947709484@nixpkgs.nixlore.dev>
+In-Reply-To: <281975@nixpkgs.nixlore.dev>
+References: <281975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281753#pullrequestreview-1883246696
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-1947709484
+X-GitHub-Login: sudoforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and working with the standard ffmpeg.
-
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+@prusnak i can appreciate that you're busy. what steps can i take to debug this further? as i've mentioned, there are no logs
+ output by the GUI application, and this is a show-stopping bug.

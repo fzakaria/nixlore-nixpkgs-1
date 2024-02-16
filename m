@@ -1,21 +1,25 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "ajamtli" <ajamtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrounge-ntfs: init at 0.9
-Date: Fri, 16 Feb 2024 20:07:45 +0000
-Message-ID: <288039.r1885927264@nixpkgs.nixlore.dev>
-In-Reply-To: <288039@nixpkgs.nixlore.dev>
-References: <288039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/qemu-vm: add option to specify security model to use for a shared directory
+Date: Fri, 16 Feb 2024 20:12:25 +0000
+Message-ID: <287821.rc1492944156@nixpkgs.nixlore.dev>
+In-Reply-To: <287821.rc1489050343@nixpkgs.nixlore.dev>
+References: <287821@nixpkgs.nixlore.dev> <287821.rc1489050343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#pullrequestreview-1885927264
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287821#discussion_r1492944156
+X-GitHub-Login: ajamtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -474,6 +474,11 @@ in
+>                type = types.path;
+>                description = lib.mdDoc "The mount point of the directory inside the virtual machine";
+>              };
+> +            options.securityModel = mkOption {
+> +              type = types.enum [ "passthrough" "mapped" "mapped-xattr" "mapped-file" "none" ];
+> +              default = "none";
 
-- Did a nixpkgs-review on this PR, package was built successfully.
-- Tested basic functionality of binary.
-LGTM
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+I agree that it would be sensible to use the recommended model as default. However with the proposed change it will change the security model for the nix-store as well. I'll look into it! 
+Thanks!

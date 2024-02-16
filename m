@@ -1,18 +1,27 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio-for-platform: init at 2023.2.1.20
-Date: Wed, 14 Feb 2024 22:47:47 +0000
-Message-ID: <278361.c1944892894@nixpkgs.nixlore.dev>
-In-Reply-To: <278361@nixpkgs.nixlore.dev>
-References: <278361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Libedit: update and adopt
+Date: Fri, 16 Feb 2024 02:20:03 +0000
+Message-ID: <278061.rc1491885968@nixpkgs.nixlore.dev>
+In-Reply-To: <278061.rc1488316472@nixpkgs.nixlore.dev>
+References: <278061@nixpkgs.nixlore.dev> <278061.rc1488316472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278361#issuecomment-1944892894
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278061#discussion_r1491885968
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Had a previous PR open here: #269108 but forgot about it and deleted my fork of `nixpkgs`, which closed the pull request.
-> I will be re-testing to see if the errors I mentioned in the comments of that PR still exist or if they impact any functionality.
+> diff --git a/pkgs/by-name/li/libedit/package.nix b/pkgs/by-name/li/libedit/package.nix
+> @@ -1,43 +1,56 @@
+> [...]
+> +       This is an autotool- and libtoolized port of the NetBSD Editline library
+> +       (libedit). This Berkeley-style licensed command line editor library
+> +       provides generic line editing, history, and tokenization functions,
+> +       similar to those found in GNU Readline.
+> +    '';
+> +    license = with lib.licenses; [ bsd3 ];
+> +    maintainers = with lib.maintainers; [ AndersonTorres ];
+> +    platforms = lib.platforms.all;
 
-Fixed the Soong sync errors found there.
+https://nix.dev/guides/best-practices.html

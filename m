@@ -1,25 +1,15 @@
-From: "Xdavius" <Xdavius@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linux-tkg
-Date: Fri, 16 Feb 2024 00:12:31 +0000
-Message-ID: <287189.c1947540404@nixpkgs.nixlore.dev>
-In-Reply-To: <287189@nixpkgs.nixlore.dev>
-References: <287189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.archive: added dependency
+Date: Fri, 16 Feb 2024 01:58:42 +0000
+Message-ID: <287244.merged.1708048722@nixpkgs.nixlore.dev>
+In-Reply-To: <287244@nixpkgs.nixlore.dev>
+References: <287244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189#issuecomment-1947540404
-X-GitHub-Login: Xdavius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287244
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am thinking in putting linux-tkg building all in one package so it can be ["nixOS compliant"](https://nixos.wiki/wiki/Linux_kernel), now I wonder should I add a "linux-tkg-configurer" also? What is the community opinion?
-
-My personal opinion is :
-
-Tkg provide a customization.cfg so I suppose its easy to configure using it as a base.
-
-If it's all from source, the customization is essential, even if you want to use modprobed-db to optimize compilation time for your own system.
-
-It has also the waydroid module in option and this can be useful too.
-
-So for me, a linux-tkg-configurator is Yes.
+Merged into master as 2f3b27ae2774989e6be560cc261d5c559356111a.

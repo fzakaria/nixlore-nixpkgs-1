@@ -1,33 +1,19 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.Cyclops: fixed build
-Date: Fri, 16 Feb 2024 08:51:35 +0000
-Message-ID: <289239.patch.be902cb3651c@nixpkgs.nixlore.dev>
-In-Reply-To: <289239@nixpkgs.nixlore.dev>
-References: <289239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.23.0 -> 0.24.0
+Date: Fri, 16 Feb 2024 08:56:05 +0000
+Message-ID: <289230.c1947988596@nixpkgs.nixlore.dev>
+In-Reply-To: <289230@nixpkgs.nixlore.dev>
+References: <289230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289239/commits/be902cb3651cc605623c30d4be1ddbc680d09f38
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289230#issuecomment-1947988596
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 289230` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 26239a8b4e4c..49f4e3a73fe1 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -985,6 +985,10 @@ let
-       preConfigure = "patchShebangs configure";
-     });
- 
-+    Cyclops = old.Cyclops.overrideAttrs (attrs: {
-+      preConfigure = "patchShebangs configure";
-+    });
-+
-     RcppParallel = old.RcppParallel.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
-     });
+  1 package built:
+
+- rye

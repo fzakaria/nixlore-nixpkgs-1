@@ -1,15 +1,15 @@
-From: "r33drichards" <r33drichards@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add flags to tailscaled
-Date: Fri, 16 Feb 2024 21:41:16 +0000
-Message-ID: <289386.c1949373579@nixpkgs.nixlore.dev>
-In-Reply-To: <289386@nixpkgs.nixlore.dev>
-References: <289386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pinecone-client: 3.0.2 -> 3.0.3
+Date: Fri, 16 Feb 2024 21:44:09 +0000
+Message-ID: <289250.merged.1708119849@nixpkgs.nixlore.dev>
+In-Reply-To: <289250@nixpkgs.nixlore.dev>
+References: <289250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289386#issuecomment-1949373579
-X-GitHub-Login: r33drichards
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289250
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seeing as this deprecates an option i'm not sure if this would be the correct approach or if i should gracefully deprecate interfaceOptions, but I'm not sure if its worth handling that case or not. Would prefer not to break backwards compatibility and i don't know how tailscaled would accept multiple definitions of `--tun`
+Merged into master as 1890caf5b32c5281878bd1578e177ff034126147.

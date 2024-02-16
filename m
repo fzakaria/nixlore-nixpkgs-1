@@ -1,82 +1,44 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] qownnotes: 24.2.0 -> 24.2.3
-Date: Fri, 16 Feb 2024 12:50:09 +0000
-Message-ID: <289274.patch.c151cb325f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] goconvey: 1.8.0 -> 1.8.1
+Date: Fri, 16 Feb 2024 12:50:10 +0000
+Message-ID: <289274.patch.64d55e8f4e60@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/c151cb325f9383510707ac5df9b39dc583ef2c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/64d55e8f4e60bdfe0db166ec3e0787013f503bda
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/qownnotes.nix                      | 16 ++++++++++++++--
- pkgs/applications/office/qownnotes/default.nix |  4 ++--
- 2 files changed, 16 insertions(+), 4 deletions(-)
+ pkgs/development/tools/goconvey/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/qownnotes.nix b/nixos/tests/qownnotes.nix
-index 93801cb98702..3390ba6d9025 100644
---- a/nixos/tests/qownnotes.nix
-+++ b/nixos/tests/qownnotes.nix
-@@ -21,6 +21,7 @@ import ./make-test-python.nix ({ lib, pkgs, ...} :
+diff --git a/pkgs/development/tools/goconvey/default.nix b/pkgs/development/tools/goconvey/default.nix
+index 82bd7354ef45..c7477d48e55a 100644
+--- a/pkgs/development/tools/goconvey/default.nix
++++ b/pkgs/development/tools/goconvey/default.nix
+@@ -2,7 +2,7 @@
  
-   enableOCR = true;
+ buildGoModule rec {
+   pname = "goconvey";
+-  version = "1.8.0";
++  version = "1.8.1";
  
-+  # https://nixos.org/manual/nixos/stable/#ssec-machine-objects
-   testScript = { nodes, ... }: let
-     aliceDo = cmd: ''machine.succeed("su - alice -c '${cmd}' >&2 &");'';
-     in ''
-@@ -52,8 +53,13 @@ import ./make-test-python.nix ({ lib, pkgs, ...} :
-         machine.wait_for_text("App metric")
-         machine.send_key("ret")
+   excludedPackages = "web/server/watch/integration_testing";
  
-+        # Doesn't work for non-root
-+        #machine.wait_for_window("QOwnNotes - ${pkgs.qownnotes.version}")
-+
-+        # OCR doesn't seem to be able any more to handle the main window
-+        #machine.wait_for_text("QOwnNotes - ${pkgs.qownnotes.version}")
-+
-         # The main window should now show up
--        machine.wait_for_text("QOwnNotes - ${pkgs.qownnotes.version}")
-         machine.wait_for_open_port(22222)
-         machine.wait_for_console_text("QOwnNotes server listening on port 22222")
- 
-@@ -63,7 +69,13 @@ import ./make-test-python.nix ({ lib, pkgs, ...} :
-         machine.send_key("ctrl-n")
-         machine.sleep(1)
-         machine.send_chars("This is a NixOS test!\n")
--        machine.wait_for_text("This is a NixOS test!")
-+        machine.wait_until_succeeds("find /home/alice/Notes -type f | grep -qi 'Note 2'")
-+
-+        # OCR doesn't seem to be able any more to handle the main window
-+        #machine.wait_for_text("This is a NixOS test!")
-+
-+        # Doesn't work for non-root
-+        #machine.wait_for_window("- QOwnNotes - ${pkgs.qownnotes.version}")
- 
-         machine.screenshot("QOwnNotes-NewNote")
-   '';
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index faab6627816a..113832175a6f 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -19,14 +19,14 @@
- let
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "24.2.0";
-+  version = "24.2.3";
- in
- stdenv.mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${version}/qownnotes-${version}.tar.xz";
--    hash = "sha256-mk7yFlL+NiTZ0JtSY3y/Y1NrN1QYcBxveMImv1zB1l8=";
-+    hash = "sha256-US+RyjKpzIPpqvc19nInUW5/x/osLbc6xk4yKEdQYic=";
+@@ -10,10 +10,10 @@ buildGoModule rec {
+     owner = "smartystreets";
+     repo = "goconvey";
+     rev = "v${version}";
+-    sha256 = "sha256-JgforTGu5aiQHltZrAfy16Bsu4UJ2pj6cCiof6sxz7s=";
++    hash = "sha256-6SrlPsOqRxNNwEYx2t1v+rEHnQ58GvJtjo87SZo/Omk=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-CCtWsljI14VOGjPid6ouzvieDbylh9ljoUcAoR9r4b4=";
++  vendorHash = "sha256-020bxa0LErrvRKe3HirCWZDaBQFfKsWgl4mxfLtl1lg=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 

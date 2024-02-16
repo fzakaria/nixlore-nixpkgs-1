@@ -1,33 +1,39 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] librecad: unpin boost175
-Date: Fri, 16 Feb 2024 12:50:11 +0000
-Message-ID: <289274.patch.18c7c818033a@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python311Packages.ansible-runner: 2.3.4 -> 2.3.5
+Date: Fri, 16 Feb 2024 12:50:12 +0000
+Message-ID: <289274.patch.a7a6f7742d82@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/18c7c818033a4c77fd6cdcf67f18913ba603337e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/a7a6f7742d82b29ae51f9bad0b31a81ec68bfc8b
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/ansible-runner/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 124c5987c508..327e27d40090 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33131,9 +33131,7 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index 4a9ff67c3cba..899fd02e9392 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -23,14 +23,14 @@
  
-   libowlevelzs = callPackage ../development/libraries/libowlevelzs { };
+ buildPythonPackage rec {
+   pname = "ansible-runner";
+-  version = "2.3.4";
++  version = "2.3.5";
+   format = "setuptools";
  
--  librecad = libsForQt5.callPackage ../applications/misc/librecad {
--    boost = boost175;
--  };
-+  librecad = libsForQt5.callPackage ../applications/misc/librecad { };
+   disabled = pythonOlder "3.8";
  
-   libreoffice-bin = callPackage ../applications/office/libreoffice/darwin { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eaG9E02BPI6jdAWZxv2WGhFCXOd1fy/XJc9W1qGnI2w=";
++    hash = "sha256-zZ3dV2WHDqPFRbbLR6qtXwTZowpijdP82082eijCIIU=";
+   };
  
+   patches = [

@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Fri, 16 Feb 2024 06:11:06 +0000
-Message-ID: <286522.rc1491998172@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.patch.ea6f0162d63d@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.patch.ea6f0162d63d@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 06:40:33 +0000
+Message-ID: <286522.rc1492016981@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1491998172@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1491998172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1491998172
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1492016981
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# Qt
 > +/pkgs/development/libraries/qt-5 @NixOS/qt-kde
 
-github isn't happy about this
-
-> Unknown owner on line 189: make sure the team @NixOS/qt-kde exists, is publicly visible, and has write access to the repository
-> 
-> …gs/development/libraries/qt-5 @NixOS/qt-kde
+I noticed, but I think it's just github being weird. The team name is clickable even in your comment.

@@ -1,30 +1,58 @@
-From: "Indy Ray" <arelius@gmail.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] rocmPackages: Fixing broken predicate for tensile.
-Date: Fri, 16 Feb 2024 02:06:05 +0000
-Message-ID: <289187.patch.4b24fb9de7ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] rocmPackages: fix rocmlir build (e2e test generation)
+Date: Fri, 16 Feb 2024 02:06:06 +0000
+Message-ID: <289187.patch.2d79bffcbf1f@nixpkgs.nixlore.dev>
 In-Reply-To: <289187@nixpkgs.nixlore.dev>
 References: <289187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187/commits/4b24fb9de7eea25b895b67e54c51cb2f77537906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187/commits/2d79bffcbf1f5ce5bb8df8f2095239a449b1f9ca
 X-GitHub-Login: ScatteredRay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/tensile/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/rocm-modules/6/default.nix         | 2 +-
+ pkgs/development/rocm-modules/6/rocmlir/default.nix | 7 ++++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/tensile/default.nix b/pkgs/development/rocm-modules/6/tensile/default.nix
-index 76a73db49e4d..af33fd789e84 100644
---- a/pkgs/development/rocm-modules/6/tensile/default.nix
-+++ b/pkgs/development/rocm-modules/6/tensile/default.nix
-@@ -60,6 +60,6 @@ buildPythonPackage rec {
-     license = with licenses; [ mit ];
-     maintainers = teams.rocm.members;
-     platforms = platforms.linux;
--    broken = versions.minor version != versions.minor stdenv.cc.version || versionAtLeast version "6.0.0";
-+    broken = versions.minor version != versions.minor stdenv.cc.version || versionAtLeast version "7.0.0";
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index 551560cadee1..982a9296a253 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -214,7 +214,7 @@ in rec {
    };
- }
+ 
+   rocmlir = callPackage ./rocmlir {
+-    inherit rocmUpdateScript rocm-cmake clr;
++    inherit rocmUpdateScript rocm-cmake rocminfo clr;
+     stdenv = llvm.rocmClangStdenv;
+   };
+ 
+diff --git a/pkgs/development/rocm-modules/6/rocmlir/default.nix b/pkgs/development/rocm-modules/6/rocmlir/default.nix
+index 78ce510e797f..d8747009a10e 100644
+--- a/pkgs/development/rocm-modules/6/rocmlir/default.nix
++++ b/pkgs/development/rocm-modules/6/rocmlir/default.nix
+@@ -4,6 +4,7 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
++, rocminfo
+ , ninja
+ , clr
+ , git
+@@ -89,8 +90,12 @@ in stdenv.mkDerivation (finalAttrs: {
+     patchShebangs mlir
+     patchShebangs external/llvm-project/mlir/lib/Dialect/GPU/AmdDeviceLibsIncGen.py
+ 
++    # remove when no longer required
++    substituteInPlace mlir/test/{e2e/generateE2ETest.py,fusion/e2e/generate-fusion-tests.py} \
++      --replace-fail "\"/opt/rocm/bin" "\"${rocminfo}/bin"
++
+     substituteInPlace mlir/utils/performance/common/CMakeLists.txt \
+-      --replace "/opt/rocm" "${clr}"
++      --replace-fail "/opt/rocm" "${clr}"
+   '';
+ 
+   dontBuild = true;

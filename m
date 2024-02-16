@@ -1,49 +1,15 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bfs: 3.0.4 -> 3.1.1
-Date: Fri, 16 Feb 2024 14:07:48 +0000
-Message-ID: <289288.patch.75593f50633c@nixpkgs.nixlore.dev>
-In-Reply-To: <289288@nixpkgs.nixlore.dev>
-References: <289288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyprecice: 2.5.0.4 -> 3.0.0.0
+Date: Fri, 16 Feb 2024 14:10:54 +0000
+Message-ID: <289210.c1948454673@nixpkgs.nixlore.dev>
+In-Reply-To: <289210@nixpkgs.nixlore.dev>
+References: <289210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289288/commits/75593f50633c9e0a20c6741c2e8b8441fdf54240
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289210#issuecomment-1948454673
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add dependency on liburing
-
-Diff: https://github.com/tavianator/bfs/compare/3.0.4...3.1.1
-Changelog: https://github.com/tavianator/bfs/releases/tag/3.1.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/tools/system/bfs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
-index 17f6af921c78..db663f46d70e 100644
---- a/pkgs/tools/system/bfs/default.nix
-+++ b/pkgs/tools/system/bfs/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchFromGitHub, libcap, acl, oniguruma }:
-+{ lib, stdenv, fetchFromGitHub, libcap, acl, oniguruma, liburing }:
- 
- stdenv.mkDerivation rec {
-   pname = "bfs";
--  version = "3.0.4";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     repo = "bfs";
-     owner = "tavianator";
-     rev = version;
--    hash = "sha256-45pWJjC2ol89HYGxi3QP8Y9/pFRx7NBNyYCK4RN2SXk=";
-+    hash = "sha256-lsVfsNVjFX38YaYVBJWEst3c3RhUCbK2ycteqZZUM3M=";
-   };
- 
--  buildInputs = [ oniguruma ] ++ lib.optionals stdenv.isLinux [ libcap acl ];
-+  buildInputs = [ oniguruma ] ++ lib.optionals stdenv.isLinux [ libcap acl liburing ];
- 
-   # Disable LTO on darwin. See https://github.com/NixOS/nixpkgs/issues/19098
-   preConfigure = lib.optionalString stdenv.isDarwin ''
+@NixOS/nixpkgs-merge-bot merge

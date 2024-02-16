@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: multiple vim and neovim themes
-Date: Fri, 16 Feb 2024 17:50:28 +0000
-Message-ID: <285361.r1885693376@nixpkgs.nixlore.dev>
-In-Reply-To: <285361@nixpkgs.nixlore.dev>
-References: <285361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5; nixVersions.unstable: 2.19 -> 2.20
+Date: Fri, 16 Feb 2024 21:03:40 +0000
+Message-ID: <285264.c1949332485@nixpkgs.nixlore.dev>
+In-Reply-To: <285264@nixpkgs.nixlore.dev>
+References: <285264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285361#pullrequestreview-1885693376
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#issuecomment-1949332485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM ! Up to you @teto
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+we are waiting for https://github.com/NixOS/nix/pull/10023 to be included in a tag

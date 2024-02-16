@@ -1,15 +1,21 @@
-From: "ScatteredRay" <ScatteredRay@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
-Date: Fri, 16 Feb 2024 17:15:48 +0000
-Message-ID: <287846.c1948931541@nixpkgs.nixlore.dev>
-In-Reply-To: <287846@nixpkgs.nixlore.dev>
-References: <287846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrounge-ntfs: init at 0.9
+Date: Fri, 16 Feb 2024 20:07:45 +0000
+Message-ID: <288039.r1885927264@nixpkgs.nixlore.dev>
+In-Reply-To: <288039@nixpkgs.nixlore.dev>
+References: <288039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-1948931541
-X-GitHub-Login: ScatteredRay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#pullrequestreview-1885927264
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. Rocprofiler seems to be building now with stdenv gcc.. want to get ot building with the same the rocm-llvm stdenv, but running into a few conflicts. I'm not certain, but I think it's basically running into this issue: #192459  but with the rocm-llvm
+Approved.
+
+- Did a nixpkgs-review on this PR, package was built successfully.
+- Tested basic functionality of binary.
+LGTM
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>

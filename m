@@ -1,12 +1,12 @@
 From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Fri, 16 Feb 2024 18:18:11 +0000
-Message-ID: <288992.rc1492833017@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 18:19:23 +0000
+Message-ID: <288992.rc1492834073@nixpkgs.nixlore.dev>
 In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
 References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1492833017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1492834073
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/icons/hicolor/48x48/apps
 > +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
 
-Yeah, it's exactly what we want.
+@SuperSandro2000 does rudi need to squash the commits or the commiter can do it? Not sure if they can when a new maintainer is added.

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: replace `rec {}` with `finalAttrs` & make overriding possible
-Date: Fri, 16 Feb 2024 01:04:57 +0000
-Message-ID: <288463.c1947584492@nixpkgs.nixlore.dev>
-In-Reply-To: <288463@nixpkgs.nixlore.dev>
-References: <288463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.22.6 -> 1.22.7
+Date: Fri, 16 Feb 2024 02:55:37 +0000
+Message-ID: <288241.r1884235715@nixpkgs.nixlore.dev>
+In-Reply-To: <288241@nixpkgs.nixlore.dev>
+References: <288241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288463#issuecomment-1947584492
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288241#pullrequestreview-1884235715
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3453
+Looks good, also tested on x86_64-linux.
+
+Reviewed-by: star-szr <star-szr@users.noreply.github.com>

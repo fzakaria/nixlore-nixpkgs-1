@@ -1,104 +1,102 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python311Packages.essentials-openapi: init at 1.0.9
-Date: Fri, 16 Feb 2024 12:49:08 +0000
-Message-ID: <289274.patch.cab86b1a1215@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python311Packages.neoteroi-mkdocs: init at 1.0.4
+Date: Fri, 16 Feb 2024 12:49:09 +0000
+Message-ID: <289274.patch.cb06864ca7db@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/cab86b1a1215c0889a99289982c99ca85519eb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/cb06864ca7db590d5fefc3fde8830b77c66470ba
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../essentials-openapi/default.nix            | 65 +++++++++++++++++++
+ .../neoteroi-mkdocs/default.nix               | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/essentials-openapi/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/neoteroi-mkdocs/default.nix
 
-diff --git a/pkgs/development/python-modules/essentials-openapi/default.nix b/pkgs/development/python-modules/essentials-openapi/default.nix
+diff --git a/pkgs/development/python-modules/neoteroi-mkdocs/default.nix b/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
 new file mode 100644
-index 000000000000..52824049c6c1
+index 000000000000..30b226c6d5bb
 --- /dev/null
-+++ b/pkgs/development/python-modules/essentials-openapi/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
 +  click,
-+  essentials,
++  essentials-openapi,
 +  flask,
 +  hatchling,
 +  httpx,
 +  jinja2,
-+  markupsafe,
-+  pydantic,
++  mkdocs,
 +  pytestCheckHook,
 +  pythonImportsCheckHook,
-+  pyyaml,
 +  rich,
-+  setuptools
++  setuptools,
 +}:
 +buildPythonPackage rec {
-+  pname = "essentials-openapi";
-+  version = "1.0.7";
++  pname = "neoteroi-mkdocs";
++  version = "1.0.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Neoteroi";
-+    repo = "essentials-openapi";
++    repo = "mkdocs-plugins";
 +    rev = "v${version}";
-+    hash = "sha256-j0vEMNXZ9TrcFx8iIyTFQIwF49LEincLmnAt+qodYmA=";
++    hash = "sha256-UyTlgKWdBWckI9sBL4GRQtgNHYpHpZlWVOdmdQ+7lss=";
 +  };
 +
-+  nativeBuildInputs = [
++  buildInputs = [
 +    hatchling
 +  ];
 +
 +  nativeCheckInputs = [
-+    flask
-+    httpx
-+    pydantic
 +    pytestCheckHook
-+    rich
++    flask
 +    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pyyaml
-+    essentials
-+    markupsafe
++    essentials-openapi
++    click
++    jinja2
++    httpx
++    mkdocs
++    rich
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    full = [ click jinja2 rich httpx ];
-+  };
++  disabledTests = [
++    "test_contribs" # checks against its own git repository
++  ];
 +
 +  pythonImportsCheck = [
-+    "openapidocs"
++    "neoteroi.mkdocs"
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Neoteroi/essentials-openapi";
-+    description = "Functions to handle OpenAPI Documentation";
-+    changelog = "https://github.com/Neoteroi/essentials-openapi/releases/v${version}";
++    homepage = "https://github.com/Neoteroi/mkdocs-plugins";
++    description = "Plugins for MkDocs";
++    changelog = "https://github.com/Neoteroi/mkdocs-plugins/releases/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [aldoborrero zimbatm];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dabdeb0bc909..7b596149cbc2 100644
+index 7b596149cbc2..96c6b16a3f59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3751,6 +3751,8 @@ self: super: with self; {
+@@ -8313,6 +8313,8 @@ self: super: with self; {
  
-   essentials = callPackage ../development/python-modules/essentials { };
+   neo4j = callPackage ../development/python-modules/neo4j { };
  
-+  essentials-openapi = callPackage ../development/python-modules/essentials-openapi { };
++  neoteroi-mkdocs = callPackage ../development/python-modules/neoteroi-mkdocs { };
 +
-   etcd = callPackage ../development/python-modules/etcd { };
+   nessclient = callPackage ../development/python-modules/nessclient { };
  
-   etcd3 = callPackage ../development/python-modules/etcd3 {
+   nest = toPythonModule(pkgs.nest-mpi.override { withPython = true; python3 = python; });

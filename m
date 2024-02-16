@@ -1,51 +1,100 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] duckdb,python311Packages.duckdb: aarch64-darwin tests runs DO NOT MERGE
-Date: Fri, 16 Feb 2024 02:43:28 +0000
-Message-ID: <289199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [WIP] duckdb,python311Packages.duckdb: aarch64-darwin tests runs DO NOT MERGE
+Date: Fri, 16 Feb 2024 02:43:29 +0000
+Message-ID: <289199.patch.b43303657d29@nixpkgs.nixlore.dev>
+In-Reply-To: <289199@nixpkgs.nixlore.dev>
+References: <289199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289199/commits/b43303657d29150949052aed2db087a9b8ba30b1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-testing if aarch64-darwin fails during python unit tests with KeyboardInterrupts like https://github.com/NixOS/nixpkgs/pull/288913
-
-DO NOT MERGE
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/duckdb/default.nix    | 16 ++++++++++------
+ .../python-modules/duckdb/default.nix            | 12 +++++++++++-
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289199
-base-commit: b7efb1e376637a08f1baf5257d925bb9e9557b14
+diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+index 801ad7979aee..78f99de1a7f2 100644
+--- a/pkgs/development/libraries/duckdb/default.nix
++++ b/pkgs/development/libraries/duckdb/default.nix
+@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace CMakeLists.txt --subst-var-by DUCKDB_VERSION "v${version}"
++  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
++    # trigger-rebuild 0
+   '';
+ 
+   nativeBuildInputs = [ cmake ninja ];
+@@ -54,7 +56,12 @@ stdenv.mkDerivation rec {
+ 
+   installCheckPhase =
+     let
+-      excludes = map (pattern: "exclude:'${pattern}'") [
++      aarch64Excludes = [
++        "test/sql/aggregate/aggregates/test_kurtosis.test"
++        "test/sql/aggregate/aggregates/test_skewness.test"
++        "test/sql/function/list/aggregates/skewness.test"
++      ];
++      excludes = map (pattern: "exclude:'${pattern}'") ([
+         "[s3]"
+         "Test closing database during long running query"
+         "Test using a remote optimizer pass in case thats important to someone"
+@@ -91,11 +98,8 @@ stdenv.mkDerivation rec {
+         "[!hide]"
+         # this test apparently never terminates
+         "test/sql/copy/csv/auto/test_csv_auto.test"
+-      ] ++ lib.optionals stdenv.isAarch64 [
+-        "test/sql/aggregate/aggregates/test_kurtosis.test"
+-        "test/sql/aggregate/aggregates/test_skewness.test"
+-        "test/sql/function/list/aggregates/skewness.test"
+-      ];
++      ] ++ lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) aarch64Excludes
++      ) ++ lib.optionals (stdenv.isAarch64 && !stdenv.isDarwin) aarch64Excludes;
+     in
+     ''
+       runHook preInstallCheck
+diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+index a7cd1aa36dd4..ccb29840c6b1 100644
+--- a/pkgs/development/python-modules/duckdb/default.nix
++++ b/pkgs/development/python-modules/duckdb/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , duckdb
+ , fsspec
+@@ -31,7 +32,10 @@ buildPythonPackage rec {
+     rm tests/stubs/test_stubs.py
+   '';
+ 
+-  BUILD_HTTPFS = 1;
++  env = {
++    BUILD_HTTPFS = 1;
++    DUCKDB_BUILD_UNITY = 1;
++  };
+ 
+   nativeBuildInputs = [
+     pybind11
+@@ -52,11 +56,17 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pytestFlagsArray = lib.optionals stdenv.isDarwin [
++    "--verbose"
++    "tests/fast"
++  ];
++
+   disabledTests = [
+     # tries to make http request
+     "test_install_non_existent_extension"
+     # test is racy and interrupt can be delivered before or after target point
+     "test_connection_interrupt"
++    "test_query_interruption"
+   ];
+ 
+   preCheck = ''

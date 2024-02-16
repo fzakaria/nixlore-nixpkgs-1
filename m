@@ -1,30 +1,15 @@
-From: "Hendrix4894" <Hendrix4894@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package+request:+PACKAGENAME
-Date: Fri, 16 Feb 2024 01:33:55 +0000
-Message-ID: <289173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Fri, 16 Feb 2024 01:34:45 +0000
+Message-ID: <289108.c1947613898@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289173
-X-GitHub-Login: Hendrix4894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1947613898
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/289173
+Okay, with Accelerate, Metal, MetalKit, and MetalPerformanceShaders in `nativeBuildInputs`, then I am able to build that specific dependency. However, later on in the build script I *still* get errors about Accelerate and Metal being missing (probably in another dependency?)

@@ -1,33 +1,37 @@
 From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] rocmPackages: fix rccl build by adding version info to clr output
-Date: Fri, 16 Feb 2024 02:06:01 +0000
-Message-ID: <289187.patch.9b6376d37a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] rocmPackages: skip building composable_kernel profiler for now
+Date: Fri, 16 Feb 2024 02:06:02 +0000
+Message-ID: <289187.patch.da8d70d53e56@nixpkgs.nixlore.dev>
 In-Reply-To: <289187@nixpkgs.nixlore.dev>
 References: <289187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187/commits/9b6376d37a6f3a8ea78cb224fd97a81e3023b6d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187/commits/da8d70d53e56304e60038cfad75feed808c250e3
 X-GitHub-Login: ScatteredRay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We hit relocation R_X86_64_PC32 out of range errors for release builds that include all available targets.
+See: https://github.com/ROCm/composable_kernel/issues/789
 ---
- pkgs/development/rocm-modules/6/clr/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../rocm-modules/6/composable_kernel/default.nix            | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
-index 99fac5448d49..8d5a8faf5645 100644
---- a/pkgs/development/rocm-modules/6/clr/default.nix
-+++ b/pkgs/development/rocm-modules/6/clr/default.nix
-@@ -118,6 +118,10 @@ in stdenv.mkDerivation (finalAttrs: {
-     # Replace rocm-opencl-icd functionality
-     mkdir -p $icd/etc/OpenCL/vendors
-     echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
-+
-+    # add version info to output (downstream rocmPackages look for this)
-+    mkdir $out/.info
-+    echo "${finalAttrs.version}" > $out/.info/version
-   '';
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/default.nix b/pkgs/development/rocm-modules/6/composable_kernel/default.nix
+index fef35d18b723..ac360482f4af 100644
+--- a/pkgs/development/rocm-modules/6/composable_kernel/default.nix
++++ b/pkgs/development/rocm-modules/6/composable_kernel/default.nix
+@@ -60,7 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
+   '' + lib.optionalString (!buildExamples) ''
+     substituteInPlace CMakeLists.txt \
+       --replace "add_subdirectory(example)" ""
+-  '';
++  '' + ''
++    substituteInPlace CMakeLists.txt \
++      --replace "add_subdirectory(profiler)" ""
++  ''
++  ;
  
-   passthru = {
+   postInstall = lib.optionalString buildTests ''
+     mkdir -p $test/bin

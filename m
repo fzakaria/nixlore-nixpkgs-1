@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] zed: 1.13.0 -> 1.14.0
-Date: Fri, 16 Feb 2024 12:49:45 +0000
-Message-ID: <289274.patch.ab47a7a33d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] qtrvsim: 0.9.6 -> 0.9.7
+Date: Fri, 16 Feb 2024 12:49:46 +0000
+Message-ID: <289274.patch.1e34249362a4@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/ab47a7a33d9c5bd752b198488dbccb1dded57f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/1e34249362a400c9c2fc7f6981df0f376dbe2ba1
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/zed/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/computer-architecture/qtrvsim/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/zed/default.nix b/pkgs/development/tools/zed/default.nix
-index 6164b6d4c624..d3d3e7bf35fa 100644
---- a/pkgs/development/tools/zed/default.nix
-+++ b/pkgs/development/tools/zed/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/science/computer-architecture/qtrvsim/default.nix b/pkgs/applications/science/computer-architecture/qtrvsim/default.nix
+index 73c3c9a11f17..c60ee224aa2a 100644
+--- a/pkgs/applications/science/computer-architecture/qtrvsim/default.nix
++++ b/pkgs/applications/science/computer-architecture/qtrvsim/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "zed";
--  version = "1.13.0";
-+  version = "1.14.0";
+ stdenv.mkDerivation rec {
+   pname = "QtRVSim";
+-  version = "0.9.6";
++  version = "0.9.7";
  
    src = fetchFromGitHub {
-     owner = "brimdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xyTHCBvklK8x6V7WsWDYytnVEfLcja78crvs62WJJ9o=";
-+    sha256 = "sha256-1k5qw/uWe5gtDUjDcMW54ezoXOBLt4T9lRmiOS06hz8=";
+     owner = "cvut";
+     repo = "qtrvsim";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-cC3DvQj2VBnGad6ZDn3x4gHQfsPpySzjTi17PQoaxPU=";
++    sha256 = "sha256-SelmqHauj5Yxg043NZqR4bhqW5clwg1h7UD8mW7j7vE=";
    };
  
--  vendorHash = "sha256-m8GOKBwXlNhjEIkkbaIOAGslX4WRVPZ0OknGEG29b4E=";
-+  vendorHash = "sha256-X1rE6/sgpB6jeTjLZJL/a7ghjRJYTXSQDHB4PmEFUmU=";
- 
-   subPackages = [ "cmd/zed" "cmd/zq" ];
- 
+   nativeBuildInputs = [ cmake wrapQtAppsHook ];

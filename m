@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 122.0-2 -> 122.0.1-2
-Date: Fri, 16 Feb 2024 04:20:24 +0000
-Message-ID: <288944.c1947733825@nixpkgs.nixlore.dev>
-In-Reply-To: <288944@nixpkgs.nixlore.dev>
-References: <288944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typos-lsp: init at 0.1.12
+Date: Fri, 16 Feb 2024 04:36:46 +0000
+Message-ID: <289022.rc1491947576@nixpkgs.nixlore.dev>
+In-Reply-To: <289022.patch.cba91a90cc09@nixpkgs.nixlore.dev>
+References: <289022@nixpkgs.nixlore.dev> <289022.patch.cba91a90cc09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288944#issuecomment-1947733825
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022#discussion_r1491947576
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #289211
+> diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
+> @@ -0,0 +1,33 @@
+> +{ lib
+> +, rustPlatform
+> +, fetchFromGitHub
+> +,
+
+```suggestion
+```

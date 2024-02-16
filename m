@@ -1,453 +1,130 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "sss123next" <sss123next@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] importNpmLock: init
-Date: Fri, 16 Feb 2024 08:22:30 +0000
-Message-ID: <289231.patch.b6e4b8680935@nixpkgs.nixlore.dev>
-In-Reply-To: <289231@nixpkgs.nixlore.dev>
-References: <289231@nixpkgs.nixlore.dev>
+Subject: Build failure: steam-run
+Date: Fri, 16 Feb 2024 08:24:08 +0000
+Message-ID: <289232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289231/commits/b6e4b8680935288d1b05e285639373cfd4baf814
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289232
+X-GitHub-Login: sss123next
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an alternative to `fetchNpmDeps` that is notably different in that it uses metadata from `package.json` & `package-lock.json` instead of specifying a fixed-output hash.
+### Steps To Reproduce
 
-Notable features:
-- IFD free.
-- Only fetches a node dependency once. No massive FODs.
-- Support for URL, Git and path dependencies.
-- Uses most of the existing `npmHooks`
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A steam-run -o /tmp/result --show-trace `
 
-`importNpmLock` can be used _only_ in the cases where we need to check in a `package-lock.json` in the tree.
-Currently this means that we have 13 packages that would be candidates to use this function, though I expect most usage to be in private repositories.
+### Build log
+```
+ nix-build '<nixpkgs>' -A steam-run -o /tmp/result --show-trace 
+these 27 derivations will be built:
+  /nix/store/mcmh3vqqnxf8vwl2x5m04f6y1xalp70v-qtbase-5.15.12.drv
+  /nix/store/xy6my7sx5xcgn575kmfa8i33jn21qvyj-qmake-hook.drv
+  /nix/store/lpin31svxbpsfxkbw5siy1fmjmicsqjq-qttools-5.15.12.drv
+  /nix/store/chbvd2hhcnlfhqp9v7ph3pnn1r9swvg3-qttranslations-5.15.12.drv
+  /nix/store/clnzyabhy6ifn9d7aj0k1sjfqlyivpsz-qtbase-5.15.12.drv
+  /nix/store/0smcxq91qfyh2kpcsdbi4m0d1pd8kb3c-qmake-hook.drv
+  /nix/store/xmz8iqj2z53d0axhhl7ai5r2glpjjgnl-qtsvg-5.15.12.drv
+  /nix/store/3wxvz63wc84m9hcakjik9svvirrk51rn-qtdeclarative-5.15.12.drv
+  /nix/store/2yr226wfwbqab3zxf5p5h68y0nq8gcdv-qtquickcontrols-5.15.12.drv
+  /nix/store/ph8bd8qq9ibbwrki13ajakgnqgjw3yx2-qtwayland-5.15.12.drv
+  /nix/store/pdq2cidxw865crqwpvivwcv9aan6dqg3-wrap-qt5-apps-hook.drv
+  /nix/store/509d3lp39wn1qiypmx3f4fkjfwya3aw7-qtwebchannel-5.15.12.drv
+  /nix/store/zing2w92kg2qgcyxp4z8d4ysbgdiwvij-python3.11-PyQt5-5.15.9.drv
+  /nix/store/sjgjsnw3w7w88ynqh1cmmvp00aghaxrn-python3-3.11.6-env.drv
+  /nix/store/1qvap93g8gwa4j3nbzlc159bc3f06zvp-ffado-2.4.7.drv
+  /nix/store/0w12br1hwxlb0ksy284wcvlibrnb9dfb-pipewire-git.drv
+  /nix/store/kqpgy5w70rx1jl1yzvibddzqnf34s704-SDL2-2.28.4.drv
+  /nix/store/16cchx7ailwv74cv4i4x6hkvgwjf0pwc-SDL2_ttf-2.20.2.drv
+  /nix/store/kf87fi0d783bgw927azvydvlzpipr6p1-smpeg2-unstable-2022-05-26.drv
+  /nix/store/7f8j36a18chn75v5257ckd0y17p8ap52-SDL2_mixer-2.6.3.drv
+  /nix/store/8kygizwhcifxqg9wgkajyaigs7q3aglm-openal-soft-1.23.1.drv
+  /nix/store/jb6116r98rgyr5cgam440dc6pf2wsnbw-SDL2_image-2.6.3.drv
+  /nix/store/jy3vv4xjzx8mpsa6n23kqdp83v86n45w-ffmpeg-6.0.drv
+  /nix/store/88xf95s9mw2fb7cgi7vj9ycqkip9f39g-steam-run-usr-multi.drv
+  /nix/store/qnzqlqb6qdm3rx97jlm3q2hdc3rzwr0s-steam-run-fhs.drv
+  /nix/store/593nf4rpx5qdmnvnm9xz1qdmdgim8r7f-steam-run-bwrap.drv
+  /nix/store/qcf2kb9zpaj6qzqxx507xp4lcnzgyfjl-steam-run.drv
+building '/nix/store/mcmh3vqqnxf8vwl2x5m04f6y1xalp70v-qtbase-5.15.12.drv'...
+......
+......
+g++ -c -o qstringlist.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/text/qstringlist.cpp
+g++ -c -o qversionnumber.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/tools/qversionnumber.cpp
+g++ -c -o qvsnprintf.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/text/qvsnprintf.cpp
+g++ -c -o qxmlstream.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/serialization/qxmlstream.cpp
+g++ -c -o qxmlutils.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/serialization/qxmlutils.cpp
+g++ -c -o qcore_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/kernel/qcore_unix.cpp
+g++ -c -o qfilesystemengine_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/io/qfilesystemengine_unix.cpp
+g++ -c -o qfilesystemiterator_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/io/qfilesystemiterator_unix.cpp
+g++ -c -o qfsfileengine_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/io/qfsfileengine_unix.cpp
+g++ -c -o qlocale_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/text/qlocale_unix.cpp
+g++ -c -o qlibraryinfo.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH -DQT_BUILD_QMAKE_BOOTSTRAP /build/qtbase-8907ded/src/corelib/global/qlibraryinfo.cpp
+g++ -o "../bin/qmake" main.o meta.o option.o project.o property.o ioutils.o proitems.o qmakebuiltins.o qmakeevaluator.o qmakeglobals.o qmakeparser.o qmakevfs.o pbuilder_pbx.o makefile.o makefiledeps.o metamakefile.o projectgenerator.o unixmake2.o unixmake.o mingw_make.o msbuild_objectmodel.o msvc_nmake.o msvc_objectmodel.o msvc_vcproj.o msvc_vcxproj.o winmakefile.o xmloutput.o qutfcodec.o qendian.o qglobal.o qlogging.o qmalloc.o qnumeric.o qoperatingsystemversion.o qrandom.o qabstractfileengine.o qbuffer.o qdatastream.o qdebug.o qdir.o qdiriterator.o qfile.o qfiledevice.o qfileinfo.o qfilesystemengine.o qfilesystementry.o qfsfileengine.o qfsfileengine_iterator.o qiodevice.o qsettings.o qtemporaryfile.o qtextstream.o qcborstreamwriter.o qcborvalue.o qjsoncbor.o qjsonarray.o qjsondocument.o qjsonobject.o qjsonparser.o qjsonvalue.o qmetatype.o qsystemerror.o qvariant.o quuid.o qarraydata.o qbitarray.o qbytearray.o qbytearraylist.o qbytearraymatcher.o qcalendar.o qgregoriancalendar.o qromancalendar.o qcryptographichash.o qdatetime.o qhash.o qlist.o qlocale.o qlocale_tools.o qmap.o qregexp.o qringbuffer.o qstringbuilder.o qstring.o qstringlist.o qversionnumber.o qvsnprintf.o qxmlstream.o qxmlutils.o qcore_unix.o qfilesystemengine_unix.o qfilesystemiterator_unix.o qfsfileengine_unix.o qlocale_unix.o  qlibraryinfo.o   -Wl,--gc-sections
+Cannot read /build/qtbase-8907ded: file to open is a directory
+Error processing project file: /build/qtbase-8907ded
+error: builder for '/nix/store/mcmh3vqqnxf8vwl2x5m04f6y1xalp70v-qtbase-5.15.12.drv' failed with exit code 3;
+       last 10 log lines:
+       > g++ -c -o qxmlutils.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/serialization/qxmlutils.cpp
+       > g++ -c -o qcore_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/kernel/qcore_unix.cpp
+       > g++ -c -o qfilesystemengine_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/io/qfilesystemengine_unix.cpp
+       > g++ -c -o qfilesystemiterator_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/io/qfilesystemiterator_unix.cpp
+       > g++ -c -o qfsfileengine_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/io/qfsfileengine_unix.cpp
+       > g++ -c -o qlocale_unix.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH /build/qtbase-8907ded/src/corelib/text/qlocale_unix.cpp
+       > g++ -c -o qlibraryinfo.o   -std=c++11 -ffunction-sections -fdata-sections -O2 -g  -I/build/qtbase-8907ded/qmake -I/build/qtbase-8907ded/qmake/library -I/build/qtbase-8907ded/qmake/generators -I/build/qtbase-8907ded/src/3rdparty/tinycbor/src -I/build/qtbase-8907ded/qmake/generators/unix -I/build/qtbase-8907ded/qmake/generators/win32 -I/build/qtbase-8907ded/qmake/generators/mac -I/build/qtbase-8907ded/include -I/build/qtbase-8907ded/include/QtCore -I/build/qtbase-8907ded/include/QtCore/5.15.12 -I/build/qtbase-8907ded/include/QtCore/5.15.12/QtCore -I../src/corelib/global -I/build/qtbase-8907ded/mkspecs/linux-g++ -DQT_VERSION_STR=\"5.15.12\" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=15 -DQT_VERSION_PATCH=12 -DQT_BUILD_QMAKE -DQT_BOOTSTRAPPED -DPROEVALUATOR_FULL -DQT_NO_FOREACH -DQT_BUILD_QMAKE_BOOTSTRAP /build/qtbase-8907ded/src/corelib/global/qlibraryinfo.cpp
+       > g++ -o "../bin/qmake" main.o meta.o option.o project.o property.o ioutils.o proitems.o qmakebuiltins.o qmakeevaluator.o qmakeglobals.o qmakeparser.o qmakevfs.o pbuilder_pbx.o makefile.o makefiledeps.o metamakefile.o projectgenerator.o unixmake2.o unixmake.o mingw_make.o msbuild_objectmodel.o msvc_nmake.o msvc_objectmodel.o msvc_vcproj.o msvc_vcxproj.o winmakefile.o xmloutput.o qutfcodec.o qendian.o qglobal.o qlogging.o qmalloc.o qnumeric.o qoperatingsystemversion.o qrandom.o qabstractfileengine.o qbuffer.o qdatastream.o qdebug.o qdir.o qdiriterator.o qfile.o qfiledevice.o qfileinfo.o qfilesystemengine.o qfilesystementry.o qfsfileengine.o qfsfileengine_iterator.o qiodevice.o qsettings.o qtemporaryfile.o qtextstream.o qcborstreamwriter.o qcborvalue.o qjsoncbor.o qjsonarray.o qjsondocument.o qjsonobject.o qjsonparser.o qjsonvalue.o qmetatype.o qsystemerror.o qvariant.o quuid.o qarraydata.o qbitarray.o qbytearray.o qbytearraylist.o qbytearraymatcher.o qcalendar.o qgregoriancalendar.o qromancalendar.o qcryptographichash.o qdatetime.o qhash.o qlist.o qlocale.o qlocale_tools.o qmap.o qregexp.o qringbuffer.o qstringbuilder.o qstring.o qstringlist.o qversionnumber.o qvsnprintf.o qxmlstream.o qxmlutils.o qcore_unix.o qfilesystemengine_unix.o qfilesystemiterator_unix.o qfsfileengine_unix.o qlocale_unix.o  qlibraryinfo.o   -Wl,--gc-sections
+       > Cannot read /build/qtbase-8907ded: file to open is a directory
+       > Error processing project file: /build/qtbase-8907ded
+       For full logs, run 'nix log /nix/store/mcmh3vqqnxf8vwl2x5m04f6y1xalp70v-qtbase-5.15.12.drv'.
+error: 1 dependencies of derivation '/nix/store/xy6my7sx5xcgn575kmfa8i33jn21qvyj-qmake-hook.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/lpin31svxbpsfxkbw5siy1fmjmicsqjq-qttools-5.15.12.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/chbvd2hhcnlfhqp9v7ph3pnn1r9swvg3-qttranslations-5.15.12.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/clnzyabhy6ifn9d7aj0k1sjfqlyivpsz-qtbase-5.15.12.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/0smcxq91qfyh2kpcsdbi4m0d1pd8kb3c-qmake-hook.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/xmz8iqj2z53d0axhhl7ai5r2glpjjgnl-qtsvg-5.15.12.drv' failed to build
+error: 3 dependencies of derivation '/nix/store/3wxvz63wc84m9hcakjik9svvirrk51rn-qtdeclarative-5.15.12.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/2yr226wfwbqab3zxf5p5h68y0nq8gcdv-qtquickcontrols-5.15.12.drv' failed to build
+error: 3 dependencies of derivation '/nix/store/509d3lp39wn1qiypmx3f4fkjfwya3aw7-qtwebchannel-5.15.12.drv' failed to build
+error: 5 dependencies of derivation '/nix/store/zing2w92kg2qgcyxp4z8d4ysbgdiwvij-python3.11-PyQt5-5.15.9.drv' failed to build
+error: 3 dependencies of derivation '/nix/store/ph8bd8qq9ibbwrki13ajakgnqgjw3yx2-qtwayland-5.15.12.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/sjgjsnw3w7w88ynqh1cmmvp00aghaxrn-python3-3.11.6-env.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/pdq2cidxw865crqwpvivwcv9aan6dqg3-wrap-qt5-apps-hook.drv' failed to build
+error: 3 dependencies of derivation '/nix/store/1qvap93g8gwa4j3nbzlc159bc3f06zvp-ffado-2.4.7.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/0w12br1hwxlb0ksy284wcvlibrnb9dfb-pipewire-git.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kqpgy5w70rx1jl1yzvibddzqnf34s704-SDL2-2.28.4.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/8kygizwhcifxqg9wgkajyaigs7q3aglm-openal-soft-1.23.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/jb6116r98rgyr5cgam440dc6pf2wsnbw-SDL2_image-2.6.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/16cchx7ailwv74cv4i4x6hkvgwjf0pwc-SDL2_ttf-2.20.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/jy3vv4xjzx8mpsa6n23kqdp83v86n45w-ffmpeg-6.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kf87fi0d783bgw927azvydvlzpipr6p1-smpeg2-unstable-2022-05-26.drv' failed to build
+error: 2 dependencies of derivation '/nix/store/7f8j36a18chn75v5257ckd0y17p8ap52-SDL2_mixer-2.6.3.drv' failed to build
+error: 7 dependencies of derivation '/nix/store/88xf95s9mw2fb7cgi7vj9ycqkip9f39g-steam-run-usr-multi.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qnzqlqb6qdm3rx97jlm3q2hdc3rzwr0s-steam-run-fhs.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/593nf4rpx5qdmnvnm9xz1qdmdgim8r7f-steam-run-bwrap.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qcf2kb9zpaj6qzqxx507xp4lcnzgyfjl-steam-run.drv' failed to build
+```
+### Notify maintainers
 
-This is upstreaming the builder portion of https://github.com/adisbladis/buildNodeModules into nixpkgs (different naming but the code is the same).
-I will archive this repository and consider nixpkgs the new upstream once it's been merged.
+### Metadata
 
-For more explanations and rationale see https://discourse.nixos.org/t/buildnodemodules-the-dumbest-node-to-nix-packaging-tool-yet/35733
-
-Example usage:
-``` nix
-stdenv.mkDerivation {
-  pname = "my-nodejs-app";
-  version = "0.1.0";
-
-  src = ./.;
-
-  nativeBuildInputs = [
-    importNpmLock.hooks.npmConfigHook
-    nodejs
-    nodejs.passthru.python # for node-gyp
-    npmHooks.npmBuildHook
-    npmHooks.npmInstallHook
-  ];
-
-  npmDeps = buildNodeModules.fetchNodeModules {
-    npmRoot = ./.;
-  };
-}
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.4, NixOS, 23.11 (Tapir), 23.11.4315.c68a9fc85c2c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"alien, android-nixpkgs, nixgl, nixos-23.11-small, nixpkgs1809-18.09-small, nixpkgs2003-20.03-small, nixpkgs2009-20.09-small, nixpkgs2105-21.05-small, nixpkgs2111-21.11-small, nixpkgs2205-22.05-small, nixpkgs2211-22.11-small, nixpkgs2305-23.05-small, nixpkgs2311-23.11-small, nixpkgsmaster, nixpkgsunstable, nur"`
+ - channels(sss): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 ---
- .../javascript.section.md                     |  31 ++++
- .../node/build-npm-package/default.nix        |  17 ++-
- .../node/import-npm-lock/default.nix          | 134 ++++++++++++++++++
- .../hooks/canonicalize-symlinks.js            |  52 +++++++
- .../node/import-npm-lock/hooks/default.nix    |  13 ++
- .../import-npm-lock/hooks/npm-config-hook.sh  |  70 +++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 7 files changed, 316 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/build-support/node/import-npm-lock/default.nix
- create mode 100644 pkgs/build-support/node/import-npm-lock/hooks/canonicalize-symlinks.js
- create mode 100644 pkgs/build-support/node/import-npm-lock/hooks/default.nix
- create mode 100644 pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 5d2a6413e104..e70804e4367b 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -233,6 +233,37 @@ sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
- 
- It returns a derivation with all `package-lock.json` dependencies downloaded into `$out/`, usable as an npm cache.
- 
-+#### importNpmLock {#javascript-buildNpmPackage-importNpmLock}
-+
-+`importNpmLock` is a Nix function that requires the following optional arguments:
-+
-+- `npmRoot`: Path to package directory containing the source tree
-+- `package`: Parsed contents of `package.json`
-+- `packageLock`: Parsed contents of `package-lock.json`
-+- `pname`: Package name
-+- `version`: Package version
-+
-+It returns a derivation with a patched `package.json` & `package-lock.json` with all dependencies resolved to Nix store paths.
-+
-+This function is analogous to using `fetchNpmDeps`, but instead of specifying `hash` it uses metadata from `package.json` & `package-lock.json`.
-+
-+Note that `npmHooks.npmConfigHook` cannot be used with `importNpmLock`. You will instead need to use `importNpmLock.npmConfigHook`:
-+
-+```nix
-+{ buildNpmPackage, importNpmLock }:
-+
-+buildNpmPackage {
-+  pname = "hello";
-+  version = "0.1.0";
-+
-+  npmDeps = importNpmLock {
-+    npmRoot = ./.;
-+  };
-+
-+  npmConfigHook = importNpmLock.npmConfigHook;
-+}
-+```
-+
- ### corepack {#javascript-corepack}
- 
- This package puts the corepack wrappers for pnpm and yarn in your PATH, and they will honor the `packageManager` setting in the `package.json`.
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 42c6a9c065b2..1c7bf63e8cd6 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -49,6 +49,12 @@
-   name = "${name}-npm-deps";
-   hash = npmDepsHash;
- }
-+  # Custom npmConfigHook
-+, npmConfigHook ? null
-+  # Custom npmBuildHook
-+, npmBuildHook ? null
-+  # Custom npmInstallHook
-+, npmInstallHook ? null
- , ...
- } @ args:
- 
-@@ -57,14 +63,19 @@ let
-   npmHooks = buildPackages.npmHooks.override {
-     inherit nodejs;
-   };
--
--  inherit (npmHooks) npmConfigHook npmBuildHook npmInstallHook;
- in
- stdenv.mkDerivation (args // {
-   inherit npmDeps npmBuildScript;
- 
-   nativeBuildInputs = nativeBuildInputs
--    ++ [ nodejs npmConfigHook npmBuildHook npmInstallHook nodejs.python ]
-+    ++ [
-+      nodejs
-+      # Prefer passed hooks
-+      (if npmConfigHook != null then npmConfigHook else npmHooks.npmConfigHook)
-+      (if npmBuildHook != null then npmBuildHook else npmHooks.npmBuildHook)
-+      (if npmInstallHook != null then npmInstallHook else npmHooks.npmInstallHook)
-+      nodejs.python
-+    ]
-     ++ lib.optionals stdenv.isDarwin [ darwin.cctools ];
-   buildInputs = buildInputs ++ [ nodejs ];
- 
-diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
-new file mode 100644
-index 000000000000..d530b8ee30ff
---- /dev/null
-+++ b/pkgs/build-support/node/import-npm-lock/default.nix
-@@ -0,0 +1,134 @@
-+{ lib
-+, fetchurl
-+, stdenv
-+, callPackages
-+, runCommand
-+}:
-+
-+let
-+  inherit (builtins) match elemAt toJSON removeAttrs;
-+  inherit (lib) importJSON mapAttrs;
-+
-+  matchGitHubReference = match "github(.com)?:.+";
-+  getName = package: package.name or "unknown";
-+  getVersion = package: package.version or "0.0.0";
-+
-+  # Fetch a module from package-lock.json -> packages
-+  fetchModule =
-+    { module
-+    , npmRoot ? null
-+    }: (
-+      if module ? "resolved" then
-+        (
-+          let
-+            # Parse scheme from URL
-+            mUrl = match "(.+)://(.+)" module.resolved;
-+            scheme = elemAt mUrl 0;
-+          in
-+          (
-+            if mUrl == null then
-+              (
-+                assert npmRoot != null; {
-+                  outPath = npmRoot + "/${module.resolved}";
-+                }
-+              )
-+            else if (scheme == "http" || scheme == "https") then
-+              (
-+                fetchurl {
-+                  url = module.resolved;
-+                  hash = module.integrity;
-+                }
-+              )
-+            else if lib.hasPrefix "git" module.resolved then
-+              (
-+                builtins.fetchGit {
-+                  url = module.resolved;
-+                }
-+              )
-+            else throw "Unsupported URL scheme: ${scheme}"
-+          )
-+        )
-+      else null
-+    );
-+
-+  # Manage node_modules outside of the store with hooks
-+  hooks = callPackages ./hooks { };
-+
-+in
-+{
-+  importNpmLock =
-+    { npmRoot ? null
-+    , package ? importJSON (npmRoot + "/package.json")
-+    , packageLock ? importJSON (npmRoot + "/package-lock.json")
-+    , pname ? getName package
-+    , version ? getVersion package
-+    }:
-+    let
-+      mapLockDependencies =
-+        mapAttrs
-+          (name: version: (
-+            # Substitute the constraint with the version of the dependency from the top-level of package-lock.
-+            if (
-+              # if the version is `latest`
-+              version == "latest"
-+              ||
-+              # Or if it's a github reference
-+              matchGitHubReference version != null
-+            ) then packageLock'.packages.${"node_modules/${name}"}.version
-+            # But not a regular version constraint
-+            else version
-+          ));
-+
-+      packageLock' = packageLock // {
-+        packages =
-+          mapAttrs
-+            (_: module:
-+              let
-+                src = fetchModule {
-+                  inherit module npmRoot;
-+                };
-+              in
-+              (removeAttrs module [
-+                "link"
-+                "funding"
-+              ]) // lib.optionalAttrs (src != null) {
-+                resolved = "file:${src}";
-+              } // lib.optionalAttrs (module ? dependencies) {
-+                dependencies = mapLockDependencies module.dependencies;
-+              } // lib.optionalAttrs (module ? optionalDependencies) {
-+                optionalDependencies = mapLockDependencies module.optionalDependencies;
-+              })
-+            packageLock.packages;
-+      };
-+
-+      mapPackageDependencies = mapAttrs (name: _: packageLock'.packages.${"node_modules/${name}"}.resolved);
-+
-+      # Substitute dependency references in package.json with Nix store paths
-+      packageJSON' = package // lib.optionalAttrs (package ? dependencies) {
-+        dependencies = mapPackageDependencies package.dependencies;
-+      } // lib.optionalAttrs (package ? devDependencies) {
-+        devDependencies = mapPackageDependencies package.devDependencies;
-+      };
-+
-+      pname = package.name or "unknown";
-+
-+    in
-+    runCommand "${pname}-${version}-sources"
-+      {
-+        inherit pname version;
-+
-+        passAsFile = [ "package" "packageLock" ];
-+
-+        package = toJSON packageJSON';
-+        packageLock = toJSON packageLock';
-+      } ''
-+      mkdir $out
-+      cp "$packagePath" $out/package.json
-+      cp "$packageLockPath" $out/package-lock.json
-+    '';
-+
-+  inherit hooks;
-+  inherit (hooks) npmConfigHook;
-+
-+  __functor = self: self.importNpmLock;
-+}
-diff --git a/pkgs/build-support/node/import-npm-lock/hooks/canonicalize-symlinks.js b/pkgs/build-support/node/import-npm-lock/hooks/canonicalize-symlinks.js
-new file mode 100644
-index 000000000000..81cd2593c5b2
---- /dev/null
-+++ b/pkgs/build-support/node/import-npm-lock/hooks/canonicalize-symlinks.js
-@@ -0,0 +1,52 @@
-+#!/usr/bin/env node
-+const fs = require("fs");
-+const path = require("path");
-+
-+// When installing files rewritten to the Nix store with npm
-+// npm writes the symlinks relative to the build directory.
-+//
-+// This makes relocating node_modules tricky when refering to the store.
-+// This script walks node_modules and canonicalizes symlinks.
-+
-+async function canonicalize(storePrefix, root) {
-+  console.log(storePrefix, root)
-+  const entries = await fs.promises.readdir(root);
-+  const paths = entries.map((entry) => path.join(root, entry));
-+
-+  const stats = await Promise.all(
-+    paths.map(async (path) => {
-+      return {
-+        path: path,
-+        stat: await fs.promises.lstat(path),
-+      };
-+    })
-+  );
-+
-+  const symlinks = stats.filter((stat) => stat.stat.isSymbolicLink());
-+  const dirs = stats.filter((stat) => stat.stat.isDirectory());
-+
-+  // Canonicalize symlinks to their real path
-+  await Promise.all(
-+    symlinks.map(async (stat) => {
-+      const target = await fs.promises.realpath(stat.path);
-+      if (target.startsWith(storePrefix)) {
-+        await fs.promises.unlink(stat.path);
-+        await fs.promises.symlink(target, stat.path);
-+      }
-+    })
-+  );
-+
-+  // Recurse into directories
-+  await Promise.all(dirs.map((dir) => canonicalize(storePrefix, dir.path)));
-+}
-+
-+async function main() {
-+  const args = process.argv.slice(2);
-+  const storePrefix = args[0];
-+
-+  if (fs.existsSync("node_modules")) {
-+    await canonicalize(storePrefix, "node_modules");
-+  }
-+}
-+
-+main();
-diff --git a/pkgs/build-support/node/import-npm-lock/hooks/default.nix b/pkgs/build-support/node/import-npm-lock/hooks/default.nix
-new file mode 100644
-index 000000000000..5990371def91
---- /dev/null
-+++ b/pkgs/build-support/node/import-npm-lock/hooks/default.nix
-@@ -0,0 +1,13 @@
-+{ callPackage, lib, makeSetupHook, srcOnly, nodejs }:
-+{
-+  npmConfigHook = makeSetupHook
-+    {
-+      name = "npm-config-hook";
-+      substitutions = {
-+        nodeSrc = srcOnly nodejs;
-+        nodeGyp = "${nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js";
-+        canonicalizeSymlinksScript = ./canonicalize-symlinks.js;
-+        storePrefix = builtins.storeDir;
-+      };
-+    } ./npm-config-hook.sh;
-+}
-diff --git a/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh b/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh
-new file mode 100644
-index 000000000000..35c3a2061d4b
---- /dev/null
-+++ b/pkgs/build-support/node/import-npm-lock/hooks/npm-config-hook.sh
-@@ -0,0 +1,70 @@
-+# shellcheck shell=bash
-+
-+npmConfigHook() {
-+    echo "Executing npmConfigHook"
-+
-+    if [ -n "${npmRoot-}" ]; then
-+      pushd "$npmRoot"
-+    fi
-+
-+    if [ -z "${npmDeps-}" ]; then
-+        echo "Error: 'npmDeps' should be set when using npmConfigHook."
-+        exit 1
-+    fi
-+
-+    echo "Configuring npm"
-+
-+    export HOME="$TMPDIR"
-+    export npm_config_nodedir="@nodeSrc@"
-+    export npm_config_node_gyp="@nodeGyp@"
-+    npm config set offline true
-+    npm config set progress false
-+    npm config set fund false
-+
-+    echo "Installing patched package.json/package-lock.json"
-+
-+    # Save original package.json/package-lock.json for closure size reductions.
-+    # The patched one contains store paths we don't want at runtime.
-+    mv package.json .package.json.orig
-+    if test -f package-lock.json; then # Not all packages have package-lock.json.
-+        mv package-lock.json .package-lock.json.orig
-+    fi
-+    cp --no-preserve=mode "${npmDeps}/package.json" package.json
-+    cp --no-preserve=mode "${npmDeps}/package-lock.json" package-lock.json
-+
-+    echo "Installing dependencies"
-+
-+    if ! npm install --ignore-scripts $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
-+        echo
-+        echo "ERROR: npm failed to install dependencies"
-+        echo
-+        echo "Here are a few things you can try, depending on the error:"
-+        echo '1. Set `npmFlags = [ "--legacy-peer-deps" ]`'
-+        echo
-+
-+        exit 1
-+    fi
-+
-+    patchShebangs node_modules
-+
-+    npm rebuild $npmRebuildFlags "${npmRebuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
-+
-+    patchShebangs node_modules
-+
-+    # Canonicalize symlinks from relative paths to the Nix store.
-+    node @canonicalizeSymlinksScript@ @storePrefix@
-+
-+    # Revert to pre-patched package.json/package-lock.json for closure size reductions
-+    mv .package.json.orig package.json
-+    if test -f ".package-lock.json.orig"; then
-+        mv .package-lock.json.orig package-lock.json
-+    fi
-+
-+    if [ -n "${npmRoot-}" ]; then
-+      popd
-+    fi
-+
-+    echo "Finished npmConfigHook"
-+}
-+
-+postConfigureHooks+=(npmConfigHook)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10d038e90c1f..d61941c62a78 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10273,6 +10273,8 @@ with pkgs;
-   inherit (callPackages ../build-support/node/fetch-npm-deps { })
-     fetchNpmDeps prefetch-npm-deps;
- 
-+  importNpmLock = callPackages ../build-support/node/import-npm-lock { };
-+
-   nodePackages_latest = dontRecurseIntoAttrs nodejs_latest.pkgs // { __attrsFailEvaluation = true; };
- 
-   nodePackages = dontRecurseIntoAttrs nodejs.pkgs // { __attrsFailEvaluation = true; };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289232

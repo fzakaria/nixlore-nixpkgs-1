@@ -1,27 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Fri, 16 Feb 2024 13:30:17 +0000
-Message-ID: <284874.rc1492457380@nixpkgs.nixlore.dev>
-In-Reply-To: <284874.rc1491040467@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev> <284874.rc1491040467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pa-notify: init at 1.5.0
+Date: Fri, 16 Feb 2024 15:15:14 +0000
+Message-ID: <284867.rc1492622360@nixpkgs.nixlore.dev>
+In-Reply-To: <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
+References: <284867@nixpkgs.nixlore.dev> <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#discussion_r1492457380
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#discussion_r1492622360
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -34,16 +49,35 @@ let
+> diff --git a/pkgs/by-name/pa/pa-notify/package.nix b/pkgs/by-name/pa/pa-notify/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
+> +  };
 > +
-> +  buildPrefix = "Build/*/*";
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
 > +
->  in
->  
-> +assert systemManagementModeRequired -> stdenv.hostPlatform.isx86;
-> +assert msVarsTemplate -> fdSize4MB;
-> +# TODO: Support other platforms.
+> +  buildInputs = [
+> +    cmake
 
-Added aarch64 support. I’ve tested that OVMFFull builds, but not tried to use it.
+cmake and extra-cmake-modules goes to nativeBuildInputs

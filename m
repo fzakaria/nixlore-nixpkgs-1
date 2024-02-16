@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.igraph: 0.11.3 -> 0.11.4
-Date: Fri, 16 Feb 2024 22:51:40 +0000
-Message-ID: <288813.closed.1708123900@nixpkgs.nixlore.dev>
-In-Reply-To: <288813@nixpkgs.nixlore.dev>
-References: <288813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chia-desktop-bin: init at 2.1.4
+Date: Fri, 16 Feb 2024 23:01:35 +0000
+Message-ID: <288653.c1949458302@nixpkgs.nixlore.dev>
+In-Reply-To: <288653@nixpkgs.nixlore.dev>
+References: <288653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288813
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288653#issuecomment-1949458302
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The package name should not have the -bin suffix and meta.sourceProvonenance set accordingly.

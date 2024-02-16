@@ -1,26 +1,19 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ptouch-driver: init at 1.7.0
-Date: Fri, 16 Feb 2024 16:05:19 +0000
-Message-ID: <289111.rc1492687675@nixpkgs.nixlore.dev>
-In-Reply-To: <289111.patch.c7639264630e@nixpkgs.nixlore.dev>
-References: <289111@nixpkgs.nixlore.dev> <289111.patch.c7639264630e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfs: 3.0.4 -> 3.1.1
+Date: Fri, 16 Feb 2024 16:06:05 +0000
+Message-ID: <289288.c1948748345@nixpkgs.nixlore.dev>
+In-Reply-To: <289288@nixpkgs.nixlore.dev>
+References: <289288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289111#discussion_r1492687675
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289288#issuecomment-1948748345
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pt/ptouch-driver/package.nix b/pkgs/by-name/pt/ptouch-driver/package.nix
-> @@ -0,0 +1,91 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, cups
-> +, cups-filters
-> +, foomatic-db
+Result of `nixpkgs-review pr 289288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
-Can be dropped, as it is (now) unused.
+  1 package built:
+
+- bfs

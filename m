@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: init at 23.12.5
-Date: Fri, 16 Feb 2024 12:44:56 +0000
-Message-ID: <289271.c1948325531@nixpkgs.nixlore.dev>
-In-Reply-To: <289271@nixpkgs.nixlore.dev>
-References: <289271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.58.2 -> 1.60.0
+Date: Fri, 16 Feb 2024 12:45:23 +0000
+Message-ID: <289228.merged.1708087523@nixpkgs.nixlore.dev>
+In-Reply-To: <289228@nixpkgs.nixlore.dev>
+References: <289228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289271#issuecomment-1948325531
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289228
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3457
+Merged into master as 87cb7a43148cd6f626be59cbc85e3724effa09ab.

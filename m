@@ -1,49 +1,50 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firecracker: 1.5.0 -> 1.6.0
-Date: Fri, 16 Feb 2024 08:24:30 +0000
-Message-ID: <289234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firecracker: 1.5.0 -> 1.6.0
+Date: Fri, 16 Feb 2024 08:24:31 +0000
+Message-ID: <289234.patch.cc681d5dc641@nixpkgs.nixlore.dev>
+In-Reply-To: <289234@nixpkgs.nixlore.dev>
+References: <289234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289234/commits/cc681d5dc64185fab562c0d5e9c545f895c25996
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Firecracker to 1.6.0 (latest)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `c"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/firecracker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289234
-base-commit: dc512be6c1d75fce63c666ea688c5bd89566c16a
+diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
+index ee95b55a0b90..d9bab2169623 100644
+--- a/pkgs/applications/virtualization/firecracker/default.nix
++++ b/pkgs/applications/virtualization/firecracker/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, lib, stdenv }:
+ 
+ let
+-  version = "1.5.0";
++  version = "1.6.0";
+   # nixpkgs-update: no auto update
+ 
+   suffix = {
+@@ -23,8 +23,8 @@ stdenv.mkDerivation {
+ 
+   sourceRoot = ".";
+   src = dlbin {
+-    x86_64-linux = "sha256-TzNPWcLDKOv12eJ9PHckdJ7tfdlozPoXj2fbdOzHfAk=";
+-    aarch64-linux = "sha256-cHNMfcoHCBw+BnWx9USny8jyvH97gXCCJW1aKvPXgCs=";
++    x86_64-linux = "sha256-FflAYvWTcigIchVrAaUgg6IRleEtis6eh6fCqrZ5lb8=";
++    aarch64-linux = "sha256-4O0kPMl7RbMjszUNql0OQrl/4or/e8ZCHPngqq0CNxk=";
+   };
+ 
+   dontConfigure = true;
+@@ -54,6 +54,6 @@ stdenv.mkDerivation {
+     mainProgram = "firecracker";
+     license = licenses.asl20;
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
+-    maintainers = with maintainers; [ thoughtpolice endocrimes ];
++    maintainers = with maintainers; [ thoughtpolice endocrimes qjoly ];
+   };
+ }

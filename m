@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.earthly.earthfile-syntax-highlighting: init at 0.0.16
-Date: Fri, 16 Feb 2024 12:26:30 +0000
-Message-ID: <289148.c1948298299@nixpkgs.nixlore.dev>
-In-Reply-To: <289148@nixpkgs.nixlore.dev>
-References: <289148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mariadb: 1.1.4 -> 1.1.10
+Date: Fri, 16 Feb 2024 12:26:56 +0000
+Message-ID: <289256.c1948299198@nixpkgs.nixlore.dev>
+In-Reply-To: <289256@nixpkgs.nixlore.dev>
+References: <289256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289148#issuecomment-1948298299
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289256#issuecomment-1948299198
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3456
+@VergeDX doesn't use this package anymore and won't maintain it. So I'm removing her from maintainers.

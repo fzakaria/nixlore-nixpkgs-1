@@ -1,44 +1,33 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] goconvey: 1.8.0 -> 1.8.1
-Date: Fri, 16 Feb 2024 12:50:10 +0000
-Message-ID: <289274.patch.64d55e8f4e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] librecad: unpin boost175
+Date: Fri, 16 Feb 2024 12:50:11 +0000
+Message-ID: <289274.patch.18c7c818033a@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/64d55e8f4e60bdfe0db166ec3e0787013f503bda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/18c7c818033a4c77fd6cdcf67f18913ba603337e
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/goconvey/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/goconvey/default.nix b/pkgs/development/tools/goconvey/default.nix
-index 82bd7354ef45..c7477d48e55a 100644
---- a/pkgs/development/tools/goconvey/default.nix
-+++ b/pkgs/development/tools/goconvey/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 124c5987c508..327e27d40090 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33131,9 +33131,7 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "goconvey";
--  version = "1.8.0";
-+  version = "1.8.1";
+   libowlevelzs = callPackage ../development/libraries/libowlevelzs { };
  
-   excludedPackages = "web/server/watch/integration_testing";
+-  librecad = libsForQt5.callPackage ../applications/misc/librecad {
+-    boost = boost175;
+-  };
++  librecad = libsForQt5.callPackage ../applications/misc/librecad { };
  
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "smartystreets";
-     repo = "goconvey";
-     rev = "v${version}";
--    sha256 = "sha256-JgforTGu5aiQHltZrAfy16Bsu4UJ2pj6cCiof6sxz7s=";
-+    hash = "sha256-6SrlPsOqRxNNwEYx2t1v+rEHnQ58GvJtjo87SZo/Omk=";
-   };
- 
--  vendorHash = "sha256-CCtWsljI14VOGjPid6ouzvieDbylh9ljoUcAoR9r4b4=";
-+  vendorHash = "sha256-020bxa0LErrvRKe3HirCWZDaBQFfKsWgl4mxfLtl1lg=";
- 
-   ldflags = [ "-s" "-w" ];
+   libreoffice-bin = callPackage ../applications/office/libreoffice/darwin { };
  

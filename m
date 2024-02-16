@@ -1,53 +1,74 @@
-From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
+From: "Indy Ray" <arelius@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] rocmPackages: manually update a few packages
-Date: Fri, 16 Feb 2024 02:06:03 +0000
-Message-ID: <289187.patch.5bb3c36e49f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] rocmPackages: Updating source hash for migraphx, rccl, rdc, and rocalution.
+Date: Fri, 16 Feb 2024 02:06:04 +0000
+Message-ID: <289187.patch.b7549641f8c0@nixpkgs.nixlore.dev>
 In-Reply-To: <289187@nixpkgs.nixlore.dev>
 References: <289187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187/commits/5bb3c36e49f01c6f03a05942183e1dfea85e1149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187/commits/b7549641f8c0ec54b651384f8438454bafab66fe
 X-GitHub-Login: ScatteredRay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update sources for llvm, clang-ocl, MIOpen and hsa-amd-aqlprofile-bin.
+The update script seems to have updated these packages poorly, manually fixing the hashes.
 ---
- .../rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix    | 9 +++++++--
- pkgs/development/rocm-modules/6/miopen/default.nix       | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/6/migraphx/default.nix   | 2 +-
+ pkgs/development/rocm-modules/6/rccl/default.nix       | 2 +-
+ pkgs/development/rocm-modules/6/rdc/default.nix        | 2 +-
+ pkgs/development/rocm-modules/6/rocalution/default.nix | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix b/pkgs/development/rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix
-index e17378527d9f..b88485b5fa37 100644
---- a/pkgs/development/rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix
-+++ b/pkgs/development/rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix
-@@ -9,8 +9,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "hsa-amd-aqlprofile-bin";
-   version = "6.0.2";
- 
--  src = fetchurl {
--    url = "https://repo.radeon.com/rocm/apt/6.0.2/pool/main/h/hsa-amd-aqlprofile/hsa-amd-aqlprofile_1.0.0.60002.60002-115~22.04_amd64.deb";
-+  src = let
-+    version = finalAttrs.version;
-+    dotless = builtins.replaceStrings ["."] ["0"] version;
-+    incremental = "115";
-+    osRelease = "22.04";
-+  in fetchurl {
-+    url = "https://repo.radeon.com/rocm/apt/${version}/pool/main/h/hsa-amd-aqlprofile/hsa-amd-aqlprofile_1.0.0.${dotless}.${dotless}-${incremental}~${osRelease}_amd64.deb";
-     hash = "sha256-0XeKUKaof5pSMS/UgLwumBDBYgyH/pCex9jViUKENXY=";
+diff --git a/pkgs/development/rocm-modules/6/migraphx/default.nix b/pkgs/development/rocm-modules/6/migraphx/default.nix
+index 43f81841dfc5..cf9f71f839b3 100644
+--- a/pkgs/development/rocm-modules/6/migraphx/default.nix
++++ b/pkgs/development/rocm-modules/6/migraphx/default.nix
+@@ -62,7 +62,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "AMDMIGraphX";
+     rev = "rocm-${finalAttrs.version}";
+-    hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
++    hash = "sha256-VDYUSpWYAdJ63SKVCO26DVAC3RtZM7otqN0sYUA6DBQ=";
    };
  
-diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
-index fa65e69f0b1f..ca52ec397542 100644
---- a/pkgs/development/rocm-modules/6/miopen/default.nix
-+++ b/pkgs/development/rocm-modules/6/miopen/default.nix
-@@ -41,7 +41,7 @@ let
+   nativeBuildInputs = [
+diff --git a/pkgs/development/rocm-modules/6/rccl/default.nix b/pkgs/development/rocm-modules/6/rccl/default.nix
+index 659ecbcc47cb..cdbbd70440c2 100644
+--- a/pkgs/development/rocm-modules/6/rccl/default.nix
++++ b/pkgs/development/rocm-modules/6/rccl/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "ROCm";
-     repo = "MIOpen";
-     rev = "rocm-${version}";
+     repo = "rccl";
+     rev = "rocm-${finalAttrs.version}";
 -    hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
-+    hash = "sha256-mbOdlSb0ESKi9hMkq3amv70Xkp/YKnZYre24d/y5TD0=";
-     fetchLFS = true;
-     leaveDotGit = true;
++    hash = "sha256-Oyml47yGEB7fALxBcDjqFngS38cnI39sDj94/JV7wE0=";
+   };
  
+   nativeBuildInputs = [
+diff --git a/pkgs/development/rocm-modules/6/rdc/default.nix b/pkgs/development/rocm-modules/6/rdc/default.nix
+index 10b096dc2e21..6591e55a0cc7 100644
+--- a/pkgs/development/rocm-modules/6/rdc/default.nix
++++ b/pkgs/development/rocm-modules/6/rdc/default.nix
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "rdc";
+     rev = "rocm-${finalAttrs.version}";
+-    hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
++    hash = "sha256-QugcajxILmDeQiWG5uAUO41Wut45irg2Ynufgn1bmps=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/rocm-modules/6/rocalution/default.nix b/pkgs/development/rocm-modules/6/rocalution/default.nix
+index 6dc9a9ffdeb8..056cbb9b358c 100644
+--- a/pkgs/development/rocm-modules/6/rocalution/default.nix
++++ b/pkgs/development/rocm-modules/6/rocalution/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "rocALUTION";
+     rev = "rocm-${finalAttrs.version}";
+-    hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
++    hash = "sha256-mrN+CI2mqaMi8oKxui7HAIE2qSn50aNaFipkWwYMtbc=";
+   };
+ 
+   nativeBuildInputs = [

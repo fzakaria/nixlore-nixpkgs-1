@@ -1,371 +1,62 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox{,-beta,-devedition,-esr-128}-unwrapped: split into sperated files
-Date: Fri, 16 Feb 2024 23:16:22 +0000
-Message-ID: <289404.patch.ea8448c90a43@nixpkgs.nixlore.dev>
-In-Reply-To: <289404@nixpkgs.nixlore.dev>
-References: <289404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsi686Linux.samba: don't configure `waf` in parallel on 32-bit systems
+Date: Fri, 16 Feb 2024 23:17:44 +0000
+Message-ID: <289405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289404/commits/ea8448c90a43cef53e246ad18e4224c58116f19b
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289405
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-makes update script work on devedition and beta
----
- .../networking/browsers/firefox/packages.nix  | 125 ------------------
- .../firefox/packages/firefox-beta.nix         |  40 ++++++
- .../firefox/packages/firefox-devedition.nix   |  43 ++++++
- .../firefox/packages/firefox-esr-128.nix      |  40 ++++++
- .../browsers/firefox/packages/firefox.nix     |  41 ++++++
- pkgs/top-level/all-packages.nix               |  12 +-
- 6 files changed, 169 insertions(+), 132 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/firefox/packages.nix
- create mode 100644 pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
- create mode 100644 pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
- create mode 100644 pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
- create mode 100644 pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-deleted file mode 100644
-index 8385e3b2f52f..000000000000
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ /dev/null
-@@ -1,125 +0,0 @@
--{ stdenv, lib, callPackage, fetchurl, fetchpatch, nixosTests, buildMozillaMach
--, python311
--}:
--
--{
--  firefox = buildMozillaMach rec {
--    pname = "firefox";
--    version = "132.0.2";
--    src = fetchurl {
--      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "9ea95d9fb1a941ac5a5b50da67e224f3ccf8c401f26cb61bb74ad7f4e1e8706d469c4b6325714f2cb9cdf50c32710377d6bca18dd65b55db2c39ef2b27a57fae";
--    };
--
--    extraPatches = [
--    ];
--
--    meta = {
--      changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
--      description = "Web browser built from Firefox source tree";
--      homepage = "http://www.mozilla.com/en-US/firefox/";
--      maintainers = with lib.maintainers; [ lovesegfault hexa ];
--      platforms = lib.platforms.unix;
--      badPlatforms = lib.platforms.darwin;
--      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
--                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
--      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
--      license = lib.licenses.mpl20;
--      mainProgram = "firefox";
--    };
--    tests = { inherit (nixosTests) firefox; };
--    updateScript = callPackage ./update.nix {
--      attrPath = "firefox-unwrapped";
--    };
--  };
--
--  firefox-beta = buildMozillaMach rec {
--    pname = "firefox-beta";
--    version = "133.0b1";
--    applicationName = "Mozilla Firefox Beta";
--    src = fetchurl {
--      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "c4a85a72b2891c5b6c6e200cd7ef13abe0f5ad090f8ef1d8243a489791f3542b2cd390c141118c4745c4ca677d1e9bf1e564e4a45e066d27ed53e6bd92844727";
--    };
--
--    meta = {
--      changelog = "https://www.mozilla.org/en-US/firefox/${lib.versions.majorMinor version}beta/releasenotes/";
--      description = "Web browser built from Firefox Beta Release source tree";
--      homepage = "http://www.mozilla.com/en-US/firefox/";
--      maintainers = with lib.maintainers; [ jopejoe1 ];
--      platforms = lib.platforms.unix;
--      badPlatforms = lib.platforms.darwin;
--      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
--                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
--      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
--      license = lib.licenses.mpl20;
--      mainProgram = "firefox";
--    };
--    tests = { inherit (nixosTests) firefox-beta; };
--    updateScript = callPackage ./update.nix {
--      attrPath = "firefox-beta-unwrapped";
--      versionSuffix = "b[0-9]*";
--    };
--  };
--
--  firefox-devedition = buildMozillaMach rec {
--    pname = "firefox-devedition";
--    version = "133.0b1";
--    applicationName = "Mozilla Firefox Developer Edition";
--    requireSigning = false;
--    branding = "browser/branding/aurora";
--    src = fetchurl {
--      url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "dced4aba71b07b68ee31c283945e7d62a7032f08f5cf71aa261fc7ba32f58277acbe9fdbdd28777d7f4b824e411815b069cab0ce791438088c9ad19c3d2de62e";
--    };
--
--    meta = {
--      changelog = "https://www.mozilla.org/en-US/firefox/${lib.versions.majorMinor version}beta/releasenotes/";
--      description = "Web browser built from Firefox Developer Edition source tree";
--      homepage = "http://www.mozilla.com/en-US/firefox/";
--      maintainers = with lib.maintainers; [ jopejoe1 ];
--      platforms = lib.platforms.unix;
--      badPlatforms = lib.platforms.darwin;
--      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
--                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
--      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
--      license = lib.licenses.mpl20;
--      mainProgram = "firefox";
--    };
--    tests = { inherit (nixosTests) firefox-devedition; };
--    updateScript = callPackage ./update.nix {
--      attrPath = "firefox-devedition-unwrapped";
--      versionSuffix = "b[0-9]*";
--      baseUrl = "https://archive.mozilla.org/pub/devedition/releases/";
--    };
--  };
--
--  firefox-esr-128 = buildMozillaMach rec {
--    pname = "firefox";
--    version = "128.4.0esr";
--    src = fetchurl {
--      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "e720b1f993926d73f5a5727648f753176ac2fd093fb0b71393946bbc5919ce5fc7b88b82960bd1aa427b5663c7f659828dc6702485fc0c1e7a6961571c67faa3";
--    };
--
--    meta = {
--      changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
--      description = "Web browser built from Firefox source tree";
--      homepage = "http://www.mozilla.com/en-US/firefox/";
--      maintainers = with lib.maintainers; [ hexa ];
--      platforms = lib.platforms.unix;
--      badPlatforms = lib.platforms.darwin;
--      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
--                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
--      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
--      license = lib.licenses.mpl20;
--      mainProgram = "firefox";
--    };
--    tests = { inherit (nixosTests) firefox-esr-128; };
--    updateScript = callPackage ./update.nix {
--      attrPath = "firefox-esr-128-unwrapped";
--      versionPrefix = "128";
--      versionSuffix = "esr";
--    };
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-new file mode 100644
-index 000000000000..a2226073fe21
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  callPackage,
-+  fetchurl,
-+  nixosTests,
-+  buildMozillaMach,
-+}:
-+
-+buildMozillaMach rec {
-+  pname = "firefox-beta";
-+  version = "133.0b1";
-+  applicationName = "Mozilla Firefox Beta";
-+  src = fetchurl {
-+    url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-+    sha512 = "c4a85a72b2891c5b6c6e200cd7ef13abe0f5ad090f8ef1d8243a489791f3542b2cd390c141118c4745c4ca677d1e9bf1e564e4a45e066d27ed53e6bd92844727";
-+  };
-+
-+  meta = {
-+    changelog = "https://www.mozilla.org/en-US/firefox/${lib.versions.majorMinor version}beta/releasenotes/";
-+    description = "Web browser built from Firefox Beta Release source tree";
-+    homepage = "http://www.mozilla.com/en-US/firefox/";
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+    broken = stdenv.buildPlatform.is32bit;
-+    # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+    # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+    maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-+    license = lib.licenses.mpl20;
-+    mainProgram = "firefox";
-+  };
-+  tests = {
-+    inherit (nixosTests) firefox-beta;
-+  };
-+  updateScript = callPackage ./update.nix {
-+    attrPath = "firefox-beta-unwrapped";
-+    versionSuffix = "b[0-9]*";
-+  };
-+}
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-new file mode 100644
-index 000000000000..0497854f56b4
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -0,0 +1,43 @@
-+{
-+  stdenv,
-+  lib,
-+  callPackage,
-+  fetchurl,
-+  nixosTests,
-+  buildMozillaMach,
-+}:
-+
-+buildMozillaMach rec {
-+  pname = "firefox-devedition";
-+  version = "133.0b1";
-+  applicationName = "Mozilla Firefox Developer Edition";
-+  requireSigning = false;
-+  branding = "browser/branding/aurora";
-+  src = fetchurl {
-+    url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
-+    sha512 = "dced4aba71b07b68ee31c283945e7d62a7032f08f5cf71aa261fc7ba32f58277acbe9fdbdd28777d7f4b824e411815b069cab0ce791438088c9ad19c3d2de62e";
-+  };
-+
-+  meta = {
-+    changelog = "https://www.mozilla.org/en-US/firefox/${lib.versions.majorMinor version}beta/releasenotes/";
-+    description = "Web browser built from Firefox Developer Edition source tree";
-+    homepage = "http://www.mozilla.com/en-US/firefox/";
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+    broken = stdenv.buildPlatform.is32bit;
-+    # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+    # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+    maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-+    license = lib.licenses.mpl20;
-+    mainProgram = "firefox";
-+  };
-+  tests = {
-+    inherit (nixosTests) firefox-devedition;
-+  };
-+  updateScript = callPackage ./update.nix {
-+    attrPath = "firefox-devedition-unwrapped";
-+    versionSuffix = "b[0-9]*";
-+    baseUrl = "https://archive.mozilla.org/pub/devedition/releases/";
-+  };
-+}
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-new file mode 100644
-index 000000000000..3fa5c6afc375
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  callPackage,
-+  fetchurl,
-+  nixosTests,
-+  buildMozillaMach,
-+}:
-+
-+buildMozillaMach rec {
-+  pname = "firefox";
-+  version = "128.4.0esr";
-+  src = fetchurl {
-+    url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-+    sha512 = "e720b1f993926d73f5a5727648f753176ac2fd093fb0b71393946bbc5919ce5fc7b88b82960bd1aa427b5663c7f659828dc6702485fc0c1e7a6961571c67faa3";
-+  };
-+
-+  meta = {
-+    changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
-+    description = "Web browser built from Firefox source tree";
-+    homepage = "http://www.mozilla.com/en-US/firefox/";
-+    maintainers = with lib.maintainers; [ hexa ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+    broken = stdenv.buildPlatform.is32bit;
-+    # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+    # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+    maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-+    license = lib.licenses.mpl20;
-+    mainProgram = "firefox";
-+  };
-+  tests = {
-+    inherit (nixosTests) firefox-esr-128;
-+  };
-+  updateScript = callPackage ./update.nix {
-+    attrPath = "firefox-esr-128-unwrapped";
-+    versionPrefix = "128";
-+    versionSuffix = "esr";
-+  };
-+}
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-new file mode 100644
-index 000000000000..41da0ebdfce1
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-@@ -0,0 +1,41 @@
-+{
-+  stdenv,
-+  lib,
-+  callPackage,
-+  fetchurl,
-+  nixosTests,
-+  buildMozillaMach,
-+}:
-+
-+buildMozillaMach rec {
-+  pname = "firefox";
-+  version = "132.0.2";
-+  src = fetchurl {
-+    url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-+    sha512 = "9ea95d9fb1a941ac5a5b50da67e224f3ccf8c401f26cb61bb74ad7f4e1e8706d469c4b6325714f2cb9cdf50c32710377d6bca18dd65b55db2c39ef2b27a57fae";
-+  };
-+
-+  meta = {
-+    changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
-+    description = "Web browser built from Firefox source tree";
-+    homepage = "http://www.mozilla.com/en-US/firefox/";
-+    maintainers = with lib.maintainers; [
-+      lovesegfault
-+      hexa
-+    ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+    broken = stdenv.buildPlatform.is32bit;
-+    # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+    # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+    maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-+    license = lib.licenses.mpl20;
-+    mainProgram = "firefox";
-+  };
-+  tests = {
-+    inherit (nixosTests) firefox;
-+  };
-+  updateScript = callPackage ./update.nix {
-+    attrPath = "firefox-unwrapped";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 930d24a9eb82..9a7bd7139eb3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14136,13 +14136,11 @@ with pkgs;
- 
-   buildMozillaMach = opts: callPackage (import ../applications/networking/browsers/firefox/common.nix opts) { };
- 
--  firefoxPackages = recurseIntoAttrs (callPackage ../applications/networking/browsers/firefox/packages.nix {});
--
--  firefox-unwrapped = firefoxPackages.firefox;
--  firefox-beta-unwrapped = firefoxPackages.firefox-beta;
--  firefox-devedition-unwrapped = firefoxPackages.firefox-devedition;
--  firefox-esr-128-unwrapped = firefoxPackages.firefox-esr-128;
--  firefox-esr-unwrapped = firefoxPackages.firefox-esr-128;
-+  firefox-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox.nix { };
-+  firefox-beta-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox-beta.nix { };
-+  firefox-devedition-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox-devedition.nix { };
-+  firefox-esr-128-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox-esr-128.nix { };
-+  firefox-esr-unwrapped = firefox-esr-128-unwrapped;
- 
-   firefox = wrapFirefox firefox-unwrapped { };
-   firefox-beta = wrapFirefox firefox-beta-unwrapped {
+Without the change `waf configure` hung on `i686Linux.samba` on systems with large amount of host CPUs (for me it's 16).
+
+This happens because one of the worker processes gets `-ENOMEM` and does not recover from it:
+
+    2084476 mmap2(NULL, 8392704, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = -1 ENOMEM (Cannot allocate memory)
+    2084476 munmap(0xf2b5c000, 16384)       = 0
+    2084476 rt_sigprocmask(SIG_BLOCK, ~[RT_1], NULL, 8) = 0
+    2084476 madvise(0x1ff000, 8372224, MADV_DONTNEED) = 0
+    2084476 exit(0)                         = ?
+    2084476 +++ exited with 0 +++
+
+THe change extends 32-bit arm workaround to limit to one thread to all 32-bit systems.
+
+Closes https://github.com/NixOS/nixpkgs/issues/287339
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289405
+base-commit: 571716ebcaed3c90636b6bfe886bb1145bbd0344

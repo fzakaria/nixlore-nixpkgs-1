@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.26 -> 0.8.27
-Date: Fri, 16 Feb 2024 12:25:59 +0000
-Message-ID: <289194.merged.1708086359@nixpkgs.nixlore.dev>
-In-Reply-To: <289194@nixpkgs.nixlore.dev>
-References: <289194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.earthly.earthfile-syntax-highlighting: init at 0.0.16
+Date: Fri, 16 Feb 2024 12:26:30 +0000
+Message-ID: <289148.c1948298299@nixpkgs.nixlore.dev>
+In-Reply-To: <289148@nixpkgs.nixlore.dev>
+References: <289148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289194
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289148#issuecomment-1948298299
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be945088a1071588fb0a836ac5b89a47b18c75a0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3456

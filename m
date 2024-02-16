@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.28.4 -> 1.28.7
-Date: Fri, 16 Feb 2024 03:06:05 +0000
-Message-ID: <289134.merged.1708052765@nixpkgs.nixlore.dev>
-In-Reply-To: <289134@nixpkgs.nixlore.dev>
-References: <289134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: init at 0.10.6
+Date: Fri, 16 Feb 2024 03:06:09 +0000
+Message-ID: <289131.c1947687707@nixpkgs.nixlore.dev>
+In-Reply-To: <289131@nixpkgs.nixlore.dev>
+References: <289131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289134
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289131#issuecomment-1947687707
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as fc0c49aafd4a851ab023aebdafc40f14f48e5780.
+> There is source available, but it was hard to get that packaged. Feel free to give it a try.
+
+this should be similar to [pot](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/pot/default.nix) or the [modrinth app](https://github.com/NixOS/nixpkgs/pull/289149). i might look into this soon

@@ -1,86 +1,75 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libnetconf2: init at 3.0.8
-Date: Fri, 16 Feb 2024 01:11:20 +0000
-Message-ID: <289172.patch.0ce20bf9a5b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sysrepo: init at 2.2.150
+Date: Fri, 16 Feb 2024 01:11:21 +0000
+Message-ID: <289172.patch.d2a7bd56ce3e@nixpkgs.nixlore.dev>
 In-Reply-To: <289172@nixpkgs.nixlore.dev>
 References: <289172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289172/commits/0ce20bf9a5b172ebb9e6b6c23a0ed24b2ab58d91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289172/commits/d2a7bd56ce3e4271dc336f25d61cfd4f388b83af
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CESNET/libnetconf2
+https://github.com/sysrepo/sysrepo
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/by-name/li/libnetconf2/package.nix | 59 +++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/li/libnetconf2/package.nix
+ pkgs/by-name/sy/sysrepo/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysrepo/package.nix
 
-diff --git a/pkgs/by-name/li/libnetconf2/package.nix b/pkgs/by-name/li/libnetconf2/package.nix
+diff --git a/pkgs/by-name/sy/sysrepo/package.nix b/pkgs/by-name/sy/sysrepo/package.nix
 new file mode 100644
-index 000000000000..11433a34a4da
+index 000000000000..42b527f68028
 --- /dev/null
-+++ b/pkgs/by-name/li/libnetconf2/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/sy/sysrepo/package.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
-+, openssl
-+, libssh
-+, curl
++, pkg-config
 +, libyang
 +, pcre2
-+, libxcrypt
 +, validatePkgConfig
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libnetconf2";
-+  version = "3.0.8";
++  pname = "sysrepo";
++  version = "2.2.150";
 +
 +  src = fetchFromGitHub {
-+    owner = "CESNET";
-+    repo = "libnetconf2";
++    owner = "sysrepo";
++    repo = "sysrepo";
 +    rev = "v${version}";
-+    hash = "sha256-MEub9bElAm8SIwRDUsAyURKeEF7cau/ZtmRNvlB3wn4=";
++    hash = "sha256-4De10Lp4XCnphypzw1K+jY3LHbDd1FdP3cnu28BIFJg=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace libnetconf2.pc.in \
++    substituteInPlace sysrepo.pc.in \
 +      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "\''${prefix}/lib" \
 +      --replace "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "\''${prefix}/include"
 +  '';
 +
++
 +  nativeBuildInputs = [
 +    cmake
++    pkg-config
 +    validatePkgConfig
 +  ];
 +
 +  buildInputs = [
-+    openssl
-+    libssh
-+    curl
 +    libyang
-+    # Hidden dependencies but necessary ones
 +    pcre2
-+    libxcrypt
 +  ];
 +
 +  meta = with lib; {
-+    description = "C NETCONF library";
-+    longDescription = ''
-+      libnetconf2 is a NETCONF library in C intended for building NETCONF clients and
-+      servers. NETCONF is the NETwork CONFiguration protocol introduced by
-+      IETF in RFC 4741 and RFC 6241.
-+    '';
-+    homepage = "https://github.com/CESNET/libnetconf2";
++    description = "YANG-based configuration and operational state data store for Unix/Linux applications";
++    homepage = "https://github.com/sysrepo/sysrepo";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ raitobezarius ];
-+    mainProgram = "libnetconf2";
++    mainProgram = "sysrepo";
 +    platforms = platforms.all;
 +  };
 +}

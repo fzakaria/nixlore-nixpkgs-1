@@ -1,92 +1,40 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] netopeer2: init at 2.2.13
-Date: Fri, 16 Feb 2024 01:11:22 +0000
-Message-ID: <289172.patch.b8c388e45a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libyang: 2.1.128 -> 2.1.148
+Date: Fri, 16 Feb 2024 01:11:23 +0000
+Message-ID: <289172.patch.d007c92440b1@nixpkgs.nixlore.dev>
 In-Reply-To: <289172@nixpkgs.nixlore.dev>
 References: <289172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289172/commits/b8c388e45a27b0812dab57e06094039aeed3b159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289172/commits/d007c92440b1e0e8c4b2769fa3d6a99adae96fa8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CESNET/Netopeer2
+https://github.com/CESNET/libyang/releases/tag/v2.1.148
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/by-name/ne/netopeer2/package.nix | 65 +++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ne/netopeer2/package.nix
+ pkgs/development/libraries/libyang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netopeer2/package.nix b/pkgs/by-name/ne/netopeer2/package.nix
-new file mode 100644
-index 000000000000..6fbc84bc72e9
---- /dev/null
-+++ b/pkgs/by-name/ne/netopeer2/package.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, libnetconf2
-+, sysrepo
-+, systemdMinimal
-+, libyang
-+, openssl
-+, libssh
-+, pcre2
-+, cmocka
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "netopeer2";
-+  version = "2.2.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "CESNET";
-+    repo = "Netopeer2";
-+    rev = "v${version}";
-+    hash = "sha256-eStuZT+EGfEH5VC0GicIM71N26ZGhj0SK+40fTW1cZw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libnetconf2
-+    sysrepo
-+    systemdMinimal
-+    libyang
-+    openssl
-+    libssh
-+    pcre2
-+    # For tests
-+    cmocka
-+  ];
-+
-+  cmakeFlags = [
-+    # This will break cross compilation otherwise
-+    # and try to manipulate a global state (to install sysrepo modules).
-+    "-DSYSREPO_SETUP=OFF"
-+  ];
-+
-+  meta = with lib; {
-+    description = "NETCONF toolset";
-+    longDescription = ''
-+      Netopeer2 is a server for implementing network configuration management
-+      based on the NETCONF Protocol. This is the second generation, originally
-+      available as the Netopeer project.
-+
-+      It contains also the command-line tool `netopeer2-cli`.
-+    '';
-+    homepage = "https://github.com/CESNET/Netopeer2";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ raitobezarius ];
-+    mainProgram = "netopeer2";
-+    platforms = platforms.all;
-+  };
-+}
+diff --git a/pkgs/development/libraries/libyang/default.nix b/pkgs/development/libraries/libyang/default.nix
+index d220bcee1e6e..98b46d5255ba 100644
+--- a/pkgs/development/libraries/libyang/default.nix
++++ b/pkgs/development/libraries/libyang/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libyang";
+-  version = "2.1.128";
++  version = "2.1.148";
+ 
+   src = fetchFromGitHub {
+     owner = "CESNET";
+     repo = "libyang";
+     rev = "v${version}";
+-    sha256 = "sha256-qwEHGUizjsWQZSwQkh7Clevd1OQfj1mse7Q8YiRCMyQ=";
++    sha256 = "sha256-uYZJo8lUv6tq0MRRJvbTS/8t1eZNGqcMb5k5sVCwMJM=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,55 +1,34 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sng: 1.1.0 -> 1.1.1
-Date: Fri, 16 Feb 2024 10:07:52 +0000
-Message-ID: <289247.patch.ea8dcc8fcfde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sng: 1.1.0 -> 1.1.1
+Date: Fri, 16 Feb 2024 10:08:34 +0000
+Message-ID: <289247.c1948091725@nixpkgs.nixlore.dev>
 In-Reply-To: <289247@nixpkgs.nixlore.dev>
 References: <289247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289247/commits/ea8dcc8fcfde880e42ac00fe4fe5a81f135eac91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289247#issuecomment-1948091725
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://sourceforge.net/p/sng/code/ci/master/tree/NEWS.adoc
----
- pkgs/tools/graphics/sng/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Breaks a bunch of `diffoscope` `png` tests:
 
-diff --git a/pkgs/tools/graphics/sng/default.nix b/pkgs/tools/graphics/sng/default.nix
-index a8db32128a5e..5d5bdf549820 100644
---- a/pkgs/tools/graphics/sng/default.nix
-+++ b/pkgs/tools/graphics/sng/default.nix
-@@ -1,19 +1,27 @@
--{ lib, stdenv, fetchurl, libpng, netpbm }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, libpng
-+, netpbm
-+, asciidoctor
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "sng";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/sng/sng-${version}.tar.gz";
--    sha256 = "06a6ydvx9xb3vxvrzdrg3hq0rjwwj9ibr7fyyxjxq6qx1j3mb70i";
-+    url = "mirror://sourceforge/sng/sng-${version}.tar.xz";
-+    hash = "sha256-yb37gPWhfbGquTN7rtZKjr6lwN34KRXGiHuM+4fs5h4=";
-   };
- 
-+  nativeBuildInputs = [ asciidoctor ];
-   buildInputs = [ libpng ];
- 
-   configureFlags = [
-     "--with-rgbtxt=${netpbm.out}/share/netpbm/misc/rgb.txt"
-   ];
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
- 
-   meta = with lib; {
-     description = "Minilanguage designed to represent the entire contents of a PNG file in an editable form";
+```
+diffoscope> __________________________________ test_diff ___________________________________
+diffoscope> differences = []
+diffoscope>     @skip_unless_tools_exist("sng")
+diffoscope>     def test_diff(differences):
+diffoscope>         expected_diff = get_data("png_expected_diff")
+diffoscope> >       assert differences[0].unified_diff == expected_diff
+diffoscope> E       IndexError: list index out of range
+diffoscope> tests/comparators/test_png.py:51: IndexError
+diffoscope> =============================== warnings summary ===============================
+diffoscope> ../../nix/store/bcmndjfhnxqacm5w9fp1hq467v1w143c-python3.11-PyPDF2-3.0.1/lib/python3.11/site-packages/PyPDF2/__init__.py:21
+diffoscope>   /nix/store/bcmndjfhnxqacm5w9fp1hq467v1w143c-python3.11-PyPDF2-3.0.1/lib/python3.11/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+diffoscope>     warnings.warn(
+diffoscope> -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+diffoscope> =========================== short test summary info ============================
+diffoscope> FAILED tests/comparators/test_png.py::test_diff - IndexError: list index out of range
+diffoscope> ===== 1 failed, 595 passed, 116 skipped, 5 deselected, 1 warning in 15.65s =====
+```

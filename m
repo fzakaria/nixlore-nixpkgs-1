@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.8.1 -> 10.8.2
-Date: Fri, 16 Feb 2024 15:07:00 +0000
-Message-ID: <289137.merged.1708096020@nixpkgs.nixlore.dev>
-In-Reply-To: <289137@nixpkgs.nixlore.dev>
-References: <289137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbe: 1.1 -> 1.2
+Date: Fri, 16 Feb 2024 15:07:02 +0000
+Message-ID: <289276.c1948553179@nixpkgs.nixlore.dev>
+In-Reply-To: <289276@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289137
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276#issuecomment-1948553179
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f7bfc3a0e46971cf1f59e90cf6c993c6e9c0804.
+> @GrahamcOfBorg build hare
+
+`harec` and `hare` are using a pinned version of `qbe`. Locally, I've managed to build them with `qbe-1.2`.
+
+After this PR is merged, both of those packages will be able to use the `qbe` package without the need of overriding it.

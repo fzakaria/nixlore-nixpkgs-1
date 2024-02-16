@@ -1,30 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] prowler: relax azure-storage-blob
-Date: Fri, 16 Feb 2024 09:59:13 +0000
-Message-ID: <289246.patch.9753f67e5ee0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] prowler: 3.12.1 -> 3.13.0, python311Packages.msgraph-sdk: init at 1.1.0
+Date: Fri, 16 Feb 2024 10:05:11 +0000
+Message-ID: <289246.c1948086781@nixpkgs.nixlore.dev>
 In-Reply-To: <289246@nixpkgs.nixlore.dev>
 References: <289246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246/commits/9753f67e5ee087b434a9e64e488639b36bd84af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246#issuecomment-1948086781
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prowler/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 289246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index 2c1f8a13aca5..ab3e0da7bc9b 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -18,6 +18,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "azure-mgmt-security"
-+    "azure-storage-blob"
-     "boto3"
-     "botocore"
-     "google-api-python-client"
+  2 packages failed to build:
+
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+
+  34 packages built:
+
+- prowler
+- prowler.dist
+- python311Packages.microsoft-kiota-abstractions
+- python311Packages.microsoft-kiota-abstractions.dist
+- python311Packages.microsoft-kiota-authentication-azure
+- python311Packages.microsoft-kiota-authentication-azure.dist
+- python311Packages.microsoft-kiota-http
+- python311Packages.microsoft-kiota-http.dist
+- python311Packages.microsoft-kiota-serialization-json
+- python311Packages.microsoft-kiota-serialization-json.dist
+- python311Packages.microsoft-kiota-serialization-text
+- python311Packages.microsoft-kiota-serialization-text.dist
+- python311Packages.msgraph-core
+- python311Packages.msgraph-core.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python311Packages.std-uritemplate
+- python311Packages.std-uritemplate.dist
+- python312Packages.microsoft-kiota-abstractions
+- python312Packages.microsoft-kiota-abstractions.dist
+- python312Packages.microsoft-kiota-authentication-azure
+- python312Packages.microsoft-kiota-authentication-azure.dist
+- python312Packages.microsoft-kiota-http
+- python312Packages.microsoft-kiota-http.dist
+- python312Packages.microsoft-kiota-serialization-json
+- python312Packages.microsoft-kiota-serialization-json.dist
+- python312Packages.microsoft-kiota-serialization-text
+- python312Packages.microsoft-kiota-serialization-text.dist
+- python312Packages.msgraph-core
+- python312Packages.msgraph-core.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python312Packages.std-uritemplate
+- python312Packages.std-uritemplate.dist

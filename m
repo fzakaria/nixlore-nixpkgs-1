@@ -1,56 +1,32 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laudanum: init at 1.0-unstable-2017-12-15
+Subject: Package request: apx-gui
 Date: Fri, 16 Feb 2024 20:35:46 +0000
-Message-ID: <289374.patch.f3d8eed045b1@nixpkgs.nixlore.dev>
-In-Reply-To: <289374@nixpkgs.nixlore.dev>
-References: <289374@nixpkgs.nixlore.dev>
+Message-ID: <289375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289374/commits/f3d8eed045b13ea5e317ea8ab0c42e3e86a8914c
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289375
+X-GitHub-Login: LennyLizowzskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/laudanum/package.nix | 31 ++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/la/laudanum/package.nix
+**A frontend in GTK 4 and Libadwaita for Apx.**
 
-diff --git a/pkgs/by-name/la/laudanum/package.nix b/pkgs/by-name/la/laudanum/package.nix
-new file mode 100644
-index 000000000000..a744fe7720b8
---- /dev/null
-+++ b/pkgs/by-name/la/laudanum/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "laudanum";
-+  version = "1.0-unstable-2017-12-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "junk13";
-+    repo = "laudanum";
-+    rev = "50e1c09d5f23b446c20ecec652c64f9622348364";
-+    hash = "sha256-Od/ciCQ5QM4b/u9nizHosj/zte2pdifO8IDZkrcmIeI=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/laudanum
-+    cp -a * $out/share/laudanum/
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A collection of injectable files, designed to be used in a pentest when SQL injection flaws are found and are in multiple languages for different environments";
-+    homepage = "https://github.com/junk13/laudanum";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.all;
-+    license = licenses.gpl2Plus;
-+  };
-+}
+GUI for `apx` tool for `distrobox` (both are already packaged in nixpkgs)
+
+**Metadata**
+
+* homepage URL: https://github.com/Vanilla-OS/apx-gui
+* source URL: https://github.com/Vanilla-OS/apx-gui
+* license: GPL-3.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289375

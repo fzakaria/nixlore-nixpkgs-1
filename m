@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-next-23.11] OVMF: fix buils against `openssl-3.0.13`
-Date: Fri, 16 Feb 2024 15:38:06 +0000
-Message-ID: <289298.c1948649884@nixpkgs.nixlore.dev>
-In-Reply-To: <289298@nixpkgs.nixlore.dev>
-References: <289298@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linuxPackages.nvidiaPackages.production 535.129.03 -> 535.154.05
+Date: Fri, 16 Feb 2024 15:39:44 +0000
+Message-ID: <289292.c1948654813@nixpkgs.nixlore.dev>
+In-Reply-To: <289292@nixpkgs.nixlore.dev>
+References: <289292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289298#issuecomment-1948649884
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289292#issuecomment-1948654813
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I'm sorry about the pings.  I didn't even notice.
+I'm guessing you're on the stable branch since it is already packaged for unstable.
+
+I'd suggest using `nvidiaPackages.mkDriver` and the attributes from https://github.com/NixOS/nixpkgs/blob/979a311fbd179b86200e412a3ed266b64808df4e/pkgs/os-specific/linux/nvidia-x11/default.nix#L36 to get the driver working for your system.

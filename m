@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] minio: 2024-02-04T22-36-13Z -> 2024-02-14T21-36-02Z
-Date: Fri, 16 Feb 2024 12:49:13 +0000
-Message-ID: <289274.patch.509d45555cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] haproxy: 2.9.4 -> 2.9.5
+Date: Fri, 16 Feb 2024 12:49:14 +0000
+Message-ID: <289274.patch.a7e3872a723d@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/509d45555cf36bf99dba6ca05ca1cc74194ce432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/a7e3872a723d6328176c7afb76b7e0f71543b79a
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/haproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index cd498ba55533..4c92c65c7a48 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -21,16 +21,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2024-02-04T22-36-13Z";
-+  version = "2024-02-14T21-36-02Z";
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index ce275eca6783..675c7d19b65a 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -29,11 +29,11 @@ let
+   sslPkg = sslPkgs.${sslLibrary};
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "haproxy";
+-  version = "2.9.4";
++  version = "2.9.5";
  
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    hash = "sha256-vA1xrwvHyhqrdWjEXqs0MUaPq8S3J2r1uE0IndpwdjQ=";
-+    hash = "sha256-tXLdK5+akZ1ChUqs8i7Qb32E7ZoMfHk1kgDS+8RiRH4=";
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-nDiSzDwISsTwASXvIqFRzxgUFthKqKN69q9qoDmQlrw=";
++    hash = "sha256-MreFsSiDj0IYuNVGkMhsSHlNA/gXy7Yn+0h2n3nv1Zs=";
    };
  
--  vendorHash = "sha256-eE8F/cG7SdSHrFW4qg+MBdS/rxoz4xB0JbCQ3vi38ok=";
-+  vendorHash = "sha256-4/fW2mKzgwcRHigksAsk7bXS0Leak8rZdzoQ6mK2ksA=";
- 
-   doCheck = false;
- 
+   buildInputs = [ sslPkg zlib libxcrypt ]

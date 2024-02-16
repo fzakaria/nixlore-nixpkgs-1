@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jcmuller" <jcmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pa-notify: init at 1.5.0
-Date: Fri, 16 Feb 2024 15:15:14 +0000
-Message-ID: <284867.rc1492622360@nixpkgs.nixlore.dev>
-In-Reply-To: <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
-References: <284867@nixpkgs.nixlore.dev> <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 15:25:10 +0000
+Message-ID: <284867.rc1492636039@nixpkgs.nixlore.dev>
+In-Reply-To: <284867.rc1492622360@nixpkgs.nixlore.dev>
+References: <284867@nixpkgs.nixlore.dev> <284867.rc1492622360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#discussion_r1492622360
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#discussion_r1492636039
+X-GitHub-Login: jcmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    cmake
 
-cmake and extra-cmake-modules goes to nativeBuildInputs
+Oh, I misunderstood the reach of the previous comment. It makes total sense. Thanks for flagging. Fixed.

@@ -1,63 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deltachat-desktop: 1.42.2 -> 1.44.0
-Date: Fri, 16 Feb 2024 04:53:40 +0000
-Message-ID: <289215.patch.3a9a9d7cd1f7@nixpkgs.nixlore.dev>
-In-Reply-To: <289215@nixpkgs.nixlore.dev>
-References: <289215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Fri, 16 Feb 2024 04:55:46 +0000
+Message-ID: <289108.c1947758263@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289215/commits/3a9a9d7cd1f75acbd4a22cae6ae9412da0a8657e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1947758263
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.42.2...v1.44.0
-
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.44.0/CHANGELOG.md
----
- .../instant-messengers/deltachat-desktop/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index ab6b0ff5abc4..b0e1f76a972b 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildNpmPackage
- , copyDesktopItems
--, electron_26
-+, electron_28
- , buildGoModule
- , esbuild
- , fetchFromGitHub
-@@ -36,16 +36,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.42.2";
-+  version = "1.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     rev = "v${version}";
--    hash = "sha256-c8eK6YpxCP+Ga/VcqbbOUYuL1h4xspjglCZ1wiEAags=";
-+    hash = "sha256-EHMKk5V77b+wTf72K9FUclrUzmAm51l4uv3vhOrCloA=";
-   };
- 
--  npmDepsHash = "sha256-7xMSsKESK9BqQrMvxceEhsETwDFue0/viCNULtzzwGo=";
-+  npmDepsHash = "sha256-nuhOrgHXKK01EirWYmGF17V+aYhZipwmhnAuNqwSQ/c=";
- 
-   postPatch = ''
-     test \
-@@ -103,7 +103,7 @@ buildNpmPackage rec {
-         $out/lib/node_modules/deltachat-desktop/html-dist/fonts
-     done
- 
--    makeWrapper ${electron_26}/bin/electron $out/bin/deltachat \
-+    makeWrapper ${lib.getExe electron_28} $out/bin/deltachat \
-       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher${stdenv.hostPlatform.extensions.sharedLibrary} \
-       --add-flags $out/lib/node_modules/deltachat-desktop
- 
+There's more than I can fit here in a reasonable time :)
+Have a look at the descriptions of testers https://nixos.org/manual/nixpkgs/stable/#tester-nixosTest
+And a few examples in `nixos/tests/...` (for example `mpd`) - those spawn a new vm with the service installed (ollama already has a service module available), so you can interact with the service in any way you want. That will get run automatically when the package is changed - you can catch any unexpected behaviour there.

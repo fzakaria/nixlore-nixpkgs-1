@@ -1,40 +1,38 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] preserves-tools: 4.992.2 -> 4.994.0
-Date: Fri, 16 Feb 2024 12:50:07 +0000
-Message-ID: <289274.patch.0b4ad1e08f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] tippecanoe: 2.43.0 -> 2.45.0
+Date: Fri, 16 Feb 2024 12:50:08 +0000
+Message-ID: <289274.patch.548cad8e65df@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/0b4ad1e08f4de1c8de03ee48840318b84a6d1012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/548cad8e65df27523487292f2502722d9e338e9a
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/preserves-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/tippecanoe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/preserves-tools/package.nix b/pkgs/by-name/pr/preserves-tools/package.nix
-index 7b8407aea02f..170184efe72f 100644
---- a/pkgs/by-name/pr/preserves-tools/package.nix
-+++ b/pkgs/by-name/pr/preserves-tools/package.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/applications/misc/tippecanoe/default.nix b/pkgs/applications/misc/tippecanoe/default.nix
+index 60b4aa9e80da..990b2495ce97 100644
+--- a/pkgs/applications/misc/tippecanoe/default.nix
++++ b/pkgs/applications/misc/tippecanoe/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "preserves-tools";
--  version = "4.992.2";
-+  version = "4.994.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tippecanoe";
+-  version = "2.43.0";
++  version = "2.45.0";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-1IX6jTAH6qWE8X7YtIka5Z4y70obiVotOXzRnu+Z6a0=";
-+    hash = "sha256-+I2uxdAe4SHg8ZLRvkIUr862FH6GvCwnyhxcCPD3JBA=";
+   src = fetchFromGitHub {
+     owner = "felt";
+     repo = "tippecanoe";
+     rev = finalAttrs.version;
+-    hash = "sha256-qJB3Y4UaSmSsDbT/EB+aQSvJj8+yYkI3sQR2UOjilfE=";
++    hash = "sha256-LsXK3qcS7x0FHJH5QQ0rM/h+jFSnkwa8mUbHKgcQ6NU=";
    };
  
--  cargoHash = "sha256-D/ZCKRqZtPoCJ9t+5+q1Zm79z3K6Rew4eyuyDiGVGUs=";
-+  cargoHash = "sha256-09uxXD9EZzzk42tBYbuqaLRFyGmOUuvC7G0XMDjsK6E=";
- 
-   meta = {
-     description =
+   buildInputs = [ sqlite zlib ];

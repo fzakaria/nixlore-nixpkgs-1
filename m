@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 0.84.0 -> 0.84.1
-Date: Fri, 16 Feb 2024 10:26:58 +0000
-Message-ID: <289094.merged.1708079218@nixpkgs.nixlore.dev>
-In-Reply-To: <289094@nixpkgs.nixlore.dev>
-References: <289094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf_25: 25.2 -> 25.3
+Date: Fri, 16 Feb 2024 10:28:48 +0000
+Message-ID: <289224.c1948123479@nixpkgs.nixlore.dev>
+In-Reply-To: <289224@nixpkgs.nixlore.dev>
+References: <289224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289094
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289224#issuecomment-1948123479
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c99966f81765c420c438a7127aa7001342e6986.
+`python3Packages.protobuf` builds fine on `master` because it relies on the sources of `pkgs.protobuf`, which is `protobuf_24`.
+What doesn't build is the python bindings of `protobuf_25` (which cannot be directly built, you can however set `protobuf = protobuf_25;` in `all-packages.nix`).

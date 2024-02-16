@@ -1,8 +1,8 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
-Date: Fri, 16 Feb 2024 17:30:41 +0000
-Message-ID: <288841.closed.1708104641@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 17:31:32 +0000
+Message-ID: <288841.reopened.1708104692@nixpkgs.nixlore.dev>
 In-Reply-To: <288841@nixpkgs.nixlore.dev>
 References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

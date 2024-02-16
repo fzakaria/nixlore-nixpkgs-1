@@ -1,24 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Fri, 16 Feb 2024 13:54:50 +0000
-Message-ID: <281905.c1948428860@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.1.1 -> 1.1.2
+Date: Fri, 16 Feb 2024 14:01:12 +0000
+Message-ID: <281556.c1948438724@nixpkgs.nixlore.dev>
+In-Reply-To: <281556@nixpkgs.nixlore.dev>
+References: <281556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1948428860
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281556#issuecomment-1948438724
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Could we make wine-staging support overrideAttrs with this too?
-> > 
-> > 
-> > isn't that possible with overlays?
-> 
-> wine-staging supports & uses overrideDerivation not overrideAttrs currently:
-> 
-> https://github.com/NixOS/nixpkgs/blob/5d4dd2a3645c048ead9b28a761e7e9d7644c078c/pkgs/applications/emulators/wine/staging.nix#L10
-
-did anyone do this btw?
+Superseded by 031babe21f9d374b4f2b8b5039169d937ac65d31

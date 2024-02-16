@@ -1,19 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-scq30: init at 1.10.6
-Date: Fri, 16 Feb 2024 16:27:47 +0000
-Message-ID: <288656.c1948812216@nixpkgs.nixlore.dev>
-In-Reply-To: <288656@nixpkgs.nixlore.dev>
-References: <288656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.4.3 -> 1.4.5
+Date: Fri, 16 Feb 2024 16:39:14 +0000
+Message-ID: <289028.c1948844885@nixpkgs.nixlore.dev>
+In-Reply-To: <289028@nixpkgs.nixlore.dev>
+References: <289028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288656#issuecomment-1948812216
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289028#issuecomment-1948844885
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- open-scq30
+Created #289328 for a backport (as a draft for now, because original PR should be merged first according to contribution guidelines).

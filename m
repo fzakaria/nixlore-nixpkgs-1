@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typos-lsp: init at 0.1.12
-Date: Fri, 16 Feb 2024 06:59:21 +0000
-Message-ID: <289022.c1947853694@nixpkgs.nixlore.dev>
-In-Reply-To: <289022@nixpkgs.nixlore.dev>
-References: <289022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.9.3 -> 5.0.2
+Date: Fri, 16 Feb 2024 07:27:59 +0000
+Message-ID: <288827.merged.1708068479@nixpkgs.nixlore.dev>
+In-Reply-To: <288827@nixpkgs.nixlore.dev>
+References: <288827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022#issuecomment-1947853694
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288827
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289022` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- typos-lsp
+Merged into master as dec0214fb8048e59ed4eed764dc96a59c17c8d67.

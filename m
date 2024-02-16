@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.uqbar: 0.7.1 -> 0.7.2
-Date: Fri, 16 Feb 2024 06:19:07 +0000
-Message-ID: <289220.patch.26493178e34c@nixpkgs.nixlore.dev>
-In-Reply-To: <289220@nixpkgs.nixlore.dev>
-References: <289220@nixpkgs.nixlore.dev>
+Subject: Package request: MAXR (a turn based strategy game based on M.A.X.)
+Date: Fri, 16 Feb 2024 06:20:16 +0000
+Message-ID: <289221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289220/commits/26493178e34c259f07b7ef97b16af56aa0bedd06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289221
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uqbar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/uqbar/default.nix b/pkgs/development/python-modules/uqbar/default.nix
-index 36fe7e0eb1f8..54fe8f192c02 100644
---- a/pkgs/development/python-modules/uqbar/default.nix
-+++ b/pkgs/development/python-modules/uqbar/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "uqbar";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pZ2sNs9uK49PK8qxRRqpGMEI1Xr6Fn+fxptlEVv3GSk=";
-+    hash = "sha256-8tjqPlS9Yo3pOFmpfe/sxgW0e1iqLRYhmPJCh5rKKEE=";
-   };
- 
-   postPatch = ''
+Mechanized Assault & eXploration Reloaded
+
+A turn based strategy game based on [M.A.X.](https://en.wikipedia.org/wiki/Mechanized_Assault_%26_Exploration) created by fans as a community to make it's unique multiplayer experience possible on modern networks and systems.
+
+**Metadata**
+
+* homepage URL: https://www.maxr.org/
+* source URL: https://github.com/maxr-dot-org/maxr
+* license: [gpl2+](https://github.com/maxr-dot-org/maxr?tab=License-1-ov-file#readme)
+* platforms: [linux, darwin](https://github.com/maxr-dot-org/maxr?tab=readme-ov-file#supported-platforms)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289221

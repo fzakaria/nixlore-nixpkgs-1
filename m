@@ -1,29 +1,21 @@
-From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Fri, 16 Feb 2024 17:27:54 +0000
-Message-ID: <288992.rc1492781384@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.rc1491428546@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Fri, 16 Feb 2024 17:28:24 +0000
+Message-ID: <288841.c1948949994@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1492781384
-X-GitHub-Login: RudiOnTheAir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#issuecomment-1948949994
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    libX11
-> +    alsa-lib
-> +    bzip2
-> +    zlib
-> +    libXpm
-> +    libgcc
+Okay, so I made a great overhaul to the build, essentially I have inited the `pkgs/build-suport/dlang` directory.
+- It contains `dub-to-nix`, a helper package to create a lockfile for a dub project. This was inspired by `nuget-to-nix`.
+- It also has `makeDubDep`, a function used by the lockfiles.
+- And finally it has `buildDubPackage`, which might sets up the builder for usage with `dub`.
 
-Yes, that's what Tobias meant, but it doesn't seem to work without it (libgcc)
-
-https://discourse.nixos.org/t/how-to-find-needed-librarys-for-closed-source-bin-applications/39118/57?u=rudiontheair
+It might be better to extract this out into a different PR.
+This needs much more testing.

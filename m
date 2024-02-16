@@ -1,15 +1,15 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.4.3 -> 1.4.5
-Date: Fri, 16 Feb 2024 16:39:14 +0000
-Message-ID: <289028.c1948844885@nixpkgs.nixlore.dev>
-In-Reply-To: <289028@nixpkgs.nixlore.dev>
-References: <289028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.3.5 -> 24.0.1
+Date: Fri, 16 Feb 2024 16:48:06 +0000
+Message-ID: <289051.merged.1708102086@nixpkgs.nixlore.dev>
+In-Reply-To: <289051@nixpkgs.nixlore.dev>
+References: <289051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289028#issuecomment-1948844885
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289051
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created #289328 for a backport (as a draft for now, because original PR should be merged first according to contribution guidelines).
+Merged into staging as 98c3051984d6f86ec28186fb9e194f9986858c1b.

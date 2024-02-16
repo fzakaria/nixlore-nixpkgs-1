@@ -1,15 +1,27 @@
-From: "ryze312" <ryze312@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vinegar: 1.6.1 -> 1.7.3 + update sigregrevert patch
-Date: Fri, 16 Feb 2024 15:52:34 +0000
-Message-ID: <289310.c1948704755@nixpkgs.nixlore.dev>
-In-Reply-To: <289310@nixpkgs.nixlore.dev>
-References: <289310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vinegar: added segregrevert, mouselock patch for wine 9.2; vinegar 1.6.1 -> 1.7.3
+Date: Fri, 16 Feb 2024 15:53:47 +0000
+Message-ID: <289265.rc1492670917@nixpkgs.nixlore.dev>
+In-Reply-To: <289265.rc1492446765@nixpkgs.nixlore.dev>
+References: <289265@nixpkgs.nixlore.dev> <289265.rc1492446765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289310#issuecomment-1948704755
-X-GitHub-Login: ryze312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289265#discussion_r1492670917
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flatpak repo also has a few other patches. Why are these not applied too?
+> diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+> @@ -8,22 +8,16 @@
+> [...]
+> -, wineWowPackages
+> -, fetchpatch
+> +, wine64Packages
+>  }:
+>  let
+> -  # wine-staging doesn't support overrideAttrs for now
+> -  wine = wineWowPackages.stagingFull.overrideDerivation (oldAttrs: {
+> +  wine = wine64Packages.stable.overrideDerivation (oldAttrs: {
+
+Okay, I've switched the wine version to staging since it has the required fixes and the patches from the flatpak can properly apply.

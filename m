@@ -1,52 +1,58 @@
-From: "r33drichards" <r33drichards@users.noreply.github.com>
+From: "rw" <rw@jjk.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add flags to tailscaled
-Date: Fri, 16 Feb 2024 21:39:06 +0000
-Message-ID: <289386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] use extraDaemonFlags to pass args to tailscaled, also removes interfaceName as an option
+Date: Fri, 16 Feb 2024 21:39:07 +0000
+Message-ID: <289386.patch.4d59ff080238@nixpkgs.nixlore.dev>
+In-Reply-To: <289386@nixpkgs.nixlore.dev>
+References: <289386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289386/commits/4d59ff080238a342a99853f1e2431fb8c67da5a7
 X-GitHub-Login: r33drichards
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-prior to this change, there was no way to add flags to tailscaled, like if i want to set `--state=mem:`  this change enables that.
-
-- add an option `extraDaemonFlags` to configure flags for tailscaled
-- remove `interfaceName` option in favor of this option
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/tailscale.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289386
-base-commit: 59a26b220127670ae9d6f418c5a609f943913d7b
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index f11fe57d6ce5..5193ed6e2a9d 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -17,12 +17,6 @@ in {
+       description = lib.mdDoc "The port to listen on for tunnel traffic (0=autoselect).";
+     };
+ 
+-    interfaceName = mkOption {
+-      type = types.str;
+-      default = "tailscale0";
+-      description = lib.mdDoc ''The interface name for tunnel traffic. Use "userspace-networking" (beta) to not use TUN.'';
+-    };
+-
+     permitCertUid = mkOption {
+       type = types.nullOr types.nonEmptyStr;
+       default = null;
+@@ -66,6 +60,13 @@ in {
+       default = [];
+       example = ["--ssh"];
+     };
++
++    extraDaemonFlags = mkOption {
++      description = lib.mdDoc "Extra flags to pass to {command}`tailscaled`.";
++      type = types.listOf types.str;
++      default = [];
++      example = ["--state=mem:"];
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -80,7 +81,7 @@ in {
+       ] ++ lib.optional config.networking.resolvconf.enable config.networking.resolvconf.package;
+       serviceConfig.Environment = [
+         "PORT=${toString cfg.port}"
+-        ''"FLAGS=--tun ${lib.escapeShellArg cfg.interfaceName}"''
++        ''"FLAGS=${lib.escapeShellArg cfg.extraDaemonFlags}"''
+       ] ++ (lib.optionals (cfg.permitCertUid != null) [
+         "TS_PERMIT_CERT_UID=${cfg.permitCertUid}"
+       ]);

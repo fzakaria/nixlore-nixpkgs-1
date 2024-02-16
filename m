@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: 4.2.6 -> 4.2.7
-Date: Fri, 16 Feb 2024 12:18:36 +0000
-Message-ID: <289258.c1948286072@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 12:18:37 +0000
+Message-ID: <289258.c1948286083@nixpkgs.nixlore.dev>
 In-Reply-To: <289258@nixpkgs.nixlore.dev>
 References: <289258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289258#issuecomment-1948286072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289258#issuecomment-1948286083
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

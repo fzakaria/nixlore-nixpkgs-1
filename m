@@ -1,25 +1,17 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
-Date: Thu, 15 Feb 2024 22:19:50 +0000
-Message-ID: <286822.rc1491735245@nixpkgs.nixlore.dev>
-In-Reply-To: <286822.patch.640cdcb814ce@nixpkgs.nixlore.dev>
-References: <286822@nixpkgs.nixlore.dev> <286822.patch.640cdcb814ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: init at 0.12.0
+Date: Fri, 16 Feb 2024 15:16:48 +0000
+Message-ID: <286594.r1885394903@nixpkgs.nixlore.dev>
+In-Reply-To: <286594@nixpkgs.nixlore.dev>
+References: <286594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#discussion_r1491735245
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286594#pullrequestreview-1885394903
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -79,9 +81,9 @@ stdenv.mkDerivation rec {
->      {
->        echo -e '
->          #undef  LUA_PATH_DEFAULT
-> -        #define LUA_PATH_DEFAULT "./share/lua/${luaversion}/?.lua;./?.lua;./?/init.lua"
-> +        #define LUA_PATH_DEFAULT "./?.lua;./share/lua/${luaversion}/?.lua;./share/lua/${luaversion}/?/init.lua;"
+Approved.
 
-this drops the `./?/init.lua`, is that intentional?
-
-also, can you check if your issue is solved by #289135 ?
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

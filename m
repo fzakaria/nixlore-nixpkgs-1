@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.peaqevcore: 19.6.6 -> 19.6.9
-Date: Fri, 16 Feb 2024 11:32:32 +0000
-Message-ID: <289090.closed.1708083152@nixpkgs.nixlore.dev>
-In-Reply-To: <289090@nixpkgs.nixlore.dev>
-References: <289090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: set k8 home permissions correctly
+Date: Fri, 16 Feb 2024 11:34:46 +0000
+Message-ID: <289227.r1884910162@nixpkgs.nixlore.dev>
+In-Reply-To: <289227@nixpkgs.nixlore.dev>
+References: <289227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289090
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289227#pullrequestreview-1884910162
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

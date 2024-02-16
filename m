@@ -1,49 +1,37 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sshd: PAM interactive auth fix
-Date: Fri, 16 Feb 2024 19:07:21 +0000
-Message-ID: <289363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sshd: PAM authentication fixes
+Date: Fri, 16 Feb 2024 19:07:22 +0000
+Message-ID: <289363.patch.df8e5c538dec@nixpkgs.nixlore.dev>
+In-Reply-To: <289363@nixpkgs.nixlore.dev>
+References: <289363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289363/commits/df8e5c538decb1d6fa0f4fc24f1ce9bbbff43cff
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Allow `KbdInteractiveAuthentication` to work when `PasswordAuthentication` is disabled, since both modes typically require `/etc/shadow` access to be able to authenticate users.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allow `KbdInteractiveAuthentication` to work when
+`PasswordAuthentication` is disabled.
 ---
+ nixos/modules/services/networking/ssh/sshd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289363
-base-commit: c267e823b7cf49e3ec88517ffcd108c4c14f0ecd
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index aca8343b7d59..2e3bbf095650 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -623,9 +623,9 @@ in
+     networking.firewall.allowedTCPPorts = optionals cfg.openFirewall cfg.ports;
+ 
+     security.pam.services.sshd =
+-      { startSession = true;
+-        showMotd = true;
+-        unixAuth = cfg.settings.PasswordAuthentication;
++      { startSession = mkDefault true;
++        showMotd = mkDefault true;
++        unixAuth = mkDefault (cfg.settings.PasswordAuthentication || cfg.settings.KbdInteractiveAuthentication);
+       };
+ 
+     # These values are merged with the ones defined externally, see:

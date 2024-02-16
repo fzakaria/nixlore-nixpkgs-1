@@ -1,19 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ocrmypdf: 16.1.0 -> 16.1.1
-Date: Fri, 16 Feb 2024 21:03:52 +0000
-Message-ID: <289377.r1886004814@nixpkgs.nixlore.dev>
-In-Reply-To: <289377@nixpkgs.nixlore.dev>
-References: <289377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option redis.passwordFile
+Date: Fri, 16 Feb 2024 21:05:19 +0000
+Message-ID: <289353.rc1492985262@nixpkgs.nixlore.dev>
+In-Reply-To: <289353.rc1492936315@nixpkgs.nixlore.dev>
+References: <289353@nixpkgs.nixlore.dev> <289353.rc1492936315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289377#pullrequestreview-1886004814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289353#discussion_r1492985262
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -623,6 +631,13 @@ in {
+> 
+>    config = lib.mkIf cfg.enable (lib.mkMerge [{
+>      assertions = [
+> +      {
+> +        assertion = redisActuallyCreateLocally -> (!cfg.redis.enableUnixSocket || cfg.redis.passwordFile == null);
+> +        message = ''
+> +          <option>services.mastodon.redis.enableUnixSocket</option> needs to be disable if
+> +            <option>services.mastodon.redis.passwordFile</option> enabled.
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thanks, fixed!

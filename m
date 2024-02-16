@@ -1,15 +1,15 @@
-From: "JorisBolsens" <JorisBolsens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: set k8 home permissions correctly
-Date: Fri, 16 Feb 2024 07:23:10 +0000
-Message-ID: <289227.c1947875947@nixpkgs.nixlore.dev>
-In-Reply-To: <289227@nixpkgs.nixlore.dev>
-References: <289227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.types-aiobotocore-accessanalyzer: 2.8.0 -> 2.11.2, python311Packages.types-aiobotocore-macie: 2.6.0 -> 2.7.0
+Date: Fri, 16 Feb 2024 07:32:58 +0000
+Message-ID: <289106.merged.1708068778@nixpkgs.nixlore.dev>
+In-Reply-To: <289106@nixpkgs.nixlore.dev>
+References: <289106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289227#issuecomment-1947875947
-X-GitHub-Login: JorisBolsens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @saschagrunert @johanot @offlinehacker @srhb
+Merged into master as 285ae80f8ddc7a38d441dc7078e1922409567afa.

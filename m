@@ -1,17 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Fri, 16 Feb 2024 16:12:54 +0000
-Message-ID: <281905.c1948768424@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lexilang: init at 1.0.1
+Date: Fri, 16 Feb 2024 19:22:53 +0000
+Message-ID: <281850.rc1492898397@nixpkgs.nixlore.dev>
+In-Reply-To: <281850.patch.df1a3263407a@nixpkgs.nixlore.dev>
+References: <281850@nixpkgs.nixlore.dev> <281850.patch.df1a3263407a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1948768424
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281850#discussion_r1492898397
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can do it with my Darwin cleanup. I use wine-staging in another derivation and need to add the msync patch. The lack of `overrtideAttrs` is a bit painful. I’ll try to get something out next week regardless of the status of the `overrideSDK` changes.
+> diff --git a/pkgs/development/python-modules/lexilang/default.nix b/pkgs/development/python-modules/lexilang/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "sha256-QAKJZRc29GssiLX2q9oRr5SYfaTDDrlk7EELiMxWiSU";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    setuptools
+> +  ];
+> +
+> +  doCheck = false;
 
-Nice, keep me posted! :3
+Please add a comment above doCheck, explaining why it's disabled?

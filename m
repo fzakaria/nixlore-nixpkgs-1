@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: 4.2.6 -> 4.2.7
-Date: Fri, 16 Feb 2024 12:05:34 +0000
-Message-ID: <289258.r1884958898@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 12:06:04 +0000
+Message-ID: <289258.merged.1708085164@nixpkgs.nixlore.dev>
 In-Reply-To: <289258@nixpkgs.nixlore.dev>
 References: <289258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289258#pullrequestreview-1884958898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289258
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 13fcc9bd39907ad72f7603966c86f97377c59ead.

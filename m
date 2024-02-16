@@ -1,41 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] sudo-rs: 0.2.1 -> 0.2.2
-Date: Fri, 16 Feb 2024 12:49:12 +0000
-Message-ID: <289274.patch.f214f9a1400a@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] minio: 2024-02-04T22-36-13Z -> 2024-02-14T21-36-02Z
+Date: Fri, 16 Feb 2024 12:49:13 +0000
+Message-ID: <289274.patch.509d45555cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/f214f9a1400ab4e2b975cf65493852df4162cee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/509d45555cf36bf99dba6ca05ca1cc74194ce432
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sudo-rs/default.nix | 6 +++---
+ pkgs/servers/minio/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/sudo-rs/default.nix b/pkgs/tools/security/sudo-rs/default.nix
-index d0e547dc2d23..a1e46c6ee708 100644
---- a/pkgs/tools/security/sudo-rs/default.nix
-+++ b/pkgs/tools/security/sudo-rs/default.nix
-@@ -11,15 +11,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sudo-rs";
--  version = "0.2.1";
-+  version = "0.2.2";
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index cd498ba55533..4c92c65c7a48 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -21,16 +21,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "minio";
+-  version = "2024-02-04T22-36-13Z";
++  version = "2024-02-14T21-36-02Z";
  
    src = fetchFromGitHub {
-     owner = "memorysafety";
-     repo = "sudo-rs";
-     rev = "v${version}";
--    hash = "sha256-EQEdNDUXEMMiFZKuu9LR9ywjvKWyM5bWcRHHUB9+gp4=";
-+    hash = "sha256-Fc9NgKo8Be8AqB1YcH/oH514f3pOjFtqNBIC+3xwagY=";
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    hash = "sha256-vA1xrwvHyhqrdWjEXqs0MUaPq8S3J2r1uE0IndpwdjQ=";
++    hash = "sha256-tXLdK5+akZ1ChUqs8i7Qb32E7ZoMfHk1kgDS+8RiRH4=";
    };
--  cargoHash = "sha256-Zs9/A7u4yMLKY4cAUCnsqRHgkxI8R3w1JwkAd2lw0eo=";
-+  cargoHash = "sha256-1XhdMHGZZOmSFuVW3Oa1Xwjy3dzkgJOE7h24Ly2F3ps=";
  
-   nativeBuildInputs = [ installShellFiles pandoc ];
+-  vendorHash = "sha256-eE8F/cG7SdSHrFW4qg+MBdS/rxoz4xB0JbCQ3vi38ok=";
++  vendorHash = "sha256-4/fW2mKzgwcRHigksAsk7bXS0Leak8rZdzoQ6mK2ksA=";
+ 
+   doCheck = false;
  

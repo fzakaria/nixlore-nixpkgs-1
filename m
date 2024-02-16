@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typos-lsp: init at 0.1.12
-Date: Fri, 16 Feb 2024 04:46:03 +0000
-Message-ID: <289022.rc1491951621@nixpkgs.nixlore.dev>
-In-Reply-To: <289022.rc1491117805@nixpkgs.nixlore.dev>
-References: <289022@nixpkgs.nixlore.dev> <289022.rc1491117805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] igraph: 0.10.9 -> 0.10.10
+Date: Fri, 16 Feb 2024 05:05:15 +0000
+Message-ID: <288639.c1947764784@nixpkgs.nixlore.dev>
+In-Reply-To: <288639@nixpkgs.nixlore.dev>
+References: <288639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289022#discussion_r1491951621
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288639#issuecomment-1947764784
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-
-Note that there's no standard nix formatter in Nixpkgs yet, see [RFC 166](https://github.com/NixOS/rfcs/pull/166) for updates (and it's neither alejandra nor nixpkgs-fmt nor the standard nixfmt!).
+@ntamas Was the commit that tag 0.11.4 of python-igraph points to changed? I had to update the hash: https://github.com/NixOS/nixpkgs/compare/d5ecdb05dcf0a62632debc97f9971aac43d12853..cfdc4dc0c937df0603d614b9729f722f04b71e85

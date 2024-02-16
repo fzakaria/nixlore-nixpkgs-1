@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stone-kingdoms: 0.5.0 -> 0.6.0
-Date: Fri, 16 Feb 2024 20:36:05 +0000
-Message-ID: <288327.c1949297991@nixpkgs.nixlore.dev>
-In-Reply-To: <288327@nixpkgs.nixlore.dev>
-References: <288327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylutron: 0.2.11 -> 0.2.12
+Date: Fri, 16 Feb 2024 20:43:30 +0000
+Message-ID: <288332.merged.1708116210@nixpkgs.nixlore.dev>
+In-Reply-To: <288332@nixpkgs.nixlore.dev>
+References: <288332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288327#issuecomment-1949297991
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288332
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3459
+Merged into home-assistant as 330769255a201e0022673e98a7ec86bc8f03d2d3.

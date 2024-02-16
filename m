@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.coffea: 2024.1.0 -> 2024.2.1
-Date: Fri, 16 Feb 2024 08:08:05 +0000
-Message-ID: <289012.closed.1708070885@nixpkgs.nixlore.dev>
-In-Reply-To: <289012@nixpkgs.nixlore.dev>
-References: <289012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Fri, 16 Feb 2024 09:05:20 +0000
+Message-ID: <288841.c1948001053@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289012
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#issuecomment-1948001053
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build inochi-creator

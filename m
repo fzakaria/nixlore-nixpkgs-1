@@ -1,51 +1,70 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mattermost:_8.1.7_=E2=86=92_8.1.10?=
-Date: Fri, 16 Feb 2024 23:31:54 +0000
-Message-ID: <289406@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mattermost:_8.1.7_=E2=86=92_8.1.10?=
+Date: Fri, 16 Feb 2024 23:31:55 +0000
+Message-ID: <289406.patch.7423f3c416b2@nixpkgs.nixlore.dev>
+In-Reply-To: <289406@nixpkgs.nixlore.dev>
+References: <289406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289406/commits/7423f3c416b295ad2798893970b8c6ef778ccc92
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+These are security releases, release notes can be found here:
+https://docs.mattermost.com/deploy/legacy-self-hosted-changelog.html#release-v8-1-extended-support-release
 
-These are security releases, release notes can be found here: https://docs.mattermost.com/deploy/legacy-self-hosted-changelog.html#release-v8-1-extended-support-release
-
-Note on the use of `overrideModAttrs`: this is required because mattermost 8.1.10's go-modules derivation fails to build without first running `go mod tidy`. However, running `go mod tidy` requires network access and will thus fail in the module derivation itself, so we cannot just use a normal preBuild hook.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note on the use of `overrideModAttrs`: this is required because mattermost
+8.1.10's go-modules derivation fails to build without first running `go mod tidy`.
+However, running `go mod tidy` requires network access and will thus fail in
+the module derivation itself, so we cannot just use a normal preBuild hook.
 ---
+ pkgs/servers/mattermost/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289406
-base-commit: 276ae1146d5da0683339cea0508586209e19ed48
+diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+index 0b9a7a51da69..0abe7e659e27 100644
+--- a/pkgs/servers/mattermost/default.nix
++++ b/pkgs/servers/mattermost/default.nix
+@@ -8,21 +8,28 @@
+ 
+ buildGoModule rec {
+   pname = "mattermost";
+-  version = "8.1.7";
++  version = "8.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "mattermost";
+     repo = "mattermost";
+     rev = "v${version}";
+-    hash = "sha256-ZpjdJ1Uck0kM+togUKpxRij8V0jQX+12Meks+L1Tc90=";
++    hash = "sha256-eloO83koCNZOR/NYzUCdKOtVdF7rk+VrZ9U2bKWkxNU=";
+   } + "/server";
+ 
++  # this can probably be removed again in versions newer than 8.1.10
++  overrideModAttrs = (_: {
++    preBuild = ''
++      go mod tidy
++    '';
++  });
++
+   webapp = fetchurl {
+     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
+-    hash = "sha256-eORIoZLoxWdvuRlirJ7djBTgueIzlzIhRAoURy58zCA=";
++    hash = "sha256-qxFW/P+INcMKSzaGZtOOr1Mi/glgZeiKvQ+YN0qX070=";
+   };
+ 
+-  vendorHash = "sha256-RPnCAxksKppsjVtZYhwcoJuAmMJ85AstuoBFChKwAOk=";
++  vendorHash = "sha256-ZbLSxG9Gyhk7PBC2V6sMtrQNXvm+ugMfliFIHWO1VLs=";
+ 
+   subPackages = [ "cmd/mattermost" ];
+ 
+@@ -37,6 +44,7 @@ buildGoModule rec {
+     "-X github.com/mattermost/mattermost/server/public/model.BuildHash=v${version}"
+     "-X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=none"
+     "-X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=false"
++    "-X github.com/mattermost/mattermost/server/public/model.MockCWS=false"
+   ];
+ 
+   postInstall = ''

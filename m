@@ -1,15 +1,17 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "jdupak" <jdupak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sagittarius-scheme: 0.9.10 -> 0.9.11
-Date: Fri, 16 Feb 2024 10:06:15 +0000
-Message-ID: <289088.c1948088408@nixpkgs.nixlore.dev>
-In-Reply-To: <289088@nixpkgs.nixlore.dev>
-References: <289088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtrvsim: 0.9.6 -> 0.9.7
+Date: Fri, 16 Feb 2024 10:06:25 +0000
+Message-ID: <289197.r1884733843@nixpkgs.nixlore.dev>
+In-Reply-To: <289197@nixpkgs.nixlore.dev>
+References: <289197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289088#issuecomment-1948088408
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289197#pullrequestreview-1884733843
+X-GitHub-Login: jdupak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed a [bug report](https://bitbucket.org/ktakashi/sagittarius-scheme/issues/292/distribution-file-has-macos-stuff) with upstream.
+Approved.
+
+Reviewed-by: jdupak <jdupak@users.noreply.github.com>

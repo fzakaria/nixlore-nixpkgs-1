@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeseal: 0.25.0 -> 0.26.0
-Date: Fri, 16 Feb 2024 02:06:35 +0000
-Message-ID: <289189.patch.76f9f813aa7a@nixpkgs.nixlore.dev>
-In-Reply-To: <289189@nixpkgs.nixlore.dev>
-References: <289189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Fri, 16 Feb 2024 02:06:38 +0000
+Message-ID: <289108.c1947647835@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289189/commits/76f9f813aa7a736949d677667a17efbb5ba16460
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1947647835
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeseal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
-index eef739ebdbf4..921797d1591a 100644
---- a/pkgs/applications/networking/cluster/kubeseal/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeseal/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubeseal";
--  version = "0.25.0";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitnami-labs";
-     repo = "sealed-secrets";
-     rev = "v${version}";
--    sha256 = "sha256-maDfKFrszKexwzHw50iPu+aLLhi/QqKj6zmes9kS5Lk=";
-+    sha256 = "sha256-rOaczDGjocGpYEPJpMiveWE7sHU9L0Csx2nX0Z3IrBs=";
-   };
- 
--  vendorHash = "sha256-3SrfD+6Gg9T9Qtb2PbipJZTe8Szs8Cef/61alwgHUUA=";
-+  vendorHash = "sha256-UicMiSSSQzquNAHFpnWKbybimz3jjbBgWykhyRSU7ZI=";
- 
-   subPackages = [ "cmd/kubeseal" ];
- 
+@Samasaur1 sorry, it seems `gpuBuildLibs` wasn't updating `ollama`'s attributes because it's optional on `gpuIsEnabled`, which I forgot to update to include building on darwin. It was my oversight.

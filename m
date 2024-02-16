@@ -1,19 +1,20 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfd: 2.1.0 -> 2.2.0
-Date: Fri, 16 Feb 2024 08:32:50 +0000
-Message-ID: <289181.r1884565780@nixpkgs.nixlore.dev>
-In-Reply-To: <289181@nixpkgs.nixlore.dev>
-References: <289181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: migrate to pythonRelaxDepsHook
+Date: Fri, 16 Feb 2024 08:33:04 +0000
+Message-ID: <289233.c1947957097@nixpkgs.nixlore.dev>
+In-Reply-To: <289233@nixpkgs.nixlore.dev>
+References: <289233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289181#pullrequestreview-1884565780
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289233#issuecomment-1947957097
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 289233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
 
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+- appdaemon
+- appdaemon.dist

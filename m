@@ -1,49 +1,171 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptcollab: 0.6.4.7 -> 0.6.4.8
-Date: Fri, 16 Feb 2024 15:03:22 +0000
-Message-ID: <289297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptcollab: 0.6.4.7 -> 0.6.4.8
+Date: Fri, 16 Feb 2024 15:03:23 +0000
+Message-ID: <289297.patch.132162cb7ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <289297@nixpkgs.nixlore.dev>
+References: <289297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289297/commits/132162cb7ac45a060227613b030e0a4a476bb0a1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/fb0f2a91-1a57-470a-aabc-3d35f64a229b)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/ptcollab/default.nix | 61 --------------------
+ pkgs/by-name/pt/ptcollab/package.nix         | 61 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +-
+ 3 files changed, 64 insertions(+), 62 deletions(-)
+ delete mode 100644 pkgs/applications/audio/ptcollab/default.nix
+ create mode 100644 pkgs/by-name/pt/ptcollab/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289297
-base-commit: b97a52e175b85f01af55abf8d99968eb4b44037c
+diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
+deleted file mode 100644
+index ca98012c3ff5..000000000000
+--- a/pkgs/applications/audio/ptcollab/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ mkDerivation
+-, lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, libvorbis
+-, pkg-config
+-, qmake
+-, qtbase
+-, qttools
+-, qtmultimedia
+-, rtmidi
+-}:
+-
+-mkDerivation rec {
+-  pname = "ptcollab";
+-  version = "0.6.4.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "yuxshao";
+-    repo = "ptcollab";
+-    rev = "v${version}";
+-    hash = "sha256-KYNov/HbKM2d8VVO8iyWA3XWFDE9iWeKkRCNC1xlPNw=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    qmake
+-    qttools
+-  ];
+-
+-  buildInputs = [
+-    libvorbis
+-    qtbase
+-    qtmultimedia
+-    rtmidi
+-  ];
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # Move appbundles to Applications before wrapping happens
+-    mkdir $out/Applications
+-    mv $out/{bin,Applications}/ptcollab.app
+-  '';
+-
+-  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # Link to now-wrapped binary inside appbundle
+-    ln -s $out/{Applications/ptcollab.app/Contents/MacOS,bin}/ptcollab
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Experimental pxtone editor where you can collaborate with friends";
+-    homepage = "https://yuxshao.github.io/ptcollab/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ OPNA2608 ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/by-name/pt/ptcollab/package.nix b/pkgs/by-name/pt/ptcollab/package.nix
+new file mode 100644
+index 000000000000..f03d89e7c490
+--- /dev/null
++++ b/pkgs/by-name/pt/ptcollab/package.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, nix-update-script
++, libsForQt5
++, libvorbis
++, pkg-config
++, rtmidi
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ptcollab";
++  version = "0.6.4.8";
++
++  src = fetchFromGitHub {
++    owner = "yuxshao";
++    repo = "ptcollab";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-9u2K79QJRfYKL66e1lsRrQMEqmKTWbK+ucal3/u4rP4=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ] ++ (with libsForQt5; [
++    qmake
++    qttools
++    wrapQtAppsHook
++  ]);
++
++  buildInputs = [
++    libvorbis
++    rtmidi
++  ] ++ (with libsForQt5; [
++    qtbase
++    qtmultimedia
++  ]);
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Move appbundles to Applications before wrapping happens
++    mkdir $out/Applications
++    mv $out/{bin,Applications}/ptcollab.app
++  '';
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Link to now-wrapped binary inside appbundle
++    ln -s $out/{Applications/ptcollab.app/Contents/MacOS,bin}/ptcollab
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Experimental pxtone editor where you can collaborate with friends";
++    homepage = "https://yuxshao.github.io/ptcollab/";
++    changelog = "https://github.com/yuxshao/ptcollab/releases/tag/v${finalAttrs.version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ OPNA2608 ];
++    platforms = platforms.all;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3023859f6f6..11581d2603d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30326,7 +30326,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreAudio Foundation;
+   };
+ 
+-  ptcollab = libsForQt5.callPackage ../applications/audio/ptcollab { };
++  ptcollab = callPackage ../by-name/pt/ptcollab/package.nix {
++    stdenv = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
++  };
+ 
+   schismtracker = callPackage ../applications/audio/schismtracker {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;

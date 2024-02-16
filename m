@@ -1,15 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: update the hash for the 2.13.4 release
-Date: Fri, 16 Feb 2024 17:38:33 +0000
-Message-ID: <289334.merged.1708105113@nixpkgs.nixlore.dev>
-In-Reply-To: <289334@nixpkgs.nixlore.dev>
-References: <289334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] rPackages.arrow: fix for current CRAN version 14.0.0.2
+Date: Fri, 16 Feb 2024 17:42:37 +0000
+Message-ID: <289274.c1948969546@nixpkgs.nixlore.dev>
+In-Reply-To: <289274@nixpkgs.nixlore.dev>
+References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289334
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274#issuecomment-1948969546
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5185539c51ba658e70b29e01c0c320a85f4e2098.
+Result of `nixpkgs-review pr 289274` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+- python312Packages.rpy2
+- python312Packages.rpy2.dist
+
+  13 packages built:
+
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.radian
+- python311Packages.radian.dist
+- python311Packages.rchitect
+- python311Packages.rchitect.dist
+- python311Packages.rpy2
+- python311Packages.rpy2.dist
+- python312Packages.radian
+- python312Packages.radian.dist
+- python312Packages.rchitect
+- python312Packages.rchitect.dist
+- quarto

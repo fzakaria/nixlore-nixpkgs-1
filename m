@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] construct: init at 0.1.0
-Date: Fri, 16 Feb 2024 03:15:44 +0000
-Message-ID: <289114.rc1491912547@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 03:15:48 +0000
+Message-ID: <289114.rc1491912567@nixpkgs.nixlore.dev>
 In-Reply-To: <289114.patch.891957097744@nixpkgs.nixlore.dev>
 References: <289114@nixpkgs.nixlore.dev> <289114.patch.891957097744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1491912547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1491912567
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/co/construct/package.nix b/pkgs/by-name/co/construct/package.nix
 > @@ -0,0 +1,37 @@
-> +{ llvmPackages
-> +, stdenv
-> +, lib
-> +, fetchFromGitHub
-> +, boost
-> +}:
+> [...]
+> +  pname = "construct";
+> +  version = "master";
 > +
-> +stdenv.mkDerivation rec {
+> +  src = fetchFromGitHub {
+> +    owner = "Thomas-de-Bock";
+> +    repo = pname;
+> +    rev = "b109a7f67253364af2c405506a461935c6c887b6";
+> +    sha256 = "sha256-pOoqjtFkvMtof+YjV47JPu5tw/U6CU/MpL+C1Z1pgrE=";
 
-From what I've picked up `finalAttrs` is preferred over `rec`, maybe someone more familiar with the details could chime in and provide some background information in this?
+Use of the `hash` keyword is preferred over `sha256`:
 
 ```suggestion
-stdenv.mkDerivation (finalAttrs: {
+    hash = "sha256-pOoqjtFkvMtof+YjV47JPu5tw/U6CU/MpL+C1Z1pgrE=";
 ```

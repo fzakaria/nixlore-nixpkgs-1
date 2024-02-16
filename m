@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyprecice: 2.5.0.4 -> 3.0.0.0
-Date: Fri, 16 Feb 2024 04:11:48 +0000
-Message-ID: <289210.patch.c3496b72ca4c@nixpkgs.nixlore.dev>
-In-Reply-To: <289210@nixpkgs.nixlore.dev>
-References: <289210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Fri, 16 Feb 2024 04:12:27 +0000
+Message-ID: <289108.rc1491936170@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289210/commits/c3496b72ca4c4d99878240806a5d4780e57d47ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#discussion_r1491936170
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyprecice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/ollama/patch/remove-git.patch b/pkgs/tools/misc/ollama/patch/remove-git.patch
+> @@ -0,0 +1,71 @@
+> [...]
+> +-            (cd ${LLAMACPP_DIR} && git apply ${patch})
+> +-        done
+> +-    fi
+> +-
+> +-    # Avoid duplicate main symbols when we link into the cgo binary
+> +-    sed -e 's/int main(/int __main(/g' <${LLAMACPP_DIR}/examples/server/server.cpp >${LLAMACPP_DIR}/examples/server/server.cpp.tmp &&
+> +-        mv ${LLAMACPP_DIR}/examples/server/server.cpp.tmp ${LLAMACPP_DIR}/examples/server/server.cpp
+> ++    patch -i '@cmakeIncludePatch@' "${LLAMACPP_DIR}/examples/server/CMakeLists.txt"
 
-diff --git a/pkgs/development/python-modules/pyprecice/default.nix b/pkgs/development/python-modules/pyprecice/default.nix
-index ebc8c4234375..f6c5d8fc2387 100644
---- a/pkgs/development/python-modules/pyprecice/default.nix
-+++ b/pkgs/development/python-modules/pyprecice/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyprecice";
--  version = "2.5.0.4";
-+  version = "3.0.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "precice";
-     repo = "python-bindings";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Nau4ytOSv5WOly/hbHO2M6Rgx1ileJrzfCfNJFnwVaw=";
-+    hash = "sha256-iW3Mll28Z3Ew+eIJxeF1HR7JhVhXs9FiYaAb5TwYSpg=";
-   };
- 
-   nativeBuildInputs = [
+Similar - we'll need to keep resolving conflicts here. How about:
+```
+    patch -i '@cmakeIncludePatch@' "${LLAMACPP_DIR}/examples/server/CMakeLists.txt"
+    return
+
+    # rest of the function unchanged
+```
+at the top?

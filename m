@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "edmundmiller" <edmundmiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gerbolyze: init at v3.1.7, gerbonara: init at v1.2.0
-Date: Fri, 16 Feb 2024 15:18:47 +0000
-Message-ID: <286368.c1948589777@nixpkgs.nixlore.dev>
-In-Reply-To: <286368@nixpkgs.nixlore.dev>
-References: <286368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
+Date: Fri, 16 Feb 2024 18:43:26 +0000
+Message-ID: <286496.rc1492855776@nixpkgs.nixlore.dev>
+In-Reply-To: <286496.rc1489697276@nixpkgs.nixlore.dev>
+References: <286496@nixpkgs.nixlore.dev> <286496.rc1489697276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368#issuecomment-1948589777
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#discussion_r1492855776
+X-GitHub-Login: edmundmiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg darwin is unhappy, consider marking it broken on darwin
+> diff --git a/pkgs/applications/science/biology/nf-core/default.nix b/pkgs/applications/science/biology/nf-core/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    rich-click
+> +    setuptools
+> +    tabulate
+> +    trogon
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+
+Didn't know that was a thing! Cool!

@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.56.1 -> 1.56.2
-Date: Fri, 16 Feb 2024 12:05:07 +0000
-Message-ID: <289155.merged.1708085107@nixpkgs.nixlore.dev>
-In-Reply-To: <289155@nixpkgs.nixlore.dev>
-References: <289155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.2.6 -> 4.2.7
+Date: Fri, 16 Feb 2024 12:05:34 +0000
+Message-ID: <289258.r1884958898@nixpkgs.nixlore.dev>
+In-Reply-To: <289258@nixpkgs.nixlore.dev>
+References: <289258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289258#pullrequestreview-1884958898
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e50b4111cdbf5a7db57d1ff9470b2d11e636408c.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

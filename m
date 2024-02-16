@@ -1,38 +1,54 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.62.162 -> 1.62.165
+Subject: [PATCH 1/1] alsa-ucm-conf: drop conflicting upstream patch
 Date: Fri, 16 Feb 2024 21:45:35 +0000
-Message-ID: <289387.patch.1a2f34e15d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <289387@nixpkgs.nixlore.dev>
-References: <289387@nixpkgs.nixlore.dev>
+Message-ID: <289388.patch.0e64c89ef143@nixpkgs.nixlore.dev>
+In-Reply-To: <289388@nixpkgs.nixlore.dev>
+References: <289388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289387/commits/1a2f34e15d1df0327f91327f0a7883ede1f336d0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289388/commits/0e64c89ef1432e683cd1f755863e6f139cdbb67d
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-62-165/531611
-(cherry picked from commit 54acbcdf03e42620629fc58f5f62f9d4c85767b1)
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without the change the build fails on `staging` as:
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 6b39791e5145..be9437cea63e 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -92,11 +92,11 @@ in
+    alsa-ucm-conf> Running phase: patchPhase
+    alsa-ucm-conf> applying patch /nix/store/m1yxcbpkxrqjp7kml9ij2x4i1y5zc0m2-alsa-ucm-conf-splitpcm-device-argument-fix.patch
+    alsa-ucm-conf> patching file ucm2/common/pcm/split.conf
+    alsa-ucm-conf> Reversed (or previously applied) patch detected!  Assume -R? [n]
+    alsa-ucm-conf> Apply anyway? [n]
+    alsa-ucm-conf> Skipping patch.
+    alsa-ucm-conf> 1 out of 1 hunk ignored -- saving rejects to file ucm2/common/pcm/split.conf.rej
+---
+ pkgs/by-name/al/alsa-ucm-conf/package.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
+index 786528054067..76e90f672018 100644
+--- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
++++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch }:
++{ lib, stdenv, fetchurl }:
  
  stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.62.162";
-+  version = "1.62.165";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    hash = "sha256-hQG6LHYPhqzfgR0Z7R+hXB1vEVDd6VEyIttSae15Mpo=";
-+    hash = "sha256-FyTHFoPP4u5BF3vrgBnM5aFLPfijMzmkq06HXMDvv4k=";
+   pname = "alsa-ucm-conf";
+@@ -9,16 +9,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-OHwBzzDioWdte49ysmgc8hmrynDdHsKp4zrdW/P+roE=";
    };
  
-   dontConfigure = true;
+-  patches = [
+-    (fetchpatch {
+-      # ToDo: Remove this patch in the next package upgrade
+-      # Fixes SplitPCM to make some audio devices work with alsa-ucm-conf v1.2.10 again
+-      name = "alsa-ucm-conf-splitpcm-device-argument-fix.patch";
+-      url = "https://github.com/alsa-project/alsa-ucm-conf/commit/b68aa52acdd2763fedad5eec0f435fbf43e5ccc6.patch";
+-      hash = "sha256-8WE4+uhi4W7cCSZYmL7uFpcHJ9muX09UkGXyZIpEd9I=";
+-    })
+-  ];
+-
+   dontBuild = true;
+ 
+   installPhase = ''

@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python312Packages.fakeredis: 2.21.0 -> 2.21.1
-Date: Fri, 16 Feb 2024 12:50:38 +0000
-Message-ID: <289274.patch.b4d83cb1a41f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] kubeshark: 52.1.30 -> 52.1.45
+Date: Fri, 16 Feb 2024 12:50:39 +0000
+Message-ID: <289274.patch.92440598c5de@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/b4d83cb1a41f68d04bcfd62ce267f74a854afa74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/92440598c5de2dd0126f96399b867c1ee44c5cdf
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dsoftwareinc/fakeredis-py/compare/refs/tags/v2.21.0...v2.21.1
-
-Changelog: https://github.com/cunla/fakeredis-py/releases/tag/v2.21.1
 ---
- pkgs/development/python-modules/fakeredis/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/kubeshark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index df8e34dafffe..a63c257fc680 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/applications/networking/cluster/kubeshark/default.nix b/pkgs/applications/networking/cluster/kubeshark/default.nix
+index e60da24772cc..4149962e49ff 100644
+--- a/pkgs/applications/networking/cluster/kubeshark/default.nix
++++ b/pkgs/applications/networking/cluster/kubeshark/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "fakeredis";
--  version = "2.21.0";
-+  version = "2.21.1";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "kubeshark";
+-  version = "52.1.30";
++  version = "52.1.45";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "dsoftwareinc";
-     repo = "fakeredis-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-A+XOCWeXVt8SUkKM+TKra8xODuCD0QE9+/8FefUt4OY=";
-+    hash = "sha256-2+ZZTWhUb6rj7oWPnDP0PJUHj0CJpOD8iZxmtO4xSbo=";
+   src = fetchFromGitHub {
+     owner = "kubeshark";
+     repo = "kubeshark";
+     rev = "v${version}";
+-    hash = "sha256-9nlPfWKgx56evxJkW+iRWJCBxqmMaBH0nCJBAAoibJc=";
++    hash = "sha256-XxdOXcdXkMedhhuVbWNnW0ONVmEhsXyFqyN2moj46Nc=";
    };
  
-   nativeBuildInputs = [
+   vendorHash = "sha256-SmvO9DYOXxnmN2dmHPPOguVwEbWSH/xNLBB+idpzopo=";

@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] doppler: 3.66.5 -> 3.67.0
-Date: Fri, 16 Feb 2024 12:50:23 +0000
-Message-ID: <289274.patch.8c5062087647@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] portfolio-filemanager: 1.0.0 -> 1.0.1
+Date: Fri, 16 Feb 2024 12:50:24 +0000
+Message-ID: <289274.patch.5d4dc94ae225@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/8c5062087647a7637be36e4ce2b8836a2e4531df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/5d4dc94ae225fcc3498b4773f21d028def651e1f
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/doppler/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../file-managers/portfolio-filemanager/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
-index 92b964ad2c95..c90cf8c2725e 100644
---- a/pkgs/tools/security/doppler/default.nix
-+++ b/pkgs/tools/security/doppler/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/applications/file-managers/portfolio-filemanager/default.nix b/pkgs/applications/file-managers/portfolio-filemanager/default.nix
+index 3ee1f0c03ebf..deb70fd902ec 100644
+--- a/pkgs/applications/file-managers/portfolio-filemanager/default.nix
++++ b/pkgs/applications/file-managers/portfolio-filemanager/default.nix
+@@ -18,7 +18,7 @@
  
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.66.5";
-+  version = "3.67.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "portfolio";
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-/kcGfTDthm4gp1M4lSeY1x8Q7EWVX2pZVjF2rAbz+Es=";
-+    sha256 = "sha256-aBdpcmKv8EwUu8MKsC/aoSkiXf+JuTmhpGrPauWpThc=";
+   format = "other";
+ 
+@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "tchx84";
+     repo = "Portfolio";
+     rev = "v${version}";
+-    hash = "sha256-ahVrOyyF/7X19ZJcHQ4YbC+4b96CPEnns7TUAFCvKao=";
++    hash = "sha256-IbzAkHlD6duXkPJRSyD9HJ/JHP8+IR7vIGFp2ESbBug=";
    };
  
--  vendorHash = "sha256-FOmaK6S61fkzybpDx6qfi6m4e2IaqBpavaFhEgIvmqw=";
-+  vendorHash = "sha256-NUHWKPszQH/pvnA+j65+bJ6t+C0FDRRbTviqkYztpE4=";
- 
-   ldflags = [
-     "-s -w"
+   postPatch = ''

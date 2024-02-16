@@ -1,34 +1,42 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 2.13.3 -> 2.13.4
-Date: Fri, 16 Feb 2024 16:41:54 +0000
-Message-ID: <289096.c1948852485@nixpkgs.nixlore.dev>
-In-Reply-To: <289096@nixpkgs.nixlore.dev>
-References: <289096@nixpkgs.nixlore.dev>
+Subject: Documentation: oomd.nix: incorrect remark about fedora defaults
+Date: Fri, 16 Feb 2024 16:42:05 +0000
+Message-ID: <289329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289096#issuecomment-1948852485
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289329
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get different source hash:
+## Problem
 
-```
-$ nix-build -A cppcheck
-these 2 derivations will be built:
-  /nix/store/y3vakzqw2x12ncjxm5jlvn7021zyzkfm-source.drv
-  /nix/store/rqxyc4wrd23v8p86x17wdmb48108gjwy-cppcheck-2.13.4.drv
-building '/nix/store/y3vakzqw2x12ncjxm5jlvn7021zyzkfm-source.drv'...
+On [here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/system/boot/systemd/oomd.nix#L13), it says that fedora enables the first and third options, but if you check the current commit of the systemd.spec file, you can see that fedora enables the system and user slices, not the root slice.
 
-trying https://github.com/danmar/cppcheck/archive/2.13.4.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 3560k    0 3560k    0     0  2161k      0 --:--:--  0:00:01 --:--:-- 3430k
-unpacking source archive /build/2.13.4.tar.gz
-error: hash mismatch in fixed-output derivation '/nix/store/y3vakzqw2x12ncjxm5jlvn7021zyzkfm-source.drv':
-         specified: sha256-YCE4TAi5eNUosQMsTn0kEcUh1AVw4rssrj+xB+ef4bE=
-            got:    sha256-Bz8ACCsxKfN1Y8TpS+oD/6lixLItL1TQR0Ud4gj1txk=
-error: 1 dependencies of derivation '/nix/store/rqxyc4wrd23v8p86x17wdmb48108gjwy-cppcheck-2.13.4.drv' failed to build
-```
+## Proposal
+
+Fix the comment.
+
+## Checklist
+
+- [*] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [*] checked [open documentation issues] for possible duplicates
+- [*] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289329

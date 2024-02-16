@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python311Packages.python-socketio: 5.10.0 -> 5.11.1
-Date: Fri, 16 Feb 2024 12:49:04 +0000
-Message-ID: <289274.patch.4c70a1663b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] elvish: 0.20.0 -> 0.20.1
+Date: Fri, 16 Feb 2024 12:49:05 +0000
+Message-ID: <289274.patch.243b820e0db5@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/4c70a1663b56c526b01cea5adfa518697e63d671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/243b820e0db52606b8a6e95ffb1af6967f977b02
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-socketio/default.nix | 4 ++--
+ pkgs/by-name/el/elvish/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index f8e189f4bd8c..bf6ce265e016 100644
---- a/pkgs/development/python-modules/python-socketio/default.nix
-+++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/by-name/el/elvish/package.nix b/pkgs/by-name/el/elvish/package.nix
+index 408923b50cb0..bd3e746377a3 100644
+--- a/pkgs/by-name/el/elvish/package.nix
++++ b/pkgs/by-name/el/elvish/package.nix
+@@ -6,7 +6,7 @@
  
- buildPythonPackage rec {
-   pname = "python-socketio";
--  version = "5.10.0";
-+  version = "5.11.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "miguelgrinberg";
-     repo = "python-socketio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nlzTzIswMRjvJ9l9TOtVvRvbKlQPvNH0/P1NIbQCmy8=";
-+    hash = "sha256-miIl/+3JtjtoQaS6Jy0M9lPQJQp3VlpvrO5Hqlrq5JM=";
+ let
+   pname = "elvish";
+-  version = "0.20.0";
++  version = "0.20.1";
+ in
+ buildGoModule {
+   inherit pname version;
+@@ -15,7 +15,7 @@ buildGoModule {
+     owner = "elves";
+     repo = "elvish";
+     rev = "v${version}";
+-    hash = "sha256-aaj2P1V31FnRehrUh+aqpPa8QwRrUezKwAa8WBa4X0w=";
++    hash = "sha256-lKrX38gVUhYwwuNF25LcZ+TytP4vx/GO7ay6Au4BBZA=";
    };
  
-   nativeBuildInputs = [
+   vendorHash = "sha256-sgVGqpncV7Ylok5FRcV01a3MCX6UdZvTt3nfVh5L2so=";

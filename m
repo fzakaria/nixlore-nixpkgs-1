@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] prowler: 3.12.1 -> 3.13.0, python311Packages.msgraph-sdk: init at 1.1.0
-Date: Fri, 16 Feb 2024 10:09:19 +0000
-Message-ID: <289246.c1948092797@nixpkgs.nixlore.dev>
-In-Reply-To: <289246@nixpkgs.nixlore.dev>
-References: <289246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: set k8 home permissions correctly
+Date: Fri, 16 Feb 2024 10:10:26 +0000
+Message-ID: <289227.r1884740793@nixpkgs.nixlore.dev>
+In-Reply-To: <289227@nixpkgs.nixlore.dev>
+References: <289227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246#issuecomment-1948092797
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289227#pullrequestreview-1884740793
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`parsedmarc` will add a limitation: https://github.com/domainaware/parsedmarc/pull/466
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo-rs: 0.2.1 -> 0.2.2
-Date: Fri, 16 Feb 2024 09:02:18 +0000
-Message-ID: <289123.merged.1708074138@nixpkgs.nixlore.dev>
-In-Reply-To: <289123@nixpkgs.nixlore.dev>
-References: <289123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nss_latest: 3.97 -> 3.98
+Date: Fri, 16 Feb 2024 09:04:00 +0000
+Message-ID: <289240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289123
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289240
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d48e0abe80a4ca82ae28890fafcd5162142cf672.
+Bot-based backport to `release-23.11`, triggered by a label in #289161.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289240
+base-commit: f1b1d073cd1fce637ce4d14bbd6ffbd430ae0b33

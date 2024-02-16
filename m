@@ -1,68 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.wcwidth: 0.2.12 -> 0.2.13
-Date: Fri, 16 Feb 2024 08:05:45 +0000
-Message-ID: <289229.patch.6898582da23c@nixpkgs.nixlore.dev>
-In-Reply-To: <289229@nixpkgs.nixlore.dev>
-References: <289229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] graylog-5_0: mark with `knownVulnerabilities` CVE-2024-24823 & CVE-2024-24824
+Date: Fri, 16 Feb 2024 08:16:21 +0000
+Message-ID: <289143.merged.1708071381@nixpkgs.nixlore.dev>
+In-Reply-To: <289143@nixpkgs.nixlore.dev>
+References: <289143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289229/commits/6898582da23cd186d9b4cefc37da7cd7c739b8d2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289143
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jquast/wcwidth/releases/tag/0.2.13
----
- .../python-modules/wcwidth/default.nix         | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-index ee12162a0632..52a411b23269 100644
---- a/pkgs/development/python-modules/wcwidth/default.nix
-+++ b/pkgs/development/python-modules/wcwidth/default.nix
-@@ -1,15 +1,21 @@
--{ lib, fetchPypi, buildPythonPackage, pytestCheckHook
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
- , setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "wcwidth";
--  version = "0.2.12";
-+  version = "0.2.13";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8BwQTv31eXG8t1bwVN1Y3exSBN0V+jHWUD6leUfZfAI=";
-+    hash = "sha256-cuoMBjmesobZeP3ttpI6nrR+HEhs5j6bTmT8GDA5crU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -23,6 +29,10 @@ buildPythonPackage rec {
-   # To prevent infinite recursion with pytest
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "wcwidth"
-+  ];
-+
-   meta = with lib; {
-     description = "Measures number of Terminal column cells of wide-character codes";
-     longDescription = ''
-@@ -32,6 +42,8 @@ buildPythonPackage rec {
-       no 3rd-party dependencies.
-     '';
-     homepage = "https://github.com/jquast/wcwidth";
-+    changelog = "https://github.com/jquast/wcwidth/releases/tag/${version}";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+Merged into release-23.11 as c0d4fde54289e020902583a27788b49d3bbc9bd8.

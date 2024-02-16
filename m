@@ -1,44 +1,35 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] nixos/systemd.oomd: set the memory pressure thresholds as mkDefault
-Date: Fri, 16 Feb 2024 12:49:16 +0000
-Message-ID: <289274.patch.5251c65e783f@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] homebank: 5.7.3 -> 5.7.4
+Date: Fri, 16 Feb 2024 12:49:17 +0000
+Message-ID: <289274.patch.f2cbf5b8a5aa@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/5251c65e783f6562f69c9e21f528c809715e1470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/f2cbf5b8a5aaec33e1a512fb8bd2dc21bb705604
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These should be defaults as they're pretty reasonable to want to
-override as a user. Unsure how to change the slice defaults to be
-overridable, that should probably be a later conversation.
 ---
- nixos/modules/system/boot/systemd/oomd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/office/homebank/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
-index 000b18c01609..edc25784367a 100644
---- a/nixos/modules/system/boot/systemd/oomd.nix
-+++ b/nixos/modules/system/boot/systemd/oomd.nix
-@@ -49,15 +49,15 @@ in {
+diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
+index 4a3272a4e599..e8616cfef80f 100644
+--- a/pkgs/applications/office/homebank/default.nix
++++ b/pkgs/applications/office/homebank/default.nix
+@@ -3,10 +3,10 @@
  
-     systemd.slices."-".sliceConfig = lib.mkIf cfg.enableRootSlice {
-       ManagedOOMMemoryPressure = "kill";
--      ManagedOOMMemoryPressureLimit = "80%";
-+      ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
-     };
-     systemd.slices."system".sliceConfig = lib.mkIf cfg.enableSystemSlice {
-       ManagedOOMMemoryPressure = "kill";
--      ManagedOOMMemoryPressureLimit = "80%";
-+      ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
-     };
-     systemd.slices."user-".sliceConfig = lib.mkIf cfg.enableUserSlices {
-       ManagedOOMMemoryPressure = "kill";
--      ManagedOOMMemoryPressureLimit = "80%";
-+      ManagedOOMMemoryPressureLimit = lib.mkDefault "80%";
-     };
-     systemd.user.units."slice" = lib.mkIf cfg.enableUserSlices {
-       text = ''
+ stdenv.mkDerivation rec {
+   pname = "homebank";
+-  version = "5.7.3";
++  version = "5.7.4";
+   src = fetchurl {
+     url = "https://www.gethomebank.org/public/sources/homebank-${version}.tar.gz";
+-    hash = "sha256-ad8XKlmazWZim/mLNmnsFSy5Oni7yv3HQxYX3SXzXcU=";
++    hash = "sha256-Qs5xRsh16gyjyTORtqm/RxTbRiHGP0oJTcxviYW7VOQ=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook intltool ];

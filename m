@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] tailscale: 1.58.2 -> 1.60.0
-Date: Fri, 16 Feb 2024 12:47:01 +0000
-Message-ID: <289272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.58.2 -> 1.60.0
+Date: Fri, 16 Feb 2024 12:47:02 +0000
+Message-ID: <289228.c1948328443@nixpkgs.nixlore.dev>
+In-Reply-To: <289228@nixpkgs.nixlore.dev>
+References: <289228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289228#issuecomment-1948328443
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #289228.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289272
-base-commit: 073750a22d4250a184e906795bb533f2d1d0455e
+Successfully created backport PR for `release-23.11`:
+- #289272

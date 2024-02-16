@@ -1,83 +1,40 @@
 From: "Lucas Bergman" <lucas@bergmans.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] moneydance: init at 2023.3_5064
-Date: Fri, 16 Feb 2024 12:49:54 +0000
-Message-ID: <289274.patch.b423db0ebb88@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] moneydance: add 'jvmFlags'
+Date: Fri, 16 Feb 2024 12:49:55 +0000
+Message-ID: <289274.patch.388a736c162a@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/b423db0ebb88acc622c3fdfbcbd5669b51e1523e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/388a736c162abfaa261dbf6a13399fc78e582592
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moneydance is a proprietary, full featured financial application that runs
-on the JVM.
-
-https://infinitekind.com/moneydance
-
-fixes #277931
+An example use case is that Java/Swing UIs, including Moneydance, are
+often difficult to use on very high-resolution screens but can be fixed by
+adding something like `-Dsun.java2d.uiScale=2` to JVM flags.
 ---
- pkgs/by-name/mo/moneydance/package.nix | 52 ++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/mo/moneydance/package.nix
+ pkgs/by-name/mo/moneydance/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-new file mode 100644
-index 000000000000..44bd8c220412
---- /dev/null
+index 44bd8c220412..5222684f706b 100644
+--- a/pkgs/by-name/mo/moneydance/package.nix
 +++ b/pkgs/by-name/mo/moneydance/package.nix
-@@ -0,0 +1,52 @@
-+{ lib, stdenv, fetchzip, makeWrapper, openjdk21, openjfx21, }:
-+let jdk = openjdk21.override { enableJavaFX = true; };
-+in stdenv.mkDerivation (finalAttrs: {
-+  pname = "moneydance";
-+  version = "2023.3_5064";
-+
-+  src = fetchzip {
-+    url = "https://infinitekind.com/stabledl/${finalAttrs.version}/moneydance-linux.tar.gz";
-+    hash = "sha256-jHr1V/gV1seenw2Q0/G405lTiabEYEsOS8p/XyByrtM=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ jdk openjfx21 ];
-+
-+  # Note the double escaping in the call to makeWrapper. The escapeShellArgs
-+  # call quotes each element of the flags list as a word[1] and returns a
-+  # space-separated result; the escapeShellArg call quotes that result as a
-+  # single word to pass to --add-flags. The --add-flags implementation[2]
-+  # loops over the words in its argument.
-+  #
-+  # 1. https://www.gnu.org/software/bash/manual/html_node/Word-Splitting.html
-+  # 2. https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh
-+  installPhase = let
-+    finalJvmFlags = [
-+      "-client"
-+      "--add-modules"
-+      "javafx.swing,javafx.controls,javafx.graphics"
-+      "-classpath"
-+      "${placeholder "out"}/libexec/*"
-+    ] ++ [ "Moneydance" ];
-+  in ''
-+    runHook preInstall
-+
-+    mkdir -p $out/libexec $out/bin
-+    cp -p $src/lib/* $out/libexec/
-+    makeWrapper ${jdk}/bin/java $out/bin/moneydance \
-+      --add-flags ${lib.escapeShellArg (lib.escapeShellArgs finalJvmFlags)}
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = { inherit jdk; };
-+
-+  meta = {
-+    homepage = "https://infinitekind.com/moneydance";
-+    description = "An easy to use and full-featured personal finance app that doesn't compromise your privacy";
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+    license = lib.licenses.unfree;
-+    platforms = jdk.meta.platforms;
-+    maintainers = [ lib.maintainers.lucasbergman ];
-+  };
-+})
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchzip, makeWrapper, openjdk21, openjfx21, }:
++{ lib, stdenv, fetchzip, makeWrapper, openjdk21, openjfx21, jvmFlags ? [ ] }:
+ let jdk = openjdk21.override { enableJavaFX = true; };
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "moneydance";
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation (finalAttrs: {
+       "javafx.swing,javafx.controls,javafx.graphics"
+       "-classpath"
+       "${placeholder "out"}/libexec/*"
+-    ] ++ [ "Moneydance" ];
++    ] ++ jvmFlags ++ [ "Moneydance" ];
+   in ''
+     runHook preInstall
+ 

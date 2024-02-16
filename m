@@ -1,102 +1,61 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python311Packages.neoteroi-mkdocs: init at 1.0.4
-Date: Fri, 16 Feb 2024 12:49:09 +0000
-Message-ID: <289274.patch.cb06864ca7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] graylog-5_0: remove
+Date: Fri, 16 Feb 2024 12:49:10 +0000
+Message-ID: <289274.patch.db03d059e18e@nixpkgs.nixlore.dev>
 In-Reply-To: <289274@nixpkgs.nixlore.dev>
 References: <289274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/cb06864ca7db590d5fefc3fde8830b77c66470ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274/commits/db03d059e18e19a6837d37593f9de0c8fe6ce957
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../neoteroi-mkdocs/default.nix               | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/neoteroi-mkdocs/default.nix
+ pkgs/tools/misc/graylog/5.0.nix | 9 ---------
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 3 files changed, 1 insertion(+), 11 deletions(-)
+ delete mode 100644 pkgs/tools/misc/graylog/5.0.nix
 
-diff --git a/pkgs/development/python-modules/neoteroi-mkdocs/default.nix b/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
-new file mode 100644
-index 000000000000..30b226c6d5bb
---- /dev/null
-+++ b/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
-@@ -0,0 +1,63 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  click,
-+  essentials-openapi,
-+  flask,
-+  hatchling,
-+  httpx,
-+  jinja2,
-+  mkdocs,
-+  pytestCheckHook,
-+  pythonImportsCheckHook,
-+  rich,
-+  setuptools,
-+}:
-+buildPythonPackage rec {
-+  pname = "neoteroi-mkdocs";
-+  version = "1.0.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Neoteroi";
-+    repo = "mkdocs-plugins";
-+    rev = "v${version}";
-+    hash = "sha256-UyTlgKWdBWckI9sBL4GRQtgNHYpHpZlWVOdmdQ+7lss=";
-+  };
-+
-+  buildInputs = [
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    flask
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    essentials-openapi
-+    click
-+    jinja2
-+    httpx
-+    mkdocs
-+    rich
-+  ];
-+
-+  disabledTests = [
-+    "test_contribs" # checks against its own git repository
-+  ];
-+
-+  pythonImportsCheck = [
-+    "neoteroi.mkdocs"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Neoteroi/mkdocs-plugins";
-+    description = "Plugins for MkDocs";
-+    changelog = "https://github.com/Neoteroi/mkdocs-plugins/releases/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [aldoborrero zimbatm];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b596149cbc2..96c6b16a3f59 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8313,6 +8313,8 @@ self: super: with self; {
+diff --git a/pkgs/tools/misc/graylog/5.0.nix b/pkgs/tools/misc/graylog/5.0.nix
+deleted file mode 100644
+index 40b296010cd4..000000000000
+--- a/pkgs/tools/misc/graylog/5.0.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{ callPackage, lib, ...}:
+-let
+-  buildGraylog = callPackage ./graylog.nix {};
+-in buildGraylog {
+-  version = "5.0.8";
+-  sha256 = "sha256-TGJm2PGoXaLhlzyfSWKScEJxEGObTVttpEEaczsXHiA=";
+-  maintainers = [ lib.maintainers.f2k1de ];
+-  license = lib.licenses.sspl;
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ab5ae61c711..3dc17fe57bfb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -402,6 +402,7 @@ mapAliases ({
+   graylog-3_3 = throw "graylog 3.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 3.x to latest series."; # Added 2023-10-09
+   graylog-4_0 = throw "graylog 4.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 4.x to latest series."; # Added 2023-10-09
+   graylog-4_3 = throw "graylog 4.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 4.x to latest series."; # Added 2023-10-09
++  graylog-5_0 = throw "graylog 5.0.x is EOL. Please consider downgrading nixpkgs if you need an upgrade from 5.0.x to latest series."; # Added 2024-02-15
+   gr-gsm = throw "'gr-gsm' has been renamed to/replaced by 'gnuradio3_7.pkgs.gsm'"; # Converted to throw 2023-09-10
+   gringo = clingo; # added 2022-11-27
+   gr-limesdr = throw "'gr-limesdr' has been renamed to/replaced by 'gnuradio3_7.pkgs.limesdr'"; # Converted to throw 2023-09-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c88ef6e59e19..613cae8dc4ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8822,8 +8822,6 @@ with pkgs;
  
-   neo4j = callPackage ../development/python-modules/neo4j { };
+   grails = callPackage ../development/web/grails { jdk = null; };
  
-+  neoteroi-mkdocs = callPackage ../development/python-modules/neoteroi-mkdocs { };
-+
-   nessclient = callPackage ../development/python-modules/nessclient { };
+-  graylog-5_0 = callPackage ../tools/misc/graylog/5.0.nix { };
+-
+   graylog-5_1 = callPackage ../tools/misc/graylog/5.1.nix { };
  
-   nest = toPythonModule(pkgs.nest-mpi.override { withPython = true; python3 = python; });
+   graylog-5_2 = callPackage ../tools/misc/graylog/5.2.nix { };

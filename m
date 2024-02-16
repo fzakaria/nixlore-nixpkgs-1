@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.9.3 -> 5.0.2
-Date: Fri, 16 Feb 2024 07:27:59 +0000
-Message-ID: <288827.merged.1708068479@nixpkgs.nixlore.dev>
-In-Reply-To: <288827@nixpkgs.nixlore.dev>
-References: <288827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-videointelligence: 2.13.0 -> 2.13.1
+Date: Fri, 16 Feb 2024 07:34:29 +0000
+Message-ID: <289024.merged.1708068869@nixpkgs.nixlore.dev>
+In-Reply-To: <289024@nixpkgs.nixlore.dev>
+References: <289024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288827
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec0214fb8048e59ed4eed764dc96a59c17c8d67.
+Merged into master as 29af0e8474037fa06ce2f1640ca988ddb1e7528b.

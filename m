@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.62.162 -> 1.62.165
-Date: Fri, 16 Feb 2024 21:45:36 +0000
-Message-ID: <288938.c1949378182@nixpkgs.nixlore.dev>
-In-Reply-To: <288938@nixpkgs.nixlore.dev>
-References: <288938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: mingw support bugfix
+Date: Fri, 16 Feb 2024 21:55:33 +0000
+Message-ID: <288688.c1949389879@nixpkgs.nixlore.dev>
+In-Reply-To: <288688@nixpkgs.nixlore.dev>
+References: <288688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288938#issuecomment-1949378182
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288688#issuecomment-1949389879
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #289387
+@ofborg build pkgs.pkgsCross.mingw32.x265

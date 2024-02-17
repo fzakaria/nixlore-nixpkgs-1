@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.anyio: 4.1.0 -> 4.2.0
-Date: Sat, 17 Feb 2024 09:32:41 +0000
-Message-ID: <286085.merged.1708162361@nixpkgs.nixlore.dev>
-In-Reply-To: <286085@nixpkgs.nixlore.dev>
-References: <286085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] precice: 2.5.0 -> 3.0.0
+Date: Sat, 17 Feb 2024 10:06:06 +0000
+Message-ID: <286057.c1949922904@nixpkgs.nixlore.dev>
+In-Reply-To: <286057@nixpkgs.nixlore.dev>
+References: <286057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286085
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286057#issuecomment-1949922904
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 557955ef689bb793dd6085444139289d8023381c.
+@nixpkgs-merge-bot merge

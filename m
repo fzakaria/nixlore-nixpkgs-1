@@ -1,17 +1,23 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2024.1.5 -> 2024.2.0
-Date: Sat, 17 Feb 2024 05:26:41 +0000
-Message-ID: <288291.r1886474863@nixpkgs.nixlore.dev>
-In-Reply-To: <288291@nixpkgs.nixlore.dev>
-References: <288291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.ibis-framework: 7.1.0 -> 8.0.0
+Date: Sat, 17 Feb 2024 06:59:35 +0000
+Message-ID: <288207.rc1493250136@nixpkgs.nixlore.dev>
+In-Reply-To: <288207.patch.14980426d44d@nixpkgs.nixlore.dev>
+References: <288207@nixpkgs.nixlore.dev> <288207.patch.14980426d44d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288291#pullrequestreview-1886474863
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288207#discussion_r1493250136
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+> @@ -17,23 +17,25 @@
+>  , geopandas
+>  , google-cloud-bigquery
+>  , google-cloud-bigquery-storage
+> -, graphviz-nox
+> +, graphviz
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+why is this changed?

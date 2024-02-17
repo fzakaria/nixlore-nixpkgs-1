@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.42 -> 1.34.44
-Date: Sat, 17 Feb 2024 04:07:52 +0000
-Message-ID: <289415.merged.1708142872@nixpkgs.nixlore.dev>
-In-Reply-To: <289415@nixpkgs.nixlore.dev>
-References: <289415@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pdfannots
+Date: Sat, 17 Feb 2024 04:15:18 +0000
+Message-ID: <289440.c1949639167@nixpkgs.nixlore.dev>
+In-Reply-To: <289440@nixpkgs.nixlore.dev>
+References: <289440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289415
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289440#issuecomment-1949639167
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad18cf08373e5da88d4af4b532831fd325892a6d.
+Assuming you're referring to [this one](https://github.com/0xabu/pdfannots)...
+
+Homepage: https://github.com/0xabu/pdfannots
+Source: https://github.com/0xabu/pdfannots
+License: MIT
+Platforms: All supported by Python and PDFMiner

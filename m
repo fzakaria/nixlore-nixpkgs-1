@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.trimesh: 4.1.3 -> 4.1.4
-Date: Sat, 17 Feb 2024 10:23:36 +0000
-Message-ID: <289472.c1949927141@nixpkgs.nixlore.dev>
-In-Reply-To: <289472@nixpkgs.nixlore.dev>
-References: <289472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf_25: 25.2 -> 25.3
+Date: Sat, 17 Feb 2024 10:24:22 +0000
+Message-ID: <289224.c1949927300@nixpkgs.nixlore.dev>
+In-Reply-To: <289224@nixpkgs.nixlore.dev>
+References: <289224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289472#issuecomment-1949927141
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289224#issuecomment-1949927300
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi merge not permitted: 
-bot is running in dry-run mode
-pkgs/development/python-modules/trimesh/default.nix is not in pkgs/by-name/
+thank you for clarification, what is the merge plan for this ? merging this breaks `protobuf_25.tests`

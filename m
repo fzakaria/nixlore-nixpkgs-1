@@ -1,16 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jam: set std=c89
-Date: Fri, 16 Feb 2024 23:43:06 +0000
-Message-ID: <277024.c1949491281@nixpkgs.nixlore.dev>
-In-Reply-To: <277024@nixpkgs.nixlore.dev>
-References: <277024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skimpdf: init at 1.7.2
+Date: Sat, 17 Feb 2024 15:38:27 +0000
+Message-ID: <277052.rc1493358218@nixpkgs.nixlore.dev>
+In-Reply-To: <277052.patch.4b094f515375@nixpkgs.nixlore.dev>
+References: <277052@nixpkgs.nixlore.dev> <277052.patch.4b094f515375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277024#issuecomment-1949491281
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277052#discussion_r1493358218
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #289409
+> diff --git a/pkgs/by-name/sk/skimpdf/package.nix b/pkgs/by-name/sk/skimpdf/package.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv
+> +, lib
+> +, undmg
+> +, fetchurl
+> +,
+
+```suggestion
+```

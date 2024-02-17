@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.9.5 -> 0.10.0
-Date: Sat, 17 Feb 2024 16:08:43 +0000
-Message-ID: <289465.merged.1708186123@nixpkgs.nixlore.dev>
-In-Reply-To: <289465@nixpkgs.nixlore.dev>
-References: <289465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] netbird-ui: 0.25.8 -> 0.25.9
+Date: Sat, 17 Feb 2024 16:08:53 +0000
+Message-ID: <289552.merged.1708186133@nixpkgs.nixlore.dev>
+In-Reply-To: <289552@nixpkgs.nixlore.dev>
+References: <289552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289552
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52e1f314725b09b354336d17c7b8bd2442b7b8e4.
+Merged into release-23.11 as 2855ce3dbba26d76d8600906c27f0936ead8eac9.

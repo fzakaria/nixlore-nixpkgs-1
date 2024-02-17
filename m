@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pypandoc: 1.10 -> 1.13
-Date: Sat, 17 Feb 2024 22:04:36 +0000
-Message-ID: <289447.merged.1708207476@nixpkgs.nixlore.dev>
-In-Reply-To: <289447@nixpkgs.nixlore.dev>
-References: <289447@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bind: 9.18.21 -> 9.18.24 #288662
+Date: Sat, 17 Feb 2024 22:08:05 +0000
+Message-ID: <289554.c1950423481@nixpkgs.nixlore.dev>
+In-Reply-To: <289554@nixpkgs.nixlore.dev>
+References: <289554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289447
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950423481
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fd97d0da606fa06982a664baa929aa53dd1fd94.
+If you need I can switch back to f896ce, nix-collect-garbage -d, and try to switch to 619cb8e

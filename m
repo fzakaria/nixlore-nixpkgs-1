@@ -1,15 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ff2mpv-rust: 1.1.1 -> 1.1.3 + support for Chromium based browsers
-Date: Sat, 17 Feb 2024 00:35:42 +0000
-Message-ID: <288973.c1949533274@nixpkgs.nixlore.dev>
-In-Reply-To: <288973@nixpkgs.nixlore.dev>
-References: <288973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.277 -> 0.0.278
+Date: Sat, 17 Feb 2024 02:02:28 +0000
+Message-ID: <288855.c1949598924@nixpkgs.nixlore.dev>
+In-Reply-To: <288855@nixpkgs.nixlore.dev>
+References: <288855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288973#issuecomment-1949533274
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288855#issuecomment-1949598924
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the last 3 commits can be squashed as the update.
+hmm, not sure why that didn't work. can you retest? we didn't see anything in the logs, maybe github lost the webhook

@@ -1,12 +1,12 @@
 From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod: 6.1.76 -> 6.6.17
-Date: Sat, 17 Feb 2024 12:01:48 +0000
-Message-ID: <289516.patch.cee6d2ba3b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_xanmod_latest: 6.6.15 -> 6.7.5
+Date: Sat, 17 Feb 2024 12:01:49 +0000
+Message-ID: <289516.patch.65706932e752@nixpkgs.nixlore.dev>
 In-Reply-To: <289516@nixpkgs.nixlore.dev>
 References: <289516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289516/commits/cee6d2ba3b47ee8e59e6eac1fa2769e5953c2aec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289516/commits/65706932e752c4e6e188625fc8c06281ec1fd066
 X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 3d4af98494a7..06f407ffda58 100644
+index 06f407ffda58..b321e0bcd649 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -6,8 +6,8 @@ let
-   # NOTE: When updating these, please also take a look at the changes done to
-   # kernel config in the xanmod version commit
-   ltsVariant = {
--    version = "6.1.76";
--    hash = "sha256-0nBdUFRGMWM3IL/q8CYiDEUA/sIrYPMkzsBQen30o2E=";
-+    version = "6.6.17";
-+    hash = "sha256-WSWI3UByuD2SrcFC6El3ao0DINeG0IgtrvazDiHaIR0=";
-     variant = "lts";
+@@ -12,8 +12,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.6.15";
+-    hash = "sha256-KHn4Ntm1QStgJRWzwmPYXEbEcuZcF4pWJ964wc6J2Wk=";
++    version = "6.7.5";
++    hash = "sha256-achx+rElMOdPUD0qU2TStrlJXZU71E89HVlM4tKf7WE=";
+     variant = "main";
    };
  

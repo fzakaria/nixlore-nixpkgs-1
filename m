@@ -1,48 +1,151 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] myrescue: init at 0.9.8
-Date: Sat, 17 Feb 2024 14:29:05 +0000
-Message-ID: <289546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] myrescue: init at 0.9.8
+Date: Sat, 17 Feb 2024 14:29:06 +0000
+Message-ID: <289546.patch.f42b16bb43db@nixpkgs.nixlore.dev>
+In-Reply-To: <289546@nixpkgs.nixlore.dev>
+References: <289546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289546/commits/f42b16bb43dbdea6c4bec4eae030e6b9e25e1417
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-myrescue: hard disk recovery tool that reads undamaged regions first.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../my/myrescue/0001-darwin-build-fixes.patch | 79 +++++++++++++++++++
+ pkgs/by-name/my/myrescue/package.nix          | 39 +++++++++
+ 2 files changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/my/myrescue/0001-darwin-build-fixes.patch
+ create mode 100644 pkgs/by-name/my/myrescue/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289546
-base-commit: 6ecec40792e26697eb5c015e04084cea3ebe70cc
+diff --git a/pkgs/by-name/my/myrescue/0001-darwin-build-fixes.patch b/pkgs/by-name/my/myrescue/0001-darwin-build-fixes.patch
+new file mode 100644
+index 000000000000..6dee89ab8f80
+--- /dev/null
++++ b/pkgs/by-name/my/myrescue/0001-darwin-build-fixes.patch
+@@ -0,0 +1,79 @@
++From c8f75fec1e558d1f6d5bbcdd89ac14b10fa370de Mon Sep 17 00:00:00 2001
++From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
++Date: Sun, 18 Feb 2024 09:08:12 +0000
++Subject: [PATCH] darwin build fixes
++
++---
++ compat.h              | 9 +++++++++
++ myrescue-bitmap2ppm.c | 1 +
++ myrescue-stat.c       | 1 +
++ myrescue.c            | 5 +++++
++ 4 files changed, 16 insertions(+)
++ create mode 100644 src/compat.h
++
++diff --git a/compat.h b/compat.h
++new file mode 100644
++index 0000000..99b7239
++--- /dev/null
+++++ b/compat.h
++@@ -0,0 +1,9 @@
+++#pragma once
+++
+++#ifdef __APPLE__
+++#include <unistd.h>
+++#include <fcntl.h>
+++_Static_assert(sizeof(off_t) == 8, "off_t must be 8 bytes");
+++#define lseek64 lseek
+++#define open64 open
+++#endif
++diff --git a/myrescue-bitmap2ppm.c b/myrescue-bitmap2ppm.c
++index 68ecc29..eb2dd9e 100644
++--- a/myrescue-bitmap2ppm.c
+++++ b/myrescue-bitmap2ppm.c
++@@ -25,6 +25,7 @@
++ #include <stdlib.h>
++ #include <unistd.h>
++ #include <fcntl.h>
+++#include "compat.h"
++ 
++ int main(int argc, char** argv)
++ {
++diff --git a/myrescue-stat.c b/myrescue-stat.c
++index c7a115f..264bd55 100644
++--- a/myrescue-stat.c
+++++ b/myrescue-stat.c
++@@ -25,6 +25,7 @@
++ #include <stdlib.h>
++ #include <unistd.h>
++ #include <fcntl.h>
+++#include "compat.h"
++ 
++ #define BUFFER_SIZE 4096
++ 
++diff --git a/myrescue.c b/myrescue.c
++index 0b119c5..f9b052c 100644
++--- a/myrescue.c
+++++ b/myrescue.c
++@@ -21,7 +21,11 @@
++ #define __USE_LARGEFILE64   1
++ #define _LARGEFILE_SOURCE   1
++ #define _LARGEFILE64_SOURCE 1
+++#ifdef __linux__
++ #define HAVE_USBRESET       1
+++#else
+++#define HAVE_USBRESET       0
+++#endif
++ 
++ #include <stdio.h>
++ #include <stdlib.h>
++@@ -37,6 +41,7 @@
++ #include <signal.h>
++ 
++ #include "permute.h"
+++#include "compat.h"
++ 
++ #define LONG_TIME 3
++ #define SLEEP_AFTER_USBRESET 5
++-- 
++2.43.0
++
+diff --git a/pkgs/by-name/my/myrescue/package.nix b/pkgs/by-name/my/myrescue/package.nix
+new file mode 100644
+index 000000000000..1f47499c55bb
+--- /dev/null
++++ b/pkgs/by-name/my/myrescue/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchurl
++, installShellFiles
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "myrescue";
++  version = "0.9.8";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/myrescue/myrescue/myrescue-${finalAttrs.version}/myrescue-${finalAttrs.version}.tar.gz";
++    hash = "sha256-tO9gkDpEtmySatzV2Ktw3eq5SybCUGAUmKXiSxnkwdc=";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  sourceRoot = "./src";
++
++  patches = [
++    ./0001-darwin-build-fixes.patch
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 myrescue -t $out/bin
++    installManPage ../doc/myrescue.1
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Hard disk recovery tool that reads undamaged regions first";
++    mainProgram = "myrescue";
++    homepage = "https://myrescue.sourceforge.net";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
++  };
++})

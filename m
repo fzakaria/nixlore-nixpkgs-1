@@ -1,318 +1,526 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Sat, 17 Feb 2024 19:00:50 +0000
-Message-ID: <289593.patch.0a5542c766cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/tests/confinement: Re-add description attr
+Date: Sat, 17 Feb 2024 19:00:51 +0000
+Message-ID: <289593.patch.ba31b3753e21@nixpkgs.nixlore.dev>
 In-Reply-To: <289593@nixpkgs.nixlore.dev>
 References: <289593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593/commits/0a5542c766cc14b3a6c841d0f47ab098605776e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593/commits/ba31b3753e21f64a42d0b94f722752137dd07974
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://discourse.nixos.org/t/hardening-systemd-services/17147/14
----
- .../manual/release-notes/rl-2405.section.md   |   2 +
- .../modules/security/systemd-confinement.nix  |  35 ++--
- nixos/tests/systemd-confinement.nix           | 166 +++++++++++++++++-
- 3 files changed, 181 insertions(+), 22 deletions(-)
+The reason why I originally used the "description" attribute was that it
+can be easily used to parametrise the tests so that we can specify
+common constraints and apply it across a number of different
+configurations.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index a43e8f26cabe..a756751ea2a0 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -713,6 +713,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- - `documentation.man.mandoc` now by default uses `MANPATH` to set the directories where mandoc will search for manual pages.
-   This enables mandoc to find manual pages in Nix profiles. To set the manual search paths via the `mandoc.conf` configuration file like before, use `documentation.man.mandoc.settings.manpath` instead.
- 
-+- The `systemd-confinement` module extension is now compatible with `DynamicUser=true` and thus `ProtectSystem=strict` too.
-+
- - `grafana-loki` package was updated to 3.0.0 which includes [breaking changes](https://github.com/grafana/loki/releases/tag/v3.0.0).
- 
- - `programs.fish.package` now allows you to override the package used in the `fish` module.
-diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
-index 0304749b8d10..ed33c41c79ae 100644
---- a/nixos/modules/security/systemd-confinement.nix
-+++ b/nixos/modules/security/systemd-confinement.nix
-@@ -79,13 +79,20 @@ in {
-         description = ''
-           The value `full-apivfs` (the default) sets up
-           private {file}`/dev`, {file}`/proc`,
--          {file}`/sys` and {file}`/tmp` file systems in a separate user
--          name space.
-+          {file}`/sys`, {file}`/tmp` and {file}`/var/tmp` file systems
-+          in a separate user name space.
- 
-           If this is set to `chroot-only`, only the file
-           system name space is set up along with the call to
-           {manpage}`chroot(2)`.
- 
-+          In all cases, unless `serviceConfig.PrivateTmp=true` is set,
-+          both {file}`/tmp` and {file}`/var/tmp` paths are added to `InaccessiblePaths=`.
-+          This is to overcome options like `DynamicUser=true`
-+          implying `PrivateTmp=true` without letting it being turned off.
-+          Beware however that giving processes the `CAP_SYS_ADMIN` and `@mount` privileges
-+          can let them undo the effects of `InaccessiblePaths=`.
-+
-           ::: {.note}
-           This doesn't cover network namespaces and is solely for
-           file system level isolation.
-@@ -98,8 +105,11 @@ in {
-         wantsAPIVFS = lib.mkDefault (config.confinement.mode == "full-apivfs");
-       in lib.mkIf config.confinement.enable {
-         serviceConfig = {
--          RootDirectory = "/var/empty";
--          TemporaryFileSystem = "/";
-+          RuntimeDirectory = [ "confinement/${mkPathSafeName name}" ];
-+          RootDirectory = lib.mkDefault "/run/confinement/${mkPathSafeName name}";
-+          InaccessiblePaths = [
-+            "-+/run/confinement/${mkPathSafeName name}"
-+          ];
-           PrivateMounts = lib.mkDefault true;
- 
-           # https://github.com/NixOS/nixpkgs/issues/14645 is a future attempt
-@@ -148,16 +158,6 @@ in {
-               + " Please either define a separate service or find a way to run"
-               + " commands other than ExecStart within the chroot.";
-     }
--    { assertion = !cfg.serviceConfig.DynamicUser or false;
--      message = "${whatOpt "DynamicUser"}. Please create a dedicated user via"
--              + " the 'users.users' option instead as this combination is"
--              + " currently not supported.";
--    }
--    { assertion = cfg.serviceConfig ? ProtectSystem -> cfg.serviceConfig.ProtectSystem == false;
--      message = "${whatOpt "ProtectSystem"}. ProtectSystem is not compatible"
--              + " with service confinement as it fails to remount /usr within"
--              + " our chroot. Please disable the option.";
--    }
-   ]) config.systemd.services);
- 
-   config.systemd.packages = lib.concatLists (lib.mapAttrsToList (name: cfg: let
-@@ -183,6 +183,13 @@ in {
-         echo "BindReadOnlyPaths=$realprog:/bin/sh" >> "$serviceFile"
-       ''}
- 
-+      # If DynamicUser= is enabled, PrivateTmp=true is implied (and cannot be turned off).
-+      # so disable them unless PrivateTmp=true is explicitely set.
-+      ${lib.optionalString (!cfg.serviceConfig.PrivateTmp) ''
-+        echo "InaccessiblePaths=-+/tmp" >> "$serviceFile"
-+        echo "InaccessiblePaths=-+/var/tmp" >> "$serviceFile"
-+      ''}
-+
-       while read storePath; do
-         if [ -L "$storePath" ]; then
-           # Currently, systemd can't cope with symlinks in Bind(ReadOnly)Paths,
+When porting the tests to Python, the description attribute was replaced
+by inlining it into the Python code, most probably because it was easier
+to do in bulk since using Nix to generate the subtest parts would be
+very complicated to do since we also had to please Black (a Python code
+formatter that we no longer use in test scripts).
+
+Since we now also want to support DynamicUser in systemd-confinement,
+the need to parametrise the tests became apparent again because it's now
+easier to refactor our subtests to run both with *and* without
+DynamicUser set to true.
+
+Signed-off-by: aszlig <aszlig@nix.build>
+---
+ nixos/tests/systemd-confinement.nix | 399 ++++++++++++++--------------
+ 1 file changed, 205 insertions(+), 194 deletions(-)
+
 diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
-index bde5b770ea50..a4a0bf57f1cf 100644
+index a4a0bf57f1cf..184c05b79274 100644
 --- a/nixos/tests/systemd-confinement.nix
 +++ b/nixos/tests/systemd-confinement.nix
-@@ -4,7 +4,7 @@ import ./make-test-python.nix {
-   nodes.machine = { pkgs, lib, ... }: let
-     testServer = pkgs.writeScript "testserver.sh" ''
-       #!${pkgs.runtimeShell}
--      export PATH=${lib.escapeShellArg "${pkgs.coreutils}/bin"}
-+      export PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.findutils ]}
-       ${lib.escapeShellArg pkgs.runtimeShell} 2>&1
-       echo "exit-status:$?"
+@@ -18,6 +18,7 @@ import ./make-test-python.nix {
      '';
-@@ -48,8 +48,14 @@ import ./make-test-python.nix {
-       { config.confinement.mode = "chroot-only";
+ 
+     mkTestStep = num: {
++      description,
+       testScript,
+       config ? {},
+       serviceName ? "test${toString num}",
+@@ -38,192 +39,198 @@ import ./make-test-python.nix {
+         };
+       } // removeAttrs config [ "confinement" "serviceConfig" ];
+ 
+-      __testSteps = lib.mkOrder num (''
+-        machine.succeed("echo ${toString num} > /teststep")
+-      '' + testScript);
++      __testSteps = lib.mkOrder num ''
++        with subtest('${lib.escape ["'" "\\"] description}'):
++          machine.succeed("echo ${toString num} > /teststep")
++          ${lib.replaceStrings ["\n"] ["\n  "] testScript}
++      '';
+     };
+ 
+   in {
+     imports = lib.imap1 mkTestStep [
+-      { config.confinement.mode = "chroot-only";
++      { description = "chroot-only confinement";
++        config.confinement.mode = "chroot-only";
          testScript = ''
-           with subtest("chroot-only confinement"):
--              paths = machine.succeed('chroot-exec ls -1 / | paste -sd,').strip()
--              assert_eq(paths, "bin,nix,run")
-+              # chroot-exec starts a socket-activated service,
-+              # but, upon starting, a systemd system service
-+              # calls setup_namespace() which calls base_filesystem_create()
-+              # which creates some usual top level directories.
-+              # In chroot-only mode, without additional BindPaths= or the like,
-+              # they must be empty and thus removable by rmdir.
-+              paths = machine.succeed('chroot-exec rmdir /dev /etc /proc /root /sys /usr /var "&&" ls -Am /').strip()
-+              assert_eq(paths, "bin, nix, run")
-               uid = machine.succeed('chroot-exec id -u').strip()
-               assert_eq(uid, "0")
-               machine.succeed("chroot-exec chown 65534 /bin")
-@@ -57,7 +63,7 @@ import ./make-test-python.nix {
-       }
-       { testScript = ''
-           with subtest("full confinement with APIVFS"):
--              machine.fail("chroot-exec ls -l /etc")
-+              machine.succeed('chroot-exec rmdir /etc')
-               machine.fail("chroot-exec chown 65534 /bin")
-               assert_eq(machine.succeed('chroot-exec id -u').strip(), "0")
-               machine.succeed("chroot-exec chown 0 /bin")
-@@ -80,6 +86,146 @@ import ./make-test-python.nix {
-               machine.fail("chroot-exec touch /bin/test")
+-          with subtest("chroot-only confinement"):
+-              # chroot-exec starts a socket-activated service,
+-              # but, upon starting, a systemd system service
+-              # calls setup_namespace() which calls base_filesystem_create()
+-              # which creates some usual top level directories.
+-              # In chroot-only mode, without additional BindPaths= or the like,
+-              # they must be empty and thus removable by rmdir.
+-              paths = machine.succeed('chroot-exec rmdir /dev /etc /proc /root /sys /usr /var "&&" ls -Am /').strip()
+-              assert_eq(paths, "bin, nix, run")
+-              uid = machine.succeed('chroot-exec id -u').strip()
+-              assert_eq(uid, "0")
+-              machine.succeed("chroot-exec chown 65534 /bin")
++          # chroot-exec starts a socket-activated service,
++          # but, upon starting, a systemd system service
++          # calls setup_namespace() which calls base_filesystem_create()
++          # which creates some usual top level directories.
++          # In chroot-only mode, without additional BindPaths= or the like,
++          # they must be empty and thus removable by rmdir.
++          paths = machine.succeed('chroot-exec rmdir /dev /etc /proc /root /sys /usr /var "&&" ls -Am /').strip()
++          assert_eq(paths, "bin, nix, run")
++          uid = machine.succeed('chroot-exec id -u').strip()
++          assert_eq(uid, "0")
++          machine.succeed("chroot-exec chown 65534 /bin")
          '';
        }
-+      { config.confinement.mode = "full-apivfs";
-+        config.serviceConfig.DynamicUser = true;
+-      { testScript = ''
+-          with subtest("full confinement with APIVFS"):
+-              machine.succeed('chroot-exec rmdir /etc')
+-              machine.fail("chroot-exec chown 65534 /bin")
+-              assert_eq(machine.succeed('chroot-exec id -u').strip(), "0")
+-              machine.succeed("chroot-exec chown 0 /bin")
++      { description = "full confinement with APIVFS";
 +        testScript = ''
-+          with subtest("check if DynamicUser is working in full-apivfs mode"):
-+              machine.succeed("chroot-exec ls -l /dev")
-+              paths = machine.succeed('chroot-exec find / -path /dev/"\\*" -prune -o -path /nix/"\\*" -prune -o -path /proc/"\\*" -prune -o -path /sys/"\\*" -prune -o -print || test $? = 1')
-+              assert_eq(
-+                '\n'.join(sorted(paths.split('\n'))),
-+          """
-+          /
-+          /bin
-+          /bin/sh
-+          /dev
-+          /etc
-+          /nix
-+          /proc
-+          /root
-+          /run
-+          /run/host
-+          /run/host/.os-release-stage
-+          /run/host/.os-release-stage/os-release
-+          /run/host/os-release
-+          /run/systemd
-+          /run/systemd/incoming
-+          /sys
-+          /tmp
-+          /usr
-+          /var
-+          /var/tmp
-+          find: '/root': Permission denied
-+          find: '/run/systemd/incoming': Permission denied"""
-+              )
-+              uid = machine.succeed('chroot-exec id -u').strip()
-+              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
-+              machine.fail("chroot-exec touch /bin/test")
-+              # DynamicUser=true implies ProtectSystem=strict
-+              machine.fail("chroot-exec touch /etc/test")
-+        '';
-+      }
-+      { config.confinement.mode = "full-apivfs";
-+        config.serviceConfig.DynamicUser = true;
-+        config.serviceConfig.PrivateTmp = false;
-+        testScript = ''
-+          with subtest("check if DynamicUser and PrivateTmp=false are working in full-apivfs mode"):
-+              machine.succeed("chroot-exec ls -l /dev")
-+              paths = machine.succeed('chroot-exec find / -path /dev/"\\*" -prune -o -path /nix/"\\*" -prune -o -path /proc/"\\*" -prune -o -path /sys/"\\*" -prune -o -print || test $? = 1')
-+              assert_eq(
-+                '\n'.join(sorted(paths.split('\n'))),
-+          """
-+          /
-+          /bin
-+          /bin/sh
-+          /dev
-+          /etc
-+          /nix
-+          /proc
-+          /root
-+          /run
-+          /run/host
-+          /run/host/.os-release-stage
-+          /run/host/.os-release-stage/os-release
-+          /run/host/os-release
-+          /run/systemd
-+          /run/systemd/incoming
-+          /sys
-+          /usr
-+          /var
-+          find: '/root': Permission denied
-+          find: '/run/systemd/incoming': Permission denied"""
-+              )
-+              uid = machine.succeed('chroot-exec id -u').strip()
-+              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
-+              machine.fail("chroot-exec touch /bin/test")
-+              # DynamicUser=true implies ProtectSystem=strict
-+              machine.fail("chroot-exec touch /etc/test")
-+        '';
-+      }
-+      { config.confinement.mode = "chroot-only";
-+        config.serviceConfig.DynamicUser = true;
-+        testScript = ''
-+          with subtest("check if DynamicUser is working in chroot-only mode"):
-+              paths = machine.succeed('chroot-exec find / -path /nix/"\\*" -prune -o -print || test $? = 1')
-+              assert_eq(
-+                '\n'.join(sorted(paths.split('\n'))),
-+          """
-+          /
-+          /bin
-+          /bin/sh
-+          /dev
-+          /etc
-+          /nix
-+          /proc
-+          /root
-+          /run
-+          /run/systemd
-+          /run/systemd/incoming
-+          /sys
-+          /usr
-+          /var
-+          find: '/root': Permission denied
-+          find: '/run/systemd/incoming': Permission denied"""
-+              )
-+              uid = machine.succeed('chroot-exec id -u').strip()
-+              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
-+              machine.fail("chroot-exec touch /bin/test")
-+        '';
-+      }
-+      { config.confinement.mode = "chroot-only";
-+        config.serviceConfig.DynamicUser = true;
-+        config.serviceConfig.PrivateTmp = true;
-+        testScript = ''
-+          with subtest("check if DynamicUser and PrivateTmp=true are working in chroot-only mode"):
-+              paths = machine.succeed('chroot-exec find / -path /nix/"\\*" -prune -o -print || test $? = 1')
-+              assert_eq(
-+                '\n'.join(sorted(paths.split('\n'))),
-+          """
-+          /
-+          /bin
-+          /bin/sh
-+          /dev
-+          /etc
-+          /nix
-+          /proc
-+          /root
-+          /run
-+          /run/systemd
-+          /run/systemd/incoming
-+          /sys
-+          /tmp
-+          /usr
-+          /var
-+          /var/tmp
-+          find: '/root': Permission denied
-+          find: '/run/systemd/incoming': Permission denied"""
-+              )
-+              uid = machine.succeed('chroot-exec id -u').strip()
-+              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
-+              machine.fail("chroot-exec touch /bin/test")
-+        '';
-+      }
++          machine.succeed('chroot-exec rmdir /etc')
++          machine.fail("chroot-exec chown 65534 /bin")
++          assert_eq(machine.succeed('chroot-exec id -u').strip(), "0")
++          machine.succeed("chroot-exec chown 0 /bin")
+         '';
+       }
+-      { config.serviceConfig.BindReadOnlyPaths = [ "/etc" ];
++      { description = "check existence of bind-mounted /etc";
++        config.serviceConfig.BindReadOnlyPaths = [ "/etc" ];
+         testScript = ''
+-          with subtest("check existence of bind-mounted /etc"):
+-              passwd = machine.succeed('chroot-exec cat /etc/passwd').strip()
+-              assert len(passwd) > 0, "/etc/passwd must not be empty"
++          passwd = machine.succeed('chroot-exec cat /etc/passwd').strip()
++          assert len(passwd) > 0, "/etc/passwd must not be empty"
+         '';
+       }
+-      { config.serviceConfig.User = "chroot-testuser";
++      { description = "check if User/Group really runs as non-root";
++        config.serviceConfig.User = "chroot-testuser";
+         config.serviceConfig.Group = "chroot-testgroup";
+         testScript = ''
+-          with subtest("check if User/Group really runs as non-root"):
+-              machine.succeed("chroot-exec ls -l /dev")
+-              uid = machine.succeed('chroot-exec id -u').strip()
+-              assert uid != "0", "UID of chroot-testuser shouldn't be 0"
+-              machine.fail("chroot-exec touch /bin/test")
++          machine.succeed("chroot-exec ls -l /dev")
++          uid = machine.succeed('chroot-exec id -u').strip()
++          assert uid != "0", "UID of chroot-testuser shouldn't be 0"
++          machine.fail("chroot-exec touch /bin/test")
+         '';
+       }
+-      { config.confinement.mode = "full-apivfs";
++      { description = "check if DynamicUser is working in full-apivfs mode";
++        config.confinement.mode = "full-apivfs";
+         config.serviceConfig.DynamicUser = true;
+         testScript = ''
+-          with subtest("check if DynamicUser is working in full-apivfs mode"):
+-              machine.succeed("chroot-exec ls -l /dev")
+-              paths = machine.succeed('chroot-exec find / -path /dev/"\\*" -prune -o -path /nix/"\\*" -prune -o -path /proc/"\\*" -prune -o -path /sys/"\\*" -prune -o -print || test $? = 1')
+-              assert_eq(
+-                '\n'.join(sorted(paths.split('\n'))),
+-          """
+-          /
+-          /bin
+-          /bin/sh
+-          /dev
+-          /etc
+-          /nix
+-          /proc
+-          /root
+-          /run
+-          /run/host
+-          /run/host/.os-release-stage
+-          /run/host/.os-release-stage/os-release
+-          /run/host/os-release
+-          /run/systemd
+-          /run/systemd/incoming
+-          /sys
+-          /tmp
+-          /usr
+-          /var
+-          /var/tmp
+-          find: '/root': Permission denied
+-          find: '/run/systemd/incoming': Permission denied"""
+-              )
+-              uid = machine.succeed('chroot-exec id -u').strip()
+-              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
+-              machine.fail("chroot-exec touch /bin/test")
+-              # DynamicUser=true implies ProtectSystem=strict
+-              machine.fail("chroot-exec touch /etc/test")
++          machine.succeed("chroot-exec ls -l /dev")
++          paths = machine.succeed('chroot-exec find / -path /dev/"\\*" -prune -o -path /nix/"\\*" -prune -o -path /proc/"\\*" -prune -o -path /sys/"\\*" -prune -o -print || test $? = 1')
++          assert_eq(
++            '\n'.join(sorted(paths.split('\n'))),
++            dedent("""
++              /
++              /bin
++              /bin/sh
++              /dev
++              /etc
++              /nix
++              /proc
++              /root
++              /run
++              /run/host
++              /run/host/.os-release-stage
++              /run/host/.os-release-stage/os-release
++              /run/host/os-release
++              /run/systemd
++              /run/systemd/incoming
++              /sys
++              /tmp
++              /usr
++              /var
++              /var/tmp
++              find: '/root': Permission denied
++              find: '/run/systemd/incoming': Permission denied
++            """).rstrip()
++          )
++          uid = machine.succeed('chroot-exec id -u').strip()
++          assert uid != "0", "UID of a DynamicUser shouldn't be 0"
++          machine.fail("chroot-exec touch /bin/test")
++          # DynamicUser=true implies ProtectSystem=strict
++          machine.fail("chroot-exec touch /etc/test")
+         '';
+       }
+-      { config.confinement.mode = "full-apivfs";
++      { description = "check if DynamicUser and PrivateTmp=false are working in full-apivfs mode";
++        config.confinement.mode = "full-apivfs";
+         config.serviceConfig.DynamicUser = true;
+         config.serviceConfig.PrivateTmp = false;
+         testScript = ''
+-          with subtest("check if DynamicUser and PrivateTmp=false are working in full-apivfs mode"):
+-              machine.succeed("chroot-exec ls -l /dev")
+-              paths = machine.succeed('chroot-exec find / -path /dev/"\\*" -prune -o -path /nix/"\\*" -prune -o -path /proc/"\\*" -prune -o -path /sys/"\\*" -prune -o -print || test $? = 1')
+-              assert_eq(
+-                '\n'.join(sorted(paths.split('\n'))),
+-          """
+-          /
+-          /bin
+-          /bin/sh
+-          /dev
+-          /etc
+-          /nix
+-          /proc
+-          /root
+-          /run
+-          /run/host
+-          /run/host/.os-release-stage
+-          /run/host/.os-release-stage/os-release
+-          /run/host/os-release
+-          /run/systemd
+-          /run/systemd/incoming
+-          /sys
+-          /usr
+-          /var
+-          find: '/root': Permission denied
+-          find: '/run/systemd/incoming': Permission denied"""
+-              )
+-              uid = machine.succeed('chroot-exec id -u').strip()
+-              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
+-              machine.fail("chroot-exec touch /bin/test")
+-              # DynamicUser=true implies ProtectSystem=strict
+-              machine.fail("chroot-exec touch /etc/test")
++          machine.succeed("chroot-exec ls -l /dev")
++          paths = machine.succeed('chroot-exec find / -path /dev/"\\*" -prune -o -path /nix/"\\*" -prune -o -path /proc/"\\*" -prune -o -path /sys/"\\*" -prune -o -print || test $? = 1')
++          assert_eq(
++            '\n'.join(sorted(paths.split('\n'))),
++            dedent("""
++              /
++              /bin
++              /bin/sh
++              /dev
++              /etc
++              /nix
++              /proc
++              /root
++              /run
++              /run/host
++              /run/host/.os-release-stage
++              /run/host/.os-release-stage/os-release
++              /run/host/os-release
++              /run/systemd
++              /run/systemd/incoming
++              /sys
++              /usr
++              /var
++              find: '/root': Permission denied
++              find: '/run/systemd/incoming': Permission denied
++            """).rstrip()
++          )
++          uid = machine.succeed('chroot-exec id -u').strip()
++          assert uid != "0", "UID of a DynamicUser shouldn't be 0"
++          machine.fail("chroot-exec touch /bin/test")
++          # DynamicUser=true implies ProtectSystem=strict
++          machine.fail("chroot-exec touch /etc/test")
+         '';
+       }
+-      { config.confinement.mode = "chroot-only";
++      { description = "check if DynamicUser is working in chroot-only mode";
++        config.confinement.mode = "chroot-only";
+         config.serviceConfig.DynamicUser = true;
+         testScript = ''
+-          with subtest("check if DynamicUser is working in chroot-only mode"):
+-              paths = machine.succeed('chroot-exec find / -path /nix/"\\*" -prune -o -print || test $? = 1')
+-              assert_eq(
+-                '\n'.join(sorted(paths.split('\n'))),
+-          """
+-          /
+-          /bin
+-          /bin/sh
+-          /dev
+-          /etc
+-          /nix
+-          /proc
+-          /root
+-          /run
+-          /run/systemd
+-          /run/systemd/incoming
+-          /sys
+-          /usr
+-          /var
+-          find: '/root': Permission denied
+-          find: '/run/systemd/incoming': Permission denied"""
+-              )
+-              uid = machine.succeed('chroot-exec id -u').strip()
+-              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
+-              machine.fail("chroot-exec touch /bin/test")
++          paths = machine.succeed('chroot-exec find / -path /nix/"\\*" -prune -o -print || test $? = 1')
++          assert_eq(
++            '\n'.join(sorted(paths.split('\n'))),
++            dedent("""
++              /
++              /bin
++              /bin/sh
++              /dev
++              /etc
++              /nix
++              /proc
++              /root
++              /run
++              /run/systemd
++              /run/systemd/incoming
++              /sys
++              /usr
++              /var
++              find: '/root': Permission denied
++              find: '/run/systemd/incoming': Permission denied
++            """).rstrip()
++          )
++          uid = machine.succeed('chroot-exec id -u').strip()
++          assert uid != "0", "UID of a DynamicUser shouldn't be 0"
++          machine.fail("chroot-exec touch /bin/test")
+         '';
+       }
+-      { config.confinement.mode = "chroot-only";
++      { description = "check if DynamicUser and PrivateTmp=true are working in chroot-only mode";
++        config.confinement.mode = "chroot-only";
+         config.serviceConfig.DynamicUser = true;
+         config.serviceConfig.PrivateTmp = true;
+         testScript = ''
+-          with subtest("check if DynamicUser and PrivateTmp=true are working in chroot-only mode"):
+-              paths = machine.succeed('chroot-exec find / -path /nix/"\\*" -prune -o -print || test $? = 1')
+-              assert_eq(
+-                '\n'.join(sorted(paths.split('\n'))),
+-          """
+-          /
+-          /bin
+-          /bin/sh
+-          /dev
+-          /etc
+-          /nix
+-          /proc
+-          /root
+-          /run
+-          /run/systemd
+-          /run/systemd/incoming
+-          /sys
+-          /tmp
+-          /usr
+-          /var
+-          /var/tmp
+-          find: '/root': Permission denied
+-          find: '/run/systemd/incoming': Permission denied"""
+-              )
+-              uid = machine.succeed('chroot-exec id -u').strip()
+-              assert uid != "0", "UID of a DynamicUser shouldn't be 0"
+-              machine.fail("chroot-exec touch /bin/test")
++          paths = machine.succeed('chroot-exec find / -path /nix/"\\*" -prune -o -print || test $? = 1')
++          assert_eq(
++            '\n'.join(sorted(paths.split('\n'))),
++            dedent("""
++              /
++              /bin
++              /bin/sh
++              /dev
++              /etc
++              /nix
++              /proc
++              /root
++              /run
++              /run/systemd
++              /run/systemd/incoming
++              /sys
++              /tmp
++              /usr
++              /var
++              /var/tmp
++              find: '/root': Permission denied
++              find: '/run/systemd/incoming': Permission denied
++            """).rstrip()
++          )
++          uid = machine.succeed('chroot-exec id -u').strip()
++          assert uid != "0", "UID of a DynamicUser shouldn't be 0"
++          machine.fail("chroot-exec touch /bin/test")
+         '';
+       }
        (let
-         symlink = pkgs.runCommand "symlink" {
+@@ -231,68 +238,70 @@ import ./make-test-python.nix {
            target = pkgs.writeText "symlink-target" "got me\n";
-@@ -88,7 +234,7 @@ import ./make-test-python.nix {
+         } "ln -s \"$target\" \"$out\"";
+       in {
++        description = "check if symlinks are properly bind-mounted";
          config.confinement.packages = lib.singleton symlink;
          testScript = ''
-           with subtest("check if symlinks are properly bind-mounted"):
--              machine.fail("chroot-exec test -e /etc")
-+              machine.succeed("chroot-exec rmdir /etc")
-               text = machine.succeed('chroot-exec cat ${symlink}').strip()
-               assert_eq(text, "got me")
+-          with subtest("check if symlinks are properly bind-mounted"):
+-              machine.succeed("chroot-exec rmdir /etc")
+-              text = machine.succeed('chroot-exec cat ${symlink}').strip()
+-              assert_eq(text, "got me")
++          machine.succeed("chroot-exec rmdir /etc")
++          text = machine.succeed('chroot-exec cat ${symlink}').strip()
++          assert_eq(text, "got me")
          '';
-@@ -176,9 +322,13 @@ import ./make-test-python.nix {
+       })
+-      { config.serviceConfig.User = "chroot-testuser";
++      { description = "check if StateDirectory works";
++        config.serviceConfig.User = "chroot-testuser";
+         config.serviceConfig.Group = "chroot-testgroup";
+         config.serviceConfig.StateDirectory = "testme";
+         testScript = ''
+-          with subtest("check if StateDirectory works"):
+-              machine.succeed("chroot-exec touch /tmp/canary")
+-              machine.succeed('chroot-exec "echo works > /var/lib/testme/foo"')
+-              machine.succeed('test "$(< /var/lib/testme/foo)" = works')
+-              machine.succeed("test ! -e /tmp/canary")
++          machine.succeed("chroot-exec touch /tmp/canary")
++          machine.succeed('chroot-exec "echo works > /var/lib/testme/foo"')
++          machine.succeed('test "$(< /var/lib/testme/foo)" = works')
++          machine.succeed("test ! -e /tmp/canary")
+         '';
+       }
+-      { testScript = ''
+-          with subtest("check if /bin/sh works"):
+-              machine.succeed(
+-                  "chroot-exec test -e /bin/sh",
+-                  'test "$(chroot-exec \'/bin/sh -c "echo bar"\')" = bar',
+-              )
++      { description = "check if /bin/sh works";
++        testScript = ''
++          machine.succeed(
++            "chroot-exec test -e /bin/sh",
++            'test "$(chroot-exec \'/bin/sh -c "echo bar"\')" = bar',
++          )
+         '';
+       }
+-      { config.confinement.binSh = null;
++      { description = "check if suppressing /bin/sh works";
++        config.confinement.binSh = null;
+         testScript = ''
+-          with subtest("check if suppressing /bin/sh works"):
+-              machine.succeed("chroot-exec test ! -e /bin/sh")
+-              machine.succeed('test "$(chroot-exec \'/bin/sh -c "echo foo"\')" != foo')
++          machine.succeed(
++            'chroot-exec test ! -e /bin/sh',
++            'test "$(chroot-exec \'/bin/sh -c "echo foo"\')" != foo',
++          )
+         '';
+       }
+-      { config.confinement.binSh = "${pkgs.hello}/bin/hello";
++      { description = "check if we can set /bin/sh to something different";
++        config.confinement.binSh = "${pkgs.hello}/bin/hello";
+         testScript = ''
+-          with subtest("check if we can set /bin/sh to something different"):
+-              machine.succeed("chroot-exec test -e /bin/sh")
+-              machine.succeed('test "$(chroot-exec /bin/sh -g foo)" = foo')
++          machine.succeed("chroot-exec test -e /bin/sh")
++          machine.succeed('test "$(chroot-exec /bin/sh -g foo)" = foo')
+         '';
+       }
+-      { config.environment.FOOBAR = pkgs.writeText "foobar" "eek\n";
++      { description = "check if only Exec* dependencies are included";
++        config.environment.FOOBAR = pkgs.writeText "foobar" "eek\n";
+         testScript = ''
+-          with subtest("check if only Exec* dependencies are included"):
+-              machine.succeed('test "$(chroot-exec \'cat "$FOOBAR"\')" != eek')
++          machine.succeed('test "$(chroot-exec \'cat "$FOOBAR"\')" != eek')
+         '';
+       }
+-      { config.environment.FOOBAR = pkgs.writeText "foobar" "eek\n";
++      { description = "check if all unit dependencies are included";
++        config.environment.FOOBAR = pkgs.writeText "foobar" "eek\n";
+         config.confinement.fullUnit = true;
+         testScript = ''
+-          with subtest("check if all unit dependencies are included"):
+-              machine.succeed('test "$(chroot-exec \'cat "$FOOBAR"\')" = eek')
++          machine.succeed('test "$(chroot-exec \'cat "$FOOBAR"\')" = eek')
+         '';
+       }
+-      { serviceName = "shipped-unitfile";
++      { description = "check if shipped unit file still works";
++        serviceName = "shipped-unitfile";
+         config.confinement.mode = "chroot-only";
+         testScript = ''
+-          with subtest("check if shipped unit file still works"):
+-              machine.succeed(
+-                  'chroot-exec \'kill -9 $$ 2>&1 || :\' | '
+-                  'grep -q "Too many levels of symbolic links"'
+-              )
++          machine.succeed(
++            'chroot-exec \'kill -9 $$ 2>&1 || :\' | '
++            'grep -q "Too many levels of symbolic links"'
++          )
+         '';
+       }
+     ];
+@@ -322,12 +331,14 @@ import ./make-test-python.nix {
    };
  
    testScript = { nodes, ... }: ''
--    def assert_eq(a, b):
--        assert a == b, f"{a} != {b}"
-+    import difflib
-+    def assert_eq(got, expected):
-+        if got != expected:
-+          diff = difflib.unified_diff(got.splitlines(keepends=True), expected.splitlines(keepends=True))
-+          print("".join(diff))
-+        assert got == expected, f"{got} != {expected}"
++    from textwrap import dedent
+     import difflib
++
+     def assert_eq(got, expected):
+-        if got != expected:
+-          diff = difflib.unified_diff(got.splitlines(keepends=True), expected.splitlines(keepends=True))
+-          print("".join(diff))
+-        assert got == expected, f"{got} != {expected}"
++      if got != expected:
++        diff = difflib.unified_diff(got.splitlines(keepends=True), expected.splitlines(keepends=True))
++        print("".join(diff))
++      assert got == expected, f"{got} != {expected}"
  
      machine.wait_for_unit("multi-user.target")
--  '' + nodes.machine.config.__testSteps;
-+  '' + nodes.machine.__testSteps;
- }
+   '' + nodes.machine.__testSteps;

@@ -1,16 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryze312" <ryze312@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jaxlib: fix #282184 and migrate to cuda redist packages
-Date: Sat, 17 Feb 2024 10:57:20 +0000
-Message-ID: <288857.c1949935677@nixpkgs.nixlore.dev>
-In-Reply-To: <288857@nixpkgs.nixlore.dev>
-References: <288857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ff2mpv-rust: 1.1.1 -> 1.1.3 + support for Chromium based browsers
+Date: Sat, 17 Feb 2024 11:22:05 +0000
+Message-ID: <288973.rc1493313881@nixpkgs.nixlore.dev>
+In-Reply-To: <288973.rc1492977749@nixpkgs.nixlore.dev>
+References: <288973@nixpkgs.nixlore.dev> <288973.rc1492977749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288857#issuecomment-1949935677
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288973#discussion_r1493313881
+X-GitHub-Login: ryze312
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing work ! Thanks so much @samuela !
-Hash for `aarch64-linux` is: `sha256-NehnpA4m+Fynvh0S6WKy/v9ab81487NE9ahvbS70wjY=`
+> diff --git a/pkgs/by-name/ff/ff2mpv-rust/package.nix b/pkgs/by-name/ff/ff2mpv-rust/package.nix
+> @@ -3,35 +3,61 @@
+> [...]
+>      repo = "ff2mpv-rust";
+>      rev = version;
+> -    hash = "sha256-sofv5uRLNbMT+w+ZDGjtKqBjYJk+UDzUDQrOiWvl5Hs=";
+> +    hash = "sha256-gk3MqoMCau6RTlttTLqFtlXhrYMOf89YFg8aAlh++9s=";
+>    };
+>  
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
+
+Is the hash optional when providing hash through over means, in this case  through lock file? If so, this can be removed.

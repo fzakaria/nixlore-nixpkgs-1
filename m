@@ -1,27 +1,27 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/etcd: enable aarch64-linux
-Date: Sat, 17 Feb 2024 14:01:51 +0000
-Message-ID: <288801.rc1493341468@nixpkgs.nixlore.dev>
-In-Reply-To: <288801.rc1493334989@nixpkgs.nixlore.dev>
-References: <288801@nixpkgs.nixlore.dev> <288801.rc1493334989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/k3s: add etcd backend
+Date: Sat, 17 Feb 2024 14:03:30 +0000
+Message-ID: <288790.rc1493341683@nixpkgs.nixlore.dev>
+In-Reply-To: <288790.rc1489522920@nixpkgs.nixlore.dev>
+References: <288790@nixpkgs.nixlore.dev> <288790.rc1489522920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288801#discussion_r1493341468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#discussion_r1493341683
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -288,8 +288,8 @@ in {
->    activation-etc-overlay-mutable = runTest ./activation/etc-overlay-mutable.nix;
->    activation-etc-overlay-immutable = runTest ./activation/etc-overlay-immutable.nix;
->    activation-perlless = runTest ./activation/perlless.nix;
-> -  etcd = handleTestOn ["x86_64-linux"] ./etcd.nix {};
-> -  etcd-cluster = handleTestOn ["x86_64-linux"] ./etcd-cluster.nix {};
-> +  etcd = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd.nix {};
-> +  etcd-cluster = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd-cluster.nix {};
+> diff --git a/nixos/tests/k3s/etcd.nix b/nixos/tests/k3s/etcd.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +        etcd.wait_until_fails("[[ $(etcdctl get /registry/secrets/default/nixossecret | head -c1 | wc -c) -ne 0 ]]")
+> +
+> +    with subtest("should shutdown k3s and etcd"):
+> +        k3s.shutdown()
+> +        etcd.shutdown()
+> +  '';
+> +
+> +  meta.maintainers = k3s.meta.maintainers;
 
-endocrimes, thanks for the review, testing and reporting your findings.
-
-I tested on a Raspberry Pi 4, and could not replicate the flakiness problem you mention.
+@offline @endocrimes Would adding etcd maintainers to this test be acceptable?

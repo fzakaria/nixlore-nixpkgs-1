@@ -1,18 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "alecandido" <alecandido@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.277 -> 0.0.278
-Date: Sat, 17 Feb 2024 07:28:06 +0000
-Message-ID: <288855.c1949884240@nixpkgs.nixlore.dev>
-In-Reply-To: <288855@nixpkgs.nixlore.dev>
-References: <288855@nixpkgs.nixlore.dev>
+Subject: Re: Prevent Brave browser to request autoupdate
+Date: Sat, 17 Feb 2024 07:30:25 +0000
+Message-ID: <289020.c1949884801@nixpkgs.nixlore.dev>
+In-Reply-To: <289020@nixpkgs.nixlore.dev>
+References: <289020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288855#issuecomment-1949884240
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289020#issuecomment-1949884801
+X-GitHub-Login: alecandido
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hmm, not sure why that didn't work. can you retest? we didn't see anything in the logs, maybe github lost the webhook
+Since I provided the whole flake (and I'm also not doing anything other than requesting the package), I'm not sure what else can I do to improve reproducibility.
 
-Maybe because it was a review comment?
-Will test that again when r-ryantm sends me another one.
+In case, I could provide further screenshots. But the one above is essentially the issue on its own.

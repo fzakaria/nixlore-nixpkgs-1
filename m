@@ -1,101 +1,124 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.autarco: 0.2.0 -> 0.3.0
-Date: Sat, 17 Feb 2024 14:14:41 +0000
-Message-ID: <289544.patch.024fba76970b@nixpkgs.nixlore.dev>
-In-Reply-To: <289544@nixpkgs.nixlore.dev>
-References: <289544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.nvim-base16: rename to base16-nvim
+Date: Sat, 17 Feb 2024 14:18:53 +0000
+Message-ID: <289539.c1950221647@nixpkgs.nixlore.dev>
+In-Reply-To: <289539@nixpkgs.nixlore.dev>
+References: <289539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289544/commits/024fba76970b5ed68ecd689756fa6f3c5aaca6bb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289539#issuecomment-1950221647
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/klaasnicolaas/python-autarco/compare/refs/tags/v0.2.0...v0.3.0
+Result of `nixpkgs-review pr 289539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/klaasnicolaas/python-autarco/releases/tag/v0.3.0
----
- .../python-modules/autarco/default.nix        | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+  106 packages built:
 
-diff --git a/pkgs/development/python-modules/autarco/default.nix b/pkgs/development/python-modules/autarco/default.nix
-index b5a8715f6ced..71cf0df61d77 100644
---- a/pkgs/development/python-modules/autarco/default.nix
-+++ b/pkgs/development/python-modules/autarco/default.nix
-@@ -3,35 +3,33 @@
- , aresponses
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
-+, mashumaro
-+, orjson
- , poetry-core
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, pythonRelaxDepsHook
-+, syrupy
- , yarl
- }:
- 
- buildPythonPackage rec {
-   pname = "autarco";
--  version = "0.2.0";
--  format = "pyproject";
-+  version = "0.3.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-     repo = "python-autarco";
--    rev = "v${version}";
--    hash = "sha256-3f6N4b6WZPAUUQTuGeb20q0f7ZqDR+O24QRze5RpRlw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-IBf6Dw2Yf7m+5bQ72K0kPxGdtpl8JowQ9IO3gWS3Vso=";
-   };
- 
--  patches = [
--    # https://github.com/klaasnicolaas/python-autarco/pull/265
--    (fetchpatch {
--      name = "remove-setuptools-dependency.patch";
--      url = "https://github.com/klaasnicolaas/python-autarco/commit/bf40e8a4f64cd9c9cf72930260895537ea5b2adc.patch";
--      hash = "sha256-Fgijy7sd67LUIqh3qjQjyothnjdW7Zcil/bQSuVsBR8=";
--    })
-+  pythonRelaxDeps = [
-+    "orjson"
-   ];
- 
-   postPatch = ''
-@@ -43,10 +41,13 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     poetry-core
-+    pythonRelaxDepsHook
-   ];
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    mashumaro
-+    orjson
-     yarl
-   ];
- 
-@@ -56,6 +57,7 @@ buildPythonPackage rec {
-     aresponses
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-   ];
- 
-   pythonImportsCheck = [
-@@ -65,6 +67,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module for the Autarco Inverter";
-     homepage = "https://github.com/klaasnicolaas/python-autarco";
-+    changelog = "https://github.com/klaasnicolaas/python-autarco/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.asyncrun-vim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-vim
+- vimPlugins.coq-artifacts
+- vimPlugins.coq_nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.executor-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.goto-preview
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-snippets-nvim
+- vimPlugins.image-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-pest
+- vimPlugins.noice-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-endwise
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.hlsplaylist
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.muttrc
+- vimPlugins.nvim-treesitter-parsers.purescript
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.zathurarc
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ufo
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.satellite-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.splitjoin-vim
+- vimPlugins.ssr
+- vimPlugins.statuscol-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tinykeymap
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.vim-dadbod
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-sneak
+- vimPlugins.vim-startuptime
+- vimPlugins.vim-visual-multi
+- vimPlugins.vimspector
+- vimPlugins.wtf-nvim

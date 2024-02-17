@@ -1,25 +1,17 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ptouch-driver: init at 1.7.0
-Date: Sat, 17 Feb 2024 13:54:38 +0000
-Message-ID: <289111.r1886576593@nixpkgs.nixlore.dev>
-In-Reply-To: <289111@nixpkgs.nixlore.dev>
-References: <289111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polylith: 0.2.18 -> 0.2.19
+Date: Sat, 17 Feb 2024 13:56:40 +0000
+Message-ID: <289314.r1886576794@nixpkgs.nixlore.dev>
+In-Reply-To: <289314@nixpkgs.nixlore.dev>
+References: <289314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289111#pullrequestreview-1886576593
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289314#pullrequestreview-1886576794
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff & resulting files LGTM.
-
-Result of `nixpkgs-review pr 289111` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ptouch-driver
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>

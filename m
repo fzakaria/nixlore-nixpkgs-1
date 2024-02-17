@@ -1,52 +1,51 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hypridle
-Date: Sat, 17 Feb 2024 21:14:24 +0000
-Message-ID: <289600.c1950342521@nixpkgs.nixlore.dev>
-In-Reply-To: <289600@nixpkgs.nixlore.dev>
-References: <289600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.citus: 12.1.1 -> 12.1.2
+Date: Sat, 17 Feb 2024 21:14:43 +0000
+Message-ID: <289613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289600#issuecomment-1950342521
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289613
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an issue with hypridle currently
+Diff: https://github.com/citusdata/citus/compare/v12.1.1...12.1.2
 
-Build Log
-```
-> -- Build files have been written to: /build/source/build
-       > cmake: enabled parallel building
-       > cmake: enabled parallel installing
-       > Running phase: buildPhase
-       > build flags: -j8 SHELL=/nix/store/5l50g7kzj7v0rdhshld1vx46rf2k5lf9-bash-5.2p26/bin/bash
-       > [ 50%] Building CXX object CMakeFiles/hypridle.dir/src/main.cpp.o
-       > [ 50%] Building CXX object CMakeFiles/hypridle.dir/src/core/Hypridle.cpp.o
-       > [ 50%] Building CXX object CMakeFiles/hypridle.dir/src/helpers/VarList.cpp.o
-       > [ 66%] Building CXX object CMakeFiles/hypridle.dir/src/config/ConfigManager.cpp.o
-       > [ 83%] Building C object CMakeFiles/hypridle.dir/protocols/ext-idle-notify-v1-protocol.c.o
-       > /build/source/src/config/ConfigManager.cpp: In member function 'Hyprlang::CParseResult CConfigManager::postParse()':
-       > /build/source/src/config/ConfigManager.cpp:41:44: error: 'class Hyprlang::CConfig' has no member named 'listKeysForSpecialCategory'
-       >    41 |     const auto             KEYS = m_config.listKeysForSpecialCategory("listener");
-       >       |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~
-       > /build/source/src/core/Hypridle.cpp: In function 'void spawn(const std::string&)':
-       > /build/source/src/core/Hypridle.cpp:126:14: warning: ignoring return value of 'ssize_t write(int, const void*, size_t)' declared with attribute 'warn_unused_result' [-Wunused-result]
-       >   126 |         write(socket[1], &grandchild, sizeof(grandchild));
-       >       |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > /build/source/src/core/Hypridle.cpp:133:9: warning: ignoring return value of 'ssize_t read(int, void*, size_t)' declared with attribute 'warn_unused_result' [-Wunused-result]
-       >   133 |     read(socket[0], &grandchild, sizeof(grandchild));
-       >       |     ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > make[2]: *** [CMakeFiles/hypridle.dir/build.make:76: CMakeFiles/hypridle.dir/src/config/ConfigManager.cpp.o] Error 1
-       > make[2]: *** Waiting for unfinished jobs....
-       > make[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/hypridle.dir/all] Error 2
-       > make: *** [Makefile:136: all] Error 2
-       For full logs, run 'nix log /nix/store/0niw1dkjqrxpyagj7gzjc9jhcwd2sw63-hypridle-unstable-2024-02-17.drv'.
-```
-This
-```
- > /build/source/src/config/ConfigManager.cpp:41:44: error: 'class Hyprlang::CConfig' has no member named 'listKeysForSpecialCategory'
-       >    41 |     const auto             KEYS = m_config.listKeysForSpecialCategory("listener");
-       >       |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~
-```
-Once this is fixed I can make the pr for hyprlang and hypridle
+Changelog: https://github.com/citusdata/citus/blob/v12.1.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289613
+base-commit: 8f13ee7049313e438f4f96910bedf35848e0594d

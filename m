@@ -1,25 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] construct: init at 0.1.0
-Date: Sat, 17 Feb 2024 08:09:52 +0000
-Message-ID: <289114.rc1493265551@nixpkgs.nixlore.dev>
-In-Reply-To: <289114.patch.891957097744@nixpkgs.nixlore.dev>
-References: <289114@nixpkgs.nixlore.dev> <289114.patch.891957097744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.23.0 -> 0.24.0
+Date: Sat, 17 Feb 2024 08:10:20 +0000
+Message-ID: <289481.c1949895029@nixpkgs.nixlore.dev>
+In-Reply-To: <289481@nixpkgs.nixlore.dev>
+References: <289481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1493265551
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289481#issuecomment-1949895029
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/construct/package.nix b/pkgs/by-name/co/construct/package.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromGitHub
-> +, boost
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-
-`rec` is fine, PRs that use `rec` will also be merged.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,51 +1,134 @@
-From: "Ruin0x11" <Ruin0x11@users.noreply.github.com>
+From: "Ruin0x11" <ipickering2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro: add EasyRPG core
-Date: Sat, 17 Feb 2024 03:59:01 +0000
-Message-ID: <289443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro: add easyrpg core
+Date: Sat, 17 Feb 2024 03:59:02 +0000
+Message-ID: <289443.patch.b8b32a6426fb@nixpkgs.nixlore.dev>
+In-Reply-To: <289443@nixpkgs.nixlore.dev>
+References: <289443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289443/commits/b8b32a6426fb60c711470b6a281b77f007305ea3
 X-GitHub-Login: Ruin0x11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the EasyRPG core to libretro.
-
-I couldn't run the `update_cores.py` script because `nix-prefetch-github` seems to have been updated very recently, so I added the core metadata into `hashes.json` by hand. However, I loaded the new package into my RetroArch install and it seems to work fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/retroarch/cores.nix             | 36 +++++++++++++++++++
+ .../emulators/retroarch/hashes.json           | 11 ++++++
+ .../emulators/retroarch/update_cores.py       |  1 +
+ 3 files changed, 48 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289443
-base-commit: abf7f7afff7d7835e8d8e334219d9cdfab533214
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index c981f07114ab..72925c0acb79 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -7,10 +7,14 @@
+ , cmake
+ , curl
+ , fetchFromGitHub
++, fetchpatch
+ , ffmpeg
+ , ffmpeg_4
+ , fluidsynth
++, fmt
++, freetype
+ , gettext
++, harfbuzz
+ , hexdump
+ , hidapi
+ , icu
+@@ -19,21 +23,28 @@
+ , libGL
+ , libGLU
+ , libjpeg
++, liblcf
+ , libpcap
+ , libpng
++, libsndfile
+ , libvorbis
+ , libxml2
++, libxmp
+ , libzip
+ , makeWrapper
++, mpg123
+ , nasm
+ , openssl
++, opusfile
+ , pcre
++, pixman
+ , pkg-config
+ , portaudio
+ , python3
+ , retroarch
+ , sfml
+ , snappy
++, speexdsp
+ , udev
+ , which
+ , xorg
+@@ -400,6 +411,31 @@ in
+     };
+   };
+ 
++  easyrpg = mkLibretroCore {
++    core = "easyrpg";
++    extraNativeBuildInputs = [ cmake pkg-config ];
++    extraBuildInputs = [ fmt freetype harfbuzz liblcf libpng libsndfile libvorbis libxmp mpg123 opusfile pcre pixman speexdsp ];
++    patches = [
++      # Fixed compatibility with fmt > 9
++      # Remove when version > 0.8
++      (fetchpatch {
++        name = "0001-Fix-building-with-fmtlib-10.patch";
++        url = "https://github.com/EasyRPG/Player/commit/ab6286f6d01bada649ea52d1f0881dde7db7e0cf.patch";
++        hash = "sha256-GdSdVFEG1OJCdf2ZIzTP+hSrz+ddhTMBvOPjvYQHy54=";
++      })
++    ];
++    cmakeFlags = [
++      "-DBUILD_SHARED_LIBS=ON"
++      "-DPLAYER_TARGET_PLATFORM=libretro"
++      "-DCMAKE_INSTALL_DATADIR=${placeholder "out"}/share"
++    ];
++    makefile = "Makefile";
++    meta = {
++      description = "EasyRPG Player libretro port";
++      license = lib.licenses.gpl3Only;
++    };
++  };
++
+   eightyone = mkLibretroCore {
+     core = "81";
+     repo = "eightyone";
+diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
+index 60bbcff311ad..4690bbf6fc8a 100644
+--- a/pkgs/applications/emulators/retroarch/hashes.json
++++ b/pkgs/applications/emulators/retroarch/hashes.json
+@@ -251,6 +251,17 @@
+         },
+         "version": "unstable-2023-12-29"
+     },
++    "easyrpg": {
++        "fetcher": "fetchFromGitHub",
++        "src": {
++            "owner": "EasyRPG",
++            "repo": "Player",
++            "rev": "f8e41f43b619413f95847536412b56f85307d378",
++            "hash": "sha256-nvWM4czTv/GxY9raomBEn7dmKBeLtSA9nvjMJxc3Q8s=",
++            "fetchSubmodules": true
++        },
++        "version": "unstable-2023-04-29"
++    },
+     "eightyone": {
+         "fetcher": "fetchFromGitHub",
+         "src": {
+diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
+index 1795c0f70edc..e45f4464d6f6 100755
+--- a/pkgs/applications/emulators/retroarch/update_cores.py
++++ b/pkgs/applications/emulators/retroarch/update_cores.py
+@@ -50,6 +50,7 @@ CORES = {
+     "dolphin": {"repo": "dolphin"},
+     "dosbox": {"repo": "dosbox-libretro"},
+     "dosbox-pure": {"repo": "dosbox-pure", "owner": "schellingb"},
++    "easyrpg": {"repo": "Player", "owner": "EasyRPG", "fetch_submodules": True, "rev": "0.8"},
+     "eightyone": {"repo": "81-libretro"},
+     "fbalpha2012": {"repo": "fbalpha2012"},
+     "fbneo": {"repo": "fbneo"},

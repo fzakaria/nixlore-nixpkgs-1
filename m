@@ -1,17 +1,15 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tagref: 1.8.4 -> 1.8.5
-Date: Sat, 17 Feb 2024 07:46:46 +0000
-Message-ID: <289464.r1886493600@nixpkgs.nixlore.dev>
-In-Reply-To: <289464@nixpkgs.nixlore.dev>
-References: <289464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.23.0 -> 0.24.0
+Date: Sat, 17 Feb 2024 07:47:04 +0000
+Message-ID: <289481.c1949888563@nixpkgs.nixlore.dev>
+In-Reply-To: <289481@nixpkgs.nixlore.dev>
+References: <289481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289464#pullrequestreview-1886493600
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289481#issuecomment-1949888563
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 90-008 <90-008@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

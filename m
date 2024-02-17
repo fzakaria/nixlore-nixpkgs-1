@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.1.148 -> 0.2.6
-Date: Sat, 17 Feb 2024 22:46:54 +0000
-Message-ID: <289141.merged.1708210014@nixpkgs.nixlore.dev>
-In-Reply-To: <289141@nixpkgs.nixlore.dev>
-References: <289141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] construct: init at 0.1.0
+Date: Sat, 17 Feb 2024 22:47:01 +0000
+Message-ID: <289114.rc1493453436@nixpkgs.nixlore.dev>
+In-Reply-To: <289114.rc1493450132@nixpkgs.nixlore.dev>
+References: <289114@nixpkgs.nixlore.dev> <289114.rc1493450132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289141
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1493453436
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c53a5947f7c5a917836c6c675c4a92b4ffbba13.
+> diff --git a/pkgs/by-name/co/construct/package.nix b/pkgs/by-name/co/construct/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +, lib
+> +, fetchFromGitHub
+> +, boost
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "construct";
+> +  version = "0-unstable-2024-01-16";
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming

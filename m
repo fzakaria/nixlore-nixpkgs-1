@@ -1,15 +1,55 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snapshot cannot play camera stream
-Date: Fri, 09 Feb 2024 10:52:58 +0000
-Message-ID: <261217.c1935706247@nixpkgs.nixlore.dev>
-In-Reply-To: <261217@nixpkgs.nixlore.dev>
-References: <261217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libetebase: init at 0.5.6
+Date: Sat, 17 Feb 2024 01:29:06 +0000
+Message-ID: <261255.r1886297522@nixpkgs.nixlore.dev>
+In-Reply-To: <261255@nixpkgs.nixlore.dev>
+References: <261255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261217#issuecomment-1935706247
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261255#pullrequestreview-1886297522
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symptoms described in https://github.com/NixOS/nixpkgs/issues/261217#issuecomment-1827940310 sound like they might stem from non-monotonic D-Bus serials. So maybe the issue I was having will be fixed by https://gitlab.gnome.org/GNOME/snapshot/-/merge_requests/194.
+Result of `nixpkgs-review pr 261255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libetebase
+
+Please set `meta.platforms`, and consider applying the following:
+```diff
+diff --git a/pkgs/by-name/li/libetebase/package.nix b/pkgs/by-name/li/libetebase/package.nix
+index 3ff845fb2da2..411e2288e125 100644
+--- a/pkgs/by-name/li/libetebase/package.nix
++++ b/pkgs/by-name/li/libetebase/package.nix
+@@ -4,7 +4,10 @@
+ , openssl
+ , lib
+ , stdenv
++, testers
++, libetebase
+ }:
++
+ rustPlatform.buildRustPackage rec {
+   pname = "libetebase";
+   version = "0.5.6";
+@@ -30,11 +33,16 @@ rustPlatform.buildRustPackage rec {
+     ln -s $out/lib/libetebase.so $out/lib/libetebase.so.0
+   '';
+
++  passthru.tests.pkg-config = testers.testMetaPkgConfig libetebase;
++
+   meta = with lib; {
+     description = "A C library for Etebase";
+     homepage = "https://www.etebase.com/";
+     license = licenses.bsd3;
+     broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ laalsaas ];
++    pkgConfigModules = [
++      "etebase"
++    ];
+   };
+ }
+```

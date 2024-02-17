@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pipdeptree: 2.13.2 -> 2.14.0
-Date: Sat, 17 Feb 2024 14:52:42 +0000
-Message-ID: <289444.merged.1708181562@nixpkgs.nixlore.dev>
-In-Reply-To: <289444@nixpkgs.nixlore.dev>
-References: <289444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.51.0 -> 0.51.1
+Date: Sat, 17 Feb 2024 14:53:24 +0000
+Message-ID: <289441.merged.1708181604@nixpkgs.nixlore.dev>
+In-Reply-To: <289441@nixpkgs.nixlore.dev>
+References: <289441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289441
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fa0977ea8fa265bd4f142a304979c763902e781.
+Merged into master as 116a876918a18f56272bbd43f8863b44f82f046a.

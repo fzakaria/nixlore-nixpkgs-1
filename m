@@ -1,43 +1,20 @@
-From: "Mel Bourgeois" <mason.bourgeois@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix makeself header path
-Date: Sat, 17 Feb 2024 03:08:10 +0000
-Message-ID: <289436.patch.0d872ff580a1@nixpkgs.nixlore.dev>
-In-Reply-To: <289436@nixpkgs.nixlore.dev>
-References: <289436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] discord-canary: 0.0.277 -> 0.0.278
+Date: Sat, 17 Feb 2024 03:12:19 +0000
+Message-ID: <289437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289436/commits/0d872ff580a131ec5084e27a622c450e85d126c4
-X-GitHub-Login: Smona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289437
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/makeself/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #288855.
 
-diff --git a/pkgs/applications/misc/makeself/default.nix b/pkgs/applications/misc/makeself/default.nix
-index 7c2d33aebc00..91a2e11b3666 100644
---- a/pkgs/applications/misc/makeself/default.nix
-+++ b/pkgs/applications/misc/makeself/default.nix
-@@ -23,16 +23,18 @@ stdenv.mkDerivation rec {
-   checkTarget = "test";
-   nativeCheckInputs = [ which zstd pbzip2 ];
- 
-+  sharePath = "$out/share/${pname}";
-+
-   installPhase = ''
-     runHook preInstall
-     installManPage makeself.1
-     install -Dm555 makeself.sh $out/bin/makeself
--    install -Dm444 -t $out/share/${pname}/ makeself.lsm README.md makeself-header.sh
-+    install -Dm444 -t ${sharePath}/ makeself.lsm README.md makeself-header.sh
-     runHook postInstall
-   '';
- 
-   fixupPhase = ''
--    sed -e "s|^HEADER=.*|HEADER=$out/share/${pname}-${version}/makeself-header.sh|" -i $out/bin/makeself
-+    sed -e "s|^HEADER=.*|HEADER=${sharePath}/makeself-header.sh|" -i $out/bin/makeself
-   '';
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289437
+base-commit: 1d1817869c47682a6bee85b5b0a6537b6c0fba26

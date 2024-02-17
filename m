@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: don't login if image exists locally
-Date: Sat, 17 Feb 2024 20:05:14 +0000
-Message-ID: <288215.c1950296630@nixpkgs.nixlore.dev>
-In-Reply-To: <288215@nixpkgs.nixlore.dev>
-References: <288215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow: 4.14.3 -> 4.14.5
+Date: Sat, 17 Feb 2024 21:00:43 +0000
+Message-ID: <288389.c1950323980@nixpkgs.nixlore.dev>
+In-Reply-To: <288389@nixpkgs.nixlore.dev>
+References: <288389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288215#issuecomment-1950296630
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288389#issuecomment-1950323980
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please also add a comment as to _why_ that line is there
+@GrahamcOfBorg eval

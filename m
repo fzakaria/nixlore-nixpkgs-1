@@ -1,20 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sat, 17 Feb 2024 15:11:38 +0000
-Message-ID: <289525.c1950232482@nixpkgs.nixlore.dev>
-In-Reply-To: <289525@nixpkgs.nixlore.dev>
-References: <289525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: 1.16.0 -> 1.16.1
+Date: Sat, 17 Feb 2024 15:12:49 +0000
+Message-ID: <289537.merged.1708182769@nixpkgs.nixlore.dev>
+In-Reply-To: <289537@nixpkgs.nixlore.dev>
+References: <289537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950232482
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289537
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Commands that the scripts uses like nc/awk/diff are not in your runtime dependencies but are used by your scripts, this indeed fails to execute.
-> > Please, check that all the dependencies are included.
-> 
-> I think the best approach should be to use resholve...
-
-From the best of my understanding you should add them to the PATH on the makeWrapper.
+Merged into master as b4256991c7105cbfa843d85b1537416307379bc6.

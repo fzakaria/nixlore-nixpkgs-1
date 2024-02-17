@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: add shell completions and fix version output
-Date: Sat, 17 Feb 2024 21:47:07 +0000
-Message-ID: <288146.c1950391769@nixpkgs.nixlore.dev>
-In-Reply-To: <288146@nixpkgs.nixlore.dev>
-References: <288146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: install shell completion
+Date: Sat, 17 Feb 2024 21:47:08 +0000
+Message-ID: <288460.c1950391789@nixpkgs.nixlore.dev>
+In-Reply-To: <288460@nixpkgs.nixlore.dev>
+References: <288460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288146#issuecomment-1950391769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288460#issuecomment-1950391789
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

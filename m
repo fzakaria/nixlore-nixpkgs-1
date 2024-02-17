@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Nairou" <Nairou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Sat, 17 Feb 2024 19:17:12 +0000
-Message-ID: <289593.r1886848277@nixpkgs.nixlore.dev>
-In-Reply-To: <289593@nixpkgs.nixlore.dev>
-References: <289593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
+Date: Sat, 17 Feb 2024 19:17:44 +0000
+Message-ID: <289595.c1950287466@nixpkgs.nixlore.dev>
+In-Reply-To: <289595@nixpkgs.nixlore.dev>
+References: <289595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#pullrequestreview-1886848277
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#issuecomment-1950287466
+X-GitHub-Login: Nairou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, DynamicUser has been something I've had to override way too often to use this, I'll try to give it a try with my dozen services tomorrow!
+Release notes mentioned building both x11 and wayland support by default now. Is the `withWayland` flag still needed?

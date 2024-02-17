@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: 0.39.0 -> 0.40.0
-Date: Sat, 17 Feb 2024 21:05:43 +0000
-Message-ID: <289604.merged.1708203943@nixpkgs.nixlore.dev>
-In-Reply-To: <289604@nixpkgs.nixlore.dev>
-References: <289604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 121.0.2277.113 -> 121.0.2277.128
+Date: Sat, 17 Feb 2024 21:10:45 +0000
+Message-ID: <289565.r1887029168@nixpkgs.nixlore.dev>
+In-Reply-To: <289565@nixpkgs.nixlore.dev>
+References: <289565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289604
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289565#pullrequestreview-1887029168
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1f6a35c8753dca719b1b102dba3db9cacd607b8.
+Approved.
+
+Did a quick browse, looks good
+
+Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>

@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] mountpoint-s3: 1.4.0 -> 1.4.1
-Date: Sat, 17 Feb 2024 06:30:48 +0000
-Message-ID: <289462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mountpoint-s3: 1.4.0 -> 1.4.1
+Date: Sat, 17 Feb 2024 06:30:49 +0000
+Message-ID: <289366.c1949799467@nixpkgs.nixlore.dev>
+In-Reply-To: <289366@nixpkgs.nixlore.dev>
+References: <289366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289366#issuecomment-1949799467
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #289366.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289462
-base-commit: 1d1817869c47682a6bee85b5b0a6537b6c0fba26
+Successfully created backport PR for `release-23.11`:
+- #289462

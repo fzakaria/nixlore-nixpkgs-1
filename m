@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.trimesh: 4.1.3 -> 4.1.4
-Date: Sat, 17 Feb 2024 11:28:27 +0000
-Message-ID: <289472.c1949942371@nixpkgs.nixlore.dev>
-In-Reply-To: <289472@nixpkgs.nixlore.dev>
-References: <289472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.103.1 -> 0.105.0
+Date: Sat, 17 Feb 2024 11:28:54 +0000
+Message-ID: <289506.c1949942447@nixpkgs.nixlore.dev>
+In-Reply-To: <289506@nixpkgs.nixlore.dev>
+References: <289506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289472#issuecomment-1949942371
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289506#issuecomment-1949942447
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi merge not permitted: 
-bot is running in dry-run mode
-pkgs/development/python-modules/trimesh/default.nix is not in pkgs/by-name/
+@NixOS/nixpkgs-merge-bot merge

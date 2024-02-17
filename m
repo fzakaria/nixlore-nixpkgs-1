@@ -1,48 +1,68 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mac-robber: init at 1.02
-Date: Sat, 17 Feb 2024 13:07:13 +0000
-Message-ID: <289532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mac-robber: init at 1.02
+Date: Sat, 17 Feb 2024 13:07:14 +0000
+Message-ID: <289532.patch.f5ffe147c877@nixpkgs.nixlore.dev>
+In-Reply-To: <289532@nixpkgs.nixlore.dev>
+References: <289532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289532/commits/f5ffe147c8779f61be0290949c9ee35327e9e983
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-mac-robber: a digital investigation tool that collects data from allocated files in a mounted file system.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/mac-robber/package.nix | 43 ++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mac-robber/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289532
-base-commit: 17d58b30575bb965966d67e8ca1070f9a71cfb41
+diff --git a/pkgs/by-name/ma/mac-robber/package.nix b/pkgs/by-name/ma/mac-robber/package.nix
+new file mode 100644
+index 000000000000..977d6bd1bfa3
+--- /dev/null
++++ b/pkgs/by-name/ma/mac-robber/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mac-robber";
++  version = "1.02";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/mac-robber/mac-robber/${finalAttrs.version}/mac-robber-${finalAttrs.version}.tar.gz";
++    hash = "sha256-WJXTMuyNh+FfIUQcYVRbf2iDCi7iyWfTgXc70IUEgG0=";
++  };
++
++  patches = [
++    # add GCC hardening.
++    (fetchurl {
++      name = "10_add-GCC-hardening.patch";
++      url = "https://salsa.debian.org/pkg-security-team/mac-robber/-/raw/b6a59d78e2f58fbfab7f1b3ed9b72531d28693ca/debian/patches/10_add-GCC-hardening.patch";
++      hash = "sha256-1ma6Vh1MTE6WlCcm2KzRLK/ZV3hAw7xP25yi7TrIqLI=";
++    })
++  ];
++
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "GCC_OPT="
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -D mac-robber $out/bin/mac-robber
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A digital investigation tool that collects data from allocated files in a mounted file system";
++    mainProgram = "mac-robber";
++    homepage = "https://www.sleuthkit.org/mac-robber/";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Only;
++  };
++})

@@ -1,50 +1,15 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modules/tailscale: inMemoryState -> state option
-Date: Sat, 17 Feb 2024 02:32:01 +0000
-Message-ID: <289431.patch.b1665dc8dfbf@nixpkgs.nixlore.dev>
-In-Reply-To: <289431@nixpkgs.nixlore.dev>
-References: <289431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune: Add --display=short build flag
+Date: Sat, 17 Feb 2024 02:37:09 +0000
+Message-ID: <289351.c1949613486@nixpkgs.nixlore.dev>
+In-Reply-To: <289351@nixpkgs.nixlore.dev>
+References: <289351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289431/commits/b1665dc8dfbf8fbeecf82060c5317ee59984b440
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289351#issuecomment-1949613486
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/tailscale.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index e4bcb8bd869d..43b698b731de 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -67,10 +67,15 @@ in {
-       example = ["--ssh"];
-     };
- 
--    inMemoryState = mkOption {
-+    state = mkOption {
-       description = lib.mdDoc "Use -state=mem: with tailscaled";
--      type = types.bool;
--      default = false;
-+      type = with lib.types; nullOr (oneOf [
-+        path
-+        (strMatching "arn:aws:ssm:[^\s]+")
-+        (strMatching "kube:[^\s]+")
-+        (enum [ "mem:" ])
-+      ]);
-+      default = null;
-     };
-   };
- 
-@@ -86,7 +91,7 @@ in {
-       ] ++ lib.optional config.networking.resolvconf.enable config.networking.resolvconf.package;
-       serviceConfig.Environment = [
-         "PORT=${toString cfg.port}"
--        ''"FLAGS=--tun=${lib.escapeShellArg cfg.interfaceName} ${lib.optionalString cfg.inMemoryState "--state=mem:"}"''
-+        ''"FLAGS=--tun=${lib.escapeShellArg cfg.interfaceName} ${(lib.optionalString (cfg.state != null) "--state=${cfg.state}")}"''
-       ] ++ (lib.optionals (cfg.permitCertUid != null) [
-         "TS_PERMIT_CERT_UID=${cfg.permitCertUid}"
-       ]);
+What's the use case for this? To me it seems like it is adding unnecessary noise to the build. If a build fails, Dune should be giving error messages as to why it failed and that is typically the only times we inspect the logs via nix. If the build succeeded, what is the point of inspecting the logs?

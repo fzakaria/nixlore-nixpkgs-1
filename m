@@ -1,12 +1,12 @@
 From: "Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] harec: unstable-2024-02-03 -> 0.24.0
-Date: Sat, 17 Feb 2024 21:36:55 +0000
-Message-ID: <289620.patch.e28cb4fb5764@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hare: unstable-2024-02-08 -> 0.24.0
+Date: Sat, 17 Feb 2024 21:36:56 +0000
+Message-ID: <289620.patch.b2aa275555e8@nixpkgs.nixlore.dev>
 In-Reply-To: <289620@nixpkgs.nixlore.dev>
 References: <289620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289620/commits/e28cb4fb57644b9829d15c6b7d4b05aae4e8d618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289620/commits/b2aa275555e85dff386a31947e61fad76865a3fc
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Drop usage of pinned qbe in favor of qbe-1.2.
 ---
- pkgs/by-name/ha/harec/package.nix | 29 ++++++++---------------------
- 1 file changed, 8 insertions(+), 21 deletions(-)
+ pkgs/by-name/ha/hare/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ha/harec/package.nix b/pkgs/by-name/ha/harec/package.nix
-index e870e9ebce33..11470c7f828f 100644
---- a/pkgs/by-name/ha/harec/package.nix
-+++ b/pkgs/by-name/ha/harec/package.nix
-@@ -2,46 +2,35 @@
- , stdenv
- , fetchFromSourcehut
+diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
+index 6f163a98d8cc..9468e049c4e5 100644
+--- a/pkgs/by-name/ha/hare/package.nix
++++ b/pkgs/by-name/ha/hare/package.nix
+@@ -5,6 +5,7 @@
+ , harec
+ , makeWrapper
  , qbe
--, fetchgit
 +, gitUpdater
- }:
+ , scdoc
+ , tzdata
+ , substituteAll
+@@ -30,9 +31,6 @@ in
+ '';
+ 
  let
--  # harec needs the dbgfile and dbgloc features implemented up to this commit.
--  # This can be dropped once 1.2 is released. For a possible release date, see:
--  # https://lists.sr.ht/~mpu/qbe/%3CZPkmHE9KLohoEohE%40cloudsdale.the-delta.net.eu.org%3E
--  qbe' = qbe.overrideAttrs (_old: {
--    version = "1.1-unstable-2024-01-12";
--    src = fetchgit {
--      url = "git://c9x.me/qbe.git";
--      rev = "85287081c4a25785dec1ec48c488a5879b3c37ac";
--      hash = "sha256-7bVbxUU/HXJXLtAxhoK0URmPtjGwMSZrPkx8WKl52Mg=";
--    };
--  });
--
-   platform = lib.toLower stdenv.hostPlatform.uname.system;
+-  # We use harec's override of qbe until 1.2 is released, but the `qbe` argument
+-  # is kept to avoid breakage.
+-  qbe = harec.qbeUnstable;
    arch = stdenv.hostPlatform.uname.processor;
+   platform = lib.toLower stdenv.hostPlatform.uname.system;
+   embeddedOnBinaryTools =
+@@ -59,15 +57,15 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "harec";
--  version = "unstable-2024-02-03";
+   pname = "hare";
+-  version = "unstable-2024-02-08";
 +  version = "0.24.0";
+ 
+   outputs = [ "out" "man" ];
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "harec";
--    rev = "09cb18990266eef814917d8211d38b82e0896532";
--    hash = "sha256-cxWRqGipoDATN1+V9s9S2WJ3sLMcTqIJmhP5XTld3AU=";
+     repo = "hare";
+-    rev = "5f65a5c112dd15efc0f0223ee895c2582e8f4915";
+-    hash = "sha256-Ic/2Gn3ZIJ5wKXBsNS4MHoBUfvbH3ZqAsuj7tOlDtW4=";
 +    rev = finalAttrs.version;
-+    hash = "sha256-NOfoCT/wKZ3CXYzXZq7plXcun+MXQicfzBOmetXN7Qs=";
++    hash = "sha256-3T+BdNj+Th8QXrcsPMWlN9GBfuMF1ulneWHpDEtyBU8=";
    };
  
-   nativeBuildInputs = [
--    qbe'
-+    qbe
-   ];
- 
-   buildInputs = [
--    qbe'
-+    qbe
-   ];
- 
-   makeFlags = [
+   patches = [
+@@ -96,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "HARECACHE=.harecache"
      "PREFIX=${builtins.placeholder "out"}"
      "ARCH=${arch}"
 +    "VERSION=${finalAttrs.version}-nixpkgs"
-   ];
- 
-   strictDeps = true;
-@@ -55,9 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+     # Strip the variable of an empty $(SRCDIR)/hare/third-party, since nix does
+     # not follow the FHS.
+     "HAREPATH=$(SRCDIR)/hare/stdlib"
+@@ -132,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
+   setupHook = ./setup-hook.sh;
  
    passthru = {
--    # We create this attribute so that the `hare` package can access the
--    # overwritten `qbe`.
--    qbeUnstable = qbe';
 +    updateScript = gitUpdater { };
-   };
- 
-   meta = {
+     tests = lib.optionalAttrs enableCrossCompilation {
+       crossCompilation = callPackage ./cross-compilation-tests.nix {
+         hare = finalAttrs.finalPackage;

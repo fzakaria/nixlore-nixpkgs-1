@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.buildPythonPackage: Separate runtime & build time dependencies
-Date: Sat, 17 Feb 2024 12:52:16 +0000
-Message-ID: <271597.r1886568116@nixpkgs.nixlore.dev>
-In-Reply-To: <271597@nixpkgs.nixlore.dev>
-References: <271597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inlyne: 0.3.2 -> 0.4.0
+Date: Sat, 17 Feb 2024 19:49:23 +0000
+Message-ID: <271916.c1950293815@nixpkgs.nixlore.dev>
+In-Reply-To: <271916@nixpkgs.nixlore.dev>
+References: <271916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597#pullrequestreview-1886568116
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271916#issuecomment-1950293815
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks very straightforward. I like it.
+Seems [0.4.0](https://github.com/trimental/inlyne/releases) is out

@@ -1,50 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 121.0.2277.113 -> 121.0.2277.128
-Date: Sat, 17 Feb 2024 21:32:30 +0000
-Message-ID: <289619.patch.7286af991dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <289619@nixpkgs.nixlore.dev>
-References: <289619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiopegelonline: 0.0.8 -> 0.0.9
+Date: Sat, 17 Feb 2024 21:33:19 +0000
+Message-ID: <289559.merged.1708205599@nixpkgs.nixlore.dev>
+In-Reply-To: <289559@nixpkgs.nixlore.dev>
+References: <289559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289619/commits/7286af991dfd171bdedf0b02981aa2bbdeed8b2a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289559
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21bb17ff23df8ba1823ef543a1f085a1786ca05c)
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 62222a80553b..62fb771cd3a7 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "121.0.2277.113";
-+    version = "121.0.2277.128";
-     revision = "1";
--    hash = "sha256-VbWM0xC9OlumTf3lBhjd5tdkIx2SGQPf3rhin+rrQvA=";
-+    hash = "sha256-ooZzTDmddlYwWoDMqzFPfbUImT351/ptfdlxKEtI77s=";
-   };
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "122.0.2365.16";
-+    version = "122.0.2365.38";
-     revision = "1";
--    hash = "sha256-SeLX7UibXd1nOhxWwMuUTCKK4GkN2TmJPesWhLwCD6A=";
-+    hash = "sha256-u0qk4T695LyhtfMw5929z4U8+jM2o/gbq8DFtD1PNTU=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "123.0.2380.1";
-+    version = "123.0.2400.1";
-     revision = "1";
--    hash = "sha256-SBlHXURiPoC5Q7wi67tgnuV2PUw4ffniGq6kmOZtIf0=";
-+    hash = "sha256-I9PT320DJgqJYNwB0pvngyLlV+N2jaS5tOwVwwNHex0=";
-   };
- }
+Merged into master as 5da9f80372930207fb7b1276f0585a5aa7fd5bc5.

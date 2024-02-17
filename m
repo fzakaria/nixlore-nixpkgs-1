@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timeloop: unstable-2022-11-29 -> 3.0.3, fix `gcc-13` build failure
-Date: Sat, 17 Feb 2024 12:19:06 +0000
-Message-ID: <288000.merged.1708172346@nixpkgs.nixlore.dev>
-In-Reply-To: <288000@nixpkgs.nixlore.dev>
-References: <288000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrounge-ntfs: init at 0.9
+Date: Sat, 17 Feb 2024 12:31:17 +0000
+Message-ID: <288039.c1950050110@nixpkgs.nixlore.dev>
+In-Reply-To: <288039@nixpkgs.nixlore.dev>
+References: <288039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288000
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#issuecomment-1950050110
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99b92cf3e0841b0cff1c351a94a5bda784c3d165.
+> here is the to diff so darwin builds -- copy / pasting didn't get the ^M chars needed to apply it. [darwin.diff.gz](https://github.com/NixOS/nixpkgs/files/14318737/darwin.diff.gz)
+
+Should I add it as patch?

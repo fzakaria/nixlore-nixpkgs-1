@@ -1,24 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
-Date: Sat, 17 Feb 2024 14:57:02 +0000
-Message-ID: <286822.rc1493349282@nixpkgs.nixlore.dev>
-In-Reply-To: <286822.rc1491735245@nixpkgs.nixlore.dev>
-References: <286822@nixpkgs.nixlore.dev> <286822.rc1491735245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-toml: 0.1.0-unstable-2023-12-27 -> 0.1.0
+Date: Sat, 17 Feb 2024 15:24:19 +0000
+Message-ID: <286854.c1950235522@nixpkgs.nixlore.dev>
+In-Reply-To: <286854@nixpkgs.nixlore.dev>
+References: <286854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#discussion_r1493349282
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286854#issuecomment-1950235522
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -79,9 +81,9 @@ stdenv.mkDerivation rec {
->      {
->        echo -e '
->          #undef  LUA_PATH_DEFAULT
-> -        #define LUA_PATH_DEFAULT "./share/lua/${luaversion}/?.lua;./?.lua;./?/init.lua"
-> +        #define LUA_PATH_DEFAULT "./?.lua;./share/lua/${luaversion}/?.lua;./share/lua/${luaversion}/?/init.lua;"
-
-see my first command where default luajit's lua_path doesn't contain it.
-It can be seen here as well https://github.com/LuaJIT/LuaJIT/blob/0d313b243194a0b8d2399d8b549ca5a0ff234db5/src/luaconf.h#L23
+Superseded by https://github.com/NixOS/nixpkgs/pull/289390#issue-2139541861

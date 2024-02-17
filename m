@@ -1,40 +1,22 @@
-From: "FlafyDev" <flafyarazi@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fluffychat: lock to flutter 3.16
-Date: Sat, 17 Feb 2024 13:36:05 +0000
-Message-ID: <289534.patch.da5ca3e68cdf@nixpkgs.nixlore.dev>
-In-Reply-To: <289534@nixpkgs.nixlore.dev>
-References: <289534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf_25: 25.2 -> 25.3
+Date: Sat, 17 Feb 2024 13:36:25 +0000
+Message-ID: <289224.c1950181656@nixpkgs.nixlore.dev>
+In-Reply-To: <289224@nixpkgs.nixlore.dev>
+References: <289224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289534/commits/da5ca3e68cdf63d62e0fc756af0c1c02919c611d
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289224#issuecomment-1950181656
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/fluffychat/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+kirillrdy thanks for keeping a keen eye on this.
 
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index 869ed18c2cb3..f3505d9856b2 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -4,7 +4,7 @@
- , imagemagick
- , mesa
- , libdrm
--, flutter
-+, flutter316
- , pulseaudio
- , makeDesktopItem
- , gnome
-@@ -16,7 +16,7 @@ let
-   libwebrtcRpath = lib.makeLibraryPath [ mesa libdrm ];
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
- in
--flutter.buildFlutterApplication (rec {
-+flutter316.buildFlutterApplication (rec {
-   pname = "fluffychat-${targetFlutterPlatform}";
-   version = "1.17.1";
- 
+I agree with Gaetan that merging this does not break `protobuf_25.tests`. But also, doesn't fix `protobuf_25.tests`. It just upgrades the Go package. Which was my initial reasoning on this too. (I had been using protobuf in Go, but not Python.)
+
+To show master is already broken:
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/fa3ebcdf-a6ea-4306-b578-d987bff8fc41)
+
+So I think, merging this makes sense. As it only affects `protobuf_25`. And does not cause breakage of other things. And if Python part is fixed. It should be fixed for the new version. So it is an advancement still and desirable to have this PR merged.

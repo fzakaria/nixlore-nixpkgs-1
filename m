@@ -1,15 +1,17 @@
-From: "tarneaux" <tarneaux@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bat-extras: 2023.06.15 -> 2024.02.12
-Date: Sat, 17 Feb 2024 18:11:47 +0000
-Message-ID: <288611.c1950273334@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 18:12:50 +0000
+Message-ID: <288611.r1886769246@nixpkgs.nixlore.dev>
 In-Reply-To: <288611@nixpkgs.nixlore.dev>
 References: <288611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288611#issuecomment-1950273334
-X-GitHub-Login: tarneaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288611#pullrequestreview-1886769246
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I've squashed the three commits into one.)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,30 +1,17 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sat, 17 Feb 2024 16:35:11 +0000
-Message-ID: <289525.c1950251176@nixpkgs.nixlore.dev>
-In-Reply-To: <289525@nixpkgs.nixlore.dev>
-References: <289525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbe: 1.1 -> 1.2
+Date: Sat, 17 Feb 2024 16:37:11 +0000
+Message-ID: <289276.c1950251584@nixpkgs.nixlore.dev>
+In-Reply-To: <289276@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950251176
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276#issuecomment-1950251584
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > **host** package seems to be also required.
-> 
-> It is part of `bind`.
+> `cannot open '/tmp/qbe.zzzz.s'`
 
-It seems like bind do not include the host command:
-
-`sh-5.2# ls /nix/store/xsh7kvimik2ssp050c2j0c5jvgls3pir-bind-9.18.21/bin
-arpaname      dnssec-dsfromkey     dnssec-keygen   dnssec-signzone  named            named-compilezone   nsec3hash     tsig-keygen
-ddns-confgen  dnssec-importkey     dnssec-revoke   dnssec-verify    named-checkconf  named-journalprint  rndc
-dnssec-cds    dnssec-keyfromlabel  dnssec-settime  mdig             named-checkzone  named-rrchecker     rndc-confgen`
-
-
-When executing:
-nix run github:D3vil0p3r/nixpkgs/patch-22#lbd --extra-experimental-features 'nix-command flakes'  -- www.google.es
-
-I get: line 31: host: command not found
+I guess it hardcodes /tmp when it should use $TMPDIR instead. Would be nice to fix, since 1.1 does build on x86_64-darwin

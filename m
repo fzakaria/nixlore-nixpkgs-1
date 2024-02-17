@@ -1,18 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: update on 2024-02-15
-Date: Sat, 17 Feb 2024 00:16:56 +0000
-Message-ID: <289040.c1949516947@nixpkgs.nixlore.dev>
-In-Reply-To: <289040@nixpkgs.nixlore.dev>
-References: <289040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ff2mpv-rust: 1.1.1 -> 1.1.3 + support for Chromium based browsers
+Date: Sat, 17 Feb 2024 00:35:42 +0000
+Message-ID: <288973.c1949533274@nixpkgs.nixlore.dev>
+In-Reply-To: <288973@nixpkgs.nixlore.dev>
+References: <288973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289040#issuecomment-1949516947
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288973#issuecomment-1949533274
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seem to have broken nixpkgs-unstable[-small], as it's throwing this when I attempt to build my system:
-> error: Alias nvim-base16 is still in vim-plugins
-
-Edit: may have to do with nixvim-doc generation, so scrap that if it's an issue in the downstream package
+I think the last 3 commits can be squashed as the update.

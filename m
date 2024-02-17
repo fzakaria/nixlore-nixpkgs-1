@@ -1,17 +1,18 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Ninja3047" <Ninja3047@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gerbolyze: init at v3.1.7, gerbonara: init at v1.2.0
-Date: Fri, 16 Feb 2024 23:32:46 +0000
-Message-ID: <286368.c1949483099@nixpkgs.nixlore.dev>
-In-Reply-To: <286368@nixpkgs.nixlore.dev>
-References: <286368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: unstable-2023-10-01 -> 1.32.2
+Date: Sat, 17 Feb 2024 02:11:21 +0000
+Message-ID: <286163.c1949604849@nixpkgs.nixlore.dev>
+In-Reply-To: <286163@nixpkgs.nixlore.dev>
+References: <286163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368#issuecomment-1949483099
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286163#issuecomment-1949604849
+X-GitHub-Login: Ninja3047
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I don't see a reason that `svg-flatten` shouldn't be able to build on darwin, let me see if I can fix it by twiddling with the build flags...~~
+I root caused this a bit ago
+There was an issue in the pattern lang repo where it links a different version of the json library which causes the undefined symbol error.
 
-Couldn't get it working on darwin, making it linux specific.
+I think this https://github.com/WerWolv/PatternLanguage/commit/1adcdd358d3772681242267ddd3459c9d0913796 need to be applied

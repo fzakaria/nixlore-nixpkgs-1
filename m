@@ -1,51 +1,73 @@
-From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
+From: "Leonie Marcy Vack" <dev@lgcl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle: fix permissions of file copied from store
-Date: Sat, 17 Feb 2024 17:28:59 +0000
-Message-ID: <289575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle: fix permissions of file copied from store
+Date: Sat, 17 Feb 2024 17:29:00 +0000
+Message-ID: <289575.patch.6f4f359b6354@nixpkgs.nixlore.dev>
+In-Reply-To: <289575@nixpkgs.nixlore.dev>
+References: <289575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289575/commits/6f4f359b6354cbb87d908aa62e32bfbcf7418649
 X-GitHub-Login: LogicalOverflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Isabelle copies files from the store and then edits them when building documents. Because the copied files keep the read-only permissions from the store, this results in errors. To work around the issues, this commit adds a patch that simply marks all files copied as writable by the owner.
-
-Fixes #289529 (which contains more details)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Isabelle copies files from the store and then edits them when building
+documents. Because the copied files keep the read-only permissions from the
+store, this results in errors. To work around the issues, this commit adds a
+patch that simply marks all files copied as writable by the owner.
 ---
+ .../is/isabelle/fix-copied-permissions.patch        | 12 ++++++++++++
+ pkgs/by-name/is/isabelle/package.nix                | 13 ++++++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/is/isabelle/fix-copied-permissions.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289575
-base-commit: 648593d68619287bbd67143afd3641de3c2d0b01
+diff --git a/pkgs/by-name/is/isabelle/fix-copied-permissions.patch b/pkgs/by-name/is/isabelle/fix-copied-permissions.patch
+new file mode 100644
+index 000000000000..b5f96119839b
+--- /dev/null
++++ b/pkgs/by-name/is/isabelle/fix-copied-permissions.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/Pure/System/isabelle_system.scala b/src/Pure/System/isabelle_system.scala
++index 687014f..9b211a2 100644
++--- a/src/Pure/System/isabelle_system.scala
+++++ b/src/Pure/System/isabelle_system.scala
++@@ -215,6 +215,7 @@ object Isabelle_System {
++         Files.copy(src.toPath, target.toPath,
++           StandardCopyOption.COPY_ATTRIBUTES,
++           StandardCopyOption.REPLACE_EXISTING)
+++        target.setWritable(true)
++       }
++       catch {
++         case ERROR(msg) =>
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index 21edd614080b..7725abefc1e4 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -77,6 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
+         hash = "sha256-p/Hp+7J5gJy5s6BVD5Ma1Mu2OS53I8BS7gKSOYYB0PE=";
+       };
+ 
++  patches = [
++    # Make "isabelle build" work when generating documents
++    # See: https://github.com/NixOS/nixpkgs/issues/289529
++    ./fix-copied-permissions.patch
++  ];
++
+   nativeBuildInputs = [ java ];
+ 
+   buildInputs = [
+@@ -246,7 +252,12 @@ stdenv.mkDerivation (finalAttrs: {
+       maintainers.jwiegley
+       maintainers.jvanbruegge
+     ];
+-    platforms = platforms.unix;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+   };
+ 
+   passthru.withComponents =

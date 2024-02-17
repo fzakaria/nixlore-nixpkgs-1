@@ -1,15 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.7.2 -> 0.8.1
-Date: Sat, 17 Feb 2024 12:48:52 +0000
-Message-ID: <289526.c1950085994@nixpkgs.nixlore.dev>
-In-Reply-To: <289526@nixpkgs.nixlore.dev>
-References: <289526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option redis.passwordFile
+Date: Sat, 17 Feb 2024 12:51:03 +0000
+Message-ID: <289353.rc1493331935@nixpkgs.nixlore.dev>
+In-Reply-To: <289353.rc1493331469@nixpkgs.nixlore.dev>
+References: <289353@nixpkgs.nixlore.dev> <289353.rc1493331469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289526#issuecomment-1950085994
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289353#discussion_r1493331935
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just putting this in draft, as I'm happy to yield in favor of risicle's one since it includes a security patch as well.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -623,6 +631,13 @@ in {
+> 
+>    config = lib.mkIf cfg.enable (lib.mkMerge [{
+>      assertions = [
+> +      {
+> +        assertion = redisActuallyCreateLocally -> (!cfg.redis.enableUnixSocket || cfg.redis.passwordFile == null);
+> +        message = ''
+> +          <option>services.mastodon.redis.enableUnixSocket</option> needs to be disabled if
+> +            <option>services.mastodon.redis.passwordFile</option> is uesd.
+
+Oops...

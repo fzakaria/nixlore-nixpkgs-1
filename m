@@ -1,28 +1,24 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.openai-triton: handle cache_key() generically
-Date: Sat, 17 Feb 2024 13:02:47 +0000
-Message-ID: <289530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Sat, 17 Feb 2024 13:05:56 +0000
+Message-ID: <289513.rc1493334228@nixpkgs.nixlore.dev>
+In-Reply-To: <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev> <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1493334228
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -45,94 +85,65 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>        --replace '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
+>    '';
+>  
+> -  nativeBuildInputs = [ cmake ] ++ lib.optionals blasSupport [ pkg-config ] ++ lib.optionals cudaSupport [
+> +  nativeBuildInputs = [ cmake ninja pkg-config git ]
+> +    ++ optionals blasSupport [ pkg-config ]
 
-In https://github.com/NixOS/nixpkgs/pull/286763 a conditionally applied patch was introduced to remove the dependency of ptxas when built with cuda support.
-
-- [ ] Consider adjusting the patch so it can be applied unconditionally: https://github.com/NixOS/nixpkgs/pull/286763#discussion_r1486453413
-- [ ] Consider upstreaming the patch.
-- [ ] Consider replacing `cache_key()` with a constant function returning the nix hash of openai-triton
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/289530
+Listing pkg-config twice

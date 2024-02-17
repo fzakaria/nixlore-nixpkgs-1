@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-pod2daemon: 3.27.0 -> 3.27.2
-Date: Sat, 17 Feb 2024 07:21:34 +0000
-Message-ID: <289478.patch.bf842f9162be@nixpkgs.nixlore.dev>
-In-Reply-To: <289478@nixpkgs.nixlore.dev>
-References: <289478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] pkgsi686Linux.samba: don't configure `waf` in parallel on 32-bit systems
+Date: Sat, 17 Feb 2024 07:23:47 +0000
+Message-ID: <289445.merged.1708154627@nixpkgs.nixlore.dev>
+In-Reply-To: <289445@nixpkgs.nixlore.dev>
+References: <289445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289478/commits/bf842f9162becde65c9447cf81c1672a80435e2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289445
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 16bf611f3665..145c5d332e00 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -2,16 +2,16 @@
- 
- builtins.mapAttrs (pname: { doCheck ? true, mainProgram ? pname, subPackages }: buildGoModule rec {
-   inherit pname;
--  version = "3.27.0";
-+  version = "3.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "projectcalico";
-     repo = "calico";
-     rev = "v${version}";
--    hash = "sha256-BW7xo7gOeFOM/5EGMlhkqDyOdZOkqliWa4B2U1fLn5c=";
-+    hash = "sha256-iVRK/5vjPnfJMULaufaOu8u09utSt3u85R4cIBl+yUI=";
-   };
- 
--  vendorHash = "sha256-DK+mkbmOS56gVU/hIqAIELTkeALcdR7Pnq5niAhyzLw=";
-+  vendorHash = "sha256-h4qTtMG4Xi6YqLMMsXZRWVVdQ3U3VrFG6bV7YDwT5Zk=";
- 
-   inherit doCheck subPackages;
- 
+Merged into release-23.11 as b9987f74a1b9877e4ef586348a77c11d961cc764.

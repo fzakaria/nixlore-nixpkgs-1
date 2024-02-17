@@ -1,15 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Sat, 17 Feb 2024 14:30:40 +0000
-Message-ID: <286522.c1950224051@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 14:33:05 +0000
+Message-ID: <286522.c1950224499@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1950224051
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1950224499
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the rough plan is to keep the 5 versions until they go EOL and then switch to 6? Sounds good, they still work after all.
+By some definitions, the 5 versions _are_ EOL already. The exact status is kind of unclear, and there's no hard cutoff, but all the work upstream is done on 6.x with a few minor backports here and there.

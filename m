@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sat, 17 Feb 2024 18:48:51 +0000
-Message-ID: <277531.rc1493386617@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.patch.edd34bced4b7@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.patch.edd34bced4b7@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 18:59:10 +0000
+Message-ID: <277531.rc1493387882@nixpkgs.nixlore.dev>
+In-Reply-To: <277531.rc1493386617@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev> <277531.rc1493386617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1493386617
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1493387882
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "xdg-desktop-portal-termfilechooser";
 > +  version = "unstable-2021-07-14";
 
-```suggestion
-  version = "0.4.0-unstable-2021-07-14";
-```
-see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming and https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/blob/main/meson.build#L4
+There are no tags though, so it should be `0`

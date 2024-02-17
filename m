@@ -1,27 +1,17 @@
 From: "ryze312" <ryze312@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ff2mpv-rust: 1.1.1 -> 1.1.3 + support for Chromium based browsers
-Date: Sat, 17 Feb 2024 11:22:05 +0000
-Message-ID: <288973.rc1493313881@nixpkgs.nixlore.dev>
-In-Reply-To: <288973.rc1492977749@nixpkgs.nixlore.dev>
-References: <288973@nixpkgs.nixlore.dev> <288973.rc1492977749@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 11:24:15 +0000
+Message-ID: <288973.c1949941690@nixpkgs.nixlore.dev>
+In-Reply-To: <288973@nixpkgs.nixlore.dev>
+References: <288973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288973#discussion_r1493313881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288973#issuecomment-1949941690
 X-GitHub-Login: ryze312
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ff/ff2mpv-rust/package.nix b/pkgs/by-name/ff/ff2mpv-rust/package.nix
-> @@ -3,35 +3,61 @@
-> [...]
->      repo = "ff2mpv-rust";
->      rev = version;
-> -    hash = "sha256-sofv5uRLNbMT+w+ZDGjtKqBjYJk+UDzUDQrOiWvl5Hs=";
-> +    hash = "sha256-gk3MqoMCau6RTlttTLqFtlXhrYMOf89YFg8aAlh++9s=";
->    };
->  
->    cargoLock = {
->      lockFile = ./Cargo.lock;
+> I think the last 3 commits can be squashed as the update.
 
-Is the hash optional when providing hash through over means, in this case  through lock file? If so, this can be removed.
+I wanted the support for Chromium manifests to be the separate commit since it actually changes what files are in the output, unlike the update commits.

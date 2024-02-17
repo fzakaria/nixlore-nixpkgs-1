@@ -1,21 +1,19 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: 3.16.7 -> 3.19.0
-Date: Sat, 17 Feb 2024 15:20:24 +0000
-Message-ID: <289534.c1950234706@nixpkgs.nixlore.dev>
-In-Reply-To: <289534@nixpkgs.nixlore.dev>
-References: <289534@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linuxPackages.nvidiaPackages.production 535.129.03 -> 535.154.05
+Date: Sat, 17 Feb 2024 15:20:58 +0000
+Message-ID: <289292.c1950234825@nixpkgs.nixlore.dev>
+In-Reply-To: <289292@nixpkgs.nixlore.dev>
+References: <289292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289534#issuecomment-1950234706
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289292#issuecomment-1950234825
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't build rustdesk on aarch64-linux, skipped it in nixpkgs-review
+> Add compatibility with RTX super card
 
-EDIT: 
-
-Hydra can't build it on master on aarch64-linux either. https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.rustdesk-flutter.aarch64-linux 
-
-So this PR isn't breaking the package.
+sry for the dumb question but how is that different than setting
+`hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;`
+I've got a RTX3060 that seems to work fine but now I wonder if I am missing anything RTX related ?

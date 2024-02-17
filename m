@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.60.0 -> 2024.4.0
-Date: Sat, 17 Feb 2024 20:03:17 +0000
-Message-ID: <283794.r1886936937@nixpkgs.nixlore.dev>
-In-Reply-To: <283794@nixpkgs.nixlore.dev>
-References: <283794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: init at v0.3.1 with rocm support
+Date: Sat, 17 Feb 2024 22:46:16 +0000
+Message-ID: <283842.c1950479935@nixpkgs.nixlore.dev>
+In-Reply-To: <283842@nixpkgs.nixlore.dev>
+References: <283842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283794#pullrequestreview-1886936937
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283842#issuecomment-1950479935
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Works on ROCm.

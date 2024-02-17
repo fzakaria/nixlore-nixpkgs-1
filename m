@@ -1,47 +1,61 @@
-From: "coffeeispower" <coffeeispower@users.noreply.github.com>
+From: "Tiago Lagger" <tiagodinis33@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
-Date: Sat, 17 Feb 2024 19:12:14 +0000
-Message-ID: <289595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eww: unstable-2023-08-18 -> 0.5.0
+Date: Sat, 17 Feb 2024 19:12:15 +0000
+Message-ID: <289595.patch.38e0e9b27c2e@nixpkgs.nixlore.dev>
+In-Reply-To: <289595@nixpkgs.nixlore.dev>
+References: <289595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595/commits/38e0e9b27c2e43f18362781590ae10a508daa5a8
 X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+eww: fix github src hash
 
-## Things done
+eww: update cargo hash
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: a-kenji <aks.kenji@protonmail.com>
 
+eww: use `rev = "v${version}"` instead of commit hash
+
+Co-authored-by: kirillrdy <kirillrdy@gmail.com>
 ---
+ pkgs/applications/window-managers/eww/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289595
-base-commit: 7394735942afb1f0f826ac9aa29f419339c85b22
+diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+index 0479f1fe259b..9cb41bafc906 100644
+--- a/pkgs/applications/window-managers/eww/default.nix
++++ b/pkgs/applications/window-managers/eww/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "eww";
+-  version = "unstable-2023-08-18";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elkowar";
+     repo = "eww";
+-    rev = "a9a35c1804d72ef92e04ee71555bd9e5a08fa17e";
+-    hash = "sha256-GEysmNDm+olt1WXHzRwb4ZLifkXmeP5+APAN3b81/Og=";
++    rev = "v${version}";
++    hash = "sha256-HBBz1NDtj2TnDK5ghDLRrAOwHXDZlzclvVscYnmKGck=";
+   };
+ 
+-  cargoHash = "sha256-4yeu5AgleZMOLKNynGMd0XuyZxyyZ+RmzNtuJiNPN8g=";
++  cargoHash = "sha256-IirFE714NZmppLjwbWk6fxcmRXCUFzB4oxOxBvmYu5U=";
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+ 
+@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
+     description = "ElKowars wacky widgets";
+     homepage = "https://github.com/elkowar/eww";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ figsoda lom ];
++    maintainers = with maintainers; [ figsoda lom coffeeispower ];
+     mainProgram = "eww";
+     broken = stdenv.isDarwin;
+   };

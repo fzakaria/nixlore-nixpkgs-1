@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.openai-triton: remove ptxas --version call when built without cuda support
-Date: Sat, 17 Feb 2024 12:55:55 +0000
-Message-ID: <286763.rc1493332485@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 12:57:03 +0000
+Message-ID: <286763.rc1493332706@nixpkgs.nixlore.dev>
 In-Reply-To: <286763.rc1493330271@nixpkgs.nixlore.dev>
 References: <286763@nixpkgs.nixlore.dev> <286763.rc1493330271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286763#discussion_r1493332485
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286763#discussion_r1493332706
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # openai-triton uses setuptools at runtime:
 > +    # https://github.com/NixOS/nixpkgs/pull/286763/files#r1480392652
 
-(Could probably patch this to make setuptools optional/import it lazily in the fallback branch)
+I think stacktrace would be more useful here, because they have already updated some of the surrounding parts of code in `main` branch.

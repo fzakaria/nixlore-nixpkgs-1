@@ -1,19 +1,17 @@
 From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [23.11] starsector: backport multiple fixes
-Date: Sat, 17 Feb 2024 05:34:36 +0000
-Message-ID: <288705.c1949664583@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 05:36:24 +0000
+Message-ID: <288705.r1886476629@nixpkgs.nixlore.dev>
 In-Reply-To: <288705@nixpkgs.nixlore.dev>
 References: <288705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288705#issuecomment-1949664583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288705#pullrequestreview-1886476629
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- starsector
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>

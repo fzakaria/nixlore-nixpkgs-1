@@ -1,90 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Fri, 16 Feb 2024 15:31:47 +0000
-Message-ID: <281128.c1948629386@nixpkgs.nixlore.dev>
-In-Reply-To: <281128@nixpkgs.nixlore.dev>
-References: <281128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.coffea: 2024.1.0 -> 2024.2.1
+Date: Sat, 17 Feb 2024 15:28:35 +0000
+Message-ID: <281235.rc1493356979@nixpkgs.nixlore.dev>
+In-Reply-To: <281235.patch.49c7d4fa14d4@nixpkgs.nixlore.dev>
+References: <281235@nixpkgs.nixlore.dev> <281235.patch.49c7d4fa14d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128#issuecomment-1948629386
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281235#discussion_r1493356979
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
 
-  4 packages marked as broken and skipped:
+```
+       > FAILED tests/test_2349_growablebuffer_in_numba.py::test_from_data
+       > =========== 58 failed, 2659 passed, 35 skipped, 1 xfailed in 29.76s ============
+       > /nix/store/jrcd51baalazjfg8s5qjlpkpl9nmqiqx-stdenv-linux/setup: line 1582: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/7balrfdm1qvjkmw96mlgayr4nmrxgyrh-python3.11-awkward-2.6.1.drv'.
+```
 
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
 
-  46 packages failed to build:
-
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.mhcflurry
-- python311Packages.mhcflurry.dist
-- python311Packages.n3fit
-- python311Packages.n3fit.dist
-- python311Packages.objax
-- python311Packages.objax.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.tf2onnx
-- python311Packages.tf2onnx.dist
-- python311Packages.trfl
-- python311Packages.trfl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- tts
-- tts.dist
-
-  16 packages built:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.edward
-- python311Packages.edward.dist
-- python311Packages.keras
-- python311Packages.keras.dist
-- python311Packages.namex
-- python311Packages.namex.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
-- python311Packages.tensorflow-probability
-- python311Packages.tensorflow-probability.dist
-- python312Packages.namex
-- python312Packages.namex.dist
+(ofborg on aarch64-linux)

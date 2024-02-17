@@ -1,124 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.nvim-base16: rename to base16-nvim
-Date: Sat, 17 Feb 2024 14:33:32 +0000
-Message-ID: <289539.c1950224579@nixpkgs.nixlore.dev>
-In-Reply-To: <289539@nixpkgs.nixlore.dev>
-References: <289539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nats-server: 2.10.9 -> 2.10.10
+Date: Sat, 17 Feb 2024 14:36:35 +0000
+Message-ID: <289545.merged.1708180595@nixpkgs.nixlore.dev>
+In-Reply-To: <289545@nixpkgs.nixlore.dev>
+References: <289545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289539#issuecomment-1950224579
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289545
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289539` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  106 packages built:
-
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.Coqtail
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.asyncrun-vim
-- vimPlugins.barbecue-nvim
-- vimPlugins.base16-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chadtree
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.codeium-vim
-- vimPlugins.completion-treesitter
-- vimPlugins.copilot-vim
-- vimPlugins.coq-artifacts
-- vimPlugins.coq_nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.executor-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.fuzzy-nvim
-- vimPlugins.goto-preview
-- vimPlugins.haskell-scope-highlighting-nvim
-- vimPlugins.haskell-snippets-nvim
-- vimPlugins.image-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.luasnip
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neorg
-- vimPlugins.neotest
-- vimPlugins.neotest-pest
-- vimPlugins.noice-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-endwise
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.glsl
-- vimPlugins.nvim-treesitter-parsers.hlsl
-- vimPlugins.nvim-treesitter-parsers.hlsplaylist
-- vimPlugins.nvim-treesitter-parsers.javascript
-- vimPlugins.nvim-treesitter-parsers.muttrc
-- vimPlugins.nvim-treesitter-parsers.purescript
-- vimPlugins.nvim-treesitter-parsers.query
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.slang
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.nvim-treesitter-parsers.zathurarc
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ufo
-- vimPlugins.octo-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.roslyn-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.satellite-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.splitjoin-vim
-- vimPlugins.ssr
-- vimPlugins.statuscol-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tinykeymap
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-dadbod-ui
-- vimPlugins.vim-sneak
-- vimPlugins.vim-startuptime
-- vimPlugins.vim-visual-multi
-- vimPlugins.vimspector
-- vimPlugins.wtf-nvim
+Merged into release-23.11 as 0b6336f623765d04dd328e08abf6080606e8fe64.

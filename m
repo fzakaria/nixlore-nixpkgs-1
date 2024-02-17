@@ -1,17 +1,16 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scrounge-ntfs: init at 0.9
-Date: Sat, 17 Feb 2024 12:09:39 +0000
-Message-ID: <288039.r1886555652@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 12:12:47 +0000
+Message-ID: <288039.c1950013616@nixpkgs.nixlore.dev>
 In-Reply-To: <288039@nixpkgs.nixlore.dev>
 References: <288039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#pullrequestreview-1886555652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#issuecomment-1950013616
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can remove auotreconfHook as there is a configure script.
-
-darwin doesn't build but if you patch with the diff below it will. [editing] can't paste diff in a text box .. attached in comment below.
+here is the to diff so darwin builds -- copy / pasting didn't get the ^M chars needed to apply it.
+[darwin.diff.gz](https://github.com/NixOS/nixpkgs/files/14318737/darwin.diff.gz)

@@ -1,35 +1,52 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] glog: Enable pkg-config files
-Date: Sat, 17 Feb 2024 20:39:48 +0000
-Message-ID: <289608.patch.bd59d350bc83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] folly: Fix build with glog >= 0.7.0
+Date: Sat, 17 Feb 2024 20:39:49 +0000
+Message-ID: <289608.patch.98961be35d6e@nixpkgs.nixlore.dev>
 In-Reply-To: <289608@nixpkgs.nixlore.dev>
 References: <289608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289608/commits/bd59d350bc831c9810f8d6a1c590751a16dc7c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289608/commits/98961be35d6ec121c487afd445f527de66712fec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glog/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/folly/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
-index 164ab7ebe6a5..1a3f4c23d87c 100644
---- a/pkgs/development/libraries/glog/default.nix
-+++ b/pkgs/development/libraries/glog/default.nix
-@@ -24,6 +24,12 @@ stdenv.mkDerivation rec {
-     # consumers of the CMake config file to fail at the configuration step.
-     # Explicitly disabling unwind support sidesteps the issue.
-     "-DWITH_UNWIND=OFF"
-+    # Upstream disabled generation of pkg-config `.pc` files since
-+    #     https://github.com/google/glog/releases/tag/v0.7.0
-+    # because they are "undocumented and untested".
-+    # Non-C++ dependents (that thus can't use CMake) may need them though
-+    # to find `glog`, so we enable them.
-+    "-DWITH_PKGCONFIG=ON"
-   ];
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 171b81af8365..009572e76520 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , overrideSDK
+ , fetchFromGitHub
++, fetchpatch
+ , boost
+ , cmake
+ , double-conversion
+@@ -36,6 +37,21 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
+   };
  
-   doCheck = true;
++  patches = [
++    # Fix incorrect include of glog >= 0.7.0, see https://github.com/facebook/folly/issues/2171
++    (fetchpatch {
++      name = "folly-fix-cmake-find-glog.patch";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-cmake-find-glog.patch?h=folly&id=4b68f47338d4b20111e3ffa1291433120bb899f0";
++      hash = "sha256-QGNpS5UNEm+0PW9+agwUVILzpK9t020KXDGyP03OAwE=";
++    })
++    # Fix missing includes with glog >= 0.7.0, see https://github.com/facebook/folly/pull/2245
++    (fetchpatch {
++      name = "folly-symbolizer-Fix-missing-unistd-h-include.patch";
++      url = "https://github.com/facebook/folly/commit/f64cfb8aca569c1259c1e202861281b4704565c6.patch";
++      hash = "sha256-j1uV0JDFsMReCG7XVVADwW1f/2PICYzqdyfEjP314Dg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config

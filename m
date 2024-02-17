@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.frozenlist: 1.4.0 -> 1.4.1
-Date: Sat, 17 Feb 2024 09:28:51 +0000
-Message-ID: <274934.merged.1708162131@nixpkgs.nixlore.dev>
-In-Reply-To: <274934@nixpkgs.nixlore.dev>
-References: <274934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio: 5.0.11 -> 5.1.2
+Date: Sat, 17 Feb 2024 11:35:15 +0000
+Message-ID: <275012.c1949943700@nixpkgs.nixlore.dev>
+In-Reply-To: <275012@nixpkgs.nixlore.dev>
+References: <275012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274934
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275012#issuecomment-1949943700
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e68c0dff5a88efcd7e1fbc34af201b13b440f074.
+Deprecated by #287959

@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ruin0x11" <Ruin0x11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bind: 9.18.21 -> 9.18.24 #288662
-Date: Sat, 17 Feb 2024 18:47:26 +0000
-Message-ID: <289554.c1950281466@nixpkgs.nixlore.dev>
-In-Reply-To: <289554@nixpkgs.nixlore.dev>
-References: <289554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro: add EasyRPG core
+Date: Sat, 17 Feb 2024 18:52:08 +0000
+Message-ID: <289443.c1950282479@nixpkgs.nixlore.dev>
+In-Reply-To: <289443@nixpkgs.nixlore.dev>
+References: <289443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950281466
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289443#issuecomment-1950282479
+X-GitHub-Login: Ruin0x11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, I missed the leading `f` when I copy-pasted it - I did indeed mean f896ce73af919e29890120865a4222b2630f3126.
+```
+$ python update_cores.py easyrpg
+Running with 8 threads!
+Getting repo hash for 'easyrpg'...
+Error while updating EasyRPG/Player: usage: nix-prefetch-github [-h] [--fetch-submodules] [--no-fetch-submodules]
+                           [--leave-dot-git] [--no-leave-dot-git]
+                           [--deep-clone] [--no-deep-clone] [--verbose]
+                           [--nix] [--json] [--version] [--rev REV]
+                           owner repo
+nix-prefetch-github: error: unrecognized arguments: --meta
+```
+
+I added the package with `nix-shell -p python3 nix-prefetch-github`, but I'm not sure it's correct.

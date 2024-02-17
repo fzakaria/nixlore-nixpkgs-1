@@ -1,18 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf_25: 25.2 -> 25.3
-Date: Sat, 17 Feb 2024 16:33:40 +0000
-Message-ID: <289224.c1950250863@nixpkgs.nixlore.dev>
-In-Reply-To: <289224@nixpkgs.nixlore.dev>
-References: <289224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
+Date: Sat, 17 Feb 2024 16:35:11 +0000
+Message-ID: <289525.c1950251176@nixpkgs.nixlore.dev>
+In-Reply-To: <289525@nixpkgs.nixlore.dev>
+References: <289525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289224#issuecomment-1950250863
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950251176
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whenever marking a package broken it is usual to add a comment for:
-- date
-- error
-- tracking issue
+> > **host** package seems to be also required.
+> 
+> It is part of `bind`.
+
+It seems like bind do not include the host command:
+
+`sh-5.2# ls /nix/store/xsh7kvimik2ssp050c2j0c5jvgls3pir-bind-9.18.21/bin
+arpaname      dnssec-dsfromkey     dnssec-keygen   dnssec-signzone  named            named-compilezone   nsec3hash     tsig-keygen
+ddns-confgen  dnssec-importkey     dnssec-revoke   dnssec-verify    named-checkconf  named-journalprint  rndc
+dnssec-cds    dnssec-keyfromlabel  dnssec-settime  mdig             named-checkzone  named-rrchecker     rndc-confgen`
+
+
+When executing:
+nix run github:D3vil0p3r/nixpkgs/patch-22#lbd --extra-experimental-features 'nix-command flakes'  -- www.google.es
+
+I get: line 31: host: command not found

@@ -1,15 +1,17 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.niaaml: 1.1.12 -> 1.2.0
-Date: Sat, 17 Feb 2024 12:00:09 +0000
-Message-ID: <289514.c1949988774@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 12:00:14 +0000
+Message-ID: <289514.c1949988927@nixpkgs.nixlore.dev>
 In-Reply-To: <289514@nixpkgs.nixlore.dev>
 References: <289514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289514#issuecomment-1949988774
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289514#issuecomment-1949988927
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Scriptkiddi merge not permitted: 
+bot is running in dry-run mode
+pkgs/development/python-modules/niaaml/default.nix is not in pkgs/by-name/

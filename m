@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: 2023.06.15 -> 2024.02.12
-Date: Sat, 17 Feb 2024 16:56:59 +0000
-Message-ID: <288611.r1886650551@nixpkgs.nixlore.dev>
-In-Reply-To: <288611@nixpkgs.nixlore.dev>
-References: <288611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Sat, 17 Feb 2024 17:04:44 +0000
+Message-ID: <288841.c1950257515@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288611#pullrequestreview-1886650551
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#issuecomment-1950257515
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@LunaTheFoxgirl thanks for chiming in and giving your permission.
 
-I just noticed that there are 3 commits in this PR, do you mind squashing the two last in the first one, so there's only one single commit in the end?
+@TomaSajt could you add their comment verbatim into a code comment a ink back to their comment?

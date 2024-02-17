@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "camilosampedro" <camilosampedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
-Date: Sat, 17 Feb 2024 01:33:38 +0000
-Message-ID: <273509.c1949577990@nixpkgs.nixlore.dev>
-In-Reply-To: <273509@nixpkgs.nixlore.dev>
-References: <273509@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tdarr
+Date: Sat, 17 Feb 2024 04:26:53 +0000
+Message-ID: <273459.c1949641950@nixpkgs.nixlore.dev>
+In-Reply-To: <273459@nixpkgs.nixlore.dev>
+References: <273459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-1949577990
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273459#issuecomment-1949641950
+X-GitHub-Login: camilosampedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how might we use the merged PR? because it doesn't seem like it fixes OP's snippet without passing the `{ requireSigning = false; allowAddonSideload = true; }` somewhere somehow (i couldn't figure out where)
+True, I've asked them in HaveAGitGat/Tdarr#941 to provide a single license file. But you are right, it looks like it's unfree.

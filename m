@@ -1,19 +1,22 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sat, 17 Feb 2024 15:05:10 +0000
-Message-ID: <289525.c1950231054@nixpkgs.nixlore.dev>
-In-Reply-To: <289525@nixpkgs.nixlore.dev>
-References: <289525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loramon: init at 0.9.7
+Date: Sat, 17 Feb 2024 15:06:01 +0000
+Message-ID: <289391.rc1493350591@nixpkgs.nixlore.dev>
+In-Reply-To: <289391.patch.ca242116af93@nixpkgs.nixlore.dev>
+References: <289391@nixpkgs.nixlore.dev> <289391.patch.ca242116af93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950231054
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289391#discussion_r1493350591
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commands that the scripts uses like nc/awk/diff are not in your runtime dependencies but are used by your scripts, this indeed fails to execute.
-> 
-> Please, check that all the dependencies are included.
+> diff --git a/pkgs/by-name/lo/loramon/package.nix b/pkgs/by-name/lo/loramon/package.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, python3Packages
 
-I think the best approach should be to use resholve...
+```suggestion
+, python3
+```

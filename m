@@ -1,19 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onionshare: fix build failure
-Date: Sat, 17 Feb 2024 13:28:18 +0000
-Message-ID: <288897.r1886573635@nixpkgs.nixlore.dev>
-In-Reply-To: <288897@nixpkgs.nixlore.dev>
-References: <288897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.21 -> 9.18.24
+Date: Sat, 17 Feb 2024 13:35:17 +0000
+Message-ID: <288662.c1950179683@nixpkgs.nixlore.dev>
+In-Reply-To: <288662@nixpkgs.nixlore.dev>
+References: <288662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288897#pullrequestreview-1886573635
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288662#issuecomment-1950179683
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The first commit creates a `werkzeug_patch` file that the second one removes. Otherwise LGTM
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+We should probably be bumping unstable to 9.19.x too, but that's probably a job for a maintainer.

@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why is linting a build error in writers.writePython3?
-Date: Tue, 13 Feb 2024 13:59:37 +0000
-Message-ID: <269811.c1941583598@nixpkgs.nixlore.dev>
-In-Reply-To: <269811@nixpkgs.nixlore.dev>
-References: <269811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildMozillaMach: addon signing and sideloading fixes
+Date: Sat, 17 Feb 2024 10:56:26 +0000
+Message-ID: <269817.c1949935487@nixpkgs.nixlore.dev>
+In-Reply-To: <269817@nixpkgs.nixlore.dev>
+References: <269817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269811#issuecomment-1941583598
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269817#issuecomment-1949935487
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add `# flake8: noqa` to your script.
-https://flake8.pycqa.org/en/3.0.1/user/ignoring-errors.html#ignoring-entire-files
+how might one use this?

@@ -1,15 +1,16 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sat, 17 Feb 2024 16:18:07 +0000
-Message-ID: <289525.c1950247283@nixpkgs.nixlore.dev>
-In-Reply-To: <289525@nixpkgs.nixlore.dev>
-References: <289525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf_25: 25.2 -> 25.3
+Date: Sat, 17 Feb 2024 16:23:18 +0000
+Message-ID: <289224.c1950248532@nixpkgs.nixlore.dev>
+In-Reply-To: <289224@nixpkgs.nixlore.dev>
+References: <289224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950247283
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289224#issuecomment-1950248532
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**host** package seems to be also required.
+@superherointj I directly marked the python package as broken for protobuf newer than 25. Does that work for you ?
+The test is automatically marked as broken for `protobuf_25`.

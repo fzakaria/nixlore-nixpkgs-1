@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-cni-plugin: 3.27.0 -> 3.27.2
+Subject: [PATCH 1/1] calico-apiserver: 3.27.0 -> 3.27.2
 Date: Sat, 17 Feb 2024 07:20:18 +0000
-Message-ID: <289475.patch.e730911f9d19@nixpkgs.nixlore.dev>
-In-Reply-To: <289475@nixpkgs.nixlore.dev>
-References: <289475@nixpkgs.nixlore.dev>
+Message-ID: <289476.patch.b7f64d56776e@nixpkgs.nixlore.dev>
+In-Reply-To: <289476@nixpkgs.nixlore.dev>
+References: <289476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289475/commits/e730911f9d19f6c43051b565026a2878ff71af46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289476/commits/b7f64d56776eec3afccfab486a8a78eea3eaca88
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

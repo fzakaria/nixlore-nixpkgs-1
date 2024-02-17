@@ -1,34 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] louvre: 1.1.0-1 -> 1.2.0-2
-Date: Sat, 17 Feb 2024 08:20:41 +0000
-Message-ID: <289488.patch.40bb5a4a970f@nixpkgs.nixlore.dev>
-In-Reply-To: <289488@nixpkgs.nixlore.dev>
-References: <289488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ascii: 3.19 -> 3.20
+Date: Sat, 17 Feb 2024 08:24:18 +0000
+Message-ID: <289471.merged.1708158258@nixpkgs.nixlore.dev>
+In-Reply-To: <289471@nixpkgs.nixlore.dev>
+References: <289471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289488/commits/40bb5a4a970fd0162ce029de1f99be9fd8d4a7c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289471
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/louvre/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lo/louvre/package.nix b/pkgs/by-name/lo/louvre/package.nix
-index a6445fad4347..2f4ffd9ad7c8 100644
---- a/pkgs/by-name/lo/louvre/package.nix
-+++ b/pkgs/by-name/lo/louvre/package.nix
-@@ -22,9 +22,9 @@
- }:
- stdenv.mkDerivation (self: {
-   pname = "louvre";
--  version = "1.1.0-1";
-+  version = "1.2.0-2";
-   rev = "v${self.version}";
--  hash = "sha256-HwvX0ykl2+4MBcIixmEknFtsB0QC4w1QDzQz1589bl0=";
-+  hash = "sha256-0l465kcGzfxnoTkfMCDFyU0Z4mFTjUHtKCN23ONQNoA=";
- 
-   src = fetchFromGitHub {
-     inherit (self) rev hash;
+Merged into master as 22eac167a6036ee659b069482250f7bbe48af7d3.

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bind: 9.18.21 -> 9.18.24 #288662
-Date: Sat, 17 Feb 2024 21:36:38 +0000
-Message-ID: <289554.c1950375904@nixpkgs.nixlore.dev>
-In-Reply-To: <289554@nixpkgs.nixlore.dev>
-References: <289554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polylith: 0.2.18 -> 0.2.19
+Date: Sat, 17 Feb 2024 21:37:05 +0000
+Message-ID: <289314.merged.1708205825@nixpkgs.nixlore.dev>
+In-Reply-To: <289314@nixpkgs.nixlore.dev>
+References: <289314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950375904
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289314
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok if you're going to use the flake syntax the command you'll want to try is `nix build github:nixos/nixpkgs/f896ce73af919e29890120865a4222b2630f3126#bind --rebuild`
+Merged into master as 1e81ca9c698e8b86adb184098da761441b59741a.

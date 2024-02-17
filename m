@@ -1,77 +1,17 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptunnel: init at 0.72
-Date: Sat, 17 Feb 2024 23:21:35 +0000
-Message-ID: <289636.patch.2dd5557a26c1@nixpkgs.nixlore.dev>
-In-Reply-To: <289636@nixpkgs.nixlore.dev>
-References: <289636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pretalx: 2023.1.3 -> 2024.1.0
+Date: Sat, 17 Feb 2024 23:23:06 +0000
+Message-ID: <289623.rc1493469153@nixpkgs.nixlore.dev>
+In-Reply-To: <289623.patch.58fa484f535f@nixpkgs.nixlore.dev>
+References: <289623@nixpkgs.nixlore.dev> <289623.patch.58fa484f535f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289636/commits/2dd5557a26c11a45cd7be4919675e0167b4ad4d6
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289623#discussion_r1493469153
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pt/ptunnel/package.nix | 52 +++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/pt/ptunnel/package.nix
+> diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
 
-diff --git a/pkgs/by-name/pt/ptunnel/package.nix b/pkgs/by-name/pt/ptunnel/package.nix
-new file mode 100644
-index 000000000000..fedc0e3a5fe0
---- /dev/null
-+++ b/pkgs/by-name/pt/ptunnel/package.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, libpcap
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ptunnel";
-+  version = "0.72";
-+
-+  src = fetchurl {
-+    url = "https://www.cs.uit.no/~daniels/PingTunnel/PingTunnel-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-sxj3qn2IkYtiadBUp+JvBPl9iHD0e9Sadsssmcc0B6Q=";
-+  };
-+
-+  patches = [
-+    # fix hyphen-used-as-minus-sign lintian warning in manpage.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/7475a32bc401056aeeb1b99e56b9ae5f1ee9c960/debian/patches/fix_minus_chars_in_man.patch";
-+      hash = "sha256-DcMsCZczO+SxOiQuFbdSJn5UH5E4TVf3+vupJ4OurVg=";
-+    })
-+    # fix typo in README file.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/7475a32bc401056aeeb1b99e56b9ae5f1ee9c960/debian/patches/fix_typo.diff";
-+      hash = "sha256-9cdOCfr2r9FnTmxJwvoClW5uf27j05zWQLykahKMJQg=";
-+    })
-+    # reverse parameters to memset.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/1dbf9b69507e19c86ac539fd8e3c60fc274717b3/debian/patches/memset-fix.patch";
-+      hash = "sha256-dYbuMM0/ZUgi3OxukBIp5rKhlwAjGu7cl/3w3sWr/xU=";
-+    })
-+  ];
-+
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "CC=cc"
-+  ];
-+
-+  buildInputs = [
-+    libpcap
-+  ];
-+
-+  meta = with lib; {
-+    description = "A tool for reliably tunneling TCP connections over ICMP echo request and reply packets";
-+    homepage = "https://www.cs.uit.no/~daniels/PingTunnel";
-+    license = licenses.bsd3;
-+    mainProgram = "ptunnel";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+  };
-+})
+Add missung runHooks in checkPhase and potentially meta.changelog.

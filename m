@@ -1,55 +1,72 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/github-runners: allow removing nix from PATH
-Date: Sat, 17 Feb 2024 20:27:57 +0000
-Message-ID: <289607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/github-runners: allow removing nix from PATH
+Date: Sat, 17 Feb 2024 20:27:58 +0000
+Message-ID: <289607.patch.5e8326122052@nixpkgs.nixlore.dev>
+In-Reply-To: <289607@nixpkgs.nixlore.dev>
+References: <289607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289607/commits/5e8326122052eb1125dcf729a28dfccb6c705e7c
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+In order to not break existing users, we still default to having Nix
+in the path, but users can now optionally remove it.
 
-In order to not break existing users, we still default to having Nix in the path, but users can now optionally remove it.
+Nix can be considered a huge attack surface, so runners that don't need
+it probably shouldn't have it.
 
-Nix can be considered a huge attack surface, so runners that don't need it probably shouldn't have it.
-
-In order to realize the added security benefits, the daemon socket is not accessible when Nix is removed from the path.
-
-My original motivation for this change was a desire to wrap the Nix binary exposed to the runners in a script, but since Nix comes first in the path, this wasn't possible. To address this, I put Nix at the end of the path so that any Nix wrappers can take precedence. I then realized that some usecases might not require Nix and it might be useful to add a feature to remove it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In order to realize the added security benefits, the daemon socket is
+not accessible when Nix is removed from the path.
 ---
+ .../continuous-integration/github-runner/options.nix      | 8 ++++++++
+ .../continuous-integration/github-runner/service.nix      | 8 ++++----
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289607
-base-commit: 0e289490f5b9789fe7cc6856633ee4ec01191e79
+diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
+index 193261fc2a9f..8f37a02c737e 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/options.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/options.nix
+@@ -142,6 +142,14 @@ with lib;
+           default = false;
+         };
+ 
++        nixInPath = mkOption {
++          type = types.bool;
++          description = mdDoc ''
++            Add Nix to `PATH` of the service to make it available to workflows.
++          '';
++          default = true;
++        };
++
+         replace = mkOption {
+           type = types.bool;
+           description = mdDoc ''
+diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
+index fccdcc116a21..87c1da8f1763 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/service.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/service.nix
+@@ -55,9 +55,9 @@ with lib;
+         git
+         gnutar
+         gzip
+-      ]) ++ [
+-        config.nix.package
+-      ] ++ cfg.extraPackages;
++      ])
++      ++ cfg.extraPackages
++      ++ lib.optional cfg.nixInPath config.nix.package;
+ 
+       serviceConfig = mkMerge [
+         {
+@@ -220,7 +220,7 @@ with lib;
+             "-${cfg.tokenFile}"
+             # Token file in the state directory
+             "${stateDir}/${currentConfigTokenFilename}"
+-          ];
++          ] ++ optional (!cfg.nixInPath) "/nix/var/nix/daemon-socket";
+ 
+           KillSignal = "SIGINT";
+ 

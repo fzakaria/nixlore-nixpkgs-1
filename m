@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.tikzplotlib
-Date: Sat, 17 Feb 2024 21:43:36 +0000
-Message-ID: <289305.c1950386454@nixpkgs.nixlore.dev>
-In-Reply-To: <289305@nixpkgs.nixlore.dev>
-References: <289305@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bind: 9.18.21 -> 9.18.24 #288662
+Date: Sat, 17 Feb 2024 21:47:18 +0000
+Message-ID: <289554.c1950392060@nixpkgs.nixlore.dev>
+In-Reply-To: <289554@nixpkgs.nixlore.dev>
+References: <289554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289305#issuecomment-1950386454
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950392060
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems to warn the users that their development efforts are low at the moment, so I think we need to provide an intermediate, Nixpkgs solution. We can provide a `python311Packages.matplotlib3_6` that will be used just for `tikzplotlib`.
+no errors
+```
+spiage@nixos:~/bind$ nix build github:nixos/nixpkgs/f896ce73af919e29890120865a4222b2630f3126#bind --rebuild
+spiage@nixos:~/bind$ 
+```

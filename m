@@ -1,48 +1,66 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magicrescue: init at 1.1.10-unstable-2021-09-12
-Date: Sat, 17 Feb 2024 13:35:26 +0000
-Message-ID: <289533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magicrescue: init at 1.1.10-unstable-2021-09-12
+Date: Sat, 17 Feb 2024 13:35:27 +0000
+Message-ID: <289533.patch.5f26d9fd93fb@nixpkgs.nixlore.dev>
+In-Reply-To: <289533@nixpkgs.nixlore.dev>
+References: <289533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289533/commits/5f26d9fd93fb3403d1fcc5372403dd2128e35dc0
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-magicrescue: find and recover deleted files on block devices.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/magicrescue/package.nix | 41 +++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ma/magicrescue/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289533
-base-commit: 31f91738fb4aae351f1ee93300139c751dcf8196
+diff --git a/pkgs/by-name/ma/magicrescue/package.nix b/pkgs/by-name/ma/magicrescue/package.nix
+new file mode 100644
+index 000000000000..47aee9621ed8
+--- /dev/null
++++ b/pkgs/by-name/ma/magicrescue/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, gdbm # ndbm.h for dupemap binary
++, perl
++}:
++
++stdenv.mkDerivation {
++  pname = "magicrescue";
++  version = "1.1.10-unstable-2021-09-12";
++
++  src = fetchFromGitHub {
++    owner = "jbj";
++    repo = "magicrescue";
++    rev = "d9a57931d437674009bfd2f98451b3d71058eade";
++    hash = "sha256-jVBzsa39TQjeDZ4zuXn3UA+4WectjNRwPNb1AkLuIbg=";
++  };
++
++  patches = [
++    # Add PERL as processor for file.
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/magicrescue/-/raw/6331d088a159ae21ad4ab5f18b9bf892ebe18ce3/debian/patches/020_add-Perl-preprocessor.patch";
++      hash = "sha256-XX3Rlv/qKB2y/csuaPiliv4cu9KKHNpG/E88VSVP0sg=";
++    })
++  ];
++
++  buildInputs = [
++    gdbm
++    perl
++  ];
++
++  meta = with lib; {
++    description = "Find and recover deleted files on block devices";
++    mainProgram = "magicrescue";
++    homepage = "https://github.com/jbj/magicrescue";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
++  };
++}

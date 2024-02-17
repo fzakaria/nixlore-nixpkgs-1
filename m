@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomadnet: 0.4.5 -> 0.4.6
-Date: Sat, 17 Feb 2024 15:11:18 +0000
-Message-ID: <289536.closed.1708182678@nixpkgs.nixlore.dev>
-In-Reply-To: <289536@nixpkgs.nixlore.dev>
-References: <289536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
+Date: Sat, 17 Feb 2024 15:11:38 +0000
+Message-ID: <289525.c1950232482@nixpkgs.nixlore.dev>
+In-Reply-To: <289525@nixpkgs.nixlore.dev>
+References: <289525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950232482
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> > Commands that the scripts uses like nc/awk/diff are not in your runtime dependencies but are used by your scripts, this indeed fails to execute.
+> > Please, check that all the dependencies are included.
+> 
+> I think the best approach should be to use resholve...
+
+From the best of my understanding you should add them to the PATH on the makeWrapper.

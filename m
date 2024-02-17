@@ -1,17 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bolt: add a services.hardware.bolt.package option
-Date: Sat, 17 Feb 2024 07:00:33 +0000
-Message-ID: <289401.r1886487948@nixpkgs.nixlore.dev>
-In-Reply-To: <289401@nixpkgs.nixlore.dev>
-References: <289401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mountpoint-s3: 1.4.0 -> 1.4.1
+Date: Sat, 17 Feb 2024 07:02:18 +0000
+Message-ID: <289366.c1949861276@nixpkgs.nixlore.dev>
+In-Reply-To: <289366@nixpkgs.nixlore.dev>
+References: <289366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289401#pullrequestreview-1886487948
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289366#issuecomment-1949861276
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm glad I could help, thx @Lassulus 
 
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+What about backports ?

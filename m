@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Sat, 17 Feb 2024 20:05:39 +0000
-Message-ID: <288992.rc1493396902@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Sat, 17 Feb 2024 21:31:02 +0000
+Message-ID: <288841.c1950367468@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1493396902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#issuecomment-1950367468
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +    runHook preInstall
-> +    install -Dm755 alsa $out/bin/stereo_tool_gui
-> +    wrapProgram $out/bin/stereo_tool_gui --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 jack $out/bin/stereo_tool_gui_jack
-> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
-> +    mkdir -p $out/share/icons/hicolor/48x48/apps
-> +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
-
-Yes, please squash the review commits to have a clean history.
+I inited a new package https://github.com/NixOS/nixpkgs/pull/289617, and tried it out in `inochi-session`, and it worked well.

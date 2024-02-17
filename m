@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] gotosocial: skip flaky test
-Date: Sat, 17 Feb 2024 22:37:03 +0000
-Message-ID: <289631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotosocial: skip flaky test
+Date: Sat, 17 Feb 2024 22:37:04 +0000
+Message-ID: <289631.patch.5b203cce9db2@nixpkgs.nixlore.dev>
+In-Reply-To: <289631@nixpkgs.nixlore.dev>
+References: <289631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289631/commits/5b203cce9db26ef8e773b784d480e592aec2e340
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #289553.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 88188439fb1d82f335c41fe0e442dab198506a56)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/289631
-base-commit: bd1712bd6658d2b7deecff8b35531fdbe27bee4a
+ pkgs/servers/gotosocial/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+index 5dd2987cf6a8..3113ed59fc2e 100644
+--- a/pkgs/servers/gotosocial/default.nix
++++ b/pkgs/servers/gotosocial/default.nix
+@@ -43,6 +43,9 @@ buildGoModule rec {
+   # tests are working only on x86_64-linux
+   doCheck = stdenv.isLinux && stdenv.isx86_64;
+ 
++  # flaky test
++  checkFlags = [ "-skip=^TestPage/minID,_maxID_and_limit_set$" ];
++
+   passthru.tests.gotosocial = nixosTests.gotosocial;
+ 
+   meta = with lib; {

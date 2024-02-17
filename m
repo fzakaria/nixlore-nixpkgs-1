@@ -1,47 +1,77 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptunnel: init at 0.72
-Date: Sat, 17 Feb 2024 23:21:34 +0000
-Message-ID: <289636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptunnel: init at 0.72
+Date: Sat, 17 Feb 2024 23:21:35 +0000
+Message-ID: <289636.patch.2dd5557a26c1@nixpkgs.nixlore.dev>
+In-Reply-To: <289636@nixpkgs.nixlore.dev>
+References: <289636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289636/commits/2dd5557a26c11a45cd7be4919675e0167b4ad4d6
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pt/ptunnel/package.nix | 52 +++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/pt/ptunnel/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289636
-base-commit: 968798367b2d0ce968ed20f6bce3d01145a515fc
+diff --git a/pkgs/by-name/pt/ptunnel/package.nix b/pkgs/by-name/pt/ptunnel/package.nix
+new file mode 100644
+index 000000000000..fedc0e3a5fe0
+--- /dev/null
++++ b/pkgs/by-name/pt/ptunnel/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, libpcap
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ptunnel";
++  version = "0.72";
++
++  src = fetchurl {
++    url = "https://www.cs.uit.no/~daniels/PingTunnel/PingTunnel-${finalAttrs.version}.tar.gz";
++    hash = "sha256-sxj3qn2IkYtiadBUp+JvBPl9iHD0e9Sadsssmcc0B6Q=";
++  };
++
++  patches = [
++    # fix hyphen-used-as-minus-sign lintian warning in manpage.
++    (fetchpatch {
++      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/7475a32bc401056aeeb1b99e56b9ae5f1ee9c960/debian/patches/fix_minus_chars_in_man.patch";
++      hash = "sha256-DcMsCZczO+SxOiQuFbdSJn5UH5E4TVf3+vupJ4OurVg=";
++    })
++    # fix typo in README file.
++    (fetchpatch {
++      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/7475a32bc401056aeeb1b99e56b9ae5f1ee9c960/debian/patches/fix_typo.diff";
++      hash = "sha256-9cdOCfr2r9FnTmxJwvoClW5uf27j05zWQLykahKMJQg=";
++    })
++    # reverse parameters to memset.
++    (fetchpatch {
++      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/1dbf9b69507e19c86ac539fd8e3c60fc274717b3/debian/patches/memset-fix.patch";
++      hash = "sha256-dYbuMM0/ZUgi3OxukBIp5rKhlwAjGu7cl/3w3sWr/xU=";
++    })
++  ];
++
++  makeFlags = [
++    "prefix=$(out)"
++    "CC=cc"
++  ];
++
++  buildInputs = [
++    libpcap
++  ];
++
++  meta = with lib; {
++    description = "A tool for reliably tunneling TCP connections over ICMP echo request and reply packets";
++    homepage = "https://www.cs.uit.no/~daniels/PingTunnel";
++    license = licenses.bsd3;
++    mainProgram = "ptunnel";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++  };
++})

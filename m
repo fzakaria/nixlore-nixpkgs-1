@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cursewords: init at 1.1
-Date: Sat, 17 Feb 2024 08:57:47 +0000
-Message-ID: <289489.rc1493279842@nixpkgs.nixlore.dev>
-In-Reply-To: <289489.patch.b6ce6ebf4262@nixpkgs.nixlore.dev>
-References: <289489@nixpkgs.nixlore.dev> <289489.patch.b6ce6ebf4262@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 08:59:36 +0000
+Message-ID: <289489.rc1493280152@nixpkgs.nixlore.dev>
+In-Reply-To: <289489.rc1493279842@nixpkgs.nixlore.dev>
+References: <289489@nixpkgs.nixlore.dev> <289489.rc1493279842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289489#discussion_r1493279842
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289489#discussion_r1493280152
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "thisisparker";
 > +    repo = pname;
 
-this is considered anti-pattern https://github.com/NixOS/nixpkgs/issues/277994
+Oops, fixed.

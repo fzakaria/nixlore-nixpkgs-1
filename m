@@ -1,47 +1,86 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pasco: init at 20040505_1
-Date: Sat, 17 Feb 2024 17:54:23 +0000
-Message-ID: <289580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pasco: init at 20040505_1
+Date: Sat, 17 Feb 2024 17:54:24 +0000
+Message-ID: <289580.patch.cd3a9fc59a72@nixpkgs.nixlore.dev>
+In-Reply-To: <289580@nixpkgs.nixlore.dev>
+References: <289580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289580/commits/cd3a9fc59a72a0ab177d671418ab2f60a3ed7b0b
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/pasco/include-string.h.patch | 10 +++++
+ pkgs/by-name/pa/pasco/package.nix            | 43 ++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pasco/include-string.h.patch
+ create mode 100644 pkgs/by-name/pa/pasco/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289580
-base-commit: 6ecec40792e26697eb5c015e04084cea3ebe70cc
+diff --git a/pkgs/by-name/pa/pasco/include-string.h.patch b/pkgs/by-name/pa/pasco/include-string.h.patch
+new file mode 100644
+index 000000000000..b156a0537071
+--- /dev/null
++++ b/pkgs/by-name/pa/pasco/include-string.h.patch
+@@ -0,0 +1,10 @@
++--- a/src/pasco.c	2024-02-18 12:43:27.385857649 +0100
+++++ b/src/pasco.c	2024-02-18 12:44:00.286087384 +0100
++@@ -36,6 +36,7 @@
++ #include <stdio.h>
++ #include <time.h>
++ #include <math.h>
+++#include <string.h>
++ 
++ //
++ /* This is the default block size for an activity record */
+diff --git a/pkgs/by-name/pa/pasco/package.nix b/pkgs/by-name/pa/pasco/package.nix
+new file mode 100644
+index 000000000000..da9343db3930
+--- /dev/null
++++ b/pkgs/by-name/pa/pasco/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pasco";
++  version = "20040505_1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/fast/Pasco/Pasco%20v${finalAttrs.version}/pasco_${finalAttrs.version}.tar.gz";
++    hash = "sha256-o7jue+lgVxQQvFZOzJMGd1WihlD7Nb+1WaSutq9vaGg=";
++  };
++
++  patches = [
++    ./include-string.h.patch
++  ];
++
++  makeFlags = [
++    "-C src"
++  ];
++
++  postPatch = ''
++    substituteInPlace src/Makefile \
++      --replace gcc cc
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp bin/pasco $out/bin
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Examine the contents of Internet Explorer's cache files for forensic purposes";
++    mainProgram = "pasco";
++    homepage = "https://sourceforge.net/projects/fast/files/Pasco/";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = with licenses; [ bsd3 ];
++  };
++})

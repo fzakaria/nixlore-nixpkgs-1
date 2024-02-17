@@ -1,47 +1,74 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ruby: 3.1.4 -> 3.2.3
-Date: Sat, 17 Feb 2024 21:38:18 +0000
-Message-ID: <289621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ruby: remove dead code
+Date: Sat, 17 Feb 2024 21:38:19 +0000
+Message-ID: <289621.patch.8a472ac673fd@nixpkgs.nixlore.dev>
+In-Reply-To: <289621@nixpkgs.nixlore.dev>
+References: <289621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289621/commits/8a472ac673fd83fcc55e1b0250ebbb42dde37f90
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/interpreters/ruby/default.nix | 11 ++-------
+ .../ruby/do-not-regenerate-revision.h.patch   | 23 -------------------
+ 2 files changed, 2 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/ruby/do-not-regenerate-revision.h.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289621
-base-commit: 1e81ca9c698e8b86adb184098da761441b59741a
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index c14cb4648e35..c40949d82272 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -100,18 +100,11 @@ let
+         # make: *** [uncommon.mk:373: do-install-all] Error 1
+         enableParallelInstalling = false;
+ 
+-        patches = op (lib.versionOlder ver.majMin "3.1") ./do-not-regenerate-revision.h.patch
+-          ++ op useBaseRuby (
++        patches =
++          op useBaseRuby (
+             if atLeast32 then ./do-not-update-gems-baseruby-3.2.patch
+             else ./do-not-update-gems-baseruby.patch
+           )
+-          ++ ops (ver.majMin == "3.0") [
+-            # Ruby 3.0 adds `-fdeclspec` to $CC instead of $CFLAGS. Fixed in later versions.
+-            (fetchpatch {
+-              url = "https://github.com/ruby/ruby/commit/0acc05caf7518cd0d63ab02bfa036455add02346.patch";
+-              hash = "sha256-43hI9L6bXfeujgmgKFVmiWhg7OXvshPCCtQ4TxqK1zk=";
+-            })
+-         ]
+           ++ ops atLeast31 [
+             # When using a baseruby, ruby always sets "libdir" to the build
+             # directory, which nix rejects due to a reference in to /build/ in
+diff --git a/pkgs/development/interpreters/ruby/do-not-regenerate-revision.h.patch b/pkgs/development/interpreters/ruby/do-not-regenerate-revision.h.patch
+deleted file mode 100644
+index ddeb368ee8ae..000000000000
+--- a/pkgs/development/interpreters/ruby/do-not-regenerate-revision.h.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-Do not regenerate revision.h
+-
+-Ruby's makefile compares the shipped version with the git revision to regenerate
+-revision.h [1], but since we don't include git in buildInputs, this comparison
+-fails and it can't find $(REVISION_H).
+-
+-[1] https://github.com/ruby/ruby/commit/97a5af62a318fcd93a4e5e4428d576c0280ddbae
+-
+-diff -Naur ruby.old/defs/gmake.mk ruby.new/defs/gmake.mk
+---- ruby.old/defs/gmake.mk
+-+++ ruby.new/defs/gmake.mk
+-@@ -325,11 +325,9 @@
+- 
+- REVISION_IN_HEADER := $(shell sed -n 's/^\#define RUBY_FULL_REVISION "\(.*\)"/\1/p' $(srcdir)/revision.h 2>/dev/null)
+- REVISION_LATEST := $(shell $(CHDIR) $(srcdir) && git log -1 --format=%H 2>/dev/null)
+--ifneq ($(REVISION_IN_HEADER),$(REVISION_LATEST))
+- # GNU make treat the target as unmodified when its dependents get
+- # updated but it is not updated, while others may not.
+- $(srcdir)/revision.h: $(REVISION_H)
+--endif
+- 
+- # Query on the generated rdoc
+- #

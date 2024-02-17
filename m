@@ -1,53 +1,48 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.aiogram:_3.3.0_=E2=86=92_3.4.1?=
-Date: Sat, 17 Feb 2024 17:59:16 +0000
-Message-ID: <289581.patch.178f9ed8dbbf@nixpkgs.nixlore.dev>
-In-Reply-To: <289581@nixpkgs.nixlore.dev>
-References: <289581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/mastodon: update redis host and port configurations
+Date: Sat, 17 Feb 2024 17:59:58 +0000
+Message-ID: <289582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289581/commits/178f9ed8dbbfafa02ee7e73af75448fb1d73967c
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289582
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiogram/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## Description of changes
+Update redis host and port configurations and optimize systemd startup order block.
 
-diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index e2da72982ca8..727cf4992810 100644
---- a/pkgs/development/python-modules/aiogram/default.nix
-+++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -22,16 +22,16 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.3.0";
-+  version = "3.4.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "aiogram";
-     repo = "aiogram";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TD4pDmM899zBOxllM0iju2u6IhmXxLYWBpjfWhewVFc=";
-+    hash = "sha256-2of4KHdpAATOt0dCqI3AmTJtdeN5SdiWydeGjtagABI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -66,7 +66,9 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "aiogram" ];
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+  };
- 
-   meta = with lib; {
-     description = "Modern and fully asynchronous framework for Telegram Bot API";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289582
+base-commit: 3cf52f6b0b569d2f0be92cd428f0534ad3a99d24

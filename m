@@ -1,17 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-make: 0.23.0 -> 0.24.0
-Date: Sat, 17 Feb 2024 08:48:32 +0000
-Message-ID: <289481.c1949904888@nixpkgs.nixlore.dev>
-In-Reply-To: <289481@nixpkgs.nixlore.dev>
-References: <289481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursewords: init at 1.1
+Date: Sat, 17 Feb 2024 08:50:48 +0000
+Message-ID: <289489.rc1493278395@nixpkgs.nixlore.dev>
+In-Reply-To: <289489.patch.b6ce6ebf4262@nixpkgs.nixlore.dev>
+References: <289489@nixpkgs.nixlore.dev> <289489.patch.b6ce6ebf4262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289481#issuecomment-1949904888
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289489#discussion_r1493278395
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi merge not permitted: 
-bot is running in dry-run mode
-pkgs/development/tools/misc/fzf-make/default.nix is not in pkgs/by-name/
+> diff --git a/pkgs/by-name/cu/cursewords/package.nix b/pkgs/by-name/cu/cursewords/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = [
+> +    python3Packages.blessed
+> +  ];
+> +
+> +  meta = with lib; {
+
+please add mainProgram
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

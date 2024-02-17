@@ -1,29 +1,28 @@
-From: "ironicbadger" <ironicbadger@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] figurine: init at 1.3.0, maintainers: add ironicbadger
-Date: Sat, 17 Feb 2024 14:12:52 +0000
-Message-ID: <289322.rc1493342877@nixpkgs.nixlore.dev>
-In-Reply-To: <289322.rc1492946389@nixpkgs.nixlore.dev>
-References: <289322@nixpkgs.nixlore.dev> <289322.rc1492946389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Sat, 17 Feb 2024 14:13:01 +0000
+Message-ID: <289513.rc1493342887@nixpkgs.nixlore.dev>
+In-Reply-To: <289513.rc1493335196@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev> <289513.rc1493335196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289322#discussion_r1493342877
-X-GitHub-Login: ironicbadger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1493342887
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/figurine/package.nix b/pkgs/by-name/fi/figurine/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -45,94 +85,65 @@ effectiveStdenv.mkDerivation (finalAttrs: {
 > [...]
-> +}:
+> +        (cmakeFeature "CMAKE_C_COMPILER" "hipcc")
+> +        (cmakeFeature "CMAKE_CXX_COMPILER" "hipcc")
 > +
-> +let
-> +  version = "1.3.0";
-> +in
-> +buildGoModule rec {
-> +  pname = "figurine";
-> +  inherit version;
+> +        # Build all targets supported by rocBLAS. When updating search for TARGET_LIST_ROCM
+> +        # in https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/CMakeLists.txt
+> +        # and select the line that matches the current nixpkgs version of rocBLAS.
+> +        # Should likely use `rocmPackages.clr.gpuTargets`.
+> +        "-DAMDGPU_TARGETS=gfx803;gfx900;gfx906:xnack-;gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-;gfx940;gfx941;gfx942;gfx1010;gfx1012;gfx1030;gfx1100;gfx1101;gfx1102"
 
-never mind, i was being stupid :)
-
-i have made the requested changes. thanks for being so kind and patient!
+the xnack- present on some of these would make it difficult to abstract away
+Happy to follow up with a separate PR when this has been resolved exactly and tested.

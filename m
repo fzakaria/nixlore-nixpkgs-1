@@ -1,23 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
-Date: Fri, 16 Feb 2024 16:01:56 +0000
-Message-ID: <267548.c1948735604@nixpkgs.nixlore.dev>
-In-Reply-To: <267548@nixpkgs.nixlore.dev>
-References: <267548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchPypiLegacy: init PyPi legacy API fetcher
+Date: Sat, 17 Feb 2024 08:52:25 +0000
+Message-ID: <267129.merged.1708159945@nixpkgs.nixlore.dev>
+In-Reply-To: <267129@nixpkgs.nixlore.dev>
+References: <267129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1948735604
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267129
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference, if you're using `home-manager`, extra packages should be added like this to avoid double wrapping:
-
-```nix
-programs.emacs = {
-  enable = true;
-  package = YOUR-EMACS-PACKAGE; # e.g. pkgs.emacs29
-  extraPackages = (epkgs: [ epkgs.PACKAGE1 epkgs.PACKAGE2 ]);
-};
-```
+Merged into master as 4e62dd9ade068fb3caec4ef23b651fa95b3055be.

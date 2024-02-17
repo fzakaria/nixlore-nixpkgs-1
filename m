@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resvg: 0.39.0 -> 0.40.0
-Date: Sat, 17 Feb 2024 20:13:54 +0000
-Message-ID: <289604.patch.0622dc3d27d9@nixpkgs.nixlore.dev>
-In-Reply-To: <289604@nixpkgs.nixlore.dev>
-References: <289604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
+Date: Sat, 17 Feb 2024 20:14:46 +0000
+Message-ID: <289593.rc1493397982@nixpkgs.nixlore.dev>
+In-Reply-To: <289593.rc1493388801@nixpkgs.nixlore.dev>
+References: <289593@nixpkgs.nixlore.dev> <289593.rc1493388801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289604/commits/0622dc3d27d969b49dd07ed9b16d23199548445a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1493397982
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/resvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
+> @@ -48,16 +48,22 @@ import ./make-test-python.nix {
+> [...]
+> -              paths = machine.succeed('chroot-exec ls -1 / | paste -sd,').strip()
+> -              assert_eq(paths, "bin,nix,run")
+> +              paths = machine.succeed('chroot-exec ls -Am /').strip()
+> +              assert_eq(paths, "bin, dev, etc, nix, proc, root, run, sys, usr, var")
+> +              # systemd’s setup_namespace() calls base_filesystem_create()
+> +              # which creates those usual top level directories.
+> +              # Check that they're empty.
+> +              paths = machine.succeed('chroot-exec ls -Am /dev /etc /proc /root /sys /usr /var | paste -sd,').strip()
 
-diff --git a/pkgs/tools/graphics/resvg/default.nix b/pkgs/tools/graphics/resvg/default.nix
-index 2f1398e4fd11..199fff0d615e 100644
---- a/pkgs/tools/graphics/resvg/default.nix
-+++ b/pkgs/tools/graphics/resvg/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "resvg";
--  version = "0.39.0";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-B1rC0iU9KWB0k9iHjPL+rlU7KZ5s5cy+XqRpHENQvEc=";
-+    hash = "sha256-M1log9JAgKB+S1jyieXNOhI8Wa0GwujbzyLJUd6b8VI=";
-   };
- 
--  cargoHash = "sha256-SCa10sejy4qeeo2slywl4qzscbQg5uyIeR1gE7mky2k=";
-+  cargoHash = "sha256-KyiwupObxEVyDzwsQOKWw0+avhf96L83m7tiI6EK3/U=";
- 
-   cargoBuildFlags = [
-     "--package=resvg"
+I tried `find` but it was not available in the chroot and it was not immediately obvious to me how to put it in there, so I sticked with `ls`. Isn't `ls` output stable/sorted enough here?

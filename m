@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lakectl
-Date: Sat, 17 Feb 2024 20:36:55 +0000
-Message-ID: <289408.c1950302408@nixpkgs.nixlore.dev>
-In-Reply-To: <289408@nixpkgs.nixlore.dev>
-References: <289408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: fix plugin loading on Linux
+Date: Sat, 17 Feb 2024 20:38:02 +0000
+Message-ID: <289140.merged.1708202282@nixpkgs.nixlore.dev>
+In-Reply-To: <289140@nixpkgs.nixlore.dev>
+References: <289140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289408#issuecomment-1950302408
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289140
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it does, that's why I needed the `preBuild` step.
+Merged into master as cb6f36e8ffabf98238240106cbe5b3f6f1fae854.

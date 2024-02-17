@@ -1,23 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bind: 9.18.21 -> 9.18.24 #288662
-Date: Sat, 17 Feb 2024 21:38:38 +0000
-Message-ID: <289554.c1950378947@nixpkgs.nixlore.dev>
-In-Reply-To: <289554@nixpkgs.nixlore.dev>
-References: <289554@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.tikzplotlib
+Date: Sat, 17 Feb 2024 21:43:36 +0000
+Message-ID: <289305.c1950386454@nixpkgs.nixlore.dev>
+In-Reply-To: <289305@nixpkgs.nixlore.dev>
+References: <289305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950378947
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289305#issuecomment-1950386454
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll use --keep-failed in my infinite update script for the future...
-```
-while true
-do
-cd /etc/nixos/ && nix flake update && nixos-rebuild -v --keep-going --keep-failed switch --flake . && nix profile diff-closures --profile /nix/var/nix/profiles/system && nvd diff /run/booted-system /run/current-system
-date
-sleep 600
-done
-```
+Upstream seems to warn the users that their development efforts are low at the moment, so I think we need to provide an intermediate, Nixpkgs solution. We can provide a `python311Packages.matplotlib3_6` that will be used just for `tikzplotlib`.

@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.10.7 -> 2.10.9
-Date: Sat, 17 Feb 2024 09:42:31 +0000
-Message-ID: <289498.patch.cf94a203bae3@nixpkgs.nixlore.dev>
-In-Reply-To: <289498@nixpkgs.nixlore.dev>
-References: <289498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.21.0 -> 1.22.1
+Date: Sat, 17 Feb 2024 09:44:40 +0000
+Message-ID: <289371.c1949917951@nixpkgs.nixlore.dev>
+In-Reply-To: <289371@nixpkgs.nixlore.dev>
+References: <289371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289498/commits/cf94a203bae32750240121c567e57e7f4965ea67
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289371#issuecomment-1949917951
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 015e8591162994deff934bae8066988d8404795d)
----
- pkgs/servers/nats-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+1. Why did you skip select_poll_fd on all platforms? Shouldn't it be enough to skip it only on one platform that is broken?
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index 60073aef2a1d..a173224a1b40 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nats-server";
--  version = "2.10.7";
-+  version = "2.10.9";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-DZ0a4gptTjuSVBlhDEWKTmU6Dgt36xulfjVK1kJtXhI=";
-+    hash = "sha256-ncNiU5n7LvVXEgDiZAu+OzbtAkGHyrbOsGLTSMMIVps=";
-   };
- 
--  vendorHash = "sha256-Q2wc4esu2H81ct9TUPs+ysT3LrW698+9JllbvdDa5Yc=";
-+  vendorHash = "sha256-akkDKIRp2uG+6z/YVB2M6BxLQGNt1qPhvW/BwnjsBHA=";
- 
-   doCheck = false;
- 
+2. I prefer you keep installPhase as it is and just add another install command. This is not code golf, I prefer simplicity and being explicit rather than using less characters.

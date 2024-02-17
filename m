@@ -1,19 +1,21 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sat, 17 Feb 2024 15:03:54 +0000
-Message-ID: <289525.c1950230817@nixpkgs.nixlore.dev>
-In-Reply-To: <289525@nixpkgs.nixlore.dev>
-References: <289525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Sat, 17 Feb 2024 15:05:09 +0000
+Message-ID: <289135.c1950231051@nixpkgs.nixlore.dev>
+In-Reply-To: <289135@nixpkgs.nixlore.dev>
+References: <289135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-1950230817
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135#issuecomment-1950231051
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commands that the scripts uses like nc/awk/diff are not in your runtime dependencies but are used by your scripts, this indeed fails to execute. 
-
-Please, check that all the dependencies are included.
-
-I also think that you should patch the shebang of your bashscript.
+it fixes `nix-build -A luajit.tests` so that's cool but
+`nix-shell -p lua luaPackages.argparse` still ignores local files 
+```
+$ nix-shell -p lua luaPackages.argparse
+$ echo $LUA_PATH
+/nix/store/p8rnf25wx45kggkm7c2dcxk6svsn0hbh-lua5.2-argparse-0.7.1-1/share/lua/5.2/?.lua;/nix/store/p8rnf25wx45kggkm7c2dcxk6svsn0hbh-lua5.2-argparse-0.7.1-1/share/lua/5.2/?/init.lua
+```

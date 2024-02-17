@@ -1,20 +1,21 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pdfannots
-Date: Sat, 17 Feb 2024 04:15:18 +0000
-Message-ID: <289440.c1949639167@nixpkgs.nixlore.dev>
-In-Reply-To: <289440@nixpkgs.nixlore.dev>
-References: <289440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.samba: don't configure `waf` in parallel on 32-bit systems
+Date: Sat, 17 Feb 2024 04:16:51 +0000
+Message-ID: <289405.r1886462840@nixpkgs.nixlore.dev>
+In-Reply-To: <289405@nixpkgs.nixlore.dev>
+References: <289405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289440#issuecomment-1949639167
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289405#pullrequestreview-1886462840
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming you're referring to [this one](https://github.com/0xabu/pdfannots)...
+Approved.
 
-Homepage: https://github.com/0xabu/pdfannots
-Source: https://github.com/0xabu/pdfannots
-License: MIT
-Platforms: All supported by Python and PDFMiner
+Verified via `nix build github:NixOS/nixpkgs/9e38b7b0fb88a7ce82749d9ebcdeb3133fc371c8#samba --system i686-linux`
+
+Fixes the issue, thanks @trofi :tada:
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

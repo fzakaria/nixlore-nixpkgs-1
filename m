@@ -1,49 +1,60 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "Dave Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cursewords: init at 1.1
-Date: Sat, 17 Feb 2024 08:31:28 +0000
-Message-ID: <289489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cursewords: init at 1.1
+Date: Sat, 17 Feb 2024 08:31:29 +0000
+Message-ID: <289489.patch.b6ce6ebf4262@nixpkgs.nixlore.dev>
+In-Reply-To: <289489@nixpkgs.nixlore.dev>
+References: <289489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289489/commits/b6ce6ebf4262683e6ef52fa0965655ab8af33865
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cursewords is a TUI for solving crossword puzzles in the terminal.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cu/cursewords/package.nix | 35 ++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cursewords/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289489
-base-commit: 4e62dd9ade068fb3caec4ef23b651fa95b3055be
+diff --git a/pkgs/by-name/cu/cursewords/package.nix b/pkgs/by-name/cu/cursewords/package.nix
+new file mode 100644
+index 000000000000..44c49cbb874b
+--- /dev/null
++++ b/pkgs/by-name/cu/cursewords/package.nix
+@@ -0,0 +1,35 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "cursewords";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "thisisparker";
++    repo = "cursewords";
++    rev = "v${version}";
++    hash = "sha256-Ssr15kSdWmyMFFG5uCregrpGQ3rI2cMXqY9+/a3gs84=";
++  };
++
++  nativeBuildInputs = [
++    python3Packages.setuptools
++    python3Packages.wheel
++  ];
++
++  doCheck = false; # no tests
++
++  propagatedBuildInputs = [
++    python3Packages.blessed
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/thisisparker/cursewords";
++    description = "Graphical command line program for solving crossword puzzles in the terminal";
++    mainProgram = "cursewords";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ danderson ];
++    platforms = platforms.all;
++  };
++}

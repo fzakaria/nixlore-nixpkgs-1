@@ -1,24 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.pymc: broken oustide x86_64-linux
-Date: Sat, 17 Feb 2024 15:23:01 +0000
-Message-ID: <289555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.autarco: 0.2.0 -> 0.3.0
+Date: Sat, 17 Feb 2024 15:24:25 +0000
+Message-ID: <289544.c1950235540@nixpkgs.nixlore.dev>
+In-Reply-To: <289544@nixpkgs.nixlore.dev>
+References: <289544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289555
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289544#issuecomment-1950235540
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 289544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Doesn't evaluate on hydra on any platforms other than x86_64-linux.
-Ofborg tests fail non-deterministically(?) in https://github.com/NixOS/nixpkgs/pull/288766
+  4 packages built:
 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/289555
+- python311Packages.autarco
+- python311Packages.autarco.dist
+- python312Packages.autarco
+- python312Packages.autarco.dist

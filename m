@@ -1,15 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-ucm-conf: drop conflicting upstream patch
-Date: Sat, 17 Feb 2024 05:27:31 +0000
-Message-ID: <289388.merged.1708147651@nixpkgs.nixlore.dev>
-In-Reply-To: <289388@nixpkgs.nixlore.dev>
-References: <289388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] construct: init at 0.1.0
+Date: Sat, 17 Feb 2024 05:31:17 +0000
+Message-ID: <289114.rc1493225330@nixpkgs.nixlore.dev>
+In-Reply-To: <289114.patch.891957097744@nixpkgs.nixlore.dev>
+References: <289114@nixpkgs.nixlore.dev> <289114.patch.891957097744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289388
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1493225330
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 872e5754069c77bd703e09b0c079065c5de685e8.
+> diff --git a/pkgs/by-name/co/construct/package.nix b/pkgs/by-name/co/construct/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "construct";
+> +  version = "master";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Thomas-de-Bock";
+> +    repo = "${finalAttrs.pname}";
+
+It seems the nixpkgs considers use of `pname` in `src` an "anti-pattern" (see #277994 and #278611 for details):
+
+```suggestion
+    repo = "construct";
+```

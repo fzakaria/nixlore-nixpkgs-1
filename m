@@ -1,64 +1,36 @@
 From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] remnote: cleanup code formatting
-Date: Sat, 17 Feb 2024 19:30:19 +0000
-Message-ID: <289598.patch.14ba2287aa64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] remnote: 1.13.52 -> 1.14.13
+Date: Sat, 17 Feb 2024 19:30:20 +0000
+Message-ID: <289598.patch.3444c132451f@nixpkgs.nixlore.dev>
 In-Reply-To: <289598@nixpkgs.nixlore.dev>
 References: <289598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598/commits/14ba2287aa64422fdb6b9935b812552937948f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598/commits/3444c132451f550b59e01cb8aae91e3b8a863d63
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/remnote/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/remnote/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index a7c781ebdda8..b6bfc146ef0e 100644
+index b6bfc146ef0e..2afbb2c505e4 100644
 --- a/pkgs/applications/misc/remnote/default.nix
 +++ b/pkgs/applications/misc/remnote/default.nix
-@@ -12,13 +12,16 @@ in
+@@ -6,11 +6,11 @@ stdenv.mkDerivation (finalAttrs: let
+ in
+ {
+   pname = "remnote";
+-  version = "1.13.52";
++  version = "1.14.13";
+ 
+   src = fetchurl {
      url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
-     hash = "sha256-4wN4lqeA9olo6igr1M1JhecPG/ruVivdOyWiRlDAzQQ=";
+-    hash = "sha256-4wN4lqeA9olo6igr1M1JhecPG/ruVivdOyWiRlDAzQQ=";
++    hash = "sha256-WpNgdQGNz1Vv3MQe6tgnkzf+rvxMeoDQns5SqKNP7F8=";
    };
-+
+ 
    appexec = appimageTools.wrapType2 {
-     inherit pname version src;
-   };
-+
-   icon = fetchurl {
-     url = "https://www.remnote.io/icon.png";
-     hash = "sha256-r5D7fNefKPdjtmV7f/88Gn3tqeEG8LGuD4nHI/sCk94=";
-   };
-+
-   desktopItem = makeDesktopItem {
-     type = "Application";
-     name = "remnote";
-@@ -29,18 +32,21 @@ in
-     categories = [ "Office" ];
-     mimeTypes = [ "x-scheme-handler/remnote" "x-scheme-handler/rn" ];
-   };
-+
-   dontUnpack = true;
-   dontConfigure = true;
-   dontBuild = true;
-+
-   installPhase = ''
-     runHook preInstall
- 
--    install -D ${appexec}/bin/remnote-${version} $out/bin/remnote
--    install -m 444 -D "${desktopItem}/share/applications/"* -t $out/share/applications/
--    install -m 444 -D ${icon} $out/share/pixmaps/remnote.png
-+    install -Dm755 ${appexec}/bin/remnote-${version} $out/bin/remnote
-+    install -Dm444 "${desktopItem}/share/applications/"* -t $out/share/applications/
-+    install -Dm444 ${icon} $out/share/pixmaps/remnote.png
- 
-     runHook postInstall
-   '';
-+
-   meta = with lib; {
-     description = "A note-taking application focused on learning and productivity";
-     homepage = "https://remnote.com/";

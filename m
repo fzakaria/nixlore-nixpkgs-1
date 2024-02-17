@@ -1,15 +1,15 @@
-From: "JaviMerino" <JaviMerino@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.requests-gssapi: init at 1.2.3
-Date: Sat, 17 Feb 2024 13:47:19 +0000
-Message-ID: <288070.c1950200762@nixpkgs.nixlore.dev>
-In-Reply-To: <288070@nixpkgs.nixlore.dev>
-References: <288070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqlalchemy: 2.0.25 -> 2.0.27
+Date: Sat, 17 Feb 2024 14:24:13 +0000
+Message-ID: <288069.merged.1708179853@nixpkgs.nixlore.dev>
+In-Reply-To: <288069@nixpkgs.nixlore.dev>
+References: <288069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288070#issuecomment-1950200762
-X-GitHub-Login: JaviMerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288069
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for trying it on darwin!
+Merged into staging as 88eaf5b23a3cf6065a8248c122a132d259d0d914.

@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 2135 -> 2167
-Date: Sat, 17 Feb 2024 09:29:27 +0000
-Message-ID: <289378.merged.1708162167@nixpkgs.nixlore.dev>
-In-Reply-To: <289378@nixpkgs.nixlore.dev>
-References: <289378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envio: 0.5.0 -> 0.5.1
+Date: Sat, 17 Feb 2024 09:32:05 +0000
+Message-ID: <289463.c1949915221@nixpkgs.nixlore.dev>
+In-Reply-To: <289463@nixpkgs.nixlore.dev>
+References: <289463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289378
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289463#issuecomment-1949915221
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d13c65da239a612d5c54d97586552fa6b6af4ec5.
+Result of `nixpkgs-review pr 289463` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- envio

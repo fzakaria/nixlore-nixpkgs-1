@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micropython: 1.21.0 -> 1.22.1
-Date: Sat, 17 Feb 2024 09:44:40 +0000
-Message-ID: <289371.c1949917951@nixpkgs.nixlore.dev>
-In-Reply-To: <289371@nixpkgs.nixlore.dev>
-References: <289371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoc: 0.35.0 -> 0.36.0
+Date: Sat, 17 Feb 2024 09:56:47 +0000
+Message-ID: <289115.r1886522839@nixpkgs.nixlore.dev>
+In-Reply-To: <289115@nixpkgs.nixlore.dev>
+References: <289115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289371#issuecomment-1949917951
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289115#pullrequestreview-1886522839
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Why did you skip select_poll_fd on all platforms? Shouldn't it be enough to skip it only on one platform that is broken?
+Approved.
 
-2. I prefer you keep installPhase as it is and just add another install command. This is not code golf, I prefer simplicity and being explicit rather than using less characters.
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>

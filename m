@@ -1,15 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polylith: 0.2.18 -> 0.2.19
-Date: Sat, 17 Feb 2024 21:37:05 +0000
-Message-ID: <289314.merged.1708205825@nixpkgs.nixlore.dev>
-In-Reply-To: <289314@nixpkgs.nixlore.dev>
-References: <289314@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bind: 9.18.21 -> 9.18.24 #288662
+Date: Sat, 17 Feb 2024 21:38:38 +0000
+Message-ID: <289554.c1950378947@nixpkgs.nixlore.dev>
+In-Reply-To: <289554@nixpkgs.nixlore.dev>
+References: <289554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289314
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950378947
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e81ca9c698e8b86adb184098da761441b59741a.
+I'll use --keep-failed in my infinite update script for the future...
+```
+while true
+do
+cd /etc/nixos/ && nix flake update && nixos-rebuild -v --keep-going --keep-failed switch --flake . && nix profile diff-closures --profile /nix/var/nix/profiles/system && nvd diff /run/booted-system /run/current-system
+date
+sleep 600
+done
+```

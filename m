@@ -1,19 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-graph: init at 2.0.1
-Date: Sat, 17 Feb 2024 18:46:32 +0000
-Message-ID: <286309.c1950281274@nixpkgs.nixlore.dev>
-In-Reply-To: <286309@nixpkgs.nixlore.dev>
-References: <286309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] listmonk: 2.5.1 -> 3.0.0
+Date: Sat, 17 Feb 2024 18:49:31 +0000
+Message-ID: <286523.rc1493386695@nixpkgs.nixlore.dev>
+In-Reply-To: <286523.rc1493381989@nixpkgs.nixlore.dev>
+References: <286523@nixpkgs.nixlore.dev> <286523.rc1493381989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286309#issuecomment-1950281274
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286523#discussion_r1493386695
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286309` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
+> @@ -44,10 +36,10 @@ buildGoModule rec {
+> [...]
+>        ];
+>      in
+> -      ''
+> -        stuffbin -a stuff -in $out/bin/listmonk -out $out/bin/listmonk \
+> -          ${lib.concatStringsSep " " vfsMappings}
+> -      '';
+> +    ''
+> +      stuffbin -a stuff -in $out/bin/listmonk -out $out/bin/listmonk \
 
-  1 package built:
-
-- c-graph
+I removed them, I always try to keep formatting as it is to reduce the diff - I overlooked that change.

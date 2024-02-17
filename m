@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo-font: 0.81 -> 1.0
-Date: Sat, 17 Feb 2024 21:30:04 +0000
-Message-ID: <289618.patch.f3691d4aea07@nixpkgs.nixlore.dev>
-In-Reply-To: <289618@nixpkgs.nixlore.dev>
-References: <289618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 121.0.2277.113 -> 121.0.2277.128
+Date: Sat, 17 Feb 2024 21:31:57 +0000
+Message-ID: <289565.merged.1708205517@nixpkgs.nixlore.dev>
+In-Reply-To: <289565@nixpkgs.nixlore.dev>
+References: <289565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289618/commits/f3691d4aea0792eb4ec50d769e41f236fae06de3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289565
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/sudo/default.nix b/pkgs/data/fonts/sudo/default.nix
-index ec079295a9ca..b4c61e38d9a2 100644
---- a/pkgs/data/fonts/sudo/default.nix
-+++ b/pkgs/data/fonts/sudo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "sudo-font";
--  version = "0.81";
-+  version = "1.0";
- 
-   src = fetchzip {
-     url = "https://github.com/jenskutilek/sudo-font/releases/download/v${version}/sudo.zip";
--    hash = "sha256-qc26xHM9P9+lsPE9j5UY4f0hIb5PjlCSy+jm0zEFj2g=";
-+    hash = "sha256-XD+oLfPE8DD5DG5j/VN6nTVn+mhFE5qqyvjwDk2Dr/I=";
-   };
- 
-   installPhase = ''
+Merged into master as b992b5987f5076f6ca8a662aa3d7086bb278ece9.

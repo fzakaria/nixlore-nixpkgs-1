@@ -1,17 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-make: 0.23.0 -> 0.24.0
-Date: Sat, 17 Feb 2024 07:42:27 +0000
-Message-ID: <289481.c1949887546@nixpkgs.nixlore.dev>
-In-Reply-To: <289481@nixpkgs.nixlore.dev>
-References: <289481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagref: 1.8.4 -> 1.8.5
+Date: Sat, 17 Feb 2024 07:46:29 +0000
+Message-ID: <289464.c1949888452@nixpkgs.nixlore.dev>
+In-Reply-To: <289464@nixpkgs.nixlore.dev>
+References: <289464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289481#issuecomment-1949887546
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289464#issuecomment-1949888452
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi merge not permitted: 
-bot is running in dry-run mode
-pkgs/development/tools/misc/fzf-make/default.nix is not in pkgs/by-name/
+Result of `nixpkgs-review pr 289464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tagref

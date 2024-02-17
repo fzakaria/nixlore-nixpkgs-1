@@ -1,13 +1,13 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scrounge-ntfs: init at 0.9
-Date: Sat, 17 Feb 2024 11:14:42 +0000
-Message-ID: <288039.rc1493311845@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 11:23:51 +0000
+Message-ID: <288039.rc1493314271@nixpkgs.nixlore.dev>
 In-Reply-To: <288039.rc1493304904@nixpkgs.nixlore.dev>
 References: <288039@nixpkgs.nixlore.dev> <288039.rc1493304904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#discussion_r1493311845
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039#discussion_r1493314271
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.unix;
 > +    license = licenses.unfree;
 
-@a-n-n-a-l-e-e used `bsd0`.
+`bsd3` https://opensource.org/license/bsd-3-clause/ matches better

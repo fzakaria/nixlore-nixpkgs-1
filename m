@@ -1,32 +1,19 @@
-From: "ElleNajt" <ElleNajt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: 7.1.0 -> 8.0.0
-Date: Sat, 17 Feb 2024 04:42:11 +0000
-Message-ID: <289337.c1949645407@nixpkgs.nixlore.dev>
-In-Reply-To: <289337@nixpkgs.nixlore.dev>
-References: <289337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/incus: add ui flag
+Date: Sat, 17 Feb 2024 04:47:29 +0000
+Message-ID: <289278.c1949646728@nixpkgs.nixlore.dev>
+In-Reply-To: <289278@nixpkgs.nixlore.dev>
+References: <289278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289337#issuecomment-1949645407
-X-GitHub-Login: ElleNajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289278#issuecomment-1949646728
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, should have checked. It looks like this other pull request is better.
-Thanks!
+No clue on the documentation. 
 
-On Fri, Feb 16, 2024, 11:25 PM a-n-n-a-l-e-e ***@***.***>
-wrote:
+I’ve never even installed the UI before… I should at least add it to my test node :)
 
->
->    - see also #288207 <https://github.com/NixOS/nixpkgs/pull/288207>
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/289337#issuecomment-1949641494>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AGJYUOPJVQP4EGOCGXLMBZLYUAWK7AVCNFSM6AAAAABDMMF5KCVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTSNBZGY2DCNBZGQ>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+@ofborg test incus.ui

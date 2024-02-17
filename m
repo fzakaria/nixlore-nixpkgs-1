@@ -1,15 +1,15 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-canary: 0.0.277 -> 0.0.278
-Date: Sat, 17 Feb 2024 02:02:28 +0000
-Message-ID: <288855.c1949598924@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 02:06:31 +0000
+Message-ID: <288855.c1949601828@nixpkgs.nixlore.dev>
 In-Reply-To: <288855@nixpkgs.nixlore.dev>
 References: <288855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288855#issuecomment-1949598924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288855#issuecomment-1949601828
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, not sure why that didn't work. can you retest? we didn't see anything in the logs, maybe github lost the webhook
+@NixOS/nixpkgs-merge-bot merge

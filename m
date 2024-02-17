@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] construct: init at 0.1.0
-Date: Sat, 17 Feb 2024 22:55:33 +0000
-Message-ID: <289114.rc1493457667@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 23:01:25 +0000
+Message-ID: <289114.rc1493460141@nixpkgs.nixlore.dev>
 In-Reply-To: <289114.rc1493450132@nixpkgs.nixlore.dev>
 References: <289114@nixpkgs.nixlore.dev> <289114.rc1493450132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1493457667
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#discussion_r1493460141
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "construct";
 > +  version = "0-unstable-2024-01-16";
 
-I see, that's new convention: https://github.com/NixOS/nixpkgs/commit/cb89165fb9a5e80a05356af4d75ed826d7d417e0.
+the only issue is that unstableGitupdater can't deal with those yet, so for derivations that use unstableGitupdater I leave old format
+
+see
+https://github.com/NixOS/nixpkgs/pull/280501

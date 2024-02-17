@@ -1,23 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headlines: use wrapGAppsHook4
-Date: Sat, 17 Feb 2024 17:28:33 +0000
-Message-ID: <289538.r1886699718@nixpkgs.nixlore.dev>
-In-Reply-To: <289538@nixpkgs.nixlore.dev>
-References: <289538@nixpkgs.nixlore.dev>
+Subject: Re: `isabelle build` fails when generating a document
+Date: Sat, 17 Feb 2024 17:30:12 +0000
+Message-ID: <289529.c1950263401@nixpkgs.nixlore.dev>
+In-Reply-To: <289529@nixpkgs.nixlore.dev>
+References: <289529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289538#pullrequestreview-1886699718
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289529#issuecomment-1950263401
+X-GitHub-Login: LogicalOverflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 289538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- headlines
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Thanks for the suggestion. I did that for the patch in the PR

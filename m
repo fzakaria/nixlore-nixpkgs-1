@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ispc: 1.22.0 -> 1.23.0
-Date: Sat, 17 Feb 2024 21:08:10 +0000
-Message-ID: <289332.c1950333256@nixpkgs.nixlore.dev>
-In-Reply-To: <289332@nixpkgs.nixlore.dev>
-References: <289332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbe: 1.1 -> 1.2
+Date: Sat, 17 Feb 2024 21:10:24 +0000
+Message-ID: <289276.c1950336629@nixpkgs.nixlore.dev>
+In-Reply-To: <289276@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289332#issuecomment-1950333256
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276#issuecomment-1950336629
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM_DIS_EXECUTABLE flag can be removed, see https://github.com/ispc/ispc/pull/2717
+I've submitted a [patch](https://lists.sr.ht/~mpu/qbe/patches/49613) upstream. Do you think it is better to wait for them or merge this PR and then create another one with the patch applied?

@@ -1,19 +1,20 @@
-From: "mholt" <mholt@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/caddy: Caddy puts state in /var/lib/caddy/{.local/share/caddy,.config/caddy}
-Date: Sat, 17 Feb 2024 23:30:52 +0000
-Message-ID: <289153.c1950545039@nixpkgs.nixlore.dev>
-In-Reply-To: <289153@nixpkgs.nixlore.dev>
-References: <289153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loramon: init at 0.9.7
+Date: Sat, 17 Feb 2024 23:41:10 +0000
+Message-ID: <289391.c1950560254@nixpkgs.nixlore.dev>
+In-Reply-To: <289391@nixpkgs.nixlore.dev>
+References: <289391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289153#issuecomment-1950545039
-X-GitHub-Login: mholt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289391#issuecomment-1950560254
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the XDG directories spec was not expected to be used on system services
+Result of `nixpkgs-review pr 289391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Huh, that's news to me. Is [this](the XDG directories spec was not expected to be used on system services) the right spec? Can you just show me where it says that it is not for system services?
+  2 packages built:
 
-What problems is the current code causing?
+- loramon
+- loramon.dist

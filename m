@@ -1,86 +1,85 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/mastodon: update redis host and port configurations
-Date: Sat, 17 Feb 2024 17:59:59 +0000
-Message-ID: <289582.patch.a05afb143729@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mastodon: optimize systemd startup order block
+Date: Sat, 17 Feb 2024 18:00:00 +0000
+Message-ID: <289582.patch.8730a7e8d88e@nixpkgs.nixlore.dev>
 In-Reply-To: <289582@nixpkgs.nixlore.dev>
 References: <289582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289582/commits/a05afb1437291e7f6417033e2364c3927baabc3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289582/commits/8730a7e8d88e7c3bb38a640158a8b001c22db074
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mastodon.nix | 32 ++++++++++++++++----
- 1 file changed, 26 insertions(+), 6 deletions(-)
+ nixos/modules/services/web-apps/mastodon.nix | 35 ++++++--------------
+ 1 file changed, 11 insertions(+), 24 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 570f2770fb29..298c66ca0db9 100644
+index 298c66ca0db9..daebd6441cb5 100644
 --- a/nixos/modules/services/web-apps/mastodon.nix
 +++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -20,8 +20,6 @@ let
+@@ -90,6 +90,11 @@ let
+     SystemCallArchitectures = "native";
+   };
  
-     DB_USER = cfg.database.user;
++  # Services that all Mastodon units After= and Requires= on
++  commonServices = lib.optional redisActuallyCreateLocally "redis-mastodon.service"
++    ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
++    ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
++
+   envFile = pkgs.writeText "mastodon.env" (lib.concatMapStrings (s: s + "\n") (
+     (lib.concatLists (lib.mapAttrsToList (name: value:
+       lib.optional (value != null) ''${name}="${toString value}"''
+@@ -117,14 +122,8 @@ let
+       jobClassLabel = toString ([""] ++ processCfg.jobClasses);
+       threads = toString (if processCfg.threads == null then cfg.sidekiqThreads else processCfg.threads);
+     in {
+-      after = [ "network.target" "mastodon-init-dirs.service" ]
+-        ++ lib.optional redisActuallyCreateLocally "redis-mastodon.service"
+-        ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
+-        ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
+-      requires = [ "mastodon-init-dirs.service" ]
+-        ++ lib.optional redisActuallyCreateLocally "redis-mastodon.service"
+-        ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
+-        ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
++      after = [ "network.target" "mastodon-init-dirs.service" ] ++ commonServices;
++      requires = [ "mastodon-init-dirs.service" ] ++ commonServices;
+       description = "Mastodon sidekiq${jobClassLabel}";
+       wantedBy = [ "mastodon.target" ];
+       environment = env // {
+@@ -149,14 +148,8 @@ let
+       (map (i: {
+         name = "mastodon-streaming-${toString i}";
+         value = {
+-          after = [ "network.target" "mastodon-init-dirs.service" ]
+-            ++ lib.optional redisActuallyCreateLocally "redis-mastodon.service"
+-            ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
+-            ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
+-          requires = [ "mastodon-init-dirs.service" ]
+-            ++ lib.optional redisActuallyCreateLocally "redis-mastodon.service"
+-            ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
+-            ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
++          after = [ "network.target" "mastodon-init-dirs.service" ] ++ commonServices;
++          requires = [ "mastodon-init-dirs.service" ] ++ commonServices;
+           wantedBy = [ "mastodon.target" "mastodon-streaming.target" ];
+           description = "Mastodon streaming ${toString i}";
+           environment = env // { SOCKET = "/run/mastodon-streaming/streaming-${toString i}.socket"; };
+@@ -803,14 +796,8 @@ in {
+     };
  
--    REDIS_HOST = cfg.redis.host;
--    REDIS_PORT = toString(cfg.redis.port);
-     DB_HOST = cfg.database.host;
-     DB_NAME = cfg.database.name;
-     LOCAL_DOMAIN = cfg.localDomain;
-@@ -34,6 +32,8 @@ let
- 
-     TRUSTED_PROXY_IP = cfg.trustedProxy;
-   }
-+  // lib.optionalAttrs (cfg.redis.host != null) { REDIS_HOST = cfg.redis.host; }
-+  // lib.optionalAttrs (cfg.redis.port != null) { REDIS_PORT = toString(cfg.redis.port); }
-   // lib.optionalAttrs (cfg.redis.createLocally && cfg.redis.enableUnixSocket) { REDIS_URL = "unix://${config.services.redis.servers.mastodon.unixSocket}"; }
-   // lib.optionalAttrs (cfg.database.host != "/run/postgresql" && cfg.database.port != null) { DB_PORT = toString cfg.database.port; }
-   // lib.optionalAttrs cfg.smtp.authenticate { SMTP_LOGIN  = cfg.smtp.user; }
-@@ -401,14 +401,20 @@ in {
- 
-         host = lib.mkOption {
-           description = "Redis host.";
--          type = lib.types.str;
--          default = "127.0.0.1";
-+          type = lib.types.nullOr lib.types.str;
-+          default = if cfg.redis.createLocally && !cfg.redis.enableUnixSocket then "127.0.0.1" else null;
-+          defaultText = lib.literalExpression ''
-+            if config.${opt.redis.createLocally} && !config.${opt.redis.enableUnixSocket} then "127.0.0.1" else null
-+          '';
-         };
- 
-         port = lib.mkOption {
-           description = "Redis port.";
--          type = lib.types.port;
--          default = 31637;
-+          type = lib.types.nullOr lib.types.port;
-+          default = if cfg.redis.createLocally && !cfg.redis.enableUnixSocket then 31637 else null;
-+          defaultText = lib.literalExpression ''
-+            if config.${opt.redis.createLocally} && !config.${opt.redis.enableUnixSocket} then 31637 else null
-+          '';
-         };
- 
-         passwordFile = lib.mkOption {
-@@ -631,6 +637,20 @@ in {
- 
-   config = lib.mkIf cfg.enable (lib.mkMerge [{
-     assertions = [
-+      {
-+        assertion = !redisActuallyCreateLocally -> (cfg.redis.host != "127.0.0.1" && cfg.redis.port != null);
-+        message = ''
-+          `services.mastodon.redis.host` and `services.mastodon.redis.port` need to be set if
-+            `services.mastodon.redis.createLocally` is not enabled.
-+        '';
-+      }
-+      {
-+        assertion = redisActuallyCreateLocally -> (!cfg.redis.enableUnixSocket || (cfg.redis.host == null && cfg.redis.port == null));
-+        message = ''
-+          `services.mastodon.redis.enableUnixSocket` needs to be disabled if
-+            `services.mastodon.redis.host` and `services.mastodon.redis.port` is used.
-+        '';
-+      }
-       {
-         assertion = redisActuallyCreateLocally -> (!cfg.redis.enableUnixSocket || cfg.redis.passwordFile == null);
-         message = ''
+     systemd.services.mastodon-web = {
+-      after = [ "network.target" "mastodon-init-dirs.service" ]
+-        ++ lib.optional redisActuallyCreateLocally "redis-mastodon.service"
+-        ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
+-        ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
+-      requires = [ "mastodon-init-dirs.service" ]
+-        ++ lib.optional redisActuallyCreateLocally "redis-mastodon.service"
+-        ++ lib.optional databaseActuallyCreateLocally "postgresql.service"
+-        ++ lib.optional cfg.automaticMigrations "mastodon-init-db.service";
++      after = [ "network.target" "mastodon-init-dirs.service" ] ++ commonServices;
++      requires = [ "mastodon-init-dirs.service" ] ++ commonServices;
+       wantedBy = [ "mastodon.target" ];
+       description = "Mastodon web";
+       environment = env // (if cfg.enableUnixSocket

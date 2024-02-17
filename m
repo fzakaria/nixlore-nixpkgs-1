@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.10.3 -> 5.10.4
-Date: Sat, 17 Feb 2024 15:26:28 +0000
-Message-ID: <288766.merged.1708183588@nixpkgs.nixlore.dev>
-In-Reply-To: <288766@nixpkgs.nixlore.dev>
-References: <288766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.21 -> 9.18.24
+Date: Sat, 17 Feb 2024 15:35:42 +0000
+Message-ID: <288662.c1950237887@nixpkgs.nixlore.dev>
+In-Reply-To: <288662@nixpkgs.nixlore.dev>
+References: <288662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288766
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288662#issuecomment-1950237887
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c8a0e9a6dde9b65f24a6ce9a7bc73fab514452.
+> so it is not a problem for me
+
+I was wrong, I have

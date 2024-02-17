@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endless-sky: 0.10.4 -> 0.10.6
-Date: Sat, 17 Feb 2024 20:44:41 +0000
-Message-ID: <289610.patch.213ee58dec60@nixpkgs.nixlore.dev>
-In-Reply-To: <289610@nixpkgs.nixlore.dev>
-References: <289610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runners: allow removing nix from PATH
+Date: Sat, 17 Feb 2024 20:46:17 +0000
+Message-ID: <289607.c1950312752@nixpkgs.nixlore.dev>
+In-Reply-To: <289607@nixpkgs.nixlore.dev>
+References: <289607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289610/commits/213ee58dec600101dfc30275679a3b411373a2b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289607#issuecomment-1950312752
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/endless-sky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
-index 9a3e86117cef..ffb71f393ca2 100644
---- a/pkgs/games/endless-sky/default.nix
-+++ b/pkgs/games/endless-sky/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "endless-sky";
--  version = "0.10.4";
-+  version = "0.10.6";
- 
-   src = fetchFromGitHub {
-     owner = "endless-sky";
-     repo = "endless-sky";
-     rev = "v${version}";
--    sha256 = "sha256-VTg8H6umq9yMMP274StIJfEZZvUFDILiMKhioam58QE=";
-+    sha256 = "sha256-3mprmW6K8pYs7J2q71fohsh9fZEP2RZjN1rSWUAwbhg=";
-   };
- 
-   patches = [
+As long as the potential attackers still have access to the daemon socket, I don't see this as an improvement.

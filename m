@@ -1,35 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.requirements-detector: relax astroid, python311Packages.pylint-plugin-utils: enable tests
-Date: Sun, 18 Feb 2024 15:31:29 +0000
-Message-ID: <289764.c1951359326@nixpkgs.nixlore.dev>
-In-Reply-To: <289764@nixpkgs.nixlore.dev>
-References: <289764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] napari: 0.4.18 -> 0.4.19
+Date: Sun, 18 Feb 2024 15:31:43 +0000
+Message-ID: <289733.rc1493790144@nixpkgs.nixlore.dev>
+In-Reply-To: <289733.rc1493786153@nixpkgs.nixlore.dev>
+References: <289733@nixpkgs.nixlore.dev> <289733.rc1493786153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289764#issuecomment-1951359326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289733#discussion_r1493790144
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
+> @@ -1,44 +1,46 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    hatch-vcs
+> +    hatchling
+> +  ];
+>  
+>    propagatedBuildInputs = [
+>      pyqt5
+> +    packaging
 
-  2 packages failed to build:
-
-- prospector
-- prospector.dist
-
-  12 packages built:
-
-- python311Packages.pylint-celery
-- python311Packages.pylint-celery.dist
-- python311Packages.pylint-django
-- python311Packages.pylint-django.dist
-- python311Packages.pylint-flask
-- python311Packages.pylint-flask.dist
-- python311Packages.pylint-plugin-utils
-- python311Packages.pylint-plugin-utils.dist
-- python311Packages.requirements-detector
-- python311Packages.requirements-detector.dist
-- python312Packages.requirements-detector
-- python312Packages.requirements-detector.dist
+This should be my mistake. I will check it.

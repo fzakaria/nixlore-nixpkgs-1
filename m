@@ -1,34 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptunnel: init at 0.72
-Date: Sun, 18 Feb 2024 09:31:31 +0000
-Message-ID: <289636.rc1493705725@nixpkgs.nixlore.dev>
-In-Reply-To: <289636.patch.2dd5557a26c1@nixpkgs.nixlore.dev>
-References: <289636@nixpkgs.nixlore.dev> <289636.patch.2dd5557a26c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tuf: 3.1.0 -> 3.1.1
+Date: Sun, 18 Feb 2024 09:34:05 +0000
+Message-ID: <289707.c1951048276@nixpkgs.nixlore.dev>
+In-Reply-To: <289707@nixpkgs.nixlore.dev>
+References: <289707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289636#discussion_r1493705725
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289707#issuecomment-1951048276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pt/ptunnel/package.nix b/pkgs/by-name/pt/ptunnel/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  pname = "ptunnel";
-> +  version = "0.72";
-> +
-> +  src = fetchurl {
-> +    url = "https://www.cs.uit.no/~daniels/PingTunnel/PingTunnel-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-sxj3qn2IkYtiadBUp+JvBPl9iHD0e9Sadsssmcc0B6Q=";
-> +  };
-> +
+Result of `nixpkgs-review pr 289707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  patches = [
-    (fetchpatch {
-      url = "https://salsa.debian.org/alteholz/ptunnel/-/raw/1dbf9b69507e19c86ac539fd8e3c60fc274717b3/debian/patches/memset-fix.patch";
-      hash = "sha256-dYbuMM0/ZUgi3OxukBIp5rKhlwAjGu7cl/3w3sWr/xU=";
-    })
-  ];
-```
+  6 packages built:
+
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist

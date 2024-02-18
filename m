@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plots: refactor
-Date: Sun, 18 Feb 2024 20:59:58 +0000
-Message-ID: <289744.merged.1708289998@nixpkgs.nixlore.dev>
-In-Reply-To: <289744@nixpkgs.nixlore.dev>
-References: <289744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [23.11] nomad_1_5: 1.5.12 -> 1.5.15, nomad_1_6: 1.6.5 -> 1.6.8
+Date: Sun, 18 Feb 2024 21:02:10 +0000
+Message-ID: <289804.r1887324432@nixpkgs.nixlore.dev>
+In-Reply-To: <289804@nixpkgs.nixlore.dev>
+References: <289804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289744
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289804#pullrequestreview-1887324432
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70adeec24f6686fdbbba17d5d79a290b427367c2.
+Approved.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>

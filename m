@@ -1,25 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atuin: add services.atuin.package option
-Date: Sun, 18 Feb 2024 22:20:53 +0000
-Message-ID: <289754.rc1493859774@nixpkgs.nixlore.dev>
-In-Reply-To: <289754.rc1493855424@nixpkgs.nixlore.dev>
-References: <289754@nixpkgs.nixlore.dev> <289754.rc1493855424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scdoc: 1.11.2-unstable-2023-03-08 -> 1.11.3
+Date: Sun, 18 Feb 2024 22:22:51 +0000
+Message-ID: <289691.r1887342623@nixpkgs.nixlore.dev>
+In-Reply-To: <289691@nixpkgs.nixlore.dev>
+References: <289691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289754#discussion_r1493859774
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289691#pullrequestreview-1887342623
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
-> @@ -85,7 +87,7 @@ in
->        wantedBy = [ "multi-user.target" ];
->  
->        serviceConfig = {
-> -        ExecStart = "${pkgs.atuin}/bin/atuin server start";
-> +        ExecStart = "${cfg.package}/bin/atuin server start";
+Approved.
 
-> this makes it easier for people overwriting the package to control what binary is started.
-
-Thanks for that suggestion! That's a much better way of doing it.
+Reviewed-by: marsam <marsam@users.noreply.github.com>

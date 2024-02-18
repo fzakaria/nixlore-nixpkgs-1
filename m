@@ -1,48 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] colord: revert "1.4.6 -> 1.4.7"
-Date: Sun, 18 Feb 2024 19:18:36 +0000
-Message-ID: <289814.patch.0a6ce8ececfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python311Packages.uvicorn: 0.24.0.post1 -> 0.27.1
+Date: Sun, 18 Feb 2024 19:18:37 +0000
+Message-ID: <289814.patch.fe0daba939eb@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/0a6ce8ececfbd7afbca7ad72be7f8d520b88ef01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/fe0daba939eb526f068085d94a907674b58e16c7
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 34f02ada0bcb90d39405e7a8cf231874b7744fe2.
+Diff: https://github.com/encode/uvicorn/compare/refs/tags/0.24.0.post1...0.27.1
 
-The update to `1.4.7` pulled in hardening options not compatible with
-`NixOS` module of `colord:
-
-- https://github.com/NixOS/nixpkgs/pull/283184#issuecomment-1937804083
-- https://github.com/NixOS/nixpkgs/pull/288142
-
-As the module change will take some time to agree on let's revert
-`colord` update for now.
+Changelog: https://github.com/encode/uvicorn/blob/refs/tags/0.27.1/CHANGELOG.md
 ---
- pkgs/tools/misc/colord/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uvicorn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-index 989f7d57e0b8..2a4c2c001668 100644
---- a/pkgs/tools/misc/colord/default.nix
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -32,13 +32,13 @@
+diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
+index 11df7fd78c6e..112d25ef6403 100644
+--- a/pkgs/development/python-modules/uvicorn/default.nix
++++ b/pkgs/development/python-modules/uvicorn/default.nix
+@@ -17,16 +17,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "colord";
--  version = "1.4.7";
-+  version = "1.4.6";
+ buildPythonPackage rec {
+   pname = "uvicorn";
+-  version = "0.24.0.post1";
++  version = "0.27.1";
+   disabled = pythonOlder "3.8";
  
-   outputs = [ "out" "dev" "devdoc" "man" "installedTests" ];
+-  format = "pyproject";
++  pyproject = true;
  
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/colord/releases/${pname}-${version}.tar.xz";
--    hash = "sha256-3gLZkQY0rhWVR1hc7EFORQ9xHCcjVFO0+bOKnyNhplM=";
-+    sha256 = "dAdjGie/5dG2cueuQndwAcEF2GC3tzkig8jGMA3ojm8=";
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-WMXOmQOTj/yPazPEAuteho4UH9enXcIa1mMDDl2eaIk=";
++    hash = "sha256-p0iPQE66RJfd811x6cnv7m3yvD/L9v7evBXlaIQSE0M=";
    };
  
-   patches = [
+   outputs = [

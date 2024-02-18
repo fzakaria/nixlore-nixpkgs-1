@@ -1,45 +1,57 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icu74: init at 74.2
-Date: Sun, 18 Feb 2024 17:10:33 +0000
-Message-ID: <289783.patch.977105bdc726@nixpkgs.nixlore.dev>
-In-Reply-To: <289783@nixpkgs.nixlore.dev>
-References: <289783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clboss: 0.12 -> 0.13
+Date: Sun, 18 Feb 2024 17:14:11 +0000
+Message-ID: <289784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289783/commits/977105bdc726f9090041b9c6feb8b2f1b75be238
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289784
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://icu.unicode.org/download/74
----
- pkgs/development/libraries/icu/74.nix | 4 ++++
- pkgs/top-level/all-packages.nix       | 3 +++
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/development/libraries/icu/74.nix
+Changes: https://github.com/ZmnSCPxj/clboss/releases/tag/v0.13
 
-diff --git a/pkgs/development/libraries/icu/74.nix b/pkgs/development/libraries/icu/74.nix
-new file mode 100644
-index 000000000000..b509648f0d66
---- /dev/null
-+++ b/pkgs/development/libraries/icu/74.nix
-@@ -0,0 +1,4 @@
-+import ./base.nix {
-+  version = "74.2";
-+  sha256 = "sha256-aNsIIhKpbW9T411g9H04uWLp+dIHp0z6x4Apro/14Iw=";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 330693bee7e6..d2879c9c9f97 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21996,6 +21996,9 @@ with pkgs;
-   icu73 = callPackage ../development/libraries/icu/73.nix ({
-     nativeBuildRoot = buildPackages.icu72.override { buildRootOnly = true; };
-   });
-+  icu74 = callPackage ../development/libraries/icu/74.nix ({
-+    nativeBuildRoot = buildPackages.icu74.override { buildRootOnly = true; };
-+  });
- 
-   icu = icu73;
- 
+Without the update the build fails on `master` against `gcc-13` as https://hydra.nixos.org/build/249004612:
+
+    In file included from dev-proxy-connect.cpp:3:
+    Net/SocketFd.hpp:42:37: error: 'uint8_t' is not a member of 'std'; did you mean 'wint_t'?
+       42 |         void write(std::vector<std::uint8_t> const&);
+          |                                     ^~~~~~~
+          |                                     wint_t
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289784
+base-commit: 55725130384a70d0803d76a5e595b620762e50b6

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: add withWaylandClipboard argument
-Date: Sat, 17 Feb 2024 21:32:43 +0000
-Message-ID: <287307.c1950370017@nixpkgs.nixlore.dev>
-In-Reply-To: <287307@nixpkgs.nixlore.dev>
-References: <287307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uglify-js: init at 3.17.4
+Date: Sun, 18 Feb 2024 04:57:04 +0000
+Message-ID: <287116.c1950962250@nixpkgs.nixlore.dev>
+In-Reply-To: <287116@nixpkgs.nixlore.dev>
+References: <287116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307#issuecomment-1950370017
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287116#issuecomment-1950962250
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1454
+  1 package built:
+
+- uglify-js

@@ -1,118 +1,22 @@
-From: "link2xt" <link2xt@testrun.org>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deltatouch: init at 1.4.0
-Date: Sun, 18 Feb 2024 00:29:49 +0000
-Message-ID: <289642.patch.1d093cb42658@nixpkgs.nixlore.dev>
-In-Reply-To: <289642@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugrep: add meta.mainProgram
+Date: Sun, 18 Feb 2024 00:30:53 +0000
+Message-ID: <289633.c1950635096@nixpkgs.nixlore.dev>
+In-Reply-To: <289633@nixpkgs.nixlore.dev>
+References: <289633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642/commits/1d093cb426580ec80afe667ede9bafae36843239
-X-GitHub-Login: link2xt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289633#issuecomment-1950635096
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: matthewcroughan <matt@croughan.sh>
-Co-authored-by: Cosima Neidahl <opna2608@protonmail.com>
----
- pkgs/by-name/de/deltatouch/package.nix | 91 ++++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/de/deltatouch/package.nix
+Some more notes about my review:
+- While the `ugrep` binary also seems to be an output of this package, I can agree that `ug` should be the main program.
+  From the project's page:
+  > - `ug` is for interactive use, which loads an optional .ugrep configuration file with your preferences located in the working directory or home directory, `ug+` also searches pdfs, documents, e-books, image metadata
+  > - `ugrep` for batch use like GNU grep without a .ugrep configuration file, `ugrep+` also searches pdfs, documents, e-books, image metadata
+- The added tests seem to make sense (`ug --version` prints the version as expected); I haven't tried to run the tests, but we'll get the results once the CI passes.
 
-diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
-new file mode 100644
-index 000000000000..db6ba129e219
---- /dev/null
-+++ b/pkgs/by-name/de/deltatouch/package.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, stdenv
-+, fetchFromGitea
-+, fetchpatch
-+, cmake
-+, intltool
-+, libdeltachat
-+, lomiri
-+, qt5
-+, quirc
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "deltatouch";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "lk108";
-+    repo = "deltatouch";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-tqcQmFmF8Z9smVMfaXOmXQ3Uw41bUcU4iUi8fxBlg8U=";
-+    fetchSubmodules = true;
-+  };
-+
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-deltatouch-Fix-localisation.patch";
-+      url = "https://codeberg.org/lk108/deltatouch/commit/dcfdd8a0fca5fff10d0383f77f4c0cbea302de00.patch";
-+      hash = "sha256-RRjHG/xKtj757ZP2SY0GtWwh66kkTWoICV1vDkFAw3k=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    qt5.wrapQtAppsHook
-+    intltool
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    qt5.qtbase
-+    qt5.qtwebengine
-+    qt5.qtquickcontrols2
-+    lomiri.lomiri-ui-toolkit
-+    lomiri.lomiri-ui-extras
-+    lomiri.lomiri-api
-+    lomiri.lomiri-indicator-network # Lomiri.Connectivity module
-+    lomiri.qqc2-suru-style
-+  ];
-+
-+  postPatch = ''
-+    # Fix all sorts of install locations
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'set(DATA_DIR /)' 'set(DATA_DIR ''${CMAKE_INSTALL_DATAROOTDIR})' \
-+      --replace-fail 'RUNTIME DESTINATION ''${CMAKE_INSTALL_PREFIX}' 'RUNTIME DESTINATION ''${CMAKE_INSTALL_BINDIR}' \
-+      --replace-fail 'assets/logo.svg DESTINATION assets' 'assets/logo.svg DESTINATION ''${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/scalable/apps RENAME deltatouch.svg' \
-+      --replace-fail "\''${DESKTOP_FILE_NAME} DESTINATION \''${DATA_DIR}" "\''${DESKTOP_FILE_NAME} DESTINATION \''${CMAKE_INSTALL_DATAROOTDIR}/applications"
-+
-+    substituteInPlace plugins/DeltaHandler/CMakeLists.txt plugins/DTWebEngineProfile/CMakeLists.txt \
-+      --replace-fail 'set(QT_IMPORTS_DIR "/lib/''${ARCH_TRIPLET}")' 'set(QT_IMPORTS_DIR "${placeholder "out"}/${qt5.qtbase.qtQmlPrefix}")'
-+
-+    # Fix import of library dependencies
-+    substituteInPlace plugins/DeltaHandler/CMakeLists.txt \
-+      --replace-fail 'IMPORTED_LOCATION "''${CMAKE_CURRENT_BINARY_DIR}/libdeltachat.so"' 'IMPORTED_LOCATION "${lib.getLib libdeltachat}/lib/libdeltachat.so"' \
-+      --replace-fail 'IMPORTED_LOCATION "''${CMAKE_CURRENT_BINARY_DIR}/libquirc.so.1.2"' 'IMPORTED_LOCATION "${lib.getLib quirc}/lib/libquirc.so"'
-+
-+    # Fix icon reference in desktop file
-+    substituteInPlace deltatouch.desktop.in \
-+      --replace-fail 'Icon=assets/logo.svg' 'Icon=deltatouch'
-+  '';
-+
-+  postInstall = ''
-+    # Remove clickable metadata & helpers from out
-+    rm $out/{manifest.json,share/push*}
-+  '';
-+
-+  meta = with lib; {
-+    changelog = "https://codeberg.org/lk108/deltatouch/src/commit/${finalAttrs.src.rev}/CHANGELOG";
-+    description = "Messaging app for Ubuntu Touch, powered by Delta Chat core";
-+    longDescription = ''
-+      DeltaTouch is a messenger for Ubuntu Touch based on Delta Chat core.
-+      Delta Chat works over email.
-+    '';
-+    homepage = "https://codeberg.org/lk108/deltatouch";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ link2xt ];
-+    mainProgram = "deltatouch";
-+    platforms = platforms.linux;
-+  };
-+})
+(PS: This is my first time reviewing a PR on nixpkgs, let me know how I can improve!)

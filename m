@@ -1,15 +1,16 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rerun: init at 0.13.0
-Date: Sun, 18 Feb 2024 02:27:19 +0000
-Message-ID: <289150.merged.1708223239@nixpkgs.nixlore.dev>
-In-Reply-To: <289150@nixpkgs.nixlore.dev>
-References: <289150@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: vaultwarden: add DATA_FOLDER config variable
+Date: Sun, 18 Feb 2024 02:32:42 +0000
+Message-ID: <289473.c1950815950@nixpkgs.nixlore.dev>
+In-Reply-To: <289473@nixpkgs.nixlore.dev>
+References: <289473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289150
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289473#issuecomment-1950815950
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa5da33c1d8a8742ce193869fcfa7e95304434d8.
+You should be able to set `services.vaultwarden.config.DATA_FOLDER`. That will override the value.
+EDIT: I just see that it wouldn't change the value used in the backup-vaultwarden service. Is that the issue?

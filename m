@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: init at 0.10.1
-Date: Sun, 18 Feb 2024 17:56:23 +0000
-Message-ID: <278126.rc1493816288@nixpkgs.nixlore.dev>
-In-Reply-To: <278126.rc1439080543@nixpkgs.nixlore.dev>
-References: <278126@nixpkgs.nixlore.dev> <278126.rc1439080543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.4.4 -> 0.5.2
+Date: Sun, 18 Feb 2024 21:30:57 +0000
+Message-ID: <278448.closed.1708291857@nixpkgs.nixlore.dev>
+In-Reply-To: <278448@nixpkgs.nixlore.dev>
+References: <278448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278126#discussion_r1493816288
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278448
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +      --replace 'FetchContent_Declare(boostpfr      URL https://github.com/boostorg/pfr/archive/refs/tags/2.0.3.tar.gz)' "find_package(Boost COMPONENTS headers)"
-> +
-> +    substituteInPlace server/CMakeLists.txt \
-> +      --replace 'Boost::pfr' 'Boost::headers'
-> +
-> +    substituteInPlace common/CMakeLists.txt \
-> +      --replace 'FetchContent_MakeAvailable(boostpfr)' "find_package(Boost COMPONENTS headers)" \
-> +      --replace 'target_link_libraries(wivrn-common PUBLIC Boost::pfr)' 'target_link_libraries(wivrn-common PUBLIC Boost::headers)'
-
-May update to  0.11 https://github.com/Meumeu/WiVRn/issues/27#issuecomment-1951370281
+Closed without merging.

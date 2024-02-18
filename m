@@ -1,50 +1,114 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rkhunter: init at 1.4.6
-Date: Sun, 18 Feb 2024 21:41:07 +0000
-Message-ID: <289850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rkhunter: init at 1.4.6
+Date: Sun, 18 Feb 2024 21:41:08 +0000
+Message-ID: <289850.patch.beee86e4ff7c@nixpkgs.nixlore.dev>
+In-Reply-To: <289850@nixpkgs.nixlore.dev>
+References: <289850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289850/commits/beee86e4ff7c6e1c594518226ce2476251efe8d3
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-rkhunter: scan systems for known and unknown rootkits, backdoors, sniffers and exploits.
-
-Waiting for `unhide` package.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rk/rkhunter/package.nix | 89 ++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/rk/rkhunter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289850
-base-commit: 5f12fd53e41419e607ae3f8aaac4210fbdfd54dd
+diff --git a/pkgs/by-name/rk/rkhunter/package.nix b/pkgs/by-name/rk/rkhunter/package.nix
+new file mode 100644
+index 000000000000..0651d4ef5a9b
+--- /dev/null
++++ b/pkgs/by-name/rk/rkhunter/package.nix
+@@ -0,0 +1,89 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, fetchpatch
++, bash
++, perl
++, wget
++#, unhide
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rkhunter";
++  version = "1.4.6";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/rkhunter/rkhunter/${finalAttrs.version}/rkhunter-${finalAttrs.version}.tar.gz";
++    hash = "sha256-91CqPiL4ObY3oHNkdRDXqjrfdJbiHzyHW3o2jHHTdIc=";
++  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/d0297795fb3e3cd61af687ceb9fba7ff4b543237/debian/patches/01_use_bash.diff";
++      hash = "sha256-TNpS4Dq370cIp8CvYIEsA21/Hc/nUzDFTdjzZI80pqg=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/b82f90ca1206983c161b27043dfa4e1cc330cb78/debian/patches/05_custom_conffile.diff";
++      hash = "sha256-rIiuj2jWs4BDEw5Ida1lY4VSZB3D2sCfILmrZfnzVAY=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/b3243157bb4cffc705d941f9aac81255552c6cb5/debian/patches/06_disable-updates.diff";
++      hash = "sha256-yV7Ft7Bc4MiJjKD+lziBP1L0VYWB5wFnFG7PIGlls1I=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/7cae8010457b61cb10f5f61e22a198636623f604/debian/patches/10_fix-man.diff";
++      hash = "sha256-Bkhf+drthOsDd9uHedQp40jYa1EBnXL1E5qRZn0wbYE=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/3ee5b095486ca556784f89e46fcc3ee2b0e2b3fa/debian/patches/15_remove-empty-dir.diff";
++      hash = "sha256-040Gb2KhS9wwBKKq+1R+Sts8oWgXsXxDG3FMy3Gknqw=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/11aa2ce95ea6bee345d7cba61fe8a600a9c839f6/debian/patches/30_fix-lang-update-grep.diff";
++      hash = "sha256-fl1lvIkyJk1HEsOzejbZ7CCxRGxuH8w0iSXo4a5D1qY=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/0cc34c30af2706038b7f56f841102b646985c03a/debian/patches/50_remove_libkeyutils.diff";
++      hash = "sha256-UrvBQW6BiMOt3FjfOZycxZ4EiuzWR9zdAZoWkw3JAhY=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/d0297795fb3e3cd61af687ceb9fba7ff4b543237/debian/patches/60_reorder_whitelist.diff";
++      hash = "sha256-J25T5DVuN2B9xut+pb/ZkM3rQxZlbxbS9PuQbFItqvc=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/rkhunter/-/raw/d0297795fb3e3cd61af687ceb9fba7ff4b543237/debian/patches/61_egrep_text_option.diff";
++      hash = "sha256-yG5rse2CYGt+iuPtMbXO+G7hkf3ZJ9QlrsT7n9TiMzU=";
++    })
++  ];
++
++  buildInputs = [
++    bash
++    perl
++    wget
++  #  unhide
++  ];
++
++  postPatch = ''
++    patchShebangs installer.sh
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    ./installer.sh --layout custom $out --striproot / --install
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    rm -f "$out/var/lib/rkhunter/tmp/"{group,passwd}
++  '';
++
++  meta = with lib; {
++    description = "Scan systems for known and unknown rootkits, backdoors, sniffers and exploits";
++    homepage = "https://rkhunter.sourceforge.net/";
++    license = licenses.gpl2Plus;
++    mainProgram = "rkhunter";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++  };
++})

@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] k3s_1_29: 1.29.0+k3s1 -> 1.29.1+k3s2
-Date: Sun, 18 Feb 2024 15:34:16 +0000
-Message-ID: <287792.rc1493790570@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 15:38:43 +0000
+Message-ID: <287792.rc1493791291@nixpkgs.nixlore.dev>
 In-Reply-To: <287792.rc1493737650@nixpkgs.nixlore.dev>
 References: <287792@nixpkgs.nixlore.dev> <287792.rc1493737650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287792#discussion_r1493790570
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287792#discussion_r1493791291
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          revert = true;
 > +        });
 
-I don't know what to answer you. Someone could just say the opposite if I had used `lib.optionals` as it is a single item and the extra `[ ]` being unnecessary. Which has happened before (no kidding).
-There is no extra patch to be included there. Usually I wouldn't mind doing what is asked. But both commits depend on each other and the hash of commit changing would require the update of other PRs and repositories that cherry-pick these commits. (This PR is long overdue and is causing issues in other places.) As it has no functional effect but to create new problems. I'd rather leave this as it is. I hope you understand.
+No problem, thanks for the explanation.

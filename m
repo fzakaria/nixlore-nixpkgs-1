@@ -1,30 +1,31 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.GeneralizedWendland: added deps to fix build
-Date: Sun, 18 Feb 2024 19:02:32 +0000
-Message-ID: <289811.patch.bd37cac455dd@nixpkgs.nixlore.dev>
-In-Reply-To: <289811@nixpkgs.nixlore.dev>
-References: <289811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfid: init at 0.2.8
+Date: Sun, 18 Feb 2024 19:05:33 +0000
+Message-ID: <289589.rc1493826471@nixpkgs.nixlore.dev>
+In-Reply-To: <289589.patch.8ac914904ebe@nixpkgs.nixlore.dev>
+References: <289589@nixpkgs.nixlore.dev> <289589.patch.8ac914904ebe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289811/commits/bd37cac455dd3f6b8d2ee48244de3d58ae31da97
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289589#discussion_r1493826471
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/pd/pdfid/package.nix b/pkgs/by-name/pd/pdfid/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pname = "pdfid";
+> +  version = "0.2.8";
+> +  format = "other";
+> +
+> +  src = fetchzip {
+> +    url = "https://didierstevens.com/files/software/pdfid_v0_2_8.zip";
+> +    hash = "sha256-ZLyhBMF2KMX0c1oCvuSCjEjHTnm2gFhJtasaTD9Q1BI=";
+> +    stripRoot=false;
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2842dda19d5b..39d1fb280791 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -338,6 +338,7 @@ let
-     fftwtools = with pkgs; [ fftw.dev pkg-config ];
-     Formula = [ pkgs.gmp ];
-     gdtools = with pkgs; [ cairo.dev fontconfig.lib freetype.dev ];
-+    GeneralizedWendland = [ pkgs.gsl ];
-     ggiraph = with pkgs; [ pkgs.libpng.dev ];
-     git2r = with pkgs; [ zlib.dev openssl.dev libssh2.dev libgit2 pkg-config ];
-     GLAD = [ pkgs.gsl ];
+```suggestion
+    stripRoot = false;
+```
+
+Consistency

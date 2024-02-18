@@ -1,31 +1,33 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] texlivePackages: init
-Date: Sun, 18 Feb 2024 22:10:15 +0000
-Message-ID: <289854.patch.479abadf530b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] texlivePackages: omit texsource in Hydra builds
+Date: Sun, 18 Feb 2024 22:10:16 +0000
+Message-ID: <289854.patch.c30b73b3ec1e@nixpkgs.nixlore.dev>
 In-Reply-To: <289854@nixpkgs.nixlore.dev>
 References: <289854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289854/commits/479abadf530bd125b53b1000e08ddc20d21ccbd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289854/commits/c30b73b3ec1ef9359f36750ef4eb76102f5f5952
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Export all TeX Live packages at the top level.
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 46cb413f7c58..16a13a15cfed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5400,6 +5400,7 @@ with pkgs;
-   # TeX Live; see https://nixos.org/nixpkgs/manual/#sec-language-texlive
-   texlive = callPackage ../tools/typesetting/tex/texlive { };
-   inherit (texlive.schemes) texliveBasic texliveBookPub texliveConTeXt texliveFull texliveGUST texliveInfraOnly texliveMedium texliveMinimal texliveSmall texliveTeTeX;
-+  texlivePackages = recurseIntoAttrs (lib.filterAttrs (_: lib.isDerivation) texlive.pkgs);
- 
-   fop = callPackage ../tools/typesetting/fop { };
- 
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+index c0bc5078a72b..d11b4c6a97c3 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+@@ -76,7 +76,9 @@ let
+   outputs = lib.optional hasBinfiles "out" ++
+     lib.optional hasRunfiles "tex" ++
+     lib.optional hasDocfiles "texdoc" ++
+-    lib.optional hasSource "texsource" ++
++    # omit building sources, since as far as we know, installing them is not common
++    # the sources will still be available under drv.texsource
++    # lib.optional hasSource "texsource" ++
+     lib.optional hasTlpkg "tlpkg" ++
+     lib.optional hasManpages "man" ++
+     lib.optional hasInfo "info";

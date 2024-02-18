@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf_25: 25.2 -> 25.3
-Date: Sun, 18 Feb 2024 15:14:26 +0000
-Message-ID: <289224.merged.1708269266@nixpkgs.nixlore.dev>
-In-Reply-To: <289224@nixpkgs.nixlore.dev>
-References: <289224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Sun, 18 Feb 2024 16:10:20 +0000
+Message-ID: <289135.c1951372925@nixpkgs.nixlore.dev>
+In-Reply-To: <289135@nixpkgs.nixlore.dev>
+References: <289135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289224
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135#issuecomment-1951372925
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 533f3d8a7a8e066ae17ac06f15239f26807b1279.
+Indeed sry ! when the number of rebuilds > 2000, we usually target the "staging" branch, which becomes available in nixos-unstable 1/2 weeks later. Can you target staging (convert the PR first to draft avoids pinging dozens of people when making a mistake so I recommand that) https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging and then I will merge.

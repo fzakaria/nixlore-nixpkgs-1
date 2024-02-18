@@ -1,40 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.bitsandbytes: 0.41.0 -> 0.42.0
-Date: Sun, 18 Feb 2024 15:08:32 +0000
-Message-ID: <289763.patch.e66df5a9cd0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.bitsandbytes: add changelog to meta
+Date: Sun, 18 Feb 2024 15:08:33 +0000
+Message-ID: <289763.patch.a3665a7c1449@nixpkgs.nixlore.dev>
 In-Reply-To: <289763@nixpkgs.nixlore.dev>
 References: <289763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289763/commits/e66df5a9cd0e3ba077a6a7e5d2df4c44ac379752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289763/commits/a3665a7c1449aeb04d5f27d14765db4bfc7d5237
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- equalize content
+- refactor
 ---
- pkgs/development/python-modules/bitsandbytes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bitsandbytes/default.nix   | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bitsandbytes/default.nix b/pkgs/development/python-modules/bitsandbytes/default.nix
-index c511f01d6dcf..3f8c03ab2f8f 100644
+index 3f8c03ab2f8f..189b8a9c6c27 100644
 --- a/pkgs/development/python-modules/bitsandbytes/default.nix
 +++ b/pkgs/development/python-modules/bitsandbytes/default.nix
-@@ -12,7 +12,7 @@
+@@ -43,13 +43,13 @@ let
+ in
+ buildPythonPackage {
+   inherit pname version;
+-  format = "pyproject";
++  pyproject = true;
  
- let
-   pname = "bitsandbytes";
--  version = "0.41.0";
-+  version = "0.42.0";
+   disabled = pythonOlder "3.7";
  
-   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
-   inherit (cudaPackages) backendStdenv cudaVersion;
-@@ -51,7 +51,7 @@ buildPythonPackage {
+   src = fetchFromGitHub {
      owner = "TimDettmers";
-     repo = pname;
+-    repo = pname;
++    repo = "bitsandbytes";
      rev = "refs/tags/${version}";
--    hash = "sha256-e6SK2ylITookO6bhpfdRp/V4y2S9rk6Lo1PD3xXrcmM=";
-+    hash = "sha256-PZxsFJ6WpfeQqRQrRRBZfZfNY6/TfJFLBeknX24OXcU=";
+     hash = "sha256-PZxsFJ6WpfeQqRQrRRBZfZfNY6/TfJFLBeknX24OXcU=";
    };
+@@ -73,8 +73,16 @@ buildPythonPackage {
+   else
+     ''make CUDA_VERSION=CPU cpuonly'';
  
-   postPatch = ''
+-  nativeBuildInputs = [ setuptools wheel ] ++ lib.optionals torch.cudaSupport [ cuda-native-redist ];
+-  buildInputs = lib.optionals torch.cudaSupport [ cuda-redist ];
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ] ++ lib.optionals torch.cudaSupport [
++    cuda-native-redist
++  ];
++
++  buildInputs = lib.optionals torch.cudaSupport [
++    cuda-redist
++  ];
+ 
+   propagatedBuildInputs = [
+     scipy
+@@ -88,8 +96,9 @@ buildPythonPackage {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/TimDettmers/bitsandbytes";
+     description = "8-bit CUDA functions for PyTorch";
++    homepage = "https://github.com/TimDettmers/bitsandbytes";
++    changelog = "https://github.com/TimDettmers/bitsandbytes/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bcdarwin ];
+   };

@@ -1,41 +1,61 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] level-zero: 1.16.0 -> 1.16.1
-Date: Sun, 18 Feb 2024 23:32:00 +0000
-Message-ID: <289866.patch.46dbad85d818@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] intel-graphics-compiler: 1.0.15610.11 -> 1.0.15985.7
+Date: Sun, 18 Feb 2024 23:32:01 +0000
+Message-ID: <289866.patch.5ed5232e9624@nixpkgs.nixlore.dev>
 In-Reply-To: <289866@nixpkgs.nixlore.dev>
 References: <289866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289866/commits/46dbad85d818aee27040e983fa7c15173724f111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289866/commits/5ed5232e96246e7a8659b984f4f5687f2cc13a8b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/oneapi-src/level-zero/compare/refs/tags/v1.16.0...v1.16.1
-
-Changelog: https://github.com/oneapi-src/level-zero/blob/v1.16.1/CHANGELOG.md
+Changelog: https://github.com/intel/intel-graphics-compiler/releases/tag/igc-1.0.15985.7
 ---
- pkgs/development/libraries/level-zero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/intel-graphics-compiler/default.nix     | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/level-zero/default.nix b/pkgs/development/libraries/level-zero/default.nix
-index 5b5a6d0320c5..fb5c3ba283b6 100644
---- a/pkgs/development/libraries/level-zero/default.nix
-+++ b/pkgs/development/libraries/level-zero/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "level-zero";
--  version = "1.16.0";
-+  version = "1.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YEYCbMj5oK9S117MgnC0O5SYM1jRGEIhFcLaOjC8bac=";
-+    hash = "sha256-iPWEZ9aJ3uI4cAKRgur78zdVwGtD6q1TqwNpK+mg5hw=";
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+index 54a8e82e27ee..599fe53a74a6 100644
+--- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
++++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+@@ -20,8 +20,8 @@ let
+   vc_intrinsics_src = fetchFromGitHub {
+     owner = "intel";
+     repo = "vc-intrinsics";
+-    rev = "v0.14.0";
+-    hash = "sha256-t7m2y+DiZf0xum1vneXvoCyH767SKMOq4YzMIuZngR8=";
++    rev = "v0.16.0";
++    hash = "sha256-d197m80vSICdv4VKnyqdy3flzbKLKmB8jroY2difA7o=";
    };
  
-   nativeBuildInputs = [ cmake addOpenGLRunpath ];
+   inherit (llvmPackages_14) lld llvm;
+@@ -31,13 +31,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-graphics-compiler";
+-  version = "1.0.15610.11";
++  version = "1.0.15985.7";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "intel-graphics-compiler";
+     rev = "igc-${version}";
+-    hash = "sha256-Fu1g5M2lpcnLw6aSHI5gx47VOfx+rIdIhBlwe/Dv8bk=";
++    hash = "sha256-NXShD6M5OeKi0+Jszvoos+wjHZ9lWh/LIUFLFq8dzFM=";
+   };
+ 
+   nativeBuildInputs = [ bison cmake flex (python3.withPackages (ps : with ps; [ mako ])) ];
+@@ -79,8 +79,9 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/intel/intel-graphics-compiler";
+     description = "LLVM-based compiler for OpenCL targeting Intel Gen graphics hardware";
++    homepage = "https://github.com/intel/intel-graphics-compiler";
++    changelog = "https://github.com/intel/intel-graphics-compiler/releases/tag/${src.rev}";
+     license = licenses.mit;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ SuperSandro2000 ];

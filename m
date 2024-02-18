@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.clr: backport bf16 compilation fix
-Date: Sun, 18 Feb 2024 09:44:22 +0000
-Message-ID: <286720.merged.1708249462@nixpkgs.nixlore.dev>
-In-Reply-To: <286720@nixpkgs.nixlore.dev>
-References: <286720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: fix wrong payload in build-composefs-dump
+Date: Sun, 18 Feb 2024 10:09:43 +0000
+Message-ID: <286956.c1951072945@nixpkgs.nixlore.dev>
+In-Reply-To: <286956@nixpkgs.nixlore.dev>
+References: <286956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286720
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286956#issuecomment-1951072945
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f762ba40f4a5b651b97d3b5f633467b2d9138d2.
+> This still does not work as it should, marking as draft
+
+I was confused initially, payload=source is correct, but the path needs to be relative..

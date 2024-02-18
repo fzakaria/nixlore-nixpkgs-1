@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hypridle: init at 0.1.0, hyprlang: 0.3.2 -> 0.4.0
-Date: Sun, 18 Feb 2024 19:14:12 +0000
-Message-ID: <289630.r1887308830@nixpkgs.nixlore.dev>
-In-Reply-To: <289630@nixpkgs.nixlore.dev>
-References: <289630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 0.1.1 -> 0.1.2
+Date: Sun, 18 Feb 2024 19:14:22 +0000
+Message-ID: <289578.c1951418464@nixpkgs.nixlore.dev>
+In-Reply-To: <289578@nixpkgs.nixlore.dev>
+References: <289578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#pullrequestreview-1887308830
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289578#issuecomment-1951418464
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The manual says this:
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+> Exception: If the application has cargo git dependencies, the cargoHash/cargoSha256 approach will not work, and you will need to copy the Cargo.lock file of the application to nixpkgs and continue with the next section for specifying the options of thecargoLock section.

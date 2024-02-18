@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethq: 0.6.2 -> 0.6.3
-Date: Sun, 18 Feb 2024 19:10:22 +0000
-Message-ID: <289807.r1887308299@nixpkgs.nixlore.dev>
-In-Reply-To: <289807@nixpkgs.nixlore.dev>
-References: <289807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.6.36 -> 1.6.38
+Date: Sun, 18 Feb 2024 19:12:03 +0000
+Message-ID: <289795.r1887308516@nixpkgs.nixlore.dev>
+In-Reply-To: <289795@nixpkgs.nixlore.dev>
+References: <289795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289807#pullrequestreview-1887308299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289795#pullrequestreview-1887308516
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

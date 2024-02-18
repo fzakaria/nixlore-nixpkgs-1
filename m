@@ -1,57 +1,50 @@
-From: "Vcele" <Vcele@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemctl timer failing Restic
-Date: Sun, 18 Feb 2024 21:40:31 +0000
-Message-ID: <289849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkhunter: init at 1.4.6
+Date: Sun, 18 Feb 2024 21:41:07 +0000
+Message-ID: <289850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289849
-X-GitHub-Login: Vcele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289850
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Setting timerConfig in restic service leads to error. (I'm new to Nix please tell me if I made a configuration issue)
+## Description of changes
+rkhunter: scan systems for known and unknown rootkits, backdoors, sniffers and exploits.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set restic timer config for example to:
-        `timerConfig = {
-          onCalendar = "weekly";
-          persistent = true;
-        };`
-3. execute `sudo systemctl status restic-[...].timer`
-=> `Feb 18 22:16:46 [...] systemd[1]: /etc/systemd/system/restic-[...].timer:4: Unknown key name 'onCalendar' i>
-           Feb 18 22:16:46 [...] systemd[1]: /etc/systemd/system/restic-[...].timer:5: Unknown key name 'persistent' i>
-           Feb 18 22:16:46 [...] systemd[1]: restic-[...].timer: Timer unit lacks value setting. Refusing.`
+Waiting for `unhide` package.
 
-### Expected behavior
-Systemctl timer should run at expected time.
+## Things done
 
-### Notify maintainers
-
-@mbrgm @dotlambda
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.7.4, NixOS, 23.11 (Tapir), 23.11.20240217.84d981b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/289849
+GitHub: https://github.com/NixOS/nixpkgs/pull/289850
+base-commit: 5f12fd53e41419e607ae3f8aaac4210fbdfd54dd

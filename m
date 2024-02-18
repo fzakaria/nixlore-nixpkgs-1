@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Sun, 18 Feb 2024 08:46:33 +0000
-Message-ID: <281192.rc1493688193@nixpkgs.nixlore.dev>
-In-Reply-To: <281192.patch.306032197810@nixpkgs.nixlore.dev>
-References: <281192@nixpkgs.nixlore.dev> <281192.patch.306032197810@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 09:34:11 +0000
+Message-ID: <281192.rc1493708150@nixpkgs.nixlore.dev>
+In-Reply-To: <281192.rc1493688193@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev> <281192.rc1493688193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1493688193
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1493708150
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +    pgvecto-rs = super.callPackage ./ext/pgvecto-rs { };
 > +
 
-@infinisil by-name CI fails here but I don't think it should since this isn't all-packages.nix.
+It only started failing after I edited the PR description last night btw
+I'll also take a look to see if it's something I can fix on my side, but it seems to be a problem with the CI at first glance

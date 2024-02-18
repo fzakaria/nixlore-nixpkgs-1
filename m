@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galleta: add darwin support
-Date: Sun, 18 Feb 2024 20:01:25 +0000
-Message-ID: <289771.rc1493834731@nixpkgs.nixlore.dev>
-In-Reply-To: <289771.patch.cab286eafbb0@nixpkgs.nixlore.dev>
-References: <289771@nixpkgs.nixlore.dev> <289771.patch.cab286eafbb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptunnel: init at 0.72
+Date: Sun, 18 Feb 2024 20:05:03 +0000
+Message-ID: <289636.c1951431319@nixpkgs.nixlore.dev>
+In-Reply-To: <289636@nixpkgs.nixlore.dev>
+References: <289636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289771#discussion_r1493834731
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289636#issuecomment-1951431319
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/galleta/package.nix b/pkgs/by-name/ga/galleta/package.nix
-> @@ -12,16 +13,38 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    enableParallelBuilding = true;
->  
->    installPhase = ''
->      runHook preInstall
->      mkdir -p $out/bin
-> -    cp bin/galleta $out/bin
-> +    cp src/galleta $out/bin
+> @a-n-n-a-l-e-e should we add also the other patch files from Salsa Debian?
 
-Is this normal ? I mean does that change is altering other architectures ?
+i'd only add the memset patch. the others don't really matter.

@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inlyne: 0.3.2 -> 0.4.0
-Date: Sat, 17 Feb 2024 19:49:23 +0000
-Message-ID: <271916.c1950293815@nixpkgs.nixlore.dev>
-In-Reply-To: <271916@nixpkgs.nixlore.dev>
-References: <271916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.pypaBuildHook: Fix passthru.tests
+Date: Sun, 18 Feb 2024 03:45:41 +0000
+Message-ID: <271961.c1950922629@nixpkgs.nixlore.dev>
+In-Reply-To: <271961@nixpkgs.nixlore.dev>
+References: <271961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271916#issuecomment-1950293815
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271961#issuecomment-1950922629
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems [0.4.0](https://github.com/trimental/inlyne/releases) is out
+ping @mweinelt

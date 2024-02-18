@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
-Date: Sun, 18 Feb 2024 10:45:57 +0000
-Message-ID: <289664.r1887203754@nixpkgs.nixlore.dev>
-In-Reply-To: <289664@nixpkgs.nixlore.dev>
-References: <289664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdepend: 2.15.1 -> 2.16.2
+Date: Sun, 18 Feb 2024 10:46:06 +0000
+Message-ID: <289625.r1887203932@nixpkgs.nixlore.dev>
+In-Reply-To: <289625@nixpkgs.nixlore.dev>
+References: <289625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#pullrequestreview-1887203754
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289625#pullrequestreview-1887203932
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

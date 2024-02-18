@@ -1,15 +1,38 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge pull request #288130 from jtbx/luarocks-3.9.2
-Date: Sun, 18 Feb 2024 19:18:18 +0000
-Message-ID: <289814.patch.9f24d30a6d49@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] openexr_3: 3.2.1 -> 3.2.2
+Date: Sun, 18 Feb 2024 19:18:19 +0000
+Message-ID: <289814.patch.2f765c46213e@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/9f24d30a6d49e27c8e81c06158ed833da3810cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/2f765c46213ecfee94597ec7cd341d977c9213a0
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9f24d30a6d49e27c8e81c06158ed833da3810cbd is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/openexr/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 826c7b2c854f..a59c9795b223 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    hash = "sha256-ycn2RbHM/vIDUGGGnfNZ0Zm0qjjKRRNhkMD11PkpGF0=";
++    hash = "sha256-7KBjZpImSaW4GiK0ZCpMcjBPQ9aMmN5LW+/m6lkGK68=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];

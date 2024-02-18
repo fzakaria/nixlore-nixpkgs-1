@@ -1,89 +1,357 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Refactor texinfo and update 7.0.3 -> 7.1
-Date: Sun, 18 Feb 2024 08:08:44 +0000
-Message-ID: <289690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] texinfo: refactor
+Date: Sun, 18 Feb 2024 08:08:45 +0000
+Message-ID: <289690.patch.0626ef812400@nixpkgs.nixlore.dev>
+In-Reply-To: <289690@nixpkgs.nixlore.dev>
+References: <289690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690/commits/0626ef812400f2653a56674d293e4749a7dddc8c
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ℹ️ This draft PR is my understanding of how the texinfo package could be improved based off [@AndersonTorres' comment](https://github.com/NixOS/nixpkgs/pull/262276#issuecomment-1950275968) on #262276 and work on `nv-codec-headers` (see #287918).
-
-### texinfo 7.0.3 -> 7.1
-Diff: http://git.savannah.gnu.org/cgit/texinfo.git/diff/?id=texinfo-7.0.3&id2=texinfo-7.1
-
-Changelog: http://git.savannah.gnu.org/cgit/texinfo.git/tree/ChangeLog?h=texinfo-7.1
-
-### TODO
-- [ ] If this PR is headed in the right direction and people see value in pursuing this approach close #262276 in favour of this one.
-
-## Description of changes
-
-* Modernize `texinfo/4.13a.nix` by using `finalAttrs` and `hash`
-* I decided not to refactor `texinfo/4.13a.nix` into `texinfo/default.nix` (see below) as it shares no common attributes with the other texinfo versions apart from `meta`
-* Modernize `texinfo/common.nix` by removing top-level `with lib`, using `hash`, and adding `meta.mainProgram`
-* Fix `texinfo/common.nix` by adding missing `libiconv` input
-* Refactor individual texinfo version-specific nix files into generic `texinfo/default.nix` and
-* Rename texinfo version packages to fit with [nixpkgs Package naming convention](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming), e.g. `texinfo6_5` -> `texinfo_6_5`.
-* Adapt `all-packages.nix` according to the changes above
-* Replace `texinfo_7_0` with `texinfo_7_1`
-* Default to `texinfo_7_1`
-
-## Things I kindly request feedback on
-
-- [ ] At first glance it seems no package specifically requires texinfo 7.0.3, therefore I assume 7.0.3 can be replaced with 7.1. If ofborg tests pass are people on board with this or should the texinfo 7.0.3 package continue to exist in nixpkgs?
-- [ ] Is there a better way to manage the `meta` attributes?
-- [ ] Do folks agree that the `mainProgram` should indeed be `texi2any`?
-- [ ] This PR retains the `texinfo[4567]` names, yet this PR seems also like a good opportunity to either rename or remove them and change all dependent package.
-- [ ] Should the way packages refer to a specific texinfo version be unified?
-If yes, which of the following existing appraoches is then preferred? Ⓐ or Ⓑ?
-
-#### Ⓐ The following packages reference a texinfo version specific package directly:
-* [allegro](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/allegro/default.nix) (texinfo 6.5)
-* [gcc48](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/gcc/all.nix) (`texinfo5`, i.e. texinfo 5.2)
-* [ne](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/ne/default.nix)  (`texinfo6`, i.e. texinfo 6.8)
-* [singular](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/math/singular/default.nix) (`texinfo4`, i.e. texinfo 4.13a)
-* [eukleides](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/math/eukleides/default.nix)  (`texinfo4`, i.e. texinfo 4.13a)
-
-#### Ⓑ whereas the following packages have a `texinfo` input, which is set to a specific texinfo version in `all-packages.nix`:
-* [fwknop](https://github.com/NixOS/nixpkgs/blob/e85de28405879e43c2f36a737b278ef4b966dc1e/pkgs/top-level/all-packages.nix#L8405) (texinfo 6.7)
-* [mitscheme](https://github.com/NixOS/nixpkgs/blob/e85de28405879e43c2f36a737b278ef4b966dc1e/pkgs/top-level/all-packages.nix#L16664) (`texinfo6`, i.e texinfo 6.8)
-* [gpm](https://github.com/NixOS/nixpkgs/blob/e85de28405879e43c2f36a737b278ef4b966dc1e/pkgs/top-level/all-packages.nix#L27728) (texinfo 6.7)
-* [iksemel](https://github.com/NixOS/nixpkgs/blob/e85de28405879e43c2f36a737b278ef4b966dc1e/pkgs/top-level/all-packages.nix#L32594) (texinfo 6.7)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/texinfo/4.13a.nix | 23 -----
+ pkgs/development/tools/misc/texinfo/5.2.nix   |  4 -
+ pkgs/development/tools/misc/texinfo/6.5.nix   |  4 -
+ pkgs/development/tools/misc/texinfo/6.7.nix   |  4 -
+ pkgs/development/tools/misc/texinfo/6.8.nix   |  8 --
+ pkgs/development/tools/misc/texinfo/7.0.nix   |  4 -
+ .../development/tools/misc/texinfo/common.nix | 60 +++++-------
+ .../tools/misc/texinfo/packages.nix           | 93 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 17 ++--
+ 9 files changed, 128 insertions(+), 89 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/texinfo/4.13a.nix
+ delete mode 100644 pkgs/development/tools/misc/texinfo/5.2.nix
+ delete mode 100644 pkgs/development/tools/misc/texinfo/6.5.nix
+ delete mode 100644 pkgs/development/tools/misc/texinfo/6.7.nix
+ delete mode 100644 pkgs/development/tools/misc/texinfo/6.8.nix
+ delete mode 100644 pkgs/development/tools/misc/texinfo/7.0.nix
+ create mode 100644 pkgs/development/tools/misc/texinfo/packages.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289690
-base-commit: 02fae25be09e93f3ead9a159837457ad62a29e26
+diff --git a/pkgs/development/tools/misc/texinfo/4.13a.nix b/pkgs/development/tools/misc/texinfo/4.13a.nix
+deleted file mode 100644
+index c6036c069d0a..000000000000
+--- a/pkgs/development/tools/misc/texinfo/4.13a.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ stdenv, fetchurl, texinfo, ncurses, xz, lib }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "texinfo";
+-  version = "4.13a";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/texinfo/${pname}-${version}.tar.lzma";
+-    sha256 = "1rf9ckpqwixj65bw469i634897xwlgkm5i9g2hv3avl6mv7b0a3d";
+-  };
+-
+-  buildInputs = [ ncurses ];
+-  nativeBuildInputs = [ xz ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [
+-    "-Wno-error=implicit-function-declaration"
+-  ]);
+-
+-  # Disabled because we don't have zdiff in the stdenv bootstrap.
+-  #doCheck = true;
+-
+-  meta = texinfo.meta // { branch = version; };
+-}
+diff --git a/pkgs/development/tools/misc/texinfo/5.2.nix b/pkgs/development/tools/misc/texinfo/5.2.nix
+deleted file mode 100644
+index d395494984d5..000000000000
+--- a/pkgs/development/tools/misc/texinfo/5.2.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common.nix {
+-  version = "5.2";
+-  sha256 = "1njfwh2z34r2c4r0iqa7v24wmjzvsfyz4vplzry8ln3479lfywal";
+-}
+diff --git a/pkgs/development/tools/misc/texinfo/6.5.nix b/pkgs/development/tools/misc/texinfo/6.5.nix
+deleted file mode 100644
+index 34596f306581..000000000000
+--- a/pkgs/development/tools/misc/texinfo/6.5.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common.nix {
+-  version = "6.5";
+-  sha256 = "0qjzvbvnv9003xdrcpi3jp7y68j4hq2ciw9frh2hghh698zlnxvp";
+-}
+diff --git a/pkgs/development/tools/misc/texinfo/6.7.nix b/pkgs/development/tools/misc/texinfo/6.7.nix
+deleted file mode 100644
+index 7915d6e3c6be..000000000000
+--- a/pkgs/development/tools/misc/texinfo/6.7.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common.nix {
+-  version = "6.7";
+-  sha256 = "1aicn1v3czqii08wc91jw089n1x3gfchkf808q2as59dak0h714q";
+-}
+diff --git a/pkgs/development/tools/misc/texinfo/6.8.nix b/pkgs/development/tools/misc/texinfo/6.8.nix
+deleted file mode 100644
+index 992f695bc92c..000000000000
+--- a/pkgs/development/tools/misc/texinfo/6.8.nix
++++ /dev/null
+@@ -1,8 +0,0 @@
+-import ./common.nix {
+-  version = "6.8";
+-  sha256 = "1i7yb7mrp3inz25zbzv2pllr4y7d58v818f1as7iz8mw53nm7dwf";
+-  patches = [
+-    # glibc 2.34 compat
+-    ./fix-glibc-2.34.patch
+-  ];
+-}
+diff --git a/pkgs/development/tools/misc/texinfo/7.0.nix b/pkgs/development/tools/misc/texinfo/7.0.nix
+deleted file mode 100644
+index 01788f40d78d..000000000000
+--- a/pkgs/development/tools/misc/texinfo/7.0.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common.nix {
+-  version = "7.0.3";
+-  sha256 = "sha256-dLQg0J1/Uo6E+XqjMPDdaamKYFPnpOAXZ+7RFQOIB78=";
+-}
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index f3f2e9389296..45c6e7566c18 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -1,19 +1,31 @@
+-{ version, sha256, patches ? [] }:
+-
+-{ lib, stdenv, buildPackages, fetchurl, perl, libintl, bash
+-, updateAutotoolsGnuConfigScriptsHook, gnulib, gawk, freebsd, libiconv
++{ lib
++, stdenv
++, buildPackages
++, fetchurl
++, perl
++, libintl
++, bash
++, updateAutotoolsGnuConfigScriptsHook
++, gnulib
++, gawk
++, freebsd
++, libiconv
++, xz
+ 
+ # we are a dependency of gcc, this simplifies bootstraping
+ , interactive ? false, ncurses, procps
++, meta
+ }:
+ 
++{ version, hash, patches ? [] }:
++
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
+ 
+ let
+-  inherit (lib) getDev getLib optional optionals optionalString;
++  inherit (lib) getBin getDev getLib optional optionals optionalString versionOlder;
+   crossBuildTools = stdenv.hostPlatform != stdenv.buildPlatform;
+ in
+ 
+@@ -23,7 +35,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/texinfo/texinfo-${version}.tar.xz";
+-    inherit sha256;
++    inherit hash;
+   };
+ 
+   patches = patches ++ optional crossBuildTools ./cross-tools-flags.patch;
+@@ -34,7 +46,7 @@ stdenv.mkDerivation {
+   # This patch is needed for IEEE-standard long doubles on
+   # powerpc64; it does not apply cleanly to texinfo 5.x or
+   # earlier.  It is merged upstream in texinfo 6.8.
+-  + lib.optionalString (version == "6.7") ''
++  + optionalString (version == "6.7") ''
+     patch -p1 -d gnulib < ${gnulib.passthru.longdouble-redirect-patch}
+   '';
+ 
+@@ -58,8 +70,8 @@ stdenv.mkDerivation {
+     # Perl XS modules are difficult to cross-compile and texinfo has pure Perl
+     # fallbacks.
+     # Also prevent the buildPlatform's awk being used in the texindex script
+-    ++ optionals crossBuildTools [ "--enable-perl-xs=no" "TI_AWK=${gawk}/bin/awk" ]
+-    ++ lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
++    ++ optionals crossBuildTools [ "--enable-perl-xs=no" "TI_AWK=${getBin gawk}/bin/awk" ]
++    ++ optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
+ 
+   installFlags = [ "TEXMF=$(out)/texmf-dist" ];
+   installTargets = [ "install" "install-tex" ];
+@@ -71,7 +83,7 @@ stdenv.mkDerivation {
+     && !stdenv.isDarwin
+     && !stdenv.isSunOS; # flaky
+ 
+-  checkFlags = lib.optionals (!stdenv.hostPlatform.isMusl && lib.versionOlder version "7") [
++  checkFlags = optionals (!stdenv.hostPlatform.isMusl && versionOlder version "7") [
+     # Test is known to fail on various locales on texinfo-6.8:
+     #   https://lists.gnu.org/r/bug-texinfo/2021-07/msg00012.html
+     "XFAIL_TESTS=test_scripts/layout_formatting_fr_icons.sh"
+@@ -84,31 +96,9 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
+-  meta = with lib; {
+-    description = "GNU documentation system";
+-    homepage = "https://www.gnu.org/software/texinfo/";
+-    changelog = "https://git.savannah.gnu.org/cgit/texinfo.git/plain/NEWS";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ vrthra oxij ];
+-    # see comment above in patches section
+-    broken = stdenv.hostPlatform.isPower64 && lib.strings.versionOlder version "6.0";
+-
+-    longDescription = ''
+-      Texinfo is the official documentation format of the GNU project.
+-      It was invented by Richard Stallman and Bob Chassell many years
+-      ago, loosely based on Brian Reid's Scribe and other formatting
+-      languages of the time.  It is used by many non-GNU projects as
+-      well.
+-
+-      Texinfo uses a single source file to produce output in a number
+-      of formats, both online and printed (dvi, html, info, pdf, xml,
+-      etc.).  This means that instead of writing different documents
+-      for online information and another for a printed manual, you
+-      need write only one document.  And when the work is revised, you
+-      need revise only that one document.  The Texinfo system is
+-      well-integrated with GNU Emacs.
+-    '';
++  meta = meta // {
+     branch = version;
++    # see comment above in patches section
++    broken = stdenv.hostPlatform.isPower64 && versionOlder version "6.0";
+   };
+ }
+diff --git a/pkgs/development/tools/misc/texinfo/packages.nix b/pkgs/development/tools/misc/texinfo/packages.nix
+new file mode 100644
+index 000000000000..49f3d4f72bf1
+--- /dev/null
++++ b/pkgs/development/tools/misc/texinfo/packages.nix
+@@ -0,0 +1,93 @@
++{ lib
++, stdenv
++, buildPackages
++, callPackage
++, fetchurl
++, perl
++, libintl
++, bash
++, updateAutotoolsGnuConfigScriptsHook
++, gnulib
++, gawk
++, freebsd
++, libiconv
++, xz
++
++# we are a dependency of gcc, this simplifies bootstraping
++, interactive ? false, ncurses, procps
++}:
++
++let
++  meta = {
++    description = "GNU documentation system";
++    homepage = "https://www.gnu.org/software/texinfo/";
++    changelog = "https://git.savannah.gnu.org/cgit/texinfo.git/plain/NEWS";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ oxij ];
++
++    longDescription = ''
++      Texinfo is the official documentation format of the GNU project.
++      It was invented by Richard Stallman and Bob Chassell many years
++      ago, loosely based on Brian Reid's Scribe and other formatting
++      languages of the time.  It is used by many non-GNU projects as
++      well.
++
++      Texinfo uses a single source file to produce output in a number
++      of formats, both online and printed (dvi, html, info, pdf, xml,
++      etc.).  This means that instead of writing different documents
++      for online information and another for a printed manual, you
++      need write only one document.  And when the work is revised, you
++      need revise only that one document.  The Texinfo system is
++      well-integrated with GNU Emacs.
++    '';
++    mainProgram = "texi2any";
++  };
++  buildTexinfo = callPackage ./common.nix {
++    inherit lib stdenv buildPackages updateAutotoolsGnuConfigScriptsHook
++    fetchurl perl xz libintl libiconv bash gnulib gawk freebsd ncurses procps
++    meta interactive;
++  };
++in
++{
++  texinfo413 = stdenv.mkDerivation (finalAttrs: {
++    pname = "texinfo";
++    version = "4.13a";
++
++    src = fetchurl {
++      url = "mirror://gnu/texinfo/texinfo-${finalAttrs.version}.tar.lzma";
++      hash = "sha256-bSiwzq6GbjU2FC/FUuejvJ+EyDAxGcJXMbJHju9kyeU=";
++    };
++
++    buildInputs = [ ncurses ];
++    nativeBuildInputs = [ xz ];
++
++    # Disabled because we don't have zdiff in the stdenv bootstrap.
++    #doCheck = true;
++
++    meta = meta // {
++      branch = finalAttrs.version;
++    };
++  });
++  texinfo5 = buildTexinfo {
++    version = "5.2";
++    hash = "sha256-VHHvaDpkWIp8/vRu8r3T+8vKidhH4QgyYSKT8QXkTto=";
++  };
++  texinfo6_5 = buildTexinfo {
++    version = "6.5";
++    hash = "sha256-d3dLP0oGwgcFzC7xyASGRCLjz5UjXpZbHwCkbffaX2I=";
++  };
++  texinfo6_7 = buildTexinfo {
++    version = "6.7";
++    hash = "sha256-mIQDwVQtFa0ERgC5CZl7owebEOAyJMYRiBF/NnawLKo=";
++  };
++  texinfo6 = buildTexinfo {
++    version = "6.8";
++    hash = "sha256-jrdT7Si8oh+PVsGhgDYq7XiSKb1i//WL+DaOm+tZ/sQ=";
++    patches = [ ./fix-glibc-2.34.patch ];
++  };
++  texinfo7 = buildTexinfo {
++    version = "7.0.3";
++    hash = "sha256-dLQg0J1/Uo6E+XqjMPDdaamKYFPnpOAXZ+7RFQOIB78=";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aac84df0d150..7b9065194619 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19699,13 +19699,16 @@ with pkgs;
+ 
+   tesh = callPackage ../tools/text/tesh {};
+ 
+-  texinfo413 = callPackage ../development/tools/misc/texinfo/4.13a.nix { };
+-  texinfo4 = texinfo413;
+-  texinfo5 = callPackage ../development/tools/misc/texinfo/5.2.nix { };
+-  texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+-  texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+-  texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+-  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
++  texinfoPackages = callPackages ../development/tools/misc/texinfo/packages.nix { };
++  inherit (texinfoPackages)
++    texinfo413
++    texinfo5 # needed for gcc48
++    texinfo6_5 # needed for allegro
++    texinfo6_7 # needed for gpm, iksemel and fwknop
++    texinfo6
++    texinfo7
++    ;
++  texinfo4= texinfo413; # needed for eukleides and singular
+   texinfo = texinfo7;
+   texinfoInteractive = texinfo.override { interactive = true; };
+ 

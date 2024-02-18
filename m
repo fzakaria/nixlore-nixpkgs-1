@@ -1,40 +1,34 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?Joel_H=C3=B6ner?= <athre0z@zyantific.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] unbound: 1.19.0 -> 1.19.1
-Date: Sun, 18 Feb 2024 11:35:02 +0000
-Message-ID: <289734.patch.062ee05a5784@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] ffmpeg_6: cherry-pick patch to fix VLC segfault
+Date: Sun, 18 Feb 2024 11:35:03 +0000
+Message-ID: <289734.patch.1b96455bea2a@nixpkgs.nixlore.dev>
 In-Reply-To: <289734@nixpkgs.nixlore.dev>
 References: <289734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734/commits/062ee05a5784dfb8be2e7c951f4f5e3ea575b158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734/commits/1b96455bea2a7a4580921b227c15a2d2e7bc108a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-50387 and CVE-2023-50868.
-
-Changes:
-https://nlnetlabs.nl/news/2024/Feb/13/unbound-1.19.1-released/
 ---
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpeg/6.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index d2e657e4e13f..0c7d378eb2a0 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -51,11 +51,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.19.0";
-+  version = "1.19.1";
- 
-   src = fetchurl {
-     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
--    hash = "sha256-qXUyRohUxhwt5IykFw3oVP07yVyAQ7sM+w/iZgWWZiQ=";
-+    hash = "sha256-vB1Xbz3YRqBzmtxB/6pwJATGdn0rYILeufL5fLsko6k=";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+diff --git a/pkgs/development/libraries/ffmpeg/6.nix b/pkgs/development/libraries/ffmpeg/6.nix
+index 62d3919c0646..cebf17e071e9 100644
+--- a/pkgs/development/libraries/ffmpeg/6.nix
++++ b/pkgs/development/libraries/ffmpeg/6.nix
+@@ -1,4 +1,11 @@
+ import ./generic.nix {
+   version = "6.1";
+   hash = "sha256-NzhD2D16bCVCyCXo0TRwZYp3Ta5eFSfoQPa+iRkeNZg=";
++  extraPatches = [
++    {
++      name = "avcodec-decode-validate-hw-frames-ctx.patch";
++      url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/e9c93009fc34ca9dfcf0c6f2ed90ef1df298abf7";
++      hash = "sha256-aE9WN7a2INbss7oRys+AC9d9+yBzlJdeBRcwSDpG0Qw=";
++    }
++  ];
+ }

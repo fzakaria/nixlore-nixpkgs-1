@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigma-cli: 1.0.0 -> 1.0.1
-Date: Sun, 18 Feb 2024 18:11:41 +0000
-Message-ID: <289766.merged.1708279901@nixpkgs.nixlore.dev>
-In-Reply-To: <289766@nixpkgs.nixlore.dev>
-References: <289766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfonts: 1.1.2 -> 1.1.3
+Date: Sun, 18 Feb 2024 18:11:42 +0000
+Message-ID: <289716.r1887300674@nixpkgs.nixlore.dev>
+In-Reply-To: <289716@nixpkgs.nixlore.dev>
+References: <289716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289766
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289716#pullrequestreview-1887300674
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9b4124af8fed3ad5034812b1eb0a24c1d7c3f5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,32 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nebunebu" <nebunebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad_1_5: 1.5.13 -> 1.5.15, nomad_1_6: 1.6.6 -> 1.6.8
-Date: Sun, 18 Feb 2024 00:08:28 +0000
-Message-ID: <289588.c1950600652@nixpkgs.nixlore.dev>
-In-Reply-To: <289588@nixpkgs.nixlore.dev>
-References: <289588@nixpkgs.nixlore.dev>
+Subject: Package request: vimPlugins.triptych-nvim
+Date: Sun, 18 Feb 2024 00:10:26 +0000
+Message-ID: <289638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289588#issuecomment-1950600652
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289638
+X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this will auto-backport without some intermediate bumps.
+**Project description**
+
+Directory browser plugin for Neovim, inspired by Ranger
+
+**Metadata**
+
+* homepage URL: https://github.com/simonmclean/triptych.nvim
+* source URL: https://github.com/simonmclean/triptych.nvim
+* license: apache
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289638

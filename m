@@ -1,12 +1,12 @@
 From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] budgie.budgie-control-center: 1.3.0 -> 1.4.0
-Date: Sun, 18 Feb 2024 17:37:41 +0000
-Message-ID: <289788.patch.a4b8c1c95281@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/budgie: Enable SSH socket support in BCC when needed
+Date: Sun, 18 Feb 2024 17:37:42 +0000
+Message-ID: <289788.patch.b9c8b27f8955@nixpkgs.nixlore.dev>
 In-Reply-To: <289788@nixpkgs.nixlore.dev>
 References: <289788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289788/commits/a4b8c1c9528141601e4cd467ac76a44fd0a4b9df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289788/commits/b9c8b27f89555ab11128be65de25605a04ead4a3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
 ---
- .../desktops/budgie/budgie-control-center/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ nixos/modules/services/x11/desktop-managers/budgie.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/budgie/budgie-control-center/default.nix b/pkgs/desktops/budgie/budgie-control-center/default.nix
-index 1a51c3dfc1f1..1b3994911508 100644
---- a/pkgs/desktops/budgie/budgie-control-center/default.nix
-+++ b/pkgs/desktops/budgie/budgie-control-center/default.nix
-@@ -19,7 +19,6 @@
- , glibc
- , gnome
- , gnome-desktop
--, gnome-online-accounts
- , gsettings-desktop-schemas
- , gsound
- , gtk3
-@@ -54,18 +53,19 @@
- , upower
- , webp-pixbuf-loader
- , wrapGAppsHook
-+, enableSshSocket ? false
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "budgie-control-center";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "BuddiesOfBudgie";
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-7E23cgX7TkBJT/yansBfvMx0ddfAwrF7mGfqzbyLY4Q=";
-+    sha256 = "sha256-W5PF7BPdQdg/7xJ4J+fEnuDdpoG/lyhX56RDnX2DXoY=";
+diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
+index 463c45675cee..fe39097a22e8 100644
+--- a/nixos/modules/services/x11/desktop-managers/budgie.nix
++++ b/nixos/modules/services/x11/desktop-managers/budgie.nix
+@@ -39,6 +39,10 @@ let
+     '';
+     destination = "/share/gnome-background-properties/nixos.xml";
    };
- 
-   patches = [
-@@ -101,7 +101,6 @@ stdenv.mkDerivation rec {
-     glib
-     glib-networking
-     gnome-desktop
--    gnome-online-accounts
-     gnome.adwaita-icon-theme
-     gnome.cheese
-     gnome.gnome-bluetooth_1_0
-@@ -134,6 +133,10 @@ stdenv.mkDerivation rec {
-     upower
-   ];
- 
-+  mesonFlags = [
-+    (lib.mesonBool "ssh" enableSshSocket)
-+  ];
 +
-   preConfigure = ''
-     # For ITS rules
-     addToSearchPath "XDG_DATA_DIRS" "${polkit.out}/share"
++  budgie-control-center = pkgs.budgie.budgie-control-center.override {
++    enableSshSocket = config.services.openssh.startWhenNeeded;
++  };
+ in {
+   options = {
+     services.xserver.desktopManager.budgie = {
+@@ -114,7 +118,7 @@ in {
+       [
+         # Budgie Desktop.
+         budgie.budgie-backgrounds
+-        budgie.budgie-control-center
++        budgie-control-center
+         (budgie.budgie-desktop-with-plugins.override { plugins = cfg.extraPlugins; })
+         budgie.budgie-desktop-view
+         budgie.budgie-screensaver
+@@ -233,8 +237,8 @@ in {
+     services.gvfs.enable = mkDefault true;
+ 
+     # Register packages for DBus.
+-    services.dbus.packages = with pkgs; [
+-      budgie.budgie-control-center
++    services.dbus.packages = [
++      budgie-control-center
+     ];
+ 
+     # Register packages for udev.

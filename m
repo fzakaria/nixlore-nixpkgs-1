@@ -1,21 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
-Date: Sun, 18 Feb 2024 17:15:00 +0000
-Message-ID: <289598.c1951389577@nixpkgs.nixlore.dev>
-In-Reply-To: <289598@nixpkgs.nixlore.dev>
-References: <289598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.17.3 -> 7.18.0
+Date: Sun, 18 Feb 2024 17:16:06 +0000
+Message-ID: <289735.r1887288212@nixpkgs.nixlore.dev>
+In-Reply-To: <289735@nixpkgs.nixlore.dev>
+References: <289735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#issuecomment-1951389577
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289735#pullrequestreview-1887288212
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a lot of changes in this patch that are not a simple version update.
-> 
-> Especially the removal of one maintainer of the package.
-> 
-> I'd like to have the commit split up into several commits, if you don't mind.
+Approved.
 
-Have split into 3 commits. Hopefully that is better. Many thanks.
+Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>

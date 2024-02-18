@@ -1,39 +1,17 @@
-From: "linsui" <linsui555@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/yazi: update document url
-Date: Sun, 18 Feb 2024 12:22:00 +0000
-Message-ID: <289745.patch.7e9402c7b915@nixpkgs.nixlore.dev>
-In-Reply-To: <289745@nixpkgs.nixlore.dev>
-References: <289745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.7.4-zen1 -> 6.7.5-zen1 ; linuxKernel.kernels.linux_lqx: 6.7.4-lqx1 -> 6.7.5-lqx1
+Date: Sun, 18 Feb 2024 12:44:49 +0000
+Message-ID: <289695.r1887229889@nixpkgs.nixlore.dev>
+In-Reply-To: <289695@nixpkgs.nixlore.dev>
+References: <289695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289745/commits/7e9402c7b9151c5a060f2ea394edb61cf05e046e
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289695#pullrequestreview-1887229889
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/yazi.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/programs/yazi.nix b/nixos/modules/programs/yazi.nix
-index 273a7eeed05f..338eddb60d80 100644
---- a/nixos/modules/programs/yazi.nix
-+++ b/nixos/modules/programs/yazi.nix
-@@ -22,7 +22,7 @@ in
-             description = lib.mdDoc ''
-               Configuration included in `${name}.toml`.
- 
--              See https://github.com/sxyazi/yazi/blob/v${cfg.package.version}/config/docs/${name}.md for documentation.
-+              See https://yazi-rs.github.io/docs/configuration/${name}/ for documentation.
-             '';
-           }))
-           names);
-@@ -47,7 +47,5 @@ in
-   };
-   meta = {
-     maintainers = with lib.maintainers; [ linsui ];
--    # The version of the package is used in the doc.
--    buildDocsInSandbox = false;
-   };
- }
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

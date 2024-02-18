@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wagtail-localize: 1.7 -> 1.8
-Date: Sun, 18 Feb 2024 22:58:16 +0000
-Message-ID: <288768.merged.1708297096@nixpkgs.nixlore.dev>
-In-Reply-To: <288768@nixpkgs.nixlore.dev>
-References: <288768@nixpkgs.nixlore.dev>
+Subject: Re: GnuCash reports viewer broken with nvidia on Xorg (workaround available)
+Date: Sun, 18 Feb 2024 23:56:47 +0000
+Message-ID: <288641.c1951490160@nixpkgs.nixlore.dev>
+In-Reply-To: <288641@nixpkgs.nixlore.dev>
+References: <288641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288768
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288641#issuecomment-1951490160
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b24b75b4c43ef219464d09500807b9d61bb5c44d.
+Thanks for the detailed report! I tried testing it on my NVIDIA RTX 3060 (relevant config [here](https://github.com/nevivurn/nixos-config/blob/1df9b80e49c35582e03ab0d98a174f9259ca813c/systems/nvidia-vm/default.nix#L116-L123), gnome Wayland), but was still unable to reproduce your issue. Unfortunately, I'm not too familiar with either the graphics stuff or webkit to investigate this issue much further, sorry.
+
+I agree that this likely caused by an issue outside of GnuCash packaging, but we can leave this issue open as it is a real problem experienced by some GnuCash users.

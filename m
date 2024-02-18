@@ -1,54 +1,43 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] cmake: fix patch for darwin
-Date: Sun, 18 Feb 2024 11:36:00 +0000
-Message-ID: <289734.patch.1a16930721f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python311Packages.argcomplete: 3.1.6 -> 3.2.1
+Date: Sun, 18 Feb 2024 11:36:01 +0000
+Message-ID: <289734.patch.b82a0549d092@nixpkgs.nixlore.dev>
 In-Reply-To: <289734@nixpkgs.nixlore.dev>
 References: <289734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734/commits/1a16930721f513720b1eb70b703e65c42426bc20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734/commits/b82a0549d092455de9e136a1bbe1799dbc5a03a7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was malformed and did not apply before.
----
- .../005-remove-systemconfiguration-dep.diff      | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Diff: https://github.com/kislyuk/argcomplete/compare/refs/tags/v3.1.6...v3.2.1
 
-diff --git a/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff b/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
-index 5a7b0fdc8168..16bcbbd02fda 100644
---- a/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
-+++ b/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
-@@ -1,6 +1,6 @@
--diff -ru cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt cmake-3.28.2-patched/Utilities/cmcurl/CMakeLists.txt
----- cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt	2024-01-29 21:01:32
--+++ cmake-3.28.2-patched/Utilities/cmcurl/CMakeLists.txt	2024-01-31 21:20:02
-+diff -Naur cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt cmake-3.28.2-new/Utilities/cmcurl/CMakeLists.txt
-+--- cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt	2024-01-29 23:01:32.000000000 +0300
-++++ cmake-3.28.2-new/Utilities/cmcurl/CMakeLists.txt	2024-02-16 13:09:40.805479195 +0300
- @@ -470,13 +470,6 @@
-  
-    if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND NOT ENABLE_ARES)
-@@ -15,15 +15,15 @@ diff -ru cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt cmake-3.28.2-patched/Utili
-    endif()
-  endif()
-  
--diff -ru cmake-3.28.2/Utilities/cmcurl/lib/curl_setup.h cmake-3.28.2-patched/Utilities/cmcurl/lib/curl_setup.h
----- cmake-3.28.2/Utilities/cmcurl/lib/curl_setup.h	2024-01-29 21:01:32
--+++ cmake-3.28.2-patched/Utilities/cmcurl/lib/curl_setup.h	2024-01-31 21:20:50
--@@ -255,12 +255,7 @@
-+diff -Naur cmake-3.28.2/Utilities/cmcurl/lib/curl_setup.h cmake-3.28.2-new/Utilities/cmcurl/lib/curl_setup.h
-+--- cmake-3.28.2/Utilities/cmcurl/lib/curl_setup.h	2024-01-29 23:01:32.000000000 +0300
-++++ cmake-3.28.2-new/Utilities/cmcurl/lib/curl_setup.h	2024-02-16 13:10:38.822445566 +0300
-+@@ -255,12 +255,6 @@
-   * performing this task will result in a synthesized IPv6 address.
-   */
-  #if defined(__APPLE__) && !defined(USE_ARES)
- -#include <TargetConditionals.h>
--- #define USE_RESOLVE_ON_IPS 1
-+-#define USE_RESOLVE_ON_IPS 1
- -#  if TARGET_OS_MAC && !(defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE) && \
- -     defined(ENABLE_IPV6)
- -#    define CURL_MACOS_CALL_COPYPROXIES 1
+Changelog: https://github.com/kislyuk/argcomplete/blob/v3.2.1/Changes.rst
+---
+ pkgs/development/python-modules/argcomplete/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/argcomplete/default.nix b/pkgs/development/python-modules/argcomplete/default.nix
+index 7c5bf5436996..2496934d571b 100644
+--- a/pkgs/development/python-modules/argcomplete/default.nix
++++ b/pkgs/development/python-modules/argcomplete/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "argcomplete";
+-  version = "3.1.6";
++  version = "3.2.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "kislyuk";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Akwa6dsf8w/Sw0ydUrqKEP5+dzHYX4hS8vcl7Gw4ePc=";
++    hash = "sha256-gOKuFv04Qv9ry7LEKC9zIe7kJvHNFhTBDUrL+zu8AYk=";
+   };
+ 
+   nativeBuildInputs = [

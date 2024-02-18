@@ -1,23 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The `Hamster` application crashes upon start-up
-Date: Sun, 18 Feb 2024 09:59:29 +0000
-Message-ID: <289433.c1951061447@nixpkgs.nixlore.dev>
-In-Reply-To: <289433@nixpkgs.nixlore.dev>
-References: <289433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Sun, 18 Feb 2024 10:17:23 +0000
+Message-ID: <289513.c1951084119@nixpkgs.nixlore.dev>
+In-Reply-To: <289513@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289433#issuecomment-1951061447
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#issuecomment-1951084119
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related upstream issue:
-https://github.com/projecthamster/hamster/issues/726
-PR with fix:
-https://github.com/projecthamster/hamster/pull/715
-Should be in version `3.0.3`
-
-`3.0.3` is in `nixos-unstable` now:
-https://github.com/NixOS/nixpkgs/pull/282942
-Maybe it should be backported to 23.11
+see also https://github.com/NixOS/nixpkgs/pull/287554 -- think there might be some overlap.

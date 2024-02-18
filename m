@@ -1,44 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litecoin: fix `gcc-13` build failure
-Date: Sun, 18 Feb 2024 23:06:05 +0000
-Message-ID: <289861.patch.964b613a0ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <289861@nixpkgs.nixlore.dev>
-References: <289861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] automatic-timezoned: 1.0.148 -> 2.0.0
+Date: Sun, 18 Feb 2024 23:06:55 +0000
+Message-ID: <289862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289861/commits/964b613a0ddb5b4dd9e40d30bec124172aba1378
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289862
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on `master` as
-https://hydra.nixos.org/build/249019697:
+## Description of changes
 
-    support/lockedpool.cpp: In member function 'void Arena::free(void*)':
-    support/lockedpool.cpp:102:20: error: 'runtime_error' is not a member of 'std'
-      102 |         throw std::runtime_error("Arena: invalid or double free");
-          |                    ^~~~~~~~~~~~~
+[maxbrunet/automatic-timezoned@v2.0.0 (release)](https://github.com/maxbrunet/automatic-timezoned/releases/tag/v2.0.0)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/blockchains/litecoin/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/applications/blockchains/litecoin/default.nix b/pkgs/applications/blockchains/litecoin/default.nix
-index 85436f6023a6..c8e3140eb5de 100644
---- a/pkgs/applications/blockchains/litecoin/default.nix
-+++ b/pkgs/applications/blockchains/litecoin/default.nix
-@@ -26,6 +26,14 @@ mkDerivation rec {
-       url = "https://aur.archlinux.org/cgit/aur.git/plain/boost1770.patch?h=litecoin-qt&id=dc75ad854af123f375b5b683be64aa14573170d7";
-       hash = "sha256-PTkYQRA8n5a9yR2AvpzH5natsXT2W6Xjo0ONCPJx78k=";
-     })
-+
-+    # Fix gcc-13 build by adding missing headers:
-+    #   https://github.com/litecoin-project/litecoin/pull/929
-+    (fetchpatch {
-+      name = "gcc-13.patch";
-+      url = "https://github.com/litecoin-project/litecoin/commit/6d1adb19aa79a8e8e140582759515bbd76816aa0.patch";
-+      hash = "sha256-1y4Iz2plMw5HMAjl9x50QQpYrYaUd2WKrrAcUnQmlBY=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289862
+base-commit: 3a44968a2dbc4b4ab5068f7e1f110200a5f83f38

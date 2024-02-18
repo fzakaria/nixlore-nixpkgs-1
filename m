@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: add frlan as maintainer
-Date: Sun, 18 Feb 2024 12:57:43 +0000
-Message-ID: <289723.merged.1708261063@nixpkgs.nixlore.dev>
-In-Reply-To: <289723@nixpkgs.nixlore.dev>
-References: <289723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: 0.3.3 -> 0.4
+Date: Sun, 18 Feb 2024 12:58:05 +0000
+Message-ID: <289670.c1951318652@nixpkgs.nixlore.dev>
+In-Reply-To: <289670@nixpkgs.nixlore.dev>
+References: <289670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289723
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289670#issuecomment-1951318652
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1c0064801493db07a9b115ebefefe70b0e5e519.
+@ofborg build treedome

@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clboss: 0.12 -> 0.13
-Date: Sun, 18 Feb 2024 17:14:11 +0000
-Message-ID: <289784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clboss: 0.12 -> 0.13
+Date: Sun, 18 Feb 2024 17:14:12 +0000
+Message-ID: <289784.patch.4d4f3d1b79c3@nixpkgs.nixlore.dev>
+In-Reply-To: <289784@nixpkgs.nixlore.dev>
+References: <289784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289784/commits/4d4f3d1b79c39753aec2cc3ac4a8e3ad66e14303
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/ZmnSCPxj/clboss/releases/tag/v0.13
 
-Without the update the build fails on `master` against `gcc-13` as https://hydra.nixos.org/build/249004612:
+Without the update the build fails on `master` against `gcc-13` as
+https://hydra.nixos.org/build/249004612:
 
     In file included from dev-proxy-connect.cpp:3:
     Net/SocketFd.hpp:42:37: error: 'uint8_t' is not a member of 'std'; did you mean 'wint_t'?
        42 |         void write(std::vector<std::uint8_t> const&);
           |                                     ^~~~~~~
           |                                     wint_t
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/blockchains/clboss/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289784
-base-commit: 55725130384a70d0803d76a5e595b620762e50b6
+diff --git a/pkgs/applications/blockchains/clboss/default.nix b/pkgs/applications/blockchains/clboss/default.nix
+index c016e0f37e38..0cad0ed2ae54 100644
+--- a/pkgs/applications/blockchains/clboss/default.nix
++++ b/pkgs/applications/blockchains/clboss/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
++, autoconf-archive
++, autoreconfHook
+ , pkg-config
+ , curlWithGnuTls
+ , libev
+@@ -9,14 +11,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clboss";
+-  version = "0.12";
++  version = "0.13";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/ZmnSCPxj/clboss/releases/download/${version}/clboss-${version}.tar.gz";
+-    hash = "sha256-UZcSfbpp3vPsD3CDukp+r5Z60h0UEWTduqF4DhJ+H2U=";
++  src = fetchFromGitHub {
++    owner = "ZmnSCPxj";
++    repo = "clboss";
++    rev = "v${version}";
++    hash = "sha256-NP9blymdqDXo/OtGLQg/MXK24PpPvCrzqXRdtfCvpfI=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config libev curlWithGnuTls sqlite ];
++  nativeBuildInputs = [ autoconf-archive autoreconfHook pkg-config libev curlWithGnuTls sqlite ];
+ 
+   enableParallelBuilding = true;
+ 

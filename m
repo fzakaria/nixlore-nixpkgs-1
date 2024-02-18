@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: 4.14.3 -> 4.14.5
-Date: Sun, 18 Feb 2024 22:33:57 +0000
-Message-ID: <288389.merged.1708295637@nixpkgs.nixlore.dev>
-In-Reply-To: <288389@nixpkgs.nixlore.dev>
-References: <288389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.ibis-framework: 7.1.0 -> 8.0.0
+Date: Sun, 18 Feb 2024 22:46:21 +0000
+Message-ID: <288207.rc1493867393@nixpkgs.nixlore.dev>
+In-Reply-To: <288207.rc1493250136@nixpkgs.nixlore.dev>
+References: <288207@nixpkgs.nixlore.dev> <288207.rc1493250136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288389
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288207#discussion_r1493867393
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aa9b919c40237ffa4dd6846684fa6c22e861f406.
+> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+> @@ -17,23 +17,25 @@
+>  , geopandas
+>  , google-cloud-bigquery
+>  , google-cloud-bigquery-storage
+> -, graphviz-nox
+> +, graphviz
+
+This is `python3Packages.graphviz`. We can make that package use `graphviz-nox` if you want.

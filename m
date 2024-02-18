@@ -1,70 +1,27 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galleta: add darwin support
-Date: Sun, 18 Feb 2024 16:15:30 +0000
-Message-ID: <289771.patch.cab286eafbb0@nixpkgs.nixlore.dev>
-In-Reply-To: <289771@nixpkgs.nixlore.dev>
-References: <289771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoverdm: init at 0.20
+Date: Sun, 18 Feb 2024 16:18:12 +0000
+Message-ID: <289757.rc1493799485@nixpkgs.nixlore.dev>
+In-Reply-To: <289757.patch.f29636e5c20b@nixpkgs.nixlore.dev>
+References: <289757@nixpkgs.nixlore.dev> <289757.patch.f29636e5c20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289771/commits/cab286eafbb010429ea6f7f32a90697d9b180030
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#discussion_r1493799485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/galleta/package.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/re/recoverdm/package.nix b/pkgs/by-name/re/recoverdm/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  postInstall = ''
+> +    installManPage docs/recoverdm.1
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Recover damaged CD DVD and disks with bad sectors";
+> +    mainProgram = "recoverdm";
+> +    homepage = "https://github.com/D3vil0p3r/recoverdm";
 
-diff --git a/pkgs/by-name/ga/galleta/package.nix b/pkgs/by-name/ga/galleta/package.nix
-index 9127d5293c3c..651a8eafa326 100644
---- a/pkgs/by-name/ga/galleta/package.nix
-+++ b/pkgs/by-name/ga/galleta/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchzip
-+, fetchpatch
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -12,8 +13,30 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-tc5XLToyQZutb51ZoBlGWXDpsSqdJ89bjzJwY8kRncA=";
-   };
- 
-+  patches = [
-+    # fix some GCC warnings.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/pkg-security-team/galleta/-/raw/998470d8151b2f3a4bec71ae340c30f252d03a9b/debian/patches/10_fix-gcc-warnings.patch";
-+      hash = "sha256-b8VJGSAoSnWteyUbC2Ue3tqkpho7gyn+E/yrN2O3G9c=";
-+    })
-+    # make Makefile compliant with Debian and add GCC hardening.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/pkg-security-team/galleta/-/raw/553c237a34995d9f7fc0383ee547d4f5cd004d5b/debian/patches/20_fix-makefile.patch";
-+      hash = "sha256-+rnoTrlXtWl9zmZlkvqbJ+YlIXFCpKOqvxIkN8xxtsg=";
-+    })
-+    # Fix cross compilation.
-+    # Galleta fails to cross build from source, because the upstream
-+    # Makefile hard codes the build architecture compiler. The patch
-+    # makes the compiler substitutable and galleta cross buildable.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/pkg-security-team/galleta/-/raw/f0f51a5a9e5adc0279f78872461fa57ee90d6842/debian/patches/30-fix-FTBS-cross-compilation.patch";
-+      hash = "sha256-ZwymEVJy7KvLFvNOcVZqDtJPxEcpQBVg+u+G+kSDZBo=";
-+    })
-+  ];
-+
-   makeFlags = [
-     "-C src"
-+    "CC=cc"
-   ];
- 
-   enableParallelBuilding = true;
-@@ -21,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin
--    cp bin/galleta $out/bin
-+    cp src/galleta $out/bin
-     runHook postInstall
-   '';
- 
+The upstream developer/maintainer of `recoverdm` is still active. Perhaps is @folkertvanheusden up to re-publish the source.

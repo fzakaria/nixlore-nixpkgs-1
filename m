@@ -1,17 +1,19 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.17.3 -> 7.18.0
-Date: Sun, 18 Feb 2024 17:16:06 +0000
-Message-ID: <289735.r1887288212@nixpkgs.nixlore.dev>
-In-Reply-To: <289735@nixpkgs.nixlore.dev>
-References: <289735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add services.atuin.package option
+Date: Sun, 18 Feb 2024 17:16:34 +0000
+Message-ID: <289754.r1887288288@nixpkgs.nixlore.dev>
+In-Reply-To: <289754@nixpkgs.nixlore.dev>
+References: <289754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289735#pullrequestreview-1887288212
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289754#pullrequestreview-1887288288
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
+Thanks
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

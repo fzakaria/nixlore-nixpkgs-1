@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] megapixels: 1.7.0 -> 1.8.0
-Date: Sun, 18 Feb 2024 09:15:58 +0000
-Message-ID: <288292.c1951039373@nixpkgs.nixlore.dev>
-In-Reply-To: <288292@nixpkgs.nixlore.dev>
-References: <288292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agdaPackages.cubical: 0.6 -> 0.7
+Date: Sun, 18 Feb 2024 10:04:14 +0000
+Message-ID: <288262.merged.1708250654@nixpkgs.nixlore.dev>
+In-Reply-To: <288262@nixpkgs.nixlore.dev>
+References: <288262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288292#issuecomment-1951039373
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288262
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squashed some commits. Did I do enough squashing? I'd like to keep "megapixels: move to new upstream repo" as it shows that the hash of the old version doesn't change.
+Merged into master as 55499d861f64038a50f2438d81993ac5c33f161d.

@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-02-16
-Date: Sun, 18 Feb 2024 21:06:29 +0000
-Message-ID: <289516.rc1493844174@nixpkgs.nixlore.dev>
-In-Reply-To: <289516.patch.65706932e752@nixpkgs.nixlore.dev>
-References: <289516@nixpkgs.nixlore.dev> <289516.patch.65706932e752@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.tikzplotlib
+Date: Sun, 18 Feb 2024 21:11:59 +0000
+Message-ID: <289305.c1951446362@nixpkgs.nixlore.dev>
+In-Reply-To: <289305@nixpkgs.nixlore.dev>
+References: <289305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289516#discussion_r1493844174
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289305#issuecomment-1951446362
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -6,14 +6,14 @@ let
-> [...]
->      variant = "lts";
->    };
->  
->    mainVariant = {
-> -    version = "6.6.15";
-> -    hash = "sha256-KHn4Ntm1QStgJRWzwmPYXEbEcuZcF4pWJ964wc6J2Wk=";
-> +    version = "6.7.5";
-> +    hash = "sha256-achx+rElMOdPUD0qU2TStrlJXZU71E89HVlM4tKf7WE=";
-
-Have you checked for new config flags?
+That might be a good idea indeed, maybe the only one unless someone manages.to fix upstream.

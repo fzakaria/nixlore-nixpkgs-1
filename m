@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.28.0 -> 0.29.0
-Date: Sun, 18 Feb 2024 19:57:47 +0000
-Message-ID: <289819.r1887315930@nixpkgs.nixlore.dev>
-In-Reply-To: <289819@nixpkgs.nixlore.dev>
-References: <289819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galleta: add darwin support
+Date: Sun, 18 Feb 2024 20:01:25 +0000
+Message-ID: <289771.rc1493834731@nixpkgs.nixlore.dev>
+In-Reply-To: <289771.patch.cab286eafbb0@nixpkgs.nixlore.dev>
+References: <289771@nixpkgs.nixlore.dev> <289771.patch.cab286eafbb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289819#pullrequestreview-1887315930
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289771#discussion_r1493834731
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ga/galleta/package.nix b/pkgs/by-name/ga/galleta/package.nix
+> @@ -12,16 +13,38 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    enableParallelBuilding = true;
+>  
+>    installPhase = ''
+>      runHook preInstall
+>      mkdir -p $out/bin
+> -    cp bin/galleta $out/bin
+> +    cp src/galleta $out/bin
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Is this normal ? I mean does that change is altering other architectures ?

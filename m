@@ -1,27 +1,15 @@
-From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squawk-chat: init at 0.2.3
-Date: Sun, 18 Feb 2024 01:29:01 +0000
-Message-ID: <286873.rc1493518605@nixpkgs.nixlore.dev>
-In-Reply-To: <286873.rc1493115311@nixpkgs.nixlore.dev>
-References: <286873@nixpkgs.nixlore.dev> <286873.rc1493115311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.openai-triton: remove ptxas --version call when built without cuda support
+Date: Sun, 18 Feb 2024 02:34:17 +0000
+Message-ID: <286763.c1950818239@nixpkgs.nixlore.dev>
+In-Reply-To: <286763@nixpkgs.nixlore.dev>
+References: <286763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286873#discussion_r1493518605
-X-GitHub-Login: AnnoyingRain5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286763#issuecomment-1950818239
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/squawk-chat/package.nix b/pkgs/by-name/sq/squawk-chat/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    url = "https://git.macaw.me/blue/squawk";
-> +    rev = "fb843a13463e6600f86d9dde5aa728cdcfa57259";
-> +    hash = "sha256-dPeB2DOJ22shgeV6UBXb6Kcswre4q3CRaWogLsLyl2U=";
-> +  }).overrideAttrs (_: {
-> +    GIT_CONFIG_COUNT = 1;
-> +    GIT_CONFIG_KEY_0 = "url.https://git.macaw.me/.insteadOf";
-> +    GIT_CONFIG_VALUE_0 = "gitea@git.macaw.me:";
-> +  });
-
-Disregard my previous comment, I have found out how to do this with `fetchFromGitea`, I was just missing some parentheses
+Ofborg timeouts -> ignoring. Thank you @CertainLach

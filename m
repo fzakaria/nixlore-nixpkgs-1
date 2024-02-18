@@ -1,89 +1,27 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "RoGryza" <RoGryza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rifiuti: init at 20040505_1
-Date: Sun, 18 Feb 2024 14:57:47 +0000
-Message-ID: <289762.patch.b4d35e2746f8@nixpkgs.nixlore.dev>
-In-Reply-To: <289762@nixpkgs.nixlore.dev>
-References: <289762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add linkding package and module
+Date: Sun, 18 Feb 2024 14:57:48 +0000
+Message-ID: <289760.rc1493783736@nixpkgs.nixlore.dev>
+In-Reply-To: <289760@nixpkgs.nixlore.dev>
+References: <289760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289762/commits/b4d35e2746f8a306151fd9f99b9e75bafc878437
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760#discussion_r1493783736
+X-GitHub-Login: RoGryza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rifiuti/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/ri/rifiuti/package.nix
+> diff --git a/pkgs/development/python-modules/django4-background-tasks/default.nix b/pkgs/development/python-modules/django4-background-tasks/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, fetchurl
+> +, mock
+> +, python
+> +, six
+> +}:
+> +let
+> +  # tests script. It's not included in pypi but we can't use a GitHub src because versions > 1.2.5
+> +  # are not tagged.
 
-diff --git a/pkgs/by-name/ri/rifiuti/package.nix b/pkgs/by-name/ri/rifiuti/package.nix
-new file mode 100644
-index 000000000000..d1134e228821
---- /dev/null
-+++ b/pkgs/by-name/ri/rifiuti/package.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rifiuti";
-+  version = "20040505_1";
-+
-+  src = fetchzip {
-+    url = "mirror://sourceforge/project/odessa/Rifiuti/${finalAttrs.version}/rifiuti_${finalAttrs.version}.zip";
-+    hash = "sha256-bVPz0nXexGtQtXxGb3Mc79tzyZikc7KxNNWuvgu6pQ0=";
-+  };
-+
-+  patches = [
-+    (fetchurl {
-+      name = "add-GCC-hardening.patch";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/f237358a91b12776beb9942c79ccb3aea180968a/debian/patches/add-GCC-hardening";
-+      hash = "sha256-Z4UajJ8WydoCKjkG4q7WsBSXWwkM8B6UXBoWN1Qas60=";
-+    })
-+    (fetchurl {
-+      name = "fix-bts-crash-on-malformed-file.patch";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/5b51604942b518b7752843cf7d693f202dc9c6f1/debian/patches/fix-bts-crash-on-malformed-file.patch";
-+      hash = "sha256-1kZKC6qIGpCl1zOvKiWh6FcyYX3WozHBSPBHUsL2eMI=";
-+    })
-+    (fetchurl {
-+      name = "fix-warnings";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/f237358a91b12776beb9942c79ccb3aea180968a/debian/patches/fix-warnings";
-+      hash = "sha256-9/OckpNqZQdkmNsUeHUEi6wT12mBd7aMA5dKgQAxXq8=";
-+    })
-+    (fetchurl {
-+      name = "use-CC-and-abort-on-error.patch";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/5bd48acbcb63cee324556c4ec29750ce1e41755c/debian/patches/use-CC-and-abort-on-error.patch";
-+      hash = "sha256-RE4Vswtc887neJ3yAe0YWcs5YtZbwd1UtcTF4zBsmlo=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/Makefile \
-+      --replace-fail gcc cc
-+  '';
-+
-+  makeFlags = [
-+    "-C src"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D bin/rifiuti $out/bin/rifiuti
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Analyze Windows Recycle Bin INFO2 file";
-+    mainProgram = "rifiuti";
-+    homepage = "https://sourceforge.net/projects/odessa/files/Rifiuti";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.bsd3;
-+  };
-+})
+Any recommendations on what to do here? Is this fine?

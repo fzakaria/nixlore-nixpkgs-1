@@ -1,70 +1,68 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] nixos/no-x-libs: build pipewire without vulkan support
-Date: Sun, 18 Feb 2024 11:35:57 +0000
-Message-ID: <289734.patch.fdf77d10cb0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python311Packages.wcwidth: 0.2.12 -> 0.2.13
+Date: Sun, 18 Feb 2024 11:35:58 +0000
+Message-ID: <289734.patch.6898582da23c@nixpkgs.nixlore.dev>
 In-Reply-To: <289734@nixpkgs.nixlore.dev>
 References: <289734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734/commits/fdf77d10cb0fc299fc9c4c81768bfe2cf62ce9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734/commits/6898582da23cd186d9b4cefc37da7cd7c739b8d2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jquast/wcwidth/releases/tag/0.2.13
 ---
- nixos/modules/config/no-x-libs.nix              | 2 +-
- pkgs/development/libraries/pipewire/default.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/wcwidth/default.nix         | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index 2f763290e32d..03a4516b8516 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -67,7 +67,7 @@ with lib;
-       networkmanager-vpnc = super.networkmanager-vpnc.override { withGnome = false; };
-       pango = super.pango.override { x11Support = false; };
-       pinentry = super.pinentry.override { enabledFlavors = [ "curses" "tty" "emacs" ]; withLibsecret = false; };
--      pipewire = super.pipewire.override { x11Support = false; };
-+      pipewire = super.pipewire.override { vulkanSupport = false; x11Support = false; };
-       pythonPackagesExtensions = super.pythonPackagesExtensions ++ [
-         (python-final: python-prev: {
-           # tk feature requires wayland which fails to compile
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 4cfcf9b3a6d8..7b470f836756 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -18,6 +18,7 @@
- , libusb1
- , udev
- , libsndfile
-+, vulkanSupport ? true
- , vulkan-headers
- , vulkan-loader
- , webrtc-audio-processing
-@@ -125,8 +126,6 @@ stdenv.mkDerivation(finalAttrs: {
-     ncurses
-     readline
-     udev
--    vulkan-headers
--    vulkan-loader
-     tinycompress
-   ] ++ (if enableSystemd then [ systemd ] else [ eudev ])
-   ++ (if lib.meta.availableOn stdenv.hostPlatform webrtc-audio-processing_1 then [ webrtc-audio-processing_1 ] else [ webrtc-audio-processing ])
-@@ -140,6 +139,7 @@ stdenv.mkDerivation(finalAttrs: {
-   ++ lib.optional zeroconfSupport avahi
-   ++ lib.optional raopSupport openssl
-   ++ lib.optional rocSupport roc-toolkit
-+  ++ lib.optionals vulkanSupport [ vulkan-headers vulkan-loader ]
-   ++ lib.optionals x11Support [ libcanberra xorg.libX11 xorg.libXfixes ]
-   ++ lib.optional mysofaSupport libmysofa
-   ++ lib.optional ffadoSupport ffado;
-@@ -175,7 +175,7 @@ stdenv.mkDerivation(finalAttrs: {
-     (lib.mesonOption "sysconfdir" "/etc")
-     (lib.mesonEnable "raop" raopSupport)
-     (lib.mesonOption "session-managers" "")
--    (lib.mesonEnable "vulkan" true)
-+    (lib.mesonEnable "vulkan" vulkanSupport)
-     (lib.mesonEnable "x11" x11Support)
-     (lib.mesonEnable "x11-xfixes" x11Support)
-     (lib.mesonEnable "libcanberra" x11Support)
+diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
+index ee12162a0632..52a411b23269 100644
+--- a/pkgs/development/python-modules/wcwidth/default.nix
++++ b/pkgs/development/python-modules/wcwidth/default.nix
+@@ -1,15 +1,21 @@
+-{ lib, fetchPypi, buildPythonPackage, pytestCheckHook
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
+ , setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "wcwidth";
+-  version = "0.2.12";
++  version = "0.2.13";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-8BwQTv31eXG8t1bwVN1Y3exSBN0V+jHWUD6leUfZfAI=";
++    hash = "sha256-cuoMBjmesobZeP3ttpI6nrR+HEhs5j6bTmT8GDA5crU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -23,6 +29,10 @@ buildPythonPackage rec {
+   # To prevent infinite recursion with pytest
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "wcwidth"
++  ];
++
+   meta = with lib; {
+     description = "Measures number of Terminal column cells of wide-character codes";
+     longDescription = ''
+@@ -32,6 +42,8 @@ buildPythonPackage rec {
+       no 3rd-party dependencies.
+     '';
+     homepage = "https://github.com/jquast/wcwidth";
++    changelog = "https://github.com/jquast/wcwidth/releases/tag/${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }

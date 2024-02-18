@@ -1,20 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoverdm: init at 0.20
-Date: Sun, 18 Feb 2024 20:20:22 +0000
-Message-ID: <289757.c1951434860@nixpkgs.nixlore.dev>
-In-Reply-To: <289757@nixpkgs.nixlore.dev>
-References: <289757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [23.11] nomad_1_5: 1.5.12 -> 1.5.15, nomad_1_6: 1.6.5 -> 1.6.8
+Date: Sun, 18 Feb 2024 20:21:43 +0000
+Message-ID: <289804.rc1493837792@nixpkgs.nixlore.dev>
+In-Reply-To: <289804.rc1493830215@nixpkgs.nixlore.dev>
+References: <289804@nixpkgs.nixlore.dev> <289804.rc1493830215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#issuecomment-1951434860
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289804#discussion_r1493837792
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @a-n-n-a-l-e-e according to [darwin ofborg logs](https://logs.ofborg.org/?key=nixos/nixpkgs.289757&attempt_id=6d7f3ed0-d7a4-4289-a918-3dbff9bec787), is it needed to patch some source files?
+> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+> @@ -38,9 +38,10 @@ let
+>        '';
+>  
+>        meta = with lib; {
+> +        inherit knownVulnerabilities;
+>          homepage = "https://www.nomadproject.io/";
+>          description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
+> -        license = licenses.mpl20;
+> +        license = licenses.bsl11;
 
-sure. first one patches your github repo. 2nd one will patch the gitlab debian repo.
-
-[github 0001-darwin-build-fixes.patch.gz](https://github.com/NixOS/nixpkgs/files/14324303/0001-darwin-build-fixes.patch.gz)
-[debian 0001-darwin-build-fixes.patch.gz](https://github.com/NixOS/nixpkgs/files/14324307/0001-darwin-build-fixes.patch.gz)
+Ah damn I was hoping to avoid the bother of adding a passthrough mechanism.

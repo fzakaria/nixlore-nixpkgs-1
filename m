@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
-Date: Sun, 18 Feb 2024 18:01:54 +0000
-Message-ID: <289595.rc1493817026@nixpkgs.nixlore.dev>
-In-Reply-To: <289595.patch.07cc28b7bccf@nixpkgs.nixlore.dev>
-References: <289595@nixpkgs.nixlore.dev> <289595.patch.07cc28b7bccf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cotp: 1.4.1 -> 1.4.4
+Date: Sun, 18 Feb 2024 18:02:26 +0000
+Message-ID: <289659.merged.1708279346@nixpkgs.nixlore.dev>
+In-Reply-To: <289659@nixpkgs.nixlore.dev>
+References: <289659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#discussion_r1493817026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289659
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25813,6 +25813,8 @@ with pkgs;
->  
->    ## DEPRECATED, will be removed in a future release
->  
-> +  eww-wayland = lib.warn "eww now can build for X11 and wayland simultaneously, so `eww-wayland` is deprecated, use the normal `eww` package instead." (callPackage ../applications/window-managers/eww {});
-
-This must be in aliases.nix next to this file
+Merged into master as 7abe5893e6283e9202f50a1c5a78f63c185bb683.

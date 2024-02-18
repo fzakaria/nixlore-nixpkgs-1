@@ -1,42 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python311Packages.sqlalchemy: 2.0.25 -> 2.0.27
-Date: Sun, 18 Feb 2024 19:18:55 +0000
-Message-ID: <289814.patch.75c5c2a2ef4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] stdenv: disregard xz exit status in order to fix subtle decompression issues
+Date: Sun, 18 Feb 2024 19:18:56 +0000
+Message-ID: <289814.patch.11a19109b687@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/75c5c2a2ef4bfa7bfc849f44384c266e177e8cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/11a19109b687ea8f263870effe0513f2225771b1
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_26
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_27
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There is a subtle bug with unpacking `tar.xz` archives which seems to happen only on some setups, and sometimes not in a reproducible manner (https://github.com/NixOS/nixpkgs/issues/278130, https://github.com/NixOS/nixpkgs/issues/20950). On the last occurrence, it could be tracked down to `xz` failing from a `SIGPIPE`, which can happen when it's connected to `tar` through a pipe and `tar` exits earlier (see e.g. https://www.linuxquestions.org/questions/slackware-14/%5Bpatch%5D-tar-issuing-a-sigpipe-in-installpkg-4175637923/ or https://bugs.gentoo.org/573642#c5).
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index edee5d1d4414..565ab218dd91 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "2.0.25";
-+  version = "2.0.27";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-nfkYzLpWyNXDuRUJl5pzaedw5v7jHpG7kpmr6VTGUaw=";
-+    hash = "sha256-6R+A7rVq1olRXj1wMolHhEq418bpr5rsmH8RjxajmmQ=";
-   };
- 
-   postPatch = ''
+Since `tar` should be able by itself to detect whether the archive is complete, I suggest to disregard the exit code from the `xz` invocation, done in this PR.
+
+Fixes  https://github.com/NixOS/nixpkgs/issues/278130 (script tested here: https://github.com/NixOS/nixpkgs/pull/286579)
+Probably also fixes https://github.com/NixOS/nixpkgs/issues/20950 (issue not reproduced here, feedback therefore welcome)
+---
+ pkgs/stdenv/generic/setup.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index efb233312b57..80c53e64f172 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1073,7 +1073,11 @@ _defaultUnpack() {
+                 # stages. The XZ_OPT env var is only used by the full "XZ utils" implementation, which supports
+                 # the --threads (-T) flag. This allows us to enable multithreaded decompression exclusively on
+                 # that implementation, without the use of complex bash conditionals and checks.
+-                XZ_OPT="--threads=$NIX_BUILD_CORES" xz -d < "$fn" | tar xf - --warning=no-timestamp
++                # Since tar does not control the decompression, we need to
++                # disregard the error code from the xz invocation. Otherwise,
++                # it can happen that tar exits earlier, causing xz to fail
++                # from a SIGPIPE.
++                (XZ_OPT="--threads=$NIX_BUILD_CORES" xz -d < "$fn"; true) | tar xf - --warning=no-timestamp
+                 ;;
+             *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
+                 # GNU tar can automatically select the decompression method

@@ -1,47 +1,48 @@
 From: "Rodrigo Gryzinski" <contact@rogryza.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.waybackpy: init at 3.0.6
-Date: Sun, 18 Feb 2024 14:48:59 +0000
-Message-ID: <289760.patch.d4532f7c2a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.django-registration: init at 3.4
+Date: Sun, 18 Feb 2024 14:49:00 +0000
+Message-ID: <289760.patch.c9ac7aafe433@nixpkgs.nixlore.dev>
 In-Reply-To: <289760@nixpkgs.nixlore.dev>
 References: <289760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760/commits/d4532f7c2a3b19c6beaf9eacaaf3ba7c653d95d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760/commits/c9ac7aafe433cb16e56e36d8e280bfd2aaf96ef1
 X-GitHub-Login: RoGryza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/waybackpy/default.nix      | 45 +++++++++++++++++++
+ .../django-registration/default.nix           | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/waybackpy/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-registration/default.nix
 
-diff --git a/pkgs/development/python-modules/waybackpy/default.nix b/pkgs/development/python-modules/waybackpy/default.nix
+diff --git a/pkgs/development/python-modules/django-registration/default.nix b/pkgs/development/python-modules/django-registration/default.nix
 new file mode 100644
-index 000000000000..a99b3e5b2163
+index 000000000000..2ad04bc554de
 --- /dev/null
-+++ b/pkgs/development/python-modules/waybackpy/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/django-registration/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
-+, click
++, confusable_homoglyphs
++, django
 +, fetchFromGitHub
-+, requests
-+, urllib3
++, python
 +, setuptools
 +}:
++
 +buildPythonPackage rec {
-+  pname = "waybackpy";
-+  version = "3.0.6";
++  pname = "django-registration";
++  version = "3.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "akamhy";
++    owner = "ubernostrum";
 +    repo = pname;
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-0rD/QKBC/gvPfrXxHSr0lwxNPAhnKyFHHarutzOC7uo=";
++    hash = "sha256-iaJSJxQLAEq3sjc3DmYoTQ+hwTN64s4Idnd/+LiL5kk=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -49,36 +50,34 @@ index 000000000000..a99b3e5b2163
 +  ];
 +
 +  propagatedBuildInputs = [
-+    click
-+    requests
-+    urllib3
++    confusable_homoglyphs
++    django
 +  ];
 +
-+  # Lots of tests depend on internet connectivity
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "waybackpy"
-+  ];
++  checkPhase = ''
++    runHook preCheck
++    DJANGO_SETTINGS_MODULE=tests.settings ${python.interpreter} runtests.py
++    runHook postCheck
++  '';
 +
 +  meta = with lib; {
-+    description = "Python package & CLI tool that interfaces the Wayback Machine APIs";
-+    homepage = "https://akamhy.github.io/waybackpy/";
-+    license = licenses.mit;
++    description = "An extensible user-registration app for Django. ";
++    homepage = "https://github.com/ubernostrum/django-registration/tree/trunk";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ rogryza ];
 +  };
 +}
 +
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3988bb95c673..3d7b59fd9cee 100644
+index 3d7b59fd9cee..9ed3c40caa3e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16650,6 +16650,8 @@ self: super: with self; {
+@@ -3287,6 +3287,8 @@ self: super: with self; {
  
-   wavinsentio = callPackage ../development/python-modules/wavinsentio { };
+   django-redis = callPackage ../development/python-modules/django-redis { };
  
-+  waybackpy = callPackage ../development/python-modules/waybackpy { };
++  django-registration = callPackage ../development/python-modules/django-registration { };
 +
-   wazeroutecalculator = callPackage ../development/python-modules/wazeroutecalculator { };
+   django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
  
-   wcag-contrast-ratio = callPackage ../development/python-modules/wcag-contrast-ratio { };
+   django-rest-polymorphic = callPackage ../development/python-modules/django-rest-polymorphic { };

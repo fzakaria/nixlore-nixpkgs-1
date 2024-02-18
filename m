@@ -1,121 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.pytest-notebook: init at 0.10.0
-Date: Sun, 18 Feb 2024 23:31:13 +0000
-Message-ID: <289865.patch.572f4f511a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.pyocd-pemicro: init at 1.1.5
+Date: Sun, 18 Feb 2024 23:31:14 +0000
+Message-ID: <289865.patch.da8ee36d3675@nixpkgs.nixlore.dev>
 In-Reply-To: <289865@nixpkgs.nixlore.dev>
 References: <289865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865/commits/572f4f511a96f7524921a0c7e9d1e2a21fa4c1e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865/commits/da8ee36d3675f5947e4baf697898e373aa4bb1a7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-notebook/default.nix               | 82 +++++++++++++++++++
+ .../python-modules/pyocd-pemicro/default.nix  | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-notebook/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyocd-pemicro/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-notebook/default.nix b/pkgs/development/python-modules/pytest-notebook/default.nix
+diff --git a/pkgs/development/python-modules/pyocd-pemicro/default.nix b/pkgs/development/python-modules/pyocd-pemicro/default.nix
 new file mode 100644
-index 000000000000..b20006641057
+index 000000000000..74dee58903cd
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-notebook/default.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/pyocd-pemicro/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
++, pythonOlder
 +, fetchFromGitHub
-+, flit-core
-+, pythonRelaxDepsHook
-+, attrs
-+, jsonschema
-+, nbclient
-+, nbdime
-+, nbformat
-+, pytest
-+, black
-+, coverage
-+, ipykernel
-+, pytest-cov
-+, pytest-regressions
-+, pytestCheckHook
++, setuptools-scm
++, pyocd
++, pypemicro
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-notebook";
-+  version = "0.10.0";
++  pname = "pyocd-pemicro";
++  version = "1.1.5";
 +  pyproject = true;
 +
++  disabled = pythonOlder "3.7";
++
 +  src = fetchFromGitHub {
-+    owner = "chrisjsewell";
-+    repo = "pytest-notebook";
++    owner = "pyocd";
++    repo = "pyocd-pemicro";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-LoK0wb7rAbVbgyURCbSfckWvJDef3tPY+7V4YU1IBRU=";
++    hash = "sha256-qi803s8fkrLizcCLeDRz7CTQ56NGLQ4PPwCbxiRigwc=";
 +  };
 +
 +  nativeBuildInputs = [
-+    flit-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "attrs"
-+    "nbclient"
++    setuptools-scm
 +  ];
 +
 +  propagatedBuildInputs = [
-+    attrs
-+    jsonschema
-+    nbclient
-+    nbdime
-+    nbformat
++    pyocd
++    pypemicro
 +  ];
 +
-+  buildInputs = [
-+    pytest
-+  ];
-+
-+  pythonImportsCheck = [ "pytest_notebook" ];
-+
-+  nativeCheckInputs = [
-+    black
-+    coverage
-+    ipykernel
-+    pytest-cov
-+    pytest-regressions
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export HOME="$TEMP"
-+  '';
-+
-+  disabledTests = [
-+    "test_diff_to_string"
-+    "test_execute_notebook_with_coverage"
-+    "test_regression_coverage"
-+  ];
++  # upstream has no tests
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/chrisjsewell/pytest-notebook/blob/${src.rev}/docs/source/changelog.md";
-+    description = "Pytest plugin for regression testing and regenerating Jupyter Notebooks";
-+    homepage = "https://github.com/chrisjsewell/pytest-notebook";
++    changelog = "https://github.com/pyocd/pyocd-pemicro/releases/tag/v${version}";
++    description = "PEMicro probe plugin for pyOCD";
++    homepage = "https://github.com/pyocd/pyocd-pemicro";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7bf51bd6706..2c5b45523ef1 100644
+index 2c5b45523ef1..186477dbfd2d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11659,6 +11659,8 @@ self: super: with self; {
+@@ -10991,6 +10991,8 @@ self: super: with self; {
  
-   pytest-mypy-plugins = callPackage ../development/python-modules/pytest-mypy-plugins { };
+   pyocd = callPackage ../development/python-modules/pyocd { };
  
-+  pytest-notebook = callPackage ../development/python-modules/pytest-notebook { };
++  pyocd-pemicro = callPackage ../development/python-modules/pyocd-pemicro { };
 +
-   pytest-openfiles = callPackage ../development/python-modules/pytest-openfiles { };
- 
-   pytest-order = callPackage ../development/python-modules/pytest-order { };
+   pyocr = callPackage ../development/python-modules/pyocr {
+     tesseract = pkgs.tesseract4;
+   };

@@ -1,15 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_7: 7.0.405 -> 7.0.406
-Date: Sun, 18 Feb 2024 18:58:58 +0000
-Message-ID: <289117.closed.1708282738@nixpkgs.nixlore.dev>
-In-Reply-To: <289117@nixpkgs.nixlore.dev>
-References: <289117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: init at 0.10.6
+Date: Sun, 18 Feb 2024 19:13:44 +0000
+Message-ID: <289131.c1951418316@nixpkgs.nixlore.dev>
+In-Reply-To: <289131@nixpkgs.nixlore.dev>
+References: <289131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289117
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289131#issuecomment-1951418316
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this. The source-based package works better (https://github.com/NixOS/nixpkgs/pull/289664).

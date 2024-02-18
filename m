@@ -1,37 +1,28 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ical: 6.1.1 -> 7.0.0
-Date: Sun, 18 Feb 2024 09:52:19 +0000
-Message-ID: <289703.c1951059236@nixpkgs.nixlore.dev>
-In-Reply-To: <289703@nixpkgs.nixlore.dev>
-References: <289703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.md-toc: 8.2.2 -> 8.2.3, python311Packages.fpyutils: 3.0.1 -> 4.0.1
+Date: Sun, 18 Feb 2024 09:52:22 +0000
+Message-ID: <289702.c1951059250@nixpkgs.nixlore.dev>
+In-Reply-To: <289702@nixpkgs.nixlore.dev>
+References: <289702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289703#issuecomment-1951059236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289702#issuecomment-1951059250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 289702` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages failed to build:
+  10 packages built:
 
-- home-assistant-component-tests.local_calendar
-- python312Packages.gcal-sync
-- python312Packages.gcal-sync.dist
-- python312Packages.ical
-- python312Packages.ical.dist
-- python312Packages.pyrainbird
-- python312Packages.pyrainbird.dist
-
-  9 packages built:
-
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_todo
-- home-assistant-component-tests.rainbird
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
+- python311Packages.fpyutils
+- python311Packages.fpyutils.dist
+- python311Packages.md-toc
+- python311Packages.md-toc.dist
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
+- python312Packages.fpyutils
+- python312Packages.fpyutils.dist
+- python312Packages.md-toc
+- python312Packages.md-toc.dist

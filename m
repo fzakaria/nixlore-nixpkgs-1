@@ -1,82 +1,48 @@
-From: "Christian Bourjau" <christian.bourjau@quantco.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Spox: init at 0.10.2
-Date: Sun, 18 Feb 2024 23:27:26 +0000
-Message-ID: <289864.patch.e49ff5b782c9@nixpkgs.nixlore.dev>
-In-Reply-To: <289864@nixpkgs.nixlore.dev>
-References: <289864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
+Date: Sun, 18 Feb 2024 23:31:11 +0000
+Message-ID: <289865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289864/commits/e49ff5b782c9ba4a9af9bdca29c5e6daa53cce64
-X-GitHub-Login: cbourjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note of this release:
-https://github.com/Quantco/spox/releases/tag/0.10.2
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/289860
 
-Spox is a pythonic framework for building ONNX graphs.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/spox/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/spox/default.nix
 
-diff --git a/pkgs/development/python-modules/spox/default.nix b/pkgs/development/python-modules/spox/default.nix
-new file mode 100644
-index 000000000000..9b787fc2d683
---- /dev/null
-+++ b/pkgs/development/python-modules/spox/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, python3Packages
-+, fetchPypi
-+ }:
-+
-+buildPythonPackage rec {
-+  pname = "spox";
-+  version = "0.10.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-VfxyIRN8nNNEda7zPPRbYKfC7fXV6K45eYsT6vngmWk=";
-+  };
-+
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    numpy
-+    onnx
-+    packaging
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    onnxruntime
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/Quantco/spox/releases/tag/${version}";
-+    description = "Pythonic framework for building ONNX graphs";
-+    homepage = "https://github.com/Quantco/spox";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ cbourjau ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a610e36779a..95b53f9de45a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13910,6 +13910,8 @@ self: super: with self; {
- 
-   spotipy = callPackage ../development/python-modules/spotipy { };
- 
-+  spox = callPackage ../development/python-modules/spox { };
-+
-   spsdk = callPackage ../development/python-modules/spsdk { };
- 
-   spur = callPackage ../development/python-modules/spur { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289865
+base-commit: 3c5150697cb10cc5355749ca54eccc7d71f5bc7f

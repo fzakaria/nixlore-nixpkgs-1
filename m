@@ -1,52 +1,40 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgit2: Test build of variants
-Date: Sun, 18 Feb 2024 18:27:00 +0000
-Message-ID: <289802.patch.7d4cc387c432@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libgit2_*: Revert enable tests on older versions
+Date: Sun, 18 Feb 2024 18:27:01 +0000
+Message-ID: <289802.patch.12bf65447a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <289802@nixpkgs.nixlore.dev>
 References: <289802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289802/commits/7d4cc387c4328f28aadce7490ad36503a4f720e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289802/commits/12bf65447a9c21bed01726f91f42e366031bf0b3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fffe54bddcc enabled tests in the libgit2 package, affecting also
+older expressions that do not support the solutions that were found.
 ---
- pkgs/development/libraries/libgit2/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-index 957a146ce2a0..8453f3b3c23a 100644
---- a/pkgs/development/libraries/libgit2/default.nix
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -16,8 +16,21 @@
- , libgit2-glib
- , python3Packages
- , gitstatus
-+, pkgs
- }:
- 
-+let
-+  # TODO: move findVariants to pkgs.testers?
-+  inherit (lib.strings) hasPrefix;
-+  findVariants = name:
-+    let prefix = "${name}_";
-+    in
-+      lib.recurseIntoAttrs
-+        (lib.filterAttrs
-+          (name: _v: hasPrefix prefix name)
-+          pkgs
-+        );
-+in
- stdenv.mkDerivation rec {
-   pname = "libgit2";
-   version = "1.7.1";
-@@ -70,6 +83,7 @@ stdenv.mkDerivation rec {
-     inherit libgit2-glib;
-     inherit (python3Packages) pygit2;
-     inherit gitstatus;
-+    variants = findVariants "libgit2";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da5c8d5e0b37..9d0043d65b55 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21397,6 +21397,7 @@ with pkgs;
+       rev = "v${version}";
+       hash = "sha256-7atNkOBzX+nU1gtFQEaE+EF1L+eex+Ajhq2ocoJY920=";
+     };
++    doCheck = false;
+     patches = [];
    };
  
-   meta = with lib; {
+@@ -21408,6 +21409,7 @@ with pkgs;
+       rev = "v${version}";
+       hash = "sha256-KzBMwpqn6wUFhgB3KDclBS0BvZSVcasM5AG/y+L91xM=";
+     };
++    doCheck = false;
+     patches = [];
+   };
+ 

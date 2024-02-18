@@ -1,17 +1,17 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.49.0 -> 2.49.1
-Date: Sun, 18 Feb 2024 02:40:26 +0000
-Message-ID: <288817.r1887069451@nixpkgs.nixlore.dev>
-In-Reply-To: <288817@nixpkgs.nixlore.dev>
-References: <288817@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GitButler
+Date: Sun, 18 Feb 2024 06:50:01 +0000
+Message-ID: <288567.c1950981758@nixpkgs.nixlore.dev>
+In-Reply-To: <288567@nixpkgs.nixlore.dev>
+References: <288567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288817#pullrequestreview-1887069451
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288567#issuecomment-1950981758
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have made a PR that builds from source and has no issues with logging in (that just needed `glib-networking`).
 
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+#289664

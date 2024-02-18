@@ -1,20 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "StephenLangHall" <StephenLangHall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.evalModules: Fix deprecation doc for args parameter
-Date: Sun, 18 Feb 2024 20:57:57 +0000
-Message-ID: <289836.r1887323890@nixpkgs.nixlore.dev>
-In-Reply-To: <289836@nixpkgs.nixlore.dev>
-References: <289836@nixpkgs.nixlore.dev>
+Subject: Package request: Monsterwm
+Date: Sun, 18 Feb 2024 20:58:13 +0000
+Message-ID: <289841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289836#pullrequestreview-1887323890
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289841
+X-GitHub-Login: StephenLangHall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+"tiny but monstrous tiling window manager" - c00kiemon5ter
 
-That would be my bad.
-Thanks!
+Small bar-less X11 window manager.
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+* homepage URL:
+* source URL: https://github.com/c00kiemon5ter/monsterwm/
+* license: MIT/X Consortium License
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289841

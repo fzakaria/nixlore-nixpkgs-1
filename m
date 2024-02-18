@@ -1,27 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] napari: 0.4.18 -> 0.4.19
-Date: Sun, 18 Feb 2024 15:30:08 +0000
-Message-ID: <289733.rc1493789851@nixpkgs.nixlore.dev>
-In-Reply-To: <289733.rc1493785960@nixpkgs.nixlore.dev>
-References: <289733@nixpkgs.nixlore.dev> <289733.rc1493785960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logiops: 0.2.3 -> 0.3.3
+Date: Sun, 18 Feb 2024 15:30:13 +0000
+Message-ID: <289701.c1951358976@nixpkgs.nixlore.dev>
+In-Reply-To: <289701@nixpkgs.nixlore.dev>
+References: <289701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289733#discussion_r1493789851
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289701#issuecomment-1951358976
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
-> @@ -12,16 +12,16 @@
-> [...]
-> +  pyproject = true;
->  
->    disabled = pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
->      owner = "napari";
-> -    repo = pname;
-> +    repo = "napari-console";
-
-https://github.com/NixOS/nixpkgs/issues/277994
+Hi, I already did this: https://github.com/ckiee/nixpkgs/commit/3c126077784aea104e8639ff4ddc44e415af3da2 — but 0.3.3 is broken for me so I haven't touched it. Do you want to pick up the stuff I did better and make a `logiops-0.2` package with the older derivation?

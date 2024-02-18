@@ -1,77 +1,84 @@
 From: "Rodrigo Gryzinski" <contact@rogryza.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.confusable-homoglyphs: init at 3.3.1
-Date: Sun, 18 Feb 2024 14:48:58 +0000
-Message-ID: <289760.patch.58a161052bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.waybackpy: init at 3.0.6
+Date: Sun, 18 Feb 2024 14:48:59 +0000
+Message-ID: <289760.patch.d4532f7c2a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <289760@nixpkgs.nixlore.dev>
 References: <289760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760/commits/58a161052bf67b549e6b41b4272cb9cb7df9eb38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760/commits/d4532f7c2a3b19c6beaf9eacaaf3ba7c653d95d2
 X-GitHub-Login: RoGryza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../confusable_homoglyphs/default.nix         | 38 +++++++++++++++++++
+ .../python-modules/waybackpy/default.nix      | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/confusable_homoglyphs/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/waybackpy/default.nix
 
-diff --git a/pkgs/development/python-modules/confusable_homoglyphs/default.nix b/pkgs/development/python-modules/confusable_homoglyphs/default.nix
+diff --git a/pkgs/development/python-modules/waybackpy/default.nix b/pkgs/development/python-modules/waybackpy/default.nix
 new file mode 100644
-index 000000000000..42120d5feaff
+index 000000000000..a99b3e5b2163
 --- /dev/null
-+++ b/pkgs/development/python-modules/confusable_homoglyphs/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/waybackpy/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, click
-+, fetchPypi
-+, python
++, fetchFromGitHub
++, requests
++, urllib3
++, setuptools
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "confusable_homoglyphs";
-+  version = "3.3.1";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-uZUAHJsuG0zqDPXzhAp8eRiKjLutBT1pNXK9jBwexGA=";
++  pname = "waybackpy";
++  version = "3.0.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "akamhy";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-0rD/QKBC/gvPfrXxHSr0lwxNPAhnKyFHHarutzOC7uo=";
 +  };
 +
-+  nativeCheckInputs = [
-+    click
++  nativeBuildInputs = [
++    setuptools
 +  ];
++
++  propagatedBuildInputs = [
++    click
++    requests
++    urllib3
++  ];
++
++  # Lots of tests depend on internet connectivity
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "confusable_homoglyphs"
++    "waybackpy"
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ftp_proxy=http://invalid.org ${python.pythonOnBuildForHost.interpreter} -m unittest tests/*.py
-+
-+    runHook postCheck
-+  '';
-+
 +  meta = with lib; {
-+    description = "A homoglyph is one of two or more graphemes, characters, or glyphs with shapes that appear identical or very similar.";
-+    homepage = "https://sr.ht/~valhalla/confusable_homoglyphs/";
++    description = "Python package & CLI tool that interfaces the Wayback Machine APIs";
++    homepage = "https://akamhy.github.io/waybackpy/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ rogryza ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b12de730281..3988bb95c673 100644
+index 3988bb95c673..3d7b59fd9cee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2402,6 +2402,8 @@ self: super: with self; {
+@@ -16650,6 +16650,8 @@ self: super: with self; {
  
-   confluent-kafka = callPackage ../development/python-modules/confluent-kafka { };
+   wavinsentio = callPackage ../development/python-modules/wavinsentio { };
  
-+  confusable_homoglyphs = callPackage ../development/python-modules/confusable_homoglyphs { };
++  waybackpy = callPackage ../development/python-modules/waybackpy { };
 +
-   confuse = callPackage ../development/python-modules/confuse { };
+   wazeroutecalculator = callPackage ../development/python-modules/wazeroutecalculator { };
  
-   confight = callPackage ../development/python-modules/confight { };
+   wcag-contrast-ratio = callPackage ../development/python-modules/wcag-contrast-ratio { };

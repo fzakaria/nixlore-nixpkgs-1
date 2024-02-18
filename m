@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_mattermost:_8.1.7_?= =?utf-8?q?=E2=86=92_8.1.10?=
-Date: Sun, 18 Feb 2024 10:27:57 +0000
-Message-ID: <289507.merged.1708252077@nixpkgs.nixlore.dev>
-In-Reply-To: <289507@nixpkgs.nixlore.dev>
-References: <289507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myrescue: init at 0.9.8
+Date: Sun, 18 Feb 2024 10:34:49 +0000
+Message-ID: <289546.c1951110451@nixpkgs.nixlore.dev>
+In-Reply-To: <289546@nixpkgs.nixlore.dev>
+References: <289546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289507
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289546#issuecomment-1951110451
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 09107efc946e46e73ac3e39d6201d08fdf050aec.
+Thanks for providing a patch, @a-n-n-a-l-e-e. I can confirm that with the patch applied the package builds and I can run `myrescue -h` successfully.
+What are other ways to test the program in order to determine that it functions as expected on macOS?

@@ -1,29 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: 1.1.10 -> 1.1.11
-Date: Sun, 18 Feb 2024 12:57:28 +0000
-Message-ID: <289736.r1887232112@nixpkgs.nixlore.dev>
-In-Reply-To: <289736@nixpkgs.nixlore.dev>
-References: <289736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: add frlan as maintainer
+Date: Sun, 18 Feb 2024 12:57:43 +0000
+Message-ID: <289723.merged.1708261063@nixpkgs.nixlore.dev>
+In-Reply-To: <289723@nixpkgs.nixlore.dev>
+References: <289723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289736#pullrequestreview-1887232112
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM. Tested mouse configuration. udev rules are unchanged.
-
----
-
-Result of `nixpkgs-review pr 289736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- solaar.udev (logitech-udev-rules)
-- solaar
-- solaar.dist
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Merged into master as f1c0064801493db07a9b115ebefefe70b0e5e519.

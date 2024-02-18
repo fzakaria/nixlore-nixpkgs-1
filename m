@@ -1,15 +1,22 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "coffeeispower" <coffeeispower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.26 -> 1.0.27
-Date: Sun, 18 Feb 2024 18:18:28 +0000
-Message-ID: <289709.merged.1708280308@nixpkgs.nixlore.dev>
-In-Reply-To: <289709@nixpkgs.nixlore.dev>
-References: <289709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
+Date: Sun, 18 Feb 2024 18:18:31 +0000
+Message-ID: <289595.rc1493819473@nixpkgs.nixlore.dev>
+In-Reply-To: <289595.rc1493817026@nixpkgs.nixlore.dev>
+References: <289595@nixpkgs.nixlore.dev> <289595.rc1493817026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289709
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#discussion_r1493819473
+X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca03b7accba7086fb6e6c6f6ffb2e858636be2ee.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25813,6 +25813,8 @@ with pkgs;
+>  
+>    ## DEPRECATED, will be removed in a future release
+>  
+> +  eww-wayland = lib.warn "eww now can build for X11 and wayland simultaneously, so `eww-wayland` is deprecated, use the normal `eww` package instead." (callPackage ../applications/window-managers/eww {});
+
+fixed

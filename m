@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] recoverdm: init at 0.20
-Date: Sun, 18 Feb 2024 16:18:12 +0000
-Message-ID: <289757.rc1493799485@nixpkgs.nixlore.dev>
-In-Reply-To: <289757.patch.f29636e5c20b@nixpkgs.nixlore.dev>
-References: <289757@nixpkgs.nixlore.dev> <289757.patch.f29636e5c20b@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 16:19:29 +0000
+Message-ID: <289757.rc1493799713@nixpkgs.nixlore.dev>
+In-Reply-To: <289757.rc1493799485@nixpkgs.nixlore.dev>
+References: <289757@nixpkgs.nixlore.dev> <289757.rc1493799485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#discussion_r1493799485
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#discussion_r1493799713
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "recoverdm";
 > +    homepage = "https://github.com/D3vil0p3r/recoverdm";
 
-The upstream developer/maintainer of `recoverdm` is still active. Perhaps is @folkertvanheusden up to re-publish the source.
+Thank you for this reporting. If the original developer has a repository for it, I can change to it.

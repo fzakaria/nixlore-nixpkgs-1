@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.netaddr: 0.9.0 -> 1.2.1
-Date: Sun, 18 Feb 2024 16:26:16 +0000
-Message-ID: <289774.patch.2869a413f20a@nixpkgs.nixlore.dev>
-In-Reply-To: <289774@nixpkgs.nixlore.dev>
-References: <289774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] calibre: build it from git source instead of tarball
+Date: Sun, 18 Feb 2024 16:26:42 +0000
+Message-ID: <289684.rc1493801008@nixpkgs.nixlore.dev>
+In-Reply-To: <289684.patch.523401af7e65@nixpkgs.nixlore.dev>
+References: <289684@nixpkgs.nixlore.dev> <289684.patch.523401af7e65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289774/commits/2869a413f20a6d454f7545a1b297802bcd7da7d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289684#discussion_r1493801008
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/netaddr/netaddr/blob/1.2.1/CHANGELOG
----
- pkgs/development/python-modules/netaddr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -51,6 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${finalAttrs.version}+ds-1/debian/patches/hardening/0007-Hardening-Qt-code.patch";
+>        hash = "sha256-a6yyG0RUsQJBBNxeJsTtQSBV2lxdzz1hnTob88O+SKg=";
+>      })
+> +    (fetchpatch {
+> +      name = "build-from-git-without-internet";
+> +      url = "https://github.com/kovidgoyal/calibre/commit/4b7c79f71821e9d13edff5d04249c5decf1093a0.patch";
 
-diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
-index 65f4fcd61421..fd5962aff9e6 100644
---- a/pkgs/development/python-modules/netaddr/default.nix
-+++ b/pkgs/development/python-modules/netaddr/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "netaddr";
--  version = "0.9.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-e0b6mxotcf1d6eSjeE7zOXAKU6CMgEDwi69fEZTaASg=";
-+    sha256 = "sha256-brj+3wQSxtKU0GiFwRDelFz00i0rUQ0EBPTgaVCFeYc=";
-   };
- 
-   nativeBuildInputs = [
+Since this is unofficial, I believe it would be easier for people to maintain the patch by putting it in nixpkgs directly. For example, the change of variable names `CACERT -> CALIBRE_BOOTSTRAP_CACERT` can be more easily accomplished this way. What do you think?

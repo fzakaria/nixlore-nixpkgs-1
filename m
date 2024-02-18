@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [23.11] nomad_1_5: 1.5.12 -> 1.5.15, nomad_1_6: 1.6.5 -> 1.6.8
-Date: Sun, 18 Feb 2024 22:08:38 +0000
-Message-ID: <289804.merged.1708294118@nixpkgs.nixlore.dev>
-In-Reply-To: <289804@nixpkgs.nixlore.dev>
-References: <289804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add services.atuin.package option
+Date: Sun, 18 Feb 2024 22:20:53 +0000
+Message-ID: <289754.rc1493859774@nixpkgs.nixlore.dev>
+In-Reply-To: <289754.rc1493855424@nixpkgs.nixlore.dev>
+References: <289754@nixpkgs.nixlore.dev> <289754.rc1493855424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289804
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289754#discussion_r1493859774
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e0da498ad77ac8909a980f07eff060862417ccf7.
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -85,7 +87,7 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>  
+>        serviceConfig = {
+> -        ExecStart = "${pkgs.atuin}/bin/atuin server start";
+> +        ExecStart = "${cfg.package}/bin/atuin server start";
+
+> this makes it easier for people overwriting the package to control what binary is started.
+
+Thanks for that suggestion! That's a much better way of doing it.

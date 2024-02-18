@@ -1,29 +1,29 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tailscale: add `state` option
-Date: Sun, 18 Feb 2024 21:56:56 +0000
-Message-ID: <289431.c1951457264@nixpkgs.nixlore.dev>
-In-Reply-To: <289431@nixpkgs.nixlore.dev>
-References: <289431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Sun, 18 Feb 2024 21:57:31 +0000
+Message-ID: <289513.rc1493855899@nixpkgs.nixlore.dev>
+In-Reply-To: <289513.rc1493841940@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev> <289513.rc1493841940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289431#issuecomment-1951457264
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1493855899
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you check the diff? That's indeed what I tried to do.
-> 
-> I'll take a look at #289386. While I wouldn't mind having a specific flag, it may be redundant with that PR.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -45,94 +85,64 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      ]
+> +      ++ optionals metalSupport [ (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1") ]
+> +      ++ optionals blasSupport [ (cmakeFeature "LLAMA_BLAS_VENDOR" "OpenBLAS") ];
+> +
+> +  # upstream plans on adding targets at the cmakelevel, remove those
+> +  # additional steps after that
+> +  postInstall = ''
+> +    mv $out/bin/main $out/bin/llama
 
-Apologies, read it too fast. The issue was null isn't a type. And Nix doesn't have regex groups like '\s` either but I think this works:
-```
-with lib.types; oneOf [
-     lib.types.path
-     (strMatching "^arn:aws:ssm:[^[:space:]]+$")
-     (strMatching "^kube:[^[:space:]]+$")
-     (enum [ "mem:" null ])
-];
-```
+> really annoying to switch between something like ollama with llama.cpp from the upstream flake and nixpkgs, because of the different binary names
 
-I don't think it hurts to have the specific flag and `extraDaemonFlags` as long as they work well together.
+To be fair, it was the upstream's choice to use non-composable/generic names (these won't do for nixpkgs, imo). 👍🏻 that the name should be consistent with whatever `meta.mainProgram` is kept

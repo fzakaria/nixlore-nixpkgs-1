@@ -1,23 +1,28 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.3.3 -> 0.4
-Date: Sun, 18 Feb 2024 11:25:54 +0000
-Message-ID: <289670.rc1493743064@nixpkgs.nixlore.dev>
-In-Reply-To: <289670.rc1493735901@nixpkgs.nixlore.dev>
-References: <289670@nixpkgs.nixlore.dev> <289670.rc1493735901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugin: 2022.0.0 -> 2023.0.0
+Date: Sun, 18 Feb 2024 11:26:06 +0000
+Message-ID: <289564.r1887211462@nixpkgs.nixlore.dev>
+In-Reply-To: <289564@nixpkgs.nixlore.dev>
+References: <289564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289670#discussion_r1493743064
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289564#pullrequestreview-1887211462
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-> @@ -35,13 +34,15 @@ let
->  
->      offlineCache = fetchYarnDeps {
->        yarnLock = "${src}/yarn.lock";
-> -      sha256 = "sha256-rV5jKKnbMutaG5o8gRKgs/uoKwbIkxAPIcx6VWG7mm4=";
-> +      sha256 = "sha256-SU020NgQY2TXbAsGzrXa0gLEt0hllsgD82S5L2lEtKU=";
+Approved.
 
-is it better to use `hash` instead?
+Change looks good and `hugin` works fine.
+
+https://hugin.sourceforge.io/releases/2023.0.0/en.shtml
+
+Result of `nixpkgs-review pr 289564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- digikam
+- hugin
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

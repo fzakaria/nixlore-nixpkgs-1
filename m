@@ -1,39 +1,40 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] mlflow: 2.7.0 -> 2.10.2
-Date: Sun, 18 Feb 2024 20:26:55 +0000
-Message-ID: <289835.patch.71dd8a49035c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.mlflow: 2.10.2 -> 2.11.1
+Date: Sun, 18 Feb 2024 20:26:56 +0000
+Message-ID: <289835.patch.d5ec5a98fa2e@nixpkgs.nixlore.dev>
 In-Reply-To: <289835@nixpkgs.nixlore.dev>
 References: <289835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289835/commits/71dd8a49035c07036db4711cf51b14fbd1156ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289835/commits/d5ec5a98fa2ee5eab5f611828034fce1c5e52d24
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 6e2a59e5afe94ac0bdf61d2774072b9fbbd7d91b)
 ---
  pkgs/development/python-modules/mlflow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index 41ebc9545cef..57474c80dda5 100644
+index 57474c80dda5..a575a25e6182 100644
 --- a/pkgs/development/python-modules/mlflow/default.nix
 +++ b/pkgs/development/python-modules/mlflow/default.nix
 @@ -38,14 +38,14 @@
  
  buildPythonPackage rec {
    pname = "mlflow";
--  version = "2.7.0";
-+  version = "2.10.2";
+-  version = "2.10.2";
++  version = "2.11.1";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-3q8PXydgjpUm1p//zKcMgirJDqKQpvPkuz36GyCbARE=";
-+    hash = "sha256-Pd8yuiwB2seeTQd9S7ntRtgqCC3JkiMgfVYsfua+5nE=";
+-    hash = "sha256-Pd8yuiwB2seeTQd9S7ntRtgqCC3JkiMgfVYsfua+5nE=";
++    hash = "sha256-ouwp7oYvGZVSCPuOBeUeXp0u3HF143zxNtlDuYGoJOk=";
    };
  
    postPatch = ''

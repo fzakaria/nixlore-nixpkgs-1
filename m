@@ -1,15 +1,38 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Merge staging-next into staging
-Date: Sun, 18 Feb 2024 19:18:01 +0000
-Message-ID: <289814.patch.13ddc8c160b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] libsecret: 0.21.2 -> 0.21.3
+Date: Sun, 18 Feb 2024 19:18:02 +0000
+Message-ID: <289814.patch.0b8c8f6ec467@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/13ddc8c160b779816b096dd5912504e6432cc82a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/0b8c8f6ec4679886733bdc4adf644bcbeee9dbb2
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 13ddc8c160b779816b096dd5912504e6432cc82a is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/libsecret/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 733fcafaf290..3c5b5c489c07 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsecret";
+-  version = "0.21.2";
++  version = "0.21.3";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-5KNBSWoIFeZMjTuPq6sz17rn796rd7hDZpcx1bGB3O4=";
++    hash = "sha256-mj4lcfEEgDXYAjj1LIdgEliEpDuvilgP7bclDBrQqec=";
+   };
+ 
+   depsBuildBuild = [

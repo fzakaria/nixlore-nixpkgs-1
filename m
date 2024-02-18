@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "liarokapisv" <liarokapisv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
-Date: Sun, 18 Feb 2024 13:45:20 +0000
-Message-ID: <288841.rc1493770086@nixpkgs.nixlore.dev>
-In-Reply-To: <288841.rc1493694336@nixpkgs.nixlore.dev>
-References: <288841@nixpkgs.nixlore.dev> <288841.rc1493694336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juce: enable extras (includes Projucer)
+Date: Sun, 18 Feb 2024 14:28:00 +0000
+Message-ID: <288898.c1951342043@nixpkgs.nixlore.dev>
+In-Reply-To: <288898@nixpkgs.nixlore.dev>
+References: <288898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#discussion_r1493770086
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288898#issuecomment-1951342043
+X-GitHub-Login: liarokapisv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/inochi2d/generic.nix b/pkgs/applications/misc/inochi2d/generic.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +let
-> +  cimgui-src = fetchFromGitHub {
-> +    owner = "Inochi2D";
-> +    repo = "cimgui";
-> +    rev = "49bb5ce65f7d5eeab7861d8ffd5aa2a58ca8f08c";
-> +    hash = "sha256-XcnZbIjwq7vmYBnMAs+cEpJL8HB8wrL098FXGxC+diA=";
-> +    fetchSubmodules = true;
-> +  };
-
-Could you add that info as a comment? For future maintainers, that's extremely valuable info to have.
+Any idea why the `pkgs/by-name` check is failing?

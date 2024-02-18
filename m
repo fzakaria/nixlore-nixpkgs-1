@@ -1,19 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "openobserve: 0.7.2 -> 0.8.1"
-Date: Sun, 18 Feb 2024 13:33:40 +0000
-Message-ID: <289751.c1951327786@nixpkgs.nixlore.dev>
-In-Reply-To: <289751@nixpkgs.nixlore.dev>
-References: <289751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] calibre: build it from git source instead of tarball
+Date: Sun, 18 Feb 2024 13:37:22 +0000
+Message-ID: <289684.rc1493768596@nixpkgs.nixlore.dev>
+In-Reply-To: <289684.patch.523401af7e65@nixpkgs.nixlore.dev>
+References: <289684@nixpkgs.nixlore.dev> <289684.patch.523401af7e65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289751#issuecomment-1951327786
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289684#discussion_r1493768596
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was testing a mostly similar one here https://github.com/NixOS/nixpkgs/pull/289526
-it doesn't use darwin.callPackage and uses the normal callPackage
-I'm testing right now that this works on x86_64-darwin.
-It also doesn't apply the patch as I couldn't figure out what the patch was for actually.
-I'm indifferent to which one gets merged.
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -28,15 +27,59 @@
+> [...]
+> +, sphinx
+> +, liberation_ttf
+> +, mathjax-src ? null
+> +, hyphenation-src ? null
+> +, translations-src ? null
+>  }:
+> +let
+> +  nullOrX = x: y: if x == null then y else x;
+
+Nit: instead of `nullOrX`, how about calling this `setDefaultPackage`? Sounds more descriptive.

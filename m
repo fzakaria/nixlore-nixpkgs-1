@@ -1,21 +1,20 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] calibre: build it from git source instead of tarball
-Date: Sun, 18 Feb 2024 16:27:57 +0000
-Message-ID: <289684.r1887279361@nixpkgs.nixlore.dev>
-In-Reply-To: <289684@nixpkgs.nixlore.dev>
-References: <289684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-abc: 0.26.2 -> 0.28.9
+Date: Sun, 18 Feb 2024 16:28:26 +0000
+Message-ID: <289728.c1951377400@nixpkgs.nixlore.dev>
+In-Reply-To: <289728@nixpkgs.nixlore.dev>
+References: <289728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289684#pullrequestreview-1887279361
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289728#issuecomment-1951377400
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 289728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Still approved, but I added some more comments, all of them are optional, non-blocking suggestions. Sorry for the never-ending comments haha...
+  2 packages built:
 
-Finally, I think now you are an expert on this package now; would you consider adding yourself to `meta.maintainers`? In the future, maintainers will have the right to commit to their own packages: https://discourse.nixos.org/t/nixpkgs-merge-bot-testing-and-plan/39824
-
-Reviewed-by: bryango <bryango@users.noreply.github.com>
+- bitcoin-abc
+- bitcoind-abc

@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bip: drop blanket -Werror
-Date: Sun, 18 Feb 2024 10:47:18 +0000
-Message-ID: <289722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bip: drop blanket -Werror
+Date: Sun, 18 Feb 2024 10:47:19 +0000
+Message-ID: <289722.patch.5e1a6504e2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <289722@nixpkgs.nixlore.dev>
+References: <289722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289722/commits/5e1a6504e2bc38c17fe6ca5629b7e6b141349840
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,40 +21,46 @@ https://hydra.nixos.org/build/249146359:
       206 |         return a->elemc;
           |                ~^~~~~~~
 
-Instead of disabling another warning let's drop blanket `-Werror`. While at it enabled parallel builds by default.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Instead of disabling another warning let's drop blanket `-Werror`.
+While at it enabled parallel builds by default.
 ---
+ pkgs/applications/networking/irc/bip/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289722
-base-commit: 324f082a6d49800baf4137557ef1a8ce50b128eb
+diff --git a/pkgs/applications/networking/irc/bip/default.nix b/pkgs/applications/networking/irc/bip/default.nix
+index f1a611263614..2eb1b5d8607f 100644
+--- a/pkgs/applications/networking/irc/bip/default.nix
++++ b/pkgs/applications/networking/irc/bip/default.nix
+@@ -1,9 +1,8 @@
+ { lib
+ , stdenv
+ , fetchurl
++, autoreconfHook
+ , pkg-config
+-, autoconf
+-, automake
+ , bison
+ , flex
+ , openssl
+@@ -21,12 +20,17 @@ stdenv.mkDerivation {
+ 
+   outputs = [ "out" "man" "doc" ];
+ 
+-  nativeBuildInputs = [ pkg-config autoconf automake ];
++  postPatch = ''
++    # Drop blanket -Werror to avoid build failure on fresh toolchains
++    # and libraries. Without the cnage build fails on gcc-13 and on
++    # openssl-3.
++    substituteInPlace src/Makefile.am --replace-fail ' -Werror ' ' '
++  '';
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ bison flex openssl ];
+ 
+-  # FIXME: Openssl3 deprecated PEM_read_DHparams and DH_free
+-  # https://projects.duckcorp.org/issues/780
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
++  enableParallelBuilding = true;
+ 
+   meta = {
+     description = "An IRC proxy (bouncer)";

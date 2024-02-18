@@ -1,18 +1,20 @@
-From: "camilosampedro" <camilosampedro@users.noreply.github.com>
+From: "a3f" <a3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Sun, 18 Feb 2024 04:23:05 +0000
-Message-ID: <287923.c1950958088@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-ganesha: add tools output for mount.9P helper
+Date: Sun, 18 Feb 2024 08:06:46 +0000
+Message-ID: <287706.c1950997686@nixpkgs.nixlore.dev>
+In-Reply-To: <287706@nixpkgs.nixlore.dev>
+References: <287706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-1950958088
-X-GitHub-Login: camilosampedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287706#issuecomment-1950997686
+X-GitHub-Login: a3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it weird if there were two separate sets of options?
+Thanks for the feedback. Please check again. Now that this is part of the same expression, I think it would be nice to enable the tools output by default:
 
-`qbittorrent-nox`
-`qbittorrent-nox-declarative?`
+  - nfs-ganesha.out implies nfs-ganesha.tools
+  - nfs-ganesha.tools doesn't imply nfs-ganesha.out
+
+Is this easily possible?

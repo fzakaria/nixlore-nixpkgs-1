@@ -1,52 +1,65 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pandas, numpy, numba, llvmlite updates
-Date: Sun, 18 Feb 2024 00:31:30 +0000
-Message-ID: <289644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.pandas: 2.1.3 -> 2.2.0
+Date: Sun, 18 Feb 2024 00:31:31 +0000
+Message-ID: <289644.patch.9d1a1573eb30@nixpkgs.nixlore.dev>
+In-Reply-To: <289644@nixpkgs.nixlore.dev>
+References: <289644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289644/commits/9d1a1573eb304e7a4375794e722cf3919e3c36d3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://pandas.pydata.org/docs/whatsnew/v2.2.0.html
-https://github.com/numpy/numpy/releases/tag/v1.26.3
-https://github.com/numpy/numpy/releases/tag/v1.26.4
-https://github.com/numba/numba/compare/refs/tags/0.58.1...0.59.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [X] aarch64-linux
-  - [x] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pandas/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289644
-base-commit: 2ad339408a0a9f3b7e0854a244c8b6d0b4f232b5
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 7351e6536416..30d35747ee62 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -6,7 +6,6 @@
+ , pythonOlder
+ 
+ # build-system
+-, cython
+ , cython_3
+ , meson-python
+ , meson
+@@ -65,7 +64,7 @@
+ 
+ let pandas = buildPythonPackage rec {
+   pname = "pandas";
+-  version = "2.1.3";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -74,19 +73,18 @@ let pandas = buildPythonPackage rec {
+     owner = "pandas-dev";
+     repo = "pandas";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-okGYzPJC3mpG+Sq4atjWwLlocUDnpjgGRPmQ+4ehQX0=";
++    hash = "sha256-PMrqniyyFYRnAeFBruPrTrGKzX2dRxMRct8AHeghstA=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "Cython>=0.29.33,<3" "Cython" \
+-      --replace "meson-python==0.13.1" "meson-python>=0.13.1" \
+-      --replace "meson==1.2.1" "meson>=1.2.1"
++      --replace-fail "Cython==3.0.5" "Cython>=3.0.5" \
++      --replace-fail "meson-python==0.13.1" "meson-python>=0.13.1" \
++      --replace-fail "meson==1.2.1" "meson>=1.2.1"
+   '';
+ 
+   nativeBuildInputs = [
+-    # TODO: hack to support pandas on python3.12, remove with pandas 2.2.0
+-    (if pythonAtLeast "3.12" then cython_3 else cython)
++    cython_3
+     meson-python
+     meson
+     numpy

@@ -1,81 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Reapply "libbsd: unstable-2023-04-29 -> 0.11.8"
-Date: Sun, 18 Feb 2024 19:17:55 +0000
-Message-ID: <289814.patch.981bcab43c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] rust-bindgen-unwrapped: 0.69.2 -> 0.69.4
+Date: Sun, 18 Feb 2024 19:17:56 +0000
+Message-ID: <289814.patch.06901f313d06@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/981bcab43c1d401d83edf22ec4107b0fd76d060d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/06901f313d06849f86c50711aeac13b2917ee102
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6e8add7a6828ec4d48a95ba328c3a4db1365a4ad.
 ---
- pkgs/development/libraries/libbsd/default.nix | 33 ++++---------------
- 1 file changed, 7 insertions(+), 26 deletions(-)
+ pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 4f06eb7f8624..9e80d17b8a03 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -1,25 +1,18 @@
- { lib
- , stdenv
--, fetchFromGitLab
--, fetchpatch
-+, fetchurl
- , autoreconfHook
- , libmd
- , gitUpdater
- }:
+diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+index 859d82618063..036c3b76f19e 100644
+--- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
++++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+@@ -7,15 +7,15 @@ let
+   rustfmt-nightly = rustfmt.override { asNightly = true; };
+ in rustPlatform.buildRustPackage rec {
+   pname = "rust-bindgen-unwrapped";
+-  version = "0.69.2";
++  version = "0.69.4";
  
--# Run `./get-version` for the new value when bumping the Git revision.
--let gitVersion = "0.11.7-55-g73b2"; in
--
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "libbsd";
--  version = "unstable-2023-04-29";
-+  version = "0.11.8";
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.freedesktop.org";
--    owner = "libbsd";
--    repo = "libbsd";
--    rev = "73b25a8f871b3a20f6ff76679358540f95d7dbfd";
--    hash = "sha256-LS28taIMjRCl6xqg75eYOIrTDl8PzSa+OvrdiEOP1+U=";
-+  src = fetchurl {
-+    url = "https://libbsd.freedesktop.org/releases/${pname}-${version}.tar.xz";
-+    hash = "sha256-Vf36Jpb7TVWlkvqa0Uqd+JfHsACN2zswxBmRSEH4XzM=";
+   src = fetchCrate {
+     pname = "bindgen-cli";
+     inherit version;
+-    sha256 = "sha256-ytbaXCVNXXBtJet5CBkCNUoISxdFXt/kgb4VVZisUXE=";
++    sha256 = "sha256-5fwJq1WsL3IEcVUjsyqKdQU8VufbbPk6TglwJg3C1Gw=";
    };
  
-   outputs = [ "out" "dev" "man" ];
-@@ -31,24 +24,12 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ autoreconfHook ];
-   propagatedBuildInputs = [ libmd ];
+-  cargoHash = "sha256-pnoCq25CrZIAQNkDsokIVVyUYLlg7WY6th17IgeW9x8=";
++  cargoHash = "sha256-UROy/MyPBKJe+EaiUIDbOYKVbge0C9LsmfnsvOLEONE=";
  
--  patches = [
--    # Fix `{get,set}progname(3bsd)` conditionalization
--    # https://gitlab.freedesktop.org/libbsd/libbsd/-/issues/24
--    (fetchpatch {
--      url = "https://github.com/emilazy/libbsd/commit/0381f8d92873c5a19ced3ff861ee8ffe7825953e.patch";
--      hash = "sha256-+RMg5eHLgC4gyX9zXM0ttNf7rd9E3UzJX/7UVCYGXx4=";
--    })
--  ] ++ lib.optionals stdenv.isDarwin [
-+  patches = lib.optionals stdenv.isDarwin [
-     # Temporary build system hack from upstream maintainer
-     # https://gitlab.freedesktop.org/libbsd/libbsd/-/issues/19#note_2017684
-     ./darwin-fix-libbsd.sym.patch
-   ];
+   buildInputs = [ clang.cc.lib ];
  
--  postPatch = ''
--    substituteInPlace configure.ac \
--      --replace 'm4_esyscmd([./get-version])' '[${gitVersion}]'
--  '';
--
-   passthru.updateScript = gitUpdater {
-     # No nicer place to find latest release.
-     url = "https://gitlab.freedesktop.org/libbsd/libbsd.git";

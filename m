@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddns-updater: init at 2.6.0
-Date: Sat, 17 Feb 2024 22:47:08 +0000
-Message-ID: <284822.c1950481163@nixpkgs.nixlore.dev>
-In-Reply-To: <284822@nixpkgs.nixlore.dev>
-References: <284822@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gamescope_3.13.19_=E2=86=92_3.14.0?=
+Date: Sun, 18 Feb 2024 12:11:19 +0000
+Message-ID: <285039.c1951261960@nixpkgs.nixlore.dev>
+In-Reply-To: <285039@nixpkgs.nixlore.dev>
+References: <285039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284822#issuecomment-1950481163
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285039#issuecomment-1951261960
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1455
+Merged.

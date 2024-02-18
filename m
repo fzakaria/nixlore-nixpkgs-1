@@ -1,24 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta: 545.23.06 -> 550.40.07
-Date: Sun, 18 Feb 2024 21:37:21 +0000
-Message-ID: <283562.c1951452709@nixpkgs.nixlore.dev>
-In-Reply-To: <283562@nixpkgs.nixlore.dev>
-References: <283562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: Add pipewire support
+Date: Sun, 18 Feb 2024 21:43:10 +0000
+Message-ID: <283572.c1951454087@nixpkgs.nixlore.dev>
+In-Reply-To: <283572@nixpkgs.nixlore.dev>
+References: <283572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283562#issuecomment-1951452709
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283572#issuecomment-1951454087
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-283562-to-release-23.11 origin/release-23.11
-cd .worktree/backport-283562-to-release-23.11
-git switch --create backport-283562-to-release-23.11
-git cherry-pick -x 0f71ad2021d8d8daa1c99256213051138488d6ff
+:thinking: I don't see an error about libgpg. The pipewire error is in the client logs, after the popup to select the first display:
 ```
+2024-02-18 22:37:52.308 D [Main Thread] Start signal received.
+2024-02-18 22:37:52.308 D [Main Thread] Opening the PipeWire remote.
+2024-02-18 22:37:52.309 W [Main Thread] dlopen( libpipewire-0.3.so.0 ) failed.
+2024-02-18 22:37:52.309 W [Main Thread] dlerror() says:libpipewire-0.3.so.0: cannot open shared object file: No such file or directory
+2024-02-18 22:37:52.309 E [Main Thread] One of following libraries is missing on your system:
+ - PipeWire (libpipewire-0.3.so.0) drm (libdrm.so.2)
+```
+It will only be used, when running it on wayland.
+
+I have rebased the PR on master.

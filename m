@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.3.3 -> 0.4
-Date: Sun, 18 Feb 2024 13:14:27 +0000
-Message-ID: <289670.merged.1708262067@nixpkgs.nixlore.dev>
-In-Reply-To: <289670@nixpkgs.nixlore.dev>
-References: <289670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.0.26 -> 1.0.27
+Date: Sun, 18 Feb 2024 13:15:41 +0000
+Message-ID: <289709.r1887238192@nixpkgs.nixlore.dev>
+In-Reply-To: <289709@nixpkgs.nixlore.dev>
+References: <289709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289670
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289709#pullrequestreview-1887238192
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a91bcc62f505966f01e9e470a7edb60166971b59.
+Approved.
+
+tested on `x86_64-linux`
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

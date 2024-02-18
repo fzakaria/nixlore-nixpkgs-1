@@ -1,39 +1,49 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Reapply "openobserve: 0.7.2 -> 0.8.1"
-Date: Sun, 18 Feb 2024 13:24:48 +0000
-Message-ID: <289751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Reapply "openobserve: 0.7.2 -> 0.8.1"
+Date: Sun, 18 Feb 2024 13:24:49 +0000
+Message-ID: <289751.patch.f90974b6576f@nixpkgs.nixlore.dev>
+In-Reply-To: <289751@nixpkgs.nixlore.dev>
+References: <289751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289751/commits/f90974b6576fc9690bca29456f358ed8d0509d70
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This reverts commit ac637ef21ecc2f0a1a0987fe9ce1d7f0d7f42fca.
 
-This reapplies https://github.com/NixOS/nixpkgs/pull/289522, which originally broke the `pkgs/by-name` check on master,
+The original PR (https://github.com/NixOS/nixpkgs/pull/289522) broke the
+`pkgs/by-name` check on master,
 so it was reverted in https://github.com/NixOS/nixpkgs/pull/289655.
 
-This reapplies the original commits and makes sure that the `pkgs/by-name` check works by moving it out of `pkgs/by-name`.
-
-`pkgs/by-name` is [limited to `pkgs.callPackage`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#limitations). See [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test/nixpkgs-check-by-name/README.md#validity-checks) for the detailed list of checks. It using `pkgs.callPackage` is a hard requirement, though it can easily be confusing with the "soft" [ratchet checks](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test/nixpkgs-check-by-name/README.md#ratchet-checks), which wouldn't break master.
-
-I fully admit that the errors for `pkgs/by-name` should be better to avoid such situations. I'll improve the error reporting for the `pkgs/by-name` check next week to improve this, see https://github.com/NixOS/nixpkgs-check-by-name/issues/6 for updates. It's really not great that this has delayed a security fix.
-
-Ping @risicle @happysalada @adisbladis @mweinelt 
-
-## Things done
-
-- [x] Checked that the package instantiates.
-
+This reapplies the original commits and makes sure that the
+`pkgs/by-name` check works by moving it out of `pkgs/by-name`.
 ---
+ pkgs/by-name/op/openobserve/Cargo.lock        | 8238 ----------------
+ pkgs/by-name/op/openobserve/build.rs.patch    |   29 -
+ pkgs/by-name/op/openobserve/package.nix       |  139 -
+ .../servers/monitoring/openobserve/Cargo.lock | 8491 +++++++++++++++++
+ .../monitoring/openobserve/build.rs.patch     |   29 +
+ .../monitoring/openobserve/default.nix        |  147 +
+ pkgs/top-level/all-packages.nix               |    4 +
+ 7 files changed, 8671 insertions(+), 8406 deletions(-)
+ delete mode 100644 pkgs/by-name/op/openobserve/Cargo.lock
+ delete mode 100644 pkgs/by-name/op/openobserve/build.rs.patch
+ delete mode 100644 pkgs/by-name/op/openobserve/package.nix
+ create mode 100644 pkgs/servers/monitoring/openobserve/Cargo.lock
+ create mode 100644 pkgs/servers/monitoring/openobserve/build.rs.patch
+ create mode 100644 pkgs/servers/monitoring/openobserve/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 426250 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/by-name/op/openobserve/Cargo.lock b/pkgs/by-name/op/openobserve/Cargo.lock
+diff --git a/pkgs/by-name/op/openobserve/build.rs.patch b/pkgs/by-name/op/openobserve/build.rs.patch
+diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
+diff --git a/pkgs/servers/monitoring/openobserve/Cargo.lock b/pkgs/servers/monitoring/openobserve/Cargo.lock
+diff --git a/pkgs/servers/monitoring/openobserve/build.rs.patch b/pkgs/servers/monitoring/openobserve/build.rs.patch
+diff --git a/pkgs/servers/monitoring/openobserve/default.nix b/pkgs/servers/monitoring/openobserve/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289751
-base-commit: 1d21cbff6b9e7816b5daf8840129b075bef617a3
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f90974b6576fc9690bca29456f358ed8d0509d70.patch

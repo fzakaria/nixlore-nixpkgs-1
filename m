@@ -1,15 +1,19 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runners: allow removing nix from PATH
-Date: Sun, 18 Feb 2024 19:37:37 +0000
-Message-ID: <289607.c1951424925@nixpkgs.nixlore.dev>
-In-Reply-To: <289607@nixpkgs.nixlore.dev>
-References: <289607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hypridle: init at 0.1.0, hyprlang: 0.3.2 -> 0.4.0
+Date: Sun, 18 Feb 2024 19:39:31 +0000
+Message-ID: <289630.r1887313345@nixpkgs.nixlore.dev>
+In-Reply-To: <289630@nixpkgs.nixlore.dev>
+References: <289630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289607#issuecomment-1951424925
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#pullrequestreview-1887313345
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In any case, I feel it's a bit presumptuous to assume that users want Nix on the runner. But you make a good point. Even so I can add a commit to simply remove access to the daemon socket if this boolean is false.
+Approved.
+
+LGTM.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

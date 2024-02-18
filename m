@@ -1,27 +1,15 @@
-From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
-Date: Sun, 18 Feb 2024 18:05:31 +0000
-Message-ID: <289595.rc1493817644@nixpkgs.nixlore.dev>
-In-Reply-To: <289595.rc1493617650@nixpkgs.nixlore.dev>
-References: <289595@nixpkgs.nixlore.dev> <289595.rc1493617650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] cargo-llvm-cov: 0.6.2 -> 0.6.5
+Date: Sun, 18 Feb 2024 18:05:32 +0000
+Message-ID: <289688.merged.1708279532@nixpkgs.nixlore.dev>
+In-Reply-To: <289688@nixpkgs.nixlore.dev>
+References: <289688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#discussion_r1493817644
-X-GitHub-Login: adomixaszvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289688
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
-> @@ -5,32 +5,26 @@
-> [...]
->      repo = "eww";
-> -    rev = "a9a35c1804d72ef92e04ee71555bd9e5a08fa17e";
-> -    hash = "sha256-GEysmNDm+olt1WXHzRwb4ZLifkXmeP5+APAN3b81/Og=";
-> +    rev = "387d344690903949121040f8a892f946e323c472";
-> +    hash = "sha256-06d8pm1cyg0zpa1kcnzzja2ia3c4glyr6ngkw1hs6l1pivj64kza";
->    };
->  
->    cargoHash = "sha256-4yeu5AgleZMOLKNynGMd0XuyZxyyZ+RmzNtuJiNPN8g=";
-
-use `lib.fakeHash` as it is written in nixpkgs manual about Rust packaging
+Merged into release-23.11 as d5f9c4acfdcde359f8f41aa58cba6fbee051678a.

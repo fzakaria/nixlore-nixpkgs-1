@@ -1,87 +1,20 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pasco: init at 20040505_1
-Date: Sun, 18 Feb 2024 20:34:33 +0000
-Message-ID: <289837.patch.bb0b6a1099d9@nixpkgs.nixlore.dev>
-In-Reply-To: <289837@nixpkgs.nixlore.dev>
-References: <289837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] myrescue: init at 0.9.8
+Date: Sun, 18 Feb 2024 20:34:59 +0000
+Message-ID: <289838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289837/commits/bb0b6a1099d9a3a639a1a5affb9ea6029b8f98a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289838
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd3a9fc59a72a0ab177d671418ab2f60a3ed7b0b)
----
- pkgs/by-name/pa/pasco/include-string.h.patch | 10 +++++
- pkgs/by-name/pa/pasco/package.nix            | 43 ++++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/pa/pasco/include-string.h.patch
- create mode 100644 pkgs/by-name/pa/pasco/package.nix
+Bot-based backport to `release-23.11`, triggered by a label in #289546.
 
-diff --git a/pkgs/by-name/pa/pasco/include-string.h.patch b/pkgs/by-name/pa/pasco/include-string.h.patch
-new file mode 100644
-index 000000000000..b156a0537071
---- /dev/null
-+++ b/pkgs/by-name/pa/pasco/include-string.h.patch
-@@ -0,0 +1,10 @@
-+--- a/src/pasco.c	2024-02-18 12:43:27.385857649 +0100
-++++ b/src/pasco.c	2024-02-18 12:44:00.286087384 +0100
-+@@ -36,6 +36,7 @@
-+ #include <stdio.h>
-+ #include <time.h>
-+ #include <math.h>
-++#include <string.h>
-+ 
-+ //
-+ /* This is the default block size for an activity record */
-diff --git a/pkgs/by-name/pa/pasco/package.nix b/pkgs/by-name/pa/pasco/package.nix
-new file mode 100644
-index 000000000000..da9343db3930
---- /dev/null
-+++ b/pkgs/by-name/pa/pasco/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pasco";
-+  version = "20040505_1";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/fast/Pasco/Pasco%20v${finalAttrs.version}/pasco_${finalAttrs.version}.tar.gz";
-+    hash = "sha256-o7jue+lgVxQQvFZOzJMGd1WihlD7Nb+1WaSutq9vaGg=";
-+  };
-+
-+  patches = [
-+    ./include-string.h.patch
-+  ];
-+
-+  makeFlags = [
-+    "-C src"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/Makefile \
-+      --replace gcc cc
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp bin/pasco $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Examine the contents of Internet Explorer's cache files for forensic purposes";
-+    mainProgram = "pasco";
-+    homepage = "https://sourceforge.net/projects/fast/files/Pasco/";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = with licenses; [ bsd3 ];
-+  };
-+})
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289838
+base-commit: d5f9c4acfdcde359f8f41aa58cba6fbee051678a

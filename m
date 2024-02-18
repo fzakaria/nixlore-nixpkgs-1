@@ -1,19 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ff2mpv-rust: 1.1.1 -> 1.1.3 + support for Chromium based browsers
-Date: Sun, 18 Feb 2024 17:22:03 +0000
-Message-ID: <288973.r1887288941@nixpkgs.nixlore.dev>
-In-Reply-To: <288973@nixpkgs.nixlore.dev>
-References: <288973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara: 4.4.0 -> 4.5.0
+Date: Sun, 18 Feb 2024 17:23:16 +0000
+Message-ID: <288679.c1951391610@nixpkgs.nixlore.dev>
+In-Reply-To: <288679@nixpkgs.nixlore.dev>
+References: <288679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288973#pullrequestreview-1887288941
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288679#issuecomment-1951391610
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The number of commits is a little bit too much but I think it's ok.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Rebased to pull in `musl` patch PR and drop it as it's already included into `4.5.0`.

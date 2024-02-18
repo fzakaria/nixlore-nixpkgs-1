@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "openobserve: 0.7.2 -> 0.8.1"
-Date: Sun, 18 Feb 2024 03:59:48 +0000
-Message-ID: <289655.merged.1708228788@nixpkgs.nixlore.dev>
-In-Reply-To: <289655@nixpkgs.nixlore.dev>
-References: <289655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 4.6.0 -> 4.6.1
+Date: Sun, 18 Feb 2024 04:14:45 +0000
+Message-ID: <289597.merged.1708229685@nixpkgs.nixlore.dev>
+In-Reply-To: <289597@nixpkgs.nixlore.dev>
+References: <289597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289655
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289597
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91a794c03952f9d51aa9352510287903168a2190.
+Merged into master as 85b63fd6e970583d5678ded7648306da189771ce.

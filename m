@@ -1,27 +1,27 @@
-From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Sun, 18 Feb 2024 13:01:13 +0000
-Message-ID: <288992.rc1493761306@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Sun, 18 Feb 2024 13:45:20 +0000
+Message-ID: <288841.rc1493770086@nixpkgs.nixlore.dev>
+In-Reply-To: <288841.rc1493694336@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev> <288841.rc1493694336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1493761306
-X-GitHub-Login: RudiOnTheAir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#discussion_r1493770086
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,162 @@
+> diff --git a/pkgs/applications/misc/inochi2d/generic.nix b/pkgs/applications/misc/inochi2d/generic.nix
+> @@ -0,0 +1,114 @@
 > [...]
-> +    runHook preInstall
-> +    install -Dm755 alsa $out/bin/stereo_tool_gui
-> +    wrapProgram $out/bin/stereo_tool_gui --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 jack $out/bin/stereo_tool_gui_jack
-> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
-> +    mkdir -p $out/share/icons/hicolor/48x48/apps
-> +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
+> +let
+> +  cimgui-src = fetchFromGitHub {
+> +    owner = "Inochi2D";
+> +    repo = "cimgui";
+> +    rev = "49bb5ce65f7d5eeab7861d8ffd5aa2a58ca8f08c";
+> +    hash = "sha256-XcnZbIjwq7vmYBnMAs+cEpJL8HB8wrL098FXGxC+diA=";
+> +    fetchSubmodules = true;
+> +  };
 
-Honesly, i'm not sure if it is ok now?
+Could you add that info as a comment? For future maintainers, that's extremely valuable info to have.

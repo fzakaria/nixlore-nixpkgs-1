@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmengine: disable failing tests
-Date: Fri, 16 Feb 2024 15:08:13 +0000
-Message-ID: <283162.c1948557304@nixpkgs.nixlore.dev>
-In-Reply-To: <283162@nixpkgs.nixlore.dev>
-References: <283162@nixpkgs.nixlore.dev>
+Subject: Re: python3packages.openai-triton-no-cuda not importable
+Date: Sun, 18 Feb 2024 02:38:58 +0000
+Message-ID: <283235.c1950825016@nixpkgs.nixlore.dev>
+In-Reply-To: <283235@nixpkgs.nixlore.dev>
+References: <283235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283162#issuecomment-1948557304
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283235#issuecomment-1950825016
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.mmengine
+Closed by https://github.com/NixOS/nixpkgs/pull/286763

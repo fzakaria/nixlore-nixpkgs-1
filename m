@@ -1,40 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 18 Feb 2024 15:45:44 +0000
-Message-ID: <289768.patch.bf4b05336470@nixpkgs.nixlore.dev>
-In-Reply-To: <289768@nixpkgs.nixlore.dev>
-References: <289768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add services.atuin.package option
+Date: Sun, 18 Feb 2024 15:46:23 +0000
+Message-ID: <289754.rc1493792703@nixpkgs.nixlore.dev>
+In-Reply-To: <289754.rc1493782373@nixpkgs.nixlore.dev>
+References: <289754@nixpkgs.nixlore.dev> <289754.rc1493782373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289768/commits/bf4b05336470bc9d89e3772f43194d65de3fbc0e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289754#discussion_r1493792703
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -8,6 +8,12 @@ in
+>      services.atuin = {
+>        enable = lib.mkEnableOption (mdDoc "Atuin server for shell history sync");
+>  
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = [ "atuin" ];
+> +        description = mdDoc "Atuin package to use.";
+> +      };
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 6b4ebaadb1e8..1cc9305504f5 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4911,7 +4911,8 @@
-       tank-utility
-     ];
-     "tankerkoenig" = ps: with ps; [
--    ]; # missing inputs: aiotankerkoenig
-+      aiotankerkoenig
-+    ];
-     "tapsaff" = ps: with ps; [
-     ]; # missing inputs: tapsaff
-     "tasmota" = ps: with ps; [
-@@ -6487,6 +6488,7 @@
-     "tag"
-     "tailscale"
-     "tailwind"
-+    "tankerkoenig"
-     "tasmota"
-     "tautulli"
-     "tcp"
+Apologies! I was overcomplicating things. Didn't realize the `mkPackageOption` basically does everything for you.

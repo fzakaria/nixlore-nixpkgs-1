@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spooftooph: init at 0.5.2
-Date: Sun, 18 Feb 2024 14:31:55 +0000
-Message-ID: <287874.c1951343653@nixpkgs.nixlore.dev>
-In-Reply-To: <287874@nixpkgs.nixlore.dev>
-References: <287874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jishaku: init at 2.5.2
+Date: Sun, 18 Feb 2024 14:46:19 +0000
+Message-ID: <287864.c1951347413@nixpkgs.nixlore.dev>
+In-Reply-To: <287864@nixpkgs.nixlore.dev>
+References: <287864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287874#issuecomment-1951343653
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287864#issuecomment-1951347413
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #289758
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3466

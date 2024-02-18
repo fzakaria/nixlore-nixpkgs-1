@@ -1,49 +1,54 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-signal: unstable-2024-01-31 -> 0.5.0
-Date: Sun, 18 Feb 2024 19:01:27 +0000
-Message-ID: <289810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-signal: unstable-2024-01-31 -> 0.5.0
+Date: Sun, 18 Feb 2024 19:01:28 +0000
+Message-ID: <289810.patch.9b5b265dac50@nixpkgs.nixlore.dev>
+In-Reply-To: <289810@nixpkgs.nixlore.dev>
+References: <289810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289810/commits/9b5b265dac50fb9fc2ac279bdb83daa2692ebc3c
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/mautrix/signal/releases/tag/v0.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mautrix-signal/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289810
-base-commit: 9511a7b219df1f8d8f5c2a58c4870fde169fe397
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+index ce07debc24a8..f45b687acaed 100644
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ b/pkgs/servers/mautrix-signal/default.nix
+@@ -1,18 +1,14 @@
+ { lib, buildGoModule, fetchFromGitHub, olm, libsignal-ffi }:
+ 
+-buildGoModule {
++buildGoModule rec {
+   pname = "mautrix-signal";
+-  # mautrix-signal's latest released version v0.4.3 still uses the Python codebase
+-  # which is broken for new devices, see https://github.com/mautrix/signal/issues/388.
+-  # The new Go version fixes this by using the official libsignal as a library and
+-  # can be upgraded to directly from the Python version.
+-  version = "unstable-2024-01-31";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "signal";
+-    rev = "103666990f30a692c63dd84a499b0dd390cef8a4";
+-    hash = "sha256-UttLMI+jX5PNG02vs7Dty8pxdko2aM0sVB/90eWwmYw=";
++    rev = "v${version}";
++    hash = "sha256-qlWp9SnS8dWZNAua9HOyOrQwBXQFaaWB3eP9aCGlDFc=";
+   };
+ 
+   buildInputs = [
+@@ -22,7 +18,7 @@ buildGoModule {
+     libsignal-ffi
+   ];
+ 
+-  vendorHash = "sha256-LKs/9yCJ7alKQh1VYQsPEg7y+ugZwUnnJh2l4IEjbaQ=";
++  vendorHash = "sha256-sa6M9rMrI7fa8T4su3yfJID4AYB6YnlfrVBM6cPQLvY=";
+ 
+   doCheck = false;
+ 

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.md-toc: 8.2.2 -> 8.2.3, python311Packages.fpyutils: 3.0.1 -> 4.0.1
-Date: Sun, 18 Feb 2024 22:05:10 +0000
-Message-ID: <289702.merged.1708293910@nixpkgs.nixlore.dev>
-In-Reply-To: <289702@nixpkgs.nixlore.dev>
-References: <289702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [23.11] nomad_1_5: 1.5.12 -> 1.5.15, nomad_1_6: 1.6.5 -> 1.6.8
+Date: Sun, 18 Feb 2024 22:08:38 +0000
+Message-ID: <289804.merged.1708294118@nixpkgs.nixlore.dev>
+In-Reply-To: <289804@nixpkgs.nixlore.dev>
+References: <289804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289702
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289804
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f11236e2521e1e9fc107e974102f7a9c5b693372.
+Merged into release-23.11 as e0da498ad77ac8909a980f07eff060862417ccf7.

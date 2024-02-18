@@ -1,235 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.netaddr: 0.9.0 -> 1.2.1
-Date: Sun, 18 Feb 2024 16:54:33 +0000
-Message-ID: <289774.c1951384089@nixpkgs.nixlore.dev>
-In-Reply-To: <289774@nixpkgs.nixlore.dev>
-References: <289774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ext3grep: add darwin support
+Date: Sun, 18 Feb 2024 16:56:07 +0000
+Message-ID: <289781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289774#issuecomment-1951384089
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289781
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  97 packages failed to build:
+## Things done
 
-- das
-- das.dist
-- glanceclient (python311Packages.python-glanceclient)
-- glanceclient.dist (python311Packages.python-glanceclient.dist)
-- heatclient (python311Packages.python-heatclient)
-- heatclient.dist (python311Packages.python-heatclient.dist)
-- ironicclient (python311Packages.python-ironicclient)
-- ironicclient.dist (python311Packages.python-ironicclient.dist)
-- manilaclient (python311Packages.python-manilaclient)
-- manilaclient.dist (python311Packages.python-manilaclient.dist)
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- octoprint
-- octoprint.dist
-- openstackclient (python311Packages.python-openstackclient)
-- openstackclient.dist (python311Packages.python-openstackclient.dist)
-- python311Packages.keystoneauth1
-- python311Packages.keystoneauth1.dist
-- python311Packages.openstacksdk
-- python311Packages.openstacksdk.dist
-- python311Packages.osc-lib
-- python311Packages.osc-lib.dist
-- python311Packages.oslo-concurrency
-- python311Packages.oslo-concurrency.dist
-- python311Packages.oslo-db
-- python311Packages.oslo-db.dist
-- python311Packages.oslo-log
-- python311Packages.oslo-log.dist
-- python311Packages.oslo-serialization
-- python311Packages.oslo-serialization.dist
-- python311Packages.oslo-utils
-- python311Packages.oslo-utils.dist
-- python311Packages.pyrad
-- python311Packages.pyrad.dist
-- python311Packages.python-cinderclient
-- python311Packages.python-cinderclient.dist
-- python311Packages.python-keystoneclient
-- python311Packages.python-keystoneclient.dist
-- python311Packages.python-novaclient
-- python311Packages.python-novaclient.dist
-- swiftclient (python311Packages.python-swiftclient)
-- swiftclient.dist (python311Packages.python-swiftclient.dist)
-- python311Packages.subunit2sql
-- python311Packages.subunit2sql.dist
-- python311Packages.tempest
-- python311Packages.tempest.dist
-- python312Packages.keystoneauth1
-- python312Packages.keystoneauth1.dist
-- python312Packages.lsassy
-- python312Packages.lsassy.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.oslo-config
-- python312Packages.oslo-config.dist
-- python312Packages.oslo-db
-- python312Packages.oslo-db.dist
-- python312Packages.oslo-log
-- python312Packages.oslo-log.dist
-- python312Packages.oslo-serialization
-- python312Packages.oslo-serialization.dist
-- python312Packages.oslo-utils
-- python312Packages.oslo-utils.dist
-- python312Packages.pyeapi
-- python312Packages.pyeapi.dist
-- python312Packages.pyrad
-- python312Packages.pyrad.dist
-- python312Packages.python-cinderclient
-- python312Packages.python-cinderclient.dist
-- python312Packages.python-glanceclient
-- python312Packages.python-glanceclient.dist
-- python312Packages.python-heatclient
-- python312Packages.python-heatclient.dist
-- python312Packages.python-ironicclient
-- python312Packages.python-ironicclient.dist
-- python312Packages.python-keystoneclient
-- python312Packages.python-keystoneclient.dist
-- python312Packages.python-manilaclient
-- python312Packages.python-manilaclient.dist
-- python312Packages.python-novaclient
-- python312Packages.python-novaclient.dist
-- python312Packages.python-openstackclient
-- python312Packages.python-openstackclient.dist
-- python312Packages.python-swiftclient
-- python312Packages.python-swiftclient.dist
-- python312Packages.wfuzz
-- python312Packages.wfuzz.dist
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  117 packages built:
+---
 
-- ansible (python311Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible.dist (python311Packages.ansible-core.dist)
-- ansible_2_14
-- ansible_2_14.dist
-- ansible_2_15
-- ansible_2_15.dist
-- bcc
-- bcc.man
-- bpftrace
-- bpftrace.man
-- cinnamon.warpinator
-- crackmapexec
-- crackmapexec.dist
-- dnsrecon
-- dnsrecon.dist
-- ebpf-usb
-- evillimiter
-- evillimiter.dist
-- freeipa
-- kargo
-- kargo.dist
-- kube-hunter
-- kube-hunter.dist
-- libvmi
-- linuxKernel.packages.linux_4_19.oci-seccomp-bpf-hook
-- linuxKernel.packages.linux_4_19.oci-seccomp-bpf-hook.man
-- linuxKernel.packages.linux_5_4.system76-scheduler (linuxKernel.packages.linux_4_19.system76-scheduler ,linuxKernel.packages.linux_5_4_hardened.system76-scheduler ,linuxKernel.packages.linux_6_1.system76-scheduler ,linuxKernel.packages.linux_6_1_hardened.system76-scheduler ,linuxKernel.packages.linux_6_5.system76-scheduler ,linuxKernel.packages.linux_6_5_hardened.system76-scheduler ,linuxKernel.packages.linux_6_6.system76-scheduler ,linuxKernel.packages.linux_6_6_hardened.system76-scheduler ,linuxKernel.packages.linux_6_7.system76-scheduler ,linuxKernel.packages.linux_6_7_hardened.system76-scheduler ,linuxKernel.packages.linux_hardened.system76-scheduler ,linuxKernel.packages.linux_latest_libre.system76-scheduler ,linuxKernel.packages.linux_libre.system76-scheduler ,linuxKernel.packages.linux_lqx.system76-scheduler ,linuxKernel.packages.linux_xanmod.system76-scheduler ,linuxKernel.packages.linux_xanmod_latest.system76-scheduler ,linuxKernel.packages.linux_xanmod_stable.system76-scheduler ,linuxKernel.packages.linux_zen.system76-scheduler)
-- molecule (python311Packages.molecule)
-- molecule.dist (python311Packages.molecule.dist)
-- napalm
-- napalm.dist
-- netbox (netbox_3_7)
-- netbox_3_6
-- netexec
-- netexec.dist
-- openvswitch
-- openvswitch-lts
-- openvswitch-lts.man
-- openvswitch.man
-- peering-manager
-- picosnitch
-- picosnitch.dist
-- pipework
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-compat.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.ansible-vault-rw
-- python311Packages.ansible-vault-rw.dist
-- python311Packages.ansible.dist
-- python311Packages.django-postgresql-netfields
-- python311Packages.django-postgresql-netfields.dist
-- python311Packages.fiblary3-fork
-- python311Packages.fiblary3-fork.dist
-- python311Packages.ipfshttpclient
-- python311Packages.ipfshttpclient.dist
-- python311Packages.junos-eznc
-- python311Packages.junos-eznc.dist
-- python311Packages.lsassy
-- python311Packages.lsassy.dist
-- python311Packages.napalm
-- python311Packages.napalm-hp-procurve
-- python311Packages.napalm-hp-procurve.dist
-- python311Packages.napalm.dist
-- python311Packages.netaddr
-- python311Packages.netaddr.dist
-- python311Packages.niko-home-control
-- python311Packages.niko-home-control.dist
-- python311Packages.oslo-config
-- python311Packages.oslo-config.dist
-- python311Packages.py-multiaddr
-- python311Packages.py-multiaddr.dist
-- python311Packages.pyeapi
-- python311Packages.pyeapi.dist
-- python311Packages.pytest-ansible
-- python311Packages.pytest-ansible.dist
-- python311Packages.pytest-testinfra
-- python311Packages.pytest-testinfra.dist
-- wfuzz (python311Packages.wfuzz)
-- wfuzz.dist (python311Packages.wfuzz.dist)
-- python312Packages.fiblary3-fork
-- python312Packages.fiblary3-fork.dist
-- python312Packages.ipfshttpclient
-- python312Packages.ipfshttpclient.dist
-- python312Packages.junos-eznc
-- python312Packages.junos-eznc.dist
-- python312Packages.netaddr
-- python312Packages.netaddr.dist
-- python312Packages.niko-home-control
-- python312Packages.niko-home-control.dist
-- python312Packages.py-multiaddr
-- python312Packages.py-multiaddr.dist
-- qemu_xen (qemu_xen_4_15)
-- qemu_xen-light (qemu_xen_4_15-light)
-- qemu_xen-light.debug (qemu_xen_4_15-light.debug)
-- qemu_xen-light.ga (qemu_xen_4_15-light.ga)
-- qemu_xen.debug (qemu_xen_4_15.debug)
-- qemu_xen.ga (qemu_xen_4_15.ga)
-- qubes-core-vchan-xen
-- sockdump
-- terraform-compliance
-- terraform-compliance.dist
-- theharvester
-- theharvester.dist
-- whatip
-- wordlists
-- xen
-- xen-guest-agent
-- xen-light
-- xen-slim
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289781
+base-commit: 55725130384a70d0803d76a5e595b620762e50b6

@@ -1,37 +1,20 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] recoverdm: init at 0.20
-Date: Sun, 18 Feb 2024 20:16:22 +0000
-Message-ID: <289757.rc1493837037@nixpkgs.nixlore.dev>
-In-Reply-To: <289757.rc1493799485@nixpkgs.nixlore.dev>
-References: <289757@nixpkgs.nixlore.dev> <289757.rc1493799485@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 20:20:22 +0000
+Message-ID: <289757.c1951434860@nixpkgs.nixlore.dev>
+In-Reply-To: <289757@nixpkgs.nixlore.dev>
+References: <289757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#discussion_r1493837037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#issuecomment-1951434860
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recoverdm/package.nix b/pkgs/by-name/re/recoverdm/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  postInstall = ''
-> +    installManPage docs/recoverdm.1
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Recover damaged CD DVD and disks with bad sectors";
-> +    mainProgram = "recoverdm";
-> +    homepage = "https://github.com/D3vil0p3r/recoverdm";
+> @a-n-n-a-l-e-e according to [darwin ofborg logs](https://logs.ofborg.org/?key=nixos/nixpkgs.289757&attempt_id=6d7f3ed0-d7a4-4289-a918-3dbff9bec787), is it needed to patch some source files?
 
-can use https://salsa.debian.org/pkg-security-team/recoverdm ?
-```nix
-  version = "20-8";
-  src = fetchFromGitLab {
-    domain = "salsa.debian.org";
-    owner = "pkg-security-team";
-    repo = "recoverdm";
-    rev = "debian/${finalAttrs.version}";
-    hash = "sha256-1iW3Ug85ZLGpvG29N5zJt8oooSQGnLsr+8XIcp4aSSM=";
-  };
-```
+sure. first one patches your github repo. 2nd one will patch the gitlab debian repo.
+
+[github 0001-darwin-build-fixes.patch.gz](https://github.com/NixOS/nixpkgs/files/14324303/0001-darwin-build-fixes.patch.gz)
+[debian 0001-darwin-build-fixes.patch.gz](https://github.com/NixOS/nixpkgs/files/14324307/0001-darwin-build-fixes.patch.gz)

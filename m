@@ -1,15 +1,17 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel-rust: init at 9.2.2
-Date: Sun, 18 Feb 2024 10:05:46 +0000
-Message-ID: <289652.c1951066390@nixpkgs.nixlore.dev>
-In-Reply-To: <289652@nixpkgs.nixlore.dev>
-References: <289652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.laces: init at 0.1.1
+Date: Sun, 18 Feb 2024 10:07:45 +0000
+Message-ID: <289713.c1951069531@nixpkgs.nixlore.dev>
+In-Reply-To: <289713@nixpkgs.nixlore.dev>
+References: <289713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289652#issuecomment-1951066390
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289713#issuecomment-1951069531
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, a quick look St the respective repositories tells me that neither had the original Haskell version in the first place
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3465

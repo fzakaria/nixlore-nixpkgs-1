@@ -1,48 +1,230 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yazi: use wrapper to avoid rebuild
-Date: Sun, 18 Feb 2024 15:29:10 +0000
-Message-ID: <289765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi: use wrapper to avoid rebuild
+Date: Sun, 18 Feb 2024 15:29:11 +0000
+Message-ID: <289765.patch.a446fd03009b@nixpkgs.nixlore.dev>
+In-Reply-To: <289765@nixpkgs.nixlore.dev>
+References: <289765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289765/commits/a446fd03009bff2c14dc61ed3137cc9ae09659e0
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I don't need all of those tools but I don't want to rebuild the whole program.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../file-managers/yazi/default.nix            | 81 -------------------
+ pkgs/by-name/ya/yazi-unwrapped/package.nix    | 46 +++++++++++
+ pkgs/by-name/ya/yazi/package.nix              | 48 +++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 95 insertions(+), 82 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/yazi/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/ya/yazi/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289765
-base-commit: caeb8cf67540abae5d3529fbd332670583ed4cd1
+diff --git a/pkgs/applications/file-managers/yazi/default.nix b/pkgs/applications/file-managers/yazi/default.nix
+deleted file mode 100644
+index c59827f3191f..000000000000
+--- a/pkgs/applications/file-managers/yazi/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{ rustPlatform
+-, fetchFromGitHub
+-, lib
+-
+-, makeWrapper
+-, installShellFiles
+-, stdenv
+-, Foundation
+-
+-, withFile ? true
+-, file
+-, withJq ? true
+-, jq
+-, withPoppler ? true
+-, poppler_utils
+-, withUnar ? true
+-, unar
+-, withFfmpegthumbnailer ? true
+-, ffmpegthumbnailer
+-, withFd ? true
+-, fd
+-, withRipgrep ? true
+-, ripgrep
+-, withFzf ? true
+-, fzf
+-, withZoxide ? true
+-, zoxide
+-
+-, nix-update-script
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "yazi";
+-  version = "0.2.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "sxyazi";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-2AiaJs6xY8hsB1DBxpPwdZtc8IZvsoCGWBOFVMf4dvk=";
+-  };
+-
+-  cargoHash = "sha256-fRUmXv27sHYz8z0cc795JCPLHDQGgTV4wAWAtQ/pbg4=";
+-
+-  env.YAZI_GEN_COMPLETIONS = true;
+-
+-  nativeBuildInputs = [ makeWrapper installShellFiles ];
+-  buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
+-
+-  postInstall = with lib;
+-    let
+-      runtimePaths = [ ]
+-        ++ optional withFile file
+-        ++ optional withJq jq
+-        ++ optional withPoppler poppler_utils
+-        ++ optional withUnar unar
+-        ++ optional withFfmpegthumbnailer ffmpegthumbnailer
+-        ++ optional withFd fd
+-        ++ optional withRipgrep ripgrep
+-        ++ optional withFzf fzf
+-        ++ optional withZoxide zoxide;
+-    in
+-    ''
+-      wrapProgram $out/bin/yazi \
+-         --prefix PATH : "${makeBinPath runtimePaths}"
+-      installShellCompletion --cmd yazi \
+-        --bash ./yazi-config/completions/yazi.bash \
+-        --fish ./yazi-config/completions/yazi.fish \
+-        --zsh  ./yazi-config/completions/_yazi
+-    '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Blazing fast terminal file manager written in Rust, based on async I/O";
+-    homepage = "https://github.com/sxyazi/yazi";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ xyenon matthiasbeyer ];
+-    mainProgram = "yazi";
+-  };
+-}
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+new file mode 100644
+index 000000000000..4c2d1065fad6
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -0,0 +1,46 @@
++{ rustPlatform
++, fetchFromGitHub
++, lib
++
++, installShellFiles
++, stdenv
++, Foundation
++
++, nix-update-script
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "yazi";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "sxyazi";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-2AiaJs6xY8hsB1DBxpPwdZtc8IZvsoCGWBOFVMf4dvk=";
++  };
++
++  cargoHash = "sha256-fRUmXv27sHYz8z0cc795JCPLHDQGgTV4wAWAtQ/pbg4=";
++
++  env.YAZI_GEN_COMPLETIONS = true;
++
++  nativeBuildInputs = [ installShellFiles ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
++
++  postInstall = ''
++    installShellCompletion --cmd yazi \
++      --bash ./yazi-config/completions/yazi.bash \
++      --fish ./yazi-config/completions/yazi.fish \
++      --zsh  ./yazi-config/completions/_yazi
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Blazing fast terminal file manager written in Rust, based on async I/O";
++    homepage = "https://github.com/sxyazi/yazi";
++    license = licenses.mit;
++    maintainers = with maintainers; [ xyenon matthiasbeyer ];
++    mainProgram = "yazi";
++  };
++}
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+new file mode 100644
+index 000000000000..134db023edd9
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, runCommand
++, makeWrapper
++, yazi-unwrapped
++
++, withFile ? true
++, file
++, withJq ? true
++, jq
++, withPoppler ? true
++, poppler_utils
++, withUnar ? true
++, unar
++, withFfmpegthumbnailer ? true
++, ffmpegthumbnailer
++, withFd ? true
++, fd
++, withRipgrep ? true
++, ripgrep
++, withFzf ? true
++, fzf
++, withZoxide ? true
++, zoxide
++}:
++
++let
++  runtimePaths = with lib; [ ]
++    ++ optional withFile file
++    ++ optional withJq jq
++    ++ optional withPoppler poppler_utils
++    ++ optional withUnar unar
++    ++ optional withFfmpegthumbnailer ffmpegthumbnailer
++    ++ optional withFd fd
++    ++ optional withRipgrep ripgrep
++    ++ optional withFzf fzf
++    ++ optional withZoxide zoxide;
++in
++runCommand yazi-unwrapped.name
++{
++  inherit (yazi-unwrapped) pname version meta;
++
++  nativeBuildInputs = [ makeWrapper ];
++} ''
++  mkdir -p $out/bin
++  ln -s ${yazi-unwrapped}/share $out/share
++  makeWrapper ${yazi-unwrapped}/bin/yazi $out/bin/yazi \
++    --prefix PATH : "${lib.makeBinPath runtimePaths}"
++''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec9b96b86674..7b71869ade06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41889,7 +41889,7 @@ with pkgs;
+ 
+   weggli = callPackage ../tools/security/weggli { };
+ 
+-  yazi = callPackage ../applications/file-managers/yazi { inherit (darwin.apple_sdk.frameworks) Foundation; };
++  yazi-unwrapped = callPackage ../by-name/ya/yazi-unwrapped/package.nix { inherit (darwin.apple_sdk.frameworks) Foundation; };
+ 
+   ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
+ 

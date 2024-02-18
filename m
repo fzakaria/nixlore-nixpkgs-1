@@ -1,32 +1,32 @@
 From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.napari-console: 0.0.7 -> 0.0.9
-Date: Sun, 18 Feb 2024 11:26:33 +0000
-Message-ID: <289733.patch.693a5c335c0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] napari: 0.4.18 -> 0.4.19
+Date: Sun, 18 Feb 2024 11:26:34 +0000
+Message-ID: <289733.patch.596f50decef0@nixpkgs.nixlore.dev>
 In-Reply-To: <289733@nixpkgs.nixlore.dev>
 References: <289733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289733/commits/693a5c335c0a7e846d1d500faeb3ab14976ca48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289733/commits/596f50decef079233faf6429295a6dfd2560327b
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/napari-console/default.nix         | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../development/python-modules/napari/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
-index 9072ada93f42..dc97b0ff59e7 100644
---- a/pkgs/development/python-modules/napari-console/default.nix
-+++ b/pkgs/development/python-modules/napari-console/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
+index 9997d58eb50b..065b77abbf25 100644
+--- a/pkgs/development/python-modules/napari/default.nix
++++ b/pkgs/development/python-modules/napari/default.nix
+@@ -38,25 +38,18 @@
  
- buildPythonPackage rec {
-   pname = "napari-console";
--  version = "0.0.7";
+ mkDerivationWith buildPythonPackage rec {
+   pname = "napari";
+-  version = "0.4.18";
 -  format = "pyproject";
-+  version = "0.0.9";
++  version = "0.4.19";
 +  pyproject = true;
  
    disabled = pythonOlder "3.8";
@@ -34,20 +34,19 @@ index 9072ada93f42..dc97b0ff59e7 100644
    src = fetchFromGitHub {
      owner = "napari";
 -    repo = pname;
-+    repo = "napari-console";
++    repo = "napari";
      rev = "refs/tags/v${version}";
--    hash = "sha256-vHLCVMgrcs54pGb48wQpc0h7QBIfE6r7hCSoDNI3QvA=";
-+    hash = "sha256-3gOfiPx06G5c4eaLQ5kP45hUr6yw91esznJFacpO66Q=";
+-    hash = "sha256-xF0DYK+226MZpB050IukNvTg2iHMQAIZW0serKRJd/0=";
++    hash = "sha256-vsLkhgz/mFifOdQkMwNdTn7758WQUA9tvgPV9yYIg+8=";
    };
  
-   nativeBuildInputs = [
-@@ -36,9 +36,6 @@ buildPythonPackage rec {
-     qtconsole
-   ];
- 
--  # Circular dependency: napari
--  doCheck = false;
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "scikit-image>=0.19.1" "scikit-image" \
+-      --replace "sphinx<5" "sphinx" \
+-      --replace "vispy>=0.11.0,<0.12" "vispy"
+-  '';
 -
-   pythonImportsCheck = [
-     "napari_console"
-   ];
+   nativeBuildInputs = [
+     setuptools-scm
+     wrapQtAppsHook

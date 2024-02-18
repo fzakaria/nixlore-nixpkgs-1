@@ -1,61 +1,50 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] intel-graphics-compiler: 1.0.15610.11 -> 1.0.15985.7
-Date: Sun, 18 Feb 2024 23:32:01 +0000
-Message-ID: <289866.patch.5ed5232e9624@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] intel-compute-runtime: 23.48.27912.11 -> 24.05.28454.6, add meta.changelog
+Date: Sun, 18 Feb 2024 23:32:02 +0000
+Message-ID: <289866.patch.8cdc94a92ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <289866@nixpkgs.nixlore.dev>
 References: <289866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289866/commits/5ed5232e96246e7a8659b984f4f5687f2cc13a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289866/commits/8cdc94a92ee3b999446c14e10185233930db16f6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/intel/intel-graphics-compiler/releases/tag/igc-1.0.15985.7
+Changelog: https://github.com/intel/compute-runtime/releases/tag/24.05.28454.6
 ---
- .../compilers/intel-graphics-compiler/default.nix     | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/intel-compute-runtime/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-index 54a8e82e27ee..599fe53a74a6 100644
---- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
-+++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-@@ -20,8 +20,8 @@ let
-   vc_intrinsics_src = fetchFromGitHub {
-     owner = "intel";
-     repo = "vc-intrinsics";
--    rev = "v0.14.0";
--    hash = "sha256-t7m2y+DiZf0xum1vneXvoCyH767SKMOq4YzMIuZngR8=";
-+    rev = "v0.16.0";
-+    hash = "sha256-d197m80vSICdv4VKnyqdy3flzbKLKmB8jroY2difA7o=";
-   };
- 
-   inherit (llvmPackages_14) lld llvm;
-@@ -31,13 +31,13 @@ in
+diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
+index a85eee05422c..073714bd57a0 100644
+--- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
++++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "intel-graphics-compiler";
--  version = "1.0.15610.11";
-+  version = "1.0.15985.7";
+   pname = "intel-compute-runtime";
+-  version = "23.48.27912.11";
++  version = "24.05.28454.6";
  
    src = fetchFromGitHub {
      owner = "intel";
-     repo = "intel-graphics-compiler";
-     rev = "igc-${version}";
--    hash = "sha256-Fu1g5M2lpcnLw6aSHI5gx47VOfx+rIdIhBlwe/Dv8bk=";
-+    hash = "sha256-NXShD6M5OeKi0+Jszvoos+wjHZ9lWh/LIUFLFq8dzFM=";
+     repo = "compute-runtime";
+     rev = version;
+-    hash = "sha256-9VKmD7FxvBrDVqT1TzKommjrTvalfR4diReaDRy+Lk0=";
++    hash = "sha256-gX6zvZcwZXcSj3ch/eIWqIefccKuab0voh2vHHJTTso=";
    };
  
-   nativeBuildInputs = [ bison cmake flex (python3.withPackages (ps : with ps; [ mako ])) ];
-@@ -79,8 +79,9 @@ stdenv.mkDerivation rec {
-   };
+   nativeBuildInputs = [ cmake pkg-config ];
+@@ -51,8 +51,9 @@ stdenv.mkDerivation rec {
+   '';
  
    meta = with lib; {
--    homepage = "https://github.com/intel/intel-graphics-compiler";
-     description = "LLVM-based compiler for OpenCL targeting Intel Gen graphics hardware";
-+    homepage = "https://github.com/intel/intel-graphics-compiler";
-+    changelog = "https://github.com/intel/intel-graphics-compiler/releases/tag/${src.rev}";
+-    homepage = "https://github.com/intel/compute-runtime";
+     description = "Intel Graphics Compute Runtime for OpenCL. Replaces Beignet for Gen8 (Broadwell) and beyond";
++    homepage = "https://github.com/intel/compute-runtime";
++    changelog = "https://github.com/intel/compute-runtime/releases/tag/${version}";
      license = licenses.mit;
-     platforms = platforms.linux;
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
      maintainers = with maintainers; [ SuperSandro2000 ];

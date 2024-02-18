@@ -1,84 +1,101 @@
 From: "Rodrigo Gryzinski" <contact@rogryza.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.django-sass-processor: init at 1.4
-Date: Sun, 18 Feb 2024 14:49:01 +0000
-Message-ID: <289760.patch.0d10ec32f2f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.mozilla-django-oidc: init at 4.0.1
+Date: Sun, 18 Feb 2024 14:49:02 +0000
+Message-ID: <289760.patch.a15a85f4a156@nixpkgs.nixlore.dev>
 In-Reply-To: <289760@nixpkgs.nixlore.dev>
 References: <289760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760/commits/0d10ec32f2f1dfd5c63c6ec002d06d0159b85ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760/commits/a15a85f4a1567a09e524562380c1ed8250dadf22
 X-GitHub-Login: RoGryza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-sass-processor/default.nix         | 45 +++++++++++++++++++
+ .../mozilla-django-oidc/default.nix           | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-sass-processor/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mozilla-django-oidc/default.nix
 
-diff --git a/pkgs/development/python-modules/django-sass-processor/default.nix b/pkgs/development/python-modules/django-sass-processor/default.nix
+diff --git a/pkgs/development/python-modules/mozilla-django-oidc/default.nix b/pkgs/development/python-modules/mozilla-django-oidc/default.nix
 new file mode 100644
-index 000000000000..6aa29dbfed31
+index 000000000000..37ba52c51a17
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-sass-processor/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/mozilla-django-oidc/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
-+, buildPythonPackage
-+, django
-+, django-compressor
 +, fetchFromGitHub
-+, jinja2
-+, libsass
-+, pytestCheckHook
-+, pytest-django
++, buildPythonPackage
++, setuptools
++
++  # propagated
++, cryptography
++, django
++, djangorestframework
++, josepy
++, requests
++
++  # testing
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-sass-processor";
-+  version = "1.4";
-+  format = "setuptools";
++  pname = "mozilla-django-oidc";
++  version = "4.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "jrief";
-+    repo = pname;
++    owner = "mozilla";
++    repo = "mozilla-django-oidc";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-kDhCJ/V2xwLqw3k0W1NLxUrxbvjuKGclWyAuFpGVyQU=";
++    hash = "sha256-72F1aLLIId+YClTrpOz3bL8LSq6ZhZjjtv8V/GJGkqs=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    django
-+    django-compressor
-+    libsass
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
++  propagatedBuildInputs = [
++    cryptography
++    django
++    djangorestframework
++    josepy
++    requests
++  ];
++
++  checkPhase = ''
++    export PYTHONPATH=.:$PYTHONPATH
++    ${django}/bin/django-admin test
++  '';
++
++  pythonImportsCheck = [
++    "mozilla_django_oidc"
++  ];
++
++  DJANGO_SETTINGS_MODULE = "tests.settings";
++
 +  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-django
-+    jinja2
-+    django-compressor
++    mock
 +  ];
 +
 +  meta = with lib; {
-+    description = "SASS processor to compile SCSS files into *.css, while rendering, or offline. ";
-+    homepage = "https://github.com/jrief/django-sass-processor/tree/master";
-+    license = licenses.mit;
++    description = "A django OpenID Connect library";
++    homepage = "https://mozilla-django-oidc.readthedocs.io/en/stable/index.html";
++    changelog = "https://github.com/mozilla/mozilla-django-oidc/releases/tag/${version}";
++    license = licenses.mpl20;
 +    maintainers = with maintainers; [ rogryza ];
 +  };
 +}
-+
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9ed3c40caa3e..26110388a298 100644
+index 26110388a298..ed10b0e6f2ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3317,6 +3317,8 @@ self: super: with self; {
+@@ -7598,6 +7598,8 @@ self: super: with self; {
  
-   django-reversion = callPackage ../development/python-modules/django-reversion { };
+   mouseinfo = callPackage ../development/python-modules/mouseinfo { };
  
-+  django-sass-processor = callPackage ../development/python-modules/django-sass-processor { };
++  mozilla-django-oidc = callPackage ../development/python-modules/mozilla-django-oidc { };
 +
-   django-sekizai = callPackage ../development/python-modules/django-sekizai { };
+   moviepy = callPackage ../development/python-modules/moviepy { };
  
-   django-sesame = callPackage ../development/python-modules/django-sesame { };
+   mox3 = callPackage ../development/python-modules/mox3 { };

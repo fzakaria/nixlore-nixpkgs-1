@@ -1,44 +1,23 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dc3dd: remove darwin support
-Date: Sun, 18 Feb 2024 16:39:10 +0000
-Message-ID: <289780.patch.81f4ba14c530@nixpkgs.nixlore.dev>
-In-Reply-To: <289780@nixpkgs.nixlore.dev>
-References: <289780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tplink-omada-client: 1.3.7 -> 1.3.8
+Date: Sun, 18 Feb 2024 16:54:27 +0000
+Message-ID: <289779.c1951384055@nixpkgs.nixlore.dev>
+In-Reply-To: <289779@nixpkgs.nixlore.dev>
+References: <289779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289780/commits/81f4ba14c530aab952780ccd399068d460c42ec3
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289779#issuecomment-1951384055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dc3dd/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 289779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
-index 2744168adfc7..511068fdc219 100644
---- a/pkgs/by-name/dc/dc3dd/package.nix
-+++ b/pkgs/by-name/dc/dc3dd/package.nix
-@@ -23,10 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   makeFlags = [
-     "PREFIX=$out"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-   ];
- 
--  configureFlags = lib.optionals (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) [ "--build=arm" ];
--
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
-@@ -34,8 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "dc3dd";
-     homepage = "https://sourceforge.net/projects/dc3dd/";
-     maintainers = with maintainers; [ d3vil0p3r ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     license = licenses.gpl3Plus; # Refer to https://sourceforge.net/p/dc3dd/code/HEAD/tree/COPYING
--    broken = stdenv.isDarwin;
-   };
- })
+  5 packages built:
+
+- home-assistant-component-tests.tplink_omada
+- python311Packages.tplink-omada-client
+- python311Packages.tplink-omada-client.dist
+- python312Packages.tplink-omada-client
+- python312Packages.tplink-omada-client.dist

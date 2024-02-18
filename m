@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotools: 0.16.1 -> 0.18.0
-Date: Sun, 18 Feb 2024 21:42:48 +0000
-Message-ID: <289800.merged.1708292568@nixpkgs.nixlore.dev>
-In-Reply-To: <289800@nixpkgs.nixlore.dev>
-References: <289800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: unstable-2024-02-14 -> unstable-2024-02-15
+Date: Sun, 18 Feb 2024 21:45:27 +0000
+Message-ID: <289796.r1887334698@nixpkgs.nixlore.dev>
+In-Reply-To: <289796@nixpkgs.nixlore.dev>
+References: <289796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289800
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289796#pullrequestreview-1887334698
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27cb067156c452944cd6bb19348068a58044e719.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,21 +1,28 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Sun, 18 Feb 2024 15:51:01 +0000
-Message-ID: <289593.r1887266973@nixpkgs.nixlore.dev>
-In-Reply-To: <289593@nixpkgs.nixlore.dev>
-References: <289593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] calibre: build it from git source instead of tarball
+Date: Sun, 18 Feb 2024 15:53:02 +0000
+Message-ID: <289684.rc1493793878@nixpkgs.nixlore.dev>
+In-Reply-To: <289684.patch.523401af7e65@nixpkgs.nixlore.dev>
+References: <289684@nixpkgs.nixlore.dev> <289684.patch.523401af7e65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#pullrequestreview-1887266973
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289684#discussion_r1493793878
+X-GitHub-Login: eli-schwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -51,6 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${finalAttrs.version}+ds-1/debian/patches/hardening/0007-Hardening-Qt-code.patch";
+>        hash = "sha256-a6yyG0RUsQJBBNxeJsTtQSBV2lxdzz1hnTob88O+SKg=";
+>      })
+> +    (fetchpatch {
+> +      name = "build-from-git-without-internet";
+> +      url = "https://github.com/kovidgoyal/calibre/commit/4b7c79f71821e9d13edff5d04249c5decf1093a0.patch";
 
-Thanks a lot for trying to make this work.
+IMO it's quite bad for auditability to list this patch file as inheriting from https://github.com/kovidgoyal/calibre instead of from your fork, since you're relying on github making any commit available from any fork here and as a result it looks superficially to someone who doesn't double check, that the commit was actually upstreamed (which it wasn't).
 
-However (and maybe I should have commented it better back then) the whole design of the `systemd-confinement` module was so that you get *only* those directories you **explicitly** bind-mount (especially in `chroot-only` mode) so that at the filesystem level the attack surface is as low as possible. This is one of the distinguishing factors between `systemd-confinement` and using all kinds of `Protect*` options.
-
-Just adding those paths to the test surely makes the test succeed, but in this case the implementation is at fault, not the test.
+```suggestion
+      url = "https://github.com/wrvsrx/calibre/commit/4b7c79f71821e9d13edff5d04249c5decf1093a0.patch";
+```

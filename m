@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiogram: 3.3.0 -> 3.2.0
-Date: Sun, 18 Feb 2024 17:14:17 +0000
-Message-ID: <289785.patch.121ba0716b21@nixpkgs.nixlore.dev>
-In-Reply-To: <289785@nixpkgs.nixlore.dev>
-References: <289785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
+Date: Sun, 18 Feb 2024 17:15:00 +0000
+Message-ID: <289598.c1951389577@nixpkgs.nixlore.dev>
+In-Reply-To: <289598@nixpkgs.nixlore.dev>
+References: <289598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289785/commits/121ba0716b21b6a04bbc786e84ff14c759bec6c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#issuecomment-1951389577
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> There's a lot of changes in this patch that are not a simple version update.
+> 
+> Especially the removal of one maintainer of the package.
+> 
+> I'd like to have the commit split up into several commits, if you don't mind.
 
-diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index e2da72982ca8..0dc72bc2006a 100644
---- a/pkgs/development/python-modules/aiogram/default.nix
-+++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.3.0";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "aiogram";
-     repo = "aiogram";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TD4pDmM899zBOxllM0iju2u6IhmXxLYWBpjfWhewVFc=";
-+    hash = "sha256-8SYrg+gfNSTR0CTPf4cYDa4bfA0LPBmZtPcATF22fqw=";
-   };
- 
-   nativeBuildInputs = [
+Have split into 3 commits. Hopefully that is better. Many thanks.

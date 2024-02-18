@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.60.0 -> 2024.4.0
-Date: Sun, 18 Feb 2024 23:33:23 +0000
-Message-ID: <283794.merged.1708299203@nixpkgs.nixlore.dev>
-In-Reply-To: <283794@nixpkgs.nixlore.dev>
-References: <283794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] binutils: 2.40 -> 2.41
+Date: Sun, 18 Feb 2024 23:40:32 +0000
+Message-ID: <283732.r1887362648@nixpkgs.nixlore.dev>
+In-Reply-To: <283732@nixpkgs.nixlore.dev>
+References: <283732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732#pullrequestreview-1887362648
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee1069d07d493473540dd467886c71c0adcbc60f.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

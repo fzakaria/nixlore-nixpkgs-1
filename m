@@ -1,30 +1,20 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.SemiCompRisks: fixed build
-Date: Sun, 18 Feb 2024 19:40:26 +0000
-Message-ID: <289825.patch.b9214ecf65ab@nixpkgs.nixlore.dev>
-In-Reply-To: <289825@nixpkgs.nixlore.dev>
-References: <289825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python310Packages.hg-git: 1.0.2 -> 1.0.3
+Date: Sun, 18 Feb 2024 19:41:15 +0000
+Message-ID: <289826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289825/commits/b9214ecf65ab9b89667a1a234715bd43d30d4acd
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289826
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.11`, triggered by a label in #271817.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2842dda19d5b..8dab5c75d86c 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -430,6 +430,7 @@ let
-     strawr = with pkgs; [ curl.dev ];
-     terra = with pkgs; [ gdal proj geos ];
-     apcf = with pkgs; [ geos ];
-+    SemiCompRisks = [ pkgs.gsl ];
-     showtext = with pkgs; [ zlib libpng icu freetype.dev ];
-     simplexreg = [ pkgs.gsl ];
-     spate = [ pkgs.fftw.dev ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289826
+base-commit: d5f9c4acfdcde359f8f41aa58cba6fbee051678a

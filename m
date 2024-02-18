@@ -1,51 +1,77 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.laces: init at 0.1.1
-Date: Sun, 18 Feb 2024 10:02:57 +0000
-Message-ID: <289713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.laces: init at 0.1.1
+Date: Sun, 18 Feb 2024 10:02:58 +0000
+Message-ID: <289713.patch.13c49b2f442d@nixpkgs.nixlore.dev>
+In-Reply-To: <289713@nixpkgs.nixlore.dev>
+References: <289713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289713/commits/13c49b2f442da8bef6ad762c25d0ad6f44abf97b
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/tbrlpld/laces
-
-Required by python3Packages.wagtail 6.0 (see https://github.com/NixOS/nixpkgs/pull/283333).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/laces/default.nix          | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/laces/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289713
-base-commit: 53312e408abe4198e6d672c966bee0c2201e7523
+diff --git a/pkgs/development/python-modules/laces/default.nix b/pkgs/development/python-modules/laces/default.nix
+new file mode 100644
+index 000000000000..d29396658150
+--- /dev/null
++++ b/pkgs/development/python-modules/laces/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, django
++, fetchFromGitHub
++, flit-core
++, python3
++}:
++
++buildPythonPackage rec {
++  pname = "laces";
++  version = "0.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tbrlpld";
++    repo = "laces";
++    rev = "v${version}";
++    hash = "sha256-N3UUJomlihdM+6w9jmn9t10Q2meIqEOjW/rf3ZLrD78=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    django
++  ];
++
++  pythonImportsCheck = [ "laces" ];
++
++  meta = with lib; {
++    description = "Django components that know how to render themselves";
++    homepage = "https://github.com/tbrlpld/laces";
++    changelog = "https://github.com/tbrlpld/laces/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ sephi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 065271af1130..c86f6df2ecb3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6238,6 +6238,8 @@ self: super: with self; {
+ 
+   labmath = callPackage ../development/python-modules/labmath { };
+ 
++  laces = callPackage ../development/python-modules/laces { };
++
+   lakeside = callPackage ../development/python-modules/lakeside { };
+ 
+   langchain = callPackage ../development/python-modules/langchain { };

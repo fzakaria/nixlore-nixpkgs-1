@@ -1,15 +1,15 @@
-From: "makoConstruct" <makoConstruct@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch stopped working. "could not find any previously installed systemd-boot (but bootctl doesn't return 1)"
-Date: Sun, 18 Feb 2024 21:28:25 +0000
-Message-ID: <275365.closed.1708291705@nixpkgs.nixlore.dev>
-In-Reply-To: <275365@nixpkgs.nixlore.dev>
-References: <275365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] normcap: 0.4.4 -> 0.5.4
+Date: Sun, 18 Feb 2024 21:30:56 +0000
+Message-ID: <275063.merged.1708291856@nixpkgs.nixlore.dev>
+In-Reply-To: <275063@nixpkgs.nixlore.dev>
+References: <275063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275365
-X-GitHub-Login: makoConstruct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275063
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6c51c114c8371e876d19626570211bab5eeed0c5.

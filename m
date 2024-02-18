@@ -1,35 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.openllm-client: relax hatchling and hatch-vcs
-Date: Sun, 18 Feb 2024 15:08:34 +0000
-Message-ID: <289763.patch.dbe8fc9e6670@nixpkgs.nixlore.dev>
-In-Reply-To: <289763@nixpkgs.nixlore.dev>
-References: <289763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] napari: 0.4.18 -> 0.4.19
+Date: Sun, 18 Feb 2024 15:11:02 +0000
+Message-ID: <289733.rc1493785960@nixpkgs.nixlore.dev>
+In-Reply-To: <289733.patch.693a5c335c0a@nixpkgs.nixlore.dev>
+References: <289733@nixpkgs.nixlore.dev> <289733.patch.693a5c335c0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289763/commits/dbe8fc9e66707740f027fe87260ff3b03d7270f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289733#discussion_r1493785960
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openllm-client/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
+> @@ -12,16 +12,16 @@
+> [...]
+> +  pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "napari";
+> -    repo = pname;
+> +    repo = "napari-console";
 
-diff --git a/pkgs/development/python-modules/openllm-client/default.nix b/pkgs/development/python-modules/openllm-client/default.nix
-index a1cc4fcc921e..7c0c1d80fc5b 100644
---- a/pkgs/development/python-modules/openllm-client/default.nix
-+++ b/pkgs/development/python-modules/openllm-client/default.nix
-@@ -23,6 +23,12 @@ buildPythonPackage rec {
- 
-   sourceRoot = "source/openllm-client";
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "hatchling==1.18.0" "hatchling" \
-+      --replace-fail "hatch-vcs==0.3.0" "hatch-vcs"
-+  '';
-+
-   nativeBuildInputs = [
-     hatch-fancy-pypi-readme
-     hatch-vcs
+I don't mind, but it's a redundant diff (did `nix-update` do that?)

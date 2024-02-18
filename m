@@ -1,17 +1,27 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.django-pattern-library: 1.1.0 -> 1.2.0
-Date: Sun, 18 Feb 2024 15:38:05 +0000
-Message-ID: <289719.r1887267467@nixpkgs.nixlore.dev>
-In-Reply-To: <289719@nixpkgs.nixlore.dev>
-References: <289719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
+Date: Sun, 18 Feb 2024 15:38:31 +0000
+Message-ID: <289593.rc1493791257@nixpkgs.nixlore.dev>
+In-Reply-To: <289593.patch.f7d026b4312a@nixpkgs.nixlore.dev>
+References: <289593@nixpkgs.nixlore.dev> <289593.patch.f7d026b4312a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289719#pullrequestreview-1887267467
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1493791257
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
+> @@ -48,16 +48,22 @@ import ./make-test-python.nix {
+> [...]
+>                machine.succeed("chroot-exec chown 65534 /bin")
+>          '';
+>        }
+>        { testScript = ''
+>            with subtest("full confinement with APIVFS"):
+> -              machine.fail("chroot-exec ls -l /etc")
+> +              paths = machine.succeed('chroot-exec ls -Am /etc').strip()
+> +              assert_eq(paths, "")
 
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+Again, even with APIVFS, `/etc` should *not* be there if you don't *explicitly* specify it, eg. via `BindPaths` or `BindReadOnlyPaths`.

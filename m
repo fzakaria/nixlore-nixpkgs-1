@@ -1,39 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.python-multipart: 0.0.7 -> 0.0.9
-Date: Sun, 18 Feb 2024 19:17:41 +0000
-Message-ID: <289814.patch.e89c8e55bb81@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] Merge master into staging-next
+Date: Sun, 18 Feb 2024 19:17:42 +0000
+Message-ID: <289814.patch.b213adcd7724@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/e89c8e55bb81026fd4bd15856bfdf90adc992362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/b213adcd7724f0f305501464c3dede9df82db0d4
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-multipart/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
-index 8ed4ab01978e..f65beeed10d5 100644
---- a/pkgs/development/python-modules/python-multipart/default.nix
-+++ b/pkgs/development/python-modules/python-multipart/default.nix
-@@ -17,13 +17,13 @@
- 
- buildPythonPackage rec {
-   pname = "python-multipart";
--  version = "0.0.7";
--  format = "pyproject";
-+  version = "0.0.9";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "python_multipart";
-     inherit version;
--    hash = "sha256-KIpsObBllsG5iLtnlMb7yA5sNp415QYmN98la+4Mmvk=";
-+    hash = "sha256-A/VGiMZj8beXcQXwIQQ7B5MVHkyxwanUoR/BPWIsQCY=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit b213adcd7724f0f305501464c3dede9df82db0d4 is a merge and has no patch of its own.]

@@ -1,21 +1,20 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: k3s_1_27 -> k3s_1_28
-Date: Sun, 18 Feb 2024 16:27:31 +0000
-Message-ID: <287782.c1951377177@nixpkgs.nixlore.dev>
-In-Reply-To: <287782@nixpkgs.nixlore.dev>
-References: <287782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s_1_29: 1.29.0+k3s1 -> 1.29.1+k3s2
+Date: Sun, 18 Feb 2024 16:29:37 +0000
+Message-ID: <287792.c1951377681@nixpkgs.nixlore.dev>
+In-Reply-To: <287792@nixpkgs.nixlore.dev>
+References: <287792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287782#issuecomment-1951377177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287792#issuecomment-1951377681
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that means that we want to land #287792 before we land this one so the default k3s attribute works.
-> 
-> We accidentally broke 1_28 when #286095 merged, so before swapping the default to 1_28 we should fix that.
-> 
-> Apart from waiting on your fix to 1_28 to merge, this looks good to me!
+Currently [K3s 1.28 is broken because of a previous PR that broke it](https://github.com/NixOS/nixpkgs/pull/287782#issuecomment-1951273656).
+This PR fixes it.
 
-Yes, you are right.
+We need a commiter to merge this PR.
+
+Maybe @drupol ?

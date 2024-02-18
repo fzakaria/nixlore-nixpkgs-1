@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] libsecret: 0.21.2 -> 0.21.3
-Date: Sun, 18 Feb 2024 19:18:02 +0000
-Message-ID: <289814.patch.0b8c8f6ec467@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] buildcatrust: 0.1.3 -> 0.2.1
+Date: Sun, 18 Feb 2024 19:18:03 +0000
+Message-ID: <289814.patch.af70ce2c476e@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/0b8c8f6ec4679886733bdc4adf644bcbeee9dbb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/af70ce2c476e9de57172e6c95617e43e0df62266
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/lukegb/buildcatrust/releases/tag/v0.2.0
+https://github.com/lukegb/buildcatrust/releases/tag/v0.2.1
+
+It contains support for exporting the bundle without additional trust rules.
+
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/development/libraries/libsecret/default.nix | 4 ++--
+ pkgs/development/python-modules/buildcatrust/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-index 733fcafaf290..3c5b5c489c07 100644
---- a/pkgs/development/libraries/libsecret/default.nix
-+++ b/pkgs/development/libraries/libsecret/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/development/python-modules/buildcatrust/default.nix b/pkgs/development/python-modules/buildcatrust/default.nix
+index cb997ab80134..e56d50fb9d4d 100644
+--- a/pkgs/development/python-modules/buildcatrust/default.nix
++++ b/pkgs/development/python-modules/buildcatrust/default.nix
+@@ -7,12 +7,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "libsecret";
--  version = "0.21.2";
-+  version = "0.21.3";
+ buildPythonPackage rec {
+   pname = "buildcatrust";
+-  version = "0.1.3";
++  version = "0.2.1";
+   pyproject = true;
  
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-5KNBSWoIFeZMjTuPq6sz17rn796rd7hDZpcx1bGB3O4=";
-+    hash = "sha256-mj4lcfEEgDXYAjj1LIdgEliEpDuvilgP7bclDBrQqec=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256:0s0m0fy943dakw9cbd40h46qmrhhgrcp292kppyb34m6y27sbagy";
++    hash = "sha256-mjX+T5xo6cD1GxJ49Tx7zthPbGPFPYaf2qcNKVHEzJA=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [

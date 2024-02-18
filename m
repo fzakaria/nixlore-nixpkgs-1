@@ -1,29 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.3.3 -> 0.4
-Date: Sun, 18 Feb 2024 11:26:48 +0000
-Message-ID: <289670.rc1493743283@nixpkgs.nixlore.dev>
-In-Reply-To: <289670.rc1493735901@nixpkgs.nixlore.dev>
-References: <289670@nixpkgs.nixlore.dev> <289670.rc1493735901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasco: init at 20040505_1
+Date: Sun, 18 Feb 2024 11:30:11 +0000
+Message-ID: <289580.c1951195780@nixpkgs.nixlore.dev>
+In-Reply-To: <289580@nixpkgs.nixlore.dev>
+References: <289580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289670#discussion_r1493743283
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289580#issuecomment-1951195780
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-> @@ -35,13 +34,15 @@ let
->  
->      offlineCache = fetchYarnDeps {
->        yarnLock = "${src}/yarn.lock";
-> -      sha256 = "sha256-rV5jKKnbMutaG5o8gRKgs/uoKwbIkxAPIcx6VWG7mm4=";
-> +      sha256 = "sha256-SU020NgQY2TXbAsGzrXa0gLEt0hllsgD82S5L2lEtKU=";
+> @a-n-n-a-l-e-e I used here `"CC=cc"` but still get the error on Darwin:
+> 
+> ```
+> gcc: command not found
+> ```
 
-Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
+so the makefile doesn't use the usuall `CC` variable so we can't override it via the command line here.
 
-Since there could be different hashing algorithms in use, this make sense.
 
-More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
+```make
+all: install
 
-> Nixpkgs contributors are currently recommended to use hash.
+install:  pasco.c
+        gcc -o pasco pasco.c -lm -lc;cp pasco ../bin
+
+installwin:  pasco.c
+        gcc -DCYGWIN -o pasco.exe pasco.c -lm -lc;cp pasco.exe ../bin
+
+clean: 
+        rm -f pasco.exe pasco
+```

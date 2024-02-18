@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniflux: 2.0.51 -> 2.1.0
-Date: Sun, 18 Feb 2024 10:58:57 +0000
-Message-ID: <289724.patch.eb6bf91a1721@nixpkgs.nixlore.dev>
-In-Reply-To: <289724@nixpkgs.nixlore.dev>
-References: <289724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] calibre: build it from git source instead of tarball
+Date: Sun, 18 Feb 2024 10:59:24 +0000
+Message-ID: <289684.c1951149798@nixpkgs.nixlore.dev>
+In-Reply-To: <289684@nixpkgs.nixlore.dev>
+References: <289684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289724/commits/eb6bf91a172133e48eb83e602f30778a569541db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289684#issuecomment-1951149798
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/miniflux/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I have taken a look at the `https://code.calibre-ebook.com/ua-popularity` code path, and it seems that one can dump the whole thing as `json` after running `browser_data.get_data()`, and then jump to the logic here:
+> 
+> https://github.com/kovidgoyal/calibre/blob/master/setup/resources.py#L167
+> 
+> If [github search](https://github.com/search?q=repo%3Akovidgoyal%2Fcalibre+browser_data&type=code) is accurate, this is the only place that `browser_data` is ever used.
+> 
+> In any case, thank you for this epic rewrite!
 
-diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-index 21c754ed90a9..7d97e1dd7bd0 100644
---- a/pkgs/servers/miniflux/default.nix
-+++ b/pkgs/servers/miniflux/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "miniflux";
--  version = "2.0.51";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     rev = "refs/tags/${version}";
--    hash = "sha256-gffiZOsHUYTDEjIdKUPyKbsdRKX890aG6GY72LYESkA=";
-+    hash = "sha256-c7xKgu3039gTmxdWXoYWuuYDD/oPv3/uYS3m8KRkhTk=";
-   };
- 
--  vendorHash = "sha256-yO4sNOkEDnM9eETE68C++dPnAfcoSMXznf5Nq4/iQmA=";
-+  vendorHash = "sha256-PuyWik0OA77gJipnuOyRgrCCQlDj9gTM/LDRBl6mBRo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I think since we just want to patch the downloading behavior, the closer the patch part is logically to the place where the download is called, the better, and the text stored in nixpkgs will be smaller.

@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release 23.11]: atuin 17.0.1 -> 18.0.1
-Date: Sun, 18 Feb 2024 11:59:21 +0000
-Message-ID: <289740.c1951242283@nixpkgs.nixlore.dev>
-In-Reply-To: <289740@nixpkgs.nixlore.dev>
-References: <289740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugrep: add meta.mainProgram
+Date: Sun, 18 Feb 2024 12:00:16 +0000
+Message-ID: <289633.c1951243790@nixpkgs.nixlore.dev>
+In-Reply-To: <289633@nixpkgs.nixlore.dev>
+References: <289633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289740#issuecomment-1951242283
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289633#issuecomment-1951243790
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll meet him in person in a few hours probably. Gonna ask him to ACK this, but yes, 24 hours is absolutely fine for me, or even less. I have merge rights and if he approves I'll click the button myself tonight. If I didn't until tomorrow morning, feel free to assume that I simply forgot :laughing:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1456

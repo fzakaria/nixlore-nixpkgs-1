@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] znc: sort html files to use reverse proxy correctly
-Date: Sun, 18 Feb 2024 21:55:24 +0000
-Message-ID: <282276.c1951456929@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 22:01:14 +0000
+Message-ID: <282276.c1951458168@nixpkgs.nixlore.dev>
 In-Reply-To: <282276@nixpkgs.nixlore.dev>
 References: <282276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282276#issuecomment-1951456929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282276#issuecomment-1951458168
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmm, then it isn't as clear as I would like to have it.
+Otherwise, will not be able to correctly configure the download of static files via nginx.

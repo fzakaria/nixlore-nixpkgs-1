@@ -1,33 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draft for `testers.buildVariants`
-Date: Sun, 18 Feb 2024 19:47:18 +0000
-Message-ID: <289802.c1951427126@nixpkgs.nixlore.dev>
-In-Reply-To: <289802@nixpkgs.nixlore.dev>
-References: <289802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
+Date: Sun, 18 Feb 2024 19:47:25 +0000
+Message-ID: <289664.rc1493832674@nixpkgs.nixlore.dev>
+In-Reply-To: <289664.rc1493735539@nixpkgs.nixlore.dev>
+References: <289664@nixpkgs.nixlore.dev> <289664.rc1493735539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289802#issuecomment-1951427126
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#discussion_r1493832674
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gi/gitbutler-ui/package.nix b/pkgs/by-name/gi/gitbutler-ui/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    downloadPage = homepage;
+> +    changelog = "https://github.com/gitbutlerapp/gitbutler/releases/tag/release/${version}";
+> +    license = {
+> +      fullName = "Functional Source License, Version 1.0, MIT Change License";
+> +      url = "https://github.com/gitbutlerapp/gitbutler/blob/master/LICENSE.md";
+> +      free = false;
+> +      redistributable = true;
+> +    };
 
-  15 packages built:
-
-- cargo-audit
-- cargo-codspeed
-- cargo-ui
-- cargo-unused-features
-- cargo-update
-- git-dive
-- git-mit
-- libgit2_1_3_0
-- libgit2_1_3_0.dev
-- libgit2_1_3_0.lib
-- libgit2_1_5
-- libgit2_1_5.dev
-- libgit2_1_5.lib
-- projectable
-- turbogit
+You could link to https://fsl.software/? We're bound to have more packages using that license (or its apache variant) in the future.

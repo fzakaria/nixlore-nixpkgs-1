@@ -1,55 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: 1.0.26 -> 1.0.27
-Date: Sun, 18 Feb 2024 09:28:54 +0000
-Message-ID: <289709.patch.2ae5b21bebe8@nixpkgs.nixlore.dev>
-In-Reply-To: <289709@nixpkgs.nixlore.dev>
-References: <289709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptunnel: init at 0.72
+Date: Sun, 18 Feb 2024 09:29:04 +0000
+Message-ID: <289636.rc1493703232@nixpkgs.nixlore.dev>
+In-Reply-To: <289636.patch.2dd5557a26c1@nixpkgs.nixlore.dev>
+References: <289636@nixpkgs.nixlore.dev> <289636.patch.2dd5557a26c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289709/commits/2ae5b21bebe8f0abafacc893d2e54858647e6248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289636#discussion_r1493703232
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/pt/ptunnel/package.nix b/pkgs/by-name/pt/ptunnel/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://www.cs.uit.no/~daniels/PingTunnel/PingTunnel-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-sxj3qn2IkYtiadBUp+JvBPl9iHD0e9Sadsssmcc0B6Q=";
+> +  };
+> +
+> +  makeFlags = [
+> +    "prefix=${placeholder "out"}"
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index c4779f96f5ea..8a1fc754ebe2 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- stdenvNoCC.mkDerivation rec {
--  version = "1.0.26";
-+  version = "1.0.27";
-   pname = "bun";
- 
-   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
--        hash = "sha256-UEYA6q83fxD3yQuHsQiO9bQ5gptQSipFGjE5eGUb+1c=";
-+        hash = "sha256-zGc5Y/PNoU1tOHKCH9SiBBWyIxs6gyTNPKwxFhJl3w0=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
--        hash = "sha256-H+hmbZdRKjljskwNicLeFguo5STZ8fIxk7FHvOenuRc=";
-+        hash = "sha256-IEBCZ7DrWzFs2Z97uRuQ1MsaxGqEz9/+BzTA/Qb4rnI=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
--        hash = "sha256-mlKspcFpeYXJuINYDvCoDEuNHJDMcDqngPNIBpD39T4=";
-+        hash = "sha256-fiY8cpy8REGOaETScUJpbN0HTJT0gAfjSfGLSDBeUs8=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
--        hash = "sha256-mWVe8BFGSXKJYnr2QXZah1XYfir5zN5+2wQ4HfgdOyE=";
-+        hash = "sha256-t48K6lueJaNcKPAuahzz2TVomWhv67SlYqeo7EBoqtM=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+```suggestion
+    "prefix=$(out)"
+    "CC=cc"
+```
+
+minor nit: placeholder "out" is fine, but in makeFlags, can use make syntax and just set `prefix=$(out)`.
+
+there is no `gcc` on default darwin stdenv but can just set `CC=cc` and that will find the c compiler for darwin and linux

@@ -1,27 +1,24 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pasco: init at 20040505_1
-Date: Sun, 18 Feb 2024 11:55:44 +0000
-Message-ID: <289580.rc1493749091@nixpkgs.nixlore.dev>
-In-Reply-To: <289580.rc1493748121@nixpkgs.nixlore.dev>
-References: <289580@nixpkgs.nixlore.dev> <289580.rc1493748121@nixpkgs.nixlore.dev>
+Subject: [nixos] Add services.atuin.package option
+Date: Sun, 18 Feb 2024 11:57:51 +0000
+Message-ID: <289741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289580#discussion_r1493749091
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289741
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pasco/package.nix b/pkgs/by-name/pa/pasco/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Examine the contents of Internet Explorer's cache files for forensic purposes";
-> +    mainProgram = "pasco";
-> +    homepage = "https://sourceforge.net/projects/fast/files/Pasco/";
-> +    maintainers = with maintainers; [ d3vil0p3r ];
-> +    platforms = platforms.unix;
-> +    license = with licenses; [ free ];
+## Issue description
 
-Thank you. Is there a reason when I save the package.nix code by VSCodium and I save and push the change, the EditorConfig check produces an error related `Wrong new line` at the end despite I didn't put any new line at the end of the file? It forces me to update the file directly on GitHub.
+The `services.atuin` options do not yet feature a `services.atuin.package` to set the `atuin` package. This might be helpful for people that want to pin `atuin` to a specific version. This is helpful because `atuin` enforces (from 18.0.0 on, AFAIK) that the sync server version and the client version match (as in "are the same").
+
+For people running nixos unstable on their end-user device but nixos stable on their server, this might be helpful.
+
+---
+
+I think this is a rather simple one, if someone wants to learn how to do that, I am here to help.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289741

@@ -1,55 +1,35 @@
-From: "PigeonF" <PigeonF@users.noreply.github.com>
+From: "pigeon" <fnoegip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Make `dockerTools.buildImageWithNixDb` reproducible
-Date: Sun, 18 Feb 2024 20:53:39 +0000
-Message-ID: <289840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dockerTools: make buildImageWithNixDb reproducible
+Date: Sun, 18 Feb 2024 20:53:40 +0000
+Message-ID: <289840.patch.2cea1dce6d97@nixpkgs.nixlore.dev>
+In-Reply-To: <289840@nixpkgs.nixlore.dev>
+References: <289840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289840/commits/2cea1dce6d9782a735101117dca35909aeabde70
 X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The loaded database loaded by `dockerTools.buildImageWithNixDb` contains timestamps of when the nix paths were registered. Depending on the host store, these can differ between runs. Resetting them to a well known value ensures that the produced image is reproducible.
-
-Related to #289813.
-
-I don't know how to add a test for this. The only thing I can think of is to add a test to https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/docker-tools.nix that reads out the `registrationTime` rows from the database and asserts they are whatever `SOURCE_DATE_EPOCH` gets set to?
-
-P.S.: I tried running `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` to test the change, but it seems to overload my local nix VM, so I couldn't test this locally. Since this is my first contribution to nixpkgs, I don't really know what to do about this 😅
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The loaded database contains timestamps of when the nix paths were
+registered. Depending on the host store, these can differ between runs.
+Resetting them to a well known values ensures that the produced image is
+reproducible.
 ---
+ pkgs/build-support/docker/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289840
-base-commit: 277897778b28e7323cb59777316945825f3c86f9
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 3f61ecdb2a46..7af7c7e3ff23 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -62,6 +62,8 @@ let
+       # https://github.com/NixOS/nix/blob/9348f9291e5d9e4ba3c4347ea1b235640f54fd79/src/libutil/util.cc#L478
+       export USER=nobody
+       ${buildPackages.nix}/bin/nix-store --load-db < ${closureInfo {rootPaths = contentsList;}}/registration
++      # Reset registration times to make the image reproducible
++      ${buildPackages.sqlite}/bin/sqlite3 nix/var/nix/db/db.sqlite "UPDATE ValidPaths SET registrationTime = ''${SOURCE_DATE_EPOCH}"
+ 
+       mkdir -p nix/var/nix/gcroots/docker/
+       for i in ${lib.concatStringsSep " " contentsList}; do

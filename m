@@ -1,27 +1,31 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] texlive: add short description to meta
-Date: Sun, 18 Feb 2024 22:10:14 +0000
-Message-ID: <289854.patch.a2b3416a9c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] texlivePackages: init
+Date: Sun, 18 Feb 2024 22:10:15 +0000
+Message-ID: <289854.patch.479abadf530b@nixpkgs.nixlore.dev>
 In-Reply-To: <289854@nixpkgs.nixlore.dev>
 References: <289854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289854/commits/a2b3416a9c9cc2d26ebf4481f6b224ce0029571c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289854/commits/479abadf530bd125b53b1000e08ddc20d21ccbd4
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Export all TeX Live packages at the top level.
 ---
- .../tex/texlive/build-texlive-package.nix     |    5 +
- pkgs/tools/typesetting/tex/texlive/tl2nix.sed |    6 +
- pkgs/tools/typesetting/tex/texlive/tlpdb.nix  | 4443 +++++++++++++++++
- 3 files changed, 4454 insertions(+)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-[nixlore: this patch is 1931675 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a2b3416a9c9cc2d26ebf4481f6b224ce0029571c.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46cb413f7c58..16a13a15cfed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5400,6 +5400,7 @@ with pkgs;
+   # TeX Live; see https://nixos.org/nixpkgs/manual/#sec-language-texlive
+   texlive = callPackage ../tools/typesetting/tex/texlive { };
+   inherit (texlive.schemes) texliveBasic texliveBookPub texliveConTeXt texliveFull texliveGUST texliveInfraOnly texliveMedium texliveMinimal texliveSmall texliveTeTeX;
++  texlivePackages = recurseIntoAttrs (lib.filterAttrs (_: lib.isDerivation) texlive.pkgs);
+ 
+   fop = callPackage ../tools/typesetting/fop { };
+ 

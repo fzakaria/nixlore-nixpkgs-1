@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/oci-containers: don't login if image exists locally
-Date: Sun, 18 Feb 2024 16:58:00 +0000
-Message-ID: <288215.rc1493806185@nixpkgs.nixlore.dev>
-In-Reply-To: <288215.patch.fd3fa9f2d3d3@nixpkgs.nixlore.dev>
-References: <288215@nixpkgs.nixlore.dev> <288215.patch.fd3fa9f2d3d3@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 16:58:20 +0000
+Message-ID: <288215.rc1493806219@nixpkgs.nixlore.dev>
+In-Reply-To: <288215.rc1493806185@nixpkgs.nixlore.dev>
+References: <288215@nixpkgs.nixlore.dev> <288215.rc1493806185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288215#discussion_r1493806185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288215#discussion_r1493806219
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          || ${cfg.backend} image inspect ${container.image} >/dev/null \ # check if image exist locally
 > +          || echo "image doesn't exist locally and login failed" && exit 1
 
-```suggestion
-          || { echo "image doesn't exist locally and login failed" >&2 ; exit 1; }
-```
+we don't want a `exit 1` if the login succeeds

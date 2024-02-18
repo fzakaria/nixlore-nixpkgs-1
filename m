@@ -1,88 +1,55 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "PigeonF" <PigeonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freefilesync: 13.3 -> 13.4
-Date: Sun, 18 Feb 2024 20:35:07 +0000
-Message-ID: <289839.patch.f2a8d55afc3d@nixpkgs.nixlore.dev>
-In-Reply-To: <289839@nixpkgs.nixlore.dev>
-References: <289839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make `dockerTools.buildImageWithNixDb` reproducible
+Date: Sun, 18 Feb 2024 20:53:39 +0000
+Message-ID: <289840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289839/commits/f2a8d55afc3d668850e1295caf71cc70c87840cb
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289840
+X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freefilesync/curl-8.6.0.patch | 16 ----------------
- pkgs/by-name/fr/freefilesync/package.nix      | 14 ++------------
- 2 files changed, 2 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/by-name/fr/freefilesync/curl-8.6.0.patch
+## Description of changes
 
-diff --git a/pkgs/by-name/fr/freefilesync/curl-8.6.0.patch b/pkgs/by-name/fr/freefilesync/curl-8.6.0.patch
-deleted file mode 100644
-index 60004b3f1ba6..000000000000
---- a/pkgs/by-name/fr/freefilesync/curl-8.6.0.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/libcurl/curl_wrap.cpp b/libcurl/curl_wrap.cpp
--index 11ac9dd..93edd44 100644
----- a/libcurl/curl_wrap.cpp
--+++ b/libcurl/curl_wrap.cpp
--@@ -401,9 +401,10 @@ std::wstring zen::formatCurlStatusCode(CURLcode sc)
--             ZEN_CHECK_CASE_FOR_CONSTANT(CURLE_PROXY);
--             ZEN_CHECK_CASE_FOR_CONSTANT(CURLE_SSL_CLIENTCERT);
--             ZEN_CHECK_CASE_FOR_CONSTANT(CURLE_UNRECOVERABLE_POLL);
--+            ZEN_CHECK_CASE_FOR_CONSTANT(CURLE_TOO_LARGE);
--             ZEN_CHECK_CASE_FOR_CONSTANT(CURL_LAST);
--     }
---    static_assert(CURL_LAST == CURLE_UNRECOVERABLE_POLL + 1);
--+    static_assert(CURL_LAST == CURLE_TOO_LARGE + 1);
-- 
--     return replaceCpy<std::wstring>(L"Curl status %x", L"%x", numberTo<std::wstring>(static_cast<int>(sc)));
-- }
-diff --git a/pkgs/by-name/fr/freefilesync/package.nix b/pkgs/by-name/fr/freefilesync/package.nix
-index 73a00b815987..eb8e8cf9b295 100644
---- a/pkgs/by-name/fr/freefilesync/package.nix
-+++ b/pkgs/by-name/fr/freefilesync/package.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freefilesync";
--  version = "13.3";
-+  version = "13.4";
- 
-   src = fetchurl {
-     url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-       rm -f $out
-       tryDownload "$url"
-     '';
--    hash = "sha256-mpCCecG1teBjIJqCzB3pGAQKT6t8bMKbK8KihMXOn3g=";
-+    hash = "sha256-0c4HYlah9aHsMMyCz/TjgA59pTce4hogz5n6Xf9Myho=";
-   };
- 
-   sourceRoot = ".";
-@@ -56,14 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
-       patch = "Disable_wxWidgets_uncaught_exception_handling.patch";
-       hash = "sha256-Fem7eDDKSqPFU/t12Jco8OmYC8FM9JgB4/QVy/ouvbI=";
-     })
--    # Fix gui freeze
--    (fetchDebianPatch {
--      pname = "freefilesync";
--      version = "13.3";
--      debianRevision = "1";
--      patch = "revert_buggy_gtk3_change_in_12.1.patch";
--      hash = "sha256-eqush3zXxypQUxtO5110GoOJ30F5LZcF8XIC/Y8/fgM=";
--    })
-     # Disable update patch
-     (fetchDebianPatch {
-       pname = "freefilesync";
-@@ -72,8 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-       patch = "ffs_no_check_updates.patch";
-       hash = "sha256-lPyHpxhZz8BSnDI8QfAzKpKwVkp2jiF49RWjKNuZGII=";
-     })
--    # Fix build with curl 8.6.0
--    ./curl-8.6.0.patch
-   ];
- 
-   nativeBuildInputs = [
+The loaded database loaded by `dockerTools.buildImageWithNixDb` contains timestamps of when the nix paths were registered. Depending on the host store, these can differ between runs. Resetting them to a well known value ensures that the produced image is reproducible.
+
+Related to #289813.
+
+I don't know how to add a test for this. The only thing I can think of is to add a test to https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/docker-tools.nix that reads out the `registrationTime` rows from the database and asserts they are whatever `SOURCE_DATE_EPOCH` gets set to?
+
+P.S.: I tried running `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` to test the change, but it seems to overload my local nix VM, so I couldn't test this locally. Since this is my first contribution to nixpkgs, I don't really know what to do about this 😅
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289840
+base-commit: 277897778b28e7323cb59777316945825f3c86f9

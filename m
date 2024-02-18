@@ -1,48 +1,98 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "Iztok Fister Jr." <iztok@iztok.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.arm-preprocessing: init at 0.2.0
-Date: Sun, 18 Feb 2024 19:38:36 +0000
-Message-ID: <289823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.arm-preprocessing: init at 0.2.0
+Date: Sun, 18 Feb 2024 19:38:37 +0000
+Message-ID: <289823.patch.9a51fe0516ea@nixpkgs.nixlore.dev>
+In-Reply-To: <289823@nixpkgs.nixlore.dev>
+References: <289823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289823/commits/9a51fe0516ea45131b31b3d001fd4ae1c887e654
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Package link: https://github.com/firefly-cpp/arm-preprocessing
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../arm-preprocessing/default.nix             | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/arm-preprocessing/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289823
-base-commit: 13e47eaa4625fc30c143a691694c0cca8c81833c
+diff --git a/pkgs/development/python-modules/arm-preprocessing/default.nix b/pkgs/development/python-modules/arm-preprocessing/default.nix
+new file mode 100644
+index 000000000000..bfc47c1bfad0
+--- /dev/null
++++ b/pkgs/development/python-modules/arm-preprocessing/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, niaarm
++, pandas
++, poetry-core
++, pytestCheckHook
++, pythonRelaxDepsHook
++, pythonOlder
++, scikit-learn
++}:
++
++buildPythonPackage rec {
++  pname = "arm-preprocessing";
++  version = "0.2.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "firefly-cpp";
++    repo = "arm-preprocessing";
++    rev = "refs/tags/${version}";
++    hash = "sha256-svB/gdc5tj3Qkk8NR9nnkmnBjzF6REBvjoYHfrWBYoQ=";
++  };
++
++  pythonRelaxDeps = [
++    "niaarm"
++    "pandas"
++    "scikit-learn"
++  ];
++
++  nativeBuildInputs = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = [
++    niaarm
++    pandas
++    scikit-learn
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "arm_preprocessing"
++  ];
++
++  meta = with lib; {
++    description = "Implementation of several preprocessing techniques for association rule mining";
++    homepage = "https://github.com/firefly-cpp/arm-preprocessing";
++    changelog = "https://github.com/firefly-cpp/arm-preprocessing/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ firefly-cpp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02863d065192..51b1264fa4da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -727,6 +727,8 @@ self: super: with self; {
+ 
+   ariadne = callPackage ../development/python-modules/ariadne { };
+ 
++  arm-preprocessing = callPackage ../development/python-modules/arm-preprocessing { };
++
+   arpy = callPackage ../development/python-modules/arpy { };
+ 
+   arnparse = callPackage ../development/python-modules/arnparse { };

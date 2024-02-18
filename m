@@ -1,51 +1,34 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "Benoit de Chezelles" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.evalModules: Fix deprecation doc for args parameter
-Date: Sun, 18 Feb 2024 20:34:30 +0000
-Message-ID: <289836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.evalModules: Fix deprecation doc for args parameter
+Date: Sun, 18 Feb 2024 20:34:31 +0000
+Message-ID: <289836.patch.eba79c6df4d8@nixpkgs.nixlore.dev>
+In-Reply-To: <289836@nixpkgs.nixlore.dev>
+References: <289836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289836/commits/eba79c6df4d8a2e64458be97733c9cd8f3049d65
 X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Noticed while reading doc of `class` param of `lib.evalModules`
-
-Related #197547 (introduced the doc 'bug')
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289836
-base-commit: 968798367b2d0ce968ed20f6bce3d01145a515fc
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 0c484fa684aa..c51999c2e332 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -81,9 +81,9 @@ let
+                 , # `class`:
+                   # A nominal type for modules. When set and non-null, this adds a check to
+                   # make sure that only compatible modules are imported.
+-                  # This would be remove in the future, Prefer _module.args option instead.
+                   class ? null
+-                , args ? {}
++                , # This would be remove in the future, Prefer _module.args option instead.
++                  args ? {}
+                 , # This would be remove in the future, Prefer _module.check option instead.
+                   check ? true
+                 }:

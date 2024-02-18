@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cotp: 1.4.1 -> 1.4.4
-Date: Sun, 18 Feb 2024 05:02:00 +0000
-Message-ID: <289659.patch.418d37e22f2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cotp: 1.4.1 -> 1.4.4
+Date: Sun, 18 Feb 2024 05:13:15 +0000
+Message-ID: <289659.c1950964667@nixpkgs.nixlore.dev>
 In-Reply-To: <289659@nixpkgs.nixlore.dev>
 References: <289659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289659/commits/418d37e22f2b88186d5ba630d9dd0de556cb114a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289659#issuecomment-1950964667
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cotp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/cotp/default.nix b/pkgs/applications/misc/cotp/default.nix
-index 38cef65b20f2..71d1c4a81bd6 100644
---- a/pkgs/applications/misc/cotp/default.nix
-+++ b/pkgs/applications/misc/cotp/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cotp";
--  version = "1.4.1";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "replydev";
-     repo = "cotp";
-     rev = "v${version}";
--    hash = "sha256-NGasyAhODvV/tYifhlkfZ3cEIBDD/3PaASCDbBK3JsI=";
-+    hash = "sha256-S2658xkaDshQBYfy8mwuuBAKWGF4j+UYtapqPEf1wP4=";
-   };
- 
--  cargoHash = "sha256-5olA78kYjeqFMy8ObRkcPOnYjqaTZqVCefmNkTi3VYs=";
-+  cargoHash = "sha256-DGx/LsKzoITA4extStjULiuiHJx0sTlPloE8h8MvnXQ=";
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libxcb ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit ];
+im just testing with the staging, merge bot feel free to ignore all of what im doing

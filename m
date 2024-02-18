@@ -1,22 +1,25 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "camilosampedro" <camilosampedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Sat, 17 Feb 2024 23:32:04 +0000
-Message-ID: <287923.c1950546831@nixpkgs.nixlore.dev>
+Date: Sun, 18 Feb 2024 00:31:25 +0000
+Message-ID: <287923.c1950635905@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-1950546831
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-1950635905
+X-GitHub-Login: camilosampedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you are allowed, I'd like to be a contributor, thank you!
+I've seen this in `deluge`:
 
-If you have any other PR in the works that be the ideal place to add yourself, given this PR is very likely a good ways away from being merged.
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/torrent/deluge.nix
 
-> Do you mean during tests?
+When you use `declarative = true`, it tries to use the options that are required to be declarative, and if they are not set it errors:
 
-no I mean in selecting the options for the service, the idea is to prevent the user from using options which require declarative config is used. since we don't want to force everyone to use declared config but we always want to make options which depend on it such as `openFirewall` and the use of strict protect system in the service.
-should be an easy problem to solve, just been distracted.
+```
+The option `services.deluge.authFile' is used but not defined.
+```
+
+But it doesn't happen the other way, if `authFile` is declared and `declarative = false`

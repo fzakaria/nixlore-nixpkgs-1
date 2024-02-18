@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsbck: 0.3.6 -> 0.3.7
-Date: Sun, 18 Feb 2024 23:51:52 +0000
-Message-ID: <289869.patch.fe522c148c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <289869@nixpkgs.nixlore.dev>
-References: <289869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
+Date: Sun, 18 Feb 2024 23:55:42 +0000
+Message-ID: <289865.c1951489884@nixpkgs.nixlore.dev>
+In-Reply-To: <289865@nixpkgs.nixlore.dev>
+References: <289865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289869/commits/fe522c148c4f5207c7b8d63351567242066780b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1951489884
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/awsbck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This doesn't fix the build. Please build stuff before stating it fixes something.
 
-diff --git a/pkgs/tools/backup/awsbck/default.nix b/pkgs/tools/backup/awsbck/default.nix
-index 1ea9ed72fb22..cb5b4f76549c 100644
---- a/pkgs/tools/backup/awsbck/default.nix
-+++ b/pkgs/tools/backup/awsbck/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "awsbck";
--  version = "0.3.6";
-+  version = "0.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "beeb";
-     repo = "awsbck";
-     rev = "v${version}";
--    hash = "sha256-qW8UY+klNqzDcfVVCW1O7EARFdgLmnf7g/WcYNfT1SI=";
-+    hash = "sha256-asYXmBPNsIac+c/UXSijol+DFI7qZVpg/SKxaadlBOI=";
-   };
- 
--  cargoHash = "sha256-T/xzhE1XXexyT5ktDxny68zaszEhqKfSmibjs6T2B2E=";
-+  cargoHash = "sha256-vFIBl/ZvSZn/9yLYMtzFvlPM+OYkZndkT6qPCIWVlOM=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
+Result of `nixpkgs-review pr 289865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages failed to build:
+
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey (python311Packages.pynitrokey)
+- pynitrokey.dist (python311Packages.pynitrokey.dist)
+- python311Packages.spsdk
+- python311Packages.spsdk.dist

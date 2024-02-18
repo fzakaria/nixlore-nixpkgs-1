@@ -1,35 +1,30 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pasco: init at 20040505_1
-Date: Sun, 18 Feb 2024 11:31:23 +0000
-Message-ID: <289580.c1951197563@nixpkgs.nixlore.dev>
-In-Reply-To: <289580@nixpkgs.nixlore.dev>
-References: <289580@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2024-02-18
+Date: Sun, 18 Feb 2024 11:34:39 +0000
+Message-ID: <289734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289580#issuecomment-1951197563
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289734
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @a-n-n-a-l-e-e I used here `"CC=cc"` but still get the error on Darwin:
-> > ```
-> > gcc: command not found
-> > ```
-> 
-> so the makefile doesn't use the usuall `CC` variable so we can't override it via the command line here.
-> 
-> ```makefile
-> all: install
-> 
-> install:  pasco.c
->         gcc -o pasco pasco.c -lm -lc;cp pasco ../bin
-> 
-> installwin:  pasco.c
->         gcc -DCYGWIN -o pasco.exe pasco.c -lm -lc;cp pasco.exe ../bin
-> 
-> clean: 
->         rm -f pasco.exe pasco
-> ```
+##### Helpful links
 
-Is it enough if we replace `gcc` to `cc` by `substituteInPlace`?
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/285983
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289734
+base-commit: 3d7bde2ffd4217c53446f7339e069e84f0807c78

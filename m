@@ -1,54 +1,61 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin-abc: 0.26.2 -> 0.28.9
-Date: Sun, 18 Feb 2024 11:13:46 +0000
-Message-ID: <289728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin-abc: 0.26.2 -> 0.28.9
+Date: Sun, 18 Feb 2024 11:13:47 +0000
+Message-ID: <289728.patch.7cecf3eae127@nixpkgs.nixlore.dev>
+In-Reply-To: <289728@nixpkgs.nixlore.dev>
+References: <289728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289728/commits/7cecf3eae12799f79cfcf845805df5b015cf13b5
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build on `gcc-13` in `master` fails as https://hydra.nixos.org/build/249054007:
+Without the change build on `gcc-13` in `master` fails as
+https://hydra.nixos.org/build/249054007:
 
     In file included from /build/source/src/clientversion.cpp:7:
     /build/source/src/./tinyformat.h:380:36: error: 'uint8_t' has not been declared
       380 | TINYFORMAT_DEFINE_FORMATVALUE_CHAR(uint8_t)
           |                                    ^~~~~~~
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/blockchains/bitcoin-abc/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289728
-base-commit: 6ed8f0348cf12a3d4ed2c7c535a21e3cdbd850f5
+diff --git a/pkgs/applications/blockchains/bitcoin-abc/default.nix b/pkgs/applications/blockchains/bitcoin-abc/default.nix
+index 310c67d41530..d25a582f6554 100644
+--- a/pkgs/applications/blockchains/bitcoin-abc/default.nix
++++ b/pkgs/applications/blockchains/bitcoin-abc/default.nix
+@@ -15,6 +15,7 @@
+ , protobuf
+ , qrencode
+ , libevent
++, libnatpmp
+ , sqlite
+ , withGui
+ , python3
+@@ -24,13 +25,13 @@
+ 
+ mkDerivation rec {
+   pname = "bitcoin" + lib.optionalString (!withGui) "d" + "-abc";
+-  version = "0.26.2";
++  version = "0.28.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-ABC";
+     repo = "bitcoin-abc";
+     rev = "v${version}";
+-    sha256 = "0gz4713lk3alk3ykwq1bdqjywadrfrnb7n2878136g01n87j00az";
++    hash = "sha256-VK9/qL3rFdU7O62FwEdr3WD4VWli8KGZH9hcbTaVHGQ=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake ];
+@@ -41,6 +42,7 @@ mkDerivation rec {
+     zlib
+     python3
+     jemalloc
++    libnatpmp
+     zeromq4
+     miniupnpc
+     util-linux

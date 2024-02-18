@@ -1,54 +1,33 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "barab-i" <barab-i@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.48.0 -> 0.51.0
-Date: Sun, 18 Feb 2024 13:21:29 +0000
-Message-ID: <279591.c1951324867@nixpkgs.nixlore.dev>
-In-Reply-To: <279591@nixpkgs.nixlore.dev>
-References: <279591@nixpkgs.nixlore.dev>
+Subject: Re: swayosd: New version isn't backwards compatible and doesn't work out of the box
+Date: Sun, 18 Feb 2024 20:31:35 +0000
+Message-ID: <280041.c1951437276@nixpkgs.nixlore.dev>
+In-Reply-To: <280041@nixpkgs.nixlore.dev>
+References: <280041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279591#issuecomment-1951324867
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280041#issuecomment-1951437276
+X-GitHub-Login: barab-i
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279591` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package failed to build:
-
-- erlang-ls
-
-I get the following test failures when trying to build locally:
+I don't know why but installing swayosd as a system package solved the error with the `swayosd-libinput-backend`.
+```nix
+# configuration.nix
+environment.systemPackages = with pkgs; [
+  ...
+  swayosd
+];
 ```
-%%% els_parser_SUITE ==> map_comprehensions: SKIPPED
-%%% els_parser_SUITE ==> {tc_user_skip,"Map comprehensions are only supported from OTP 26"}
+```bash
+# to start
+pkexec swayosd-libinput-backend
+```
+It doesn't look like a proper solution, but it works.
 
-%%% els_parser_SUITE ==> maybe_expr: FAILED
-%%% els_parser_SUITE ==> 
-Failure/Error: ?assertMatch([ # { id := 'X' } , # { id := 'Y' } ], parse_find_pois ( Text1 , variable ))
-  expected: = [ # { id := 'X' } , # { id := 'Y' } ]
-       got: []
-      line: 492
-....
-%%% els_parser_macros_SUITE: ...........
-%%% els_parser_macros_SUITE ==> macro_guards: FAILED
-%%% els_parser_macros_SUITE ==> 
-Failure/Error: ?assertMatch([ # { id := 'Expr' } , # { id := 'Guard1' } , # { id := 'Guard2' } ], parse_find_pois ( Text2 , variable ))
-  expected: = [ # { id := 'Expr' } , # { id := 'Guard1' } , # { id := 'Guard2' } ]
-       got: []
-      line: 240
-
-%%% els_parser_macros_SUITE ==> macro_as_case_clause: FAILED
-%%% els_parser_macros_SUITE ==> 
-Failure/Error: ?assertMatch([ # { id := { 'M1' , 1 } } , # { id := { 'M2' , 1 } } ], parse_find_pois ( Text1 , macro ))
-  expected: = [ # { id := { 'M1' , 1 } } , # { id := { 'M2' , 1 } } ]
-       got: []
-      line: 249
-
-%%% els_progress_SUITE: ...
+As for udev rules, the package contains udev rules in `<<pkg>>/lib/udev/` so that should work:
+```nix
+# configuration.nix
+services.udev.packages = [ pkgs.swayosd ];
 ```

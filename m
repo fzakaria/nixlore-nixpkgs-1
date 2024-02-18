@@ -1,40 +1,59 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.gst-python: 1.22.7 -> 1.22.8
-Date: Sun, 18 Feb 2024 19:17:38 +0000
-Message-ID: <289814.patch.68d6e6001246@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.python-multipart: 0.0.6 -> 0.0.7
+Date: Sun, 18 Feb 2024 19:17:39 +0000
+Message-ID: <289814.patch.59e7a49890cb@nixpkgs.nixlore.dev>
 In-Reply-To: <289814@nixpkgs.nixlore.dev>
 References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/68d6e6001246b4fdc1827b9560fc653858e1c56d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814/commits/59e7a49890cb128224c80c7f1dc02929f69cc4ff
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-multipart/default.nix      | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 03062ea264be..7b557a605a5b 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index 3c04398e56d4..8556f1abf87c 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.8";
-+  version = "1.22.9";
+   pname = "python-multipart";
+-  version = "0.0.6";
++  version = "0.0.7";
+   format = "pyproject";
  
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-1cuPFEBUoqEQ5mcr1RLksV1bG42YecGSuXI1Ne+3C48=";
-+    hash = "sha256-P51cb/79omhwN0S1kqazmDqmcjJzsSIOy8tiwqWAAAk=";
+   src = fetchPypi {
+     pname = "python_multipart";
+     inherit version;
+-    hash = "sha256-6ZJagLtmhSnxtnx/2wpdrN18v8b7C/8+pEP+Ir3WITI=";
++    hash = "sha256-KIpsObBllsG5iLtnlMb7yA5sNp415QYmN98la+4Mmvk=";
    };
  
-   # Python 2.x is not supported.
+   nativeBuildInputs = [
+@@ -31,12 +31,6 @@ buildPythonPackage rec {
+     "multipart"
+   ];
+ 
+-  preCheck = ''
+-    # https://github.com/andrew-d/python-multipart/issues/41
+-    substituteInPlace multipart/tests/test_multipart.py \
+-      --replace "yaml.load" "yaml.safe_load"
+-  '';
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     mock
+@@ -47,6 +41,6 @@ buildPythonPackage rec {
+     description = "A streaming multipart parser for Python";
+     homepage = "https://github.com/andrew-d/python-multipart";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ ris ];
+   };
+ }

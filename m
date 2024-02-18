@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ispc: 1.22.0 -> 1.23.0
-Date: Sun, 18 Feb 2024 18:45:51 +0000
-Message-ID: <289332.merged.1708281951@nixpkgs.nixlore.dev>
-In-Reply-To: <289332@nixpkgs.nixlore.dev>
-References: <289332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_8: 8.0.101 -> 8.0.201
+Date: Sun, 18 Feb 2024 18:58:49 +0000
+Message-ID: <289432.c1951414466@nixpkgs.nixlore.dev>
+In-Reply-To: <289432@nixpkgs.nixlore.dev>
+References: <289432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289332
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289432#issuecomment-1951414466
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eef611c1b455350a4540a51bad0fb3749f65ef8.
+Closing in favor of #289808 due to build failures

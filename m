@@ -1,20 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
-Date: Sun, 18 Feb 2024 19:55:45 +0000
-Message-ID: <289664.c1951428891@nixpkgs.nixlore.dev>
-In-Reply-To: <289664@nixpkgs.nixlore.dev>
-References: <289664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.28.0 -> 0.29.0
+Date: Sun, 18 Feb 2024 19:57:47 +0000
+Message-ID: <289819.r1887315930@nixpkgs.nixlore.dev>
+In-Reply-To: <289819@nixpkgs.nixlore.dev>
+References: <289819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#issuecomment-1951428891
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289819#pullrequestreview-1887315930
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- gitbutler
-- gitbutler-ui
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,78 +1,259 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] scrutiny-collector: init at 0.7.2
-Date: Mon, 19 Feb 2024 09:58:19 +0000
-Message-ID: <289934.patch.96d9e2a14c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/scrutiny: init
+Date: Mon, 19 Feb 2024 09:58:20 +0000
+Message-ID: <289934.patch.88d637c6dd82@nixpkgs.nixlore.dev>
 In-Reply-To: <289934@nixpkgs.nixlore.dev>
 References: <289934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934/commits/96d9e2a14c5fa9aa8b80721ebdb31ce7e9ff2dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934/commits/88d637c6dd82e487b067925f79f76cbddabde598
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/sc/scrutiny-collector/package.nix | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/sc/scrutiny-collector/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/monitoring/scrutiny.nix  | 221 ++++++++++++++++++
+ 2 files changed, 222 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/scrutiny.nix
 
-diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ec022713e12e..aa5401af881c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -839,6 +839,7 @@
+   ./services/monitoring/riemann.nix
+   ./services/monitoring/rustdesk-server.nix
+   ./services/monitoring/scollector.nix
++  ./services/monitoring/scrutiny.nix
+   ./services/monitoring/smartd.nix
+   ./services/monitoring/snmpd.nix
+   ./services/monitoring/statsd.nix
+diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
 new file mode 100644
-index 000000000000..2c1ec9efb27f
+index 000000000000..454668a9a128
 --- /dev/null
-+++ b/pkgs/by-name/sc/scrutiny-collector/package.nix
-@@ -0,0 +1,53 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, makeWrapper
-+, smartmontools
-+, nixosTests
-+, lib
-+}:
++++ b/nixos/modules/services/monitoring/scrutiny.nix
+@@ -0,0 +1,221 @@
++{ config, lib, pkgs, ... }:
 +let
-+  version = "0.7.2";
++  cfg = config.services.scrutiny;
++  # Define the settings format used for this program
++  settingsFormat = pkgs.formats.yaml { };
 +in
-+buildGoModule rec {
-+  inherit version;
-+  pname = "scrutiny-collector";
++{
++  options = {
++    services.scrutiny = {
++      enable = lib.mkEnableOption "Enables the scrutiny web application.";
 +
-+  src = fetchFromGitHub {
-+    owner = "AnalogJ";
-+    repo = "scrutiny";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-UYKi+WTsasUaE6irzMAHr66k7wXyec8FXc8AWjEk0qs=";
++      package = lib.mkPackageOptionMD pkgs "scrutiny" { };
++
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Open the default ports in the firewall for Scrutiny.";
++      };
++
++      influxdb.enable = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = lib.mdDoc ''
++          Enables InfluxDB on the host system using the `services.influxdb2` NixOS module
++          with default options.
++
++          If you already have InfluxDB configured, or wish to connect to an external InfluxDB
++          instance, disable this option.
++        '';
++      };
++
++      settings = lib.mkOption {
++        description = lib.mdDoc ''
++          Scrutiny settings to be rendered into the configuration file.
++
++          See https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml.
++        '';
++        default = { };
++        type = lib.types.submodule {
++          freeformType = settingsFormat.type;
++
++          options.web.listen.port = lib.mkOption {
++            type = lib.types.port;
++            default = 8080;
++            description = lib.mdDoc "Port for web application to listen on.";
++          };
++
++          options.web.listen.host = lib.mkOption {
++            type = lib.types.str;
++            default = "0.0.0.0";
++            description = lib.mdDoc "Interface address for web application to bind to.";
++          };
++
++          options.web.listen.basepath = lib.mkOption {
++            type = lib.types.str;
++            default = "";
++            example = "/scrutiny";
++            description = lib.mdDoc ''
++              If Scrutiny will be behind a path prefixed reverse proxy, you can override this
++              value to serve Scrutiny on a subpath.
++            '';
++          };
++
++          options.log.level = lib.mkOption {
++            type = lib.types.enum [ "INFO" "DEBUG" ];
++            default = "INFO";
++            description = lib.mdDoc "Log level for Scrutiny.";
++          };
++
++          options.web.influxdb.scheme = lib.mkOption {
++            type = lib.types.str;
++            default = "http";
++            description = lib.mdDoc "URL scheme to use when connecting to InfluxDB.";
++          };
++
++          options.web.influxdb.host = lib.mkOption {
++            type = lib.types.str;
++            default = "0.0.0.0";
++            description = lib.mdDoc "IP or hostname of the InfluxDB instance.";
++          };
++
++          options.web.influxdb.port = lib.mkOption {
++            type = lib.types.port;
++            default = 8086;
++            description = lib.mdDoc "The port of the InfluxDB instance.";
++          };
++
++          options.web.influxdb.tls.insecure_skip_verify = lib.mkOption {
++            type = lib.types.bool;
++            default = false;
++            description = lib.mdDoc "Skip TLS verification when connecting to InfluxDB.";
++          };
++
++          options.web.influxdb.token = lib.mkOption {
++            type = lib.types.nullOr lib.types.str;
++            default = null;
++            description = lib.mdDoc "Authentication token for connecting to InfluxDB.";
++          };
++
++          options.web.influxdb.org = lib.mkOption {
++            type = lib.types.nullOr lib.types.str;
++            default = null;
++            description = lib.mdDoc "InfluxDB organisation under which to store data.";
++          };
++
++          options.web.influxdb.bucket = lib.mkOption {
++            type = lib.types.nullOr lib.types.str;
++            default = null;
++            description = lib.mdDoc "InfluxDB bucket in which to store data.";
++          };
++        };
++      };
++
++      collector = {
++        enable = lib.mkEnableOption "Enables the scrutiny metrics collector.";
++
++        package = lib.mkPackageOptionMD pkgs "scrutiny-collector" { };
++
++        schedule = lib.mkOption {
++          type = lib.types.str;
++          default = "*:0/15";
++          description = lib.mdDoc ''
++            How often to run the collector in systemd calendar format.
++          '';
++        };
++
++        settings = lib.mkOption {
++          description = lib.mdDoc ''
++            Collector settings to be rendered into the collector configuration file.
++
++            See https://github.com/AnalogJ/scrutiny/blob/master/example.collector.yaml.
++          '';
++          default = { };
++          type = lib.types.submodule {
++            freeformType = settingsFormat.type;
++
++            options.host.id = lib.mkOption {
++              type = lib.types.nullOr lib.types.str;
++              default = null;
++              description = lib.mdDoc "Host ID for identifying/labelling groups of disks";
++            };
++
++            options.api.endpoint = lib.mkOption {
++              type = lib.types.str;
++              default = "http://localhost:8080";
++              description = lib.mdDoc "Scrutiny app API endpoint for sending metrics to.";
++            };
++
++            options.log.level = lib.mkOption {
++              type = lib.types.enum [ "INFO" "DEBUG" ];
++              default = "INFO";
++              description = lib.mdDoc "Log level for Scrutiny collector.";
++            };
++          };
++        };
++      };
++    };
 +  };
 +
-+  subPackages = "collector/cmd/collector-metrics";
++  config = lib.mkIf (cfg.enable || cfg.collector.enable) {
++    services.influxdb2.enable = cfg.influxdb.enable;
 +
-+  vendorHash = "sha256-SiQw6pq0Fyy8Ia39S/Vgp9Mlfog2drtVn43g+GXiQuI=";
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.settings.web.listen.port ];
++    };
 +
-+  buildInputs = [ makeWrapper ];
++    services.smartd = lib.mkIf cfg.collector.enable {
++      enable = true;
++      extraOptions = [
++        "-A /var/log/smartd/"
++        "--interval=600"
++      ];
++    };
 +
-+  CGO_ENABLED = 0;
++    systemd = {
++      services = {
++        scrutiny = lib.mkIf cfg.enable {
++          description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds";
++          wantedBy = [ "multi-user.target" ];
++          after = [ "network.target" ];
++          environment = {
++            SCRUTINY_VERSION = "1";
++            SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
++            SCRUTINY_WEB_SRC_FRONTEND_PATH = "${cfg.package}/share/scrutiny";
++          };
++          serviceConfig = {
++            DynamicUser = true;
++            ExecStart = "${lib.getExe cfg.package} start --config ${settingsFormat.generate "scrutiny.yaml" cfg.settings}";
++            Restart = "always";
++            StateDirectory = "scrutiny";
++            StateDirectoryMode = "0750";
++          };
++        };
 +
-+  ldflags = [ "-extldflags=-static" ];
++        scrutiny-collector = lib.mkIf cfg.collector.enable {
++          description = "Scrutiny Collector Service";
++          environment = {
++            COLLECTOR_VERSION = "1";
++            COLLECTOR_API_ENDPOINT = cfg.collector.settings.api.endpoint;
++          };
++          serviceConfig = {
++            Type = "oneshot";
++            ExecStart = "${lib.getExe cfg.collector.package} run --config ${settingsFormat.generate "scrutiny-collector.yaml" cfg.collector.settings}";
++          };
++        };
++      };
 +
-+  tags = [ "static" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp $GOPATH/bin/collector-metrics $out/bin/scrutiny-collector-metrics
-+    wrapProgram $out/bin/scrutiny-collector-metrics \
-+      --prefix PATH : ${lib.makeBinPath [ smartmontools ]}
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests.scrutiny-collector = nixosTests.scrutiny;
-+
-+  meta = {
-+    description = "Hard disk metrics collector for Scrutiny.";
-+    homepage = "https://github.com/AnalogJ/scrutiny";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jnsgruk ];
-+    mainProgram = "scrutiny-collector-metrics";
-+    platforms = lib.platforms.linux;
++      timers = lib.mkIf cfg.collector.enable {
++        scrutiny-collector = {
++          timerConfig = {
++            OnCalendar = cfg.collector.schedule;
++            Persistent = true;
++            Unit = "scrutiny-collector.service";
++          };
++        };
++      };
++    };
 +  };
++
++  meta.maintainers = [ lib.maintainers.jnsgruk ];
 +}

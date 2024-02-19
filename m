@@ -1,46 +1,54 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/47] evilpixie: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:04 +0000
-Message-ID: <289980.patch.0b331402e902@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/47] gnome-obfuscate: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:05 +0000
+Message-ID: <289980.patch.86da15228fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/0b331402e902205973de1cc88fca2f57271cb09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/86da15228fb789cd23f6dd9d97b46828ce2d05e2
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/evilpixie/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/graphics/gnome-obfuscate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/evilpixie/default.nix b/pkgs/applications/graphics/evilpixie/default.nix
-index 49611f1709b7..8e6d8328a3cb 100644
---- a/pkgs/applications/graphics/evilpixie/default.nix
-+++ b/pkgs/applications/graphics/evilpixie/default.nix
-@@ -12,14 +12,14 @@
- , impy
+diff --git a/pkgs/applications/graphics/gnome-obfuscate/default.nix b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+index 3ea22fff3dc1..49499f7d7322 100644
+--- a/pkgs/applications/graphics/gnome-obfuscate/default.nix
++++ b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+@@ -18,7 +18,7 @@
+ , Foundation
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "evilpixie";
-   version = "0.3.1";
+   pname = "gnome-obfuscate";
+   version = "0.0.9";
  
-   src = fetchFromGitHub {
-     owner = "bcampbell";
-     repo = "evilpixie";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-+DdAN+xDOYxLgLHUlr75piTEPrWpuOyXvxckhBEl7yU=";
+@@ -26,13 +26,13 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Obfuscate";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-aUhzact437V/bSsG2Ddu2mC03LbyXFg+hJiuGy5NQfQ=";
    };
  
-@@ -51,5 +51,4 @@ stdenv.mkDerivation rec {
-     # https://github.com/bcampbell/evilpixie/issues/28
-       stdenv.isAarch64;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit (finalAttrs) src;
++    name = "${finalAttrs.pname}-${finalAttrs.version}";
+     hash = "sha256-HUQvdCmzjdmuJGDLtC/86yzbRimLzx+XbW29f+Ua48w=";
+   };
+ 
+@@ -66,4 +66,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "obfuscate";
+     maintainers = with maintainers; [ fgaz ];
    };
 -}
--
 +})

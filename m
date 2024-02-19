@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-replicate: 3.2.7 -> 3.2.8
-Date: Mon, 19 Feb 2024 14:52:07 +0000
-Message-ID: <289935.merged.1708354327@nixpkgs.nixlore.dev>
-In-Reply-To: <289935@nixpkgs.nixlore.dev>
-References: <289935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: reduce bundled dependencies
+Date: Mon, 19 Feb 2024 14:53:43 +0000
+Message-ID: <289945.rc1494668223@nixpkgs.nixlore.dev>
+In-Reply-To: <289945.patch.3bb588578735@nixpkgs.nixlore.dev>
+References: <289945@nixpkgs.nixlore.dev> <289945.patch.3bb588578735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289935
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289945#discussion_r1494668223
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddfebd8b92ccad03115e67d9afe68829746478a7.
+> diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
+> @@ -20,12 +20,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    rm --recursive --verbose include/{utf8,utf8.h,X11}
+> +  '';
+> +
+> +
+> +  preConfigure = ''
+> +    cmakeFlagsArray=(
+> +      $cmakeFlagsArray
+> +      "-DCMAKE_CXX_FLAGS=-I${lib.getDev utf8cpp}/include/utf8cpp -I${lib.getDev xorgproto}/include"
+
+Is it necessary to set -I for xorgproto?  I do not think other packages do so.

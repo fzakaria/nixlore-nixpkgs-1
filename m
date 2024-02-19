@@ -1,15 +1,34 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: 1.32 -> 1.39
-Date: Mon, 19 Feb 2024 13:36:30 +0000
-Message-ID: <289903.merged.1708349790@nixpkgs.nixlore.dev>
-In-Reply-To: <289903@nixpkgs.nixlore.dev>
-References: <289903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] untrunc-anthwlock: 2020.07.18 -> unstable-2021-11-21
+Date: Mon, 19 Feb 2024 13:37:00 +0000
+Message-ID: <289889.c1952471174@nixpkgs.nixlore.dev>
+In-Reply-To: <289889@nixpkgs.nixlore.dev>
+References: <289889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289903
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289889#issuecomment-1952471174
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb4931b030c4b8e73f77d692c733409b06381a14.
+It needs wrapping, otherwise it does not find GSettings schemas.
+
+``` patch
+modified   pkgs/tools/video/untrunc-anthwlock/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, ffmpeg_4, libui, unstableGitUpdater }:
++{ lib, stdenv, fetchFromGitHub, ffmpeg_4, libui, unstableGitUpdater, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation {
+   pname = "untrunc-anthwlock";
+@@ -11,6 +11,8 @@ stdenv.mkDerivation {
+     hash = "sha256-h+aFPhlbEM6EfCKbsJPelBY5ys7kv5K4rbK/HTHeEcw=";
+   };
+ 
++  nativeBuildInputs = [ wrapGAppsHook ];
++
+   buildInputs = [ ffmpeg_4 libui ];
+ 
+   buildPhase = ''
+```

@@ -1,18 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] construct: init at 0.1.0
-Date: Mon, 19 Feb 2024 03:46:35 +0000
-Message-ID: <289114.c1951641823@nixpkgs.nixlore.dev>
-In-Reply-To: <289114@nixpkgs.nixlore.dev>
-References: <289114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-02-16
+Date: Mon, 19 Feb 2024 06:18:59 +0000
+Message-ID: <289516.rc1494057647@nixpkgs.nixlore.dev>
+In-Reply-To: <289516.rc1493844174@nixpkgs.nixlore.dev>
+References: <289516@nixpkgs.nixlore.dev> <289516.rc1493844174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#issuecomment-1951641823
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289516#discussion_r1494057647
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much, @Thomas-de-Bock, that's very helpful :pray: If you feel like also creating a first release¹, that would be helpful from a package maintainer perspective. If not that's alright too as nixpkgs has a [package naming/versioning convention](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming) for software not providing a version (yet).
+> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+> @@ -6,14 +6,14 @@ let
+> [...]
+>      variant = "lts";
+>    };
+>  
+>    mainVariant = {
+> -    version = "6.6.15";
+> -    hash = "sha256-KHn4Ntm1QStgJRWzwmPYXEbEcuZcF4pWJ964wc6J2Wk=";
+> +    version = "6.7.5";
+> +    hash = "sha256-achx+rElMOdPUD0qU2TStrlJXZU71E89HVlM4tKf7WE=";
 
-————————————
-¹ [semver](https://semver.org) suggests an initial development release at 0.1.0 and increasing the patch number until the project is ready for its prime-time 1.0.0 release.
+have checked the commits and compared the config file, there seems no new flags

@@ -1,12 +1,12 @@
 From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] skimpdf: init at 1.7.2
-Date: Mon, 19 Feb 2024 03:20:48 +0000
-Message-ID: <277052.rc1493961799@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2024 03:21:48 +0000
+Message-ID: <277052.rc1493963040@nixpkgs.nixlore.dev>
 In-Reply-To: <277052.rc1485632123@nixpkgs.nixlore.dev>
 References: <277052@nixpkgs.nixlore.dev> <277052.rc1485632123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277052#discussion_r1493961799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277052#discussion_r1493963040
 X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.bsd0;
 > +    mainProgram = "Skim.app";
 
-There is only Skim.app so the mainProgram tag should be fine
+Oh wait sorry, for some reason my changes to the installPhase did not get synced, fixing it right now

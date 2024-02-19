@@ -1,27 +1,31 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-02-16
-Date: Mon, 19 Feb 2024 06:18:59 +0000
-Message-ID: <289516.rc1494057647@nixpkgs.nixlore.dev>
-In-Reply-To: <289516.rc1493844174@nixpkgs.nixlore.dev>
-References: <289516@nixpkgs.nixlore.dev> <289516.rc1493844174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myrescue: init at 0.9.8
+Date: Mon, 19 Feb 2024 07:36:27 +0000
+Message-ID: <289546.rc1494117664@nixpkgs.nixlore.dev>
+In-Reply-To: <289546.rc1493752689@nixpkgs.nixlore.dev>
+References: <289546@nixpkgs.nixlore.dev> <289546.rc1493752689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289516#discussion_r1494057647
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289546#discussion_r1494117664
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -6,14 +6,14 @@ let
+> diff --git a/pkgs/by-name/my/myrescue/0001-darwin-build-fixes.patch b/pkgs/by-name/my/myrescue/0001-darwin-build-fixes.patch
+> @@ -0,0 +1,79 @@
 > [...]
->      variant = "lts";
->    };
->  
->    mainVariant = {
-> -    version = "6.6.15";
-> -    hash = "sha256-KHn4Ntm1QStgJRWzwmPYXEbEcuZcF4pWJ964wc6J2Wk=";
-> +    version = "6.7.5";
-> +    hash = "sha256-achx+rElMOdPUD0qU2TStrlJXZU71E89HVlM4tKf7WE=";
+> +---
+> + compat.h              | 9 +++++++++
+> + myrescue-bitmap2ppm.c | 1 +
+> + myrescue-stat.c       | 1 +
+> + myrescue.c            | 5 +++++
+> + 4 files changed, 16 insertions(+)
+> + create mode 100644 src/compat.h
+> +
 
-have checked the commits and compared the config file, there seems no new flags
+Thanks for the explanation and added context, @a-n-n-a-l-e-e, much appreciated. Yes, git includes those lines when formatting patches, yet the `patch` utility does not need them in order to patch the sources, although I think `git apply` does.
+
+What I've observed in nixpkgs is that superfluous or (overly) verbose information should be stripped before findings its way into nixpkgs, hence my above comment. I could be wrong or the convenience to generate and maintaining patches for nix packages has more value in this case.
+
+If you have links to resources for nixpkgs' best practices do post them, happy to learn 🙂

@@ -1,15 +1,27 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: Init at unstable-2023-10-31
-Date: Wed, 14 Feb 2024 20:15:11 +0000
-Message-ID: <264517.closed.1707941711@nixpkgs.nixlore.dev>
-In-Reply-To: <264517@nixpkgs.nixlore.dev>
-References: <264517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
+Date: Mon, 19 Feb 2024 15:50:35 +0000
+Message-ID: <264454.rc1494758880@nixpkgs.nixlore.dev>
+In-Reply-To: <264454.rc1376887012@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev> <264454.rc1376887012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264517
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#discussion_r1494758880
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/portmaster/default.nix b/pkgs/applications/networking/portmaster/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-XlFPM6EaoSGOV39aZW6fG9Quacw7Z4lSxDeSW2excL0=";
+> +  };
+> +
+> +  vendorHash = "sha256-dj+XDrcbZXdIj1WlTb5Y+v88by54t3R8zLujjtKiudA=";
+> +
+> +  # integration tests require root access
+> +  doCheck = false;
+
+Upstream provides a systemd service file :3

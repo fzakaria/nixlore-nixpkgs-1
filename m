@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.etc.overlay.enable crashes systemd when doing switch-to-configuration test
-Date: Mon, 19 Feb 2024 22:32:19 +0000
-Message-ID: <287261.c1953233234@nixpkgs.nixlore.dev>
-In-Reply-To: <287261@nixpkgs.nixlore.dev>
-References: <287261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mingw32 support qtbase
+Date: Mon, 19 Feb 2024 22:38:21 +0000
+Message-ID: <287077.c1953237733@nixpkgs.nixlore.dev>
+In-Reply-To: <287077@nixpkgs.nixlore.dev>
+References: <287077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287261#issuecomment-1953233234
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287077#issuecomment-1953237733
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it's reusing the same loop device when mounting the new overlay...
+@ofborg build citra-canary

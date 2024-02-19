@@ -1,51 +1,49 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wordpress: prefer 'umask' over 'chmod'
-Date: Mon, 19 Feb 2024 19:46:32 +0000
-Message-ID: <290018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wordpress: prefer 'umask' over 'chmod'
+Date: Mon, 19 Feb 2024 19:46:33 +0000
+Message-ID: <290018.patch.0e4d7c352cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <290018@nixpkgs.nixlore.dev>
+References: <290018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290018/commits/0e4d7c352cfafae5e4dfbf7caab152a31bc5b1de
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #121293
-
-sadly I do not have a live page, so please test it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/wordpress.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290018
-base-commit: ad63eec6c19c8686527f55692802c400165c7b7e
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+index 2f7306309d69..3304b4ae410b 100644
+--- a/nixos/modules/services/web-apps/wordpress.nix
++++ b/nixos/modules/services/web-apps/wordpress.nix
+@@ -91,13 +91,11 @@ let
+     # The match in this line is not a typo, see https://github.com/NixOS/nixpkgs/pull/124839
+     grep -q "LOOGGED_IN_KEY" "${hostStateDir}/secret-keys.php" && rm "${hostStateDir}/secret-keys.php"
+     if ! test -e "${hostStateDir}/secret-keys.php"; then
+-      umask 0177
+-      echo "<?php" >> "${hostStateDir}/secret-keys.php"
+-      ${concatMapStringsSep "\n" (var: ''
+-        echo "define('${var}', '`tr -dc a-zA-Z0-9 </dev/urandom | head -c 64`');" >> "${hostStateDir}/secret-keys.php"
+-      '') secretsVars}
+-      echo "?>" >> "${hostStateDir}/secret-keys.php"
+-      chmod 440 "${hostStateDir}/secret-keys.php"
++      install -m 0440 /dev/stdin "${hostStateDir}/secret-keys.php" << EOF
++    <?php
++    ${concatMapStringsSep "\n" (var: ''define('${var}', "$(tr -dc a-zA-Z0-9 </dev/urandom | head -c 64)");'') secretsVars}
++    ?>
++    EOF
+     fi
+   '';
+ 
+@@ -468,6 +466,7 @@ in
+             Type = "oneshot";
+             User = user;
+             Group = webserver.group;
++            UMask = "0117";
+           };
+       })) eachSite)
+ 

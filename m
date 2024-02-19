@@ -1,46 +1,55 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glib: switch elfutils in for abandoned libelf
-Date: Mon, 19 Feb 2024 21:29:26 +0000
-Message-ID: <290034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib: switch elfutils in for abandoned libelf
+Date: Mon, 19 Feb 2024 21:29:27 +0000
+Message-ID: <290034.patch.7517f8edd06c@nixpkgs.nixlore.dev>
+In-Reply-To: <290034@nixpkgs.nixlore.dev>
+References: <290034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290034/commits/7517f8edd06c02e2d773e2545f881eebc7de724f
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Swapped out `libelf` for `elfutils` in `glib`; as #271473 notes:
-
-> `libelf` did not see an update since 2014: https://github.com/Distrotech/libelf. `elfutils` is a popular API-compatible ELF parser that most users expect.
-
-I targeted staging since `glib` is at the base of a lot of packages. I did build various GNOME things (`gnome.gnome-shell`, for instance). 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+On Darwin and non-Linux, don't provide anything.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290034
-base-commit: 4c8189429694279c89400d3d0e207c2ac154ea97
+ pkgs/development/libraries/glib/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 9a5569cd1543..c71b24107f6b 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -9,7 +9,7 @@
+ , pkg-config
+ , perl
+ , python3
+-, libiconv, zlib, libffi, pcre2, libelf, gnome, libselinux, bash, gnum4, gtk-doc, docbook_xsl, docbook_xml_dtd_45, libxslt
++, libiconv, zlib, libffi, pcre2, elfutils, gnome, libselinux, bash, gnum4, gtk-doc, docbook_xsl, docbook_xml_dtd_45, libxslt
+ # use util-linuxMinimal to avoid circular dependency (util-linux, systemd, glib)
+ , util-linuxMinimal ? null
+ , buildPackages
+@@ -110,12 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
+   setupHook = ./setup-hook.sh;
+ 
+   buildInputs = [
+-    libelf
+     finalAttrs.setupHook
+     pcre2
+   ] ++ lib.optionals (!stdenv.hostPlatform.isWindows) [
+     bash gnum4 # install glib-gettextize and m4 macros for other apps to use
+   ] ++ lib.optionals stdenv.isLinux [
++    elfutils
+     libselinux
+     util-linuxMinimal # for libmount
+   ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+@@ -158,6 +158,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dgtk_doc=${lib.boolToString buildDocs}"
+     "-Dnls=enabled"
+     "-Ddevbindir=${placeholder "dev"}/bin"
++  ] ++ lib.optionals (!stdenv.isLinux) [
++    "-Dlibelf=disabled"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     "-Dman=true"                # broken on Darwin
+   ] ++ lib.optionals stdenv.isFreeBSD [

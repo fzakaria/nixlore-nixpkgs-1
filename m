@@ -1,15 +1,17 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Allow streaming layered containers with non-root Nix store
-Date: Mon, 19 Feb 2024 08:50:14 +0000
-Message-ID: <282886.c1951967991@nixpkgs.nixlore.dev>
-In-Reply-To: <282886@nixpkgs.nixlore.dev>
-References: <282886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
+Date: Mon, 19 Feb 2024 18:12:47 +0000
+Message-ID: <282912.c1952976773@nixpkgs.nixlore.dev>
+In-Reply-To: <282912@nixpkgs.nixlore.dev>
+References: <282912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282886#issuecomment-1951967991
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#issuecomment-1952976773
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependencies are in, so I think this is ready for review.
+@phaer any other thoughts / need any help?
+
+Looks like 3.2 is also out: https://github.com/NixOS/nixpkgs/pull/288494

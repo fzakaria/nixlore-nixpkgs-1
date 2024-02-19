@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Refactor icu and init 74.2
-Date: Mon, 19 Feb 2024 12:29:50 +0000
-Message-ID: <289814.c1952350966@nixpkgs.nixlore.dev>
-In-Reply-To: <289814@nixpkgs.nixlore.dev>
-References: <289814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shittier: init at unstable-2023-12-22
+Date: Mon, 19 Feb 2024 12:36:58 +0000
+Message-ID: <289931.rc1494487502@nixpkgs.nixlore.dev>
+In-Reply-To: <289931.patch.560f6dfb3e6e@nixpkgs.nixlore.dev>
+References: <289931@nixpkgs.nixlore.dev> <289931.patch.560f6dfb3e6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814#issuecomment-1952350966
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289931#discussion_r1494487502
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I meant derivation hash change, the rest seem to be preserved (as SRI and non-SRI forms of sha256 are supposed to be treated as the same actual fixed-output requirement and thus not change the output hash). So I guess it's 66 and the new 74 that need the most attention, if the rest has the same builds as before and nobody has complained, probably they are fine…
+> diff --git a/pkgs/by-name/sh/shittier/package.nix b/pkgs/by-name/sh/shittier/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "shittier";
+> +  # No tagged release on GitHub yet
+> +  # Commit corresponds to release tagged as 0.1.1 on [npm](https://www.npmjs.com/package/shittier)
+> +  # See issue https://github.com/rohitdhas/shittier/issues/7
+> +  version = "unstable-2023-12-22";
+
+```suggestion
+  version = "0-unstable-2023-12-22";
+```

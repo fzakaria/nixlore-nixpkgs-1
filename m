@@ -1,43 +1,43 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/47] hikounomizu: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:27 +0000
-Message-ID: <289980.patch.07eab6751d64@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/47] powermanga: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:28 +0000
+Message-ID: <289980.patch.31632edf3bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/07eab6751d6462a97d9cec18673ffd9c89973f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/31632edf3bbe6bbf1164a37d8ebcdf97d3e5c3db
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/hikounomizu/default.nix | 6 +++---
+ pkgs/games/powermanga/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/hikounomizu/default.nix b/pkgs/games/hikounomizu/default.nix
-index bca6c8ecf8b9..6e05a17b082e 100644
---- a/pkgs/games/hikounomizu/default.nix
-+++ b/pkgs/games/hikounomizu/default.nix
-@@ -22,12 +22,12 @@
- , bc
+diff --git a/pkgs/games/powermanga/default.nix b/pkgs/games/powermanga/default.nix
+index 25a1df5211a3..5f82eaebb8eb 100644
+--- a/pkgs/games/powermanga/default.nix
++++ b/pkgs/games/powermanga/default.nix
+@@ -8,12 +8,12 @@
+ , libpng
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "hikounomizu";
-   version = "1.0.1";
+   pname = "powermanga";
+   version = "0.93.1";
  
    src = fetchurl {
--    url = "http://download.tuxfamily.org/hnm/${version}/hikounomizu-${version}-src.tar.bz2";
-+    url = "http://download.tuxfamily.org/hnm/${finalAttrs.version}/hikounomizu-${finalAttrs.version}-src.tar.bz2";
-     hash = "sha256-3wRhe6CDq1dD0SObAygfqslYJx+EM3LM3rj6HI0whYU=";
+-    url = "https://linux.tlk.fr/games/Powermanga/download/powermanga-${version}.tgz";
++    url = "https://linux.tlk.fr/games/Powermanga/download/powermanga-${finalAttrs.version}.tgz";
+     sha256 = "sha256-2nU/zoOQWm2z/Y6mXHDFfWYjYshsQp1saVRBcUT5Q+g=";
    };
  
-@@ -78,4 +78,4 @@ stdenv.mkDerivation rec {
-     license = [ licenses.gpl3Plus licenses.lal13 ];
+@@ -56,4 +56,4 @@ stdenv.mkDerivation rec {
      platforms = platforms.all;
+     broken = stdenv.isDarwin;
    };
 -}
 +})

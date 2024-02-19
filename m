@@ -1,31 +1,46 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/47] littlegptracker: remove unused rec
-Date: Mon, 19 Feb 2024 15:54:59 +0000
-Message-ID: <289980.patch.b60f8fb6ca1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/47] pr2-clone: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:00 +0000
+Message-ID: <289980.patch.58316e3a9eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/b60f8fb6ca1be868896ff762b26052fe695f79ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/58316e3a9eb0eabb26164b548dd897a2411245b1
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/littlegptracker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/audio/pt2-clone/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/littlegptracker/default.nix b/pkgs/applications/audio/littlegptracker/default.nix
-index 846936e65f6a..198e7067b065 100644
---- a/pkgs/applications/audio/littlegptracker/default.nix
-+++ b/pkgs/applications/audio/littlegptracker/default.nix
-@@ -6,7 +6,7 @@
- , Foundation
+diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
+index b8775bc23532..bd18a9c0e8fb 100644
+--- a/pkgs/applications/audio/pt2-clone/default.nix
++++ b/pkgs/applications/audio/pt2-clone/default.nix
+@@ -6,14 +6,14 @@
+ , SDL2
  }:
  
 -stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "littlegptracker";
-   version = "unstable-2020-11-26";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pt2-clone";
+   version = "1.66.1";
  
+   src = fetchFromGitHub {
+     owner = "8bitbubsy";
+     repo = "pt2-clone";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-j7VPC1sj1Q+wL2TBgv06uYLPqym8F57HG1SRvj0Ggeo=";
+   };
+ 
+@@ -40,5 +40,4 @@ stdenv.mkDerivation rec {
+     # > This code is NOT big-endian compatible
+     platforms = platforms.littleEndian;
+   };
+-}
+-
++})

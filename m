@@ -1,30 +1,17 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hivelytracker: set mainProgram
-Date: Mon, 19 Feb 2024 14:20:37 +0000
-Message-ID: <289968.patch.42b1f8416bab@nixpkgs.nixlore.dev>
-In-Reply-To: <289968@nixpkgs.nixlore.dev>
-References: <289968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pet: 0.6.1 -> 0.6.2
+Date: Mon, 19 Feb 2024 14:22:51 +0000
+Message-ID: <289965.r1888533629@nixpkgs.nixlore.dev>
+In-Reply-To: <289965@nixpkgs.nixlore.dev>
+References: <289965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289968/commits/42b1f8416babc91f3c664956dd83a67e49a2f32e
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289965#pullrequestreview-1888533629
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/hivelytracker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
-index b8d624bd296b..1cb17c40a1ce 100644
---- a/pkgs/applications/audio/hivelytracker/default.nix
-+++ b/pkgs/applications/audio/hivelytracker/default.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.bsd3;
-     platforms = platforms.all;
-+    mainProgram = "hivelytracker";
-     maintainers = with maintainers; [ fgaz ];
-     broken = stdenv.isDarwin; # TODO: try to use xcbuild
-   };
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>

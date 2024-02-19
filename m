@@ -1,39 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] goattracker,goattracker-stereo: add newlines to hooks
-Date: Mon, 19 Feb 2024 14:25:05 +0000
-Message-ID: <289970.patch.edb72f2a3af1@nixpkgs.nixlore.dev>
-In-Reply-To: <289970@nixpkgs.nixlore.dev>
-References: <289970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: 3.0.0 -> 3.1.0
+Date: Mon, 19 Feb 2024 14:25:45 +0000
+Message-ID: <289941.merged.1708352745@nixpkgs.nixlore.dev>
+In-Reply-To: <289941@nixpkgs.nixlore.dev>
+References: <289941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289970/commits/edb72f2a3af1c132846b864b867837e1014bd6f4
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289941
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/goattracker/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/goattracker/default.nix b/pkgs/applications/audio/goattracker/default.nix
-index a17b13b9298f..106cb313881b 100644
---- a/pkgs/applications/audio/goattracker/default.nix
-+++ b/pkgs/applications/audio/goattracker/default.nix
-@@ -43,10 +43,14 @@ in stdenv.mkDerivation rec {
-   makeFlags = [ "PREFIX=$(out)/bin/" ];
- 
-   # The zip contains some build artifacts.
--  prePatch = "make clean";
-+  prePatch = ''
-+    make clean
-+  '';
- 
-   # The destination does not get created automatically.
--  preBuild = "mkdir -p $out/bin";
-+  preBuild = ''
-+    mkdir -p $out/bin
-+  '';
- 
-   # Other files get installed during the build phase.
-   installPhase = ''
+Merged into master as e27d391266dc1c93b5a8c0f9c97fb5cc24c9cfc4.

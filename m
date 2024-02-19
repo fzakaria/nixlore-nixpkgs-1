@@ -1,29 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns2tcp: init at 0.5.2
-Date: Mon, 19 Feb 2024 02:20:14 +0000
-Message-ID: <288124.rc1493934061@nixpkgs.nixlore.dev>
-In-Reply-To: <288124.patch.3fedc5e11961@nixpkgs.nixlore.dev>
-References: <288124@nixpkgs.nixlore.dev> <288124.patch.3fedc5e11961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: don't login if image exists locally
+Date: Mon, 19 Feb 2024 03:39:09 +0000
+Message-ID: <288215.rc1493971120@nixpkgs.nixlore.dev>
+In-Reply-To: <288215.rc1493854487@nixpkgs.nixlore.dev>
+References: <288215@nixpkgs.nixlore.dev> <288215.rc1493854487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288124#discussion_r1493934061
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288215#discussion_r1493971120
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dn/dns2tcp/package.nix b/pkgs/by-name/dn/dns2tcp/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-oBKkuQGVQNVzx8pds3qkZkZpwg8b44g1ovonrq2nqKw=";
-> +  };
-> +
-> +  patches = [
-> +    # fixes gcc-10 build issues.
-> +    (fetchpatch {
-> +      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/86b518ce169e88488d71c6b0270d4fc814dc1fbc/debian/patches/01_fix_gcc10_issues.patch.";
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -255,7 +255,9 @@ let
+>            ${cfg.backend} login \
+>            ${container.login.registry} \
+>            --username ${container.login.username} \
+> -          --password-stdin < ${container.login.passwordFile}
+> +          --password-stdin < ${container.login.passwordFile} \
+> +          || ${cfg.backend} image inspect ${container.image} >/dev/null \ # check if image exist locally
 
-```suggestion
-      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/86b518ce169e88488d71c6b0270d4fc814dc1fbc/debian/patches/01_fix_gcc10_issues.patch";
-```
+thanks! updated

@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] git-filter-repo: fix broken --help option
-Date: Mon, 19 Feb 2024 10:25:02 +0000
-Message-ID: <288999.rc1494332147@nixpkgs.nixlore.dev>
-In-Reply-To: <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
-References: <288999@nixpkgs.nixlore.dev> <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.fileset.toList: init
+Date: Mon, 19 Feb 2024 10:25:33 +0000
+Message-ID: <288677.c1952142426@nixpkgs.nixlore.dev>
+In-Reply-To: <288677@nixpkgs.nixlore.dev>
+References: <288677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999#discussion_r1494332147
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288677#issuecomment-1952142426
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
-> @@ -13,10 +15,21 @@ buildPythonPackage rec {
-> [...]
-> +    })
-> +    (fetchFromGitHub {
-> +      name = "docs";
-> +      owner = "newren";
-> +      repo = pname;
-> +      rev = "01ead411966a83dfcfb35f9d2e8a9f7f215eaa65";
-> +      hash = "sha256-Z/3w3Rguo8sfuc/OQ25eFbMfiOHjxQqPY6S32zuvoY4=";
-> +    })
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think it would be easier to understand declaring a variable named `docs` rather than using srcs.
+https://discourse.nixos.org/t/tweag-nix-dev-update-54/39990/1

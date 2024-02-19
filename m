@@ -1,24 +1,20 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speex: add mingw support
-Date: Mon, 19 Feb 2024 19:19:41 +0000
-Message-ID: <289986.rc1494947614@nixpkgs.nixlore.dev>
-In-Reply-To: <289986.rc1494898127@nixpkgs.nixlore.dev>
-References: <289986@nixpkgs.nixlore.dev> <289986.rc1494898127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] slack: 4.36.138 -> 4.36.140
+Date: Mon, 19 Feb 2024 19:21:08 +0000
+Message-ID: <290011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289986#discussion_r1494947614
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290011
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/speex/default.nix b/pkgs/development/libraries/speex/default.nix
-> @@ -16,19 +24,20 @@ stdenv.mkDerivation rec {
->    outputs = [ "out" "dev" "doc" ];
->  
->    nativeBuildInputs = [ autoreconfHook pkg-config ];
-> -  buildInputs = [ fftw speexdsp ];
-> +  buildInputs = [ speexdsp ]
-> +    ++ lib.optionals withFft [ fftw ];
+Bot-based backport to `release-23.11`, triggered by a label in #287082.
 
-Fixed
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290011
+base-commit: f74663f3fbba3fc2134233b18d30e09038c76fa2

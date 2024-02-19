@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.identify: 2.5.34 -> 2.5.35
-Date: Mon, 19 Feb 2024 23:03:34 +0000
-Message-ID: <289991.c1953256020@nixpkgs.nixlore.dev>
-In-Reply-To: <289991@nixpkgs.nixlore.dev>
-References: <289991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: add emantor as maintainer
+Date: Mon, 19 Feb 2024 23:04:34 +0000
+Message-ID: <289918.merged.1708383874@nixpkgs.nixlore.dev>
+In-Reply-To: <289918@nixpkgs.nixlore.dev>
+References: <289918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289991#issuecomment-1953256020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289918
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- pre-commit
-- pre-commit.dist
-- python311Packages.identify
-- python311Packages.identify.dist
-- python312Packages.identify
-- python312Packages.identify.dist
+Merged into master as 8f6ba740eb887ea592f9af142b2c99cbd55d1b93.

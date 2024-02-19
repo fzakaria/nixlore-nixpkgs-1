@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: use wrapper to avoid rebuild
-Date: Mon, 19 Feb 2024 19:39:51 +0000
-Message-ID: <289765.merged.1708371591@nixpkgs.nixlore.dev>
-In-Reply-To: <289765@nixpkgs.nixlore.dev>
-References: <289765@nixpkgs.nixlore.dev>
+Subject: Re: Investigate failing PR check (check-by-name)
+Date: Mon, 19 Feb 2024 19:56:35 +0000
+Message-ID: <289649.c1953086529@nixpkgs.nixlore.dev>
+In-Reply-To: <289649@nixpkgs.nixlore.dev>
+References: <289649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289765
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289649#issuecomment-1953086529
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f3d631ae29cfe9a37eb1ba46179dbd1fe043512.
+See https://github.com/NixOS/nixpkgs/pull/289751
+
+In this case it wasn't a ratchet check (relative) failure, but rather an absolute failure, the PR shouldn't have been merged at all.

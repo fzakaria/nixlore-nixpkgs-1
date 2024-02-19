@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lablgtk3: fix build with Clang
-Date: Mon, 19 Feb 2024 08:00:53 +0000
-Message-ID: <288381.merged.1708329653@nixpkgs.nixlore.dev>
-In-Reply-To: <288381@nixpkgs.nixlore.dev>
-References: <288381@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mlgmpidl:_1.12.15_=E2=86=92_1.13.?= =?utf-8?q?0?=
+Date: Mon, 19 Feb 2024 08:50:33 +0000
+Message-ID: <288290.merged.1708332633@nixpkgs.nixlore.dev>
+In-Reply-To: <288290@nixpkgs.nixlore.dev>
+References: <288290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288290
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdf4f3570a47dd722db6922440c0b8cbb81e754c.
+Merged into master as a8f67ac83da85247b7863eb28046875233e61a5c.

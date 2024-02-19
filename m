@@ -1,62 +1,117 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.1.4 -> 0.1.5
-Date: Mon, 19 Feb 2024 13:06:39 +0000
-Message-ID: <289959.patch.9b0e483241c1@nixpkgs.nixlore.dev>
-In-Reply-To: <289959@nixpkgs.nixlore.dev>
-References: <289959@nixpkgs.nixlore.dev>
+Subject: Build failure: zeek 6.0.2 on Darwin aarch64
+Date: Mon, 19 Feb 2024 13:07:47 +0000
+Message-ID: <289960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289959/commits/9b0e483241c1e53e288c22f4c70ac27b590550ec
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289960
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/uv/compare/0.1.4...0.1.5
----
- pkgs/by-name/uv/uv/Cargo.lock  | 3 ++-
- pkgs/by-name/uv/uv/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
-index 5466f637ef71..e6331640f250 100644
---- a/pkgs/by-name/uv/uv/Cargo.lock
-+++ b/pkgs/by-name/uv/uv/Cargo.lock
-@@ -1237,6 +1237,7 @@ name = "gourgeist"
- version = "0.0.4"
- dependencies = [
-  "anstream",
-+ "cachedir",
-  "camino",
-  "clap",
-  "directories",
-@@ -4115,7 +4116,7 @@ checksum = "f00cc9702ca12d3c81455259621e676d0f7251cec66a21e98fe2e9a37db93b2a"
- 
- [[package]]
- name = "uv"
--version = "0.1.4"
-+version = "0.1.5"
- dependencies = [
-  "anstream",
-  "anyhow",
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index aa05d6517d91..52d3bdb3465a 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -15,14 +15,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "uv";
--  version = "0.1.4";
-+  version = "0.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     rev = version;
--    hash = "sha256-0bG1nReTaNqjHXCeW8gg3AWfXpsm8KulX6jsZQMVLlg=";
-+    hash = "sha256-aiTec1uWcLcCA03qki5EE7Yy4Ne2+kXu9YtIVIAyd+o=";
-   };
- 
-   cargoDeps = rustPlatform.importCargoLock {
+Steps to reproduce the behavior:
+1. build `zeek`
+
+### Build log
+
+```
+[ 70%] Built target btest-peers
+[ 70%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/data.cc.o
+[ 71%] Building CXX object doc/_examples/CMakeFiles/synopsis.dir/synopsis.cc.o
+[ 72%] Building CXX object doc/_examples/CMakeFiles/comm.dir/comm.cc.o
+[ 73%] Building CXX object doc/_examples/CMakeFiles/stores.dir/stores.cc.o
+[ 73%] Building CXX object doc/_examples/CMakeFiles/ping.dir/ping.cc.o
+[ 74%] Linking CXX executable ../../bin/synopsis
+[ 74%] Built target synopsis
+[ 75%] Building CXX object doc/_examples/CMakeFiles/pong.dir/pong.cc.o
+[ 76%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/detail/peer_status_map.cc.o
+[ 77%] Linking CXX executable ../../bin/comm
+[ 78%] Linking CXX executable ../../bin/stores
+[ 78%] Built target comm
+[ 79%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/domain_options.cc.o
+[ 79%] Built target stores
+[ 80%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/error.cc.o
+[ 80%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/filter_type.cc.o
+[ 81%] Linking CXX executable ../../bin/ping
+[ 81%] Built target ping
+[ 82%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/internal/channel.cc.o
+[ 83%] Linking CXX executable ../../bin/pong
+[ 83%] Built target pong
+[ 84%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/internal/core_actor.cc.o
+[ 85%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/internal/json_type_mapper.cc.o
+[ 86%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/internal/metric_collector.cc.o
+[ 86%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/internal/metric_exporter.cc.o
+[ 87%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/master.cc.o
+[ 88%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/publisher.cc.o
+[ 89%] Linking CXX shared module ../../python/broker/_broker.so
+/nix/store/fjw794m67an9sm25vghjgms23nmhw06q-cctools-binutils-darwin-16.0.6-973.0.1/bin/strip: error: unknown argument '-u'
+make[2]: *** [bindings/python/CMakeFiles/_broker.dir/build.make:168: python/broker/_broker.so] Error 1
+make[2]: *** Deleting file 'python/broker/_broker.so'
+make[1]: *** [CMakeFiles/Makefile2:297: bindings/python/CMakeFiles/_broker.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 90%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/radix_tree.cc.o
+[ 90%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/status.cc.o
+[ 91%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/status_subscriber.cc.o
+[ 92%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/store.cc.o
+[ 93%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/store_event.cc.o
+[ 93%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/subscriber.cc.o
+[ 94%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/system/peering.cc.o
+[ 95%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/system/shutdown.cc.o
+[ 96%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/telemetry/histogram.cc.o
+[ 96%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/test.cc.o
+[ 97%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/topic.cc.o
+[ 98%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/zeek.cc.o
+[100%] Linking CXX executable ../bin/broker-test
+[100%] Built target broker-test
+make: *** [Makefile:146: all] Error 2
+error: builder for '/nix/store/c9b6wp078bhqjb3fzx2dq5dbgvy5a3cj-zeek-broker-unstable-2023-02-01.drv' failed with exit code 2;
+       last 10 log lines:
+       > [ 93%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/subscriber.cc.o
+       > [ 94%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/system/peering.cc.o
+       > [ 95%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/system/shutdown.cc.o
+       > [ 96%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/telemetry/histogram.cc.o
+       > [ 96%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/test.cc.o
+       > [ 97%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/topic.cc.o
+       > [ 98%] Building CXX object tests/CMakeFiles/broker-test.dir/cpp/zeek.cc.o
+       > [100%] Linking CXX executable ../bin/broker-test
+       > [100%] Built target broker-test
+       > make: *** [Makefile:146: all] Error 2
+       For full logs, run 'nix-store -l /nix/store/c9b6wp078bhqjb3fzx2dq5dbgvy5a3cj-zeek-broker-unstable-2023-02-01.drv'.
+error: 1 dependencies of derivation '/nix/store/am5b4ismiqskh4pb4prq2fxi5zblgszz-zeek-6.0.2.drv' failed to build
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+@pSub @marsam @tobim 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.3.0, macOS 14.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - channels(os): `"NUR, darwin, home-manager-23.11.tar.gz, nixpkgs-23.11-darwin"`
+ - nixpkgs: `/Users/os/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289960

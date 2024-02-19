@@ -1,60 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: 3.28.2 -> 3.28.3
-Date: Mon, 19 Feb 2024 21:47:02 +0000
-Message-ID: <290037.patch.a9de206ed488@nixpkgs.nixlore.dev>
-In-Reply-To: <290037@nixpkgs.nixlore.dev>
-References: <290037@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vector:_0.35.0_=E2=86=92_0.36.0?=
+Date: Mon, 19 Feb 2024 21:52:50 +0000
+Message-ID: <289981.merged.1708379570@nixpkgs.nixlore.dev>
+In-Reply-To: <289981@nixpkgs.nixlore.dev>
+References: <289981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290037/commits/a9de206ed4883520cbbb39ac7e3a8afad443f913
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289981
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it added trivial updater.
-
-Changes: https://gitlab.kitware.com/cmake/cmake/-/compare/v3.28.2...v3.28.3?from_project_id=541&straight=false
----
- pkgs/by-name/cm/cmake/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index 07161b65b076..e3bc8b234bc2 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -29,6 +29,7 @@
- , buildDocs ? !(isMinimalBuild || (uiToolkits == []))
- , darwin
- , libsForQt5
-+, gitUpdater
- }:
- 
- let
-@@ -46,11 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString isMinimalBuild "-minimal"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.28.2";
-+  version = "3.28.3";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
--    hash = "sha256-FGb4ctwcIm83PPj7pCMO0hao8Qi9VLR3tczf2eotEko=";
-+    hash = "sha256-crdXDlyFk95qxKtDO3PqsYxfsyiIBGDIbOMmCBQa1cE=";
-   };
- 
-   patches = [
-@@ -177,6 +178,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = false; # fails
- 
-+  passthru.updateScript = gitUpdater {
-+    url = "https://gitlab.kitware.com/cmake/cmake.git";
-+    rev-prefix = "v";
-+    ignoredVersions = "-"; # -rc1 and friends
-+  };
-+
-   meta = {
-     homepage = "https://cmake.org/";
-     description = "Cross-platform, open-source build system generator";
+Merged into master as b2b66f25751cc756713518376ddae6d14004c573.

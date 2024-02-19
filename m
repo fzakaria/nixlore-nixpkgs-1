@@ -1,31 +1,45 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/47] yaup: remove unused rec
-Date: Mon, 19 Feb 2024 15:55:12 +0000
-Message-ID: <289980.patch.08334dba1d2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/47] twemoji-color-font: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:13 +0000
+Message-ID: <289980.patch.de0d9fb92387@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/08334dba1d2a7d35a57b0c7496175a2b43ab36a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/de0d9fb92387035395ab09cba8d9a97dbc57e53e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/yaup/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/data/fonts/twemoji-color-font/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/yaup/default.nix b/pkgs/applications/networking/yaup/default.nix
-index a5c49ece00d1..cc6ba09076cd 100644
---- a/pkgs/applications/networking/yaup/default.nix
-+++ b/pkgs/applications/networking/yaup/default.nix
-@@ -8,7 +8,7 @@
- , miniupnpc
+diff --git a/pkgs/data/fonts/twemoji-color-font/default.nix b/pkgs/data/fonts/twemoji-color-font/default.nix
+index 2641fc1bc940..a6e65ce68955 100644
+--- a/pkgs/data/fonts/twemoji-color-font/default.nix
++++ b/pkgs/data/fonts/twemoji-color-font/default.nix
+@@ -3,14 +3,14 @@
+ , fetchurl
  }:
  
 -stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "yaup";
-   version = "unstable-2019-10-16";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "twemoji-color-font";
+   version = "14.0.2";
  
+   # We fetch the prebuilt font because building it takes 1.5 hours on hydra.
+   # Relevant issue: https://github.com/NixOS/nixpkgs/issues/97871
+   src = fetchurl {
+-    url = "https://github.com/eosrei/twemoji-color-font/releases/download/v${version}/TwitterColorEmoji-SVGinOT-Linux-${version}.tar.gz";
++    url = "https://github.com/eosrei/twemoji-color-font/releases/download/v${finalAttrs.version}/TwitterColorEmoji-SVGinOT-Linux-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-aCbiHqCNxd8myIeuTlYEaYfg9JCd+MAsc94FcUoDU8E=";
+   };
+ 
+@@ -39,4 +39,4 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ cc-by-40 mit ];
+     maintainers = [ maintainers.fgaz ];
+   };
+-}
++})

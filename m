@@ -1,43 +1,50 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/47] tkman: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:43 +0000
-Message-ID: <289980.patch.0a6d9c157b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <289980@nixpkgs.nixlore.dev>
-References: <289980@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vector:_0.35.0_=E2=86=92_0.36.0?=
+Date: Mon, 19 Feb 2024 15:56:55 +0000
+Message-ID: <289981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/0a6d9c157b7e65c5ef64604d2cdf6872fd2780de
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289981
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tkman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/tkman/default.nix b/pkgs/tools/misc/tkman/default.nix
-index e178e173108a..4df680fb6b8c 100644
---- a/pkgs/tools/misc/tkman/default.nix
-+++ b/pkgs/tools/misc/tkman/default.nix
-@@ -10,12 +10,12 @@
- , rman
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tkman";
-   version = "2.2";
- 
-   src = fetchzip {
--    url = "mirror://sourceforge/tkman/tkman-${version}.tar.gz";
-+    url = "mirror://sourceforge/tkman/tkman-${finalAttrs.version}.tar.gz";
-     hash = "sha256-S4ffz+7zmVy9+isz/8q+FV4wF5Rw2iL1ftY8RsJjRLs=";
-   };
- 
-@@ -84,4 +84,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ fgaz ];
-   };
--}
-+})
+* https://vector.dev/releases/0.36.0/
+* https://github.com/vectordotdev/vector/releases/tag/v0.36.0
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289981
+base-commit: 5199001f7c631353399098ffd59a07bcaa77f3b9

@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shot-scraper: 1.3 -> 1.4
-Date: Mon, 19 Feb 2024 18:07:37 +0000
-Message-ID: <286605.merged.1708366057@nixpkgs.nixlore.dev>
-In-Reply-To: <286605@nixpkgs.nixlore.dev>
-References: <286605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: fix wrong payload in build-composefs-dump
+Date: Mon, 19 Feb 2024 21:16:32 +0000
+Message-ID: <286956.c1953167449@nixpkgs.nixlore.dev>
+In-Reply-To: <286956@nixpkgs.nixlore.dev>
+References: <286956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286605
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286956#issuecomment-1953167449
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2865dca55fa83d94d8fea71c010fc8b255695c47.
+@ofborg test activation-etc-overlay-immutable activation-etc-overlay-mutable

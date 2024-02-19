@@ -1,15 +1,27 @@
-From: "benbrastmckie" <benbrastmckie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfannots: init at 0.4
-Date: Mon, 19 Feb 2024 17:19:55 +0000
-Message-ID: <289632.c1952912962@nixpkgs.nixlore.dev>
-In-Reply-To: <289632@nixpkgs.nixlore.dev>
-References: <289632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-benchmark: fix build with Python 3.12
+Date: Mon, 19 Feb 2024 17:27:52 +0000
+Message-ID: <289726.rc1494870814@nixpkgs.nixlore.dev>
+In-Reply-To: <289726.patch.7a755a67860b@nixpkgs.nixlore.dev>
+References: <289726@nixpkgs.nixlore.dev> <289726.patch.7a755a67860b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289632#issuecomment-1952912962
-X-GitHub-Login: benbrastmckie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289726#discussion_r1494870814
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing! Works great!
+> diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+> @@ -48,9 +52,15 @@ buildPythonPackage rec {
+> [...]
+> +      aspectlib
+> +    ];
+> +    histogram = [
+> +      pygal
+> +    ];
+> +    elasticsearch = [
+> +      elasticsearch
+> +    ];
+
+Let's keep the diff small instead of making cosmetic changes.

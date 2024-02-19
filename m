@@ -1,31 +1,24 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "axelsimon" <axelsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grass: drop obsolete configure option
-Date: Mon, 19 Feb 2024 11:30:23 +0000
-Message-ID: <289948.patch.1cf3530490b0@nixpkgs.nixlore.dev>
-In-Reply-To: <289948@nixpkgs.nixlore.dev>
-References: <289948@nixpkgs.nixlore.dev>
+Subject: namespace confusion: OCI containers / Oracle Cloud Infrastructure
+Date: Mon, 19 Feb 2024 11:32:01 +0000
+Message-ID: <289949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289948/commits/1cf3530490b0fb9c922c114d954c68185000f019
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289949
+X-GitHub-Login: axelsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop obsolete `--with-wxwidgets` configure option.
----
- pkgs/applications/gis/grass/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+### Describe the bug
+[Commit 362d1d6](https://github.com/NixOS/nixpkgs/commit/362d1d6218e04aad7d9bbf93227d227666f29e6d) introduced container image configuration for Oracle Cloud Infrastructure, but also used the "oci" prefix for its relevant files, already used to describe [OCI containers](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/virtualisation/oci-containers.nix).
 
-diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-index c42984a8d6ff..7dbe74703766 100644
---- a/pkgs/applications/gis/grass/default.nix
-+++ b/pkgs/applications/gis/grass/default.nix
-@@ -107,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-proj-share=${proj}/share/proj"
-     "--with-pthread"
-     "--with-readline"
--    "--with-wxwidgets"
-     "--with-zstd"
-     "--without-opengl"
-   ] ++ lib.optionals stdenv.isLinux [
+This creates unnecessary confusion.
+
+Considering that namespace is already used for [Open Container Initiative (OCI) containers](https://search.nixos.org/options?channel=unstable&show=virtualisation.oci-containers.containers&from=0&size=50&sort=relevance&type=packages&query=oci-containers), i suggest we rename these files and directories to use the `oracle-cloud-infra-` prefix, for instance.
+
+### Notify maintainers
+@thiagokokada @ilian @pbsds
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289949

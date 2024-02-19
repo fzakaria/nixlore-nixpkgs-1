@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: unstable-2024-01-29 -> 0.20.1-unstable-2024-02-18, cleanup
-Date: Mon, 19 Feb 2024 11:57:14 +0000
-Message-ID: <289943.c1952297442@nixpkgs.nixlore.dev>
-In-Reply-To: <289943@nixpkgs.nixlore.dev>
-References: <289943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clingo: 5.7.0 -> 5.7.1
+Date: Mon, 19 Feb 2024 11:58:23 +0000
+Message-ID: <289930.merged.1708343903@nixpkgs.nixlore.dev>
+In-Reply-To: <289930@nixpkgs.nixlore.dev>
+References: <289930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289943#issuecomment-1952297442
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289930
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deployed this to my instance now
+Merged into master as cab9de2e9d22a9dd61b179345c87ba2737410d3e.

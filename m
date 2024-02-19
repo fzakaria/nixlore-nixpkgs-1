@@ -1,32 +1,27 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us shows blank/transparent screen
-Date: Mon, 19 Feb 2024 19:36:02 +0000
-Message-ID: <289280.c1953065288@nixpkgs.nixlore.dev>
-In-Reply-To: <289280@nixpkgs.nixlore.dev>
-References: <289280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tritty: init at 1.0+12
+Date: Mon, 19 Feb 2024 20:00:22 +0000
+Message-ID: <289098.rc1494974594@nixpkgs.nixlore.dev>
+In-Reply-To: <289098.rc1491927240@nixpkgs.nixlore.dev>
+References: <289098@nixpkgs.nixlore.dev> <289098.rc1491927240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289280#issuecomment-1953065288
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289098#discussion_r1494974594
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please note that my system is flake-based, nixpkgs revision https://github.com/NixOS/nixpkgs/commit/01885a071465e223f8f68971f864b15829988504
+> diff --git a/pkgs/by-name/tr/tritty/package.nix b/pkgs/by-name/tr/tritty/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      tritty ("trickle tty") spawns an interactive subterminal with very low throughput. It simulates the experience of using a terminal over a slow connection.
+> +
+> +      This is useful for testing the robustness and efficiency of terminal applications. It can uncover problems such as excessive redraws of progress bars, or other inefficient use of the terminal.
+> +
+> +      Note that upstream names the package "trickle", but that name was already taken by another package in Nixpkgs.
+> +    '';
+> +    # Arguably upstream would pick trickle as the main program, but we can't name it that; see longDescription.
+> +    # So we pick tritty as the main program instead, for a consistent experience.
 
-That does not seem like the correct commit you are trying to use `zoom-us` from:
-https://github.com/NixOS/nixpkgs/blob/01885a071465e223f8f68971f864b15829988504/pkgs/applications/networking/instant-messengers/zoom-us/default.nix#L53
-
-From logs:
-```text
-Zoom path is: /nix/store/m59wamxazfq6aj9c4v3hin57wyc7lafy-zoom-5.17.5.2543/opt/zoom
-```
-
-Also from your logs:
-```
-DRI driver not from this Mesa build ('23.1.9' vs '23.3.5')
-```
-
-So you are trying to use `zoom-us` that is using `mesa` with version different from the one your system uses.
-That generally does not work.
-Try to use `zoom-us` from the same channel your system uses (from listed commit it seems to be `nixos-23.11`).
+Indeed if you want shared files, `pkgs/by-name` doesn't work for that. It's fine to move it away from `pkgs/by-name` for that purpose. Making one an override of the other also works, but it often doesn't feel right conceptually.

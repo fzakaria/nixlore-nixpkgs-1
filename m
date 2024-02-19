@@ -1,35 +1,58 @@
-From: "eum3l" <77971322+eum3l@users.noreply.github.com>
+From: "Alex Kretzschmar" <alexktz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add eum3l
-Date: Mon, 19 Feb 2024 19:01:41 +0000
-Message-ID: <290008.patch.b239e27cbba1@nixpkgs.nixlore.dev>
-In-Reply-To: <290008@nixpkgs.nixlore.dev>
-References: <290008@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] figurine: init at 1.3.0
+Date: Mon, 19 Feb 2024 19:01:42 +0000
+Message-ID: <290007.patch.e8d13dbb96c2@nixpkgs.nixlore.dev>
+In-Reply-To: <290007@nixpkgs.nixlore.dev>
+References: <290007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290008/commits/b239e27cbba162abe9cb5547fe42ff702f6588ed
-X-GitHub-Login: eum3l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290007/commits/e8d13dbb96c2c13334049b90a74ac42aae9f57f5
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 09e2db488c071a404968675a963ec7db3611a295)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/fi/figurine/package.nix | 32 ++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/fi/figurine/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index af21a01d2d92..3369f1aaf043 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6245,6 +6245,12 @@
-     githubId = 2147649;
-     name = "Euan Kemp";
-   };
-+  eum3l = {
-+    email = "eum3l@proton.me";
-+    githubId = 77971322;
-+    github = "eum3l";
-+    name = "Emil";
+diff --git a/pkgs/by-name/fi/figurine/package.nix b/pkgs/by-name/fi/figurine/package.nix
+new file mode 100644
+index 000000000000..ec6470de63d6
+--- /dev/null
++++ b/pkgs/by-name/fi/figurine/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "figurine";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "arsham";
++    repo = "figurine";
++    rev = "v${version}";
++    hash = "sha256-1q6Y7oEntd823nWosMcKXi6c3iWsBTxPnSH4tR6+XYs=";
 +  };
-   eureka-cpu = {
-     email = "github.eureka@gmail.com";
-     github = "eureka-cpu";
++
++  vendorHash = "sha256-mLdAaYkQH2RHcZft27rDW1AoFCWKiUZhh2F0DpqZELw=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++    "-X main.currentSha=${src.rev}"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/arsham/figurine";
++    description = "Print your name in style";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ironicbadger ];
++  };
++}

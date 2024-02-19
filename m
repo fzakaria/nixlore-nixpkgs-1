@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: Avoid allocating intermediate attrset when parsing skeleton list
-Date: Sun, 18 Feb 2024 03:48:56 +0000
-Message-ID: <269559.closed.1708228136@nixpkgs.nixlore.dev>
-In-Reply-To: <269559@nixpkgs.nixlore.dev>
-References: <269559@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: popsicle
+Date: Mon, 19 Feb 2024 20:32:19 +0000
+Message-ID: <269914.c1953126189@nixpkgs.nixlore.dev>
+In-Reply-To: <269914@nixpkgs.nixlore.dev>
+References: <269914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269559
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269914#issuecomment-1953126189
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@tormeh popscile has been upgraded https://github.com/NixOS/nixpkgs/pull/286527 https://github.com/NixOS/nixpkgs/pull/286506. Is it fixed?
+
+//edit: update request -> https://github.com/NixOS/nixpkgs/issues/286501

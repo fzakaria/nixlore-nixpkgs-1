@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fearlessgeekmedia" <fearlessgeekmedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dayon: 13.0.1 -> 13.0.2
-Date: Mon, 19 Feb 2024 00:00:25 +0000
-Message-ID: <289871.patch.b64a158a9c87@nixpkgs.nixlore.dev>
-In-Reply-To: <289871@nixpkgs.nixlore.dev>
-References: <289871@nixpkgs.nixlore.dev>
+Subject: Package request: BaCon (not the one currently there)
+Date: Mon, 19 Feb 2024 00:12:16 +0000
+Message-ID: <289872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289871/commits/b64a158a9c8722445e1222d85e83adc1ea3bd920
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289872
+X-GitHub-Login: fearlessgeekmedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/dayon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[BaCon](http://www.basic-converter.org/) is a free [BASIC](http://en.wikipedia.org/wiki/BASIC_programming_language) to C translator for Unix-based systems, which runs on most Unix/Linux/BSD platforms, including MacOSX. It intends to be a programming aid in creating tools which can be compiled on different platforms (32bit and 64bit), while trying to revive the days of the good old BASIC.
 
-diff --git a/pkgs/applications/networking/remote/dayon/default.nix b/pkgs/applications/networking/remote/dayon/default.nix
-index 9d0089493570..63e6b0fec6bc 100644
---- a/pkgs/applications/networking/remote/dayon/default.nix
-+++ b/pkgs/applications/networking/remote/dayon/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dayon";
--  version = "13.0.1";
-+  version = "13.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "RetGal";
-     repo = "dayon";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nevDC4kfVSgfmJZiCj82mc+/yZcIgub3CP9qi9ISF3o=";
-+    hash = "sha256-sKA50D+VYjfKzdZAppIGfU5uJqrCrZPEsk9EEMBxu3I=";
-   };
- 
-   nativeBuildInputs = [
+BaCon can be described as a translator, a converter, a source-to-source compiler, a transcompiler or a transpiler. It also can be described as a very elaborate preprocessor to C. BaCon is implemented in generic shell script and in itself. Therefore, to start using Bacon, the target system must have either [Korn Shell](http://www.kornshell.com/), or [ZShell](http://www.zsh.org/), or [Bourne Again Shell (BASH)](http://www.gnu.org/software/bash) available.
+The shell script implementation can convert and compile the BaCon version of BaCon. This will deliver the binary version of BaCon which has an extremely high conversion performance. On newer systems, the average conversion rate usually lies above 10.000 lines per second.
+
+Code converted by BaCon can be compiled by [GCC](http://gcc.gnu.org/), the [Compaq C Compiler](https://h20195.www2.hpe.com/v2/gethtml.aspx?docname=c04168428), [TCC](http://bellard.org/tcc/), the [clang/LLVM compiler](http://clang.llvm.org/) (and possibly by other C compilers), but also by C++ compilers like [g++](http://gcc.gnu.org/) or [clang++](http://clang.llvm.org/).
+
+
+**Metadata**
+
+* homepage URL: https://www.basic-converter.org/
+* source URL: https://www.basic-converter.org/stable/bacon-4.7.2.tar.gz
+* license: MIT
+* platforms: Linux, MacOS, OpenBSD
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289872

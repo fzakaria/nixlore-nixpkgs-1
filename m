@@ -1,334 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.prometheus-client: 0.19.0 -> 0.20.0
-Date: Mon, 19 Feb 2024 15:53:30 +0000
-Message-ID: <289963.c1952753882@nixpkgs.nixlore.dev>
-In-Reply-To: <289963@nixpkgs.nixlore.dev>
-References: <289963@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] treewide: use finalAttrs in packages maintained by @fgaz
+Date: Mon, 19 Feb 2024 15:54:56 +0000
+Message-ID: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289963#issuecomment-1952753882
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  32 packages marked as broken and skipped:
+Shouldn't change any hash.
 
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.jupyter-contrib-nbextensions
-- python311Packages.jupyter-contrib-nbextensions.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.aiohttp-openmetrics
-- python312Packages.aiohttp-openmetrics.dist
-- python312Packages.caldav
-- python312Packages.caldav.dist
-- python312Packages.dramatiq
-- python312Packages.dramatiq.dist
-- python312Packages.flask-dramatiq
-- python312Packages.flask-dramatiq.dist
-- python312Packages.karton-dashboard
-- python312Packages.karton-dashboard.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-- python312Packages.opentelemetry-exporter-prometheus
-- python312Packages.opentelemetry-exporter-prometheus.dist
-- python312Packages.periodiq
-- python312Packages.periodiq.dist
-- python312Packages.prometheus-flask-exporter
-- python312Packages.prometheus-flask-exporter.dist
-- python312Packages.py-air-control-exporter
-- python312Packages.py-air-control-exporter.dist
+I made this change in part to see if it can be automated easily. My findings:
 
-  49 packages failed to build:
+* The majority of packages were updated without problems with a vim macro
+* Most of the ones that failed could be fixed by extracting the undefined variables from the instantiation errors
+* Apply the change only to packages matching `stdenv.mkDerivation`, filtering out `mkDerivation`s that don't support `finalAttrs` (`qt5.mkDerivation`, `buildPythonApplication`)
+* Sometimes `rec` is unused and `finalAttrs` isn't needed
+* Checking that the evaluation is the same catches eventual errors
 
-- dbx
-- dbx.dist
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.jupyterlab-git
-- python311Packages.jupyterlab-git.dist
-- python311Packages.nbdime
-- python311Packages.nbdime.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- tts
-- tts.dist
-- wolfram-notebook
+## Things done
 
-  229 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- authentik
-- calendar-cli
-- calendar-cli.dist
-- cantor
-- datadog-agent
-- datadog-process-agent
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- fit-trackee
-- fit-trackee.dist
-- fritz-exporter
-- fritz-exporter.dist
-- gtg
-- ihaskell
-- jupyter
-- jupyter-all
-- labplot
-- manim
-- manim.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- mautrix-facebook
-- mautrix-facebook.dist
-- mautrix-googlechat
-- mautrix-googlechat.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- mlflow-server
-- mlflow-server.dist
-- nbqa
-- nbqa.dist
-- netbox (netbox_3_7)
-- paperless-ngx
-- peering-manager
-- prometheus-bitcoin-exporter
-- prometheus-kea-exporter
-- prometheus-kea-exporter.dist
-- prometheus-knot-exporter
-- prometheus-knot-exporter.dist
-- prometheus-pve-exporter
-- prometheus-pve-exporter.dist
-- prometheus-restic-exporter
-- prometheus-sabnzbd-exporter
-- prometheus-tor-exporter
-- prometheus-xmpp-alerts
-- prometheus-xmpp-alerts.dist
-- pyCA
-- pyCA.dist
-- pyrosimple
-- pyrosimple.dist
-- python311Packages.aiohttp-openmetrics
-- python311Packages.aiohttp-openmetrics.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.bqplot
-- python311Packages.bqplot.dist
-- python311Packages.bqscales
-- python311Packages.bqscales.dist
-- python311Packages.caldav
-- python311Packages.caldav.dist
-- python311Packages.django-prometheus
-- python311Packages.django-prometheus.dist
-- python311Packages.dramatiq
-- python311Packages.dramatiq.dist
-- python311Packages.einops
-- python311Packages.einops.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.finitude
-- python311Packages.finitude.dist
-- python311Packages.flask-dramatiq
-- python311Packages.flask-dramatiq.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.gradient
-- python311Packages.gradient-utils
-- python311Packages.gradient-utils.dist
-- python311Packages.gradient.dist
-- python311Packages.ipytablewidgets
-- python311Packages.ipytablewidgets.dist
-- python311Packages.jupyter
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-contrib-core
-- python311Packages.jupyter-contrib-core.dist
-- python311Packages.jupyter-lsp
-- python311Packages.jupyter-lsp.dist
-- python311Packages.jupyter-nbextensions-configurator
-- python311Packages.jupyter-nbextensions-configurator.dist
-- python311Packages.jupyter-server
-- python311Packages.jupyter-server-fileid
-- python311Packages.jupyter-server-fileid.dist
-- python311Packages.jupyter-server-mathjax
-- python311Packages.jupyter-server-mathjax.dist
-- python311Packages.jupyter-server.dist
-- python311Packages.jupyter.dist
-- python311Packages.jupyterlab
-- python311Packages.jupyterlab-lsp
-- python311Packages.jupyterlab-lsp.dist
-- python311Packages.jupyterlab-server
-- python311Packages.jupyterlab-server.dist
-- python311Packages.jupyterlab.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.karton-dashboard
-- python311Packages.karton-dashboard.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.mlflow
-- python311Packages.mlflow.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python311Packages.nbclassic
-- python311Packages.nbclassic.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python311Packages.nikola
-- python311Packages.nikola.dist
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.notebook
-- python311Packages.notebook-shim
-- python311Packages.notebook-shim.dist
-- python311Packages.notebook.dist
-- python311Packages.notedown
-- python311Packages.notedown.dist
-- python311Packages.opentelemetry-exporter-prometheus
-- python311Packages.opentelemetry-exporter-prometheus.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.periodiq
-- python311Packages.periodiq.dist
-- python311Packages.phik
-- python311Packages.phik.dist
-- python311Packages.prometheus-client
-- python311Packages.prometheus-client.dist
-- python311Packages.prometheus-flask-exporter
-- python311Packages.prometheus-flask-exporter.dist
-- python311Packages.py-air-control-exporter
-- python311Packages.py-air-control-exporter.dist
-- python311Packages.pydeck
-- python311Packages.pydeck.dist
-- python311Packages.pymoo
-- python311Packages.pymoo.dist
-- python311Packages.qgrid
-- python311Packages.qgrid.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.rotary-embedding-torch
-- python311Packages.rotary-embedding-torch.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- streamlit (python311Packages.streamlit)
-- streamlit.dist (python311Packages.streamlit.dist)
-- python311Packages.tsfresh
-- python311Packages.tsfresh.dist
-- python311Packages.uptime-kuma-monitor
-- python311Packages.uptime-kuma-monitor.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.vega
-- python311Packages.vega.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.xarray-einstats
-- python311Packages.xarray-einstats.dist
-- python312Packages.finitude
-- python312Packages.finitude.dist
-- python312Packages.prometheus-client
-- python312Packages.prometheus-client.dist
-- python312Packages.uptime-kuma-monitor
-- python312Packages.uptime-kuma-monitor.dist
-- quarto
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- sage
-- sageWithDoc
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- tandoor-recipes
-- xandikos
-- xandikos.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289980
+base-commit: c44c76a75d8a9b83458d222f532a8c23b031d239

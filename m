@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 2.4.4 -> 2.4.5
-Date: Mon, 19 Feb 2024 13:34:26 +0000
-Message-ID: <289909.merged.1708349666@nixpkgs.nixlore.dev>
-In-Reply-To: <289909@nixpkgs.nixlore.dev>
-References: <289909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious: unstable-2024-01-29 -> 0.20.1-unstable-2024-02-18, cleanup
+Date: Mon, 19 Feb 2024 13:35:42 +0000
+Message-ID: <289943.c1952468857@nixpkgs.nixlore.dev>
+In-Reply-To: <289943@nixpkgs.nixlore.dev>
+References: <289943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289909
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289943#issuecomment-1952468857
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4d7095d6feda83aebaadfe2c0ab802b1dd72b01.
+Result of `nixpkgs-review pr 289943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- invidious

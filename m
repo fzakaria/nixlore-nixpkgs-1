@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clingo: 5.7.0 -> 5.7.1
-Date: Mon, 19 Feb 2024 09:16:20 +0000
-Message-ID: <289930.patch.acb4c80843f7@nixpkgs.nixlore.dev>
-In-Reply-To: <289930@nixpkgs.nixlore.dev>
-References: <289930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2024-01-29 -> unstable-2024-02-18
+Date: Mon, 19 Feb 2024 09:24:45 +0000
+Message-ID: <289929.c1952027547@nixpkgs.nixlore.dev>
+In-Reply-To: <289929@nixpkgs.nixlore.dev>
+References: <289929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289930/commits/acb4c80843f7e055cf9e64612a65c731cbff4342
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289929#issuecomment-1952027547
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/potassco/clingo.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 289929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/logic/potassco/clingo.nix b/pkgs/applications/science/logic/potassco/clingo.nix
-index 32497d2b32f9..ad3af12429a2 100644
---- a/pkgs/applications/science/logic/potassco/clingo.nix
-+++ b/pkgs/applications/science/logic/potassco/clingo.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clingo";
--  version = "5.7.0";
-+  version = "5.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "potassco";
-     repo = "clingo";
-     rev = "v${version}";
--    sha256 = "sha256-mXexFRPC/+5mNRVZqzsLJKiRkKA009OQrEhOAg8M38k=";
-+    sha256 = "sha256-S0JAfMwg49aryKABbC/2oLCEkndVpMVcFE6X0vkbtNc=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package built:
+
+- invidious

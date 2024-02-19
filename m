@@ -1,18 +1,17 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tests/k3s: add etcd backend
-Date: Mon, 19 Feb 2024 08:25:54 +0000
-Message-ID: <288790.r1887780626@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2024 08:34:05 +0000
+Message-ID: <288790.c1951942369@nixpkgs.nixlore.dev>
 In-Reply-To: <288790@nixpkgs.nixlore.dev>
 References: <288790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#pullrequestreview-1887780626
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288790#issuecomment-1951942369
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks good!
-It's handy to have coverage for another way of running k3s, and more coverage for etcd too, thanks!
+> "--pause-image" "test.local/pause:local"
 
-I left a couple comments, but I wouldn't consider any of them to be blockers for merging this.
+Is this desirable? What practical purpose it serves?

@@ -1,68 +1,66 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ubuntu-sans-mono: init at 1.004
-Date: Mon, 19 Feb 2024 19:37:49 +0000
-Message-ID: <290014.patch.c5fac6548410@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ubuntu-classic: init at 0.83-6ubuntu2
+Date: Mon, 19 Feb 2024 19:37:50 +0000
+Message-ID: <290014.patch.03f1e5833a21@nixpkgs.nixlore.dev>
 In-Reply-To: <290014@nixpkgs.nixlore.dev>
 References: <290014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290014/commits/c5fac65484102af057ee548929446712bac34639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290014/commits/03f1e5833a21d6593c007cd42bada17c356dde25
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ub/ubuntu-sans-mono/package.nix | 43 ++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ub/ubuntu-sans-mono/package.nix
+ pkgs/by-name/ub/ubuntu-classic/package.nix | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ub/ubuntu-classic/package.nix
 
-diff --git a/pkgs/by-name/ub/ubuntu-sans-mono/package.nix b/pkgs/by-name/ub/ubuntu-sans-mono/package.nix
+diff --git a/pkgs/by-name/ub/ubuntu-classic/package.nix b/pkgs/by-name/ub/ubuntu-classic/package.nix
 new file mode 100644
-index 000000000000..adc76824ef39
+index 000000000000..23dabae70e22
 --- /dev/null
-+++ b/pkgs/by-name/ub/ubuntu-sans-mono/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ub/ubuntu-classic/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  stdenvNoCC,
-+  fetchFromGitHub,
++  fetchgit,
 +  gitUpdater,
 +  rename,
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "ubuntu-sans-mono";
-+  version = "1.004";
++  pname = "ubuntu-classic";
++  version = "0.83-6ubuntu2";
 +
-+  src = fetchFromGitHub {
-+    owner = "canonical";
-+    repo = "Ubuntu-Sans-Mono-fonts";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-IjfjFsXRYK2l6i4Q/LoYuwu5t18TmVXXJQDSsW45qNc=";
++  src = fetchgit {
++    url = "https://git.launchpad.net/ubuntu/+source/fonts-ubuntu-classic";
++    rev = "import/${finalAttrs.version}";
++    hash = "sha256-GrpBVgisVu7NklFYqkEqYi0hui/pCHlsM3Ky4mEUq90=";
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -m444 -Dt $out/share/fonts/truetype/ubuntu-sans fonts/variable/*
-+    ${rename}/bin/rename 's/\[.*\]//' $out/share/fonts/truetype/ubuntu-sans/*
++    install -m444 -Dt $out/share/fonts/truetype/ubuntu *.ttf
 +
 +    runHook postInstall
 +  '';
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "import/"; };
 +
 +  meta = with lib; {
-+    description = "Ubuntu Font Family (Mono)";
-+    longDescription = "The Ubuntu Font Family are a set of matching libre/open fonts.
-+    The fonts were originally developed in 2010–2011,
-+    further expanded and improved in 2015,
-+    and expanded again in 2022–2023 when variable fonts were added.";
++    description = "Ubuntu Classic font";
++    longDescription = "The Ubuntu typeface has been specially
++    created to complement the Ubuntu tone of voice. It has a
++    contemporary style and contains characteristics unique to
++    the Ubuntu brand that convey a precise, reliable and free attitude.";
 +    homepage = "https://design.ubuntu.com/font";
-+    changelog = "https://github.com/canonical/Ubuntu-Sans-Mono-fonts/blob/${finalAttrs.src.rev}/FONTLOG.txt";
++    changelog = "https://git.launchpad.net/ubuntu/+source/fonts-ubuntu-classic/tree/FONTLOG.txt?h=${finalAttrs.src.rev}";
 +    license = licenses.ufl;
 +    platforms = platforms.all;
-+    maintainers = with maintainers; [ jopejoe1 ];
++    maintainers = with maintainers; [ bobby285271 ];
 +  };
 +})

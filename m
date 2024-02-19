@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "imrejonk" <imrejonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: unstable-2022-06-07 -> unstable-2024-02-14
-Date: Mon, 19 Feb 2024 18:59:15 +0000
-Message-ID: <288922.merged.1708369155@nixpkgs.nixlore.dev>
-In-Reply-To: <288922@nixpkgs.nixlore.dev>
-References: <288922@nixpkgs.nixlore.dev>
+Subject: Re: GnuCash reports viewer broken with nvidia on Xorg (workaround available)
+Date: Mon, 19 Feb 2024 19:50:32 +0000
+Message-ID: <288641.c1953079875@nixpkgs.nixlore.dev>
+In-Reply-To: <288641@nixpkgs.nixlore.dev>
+References: <288641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288922
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288641#issuecomment-1953079875
+X-GitHub-Login: imrejonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c389dcc52a5e83cfbfe70aa28d5de8e0f0a4be62.
+That's okay, I've updated the issue title to make it as complete and descriptive as possible.
+I hope the WebKitGTK issue gets resolved soon.

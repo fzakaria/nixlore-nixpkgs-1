@@ -1,136 +1,42 @@
 From: "Sean Link" <sean.link@lightdeckdx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnutls: run nixpkgs-fmt
-Date: Mon, 19 Feb 2024 18:46:39 +0000
-Message-ID: <290003.patch.0ec524bf68f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnutls: add mingw support part of a larger effort to add mingw support for qtmultimedia
+Date: Mon, 19 Feb 2024 18:46:40 +0000
+Message-ID: <290003.patch.936e2ce2e8c7@nixpkgs.nixlore.dev>
 In-Reply-To: <290003@nixpkgs.nixlore.dev>
 References: <290003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290003/commits/0ec524bf68f7022ab2e7236e3d0ba0e53322c21f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290003/commits/936e2ce2e8c78a13294323a77c44075951d35ea2
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gnutls/default.nix | 76 ++++++++++++-------
- 1 file changed, 49 insertions(+), 27 deletions(-)
+ pkgs/development/libraries/gnutls/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index b8c95653e366..8be6a8f3d8b9 100644
+index 8be6a8f3d8b9..86b22eb7cfd7 100644
 --- a/pkgs/development/libraries/gnutls/default.nix
 +++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -1,14 +1,36 @@
--{ config, lib, stdenv, fetchurl, zlib, lzo, libtasn1, nettle, pkg-config, lzip
--, perl, gmp, autoconf, automake, libidn2, libiconv
-+{ config
-+, lib
-+, stdenv
-+, fetchurl
-+, zlib
-+, lzo
-+, libtasn1
-+, nettle
-+, pkg-config
-+, lzip
-+, perl
-+, gmp
-+, autoconf
-+, automake
-+, libidn2
-+, libiconv
- , texinfo
--, unbound, dns-root-data, gettext, util-linux
-+, unbound
-+, dns-root-data
-+, gettext
-+, util-linux
- , cxxBindings ? !stdenv.hostPlatform.isStatic # tries to link libstdc++.so
--, tpmSupport ? false, trousers, which, nettools, libunistring
--, withP11-kit ? !stdenv.hostPlatform.isStatic, p11-kit
-+, tpmSupport ? false
-+, trousers
-+, which
-+, nettools
-+, libunistring
-+, withP11-kit ? !stdenv.hostPlatform.isStatic
-+, p11-kit
- , Security  # darwin Security.framework
--# certificate compression - only zlib now, more possible: zstd, brotli
-+  # certificate compression - only zlib now, more possible: zstd, brotli
+@@ -64,7 +64,9 @@ stdenv.mkDerivation rec {
+     hash = "sha256-90/FlUsn1Oxt+7Ed6ph4iLWxJCiaNwOvytoO5SD0Fz4=";
+   };
  
--# for passthru.tests
-+  # for passthru.tests
- , curlWithGnuTls
- , emacs
- , ffmpeg
-@@ -28,7 +50,7 @@ let
-   # XXX: Gnulib's `test-select' fails on FreeBSD:
-   # https://hydra.nixos.org/build/2962084/nixlog/1/raw .
-   doCheck = !stdenv.isFreeBSD && !stdenv.isDarwin
--      && stdenv.buildPlatform == stdenv.hostPlatform;
-+    && stdenv.buildPlatform == stdenv.hostPlatform;
- 
-   inherit (stdenv.hostPlatform) isDarwin;
- in
-@@ -45,7 +67,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+-  outputs = [ "bin" "dev" "out" "man" "devdoc" ];
++  outputs = [ "bin" "dev" "out" ]
++    ++ lib.optionals (!stdenv.hostPlatform.isMinGW) [ "man" "devdoc" ];
++
    # Not normally useful docs.
    outputInfo = "devdoc";
--  outputDoc  = "devdoc";
-+  outputDoc = "devdoc";
- 
-   patches = [
-     ./nix-ssl-cert-file.patch
-@@ -68,15 +90,15 @@ stdenv.mkDerivation rec {
-   preConfigure = "patchShebangs .";
-   configureFlags =
-     lib.optionals withP11-kit [
--    "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
--    "--with-default-trust-store-pkcs11=pkcs11:"
--  ] ++ [
--    "--disable-dependency-tracking"
--    "--enable-fast-install"
--    "--with-unbound-root-key-file=${dns-root-data}/root.key"
--    (lib.withFeature withP11-kit "p11-kit")
--    (lib.enableFeature cxxBindings "cxx")
--  ];
-+      "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-+      "--with-default-trust-store-pkcs11=pkcs11:"
-+    ] ++ [
-+      "--disable-dependency-tracking"
-+      "--enable-fast-install"
-+      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-+      (lib.withFeature withP11-kit "p11-kit")
-+      (lib.enableFeature cxxBindings "cxx")
-+    ];
+   outputDoc = "devdoc";
+@@ -98,6 +100,8 @@ stdenv.mkDerivation rec {
+       "--with-unbound-root-key-file=${dns-root-data}/root.key"
+       (lib.withFeature withP11-kit "p11-kit")
+       (lib.enableFeature cxxBindings "cxx")
++    ] ++ lib.optionals (stdenv.hostPlatform.isMinGW) [
++      "--disable-doc"
+     ];
  
    enableParallelBuilding = true;
- 
-@@ -121,17 +143,17 @@ stdenv.mkDerivation rec {
-     description = "The GNU Transport Layer Security Library";
- 
-     longDescription = ''
--       GnuTLS is a project that aims to develop a library which
--       provides a secure layer, over a reliable transport
--       layer. Currently the GnuTLS library implements the proposed standards by
--       the IETF's TLS working group.
-+      GnuTLS is a project that aims to develop a library which
-+      provides a secure layer, over a reliable transport
-+      layer. Currently the GnuTLS library implements the proposed standards by
-+      the IETF's TLS working group.
- 
--       Quoting from the TLS protocol specification:
-+      Quoting from the TLS protocol specification:
- 
--       "The TLS protocol provides communications privacy over the
--       Internet. The protocol allows client/server applications to
--       communicate in a way that is designed to prevent eavesdropping,
--       tampering, or message forgery."
-+      "The TLS protocol provides communications privacy over the
-+      Internet. The protocol allows client/server applications to
-+      communicate in a way that is designed to prevent eavesdropping,
-+      tampering, or message forgery."
-     '';
- 
-     homepage = "https://gnutls.org/";

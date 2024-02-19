@@ -1,71 +1,56 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wayland-protocols: populate meta.pkgConfigModules
-Date: Mon, 19 Feb 2024 17:48:44 +0000
-Message-ID: <289998.patch.274d310c355a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wlroots: populate meta.pkgConfigModules
+Date: Mon, 19 Feb 2024 17:48:45 +0000
+Message-ID: <289998.patch.06baa87658ab@nixpkgs.nixlore.dev>
 In-Reply-To: <289998@nixpkgs.nixlore.dev>
 References: <289998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289998/commits/274d310c355a13289c3f995cbdcdacae46c291a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289998/commits/06baa87658ab63a65f99ef56b51e91f9479daa96
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/wayland/protocols.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/wlroots/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index a341fed9e6be..1be88f3a6d02 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -2,9 +2,10 @@
- , pkg-config
- , meson, ninja, wayland-scanner
- , python3, wayland
+diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+index 236865bae163..9a8d0b299f19 100644
+--- a/pkgs/development/libraries/wlroots/default.nix
++++ b/pkgs/development/libraries/wlroots/default.nix
+@@ -24,6 +24,7 @@
+ , libdisplay-info
+ , lcms2
+ , nixosTests
 +, testers
- }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland-protocols";
-   version = "1.36";
+ , enableXWayland ? true
+ , xwayland ? null
+@@ -94,7 +95,12 @@ let
+       '';
  
-@@ -13,11 +14,11 @@ stdenv.mkDerivation rec {
-   stdenv.hostPlatform.linker == "bfd" && lib.meta.availableOn stdenv.hostPlatform wayland;
+       # Test via TinyWL (the "minimum viable product" Wayland compositor based on wlroots):
+-      passthru.tests.tinywl = nixosTests.tinywl;
++      passthru.tests = {
++        tinywl = nixosTests.tinywl;
++        pkg-config = testers.hasPkgConfigModules {
++          package = finalAttrs.finalPackage;
++        };
++      };
  
-   src = fetchurl {
--    url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
-+    url = "https://gitlab.freedesktop.org/wayland/${finalAttrs.pname}/-/releases/${finalAttrs.version}/downloads/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
-     hash = "sha256-cf1N4F55+aHKVZ+sMMH4Nl+hA0ZCL5/nlfdNd7nvfpI=";
-   };
+       meta = {
+         description = "Modular Wayland compositor library";
+@@ -107,6 +113,11 @@ let
+         license = lib.licenses.mit;
+         platforms = lib.platforms.linux;
+         maintainers = with lib.maintainers; [ primeos synthetica rewine ];
++        pkgConfigModules = [
++          (if lib.versionOlder finalAttrs.version "0.18"
++           then "wlroots"
++           else "wlroots-${lib.versions.majorMinor finalAttrs.version}")
++        ];
+       };
+     });
  
--  postPatch = lib.optionalString doCheck ''
-+  postPatch = lib.optionalString finalAttrs.doCheck ''
-     patchShebangs tests/
-   '';
- 
-@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
-   nativeCheckInputs = [ python3 ];
-   checkInputs = [ wayland ];
- 
--  mesonFlags = [ "-Dtests=${lib.boolToString doCheck}" ];
-+  mesonFlags = [ "-Dtests=${lib.boolToString finalAttrs.doCheck}" ];
- 
-   meta = {
-     description = "Wayland protocol extensions";
-@@ -41,7 +42,11 @@ stdenv.mkDerivation rec {
-     license     = lib.licenses.mit; # Expat version
-     platforms   = lib.platforms.all;
-     maintainers = with lib.maintainers; [ primeos ];
-+    pkgConfigModules = [ "wayland-protocols" ];
-   };
- 
--  passthru.version = version;
--}
-+  passthru.version = finalAttrs.version;
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+})

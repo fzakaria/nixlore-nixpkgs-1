@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.earthly.earthfile-syntax-highlighting: init at 0.0.16
-Date: Mon, 19 Feb 2024 09:19:10 +0000
-Message-ID: <289148.c1952017870@nixpkgs.nixlore.dev>
-In-Reply-To: <289148@nixpkgs.nixlore.dev>
-References: <289148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: init at 23.12.5
+Date: Mon, 19 Feb 2024 09:19:11 +0000
+Message-ID: <289271.c1952017897@nixpkgs.nixlore.dev>
+In-Reply-To: <289271@nixpkgs.nixlore.dev>
+References: <289271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289148#issuecomment-1952017870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289271#issuecomment-1952017897
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

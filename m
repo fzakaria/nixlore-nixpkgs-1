@@ -1,25 +1,22 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: veusz
-Date: Mon, 19 Feb 2024 16:11:44 +0000
-Message-ID: <288235.c1952788600@nixpkgs.nixlore.dev>
-In-Reply-To: <288235@nixpkgs.nixlore.dev>
-References: <288235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] libgit2: drop all old versions
+Date: Mon, 19 Feb 2024 17:29:43 +0000
+Message-ID: <288149.rc1494872400@nixpkgs.nixlore.dev>
+In-Reply-To: <288149.rc1492636641@nixpkgs.nixlore.dev>
+References: <288149@nixpkgs.nixlore.dev> <288149.rc1492636641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288235#issuecomment-1952788600
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#discussion_r1494872400
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to only fail on 23.11 (and was never successfully built after 23.11 branch was created at all):
-https://hydra.nixos.org/job/nixos/release-23.11/nixpkgs.veusz.x86_64-linux/all
-It was failing on unstable with same error between `2023-10-23` and `2023-12-12`:
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.veusz.x86_64-linux
-```
-TypeError: arguments did not match any overloaded call:
-  LineSegments(x1: ValVector, y1: ValVector, z1: ValVector, x2: ValVector, y2: ValVector, z2: ValVector, prop: Optional[LineProp]): argument 2 has unexpected type 'ValVector'
-  LineSegments(pts1: ValVector, pts2: ValVector, prop: Optional[LineProp]): argument 2 has unexpected type 'ValVector'
-  LineSegments(a0: LineSegments): argument 1 has unexpected type 'ValVector'
-```
-But builds fine on unstable after build on `2024-01-13`.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1081,6 +1081,7 @@ mapAliases ({
+>    trezor_agent = trezor-agent; # Added 2024-01-07
+>    trustedGrub = throw "trustedGrub has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+>    trustedGrub-for-HP = throw "trustedGrub-for-HP has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+> +  turbogit = throw "turbogit has been removed, as it depends on old version of libgit2 that got removed"; # Added 2024-02-11
+
+That there is a newer release makes an even stronger case against removing it. Doesn't mean you have to update it, just that we have to wait longer for removing that one libgit2 version. It's probably affected by some CVE anyways, so stick an insecure warning into `meta` and we should be okay to move on until someone takes care of that.

@@ -1,27 +1,27 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] power-profiles-daemon: 0.13 -> 0.20
-Date: Mon, 19 Feb 2024 12:37:58 +0000
-Message-ID: <289748.rc1494488536@nixpkgs.nixlore.dev>
-In-Reply-To: <289748.rc1494451135@nixpkgs.nixlore.dev>
-References: <289748@nixpkgs.nixlore.dev> <289748.rc1494451135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] budgie.budgie-control-center: 1.3.0 -> 1.4.0
+Date: Mon, 19 Feb 2024 13:00:37 +0000
+Message-ID: <289788.rc1494516862@nixpkgs.nixlore.dev>
+In-Reply-To: <289788.patch.a4b8c1c95281@nixpkgs.nixlore.dev>
+References: <289788@nixpkgs.nixlore.dev> <289788.patch.a4b8c1c95281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289748#discussion_r1494488536
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289788#discussion_r1494516862
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/power-profiles-daemon/default.nix b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-> @@ -95,13 +91,13 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/desktops/budgie/budgie-control-center/default.nix b/pkgs/desktops/budgie/budgie-control-center/default.nix
+> @@ -101,14 +102,13 @@ stdenv.mkDerivation rec {
 > [...]
->        tests/integration-test.py \
->        tests/unittest_inspector.py
-> +
-> +    patchShebangs --host \
-> +      src/powerprofilesctl
->    '';
->  
->    postCheck = ''
+>      gnome.adwaita-icon-theme
+>      gnome.cheese
+>      gnome.gnome-bluetooth_1_0
+>      gnome.gnome-remote-desktop
+>      gnome.gnome-settings-daemon
+>      gnome.gnome-user-share
+> -    gnome.mutter
+> +    magpie
 
-https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/718fde54d22e1bf486cd56463866a70cd1d18429
+Both are not needed to build b-c-c I imagine, I think we add mutter here mostly because wrapGAppsHook can pick up `/nix/store/2b1pi24s7nfrmpsdwp80m98yh3mqkylp-mutter-45.4/share/gsettings-schemas/mutter-45.4` so gsettings stuff works because the packages is properly wrapped instead of `NIX_GSETTINGS_OVERRIDES_DIR` is set (magpie does not provide those gsettings-schemas right now)

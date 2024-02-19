@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openlibm: 0.8.1 -> 0.8.2
-Date: Mon, 19 Feb 2024 00:41:28 +0000
-Message-ID: <289875.patch.1c747bd5a912@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openlibm: fix build on darwin
+Date: Mon, 19 Feb 2024 00:41:29 +0000
+Message-ID: <289875.patch.67fea8d9aff4@nixpkgs.nixlore.dev>
 In-Reply-To: <289875@nixpkgs.nixlore.dev>
 References: <289875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289875/commits/1c747bd5a912f792970465da9ff3c089bcfa29fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289875/commits/67fea8d9aff4f72e10ea2e07398b8656cb99b3cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/openlibm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/openlibm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/science/math/openlibm/default.nix b/pkgs/development/libraries/science/math/openlibm/default.nix
-index 21c7d45a9099..b79f1b0b604c 100644
+index b79f1b0b604c..4ee82bc0633e 100644
 --- a/pkgs/development/libraries/science/math/openlibm/default.nix
 +++ b/pkgs/development/libraries/science/math/openlibm/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openlibm";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "JuliaLang";
-     repo = "openlibm";
-     rev = "v${version}";
--    sha256 = "sha256-q7BYUU8oChjuBFbVnpT+vqIAu+BVotT4xY2Dn0hmWfc=";
-+    sha256 = "sha256-EnpwYtBpY+s5FVI2jhaFHTtAKHeaRlZVnWE/o2T1+FY=";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-EnpwYtBpY+s5FVI2jhaFHTtAKHeaRlZVnWE/o2T1+FY=";
    };
  
-   makeFlags = [ "prefix=$(out)" ];
+-  makeFlags = [ "prefix=$(out)" ];
++  makeFlags = [ "prefix=$(out)" "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
+   meta = {
+     description = "High quality system independent, portable, open source libm implementation";

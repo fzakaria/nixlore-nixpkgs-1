@@ -1,28 +1,34 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: reduce bundled dependencies
-Date: Mon, 19 Feb 2024 15:18:19 +0000
-Message-ID: <289945.rc1494706018@nixpkgs.nixlore.dev>
-In-Reply-To: <289945.rc1494668223@nixpkgs.nixlore.dev>
-References: <289945@nixpkgs.nixlore.dev> <289945.rc1494668223@nixpkgs.nixlore.dev>
+Subject: Package request: borgmatic-exporter
+Date: Mon, 19 Feb 2024 15:22:52 +0000
+Message-ID: <289977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289945#discussion_r1494706018
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289977
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
-> @@ -20,12 +20,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +    rm --recursive --verbose include/{utf8,utf8.h,X11}
-> +  '';
-> +
-> +
-> +  preConfigure = ''
-> +    cmakeFlagsArray=(
-> +      $cmakeFlagsArray
-> +      "-DCMAKE_CXX_FLAGS=-I${lib.getDev utf8cpp}/include/utf8cpp -I${lib.getDev xorgproto}/include"
+**Project description**
 
-Because librime doesn't use pkg-config and cmake to find xorgproto package and never add it into include path.
-It checks  `X11/keysym.h` at first, and then add the include path, so we have to add it explictly before checking.
+Prometheus exporter for Borgmatic
+
+Written in python, depends on unpackaged python packages [pretty-errors](https://pypi.org/project/pretty-errors) and [timy](https://pypi.org/project/timy).
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/maxim-mityutko/borgmatic-exporter
+* license: mit
+* platforms: any
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289977

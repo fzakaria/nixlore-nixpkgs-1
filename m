@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.furo: 2023.9.10 -> 2024.1.29
-Date: Mon, 19 Feb 2024 01:47:07 +0000
-Message-ID: <287539.merged.1708307227@nixpkgs.nixlore.dev>
-In-Reply-To: <287539@nixpkgs.nixlore.dev>
-References: <287539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.4
+Date: Mon, 19 Feb 2024 09:19:09 +0000
+Message-ID: <287495.c1952017839@nixpkgs.nixlore.dev>
+In-Reply-To: <287495@nixpkgs.nixlore.dev>
+References: <287495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287495#issuecomment-1952017839
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e94d5ae53365a00e9067ab5b7a62f433cd990d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3469

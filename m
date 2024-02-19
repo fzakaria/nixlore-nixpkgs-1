@@ -1,43 +1,43 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/47] tecnoballz: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:29 +0000
-Message-ID: <289980.patch.a511a6771f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/47] titanion: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:30 +0000
+Message-ID: <289980.patch.f82c584a4762@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/a511a6771f8c2a56709bf19f84257b6d12b9f500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/f82c584a4762c6f1e6b01e54bb5962b1d8ade7e3
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tecnoballz/default.nix | 6 +++---
+ pkgs/games/titanion/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/tecnoballz/default.nix b/pkgs/games/tecnoballz/default.nix
-index 6366e0ab06a5..f65383a37a89 100644
---- a/pkgs/games/tecnoballz/default.nix
-+++ b/pkgs/games/tecnoballz/default.nix
-@@ -10,12 +10,12 @@
- , tinyxml
- }:
+diff --git a/pkgs/games/titanion/default.nix b/pkgs/games/titanion/default.nix
+index 47db68aa483e..94e04a053c4e 100644
+--- a/pkgs/games/titanion/default.nix
++++ b/pkgs/games/titanion/default.nix
+@@ -16,12 +16,12 @@ debianPatch = patchname: hash: fetchpatch {
+   sha256 = hash;
+ };
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tecnoballz";
-   version = "0.93.1";
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "titanion";
+   version = "0.3";
  
    src = fetchurl {
--    url = "https://linux.tlk.fr/games/TecnoballZ/download/tecnoballz-${version}.tgz";
-+    url = "https://linux.tlk.fr/games/TecnoballZ/download/tecnoballz-${finalAttrs.version}.tgz";
-     sha256 = "sha256-WRW76e+/eXE/KwuyOjzTPFQnKwNznbIrUrz14fnvgug=";
+-    url = "http://abagames.sakura.ne.jp/windows/ttn${lib.replaceStrings ["."] ["_"] version}.zip";
++    url = "http://abagames.sakura.ne.jp/windows/ttn${lib.replaceStrings ["."] ["_"] finalAttrs.version}.zip";
+     sha256 = "sha256-fR0cufi6dU898wP8KGl/vxbfQJzMmMxlYZ3QNGLajfM=";
    };
  
-@@ -66,4 +66,4 @@ stdenv.mkDerivation rec {
+@@ -88,4 +88,4 @@ in stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ fgaz ];
      platforms = platforms.all;
-     broken = stdenv.isDarwin;
    };
 -}
 +})

@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.11.0 -> 0.11.1
-Date: Mon, 19 Feb 2024 09:12:13 +0000
-Message-ID: <289928.patch.32008b81e26b@nixpkgs.nixlore.dev>
-In-Reply-To: <289928@nixpkgs.nixlore.dev>
-References: <289928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.diffsync: 1.10.0 -> 2.0.0
+Date: Mon, 19 Feb 2024 09:12:46 +0000
+Message-ID: <289924.c1952006480@nixpkgs.nixlore.dev>
+In-Reply-To: <289924@nixpkgs.nixlore.dev>
+References: <289924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289928/commits/32008b81e26b7b312901451d9f717fad11eb580a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289924#issuecomment-1952006480
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 289924` at 06a75ee9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index 745a7d9e5371..a8f2c5050ae5 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    hash = "sha256-SNYaUbWj8t73Aaamg2SOu5EBiYjDMHCiXlaERqGmr2A=";
-+    hash = "sha256-DsKc+AT+0vIaJftBFLqVXx/CJRNNgE/vzSxlHkCSJaI=";
-   };
- 
-   CGO_ENABLED = 0;
+  1 package marked as broken and skipped:
+
+- python312Packages.diffsync
+
+  1 package built successfully:
+
+- python311Packages.diffsync
+
+--------
+
+Result of `nixpkgs-review pr 289924` at 06a75ee9 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python312Packages.diffsync
+
+  1 package built successfully:
+
+- python311Packages.diffsync

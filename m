@@ -1,49 +1,88 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.dnspython: 2.4.2 -> 2.6.1
-Date: Mon, 19 Feb 2024 07:40:57 +0000
-Message-ID: <289916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.dnspython: 2.4.2 -> 2.6.1
+Date: Mon, 19 Feb 2024 07:40:58 +0000
+Message-ID: <289916.patch.1a97d1a23111@nixpkgs.nixlore.dev>
+In-Reply-To: <289916@nixpkgs.nixlore.dev>
+References: <289916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289916/commits/1a97d1a23111b1e87b505020338d11604b486d03
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Major update for the python dns library. This includes a CVE security fix (version 2.6.0). Detailed changelog is available [here](https://dnspython.readthedocs.io/en/stable/whatsnew.html)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ .../python-modules/dnspython/default.nix      | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289916
-base-commit: cbd44a85c3254fcebc18ef3f3748323f106cbfdd
+diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+index 5bf9981170b1..5c359635ba5a 100644
+--- a/pkgs/development/python-modules/dnspython/default.nix
++++ b/pkgs/development/python-modules/dnspython/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , aioquic
+ , buildPythonPackage
+ , cacert
+@@ -7,9 +6,10 @@
+ , curio
+ , fetchPypi
+ , h2
++, httpcore
+ , httpx
+ , idna
+-, poetry-core
++, hatchling
+ , pytestCheckHook
+ , pythonOlder
+ , requests
+@@ -20,18 +20,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "dnspython";
+-  version = "2.4.2";
++  version = "2.6.1";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jc+ujHRgovhLQHLibxyfQQHKIMBxZJy3w06LapPViYQ=";
++    hash = "sha256-6PD5wjp7fLmd7WTmw6bz5wHXj1DFXgArg53qciXP98w=";
+   };
+ 
+   nativeBuildInputs = [
+-    poetry-core
++    hatchling
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -40,6 +40,7 @@ buildPythonPackage rec {
+       h2
+       requests
+       requests-toolbelt
++      httpcore
+     ];
+     IDNA = [
+       idna
+@@ -70,15 +71,6 @@ buildPythonPackage rec {
+   disabledTests = [
+     # dns.exception.SyntaxError: protocol not found
+     "test_misc_good_WKS_text"
+-    # fails if IPv6 isn't available
+-    "test_resolver_override"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Tests that run inconsistently on darwin systems
+-    # 9 tests fail with: BlockingIOError: [Errno 35] Resource temporarily unavailable
+-    "testQueryUDP"
+-    # 6 tests fail with: dns.resolver.LifetimeTimeout: The resolution lifetime expired after ...
+-    "testResolveCacheHit"
+-    "testResolveTCP"
+   ];
+ 
+   pythonImportsCheck = [

@@ -1,17 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-screenrec: unstable-2023-09-17 -> 0.1.3
-Date: Mon, 19 Feb 2024 17:29:32 +0000
-Message-ID: <273965.r1888931627@nixpkgs.nixlore.dev>
-In-Reply-To: <273965@nixpkgs.nixlore.dev>
-References: <273965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libheif: 1.15.2 -> 1.17.6, python3Packages.pillow-heif: 0.14.0 -> 0.15.0
+Date: Mon, 19 Feb 2024 18:34:58 +0000
+Message-ID: <274003.c1953001241@nixpkgs.nixlore.dev>
+In-Reply-To: <274003@nixpkgs.nixlore.dev>
+References: <274003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273965#pullrequestreview-1888931627
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274003#issuecomment-1953001241
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: colemickens <colemickens@users.noreply.github.com>
+@ofborg build python311Packages.pillow-heif

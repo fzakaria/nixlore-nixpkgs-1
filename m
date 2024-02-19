@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixops: update the PrettyTable package pin to accomodate the currently available version
-Date: Sun, 18 Feb 2024 23:29:24 +0000
-Message-ID: <281879.c1951482615@nixpkgs.nixlore.dev>
-In-Reply-To: <281879@nixpkgs.nixlore.dev>
-References: <281879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: add extensions and update script
+Date: Mon, 19 Feb 2024 07:51:43 +0000
+Message-ID: <281739.c1951880824@nixpkgs.nixlore.dev>
+In-Reply-To: <281739@nixpkgs.nixlore.dev>
+References: <281739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281879#issuecomment-1951482615
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281739#issuecomment-1951880824
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's do it upstream.
-- https://github.com/NixOS/nixops/pull/1575
-
-Sorry for the abysmal response time.
+With the release of `nix` 2.20.0, the [invocation](https://github.com/NixOS/nixpkgs/pull/281739/files#diff-0ccb3fcabda1dcdb79944a946413b11a63275f8baa1166db7b4dd4d074afa5e0R36) of `nix hash to-sri ...` could be modified to `nix hash convert --to sri ...` (see [release docs](https://nixos.org/manual/nix/stable/release-notes/rl-2.20.html)). Should I do this right now? I wouldn't know how, though. I'd need to force the script to run `nix` >= 2.20.0.

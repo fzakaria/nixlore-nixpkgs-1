@@ -1,54 +1,75 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bartender: 4.2.21 -> 5.0.49
-Date: Mon, 19 Feb 2024 05:56:56 +0000
-Message-ID: <289901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bartender: 4.2.21 -> 5.0.49
+Date: Mon, 19 Feb 2024 05:56:57 +0000
+Message-ID: <289901.patch.4f4183671207@nixpkgs.nixlore.dev>
+In-Reply-To: <289901@nixpkgs.nixlore.dev>
+References: <289901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289901/commits/4f418367120766920586f7a9f9c20897197c1e12
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#289900 has been merged ✅ ~~❗ The changes in this PR depend on #289900 as the `Bartender 5.dmg` contains an APFS filesystem which is currently [unsupported by native undmg](https://github.com/matthewbauer/undmg/blob/2d9c949fabf5aadd8e9470a65bef46ce36f6b76e/main.c#L65).~~
-
-Changelog: https://www.macbartender.com/Bartender5/release_notes/
-
-* Update to Bartender 5
-* Improve derivation by using `${lib.versions.major finalAttrs.version}` in `src.name` and `src.url` and using `${finalAttrs.sourceRoot}` in `installPhase`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://www.macbartender.com/Bartender5/release_notes
 ---
+ pkgs/os-specific/darwin/bartender/default.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289901
-base-commit: 74ae9ec08760d3e6569356f6a99eb09d260b8301
+diff --git a/pkgs/os-specific/darwin/bartender/default.nix b/pkgs/os-specific/darwin/bartender/default.nix
+index 4aca240cba16..011a356e5412 100644
+--- a/pkgs/os-specific/darwin/bartender/default.nix
++++ b/pkgs/os-specific/darwin/bartender/default.nix
+@@ -1,17 +1,17 @@
+ { lib
+ , stdenvNoCC
+ , fetchurl
+-, undmg
++, _7zz
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "bartender";
+-  version = "4.2.21";
++  version = "5.0.49";
+ 
+   src = fetchurl {
+-    name = "Bartender 4.dmg";
+-    url = "https://www.macbartender.com/B2/updates/${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}/Bartender%204.dmg";
+-    hash = "sha256-KL4Wy8adGiYmxaDkhGJjwobU5szpW2j7ObgHyp02Dow=";
++    name = "Bartender ${lib.versions.major finalAttrs.version}.dmg";
++    url = "https://www.macbartender.com/B2/updates/${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}/Bartender%20${lib.versions.major finalAttrs.version}.dmg";
++    hash = "sha256-DOQLtdbwYFyRri3GBdjLfFNII65QJMvAQu9Be4ATBx0=";
+   };
+ 
+   dontPatch = true;
+@@ -19,15 +19,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   dontBuild = true;
+   dontFixup = true;
+ 
+-  nativeBuildInputs = [ undmg ];
++  nativeBuildInputs = [ _7zz ];
+ 
+-  sourceRoot = "Bartender 4.app";
++  sourceRoot = "Bartender ${lib.versions.major finalAttrs.version}.app";
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/Applications/Bartender\ 4.app
+-    cp -R . $out/Applications/Bartender\ 4.app
++    mkdir -p "$out/Applications/${finalAttrs.sourceRoot}"
++    cp -R . "$out/Applications/${finalAttrs.sourceRoot}"
+ 
+     runHook postInstall
+   '';
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       Bartender improves your workflow with quick reveal, search, custom hotkeys and triggers, and lots more.
+     '';
+     homepage = "https://www.macbartender.com";
+-    changelog = "https://www.macbartender.com/Bartender4/release_notes";
++    changelog = "https://www.macbartender.com/Bartender${lib.versions.major finalAttrs.version}/release_notes/";
+     license = with licenses; [ unfree ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     maintainers = with maintainers; [ stepbrobd ];

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mig4ng" <mig4ng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.slack-sdk: 3.26.2 -> 3.27.0
-Date: Mon, 19 Feb 2024 15:58:17 +0000
-Message-ID: <288560.merged.1708358297@nixpkgs.nixlore.dev>
-In-Reply-To: <288560@nixpkgs.nixlore.dev>
-References: <288560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevpn: 2.2.1 -> 2.2.3
+Date: Mon, 19 Feb 2024 16:05:01 +0000
+Message-ID: <289034.c1952776425@nixpkgs.nixlore.dev>
+In-Reply-To: <289034@nixpkgs.nixlore.dev>
+References: <289034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288560
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289034#issuecomment-1952776425
+X-GitHub-Login: mig4ng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88bfaa962f5fa801d2adfee6493c7eade73623e0.
+> hash mismatch
+
+Can it be related to this PR? https://github.com/NixOS/nixpkgs/pull/287603

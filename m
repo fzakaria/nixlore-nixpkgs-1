@@ -1,17 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: build with ffmpeg-full
-Date: Mon, 19 Feb 2024 18:01:45 +0000
-Message-ID: <289984.c1952964106@nixpkgs.nixlore.dev>
-In-Reply-To: <289984@nixpkgs.nixlore.dev>
-References: <289984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] More Python 3.12 enablement (home-assistant edition)
+Date: Mon, 19 Feb 2024 18:02:31 +0000
+Message-ID: <289893.rc1494897988@nixpkgs.nixlore.dev>
+In-Reply-To: <289893.rc1494330193@nixpkgs.nixlore.dev>
+References: <289893@nixpkgs.nixlore.dev> <289893.rc1494330193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289984#issuecomment-1952964106
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289893#discussion_r1494897988
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python3 isn't too bad because that'll be in the closure of most users anyways.
+> diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+> @@ -66,6 +66,10 @@ buildPythonPackage rec {
+>      pytest-xdist
+>    ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+>  
+> +  pytestFlagsArray = [
+> +    "-W" "ignore::DeprecationWarning"
 
-I don't know about samba though. Would it be in a typical desktop closure? (i.e. GNOME ISO). If so, that'd probably be fine.
+Feel free to send a PR.

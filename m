@@ -1,58 +1,62 @@
-From: "Alex Kretzschmar" <alexktz@gmail.com>
+From: "eum3l" <77971322+eum3l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] figurine: init at 1.3.0
+Subject: [PATCH 2/3] opengfw: init at 0.4.0
 Date: Mon, 19 Feb 2024 19:01:42 +0000
-Message-ID: <290007.patch.e8d13dbb96c2@nixpkgs.nixlore.dev>
-In-Reply-To: <290007@nixpkgs.nixlore.dev>
-References: <290007@nixpkgs.nixlore.dev>
+Message-ID: <290008.patch.acc3e4e67816@nixpkgs.nixlore.dev>
+In-Reply-To: <290008@nixpkgs.nixlore.dev>
+References: <290008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290007/commits/e8d13dbb96c2c13334049b90a74ac42aae9f57f5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290008/commits/acc3e4e67816ccf3b22c0e17ef7e583c5095c60f
+X-GitHub-Login: eum3l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09e2db488c071a404968675a963ec7db3611a295)
 ---
- pkgs/by-name/fi/figurine/package.nix | 32 ++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/fi/figurine/package.nix
+ pkgs/by-name/op/opengfw/package.nix | 37 +++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/op/opengfw/package.nix
 
-diff --git a/pkgs/by-name/fi/figurine/package.nix b/pkgs/by-name/fi/figurine/package.nix
+diff --git a/pkgs/by-name/op/opengfw/package.nix b/pkgs/by-name/op/opengfw/package.nix
 new file mode 100644
-index 000000000000..ec6470de63d6
+index 000000000000..ad1b57dcad3a
 --- /dev/null
-+++ b/pkgs/by-name/fi/figurine/package.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
++++ b/pkgs/by-name/op/opengfw/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
 +}:
-+
-+buildGoModule rec {
-+  pname = "figurine";
-+  version = "1.3.0";
++let
++  pname = "opengfw";
++  version = "0.4.0";
++in
++buildGoModule {
++  inherit pname version;
++  CGO_ENABLED = 0;
++  vendorHash = "sha256-F8jTvgxOhOGVtl6B8u0xAIvjNwVjBtvAhApzjIgykpY=";
 +
 +  src = fetchFromGitHub {
-+    owner = "arsham";
-+    repo = "figurine";
-+    rev = "v${version}";
-+    hash = "sha256-1q6Y7oEntd823nWosMcKXi6c3iWsBTxPnSH4tR6+XYs=";
++    owner = "apernet";
++    repo = "opengfw";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-kmbG6l5CtZGM/zpvl2pukq5xsOIy28RDyb4sHBsoyOw=";
 +  };
 +
-+  vendorHash = "sha256-mLdAaYkQH2RHcZft27rDW1AoFCWKiUZhh2F0DpqZELw=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+    "-X main.currentSha=${src.rev}"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/arsham/figurine";
-+    description = "Print your name in style";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ironicbadger ];
++  meta = {
++    mainProgram = "OpenGFW";
++    description = "Flexible, easy-to-use, open source implementation of GFW on Linux";
++    longDescription = ''
++      OpenGFW is your very own DIY Great Firewall of China, available as a flexible,
++      easy-to-use open source program on Linux. Why let the powers that be have all the fun?
++      It's time to give power to the people and democratize censorship.
++      Bring the thrill of cyber-sovereignty right into your home router
++      and start filtering like a pro - you too can play Big Brother.
++    '';
++    homepage = "https://gfw.dev/";
++    license = lib.licenses.mpl20;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ eum3l ];
 +  };
 +}

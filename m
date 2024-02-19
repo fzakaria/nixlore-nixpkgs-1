@@ -1,19 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] libgit2: drop all old versions
-Date: Mon, 19 Feb 2024 18:31:04 +0000
-Message-ID: <288149.c1952996895@nixpkgs.nixlore.dev>
-In-Reply-To: <288149@nixpkgs.nixlore.dev>
-References: <288149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns2tcp: init at 0.5.2
+Date: Mon, 19 Feb 2024 19:46:51 +0000
+Message-ID: <288124.rc1494963555@nixpkgs.nixlore.dev>
+In-Reply-To: <288124.rc1493934061@nixpkgs.nixlore.dev>
+References: <288124@nixpkgs.nixlore.dev> <288124.rc1493934061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#issuecomment-1952996895
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288124#discussion_r1494963555
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I'm with @sternenseemann on a turbogit part of the PR (https://github.com/NixOS/nixpkgs/pull/288149#discussion_r1494872400)
+> diff --git a/pkgs/by-name/dn/dns2tcp/package.nix b/pkgs/by-name/dn/dns2tcp/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-oBKkuQGVQNVzx8pds3qkZkZpwg8b44g1ovonrq2nqKw=";
+> +  };
+> +
+> +  patches = [
+> +    # fixes gcc-10 build issues.
+> +    (fetchpatch {
+> +      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/86b518ce169e88488d71c6b0270d4fc814dc1fbc/debian/patches/01_fix_gcc10_issues.patch.";
 
-Imo it would be a bit better to first role out warning rather than do hard remove. I don't expect this to be common dependency but I feel we have some responsibility toward downstreams and going through even short warning / deprecation period seems more systematic to me.
-
-This is not a hill I'm willing to die on but my vote goes towards keeping legacy version for now just so we can keep turbogit and putting warning in place. We can follow with hard removal after (even short) period of time.
+@a-n-n-a-l-e-e the original file has a `.` at the end of its name.

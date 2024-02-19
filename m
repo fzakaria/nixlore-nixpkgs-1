@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] pasco: init at 20040505_1
-Date: Mon, 19 Feb 2024 03:43:02 +0000
-Message-ID: <289837.merged.1708314182@nixpkgs.nixlore.dev>
-In-Reply-To: <289837@nixpkgs.nixlore.dev>
-References: <289837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Refactor icu and init 74.2
+Date: Mon, 19 Feb 2024 03:56:46 +0000
+Message-ID: <289814.c1951648377@nixpkgs.nixlore.dev>
+In-Reply-To: <289814@nixpkgs.nixlore.dev>
+References: <289814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289837
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814#issuecomment-1951648377
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 441af8ae13c1d126e2f8e1f8675394ae71caaebd.
+ℹ️ **icu, icu.passthru.tests, icu74, icu74.passthru.tests on x86_64-darwin** failed due to `error:** building of '/nix/store/1imr8dj9jf3f6j5sqg0sl1y45pmksi7m-llvm-16.0.6.drv^dev' from .drv file timed out after 3600 seconds`

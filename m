@@ -1,15 +1,24 @@
 From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add mingw support gnutls
-Date: Mon, 19 Feb 2024 21:12:52 +0000
-Message-ID: <290003.c1953164147@nixpkgs.nixlore.dev>
-In-Reply-To: <290003@nixpkgs.nixlore.dev>
-References: <290003@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2024 21:13:33 +0000
+Message-ID: <290003.rc1495017518@nixpkgs.nixlore.dev>
+In-Reply-To: <290003.rc1494980722@nixpkgs.nixlore.dev>
+References: <290003@nixpkgs.nixlore.dev> <290003.rc1494980722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290003#issuecomment-1953164147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290003#discussion_r1495017518
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgs.pkgsCross.mingwW64.gnutls
+> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+> @@ -64,7 +64,9 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-90/FlUsn1Oxt+7Ed6ph4iLWxJCiaNwOvytoO5SD0Fz4=";
+>    };
+>  
+> -  outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+> +  outputs = [ "bin" "dev" "out" ]
+> +    ++ lib.optionals (!stdenv.hostPlatform.isMinGW) [ "devdoc" "man" ];
+
+My bad. Fixed

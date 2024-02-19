@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus: 1.5.28 -> 1.5.29
-Date: Sun, 18 Feb 2024 22:14:27 +0000
-Message-ID: <277423.r1887341052@nixpkgs.nixlore.dev>
-In-Reply-To: <277423@nixpkgs.nixlore.dev>
-References: <277423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
+Date: Mon, 19 Feb 2024 19:00:12 +0000
+Message-ID: <277531.rc1494936503@nixpkgs.nixlore.dev>
+In-Reply-To: <277531.rc1477346157@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev> <277531.rc1477346157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277423#pullrequestreview-1887341052
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1494936503
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
+> @@ -0,0 +1,79 @@
+> +{ config
+> +, pkgs
+> +, lib
+> +, ...
+> +}:
+> +let
+> +  cfg = config.xdg.portal.termfilechooser;
+> +  package = pkgs.xdg-desktop-portal-termfilechooser;
+
+Add in the last commit

@@ -1,13 +1,13 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] invidious: unstable-2024-01-29 -> unstable-2024-02-18
-Date: Mon, 19 Feb 2024 10:33:16 +0000
-Message-ID: <289929.rc1494342929@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2024 10:34:57 +0000
+Message-ID: <289929.rc1494345024@nixpkgs.nixlore.dev>
 In-Reply-To: <289929.rc1494309829@nixpkgs.nixlore.dev>
 References: <289929@nixpkgs.nixlore.dev> <289929.rc1494309829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289929#discussion_r1494342929
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289929#discussion_r1494345024
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "sha256": "sha256-3nU6z1rd1oiNmIz3Ok02xBsT4oNSGX/n+3/WbRVCbhI=",
 > +    "version": "unstable-2024-02-18"
 
-Yes this is generated using `pkgs/servers/invidious/update.sh`. We probably should update the update script for this.
+Done in https://github.com/NixOS/nixpkgs/pull/289937

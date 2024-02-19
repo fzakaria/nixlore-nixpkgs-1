@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kstars: 3.6.7 -> 3.6.9
-Date: Sat, 17 Feb 2024 21:16:17 +0000
-Message-ID: <281099.rc1493408100@nixpkgs.nixlore.dev>
-In-Reply-To: <281099.rc1485200945@nixpkgs.nixlore.dev>
-References: <281099@nixpkgs.nixlore.dev> <281099.rc1485200945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/slskd: refactor and add config file options
+Date: Mon, 19 Feb 2024 14:52:05 +0000
+Message-ID: <281075.rc1494665734@nixpkgs.nixlore.dev>
+In-Reply-To: <281075.patch.4da76cc6f486@nixpkgs.nixlore.dev>
+References: <281075@nixpkgs.nixlore.dev> <281075.patch.4da76cc6f486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281099#discussion_r1493408100
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281075#discussion_r1494665734
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
-> @@ -1,36 +1,86 @@
-> [...]
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -188,6 +188,12 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
 >  
-> -  src = fetchurl {
-> -    url = "mirror://kde/stable/kstars/kstars-${version}.tar.xz";
-> -    sha256 = "sha256-uEgzvhlHHpXyvi3Djfwg3GmYeZq+r48m7OJFIDARpe4=";
-> +  src = fetchFromGitHub {
-> +    owner = "KDE";
-> +    repo = "kstars";
-> +    rev = "b384ced";
+>  - The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
+>  
+> +- The `services.slskd` has been refactored to include all configuation options in
 
-That's the mirror link https://github.com/NixOS/nixpkgs/blob/8f13ee7049313e438f4f96910bedf35848e0594d/pkgs/build-support/fetchurl/mirrors.nix#L127 , so yes ofc
+```suggestion
+- The `services.slskd` has been refactored to include more configuration options in
+```

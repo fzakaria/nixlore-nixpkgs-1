@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.3.0 -> 1.3.1
-Date: Mon, 19 Feb 2024 15:11:18 +0000
-Message-ID: <288187.merged.1708355478@nixpkgs.nixlore.dev>
-In-Reply-To: <288187@nixpkgs.nixlore.dev>
-References: <288187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notify: 1.0.5 -> 1.0.6
+Date: Mon, 19 Feb 2024 15:12:00 +0000
+Message-ID: <288113.r1888648093@nixpkgs.nixlore.dev>
+In-Reply-To: <288113@nixpkgs.nixlore.dev>
+References: <288113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288113#pullrequestreview-1888648093
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56aac38d197819497dc2acc7f08f9e1ee5ee44ce.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

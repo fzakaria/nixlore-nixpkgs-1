@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoverdm: init at 0.20
-Date: Mon, 19 Feb 2024 01:55:24 +0000
-Message-ID: <289757.rc1493922281@nixpkgs.nixlore.dev>
-In-Reply-To: <289757.rc1493799485@nixpkgs.nixlore.dev>
-References: <289757@nixpkgs.nixlore.dev> <289757.rc1493799485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] calibre: build it from git source instead of tarball
+Date: Mon, 19 Feb 2024 02:16:51 +0000
+Message-ID: <289684.rc1493932291@nixpkgs.nixlore.dev>
+In-Reply-To: <289684.rc1493799996@nixpkgs.nixlore.dev>
+References: <289684@nixpkgs.nixlore.dev> <289684.rc1493799996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#discussion_r1493922281
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289684#discussion_r1493932291
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recoverdm/package.nix b/pkgs/by-name/re/recoverdm/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -134,20 +179,39 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  postInstall = ''
-> +    installManPage docs/recoverdm.1
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Recover damaged CD DVD and disks with bad sectors";
-> +    mainProgram = "recoverdm";
-> +    homepage = "https://github.com/D3vil0p3r/recoverdm";
+> -    export MAGICK_INC=${imagemagick.dev}/include/ImageMagick
+> -    export MAGICK_LIB=${imagemagick.out}/lib
+> -    export FC_INC_DIR=${fontconfig.dev}/include/fontconfig
+> -    export FC_LIB_DIR=${fontconfig.lib}/lib
+> -    export PODOFO_INC_DIR=${podofo.dev}/include/podofo
+> -    export PODOFO_LIB_DIR=${podofo.lib}/lib
+> -    export XDG_DATA_HOME=$out/share
+> -    export XDG_UTILS_INSTALL_MODE="user"
 
-if there is no available primary source, i'd prefer using a well known secondary source, like https://salsa.debian.org/pkg-security-team/recoverdm.
+My fault. After some test I found `$out/share/{applications,icons,mime}` would disappear without these environment variables. I have added them back.

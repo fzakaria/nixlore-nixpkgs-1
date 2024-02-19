@@ -1,43 +1,23 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zbus-xmlgen: 3.1.1 -> 4.0.1
-Date: Mon, 19 Feb 2024 11:23:15 +0000
-Message-ID: <289947.patch.325ab70a44ed@nixpkgs.nixlore.dev>
-In-Reply-To: <289947@nixpkgs.nixlore.dev>
-References: <289947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-webpush: fix build
+Date: Mon, 19 Feb 2024 11:25:00 +0000
+Message-ID: <289926.rc1494405326@nixpkgs.nixlore.dev>
+In-Reply-To: <289926.patch.aa10a5bb2a2f@nixpkgs.nixlore.dev>
+References: <289926@nixpkgs.nixlore.dev> <289926.patch.aa10a5bb2a2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289947/commits/325ab70a44eda7469b8a49131e7d42c35f86dfeb
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289926#discussion_r1494405326
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zb/zbus-xmlgen/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-webpush/default.nix b/pkgs/development/python-modules/django-webpush/default.nix
+> @@ -32,8 +29,9 @@ buildPythonPackage rec {
+>      pywebpush
+>    ];
+>  
+> -  # nothing to test
+> -  doCheck = false;
 
-diff --git a/pkgs/by-name/zb/zbus-xmlgen/package.nix b/pkgs/by-name/zb/zbus-xmlgen/package.nix
-index 2e0dc5715f51..5e226e3b711e 100644
---- a/pkgs/by-name/zb/zbus-xmlgen/package.nix
-+++ b/pkgs/by-name/zb/zbus-xmlgen/package.nix
-@@ -2,16 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zbus_xmlgen";
--  version = "3.1.1";
-+  version = "4.0.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-vaefyfasOLFFYWPjSJFgjIFkvnRiJVe/GLYUQxUYlt0=";
-+    hash = "sha256-GkNxlfwLIBfAAcwQnwJHjcviB8tiNVNDZNDib1FQcvs=";
-   };
- 
--  cargoHash = "sha256-WXJ49X4B2aNy1zPbTllIzRhZJvF+RwfQ0Hhm/D+LQfk=";
-+  cargoHash = "sha256-dKoxLEdLZ8B8kTJj3tHcFJzY/Rv3NvwmZBAmHyNhOg8=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
-+  nativeCheckInputs = [ rustfmt ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/zbus-xmlgen \
+This is important information to show that we did not forget to run the test.

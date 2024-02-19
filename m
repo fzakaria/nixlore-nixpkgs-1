@@ -1,47 +1,45 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] curseofwar: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:24 +0000
-Message-ID: <289980.patch.bbc575d87c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] gnonograms: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:25 +0000
+Message-ID: <289980.patch.3170348e5bb1@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/bbc575d87c58fc4c960a42d4c71a671c6127a80d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/3170348e5bb1c9a42df4a84e9b5ab58d6719d97d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/curseofwar/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/games/gnonograms/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/curseofwar/default.nix b/pkgs/games/curseofwar/default.nix
-index fef456816ff2..c0accf1e7b64 100644
---- a/pkgs/games/curseofwar/default.nix
-+++ b/pkgs/games/curseofwar/default.nix
-@@ -4,14 +4,14 @@
- , SDL
+diff --git a/pkgs/games/gnonograms/default.nix b/pkgs/games/gnonograms/default.nix
+index 2446384ff719..c021ca46f57a 100644
+--- a/pkgs/games/gnonograms/default.nix
++++ b/pkgs/games/gnonograms/default.nix
+@@ -16,14 +16,14 @@
+ , libhandy
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "curseofwar";
-   version = "1.3.0";
+   pname = "gnonograms";
+   version = "2.1.2";
  
    src = fetchFromGitHub {
-     owner = "a-nikolaev";
--    repo = pname;
+     owner = "jeremypw";
+     repo = "gnonograms";
 -    rev = "v${version}";
-+    repo = "curseofwar";
 +    rev = "v${finalAttrs.version}";
-     sha256 = "1wd71wdnj9izg5d95m81yx3684g4zdi7fsy0j5wwnbd9j34ilz1i";
+     sha256 = "sha256-TkEVjrwlr4Q5FsfcdY+9fxwaMq+DFs0RwGI2E+GT5Mk=";
    };
  
-@@ -33,5 +33,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ fgaz ];
+@@ -63,4 +63,4 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/jeremypw/gnonograms";
      platforms = platforms.all;
    };
 -}
--
 +})

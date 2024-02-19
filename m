@@ -1,20 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] slack: 4.36.138 -> 4.36.140
-Date: Mon, 19 Feb 2024 19:21:08 +0000
-Message-ID: <290011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: 4.36.138 -> 4.36.140
+Date: Mon, 19 Feb 2024 19:21:09 +0000
+Message-ID: <290011.patch.4168814db9c0@nixpkgs.nixlore.dev>
+In-Reply-To: <290011@nixpkgs.nixlore.dev>
+References: <290011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290011/commits/4168814db9c02c9ba1d2e0d4d1f30eea5de7b188
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #287082.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d6e365ed754eb5144c477326a8d8e18d03d726ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290011
-base-commit: f74663f3fbba3fc2134233b18d30e09038c76fa2
+ .../networking/instant-messengers/slack/default.nix  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 7aba0b2bc8ca..7012b8e8f43e 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -45,14 +45,14 @@ let
+ 
+   pname = "slack";
+ 
+-  x86_64-darwin-version = "4.36.138";
+-  x86_64-darwin-sha256 = "1dj4q98sva25kbniqnwz2l38lg48dhrdmjx31sg8j0ayrs82hha4";
++  x86_64-darwin-version = "4.36.140";
++  x86_64-darwin-sha256 = "0w1fxza3aglh7513znv190gsha12rk7k1ybdp4ml2pffwmm8diad";
+ 
+-  x86_64-linux-version = "4.36.138";
+-  x86_64-linux-sha256 = "06h258fvpprx37vjvd5sxl6bxnfcq3shviwx9wv8m9fmg2riwnsg";
++  x86_64-linux-version = "4.36.140";
++  x86_64-linux-sha256 = "0zahhhpcb1dxdhfmam32iqr5w3pspzbmcdv53ciqfnbkmwzkc3xr";
+ 
+-  aarch64-darwin-version = "4.36.138";
+-  aarch64-darwin-sha256 = "10xg5aa668iq0n56la1rqgpbzw8jym0y8dgv99f1l7yn03fcwpql";
++  aarch64-darwin-version = "4.36.140";
++  aarch64-darwin-sha256 = "118mzkpk431dcm61gkbj5m4sdxkwnk6fvmxg9f96xiv6n22n7pnx";
+ 
+   version = {
+     x86_64-darwin = x86_64-darwin-version;

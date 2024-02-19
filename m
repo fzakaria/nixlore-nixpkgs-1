@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.plexapi: 4.15.9 -> 4.15.10
+Subject: Re: [PATCH 0/1] yabai: 6.0.12 -> 6.0.13
 Date: Mon, 19 Feb 2024 22:25:28 +0000
-Message-ID: <289962.merged.1708381528@nixpkgs.nixlore.dev>
-In-Reply-To: <289962@nixpkgs.nixlore.dev>
-References: <289962@nixpkgs.nixlore.dev>
+Message-ID: <290046.c1953228156@nixpkgs.nixlore.dev>
+In-Reply-To: <290046@nixpkgs.nixlore.dev>
+References: <290046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290046#issuecomment-1953228156
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e40e50ec81b1e0816ac4f253f46001bc3ad8684.
+Result of `nixpkgs-review pr 290046` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- yabai

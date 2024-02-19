@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprshade: 0.12.1 -> 3.0.2
-Date: Mon, 19 Feb 2024 02:51:36 +0000
-Message-ID: <289890.patch.aca47dc05b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <289890@nixpkgs.nixlore.dev>
-References: <289890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] galleta: add darwin support
+Date: Mon, 19 Feb 2024 03:07:16 +0000
+Message-ID: <289891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289890/commits/aca47dc05b2a090e32329f2f052eb183eb6b9453
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/window-managers/hyprwm/hyprshade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #289771.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix b/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
-index ea24741ba516..5f9cedd9e05e 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "hyprshade";
--  version = "0.12.1";
-+  version = "3.0.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "loqusion";
-     repo = "hyprshade";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xcFX1YApwEN40jPgRT0H/7SiODxXGYVTPUkSZ8OFIWs=";
-+    hash = "sha256-E5FNVzmzxzqhIZ4i8PwiKB8q4LwpsV961Bc77kSym8A=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289891
+base-commit: e0da498ad77ac8909a980f07eff060862417ccf7

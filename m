@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.1.4 -> 0.1.5
-Date: Mon, 19 Feb 2024 13:31:31 +0000
-Message-ID: <289959.c1952461546@nixpkgs.nixlore.dev>
-In-Reply-To: <289959@nixpkgs.nixlore.dev>
-References: <289959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glauth: 2.3.1 -> 2.3.2
+Date: Mon, 19 Feb 2024 13:32:52 +0000
+Message-ID: <289915.merged.1708349572@nixpkgs.nixlore.dev>
+In-Reply-To: <289915@nixpkgs.nixlore.dev>
+References: <289915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289959#issuecomment-1952461546
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289915
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3472
+Merged into master as 85f7c9c201fe0f0e8e9409577dc683a53fc48ce0.

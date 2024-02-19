@@ -1,20 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: diffusers: checkPhase is extremely resource intensive
-Date: Mon, 19 Feb 2024 22:52:44 +0000
-Message-ID: <290055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mps: fix `gcc-13` build failure by dropping `-Werror`
+Date: Mon, 19 Feb 2024 22:53:39 +0000
+Message-ID: <290043.r1889258629@nixpkgs.nixlore.dev>
+In-Reply-To: <290043@nixpkgs.nixlore.dev>
+References: <290043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290055
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290043#pullrequestreview-1889258629
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diffusers builtin tests are slow, very cpu intensive and use a fair chunk of RAM. I've been running it for about an hour on a 32 core system and it's using all cores.
+Approved.
 
-Is there an easy way to make these part of passthru.tests instead of the checkPhase so they're not built on every rebuild?
+Good catch, thanks.
 
-cc maintainer @natsukium
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/290055
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

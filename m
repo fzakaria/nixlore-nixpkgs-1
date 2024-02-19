@@ -1,17 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 4.14.15 -> 4.15.1
-Date: Mon, 19 Feb 2024 07:17:24 +0000
-Message-ID: <289801.r1887703166@nixpkgs.nixlore.dev>
-In-Reply-To: <289801@nixpkgs.nixlore.dev>
-References: <289801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: configurable compression schema
+Date: Mon, 19 Feb 2024 07:25:57 +0000
+Message-ID: <289584.c1951847714@nixpkgs.nixlore.dev>
+In-Reply-To: <289584@nixpkgs.nixlore.dev>
+References: <289584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289801#pullrequestreview-1887703166
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289584#issuecomment-1951847714
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+@ofborg build nixosTests.docker-tools

@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Mon, 19 Feb 2024 13:36:26 +0000
-Message-ID: <287908.c1952470209@nixpkgs.nixlore.dev>
-In-Reply-To: <287908@nixpkgs.nixlore.dev>
-References: <287908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.openai: 1.11.0 -> 1.12.0
+Date: Mon, 19 Feb 2024 14:54:23 +0000
+Message-ID: <287983.merged.1708354463@nixpkgs.nixlore.dev>
+In-Reply-To: <287983@nixpkgs.nixlore.dev>
+References: <287983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-1952470209
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this still being worked on?
+Merged into master as 939ae61db5e05ff64844e6a10c356f64cfeac5fd.

@@ -1,27 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoverdm: init at 0.20
-Date: Mon, 19 Feb 2024 20:06:08 +0000
-Message-ID: <289757.rc1494977965@nixpkgs.nixlore.dev>
-In-Reply-To: <289757.rc1493799485@nixpkgs.nixlore.dev>
-References: <289757@nixpkgs.nixlore.dev> <289757.rc1493799485@nixpkgs.nixlore.dev>
+Subject: Re: Investigate failing PR check (check-by-name)
+Date: Mon, 19 Feb 2024 20:23:16 +0000
+Message-ID: <289649.c1953117063@nixpkgs.nixlore.dev>
+In-Reply-To: <289649@nixpkgs.nixlore.dev>
+References: <289649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289757#discussion_r1494977965
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289649#issuecomment-1953117063
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recoverdm/package.nix b/pkgs/by-name/re/recoverdm/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  postInstall = ''
-> +    installManPage docs/recoverdm.1
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Recover damaged CD DVD and disks with bad sectors";
-> +    mainProgram = "recoverdm";
-> +    homepage = "https://github.com/D3vil0p3r/recoverdm";
-
-Fixed.
+Oh, in the sense that the initially-hoped-to-be-avoided «need to move _out_ of `by-name`» cases are actually checked not in comparison to target branch but in absolute?

@@ -1,17 +1,33 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsbck: 0.3.6 -> 0.3.7
-Date: Mon, 19 Feb 2024 05:05:48 +0000
-Message-ID: <289869.r1887560244@nixpkgs.nixlore.dev>
-In-Reply-To: <289869@nixpkgs.nixlore.dev>
-References: <289869@nixpkgs.nixlore.dev>
+Subject: Package request: python3.llmx
+Date: Mon, 19 Feb 2024 05:30:57 +0000
+Message-ID: <289897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289869#pullrequestreview-1887560244
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289897
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+ An API for Chat Fine-Tuned Large Language Models (llm)
 
-Reviewed-by: beeb <beeb@users.noreply.github.com>
+A simple python package that provides a unified interface to several LLM providers of chat fine-tuned models [OpenAI, AzureOpenAI, PaLM, Cohere and local HuggingFace Models].
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/llmx/
+* source URL: https://github.com/victordibia/llmx
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/289897

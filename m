@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-move-transition: 2.9.8 -> 2.10.0
-Date: Mon, 19 Feb 2024 19:50:09 +0000
-Message-ID: <290021.patch.6d8ff793cc91@nixpkgs.nixlore.dev>
-In-Reply-To: <290021@nixpkgs.nixlore.dev>
-References: <290021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: fix xdg-desktop-portal-cosmic path
+Date: Mon, 19 Feb 2024 20:01:31 +0000
+Message-ID: <290001.r1889104108@nixpkgs.nixlore.dev>
+In-Reply-To: <290001@nixpkgs.nixlore.dev>
+References: <290001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290021/commits/6d8ff793cc91e75ab36d8d7908959a58b384ad7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290001#pullrequestreview-1889104108
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-move-transition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix b/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-index a5d63ec68746..3068718b08f0 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-move-transition";
--  version = "2.9.8";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-move-transition";
-     rev = version;
--    sha256 = "sha256-GOLmwXAK2g8IyI+DFH2sBOR2iknYdgYevytZpt3Cc7Q=";
-+    sha256 = "sha256-HMhIGOslAtk5npunRZkOcFQZDSIB7c8qcFW3l9kgkzo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>

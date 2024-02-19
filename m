@@ -1,15 +1,17 @@
-From: "Ruin0x11" <Ruin0x11@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro: add EasyRPG core
-Date: Mon, 19 Feb 2024 15:59:30 +0000
-Message-ID: <289443.c1952765730@nixpkgs.nixlore.dev>
-In-Reply-To: <289443@nixpkgs.nixlore.dev>
-References: <289443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vinegar: 1.6.1 -> 1.7.3 + update sigregrevert patch
+Date: Mon, 19 Feb 2024 16:00:17 +0000
+Message-ID: <289310.c1952767211@nixpkgs.nixlore.dev>
+In-Reply-To: <289310@nixpkgs.nixlore.dev>
+References: <289310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289443#issuecomment-1952765730
-X-GitHub-Login: Ruin0x11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289310#issuecomment-1952767211
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what happened but instead of using `nix-shell -p nix-prefetch-github` I did `nix shell nixpkgs#nix-prefetch-github` instead and it works. It seems the former kept pulling in version `7.0.0` instead of `7.1.0` no matter what I did.
+> I suppose this PR can be closed in favor of the other one?
+
+yep :3

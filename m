@@ -1,45 +1,57 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotslash: init at 0.2.0
-Date: Mon, 19 Feb 2024 19:46:43 +0000
-Message-ID: <290019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotslash: init at 0.2.0
+Date: Mon, 19 Feb 2024 19:46:44 +0000
+Message-ID: <290019.patch.a8dfe4e1606b@nixpkgs.nixlore.dev>
+In-Reply-To: <290019@nixpkgs.nixlore.dev>
+References: <290019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290019/commits/a8dfe4e1606b86f81f45df39d77060e84581c93c
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
+ pkgs/by-name/do/dotslash/package.nix | 31 ++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/do/dotslash/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290019
-base-commit: 4072f686d75d388a7b19a868392f131205bb99d9
+diff --git a/pkgs/by-name/do/dotslash/package.nix b/pkgs/by-name/do/dotslash/package.nix
+new file mode 100644
+index 000000000000..788d6ea17aa0
+--- /dev/null
++++ b/pkgs/by-name/do/dotslash/package.nix
+@@ -0,0 +1,31 @@
++{ lib, rustPlatform, fetchCrate }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dotslash";
++  version = "0.2.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-4y4GH+YR6QpZj7gYycJcm7K5tE7dCvYm3UQuCKF3cfQ=";
++  };
++
++  cargoHash = "sha256-L/ahRDLVOWsg7mHWlLYqP/+6zS9JwXGQXn66UsIIARk=";
++  doCheck = false; # http tests
++
++  meta = with lib; {
++    homepage = "https://dotslash-cli.com";
++    description = "Simplified multi-platform executable deployment";
++    longDescription = ''
++      DotSlash is a command-line tool that is designed to facilitate fetching an
++      executable, verifying it, and then running it. It maintains a local cache
++      of fetched executables so that subsequent invocations are fast.
++
++      DotSlash helps keeps heavyweight binaries out of your repo while ensuring
++      your developers seamlessly get the tools they need, ensuring consistent
++      builds across platforms.
++    '';
++    license = with licenses; [ asl20 /* or */ mit ];
++    mainProgram = "dotslash";
++    maintainers = with maintainers; [ thoughtpolice ];
++  };
++}

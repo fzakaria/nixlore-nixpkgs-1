@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtest: 1.12.1 -> 1.14.0
-Date: Mon, 19 Feb 2024 18:17:06 +0000
-Message-ID: <282245.c1952981437@nixpkgs.nixlore.dev>
-In-Reply-To: <282245@nixpkgs.nixlore.dev>
-References: <282245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] killerbee: init at 3.0.0-beta.2
+Date: Mon, 19 Feb 2024 22:55:29 +0000
+Message-ID: <282429.c1953250253@nixpkgs.nixlore.dev>
+In-Reply-To: <282429@nixpkgs.nixlore.dev>
+References: <282429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282245#issuecomment-1952981437
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282429#issuecomment-1953250253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a peek at rapidjson unless someone beats me to it
+> I believe you should use the finalAttrs pattern here instead of the rec.
+
+Last time I check `finalAttrs` didn't play nice with `python3.pkgs.buildPythonApplication`. I will keep an eye on this and update later.

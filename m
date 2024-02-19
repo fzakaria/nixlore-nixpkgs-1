@@ -1,15 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311.pkgs.grip
-Date: Mon, 19 Feb 2024 05:54:24 +0000
-Message-ID: <288478.c1951750035@nixpkgs.nixlore.dev>
-In-Reply-To: <288478@nixpkgs.nixlore.dev>
-References: <288478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lablgtk3: fix build with Clang
+Date: Mon, 19 Feb 2024 08:00:53 +0000
+Message-ID: <288381.merged.1708329653@nixpkgs.nixlore.dev>
+In-Reply-To: <288381@nixpkgs.nixlore.dev>
+References: <288381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288478#issuecomment-1951750035
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288381
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick fix! Verified on unstable now.
+Merged into master as bdf4f3570a47dd722db6922440c0b8cbb81e754c.

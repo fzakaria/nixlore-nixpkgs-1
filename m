@@ -1,54 +1,45 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/47] gnome-obfuscate: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:05 +0000
-Message-ID: <289980.patch.86da15228fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/47] goxel: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:06 +0000
+Message-ID: <289980.patch.7e61e18de8be@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/86da15228fb789cd23f6dd9d97b46828ce2d05e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/7e61e18de8be3e132c172d9f15dd0d7438514606
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gnome-obfuscate/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/goxel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gnome-obfuscate/default.nix b/pkgs/applications/graphics/gnome-obfuscate/default.nix
-index 3ea22fff3dc1..49499f7d7322 100644
---- a/pkgs/applications/graphics/gnome-obfuscate/default.nix
-+++ b/pkgs/applications/graphics/gnome-obfuscate/default.nix
-@@ -18,7 +18,7 @@
- , Foundation
- }:
+diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
+index 968794ccec66..0b10cda884c7 100644
+--- a/pkgs/applications/graphics/goxel/default.nix
++++ b/pkgs/applications/graphics/goxel/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, scons, pkg-config, wrapGAppsHook
+ , glfw3, gtk3, libpng12 }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-obfuscate";
-   version = "0.0.9";
+   pname = "goxel";
+   version = "0.14.0";
  
-@@ -26,13 +26,13 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Obfuscate";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-aUhzact437V/bSsG2Ddu2mC03LbyXFg+hJiuGy5NQfQ=";
+   src = fetchFromGitHub {
+     owner = "guillaumechereau";
+     repo = "goxel";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-ueA0YW2n/DXd9AytDzfPtvtXbvuUm4VDwcdvHWObKxc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    name = "${pname}-${version}";
-+    inherit (finalAttrs) src;
-+    name = "${finalAttrs.pname}-${finalAttrs.version}";
-     hash = "sha256-HUQvdCmzjdmuJGDLtC/86yzbRimLzx+XbW29f+Ua48w=";
-   };
- 
-@@ -66,4 +66,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "obfuscate";
-     maintainers = with maintainers; [ fgaz ];
+@@ -38,4 +38,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ tilpner fgaz ];
    };
 -}
 +})

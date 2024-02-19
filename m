@@ -1,15 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip: build package from source
-Date: Mon, 19 Feb 2024 09:59:38 +0000
-Message-ID: <279545.c1952093658@nixpkgs.nixlore.dev>
-In-Reply-To: <279545@nixpkgs.nixlore.dev>
-References: <279545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/parsedmarc: Fix default of smtp.to
+Date: Mon, 19 Feb 2024 17:24:28 +0000
+Message-ID: <279068.c1952919371@nixpkgs.nixlore.dev>
+In-Reply-To: <279068@nixpkgs.nixlore.dev>
+References: <279068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279545#issuecomment-1952093658
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279068#issuecomment-1952919371
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk could you take another look?
+This makes the default config work, but doesn't fix the bug, which is in the `apply`. I have a fix here: #285840. Currently baked into a different commit, but I'll split it out.

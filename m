@@ -1,48 +1,68 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "Vinetos" <valentin@vinetos.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kchat: init at 2.4.0
-Date: Mon, 19 Feb 2024 16:07:18 +0000
-Message-ID: <289983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kchat: init at 2.4.0
+Date: Mon, 19 Feb 2024 16:07:19 +0000
+Message-ID: <289983.patch.597a204ef75a@nixpkgs.nixlore.dev>
+In-Reply-To: <289983@nixpkgs.nixlore.dev>
+References: <289983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289983/commits/597a204ef75acede9a744bd1c259e0c8f421175f
 X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This MR adds the KChat from Infomaniak.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kc/kchat/package.nix | 43 +++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/kc/kchat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289983
-base-commit: 664662530a2f464cd98a8013db1c7c5fe094e488
+diff --git a/pkgs/by-name/kc/kchat/package.nix b/pkgs/by-name/kc/kchat/package.nix
+new file mode 100644
+index 000000000000..bb806d5aa0a3
+--- /dev/null
++++ b/pkgs/by-name/kc/kchat/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, fetchurl
++, appimageTools
++}:
++
++appimageTools.wrapType2 rec {
++  pname = "kchat";
++  version = "2.4.0";
++
++  src = fetchurl {
++    url = "https://download.storage5.infomaniak.com/kchat/kchat-desktop-${version}-linux-x86_64.AppImage";
++    name = "kchat-${version}.AppImage";
++    hash = "sha256-8mkkHod7iBhHVAL/vQCVnmwVlPGikdHhtiEaFVIayrU=";
++  };
++
++  extraInstallCommands =
++    let
++      contents = appimageTools.extractType2 { inherit pname version src; };
++    in
++    ''
++      mkdir -p "$out/share/applications"
++      mkdir -p "$out/share/lib/kchat"
++      cp -r ${contents}/{locales,resources} "$out/share/lib/kchat"
++      cp -r ${contents}/usr/* "$out"
++      cp "${contents}/kchat-desktop.desktop" "$out/share/applications/"
++      mv "$out/bin/kchat-${version}" "$out/bin/${meta.mainProgram}"
++      substituteInPlace $out/share/applications/kchat-desktop.desktop --replace 'Exec=AppRun' 'Exec=${meta.mainProgram}'
++    '';
++
++  meta = with lib; {
++    description = "Instant messaging service part of Infomaniak KSuite";
++    homepage = "https://www.infomaniak.com/en/apps/download-kchat";
++    license = licenses.unfree;
++    maintainers = [ maintainers.vinetos ];
++    mainProgram = "kchat";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    longDescription = ''
++      kChat is an instant messaging service which enables you to discuss, share and coordinate your teams in complete
++      security via your Internet browser, mobile phone, tablet or computer.
++    '';
++  };
++}

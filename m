@@ -1,60 +1,58 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mps: fix `gcc-13` build failure by dropping `-Werror`
-Date: Mon, 19 Feb 2024 22:07:54 +0000
-Message-ID: <290043.patch.70f9aaa0f49c@nixpkgs.nixlore.dev>
-In-Reply-To: <290043@nixpkgs.nixlore.dev>
-References: <290043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-radar: add coreutils-prefixed to PATH on darwin
+Date: Mon, 19 Feb 2024 22:11:02 +0000
+Message-ID: <290044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290043/commits/70f9aaa0f49cb85c555d2206952d8aafc94bb463
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290044
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on `master` as
-https://hydra.nixos.org/build/249125931:
+## Description of changes
 
-    ss.c: In function 'StackHot':
-    ss.c:38:13: error: storing the address of local variable 'stackOut' in '*stackOut' [-Werror=dangling-pointer=8]
-       38 |   *stackOut = &stackOut;
-          |   ~~~~~~~~~~^~~~~~~~~~~
+On Darwin, git-radar assumes that prefixed coreutils `gstat`, `greadlink` etc. are available in PATH, see e.g.:
+* https://github.com/michaeldfallen/git-radar/blob/2ac25e3d1047cdf19f15bc894ff39449b83d65d4/git-radar#L7-L11
+* https://github.com/michaeldfallen/git-radar/blob/2ac25e3d1047cdf19f15bc894ff39449b83d65d4/radar-base.sh#L144-L151
 
-Blanket `-Werror` tends to break with minor toolchain and dependency
-changes. It's a reasonable option to test upstream and use downstream
-only if upstream is quick at addressing builds failures. `gcc-13` is
-almost a year old.
+When they are not available, git-radar will fail with an error message:
+```console
+$ ./result/bin/git-radar --bash
+./result/bin/git-radar: line 13: greadlink: command not found
+```
+This PR adds a Darwin-only wrapper to add the prefixed coreutils to the script's PATH.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/mps/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/mps/default.nix b/pkgs/development/libraries/mps/default.nix
-index 3cc6d9ce3510..fd6e5d60bf7b 100644
---- a/pkgs/development/libraries/mps/default.nix
-+++ b/pkgs/development/libraries/mps/default.nix
-@@ -16,17 +16,17 @@ stdenv.mkDerivation rec {
-     hash = "sha256-3ql3jWLccgnQHKf23B1en+nJ9rxqmHcWd7aBr93YER0=";
-   };
- 
-+  postPatch = ''
-+    # Disable -Werror to avoid biuld failure on fresh toolchains like
-+    # gcc-13.
-+    substituteInPlace code/gc.gmk --replace-fail '-Werror ' ' '
-+    substituteInPlace code/gp.gmk --replace-fail '-Werror ' ' '
-+    substituteInPlace code/ll.gmk --replace-fail '-Werror ' ' '
-+  '';
-+
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ sqlite ];
- 
--  # needed for 1.116.0 to build with gcc7
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-Wno-implicit-fallthrough"
--    "-Wno-error=clobbered"
--    "-Wno-error=cast-function-type"
--  ];
--
--
-   meta = {
-     description = "A flexible memory management and garbage collection library";
-     homepage    = "https://www.ravenbrook.com/project/mps";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290044
+base-commit: d1707e6ede2a09363637f23c522959c7a4af9374

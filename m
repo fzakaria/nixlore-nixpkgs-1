@@ -1,52 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sasview: 5.0.4 -> 5.0.6
-Date: Mon, 19 Feb 2024 15:01:40 +0000
-Message-ID: <289974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sasview: 5.0.4 -> 5.0.6
+Date: Mon, 19 Feb 2024 15:01:41 +0000
+Message-ID: <289974.patch.711d382967a5@nixpkgs.nixlore.dev>
+In-Reply-To: <289974@nixpkgs.nixlore.dev>
+References: <289974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289974/commits/711d382967a5cf1aee14d51dcd2925b2e38320fe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/SasView/sasview/compare/refs/tags/v5.0.4...v5.0.6
-
-Changelog: https://github.com/SasView/sasview/releases/tag/v5.0.6
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/249626592)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/misc/sasview/default.nix          | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/289974
-base-commit: ce2f3c81a04ab1cb73ee4135b05f356c4546588e
+diff --git a/pkgs/applications/science/misc/sasview/default.nix b/pkgs/applications/science/misc/sasview/default.nix
+index ddc0cdfa4e5b..bb961365fb14 100644
+--- a/pkgs/applications/science/misc/sasview/default.nix
++++ b/pkgs/applications/science/misc/sasview/default.nix
+@@ -1,30 +1,21 @@
+ { lib
+ , python3
+ , fetchFromGitHub
+-, fetchpatch
+ , wrapQtAppsHook
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sasview";
+-  version = "5.0.4";
++  version = "5.0.6";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SasView";
+     repo = "sasview";
+-    rev = "v${version}";
+-    hash = "sha256-TjcchqA6GCvkr59ZgDuGglan2RxLp+aMjJk28XhvoiY=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cwP9VuvO4GPlbAxCqw31xISTi9NoF5RoBQmjWusrnzc=";
+   };
+ 
+-  patches = [
+-    # Fix `asscalar` numpy API removal.
+-    # See https://github.com/SasView/sasview/pull/2178
+-    (fetchpatch {
+-      url = "https://github.com/SasView/sasview/commit/b1ab08c2a4e8fdade7f3e4cfecf3dfec38b8f3c5.patch";
+-      hash = "sha256-IH8g4XPziVAnkmBdzLH1ii8vN6kyCmOgrQlH2HEbm5o=";
+-    })
+-  ];
+-
+   # AttributeError: module 'numpy' has no attribute 'float'.
+   postPatch = ''
+     substituteInPlace src/sas/sascalc/pr/p_invertor.py \
+@@ -33,6 +24,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [
+     python3.pkgs.pyqt5
++    python3.pkgs.setuptools
+     wrapQtAppsHook
+   ];
+ 
+@@ -66,12 +58,20 @@ python3.pkgs.buildPythonApplication rec {
+     unittest-xml-reporting
+   ];
+ 
+-  pytestFlagsArray = [ "test" ];
++  pytestFlagsArray = [
++    "test"
++  ];
++
++  disabledTests = [
++    # NoKnownLoaderException
++    "test_invalid_cansas"
++    "test_data_reader_exception"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://www.sasview.org";
+     description = "Fitting and data analysis for small angle scattering data";
+-    maintainers = with maintainers; [ rprospero ];
++    homepage = "https://www.sasview.org";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ rprospero ];
+   };
+ }

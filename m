@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 6.0.12 -> 6.0.13
-Date: Mon, 19 Feb 2024 22:19:29 +0000
-Message-ID: <290046.c1953223643@nixpkgs.nixlore.dev>
-In-Reply-To: <290046@nixpkgs.nixlore.dev>
-References: <290046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sasview: 5.0.4 -> 5.0.6
+Date: Mon, 19 Feb 2024 22:25:08 +0000
+Message-ID: <289974.merged.1708381508@nixpkgs.nixlore.dev>
+In-Reply-To: <289974@nixpkgs.nixlore.dev>
+References: <289974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290046#issuecomment-1953223643
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289974
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build yabai
+Merged into master as 49a2b28ca6f454ab2799945a7f164cc107bd6ee4.

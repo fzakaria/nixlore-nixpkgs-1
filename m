@@ -1,21 +1,20 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Mon, 19 Feb 2024 03:16:46 +0000
-Message-ID: <289593.c1951621570@nixpkgs.nixlore.dev>
-In-Reply-To: <289593@nixpkgs.nixlore.dev>
-References: <289593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: use wrapper to avoid rebuild
+Date: Mon, 19 Feb 2024 03:35:03 +0000
+Message-ID: <289765.c1951634226@nixpkgs.nixlore.dev>
+In-Reply-To: <289765@nixpkgs.nixlore.dev>
+References: <289765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#issuecomment-1951621570
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289765#issuecomment-1951634226
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aszlig, but… those directories are **empty** (as commented and checked by the test, and I'll make it even more obvious by using `rmdir`) and [they are forced on us by systemd](https://discourse.nixos.org/t/hardening-systemd-services/17147/18)
+Result of `nixpkgs-review pr 289765` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, saw that "Check that they're empty" comment and skipped over it because it looked like a todo-comment, sorry X-D
+  2 packages built:
 
-If that's the case then it's not a big issue, though it is indeed very ugly :-/
-
-Will do a second (and this time full) review with testing later when awake.
+- yazi
+- yazi-unwrapped

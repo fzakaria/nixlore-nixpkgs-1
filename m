@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "coffeeispower" <coffeeispower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate failing PR check (check-by-name)
-Date: Mon, 19 Feb 2024 21:32:05 +0000
-Message-ID: <289649.c1953181375@nixpkgs.nixlore.dev>
-In-Reply-To: <289649@nixpkgs.nixlore.dev>
-References: <289649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
+Date: Mon, 19 Feb 2024 22:04:26 +0000
+Message-ID: <289595.c1953209684@nixpkgs.nixlore.dev>
+In-Reply-To: <289595@nixpkgs.nixlore.dev>
+References: <289595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289649#issuecomment-1953181375
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#issuecomment-1953209684
+X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah changing it to a non-`pkgs.callPackage` still requires moving out of `pkgs/by-name`, irrelevant of the base branch.
+So are we now ready to merge?

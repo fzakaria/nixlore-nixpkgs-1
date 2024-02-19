@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
-Date: Mon, 19 Feb 2024 10:08:49 +0000
-Message-ID: <289044.r1888036856@nixpkgs.nixlore.dev>
-In-Reply-To: <289044@nixpkgs.nixlore.dev>
-References: <289044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] git-filter-repo: fix broken --help option
+Date: Mon, 19 Feb 2024 10:25:02 +0000
+Message-ID: <288999.rc1494332147@nixpkgs.nixlore.dev>
+In-Reply-To: <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
+References: <288999@nixpkgs.nixlore.dev> <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#pullrequestreview-1888036856
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999#discussion_r1494332147
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be `python311Packages.python-idzip init at 0.3.9`.
+> diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
+> @@ -13,10 +15,21 @@ buildPythonPackage rec {
+> [...]
+> +    })
+> +    (fetchFromGitHub {
+> +      name = "docs";
+> +      owner = "newren";
+> +      repo = pname;
+> +      rev = "01ead411966a83dfcfb35f9d2e8a9f7f215eaa65";
+> +      hash = "sha256-Z/3w3Rguo8sfuc/OQ25eFbMfiOHjxQqPY6S32zuvoY4=";
+> +    })
+
+I think it would be easier to understand declaring a variable named `docs` rather than using srcs.

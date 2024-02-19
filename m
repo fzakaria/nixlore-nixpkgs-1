@@ -1,40 +1,48 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gedit:_46.1_=E2=86=92_46.2?=
-Date: Mon, 19 Feb 2024 13:51:16 +0000
-Message-ID: <289966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gedit:_46.1_=E2=86=92_46.2?=
+Date: Mon, 19 Feb 2024 13:51:17 +0000
+Message-ID: <289966.patch.2bb2daceeeb0@nixpkgs.nixlore.dev>
+In-Reply-To: <289966@nixpkgs.nixlore.dev>
+References: <289966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289966/commits/2bb2daceeeb0b59d5db2b16b4ae14a49bdc335f8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gedit/-/compare/46.1...46.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/289966
-base-commit: f721bb41916379cedd3dcef465ce4a1945fead80
+ pkgs/applications/editors/gedit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/gedit/default.nix b/pkgs/applications/editors/gedit/default.nix
+index 7e4b4040737e..d7e5ac0ba1eb 100644
+--- a/pkgs/applications/editors/gedit/default.nix
++++ b/pkgs/applications/editors/gedit/default.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gedit";
+-  version = "46.1";
++  version = "46.2";
+ 
+   outputs = [ "out" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/gedit-${version}.tar.xz";
+-    sha256 = "oabjfwQXZd/3InofVXi29J+q8Bax4X6GnK9b+5TGqk4=";
++    sha256 = "wIZkErrRR+us4tKC/8u1oOmjBLIP1VZAvuIcgebVAe8=";
+   };
+ 
+   patches = [
+@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Apps/Gedit";
++    homepage = "https://gedit-technology.github.io/apps/gedit/";
+     description = "Former GNOME text editor";
+     maintainers = with maintainers; [ bobby285271 ];
+     license = licenses.gpl2Plus;

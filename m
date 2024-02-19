@@ -1,44 +1,46 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/47] sfxr: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:01 +0000
-Message-ID: <289980.patch.f20ca37da12c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/47] soundtracker: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:02 +0000
+Message-ID: <289980.patch.8591c5902a64@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/f20ca37da12c415bb9fcf30f0b9796714c6d902b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/8591c5902a64f5512cfcbaa3fd3e5c9250fd8b6b
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sfxr/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/soundtracker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/sfxr/default.nix b/pkgs/applications/audio/sfxr/default.nix
-index 1a35fe8830f4..42a9b2452991 100644
---- a/pkgs/applications/audio/sfxr/default.nix
-+++ b/pkgs/applications/audio/sfxr/default.nix
-@@ -8,12 +8,12 @@
- , wrapGAppsHook
+diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
+index f15ab26b8e09..eb51b2cd6e4b 100644
+--- a/pkgs/applications/audio/soundtracker/default.nix
++++ b/pkgs/applications/audio/soundtracker/default.nix
+@@ -12,7 +12,7 @@
+ , libsndfile
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "sfxr";
-   version = "1.2.1";
+   pname = "soundtracker";
+   version = "1.0.4";
  
-   src = fetchurl {
--    url = "http://www.drpetter.se/files/sfxr-sdl-${version}.tar.gz";
-+    url = "http://www.drpetter.se/files/sfxr-sdl-${finalAttrs.version}.tar.gz";
-     sha256 = "0dfqgid6wzzyyhc0ha94prxax59wx79hqr25r6if6by9cj4vx4ya";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     # Only the latest release is at the top level.
+     # Nonetheless, only the name of the file seems to affect which file is
+     # downloaded, so this path should be fine both for old and current releases.
+-    url = "mirror://sourceforge/soundtracker/soundtracker-${version}.tar.xz";
++    url = "mirror://sourceforge/soundtracker/soundtracker-${finalAttrs.version}.tar.xz";
+     hash = "sha256-kNt0BSRaEQY+oa1xbuZ1l6nCqXhcktVugxzcC3ZDaX0=";
    };
  
-@@ -53,5 +53,4 @@ stdenv.mkDerivation rec {
+@@ -76,4 +76,4 @@ stdenv.mkDerivation rec {
      maintainers = with maintainers; [ fgaz ];
-     platforms = platforms.unix;
+     platforms = platforms.all;
    };
 -}
--
 +})

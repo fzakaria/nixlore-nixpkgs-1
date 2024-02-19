@@ -1,46 +1,45 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/47] soundtracker: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:02 +0000
-Message-ID: <289980.patch.8591c5902a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/47] libresprite: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:03 +0000
+Message-ID: <289980.patch.0fad8ebe948f@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/8591c5902a64f5512cfcbaa3fd3e5c9250fd8b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/0fad8ebe948f8f07190403338cd383b73722079d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/soundtracker/default.nix | 6 +++---
+ pkgs/applications/editors/libresprite/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
-index f15ab26b8e09..eb51b2cd6e4b 100644
---- a/pkgs/applications/audio/soundtracker/default.nix
-+++ b/pkgs/applications/audio/soundtracker/default.nix
-@@ -12,7 +12,7 @@
- , libsndfile
+diff --git a/pkgs/applications/editors/libresprite/default.nix b/pkgs/applications/editors/libresprite/default.nix
+index 3db7185bf198..70ce1fe48052 100644
+--- a/pkgs/applications/editors/libresprite/default.nix
++++ b/pkgs/applications/editors/libresprite/default.nix
+@@ -27,14 +27,14 @@
+ , nixosTests
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "soundtracker";
-   version = "1.0.4";
+   pname = "libresprite";
+   version = "1.0";
  
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     # Only the latest release is at the top level.
-     # Nonetheless, only the name of the file seems to affect which file is
-     # downloaded, so this path should be fine both for old and current releases.
--    url = "mirror://sourceforge/soundtracker/soundtracker-${version}.tar.xz";
-+    url = "mirror://sourceforge/soundtracker/soundtracker-${finalAttrs.version}.tar.xz";
-     hash = "sha256-kNt0BSRaEQY+oa1xbuZ1l6nCqXhcktVugxzcC3ZDaX0=";
+   src = fetchFromGitHub {
+     owner = "LibreSprite";
+     repo = "LibreSprite";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     sha256 = "sha256-d8GmVHYomDb74iSeEhJEVTHvbiVXggXg7xSqIKCUSzY=";
    };
- 
-@@ -76,4 +76,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ fgaz ];
-     platforms = platforms.all;
+@@ -118,4 +118,4 @@ stdenv.mkDerivation rec {
+     # https://github.com/LibreSprite/LibreSprite/issues/308
+     broken = stdenv.isDarwin;
    };
 -}
 +})

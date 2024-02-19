@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.continue.continue: init at 0.8.12
-Date: Mon, 19 Feb 2024 12:05:26 +0000
-Message-ID: <289289.c1952311082@nixpkgs.nixlore.dev>
-In-Reply-To: <289289@nixpkgs.nixlore.dev>
-References: <289289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] construct: init at 0.1.0
+Date: Mon, 19 Feb 2024 12:44:18 +0000
+Message-ID: <289114.c1952375255@nixpkgs.nixlore.dev>
+In-Reply-To: <289114@nixpkgs.nixlore.dev>
+References: <289114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289289#issuecomment-1952311082
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#issuecomment-1952375255
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'll do it later today when I'm free :)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3471
+Nice that we have a first version and a license!

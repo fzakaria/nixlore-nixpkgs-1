@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 24.01.0 -> 24.02.0
-Date: Mon, 19 Feb 2024 06:03:38 +0000
-Message-ID: <288694.merged.1708322618@nixpkgs.nixlore.dev>
-In-Reply-To: <288694@nixpkgs.nixlore.dev>
-References: <288694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jaxlib-bin: cudatoolkit -> redist packages
+Date: Mon, 19 Feb 2024 07:23:50 +0000
+Message-ID: <288829.c1951845175@nixpkgs.nixlore.dev>
+In-Reply-To: <288829@nixpkgs.nixlore.dev>
+References: <288829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288694
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288829#issuecomment-1951845175
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e25a9aa66c9dd8ada2bce39d4aedce9d124e0b9d.
+Result of `nixpkgs-review pr 288829` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

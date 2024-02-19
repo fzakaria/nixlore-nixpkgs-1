@@ -1,19 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-02-16
-Date: Mon, 19 Feb 2024 21:02:35 +0000
-Message-ID: <289516.r1889160414@nixpkgs.nixlore.dev>
-In-Reply-To: <289516@nixpkgs.nixlore.dev>
-References: <289516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] construct: init at 0.1.0
+Date: Mon, 19 Feb 2024 22:04:43 +0000
+Message-ID: <289114.c1953209898@nixpkgs.nixlore.dev>
+In-Reply-To: <289114@nixpkgs.nixlore.dev>
+References: <289114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289516#pullrequestreview-1889160414
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#issuecomment-1953209898
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 289114` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-lts variant works fine  for me
+  1 package built:
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+- construct

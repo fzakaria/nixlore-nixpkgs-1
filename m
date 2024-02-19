@@ -1,18 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [23.11] mlflow: 2.7.0 -> 2.12.1
-Date: Mon, 19 Feb 2024 20:29:43 +0000
-Message-ID: <289835.r1889128443@nixpkgs.nixlore.dev>
-In-Reply-To: <289835@nixpkgs.nixlore.dev>
-References: <289835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ubuntu-sans{,-mono}: rename from ubuntu_font_family, 0.83 -> 1.004
+Date: Mon, 19 Feb 2024 20:30:25 +0000
+Message-ID: <290014.c1953124190@nixpkgs.nixlore.dev>
+In-Reply-To: <290014@nixpkgs.nixlore.dev>
+References: <290014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289835#pullrequestreview-1889128443
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290014#issuecomment-1953124190
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes looks pretty big for 23.11, it might be preferable to backport the fix directly. https://github.com/mlflow/mlflow/commit/432b8ccf27fd3a76df4ba79bb1bec62118a85625 applies cleanly on top of the 2.7.0.
+I do not think ubuntu fonts are really needed for the Enlightenment DE. I did not find any reference to them in the source code. After removing them from the enlightenment module, the DE seems to still work without issues.
 
-
-The commit message should start with `python3Packages.mlflow` to trigger OfBorg.
+I suspect they were added just to provide some set of fonts for the DE, and that they can be removed from the default list of fonts.

@@ -1,45 +1,46 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/47] jimtcl: use finalAttrs pattern
-Date: Mon, 19 Feb 2024 15:55:16 +0000
-Message-ID: <289980.patch.bea5473139bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/47] audiality2: use finalAttrs pattern
+Date: Mon, 19 Feb 2024 15:55:17 +0000
+Message-ID: <289980.patch.f13b69c881a3@nixpkgs.nixlore.dev>
 In-Reply-To: <289980@nixpkgs.nixlore.dev>
 References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/bea5473139bf5f7066cecfb41a303bf630330b68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980/commits/f13b69c881a3a7fc523ac1af81d97ed8c95ddb08
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/jimtcl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/audiality2/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/jimtcl/default.nix b/pkgs/development/interpreters/jimtcl/default.nix
-index e478ff945472..c5ea2f3ec026 100644
---- a/pkgs/development/interpreters/jimtcl/default.nix
-+++ b/pkgs/development/interpreters/jimtcl/default.nix
-@@ -16,14 +16,14 @@
- , SDLSupport ? true
+diff --git a/pkgs/development/libraries/audiality2/default.nix b/pkgs/development/libraries/audiality2/default.nix
+index e0ab0accdfde..11625bc64f79 100644
+--- a/pkgs/development/libraries/audiality2/default.nix
++++ b/pkgs/development/libraries/audiality2/default.nix
+@@ -7,14 +7,14 @@
+ , jack2
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "jimtcl";
-   version = "0.82";
+   pname = "audiality2";
+   version = "1.9.4";
  
    src = fetchFromGitHub {
-     owner = "msteveb";
-     repo = "jimtcl";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "sha256-CDjjrxpoTbLESAbCiCjQ8+E/oJP87gDv9SedQOzH3QY=";
+     owner = "olofson";
+     repo = "audiality2";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "0ipqna7a9mxqm0fl9ggwhbc7i9yxz3jfyi0w3dymjp40v7jw1n20";
    };
  
-@@ -77,4 +77,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ dbohdan fgaz vrthra ];
+@@ -35,5 +35,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     maintainers = with maintainers; [ fgaz ];
    };
 -}
+-
 +})

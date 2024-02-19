@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tauri: 1.5.4 -> 1.6.0
-Date: Mon, 19 Feb 2024 00:12:29 +0000
-Message-ID: <289873.patch.fa3307111c04@nixpkgs.nixlore.dev>
-In-Reply-To: <289873@nixpkgs.nixlore.dev>
-References: <289873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiremock: 3.3.1 -> 3.4.0
+Date: Mon, 19 Feb 2024 00:16:50 +0000
+Message-ID: <289857.merged.1708301810@nixpkgs.nixlore.dev>
+In-Reply-To: <289857@nixpkgs.nixlore.dev>
+References: <289857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289873/commits/fa3307111c04d18cf26e18f54e59219eabcac597
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289857
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-tauri/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-tauri/default.nix b/pkgs/development/tools/rust/cargo-tauri/default.nix
-index 73256d0f4b3a..d8c43627b2dc 100644
---- a/pkgs/development/tools/rust/cargo-tauri/default.nix
-+++ b/pkgs/development/tools/rust/cargo-tauri/default.nix
-@@ -17,20 +17,20 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "tauri";
--  version = "1.5.4";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "tauri-apps";
-     repo = pname;
-     rev = "tauri-v${version}";
--    hash = "sha256-1rhdvTjA53Zxx3qm/Im2uQBWbYU/HlPPUQ3txq0uLps=";
-+    hash = "sha256-0LKkGpbDT6bRzoggDmTmSB8UaT11OME7OXsr+M67WVU=";
-   };
- 
-   # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
-   # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
-   sourceRoot = "${src.name}/tooling/cli";
- 
--  cargoHash = "sha256-CHX4fesnqxoeplqXGFrn4RSfGdrkhKNANvXIwMkWXDs=";
-+  cargoHash = "sha256-0GJrQQsHcl/7co2hSYHgBWX3NqJwbbnBAj3zdAjA4r8=";
- 
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ glibc libsoup cairo gtk3 webkitgtk ]
-     ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
+Merged into master as 4237c846ca9a370abc5de19e0de30813134c2ba4.

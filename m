@@ -1,57 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_6_7,linux_testing: patch for Rust 1.76.0
-Date: Mon, 19 Feb 2024 10:32:51 +0000
-Message-ID: <289940.patch.3da78f292d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <289940@nixpkgs.nixlore.dev>
-References: <289940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elan: 3.0.0 -> 3.1.0
+Date: Mon, 19 Feb 2024 10:32:53 +0000
+Message-ID: <289941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289940/commits/3da78f292d0e47b21a8b6d8f6abe0b6c488ff798
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289941
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
- pkgs/top-level/linux-kernels.nix          | 2 ++
- 2 files changed, 11 insertions(+)
+Diff: https://github.com/leanprover/elan/compare/v3.0.0...v3.1.0
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index a7bf7128f5ef..9c2b50f95952 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -79,4 +79,13 @@
-     name = "rust-1.75.patch";
-     patch = ./rust-1.75.patch;
-   };
-+
-+  rust_1_76 = {
-+    name = "rust-1.76.patch";
-+    patch = fetchurl {
-+      name = "rust-1.76.patch";
-+      url = "https://lore.kernel.org/rust-for-linux/20240217002638.57373-2-ojeda@kernel.org/raw";
-+      hash = "sha256-q3iNBo8t4b1Rn5k5lau2myqOAqdA/9V9A+ok2jGkLdY=";
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 62caa91bd496..e6033852dae6 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -192,6 +192,7 @@ in {
-         kernelPatches.request_key_helper
-         kernelPatches.rust_1_74
-         kernelPatches.rust_1_75
-+        kernelPatches.rust_1_76
-       ];
-     };
- 
-@@ -204,6 +205,7 @@ in {
-           kernelPatches.bridge_stp_helper
-           kernelPatches.request_key_helper
-           kernelPatches.rust_1_75
-+          kernelPatches.rust_1_76
-         ];
-       };
-       latest = packageAliases.linux_latest.kernel;
+Changelog: https://github.com/leanprover/elan/blob/v3.1.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/289941
+base-commit: adbead39bb0d201854d4e8494af9b855804dddab

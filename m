@@ -1,42 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ldeep: 1.0.51 -> 1.0.52
-Date: Tue, 20 Feb 2024 20:02:57 +0000
-Message-ID: <290258.patch.7e8e07ed121d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ldeep: refactor
+Date: Tue, 20 Feb 2024 20:02:58 +0000
+Message-ID: <290258.patch.65ac553a6232@nixpkgs.nixlore.dev>
 In-Reply-To: <290258@nixpkgs.nixlore.dev>
 References: <290258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290258/commits/7e8e07ed121d7bdae66fd8048bb7ad4271a3fa39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290258/commits/65ac553a62323237c709d7b10ed853b8885741d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/franc-pentest/ldeep/compare/refs/tags/1.0.51...1.0.52
-
-Changelog: https://github.com/franc-pentest/ldeep/releases/tag/1.0.52
 ---
- pkgs/tools/security/ldeep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/ldeep/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
-index 623acf50f3b8..4bacbba9aa5c 100644
+index 4bacbba9aa5c..6e44829f7ee9 100644
 --- a/pkgs/tools/security/ldeep/default.nix
 +++ b/pkgs/tools/security/ldeep/default.nix
-@@ -5,14 +5,14 @@
- 
+@@ -6,7 +6,7 @@
  python3.pkgs.buildPythonApplication rec {
    pname = "ldeep";
--  version = "1.0.51";
-+  version = "1.0.52";
-   format = "setuptools";
+   version = "1.0.52";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "franc-pentest";
-     repo = "ldeep";
-     rev = "refs/tags/${version}";
--    hash = "sha256-UbZotbq97ehVj8dF0vXM2Z61IG1H+21xk14DXKmWirA=";
-+    hash = "sha256-I51vz3zF1J3223hcO3cdfsNBfpq/UolDxUEXyqx3dLI=";
+@@ -15,15 +15,24 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-I51vz3zF1J3223hcO3cdfsNBfpq/UolDxUEXyqx3dLI=";
    };
  
++  pythonRelaxDeps = [
++    "cryptography"
++  ];
++
    nativeBuildInputs = with python3.pkgs; [
+     cython
++    pythonRelaxDepsHook
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     commandparse
+     cryptography
+     dnspython
++    gssapi
+     ldap3
++    oscrypto
++    pycryptodome
+     pycryptodomex
+     six
+     termcolor

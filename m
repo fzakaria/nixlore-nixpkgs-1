@@ -1,25 +1,27 @@
-From: "ScatteredRay" <ScatteredRay@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] rocmPackages_6: init at 6.0.2(?)
-Date: Tue, 20 Feb 2024 19:13:27 +0000
-Message-ID: <289187.c1954893099@nixpkgs.nixlore.dev>
-In-Reply-To: <289187@nixpkgs.nixlore.dev>
-References: <289187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dim: init at 0-unstable-2023-12-29
+Date: Tue, 20 Feb 2024 19:54:40 +0000
+Message-ID: <289318.rc1496406160@nixpkgs.nixlore.dev>
+In-Reply-To: <289318.patch.10bb09d36cdb@nixpkgs.nixlore.dev>
+References: <289318@nixpkgs.nixlore.dev> <289318.patch.10bb09d36cdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187#issuecomment-1954893099
-X-GitHub-Login: ScatteredRay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289318#discussion_r1496406160
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think to address this on your branch it would make sense to rebase your work onto a some state of master where all the dependencies of ROCm properly build.
+> diff --git a/pkgs/by-name/di/dim/package.nix b/pkgs/by-name/di/dim/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +
+> +  frontend = buildNpmPackage {
+> +    pname = "dim-ui";
+> +    inherit version;
+> +    src = "${src}/ui";
+> +
+> +    postPatch = ''
+> +      ln -s ${./package-lock.json} package-lock.json
 
-Happy, to do a rebase. I can possibly find the last version that libjpeg-turbo built on, but not sure if there is any reasonable way to find a version that builds all dependents?
-
-> I would like to have one of our branches in a state where everything builds, but it's a pain to test this since I only have 64 GB of RAM on my primary machine right now.
-
-By everything, do you mean everything everything? Or all dependents? I have ~190GBs locally, so could possibly leave something running overnight.
-
-> Maybe it makes sense to move this out of the draft stage or do whatever else is required so that hydra can try building it
-
-Sounds like I should move this out of draft after I find a rebase target? Sounds good to me.
+Can we ask upstream to update their `yarn.lock` and use `fetchYarnDeps` instead?

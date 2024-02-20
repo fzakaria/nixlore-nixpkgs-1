@@ -1,20 +1,18 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.9 -> 13.0.10
-Date: Tue, 20 Feb 2024 19:28:26 +0000
-Message-ID: <290241.c1954914402@nixpkgs.nixlore.dev>
-In-Reply-To: <290241@nixpkgs.nixlore.dev>
-References: <290241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexfiend: 2.16.0 -> 2.17.1
+Date: Tue, 20 Feb 2024 19:29:15 +0000
+Message-ID: <290243.c1954915598@nixpkgs.nixlore.dev>
+In-Reply-To: <290243@nixpkgs.nixlore.dev>
+References: <290243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290241#issuecomment-1954914402
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290243#issuecomment-1954915598
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The release notes mention
+> macOS 10.14.6 is now required due to introducing Swift into the codebase.
 
-  2 packages built:
-
-- mullvad-browser
-- tor-browser
+Can we check for this somehow?

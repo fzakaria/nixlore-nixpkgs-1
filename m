@@ -1,49 +1,126 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: 0.1.5 -> 0.1.6
-Date: Tue, 20 Feb 2024 20:27:59 +0000
-Message-ID: <290265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: 0.1.5 -> 0.1.6
+Date: Tue, 20 Feb 2024 20:28:00 +0000
+Message-ID: <290265.patch.45f764ffd66e@nixpkgs.nixlore.dev>
+In-Reply-To: <290265@nixpkgs.nixlore.dev>
+References: <290265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290265/commits/45f764ffd66efb2cd41a4506ea7875ac4e9ad62e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-cc @marsam
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/astral-sh/uv/compare/0.1.5...0.1.6
 ---
+ pkgs/by-name/uv/uv/Cargo.lock  | 46 +++++++++++++++++++++++++++++++++-
+ pkgs/by-name/uv/uv/package.nix |  4 +--
+ 2 files changed, 47 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290265
-base-commit: c55877fec80f586f8205c98ae3024bcc05e04689
+diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
+index e6331640f250..014618e83f5a 100644
+--- a/pkgs/by-name/uv/uv/Cargo.lock
++++ b/pkgs/by-name/uv/uv/Cargo.lock
+@@ -549,6 +549,47 @@ dependencies = [
+  "strsim",
+ ]
+ 
++[[package]]
++name = "clap_complete"
++version = "4.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "885e4d7d5af40bfb99ae6f9433e292feac98d452dcb3ec3d25dfe7552b77da8c"
++dependencies = [
++ "clap",
++]
++
++[[package]]
++name = "clap_complete_command"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "183495371ea78d4c9ff638bfc6497d46fed2396e4f9c50aebc1278a4a9919a3d"
++dependencies = [
++ "clap",
++ "clap_complete",
++ "clap_complete_fig",
++ "clap_complete_nushell",
++]
++
++[[package]]
++name = "clap_complete_fig"
++version = "4.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "54b3e65f91fabdd23cac3d57d39d5d938b4daabd070c335c006dccb866a61110"
++dependencies = [
++ "clap",
++ "clap_complete",
++]
++
++[[package]]
++name = "clap_complete_nushell"
++version = "0.1.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5d02bc8b1a18ee47c4d2eec3fb5ac034dc68ebea6125b1509e9ccdffcddce66e"
++dependencies = [
++ "clap",
++ "clap_complete",
++]
++
+ [[package]]
+ name = "clap_derive"
+ version = "4.5.0"
+@@ -853,6 +894,7 @@ dependencies = [
+  "data-encoding",
+  "distribution-filename",
+  "fs-err",
++ "itertools 0.12.1",
+  "once_cell",
+  "pep440_rs 0.4.0",
+  "pep508_rs",
+@@ -4116,7 +4158,7 @@ checksum = "f00cc9702ca12d3c81455259621e676d0f7251cec66a21e98fe2e9a37db93b2a"
+ 
+ [[package]]
+ name = "uv"
+-version = "0.1.5"
++version = "0.1.6"
+ dependencies = [
+  "anstream",
+  "anyhow",
+@@ -4124,6 +4166,7 @@ dependencies = [
+  "assert_fs",
+  "chrono",
+  "clap",
++ "clap_complete_command",
+  "console",
+  "ctrlc",
+  "distribution-filename",
+@@ -4274,6 +4317,7 @@ dependencies = [
+  "uv-cache",
+  "uv-fs",
+  "uv-normalize",
++ "uv-warnings",
+ ]
+ 
+ [[package]]
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 52d3bdb3465a..cf91d8bd7b88 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -15,14 +15,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "uv";
+-  version = "0.1.5";
++  version = "0.1.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     rev = version;
+-    hash = "sha256-aiTec1uWcLcCA03qki5EE7Yy4Ne2+kXu9YtIVIAyd+o=";
++    hash = "sha256-cwnZBKJcMgdSkOV0rojxF8kLQH59iOxjaE5yZkkY2/4=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

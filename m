@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Tue, 20 Feb 2024 21:13:32 +0000
-Message-ID: <289865.rc1496517750@nixpkgs.nixlore.dev>
-In-Reply-To: <289865.patch.6c923b2bad18@nixpkgs.nixlore.dev>
-References: <289865@nixpkgs.nixlore.dev> <289865.patch.6c923b2bad18@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2024 21:13:54 +0000
+Message-ID: <289865.rc1496518231@nixpkgs.nixlore.dev>
+In-Reply-To: <289865.patch.572f4f511a96@nixpkgs.nixlore.dev>
+References: <289865@nixpkgs.nixlore.dev> <289865.patch.572f4f511a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#discussion_r1496517750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#discussion_r1496518231
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
-> @@ -103,16 +88,23 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/pytest-notebook/default.nix b/pkgs/development/python-modules/pytest-notebook/default.nix
+> @@ -0,0 +1,82 @@
 > [...]
-> +    ipykernel
-> +    pytest-notebook
->      pytestCheckHook
->      voluptuous
->    ];
->  
+> +  ];
+> +
+> +  preCheck = ''
+> +    export HOME="$TEMP"
+> +  '';
+> +
 > +  disabledTests = [
-> +    "test_nxpcrypto_create_signature_algorithm"
+> +    "test_diff_to_string"
 
-also this should get a short comment
+this should also get a short comment

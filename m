@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.langchain-core: 0.1.22 -> 0.1.24
-Date: Tue, 20 Feb 2024 23:14:11 +0000
-Message-ID: <290300.patch.339deb3b5629@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.langchain-community: 0.0.19 -> 0.0.21
+Date: Tue, 20 Feb 2024 23:14:12 +0000
+Message-ID: <290300.patch.742140265720@nixpkgs.nixlore.dev>
 In-Reply-To: <290300@nixpkgs.nixlore.dev>
 References: <290300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290300/commits/339deb3b56295e5a56fbddd910e00405f1bd9063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290300/commits/742140265720b43e39af6aea3c3730f5840b430a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
+ .../python-modules/langchain-community/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 7d2599d105b9..27252c4b3938 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index c7c134dfac08..0c3b7b59f61a 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.1.22";
-+  version = "0.1.24";
+   pname = "langchain-community";
+-  version = "0.0.19";
++  version = "0.0.21";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "langchain_core";
+     pname = "langchain_community";
      inherit version;
--    hash = "sha256-3qwSs+QqCLu6oqz4PV+N0tVRMlbY2vDoU+nWj/TJnXk=";
-+    hash = "sha256-znD0uXaV61VjfgDuM9SA//xtsflXJvmbB2tVyxpCkn0=";
+-    hash = "sha256-XRitnhiLEKq6Y2H7KnR88ptksh/7gGGTP+wJAYfKOcI=";
++    hash = "sha256-HDEKfiZj1fZGSkM5gVBIlPl8Eng8vri99BWaV0+IwY0=";
    };
  
-   pythonRelaxDeps = [
+   nativeBuildInputs = [

@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro: add EasyRPG core
-Date: Tue, 20 Feb 2024 09:46:06 +0000
-Message-ID: <289443.merged.1708422366@nixpkgs.nixlore.dev>
-In-Reply-To: <289443@nixpkgs.nixlore.dev>
-References: <289443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbe: 1.1 -> 1.2
+Date: Tue, 20 Feb 2024 10:08:31 +0000
+Message-ID: <289276.rc1495556235@nixpkgs.nixlore.dev>
+In-Reply-To: <289276.patch.0ea6716339cb@nixpkgs.nixlore.dev>
+References: <289276@nixpkgs.nixlore.dev> <289276.patch.0ea6716339cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289443
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289276#discussion_r1495556235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0751ecebc2649d24e97c8c8ff019ff7af023b69b.
+> diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
+> @@ -1,23 +1,24 @@
+> -{ lib, stdenv
+> +{ lib
+> +, stdenv
+>  , fetchzip
+>  , callPackage
+> +,
+
+```suggestion
+```

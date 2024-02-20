@@ -1,35 +1,20 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] platformio: disable version check
-Date: Tue, 20 Feb 2024 19:24:59 +0000
-Message-ID: <290246.patch.fa8d81f7bae6@nixpkgs.nixlore.dev>
-In-Reply-To: <290246@nixpkgs.nixlore.dev>
-References: <290246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.9 -> 13.0.10
+Date: Tue, 20 Feb 2024 19:28:26 +0000
+Message-ID: <290241.c1954914402@nixpkgs.nixlore.dev>
+In-Reply-To: <290241@nixpkgs.nixlore.dev>
+References: <290241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290246/commits/fa8d81f7bae66c758fc22868e2c12f3dceef41ff
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290241#issuecomment-1954914402
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reimplements #232356
----
- pkgs/development/embedded/platformio/core.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 290241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
-index d2d4418f13b9..b36d5367e65e 100644
---- a/pkgs/development/embedded/platformio/core.nix
-+++ b/pkgs/development/embedded/platformio/core.nix
-@@ -43,6 +43,11 @@ with python3Packages; buildPythonApplication rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    # Disable update checks at runtime
-+    substituteInPlace platformio/maintenance.py --replace-fail '    check_platformio_upgrade()' ""
-+  '';
-+
-   nativeBuildInputs = [
-     installShellFiles
-     pythonRelaxDepsHook
+  2 packages built:
+
+- mullvad-browser
+- tor-browser

@@ -1,56 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mobi: relax loguru
-Date: Tue, 20 Feb 2024 09:39:58 +0000
-Message-ID: <290163.patch.13983221d1bf@nixpkgs.nixlore.dev>
-In-Reply-To: <290163@nixpkgs.nixlore.dev>
-References: <290163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] signal-desktop: 6.46.0 -> 6.47.1, signal-desktop (aarch64): 6.44.0 -> 6.46.0
+Date: Tue, 20 Feb 2024 09:42:42 +0000
+Message-ID: <290164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290163/commits/13983221d1bf86fa65e5c1f35601303cc5769911
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290164
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mobi/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #287485.
 
-diff --git a/pkgs/development/python-modules/mobi/default.nix b/pkgs/development/python-modules/mobi/default.nix
-index fae5b97bb114..3241eab8cafc 100644
---- a/pkgs/development/python-modules/mobi/default.nix
-+++ b/pkgs/development/python-modules/mobi/default.nix
-@@ -1,10 +1,10 @@
- { lib
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
--
- , loguru
- , poetry-core
-+, pythonOlder
-+, pythonRelaxDepsHook
- , setuptools
- }:
- 
-@@ -18,13 +18,18 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "iscc";
-     repo = "mobi";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-g1L72MkJdrKQRsEdew+Qsn8LfCn8+cmj2pmY6s4nv2U=";
-   };
- 
-+  pythonRelaxDeps = [
-+    "loguru"
-+  ];
-+
-   nativeBuildInputs = [
--    setuptools
-     poetry-core
-+    pythonRelaxDepsHook
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290164
+base-commit: a56230f51fe59a583b0ed7e688e7a1dc1802f4a3

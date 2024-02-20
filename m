@@ -1,52 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghunt: 2.0.1 -> 2.1.0
-Date: Tue, 20 Feb 2024 20:12:59 +0000
-Message-ID: <290262.patch.7e92bea6ada8@nixpkgs.nixlore.dev>
-In-Reply-To: <290262@nixpkgs.nixlore.dev>
-References: <290262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: Use default gtest
+Date: Tue, 20 Feb 2024 20:16:16 +0000
+Message-ID: <290249.c1954985191@nixpkgs.nixlore.dev>
+In-Reply-To: <290249@nixpkgs.nixlore.dev>
+References: <290249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290262/commits/7e92bea6ada826a1960c027d1103f7d961e93afd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290249#issuecomment-1954985191
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mxrch/ghunt/compare/refs/tags/v2.0.1...v2.1.0
+Result of `nixpkgs-review pr 290249` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/mxrch/GHunt/releases/tag/v2.1.0
----
- pkgs/by-name/gh/ghunt/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+  2 packages marked as broken and skipped:
 
-diff --git a/pkgs/by-name/gh/ghunt/package.nix b/pkgs/by-name/gh/ghunt/package.nix
-index ff4e7340409f..ddd139f38907 100644
---- a/pkgs/by-name/gh/ghunt/package.nix
-+++ b/pkgs/by-name/gh/ghunt/package.nix
-@@ -5,16 +5,23 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ghunt";
--  version = "2.0.1";
--  format = "setuptools";
-+  version = "2.1.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mxrch";
-     repo = "ghunt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7awLKX+1fVbufg3++lUUCZg4p07c2yGeefiPFcE1Ij4=";
-+    hash = "sha256-UeHVATTyAH3Xdm/NVSUhiicM+tZ4UnLeJsy1jSLK3v8=";
-   };
- 
-+  pythonRelaxDeps = true;
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     alive-progress
-     autoslot
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+
+  10 packages failed to build:
+
+- deface
+- deface.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+
+  13 packages built:
+
+- onnxruntime
+- onnxruntime.dev
+- onnxruntime.dist
+- piper-phonemize
+- piper-tts
+- python311Packages.onnxruntime
+- python311Packages.onnxruntime.dist
+- python311Packages.piper-phonemize
+- python311Packages.piper-phonemize.dist
+- python312Packages.onnxruntime
+- python312Packages.onnxruntime.dist
+- python312Packages.piper-phonemize
+- python312Packages.piper-phonemize.dist

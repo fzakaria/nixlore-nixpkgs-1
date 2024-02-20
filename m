@@ -1,34 +1,21 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.6.15 -> 6.7.5
-Date: Tue, 20 Feb 2024 09:01:50 +0000
-Message-ID: <290150.patch.b178c75c90d4@nixpkgs.nixlore.dev>
-In-Reply-To: <290150@nixpkgs.nixlore.dev>
-References: <290150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trurl: 0.9 -> 0.10
+Date: Tue, 20 Feb 2024 09:04:07 +0000
+Message-ID: <290131.r1889833314@nixpkgs.nixlore.dev>
+In-Reply-To: <290131@nixpkgs.nixlore.dev>
+References: <290131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290150/commits/b178c75c90d49caf4994430e65ca7e3faf386c1b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290131#pullrequestreview-1889833314
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65706932e752c4e6e188625fc8c06281ec1fd066)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 06f407ffda58..b321e0bcd649 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.6.15";
--    hash = "sha256-KHn4Ntm1QStgJRWzwmPYXEbEcuZcF4pWJ964wc6J2Wk=";
-+    version = "6.7.5";
-+    hash = "sha256-achx+rElMOdPUD0qU2TStrlJXZU71E89HVlM4tKf7WE=";
-     variant = "main";
-   };
- 
+LGTM, also smoke-tested some things.
+
+The `postPatch` can be removed now, I'll do it via a separate PR once this is merged.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>

@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rye: 0.24.0 -> 0.27.0
-Date: Tue, 20 Feb 2024 14:39:18 +0000
-Message-ID: <290205.c1954356126@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2024 14:41:46 +0000
+Message-ID: <290205.c1954360848@nixpkgs.nixlore.dev>
 In-Reply-To: <290205@nixpkgs.nixlore.dev>
 References: <290205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290205#issuecomment-1954356126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290205#issuecomment-1954360848
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 290205` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 

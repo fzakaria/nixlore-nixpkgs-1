@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw32 support qtbase
-Date: Tue, 20 Feb 2024 02:38:24 +0000
-Message-ID: <287077.c1953393752@nixpkgs.nixlore.dev>
-In-Reply-To: <287077@nixpkgs.nixlore.dev>
-References: <287077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferium: 4.5.0 -> 4.5.2
+Date: Tue, 20 Feb 2024 18:16:44 +0000
+Message-ID: <287183.r1891149115@nixpkgs.nixlore.dev>
+In-Reply-To: <287183@nixpkgs.nixlore.dev>
+References: <287183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287077#issuecomment-1953393752
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287183#pullrequestreview-1891149115
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And blanket fix for `stdenv.is*` invocations: https://github.com/NixOS/nixpkgs/pull/290094
+Approved.
+
+Reviewed-by: leo60228 <leo60228@users.noreply.github.com>

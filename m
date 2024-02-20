@@ -1,15 +1,19 @@
-From: "Thomas-995" <Thomas-995@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] construct: init at 0.1.0
-Date: Tue, 20 Feb 2024 10:27:22 +0000
-Message-ID: <289114.c1953909074@nixpkgs.nixlore.dev>
-In-Reply-To: <289114@nixpkgs.nixlore.dev>
-References: <289114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kool: 3.0.0 -> 3.1.0
+Date: Tue, 20 Feb 2024 12:01:37 +0000
+Message-ID: <289188.c1954068623@nixpkgs.nixlore.dev>
+In-Reply-To: <289188@nixpkgs.nixlore.dev>
+References: <289188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#issuecomment-1953909074
-X-GitHub-Login: Thomas-995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289188#issuecomment-1954068623
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much to everyone who helped merged, this is super cool!
+Result of `nixpkgs-review pr 289188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kool

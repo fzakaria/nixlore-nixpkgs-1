@@ -1,15 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samdump2: init at 3.0.0
-Date: Tue, 20 Feb 2024 22:01:12 +0000
-Message-ID: <290251.r1891495173@nixpkgs.nixlore.dev>
-In-Reply-To: <290251@nixpkgs.nixlore.dev>
-References: <290251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: disable version check
+Date: Tue, 20 Feb 2024 22:03:06 +0000
+Message-ID: <290246.rc1496586888@nixpkgs.nixlore.dev>
+In-Reply-To: <290246.patch.fa8d81f7bae6@nixpkgs.nixlore.dev>
+References: <290246@nixpkgs.nixlore.dev> <290246.patch.fa8d81f7bae6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290251#pullrequestreview-1891495173
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290246#discussion_r1496586888
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure why the eval is failing. try to rebase on current master?
+> diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+> @@ -41,6 +41,7 @@ with python3Packages; buildPythonApplication rec {
+>        hash = "sha256-yq+/QHCkhAkFND11MbKFiiWT3oF1cHhgWj5JkYjwuY0=";
+>        revert = true;
+>      })
+> +    ./disable-version-check.patch
+
+So we could just `sed -i "/check_platform_upgrade()/d" platformio/maintenance.py` and not add the patch file. WDYT?

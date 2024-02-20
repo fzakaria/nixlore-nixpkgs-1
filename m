@@ -1,15 +1,24 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: package pritunl client as a service
-Date: Tue, 20 Feb 2024 13:53:02 +0000
-Message-ID: <265724.c1954262321@nixpkgs.nixlore.dev>
-In-Reply-To: <265724@nixpkgs.nixlore.dev>
-References: <265724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.plotnine: 0.12.4 -> 0.13.0, python311Packages.mizani: 0.9.3 -> 0.11.0
+Date: Tue, 20 Feb 2024 15:51:44 +0000
+Message-ID: <266042.c1954513471@nixpkgs.nixlore.dev>
+In-Reply-To: <266042@nixpkgs.nixlore.dev>
+References: <266042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265724#issuecomment-1954262321
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266042#issuecomment-1954513471
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What @andrevmatos did [here](https://github.com/NixOS/nixpkgs/pull/238857) doesn't solve this problem?
+Result of `nixpkgs-review pr 266042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.mizani
+- python311Packages.mizani.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgbouncer: systemd support
-Date: Mon, 19 Feb 2024 13:42:01 +0000
-Message-ID: <285866.merged.1708350121@nixpkgs.nixlore.dev>
-In-Reply-To: <285866@nixpkgs.nixlore.dev>
-References: <285866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [23.11] python311Packages.jupyterlab: 4.0.6 -> 4.0.11; jupyter-core: 5.5.0 -> 5.5.1; jupyter-server: 2.12.1 -> 2.12.4
+Date: Tue, 20 Feb 2024 00:53:41 +0000
+Message-ID: <285795.r1889329410@nixpkgs.nixlore.dev>
+In-Reply-To: <285795@nixpkgs.nixlore.dev>
+References: <285795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285795#pullrequestreview-1889329410
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30f71249a88bfd6dc52bb32b27ecd4832a622fe4.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,37 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Tue, 20 Feb 2024 20:35:16 +0000
-Message-ID: <289865.c1955036484@nixpkgs.nixlore.dev>
-In-Reply-To: <289865@nixpkgs.nixlore.dev>
-References: <289865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
+Date: Tue, 20 Feb 2024 20:38:20 +0000
+Message-ID: <289999.rc1496466306@nixpkgs.nixlore.dev>
+In-Reply-To: <289999.rc1496449236@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev> <289999.rc1496449236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1955036484
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1496466306
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+> @@ -1,149 +1,234 @@
+> [...]
+> +      libname=$(basename $lib)
+> +      install_name_tool -id "$libname" "$lib"
+> +      install_name_tool "''${change_args[@]}" "$lib"
+> +    done
+>    '';
+>  
+> -  doInstallCheck = true;
+> +  # Tests fail on darwin as ovftool tries many things that breaks the sandbox.
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.pynitrokey
-- python311Packages.pynitrokey.dist
-- python311Packages.spsdk
-- python311Packages.spsdk.dist
-
-  12 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey
-- pynitrokey.dist
-- python311Packages.jupyterlab-git
-- python311Packages.jupyterlab-git.dist
-- python311Packages.nbdime
-- python311Packages.nbdime.dist
-- python311Packages.pyocd-pemicro
-- python311Packages.pyocd-pemicro.dist
-- python311Packages.pytest-notebook
-- python311Packages.pytest-notebook.dist
+I was trying, but ovftool is using some lib that seems to be doing more than one would expect. I'll run the InstallCheck again and see if I can get a list of paths.

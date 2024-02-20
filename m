@@ -1,15 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "haakemon" <haakemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] lighttpd: 1.4.73 -> 1.4.74
-Date: Tue, 20 Feb 2024 14:07:47 +0000
-Message-ID: <290201.merged.1708438067@nixpkgs.nixlore.dev>
-In-Reply-To: <290201@nixpkgs.nixlore.dev>
-References: <290201@nixpkgs.nixlore.dev>
+Subject: Package request: Plasticity
+Date: Tue, 20 Feb 2024 14:10:59 +0000
+Message-ID: <290204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290201
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290204
+X-GitHub-Login: haakemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e5b6255baca136a0f188686bb80c830e180b976d.
+**Project description**
+Plasticity - a CAD tool.
+
+It requires a license, and comes with a 30 day trial. The application source and binaries is available via github releases.
+
+**Metadata**
+
+* homepage URL: https://www.plasticity.xyz
+* source URL: https://github.com/nkallen/plasticity/releases/
+* license: unfree/LGPL
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290204

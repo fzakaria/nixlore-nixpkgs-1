@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5; nixVersions.unstable: 2.19 -> 2.20
-Date: Tue, 20 Feb 2024 10:14:03 +0000
-Message-ID: <285264.c1953885101@nixpkgs.nixlore.dev>
-In-Reply-To: <285264@nixpkgs.nixlore.dev>
-References: <285264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: multiple vim and neovim themes
+Date: Tue, 20 Feb 2024 12:15:52 +0000
+Message-ID: <285361.merged.1708431352@nixpkgs.nixlore.dev>
+In-Reply-To: <285361@nixpkgs.nixlore.dev>
+References: <285361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#issuecomment-1953885101
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285361
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Agreed, there's even already a draft PR by Robert for that: https://github.com/NixOS/nix/pull/9900
+Merged into master as 2b7b1ddc3a7cc7eba20740103ef68161e3aaa7d8.

@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotwell: 0.32.4 -> 0.32.6
-Date: Tue, 20 Feb 2024 04:24:14 +0000
-Message-ID: <289434.merged.1708403054@nixpkgs.nixlore.dev>
-In-Reply-To: <289434@nixpkgs.nixlore.dev>
-References: <289434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] construct: init at 0.1.0
+Date: Tue, 20 Feb 2024 05:13:03 +0000
+Message-ID: <289114.c1953499567@nixpkgs.nixlore.dev>
+In-Reply-To: <289114@nixpkgs.nixlore.dev>
+References: <289114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289434
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289114#issuecomment-1953499567
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2de70a70ea9b2005f49ae20d58edc8496b0b934.
+Thank you for the kind words, the helpful review comments, and merging this PR, @kirillrdy, very much appreciated! :pray:

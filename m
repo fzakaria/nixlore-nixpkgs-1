@@ -1,19 +1,19 @@
-From: "TheOddler" <TheOddler@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.rust-lang.rust-analyzer: 2023-10-16 -> 2024-02-12
-Date: Tue, 20 Feb 2024 19:40:02 +0000
-Message-ID: <289809.r1891425107@nixpkgs.nixlore.dev>
-In-Reply-To: <289809@nixpkgs.nixlore.dev>
-References: <289809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitversion: init at 5.12.0
+Date: Tue, 20 Feb 2024 19:57:21 +0000
+Message-ID: <289799.c1954957452@nixpkgs.nixlore.dev>
+In-Reply-To: <289799@nixpkgs.nixlore.dev>
+References: <289799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289809#pullrequestreview-1891425107
-X-GitHub-Login: TheOddler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289799#issuecomment-1954957452
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 289799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just ran it locally and it works like a charm :D Luckily I'm using flakes for my nixos config, and already figured out everything to be able to use stable and unstable nixpkgs together, so turned out to be super simple :D
+  1 package built:
 
-Reviewed-by: TheOddler <TheOddler@users.noreply.github.com>
+- gitversion

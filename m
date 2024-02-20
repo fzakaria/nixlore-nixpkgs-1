@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.fairseq
-Date: Tue, 20 Feb 2024 23:48:47 +0000
-Message-ID: <290093.c1955390751@nixpkgs.nixlore.dev>
-In-Reply-To: <290093@nixpkgs.nixlore.dev>
-References: <290093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.19.0 -> 1.20.1
+Date: Tue, 20 Feb 2024 23:49:41 +0000
+Message-ID: <290065.r1891789385@nixpkgs.nixlore.dev>
+In-Reply-To: <290065@nixpkgs.nixlore.dev>
+References: <290065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290093#issuecomment-1955390751
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290065#pullrequestreview-1891789385
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thanks for reaching out, i should have some time this weekend to have a look at this!
+Approved.
+
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

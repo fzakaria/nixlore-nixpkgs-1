@@ -1,27 +1,19 @@
-From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Tue, 20 Feb 2024 18:48:45 +0000
-Message-ID: <289865.rc1496335353@nixpkgs.nixlore.dev>
-In-Reply-To: <289865.patch.607a7c79aa9a@nixpkgs.nixlore.dev>
-References: <289865@nixpkgs.nixlore.dev> <289865.patch.607a7c79aa9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [23.11] mlflow: 2.7.0 -> 2.12.1
+Date: Tue, 20 Feb 2024 19:02:23 +0000
+Message-ID: <289835.c1954877500@nixpkgs.nixlore.dev>
+In-Reply-To: <289835@nixpkgs.nixlore.dev>
+References: <289835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#discussion_r1496335353
-X-GitHub-Login: marzipankaiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289835#issuecomment-1954877500
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pynitrokey/package.nix b/pkgs/by-name/py/pynitrokey/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +        cargoDeps = rustPlatform.fetchCargoTarball {
-> +          inherit src;
-> +          sourceRoot = "${old.pname}-${version}/${old.cargoRoot}";
-> +          name = "${old.pname}-${version}";
-> +          hash = "sha256-VeZhKisCPDRvmSjGNwCgJJeVj65BZ0Ge+yvXbZw86Rw=";
-> +        };
-> +        patches = [ ];
-> +        doCheck = false; # would require overriding cryptography-vectors
+Yeah OK I did not see https://huntr.com/repos/mlflow/mlflow and they do not mention all the security issues in their release notes...
 
-If the tests fail without overriding `cryptogtaphy-vectors`, then not doing this might also break functionality, no?
+I might take a look to see if we can only backport the sec fixes but it will likely have to wait this week end.
+
+If the bump to 2.10.2 is considered safe enough to be backported the PR should be rewritten to cherry-pack the patches from `master`, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests

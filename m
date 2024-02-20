@@ -1,27 +1,18 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Tue, 20 Feb 2024 20:57:33 +0000
-Message-ID: <288992.rc1496496001@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.3.5 -> 24.0.1
+Date: Tue, 20 Feb 2024 21:07:10 +0000
+Message-ID: <289051.c1955098713@nixpkgs.nixlore.dev>
+In-Reply-To: <289051@nixpkgs.nixlore.dev>
+References: <289051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1496496001
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289051#issuecomment-1955098713
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +    runHook preInstall
-> +    install -Dm755 alsa $out/bin/stereo_tool_gui
-> +    wrapProgram $out/bin/stereo_tool_gui --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 jack $out/bin/stereo_tool_gui_jack
-> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
-> +    mkdir -p $out/share/icons/hicolor/48x48/apps
-> +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
+- [x] Man, memstream on x86_64-darwin again :-(
+  https://hydra.nixos.org/build/250348311/nixlog/1/tail
 
-You forgot to close the parenthesis, so the last `;` should be `);`. Also make sure to indent the code properly, I gave you an example in the discord. Also try to test the change locally before pushing them, it will detect directly such syntax errors.
+EDIT: I fail to see why it happened this time.

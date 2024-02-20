@@ -1,26 +1,35 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbd: init at 1.37
-Date: Tue, 20 Feb 2024 22:22:08 +0000
-Message-ID: <290280.rc1496610678@nixpkgs.nixlore.dev>
-In-Reply-To: <290280.rc1496564726@nixpkgs.nixlore.dev>
-References: <290280@nixpkgs.nixlore.dev> <290280.rc1496564726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.pak: fix build failure
+Date: Tue, 20 Feb 2024 22:25:41 +0000
+Message-ID: <290290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290280#discussion_r1496610678
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290290
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sb/sbd/package.nix b/pkgs/by-name/sb/sbd/package.nix
-> @@ -0,0 +1,36 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "sbd";
-> +  version = "1.36";
+## Description of changes
 
-Did you read my post above? On packetstorm the latest is 1.36 (did you test if 1.37 is available there?). The 1.37 is available only on Kali repo and on the non-available website of its devs.
+ - Added curl to system dependencies
+ - Patched shebangs where needed
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290290
+base-commit: 77ff543e9975759eb5299571f3258327da954819

@@ -1,52 +1,115 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flottbot: init at 0.13.0
-Date: Tue, 20 Feb 2024 01:50:11 +0000
-Message-ID: <290084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flottbot: init at 0.13.0
+Date: Tue, 20 Feb 2024 01:50:12 +0000
+Message-ID: <290084.patch.8fcb45896aec@nixpkgs.nixlore.dev>
+In-Reply-To: <290084@nixpkgs.nixlore.dev>
+References: <290084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290084/commits/8fcb45896aeca58e9cbbc743f0290ac193ab7f65
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-cc: @Janik-Haag
-
-Initialize [flottbot](https://github.com/target/flottbot) at version 0.13.0.
-Continuation of https://github.com/NixOS/nixpkgs/pull/229444
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
+ pkgs/by-name/fl/flottbot/package.nix   | 44 ++++++++++++++++++++++++++
+ pkgs/by-name/fl/flottbot/version.patch | 37 ++++++++++++++++++++++
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flottbot/package.nix
+ create mode 100644 pkgs/by-name/fl/flottbot/version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290084
-base-commit: 4585e37aef32e32e2f52063cca45c2ffa6e3da91
+diff --git a/pkgs/by-name/fl/flottbot/package.nix b/pkgs/by-name/fl/flottbot/package.nix
+new file mode 100644
+index 000000000000..43866e947c81
+--- /dev/null
++++ b/pkgs/by-name/fl/flottbot/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++, substituteAll
++}:
++buildGoModule rec {
++  pname = "flottbot";
++  version = "0.13.0";
++
++  src = fetchFromGitHub {
++    owner = "target";
++    repo = "flottbot";
++    rev = version;
++    hash = "sha256-ldWE5QcLHyIqap5Qe6OTTIJZ1sshI+CVoJoRUxWHfxM=";
++  };
++
++  patches = [
++    # patch out debug.ReadBuidlInfo since version information is not available with buildGoModule
++    (substituteAll {
++      src = ./version.patch;
++      version = version;
++      vcsHash = version; # Maybe there is a way to get the git ref from src? idk.
++    })
++  ];
++
++  vendorHash = "sha256-XRcTp3ZnoPupzI1kjoM4oF5+VlNJFV0Bu+WAwfRWl7g=";
++
++  subPackages = [ "cmd/flottbot" ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "A chatbot framework written in Go";
++    homepage = "https://github.com/target/flottbot";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bryanhonof ];
++    sourceProvenance = [ sourceTypes.fromSource ];
++    mainProgram = "flottbot";
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/by-name/fl/flottbot/version.patch b/pkgs/by-name/fl/flottbot/version.patch
+new file mode 100644
+index 000000000000..eaec6eec5fdb
+--- /dev/null
++++ b/pkgs/by-name/fl/flottbot/version.patch
+@@ -0,0 +1,37 @@
++diff --git a/version/version.go b/version/version.go
++index 9ca8aba..d9bd968 100644
++--- a/version/version.go
+++++ b/version/version.go
++@@ -4,9 +4,6 @@ package version
++ 
++ import (
++ 	"fmt"
++-	"runtime/debug"
++-
++-	"github.com/Masterminds/semver/v3"
++ )
++ 
++ // Version supplies the semantic version.
++@@ -14,20 +11,8 @@ var Version string
++ 
++ // String prints the build information for the bot.
++ func String() string {
++-	hash := "unknown"
++-
++-	_, err := semver.NewVersion(Version)
++-	if err != nil {
++-		Version = "dev"
++-	}
++-
++-	if info, ok := debug.ReadBuildInfo(); ok {
++-		for _, s := range info.Settings {
++-			if s.Key == "vcs.revision" {
++-				hash = s.Value
++-			}
++-		}
++-	}
+++	Version = "@version@"
+++	hash := "@vcsHash@"
++ 
++ 	return fmt.Sprintf("Version : %s\nGit Hash: %s\n", Version, hash)
++ }

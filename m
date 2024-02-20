@@ -1,52 +1,55 @@
-From: "heijligen" <heijligen@users.noreply.github.com>
+From: "Thomas Heijligen" <src@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.e3-core: v22.3.1 -> v22.4.0
-Date: Tue, 20 Feb 2024 19:05:21 +0000
-Message-ID: <290238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.e3-core: Update formating
+Date: Tue, 20 Feb 2024 19:05:22 +0000
+Message-ID: <290238.patch.9d68cb27507b@nixpkgs.nixlore.dev>
+In-Reply-To: <290238@nixpkgs.nixlore.dev>
+References: <290238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290238/commits/9d68cb27507b9a68634efd077cf225c2d74a8c8a
 X-GitHub-Login: heijligen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-* Use one line per item in list
-* Add autoPatchelfHook for included binaries
-* Update to version 22.4.0
-
-Not building as python3.12 package due to "python312Packages.pbr" marked as broken (https://github.com/NixOS/nixpkgs/pull/289893/commits/1d899c604a78f8a8a64bf840429a19d6d0fc592f)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use single line for list items
 ---
+ .../python-modules/e3-core/default.nix        | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290238
-base-commit: d0b85d47c63eafa5e27cff8524254ccdd0dc66c2
+diff --git a/pkgs/development/python-modules/e3-core/default.nix b/pkgs/development/python-modules/e3-core/default.nix
+index 95759b6a096c..0fea7959c9f3 100644
+--- a/pkgs/development/python-modules/e3-core/default.nix
++++ b/pkgs/development/python-modules/e3-core/default.nix
+@@ -34,16 +34,27 @@ buildPythonPackage rec {
+     hash = "sha256-4StHOJldfeqApdF6D14Euzg9HvZ2e7G4/OQ0UrEbEIw=";
+   };
+ 
+-  patches = [ ./0001-use-distro-over-ld.patch ];
++  patches = [
++    ./0001-use-distro-over-ld.patch
++  ];
+ 
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   propagatedBuildInputs = [
+-    colorama pyyaml python-dateutil requests requests-toolbelt tqdm stevedore
++    colorama
++    pyyaml
++    python-dateutil
++    requests
++    requests-toolbelt
++    tqdm
++    stevedore
+   ] ++ lib.optional stdenv.isLinux [
+     # See setup.py:24. These are required only on Linux. Darwin has its own set
+     # of requirements.
+-    psutil distro
++    psutil
++    distro
+   ];
+ 
+   pythonImportsCheck = [ "e3" ];

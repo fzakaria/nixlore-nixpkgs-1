@@ -1,15 +1,39 @@
-From: "johnnywalker" <johnnywalker@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: use --pipe instead of --pty in systemd-run
-Date: Tue, 20 Feb 2024 18:28:18 +0000
-Message-ID: <263360.c1954821253@nixpkgs.nixlore.dev>
-In-Reply-To: <263360@nixpkgs.nixlore.dev>
-References: <263360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
+Date: Tue, 20 Feb 2024 20:12:25 +0000
+Message-ID: <263108.r1891499947@nixpkgs.nixlore.dev>
+In-Reply-To: <263108@nixpkgs.nixlore.dev>
+References: <263108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263360#issuecomment-1954821253
-X-GitHub-Login: johnnywalker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#pullrequestreview-1891499947
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using this change for while now with EC2 AMIs, and `nixos-rebuild` no longer hangs when executing `systemd`.
+Approved.
+
+Thanks again!
+
+---
+
+Result of `nixpkgs-review pr 263108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+
+  8 packages built:
+
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

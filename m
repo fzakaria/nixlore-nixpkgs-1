@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] dns2tcp: init at 0.5.2
-Date: Tue, 20 Feb 2024 20:55:37 +0000
-Message-ID: <290256.r1891570377@nixpkgs.nixlore.dev>
-In-Reply-To: <290256@nixpkgs.nixlore.dev>
-References: <290256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: add deps for wayland build
+Date: Tue, 20 Feb 2024 20:59:22 +0000
+Message-ID: <290270.closed.1708462762@nixpkgs.nixlore.dev>
+In-Reply-To: <290270@nixpkgs.nixlore.dev>
+References: <290270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290256#pullrequestreview-1891570377
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290270
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Closed without merging.

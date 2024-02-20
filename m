@@ -1,39 +1,20 @@
-From: "rafaelrc7" <contact@rafaelrc.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stremio: add ffmpeg as runtime dependency to PATH
-Date: Tue, 20 Feb 2024 00:03:09 +0000
-Message-ID: <290070.patch.b6c9a617ba69@nixpkgs.nixlore.dev>
-In-Reply-To: <290070@nixpkgs.nixlore.dev>
-References: <290070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] Firefox: 122.0.1 -> 123.0; 115.7.0esr -> 115.8.0esr
+Date: Tue, 20 Feb 2024 00:05:59 +0000
+Message-ID: <290071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290070/commits/b6c9a617ba692d1986adec17693b9fd85b8c6af2
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290071
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/stremio/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #289987.
 
-diff --git a/pkgs/applications/video/stremio/default.nix b/pkgs/applications/video/stremio/default.nix
-index 6031e4d5cfb8..a967a872cd99 100644
---- a/pkgs/applications/video/stremio/default.nix
-+++ b/pkgs/applications/video/stremio/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , fetchurl
-+, ffmpeg
- , mpv
- , nodejs
- , qmake
-@@ -38,6 +39,8 @@ stdenv.mkDerivation rec {
-     install -Dm 644 images/stremio_window.png $out/share/pixmaps/smartcode-stremio.png
-     ln -s ${nodejs}/bin/node $out/opt/stremio/node
-     ln -s $server $out/opt/stremio/server.js
-+    wrapProgram $out/bin/stremio \
-+      --suffix PATH ":" ${lib.makeBinPath [ ffmpeg ]}
-   '';
- 
-   meta = with lib; {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290071
+base-commit: f230650070977fca7e81ae195e606a813a934876

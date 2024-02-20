@@ -1,15 +1,15 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldwarden: 0.2.10 -> 0.2.12
-Date: Tue, 20 Feb 2024 17:20:26 +0000
-Message-ID: <290120.merged.1708449626@nixpkgs.nixlore.dev>
-In-Reply-To: <290120@nixpkgs.nixlore.dev>
-References: <290120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.122.0 -> 0.123.0
+Date: Tue, 20 Feb 2024 17:20:40 +0000
+Message-ID: <290069.merged.1708449640@nixpkgs.nixlore.dev>
+In-Reply-To: <290069@nixpkgs.nixlore.dev>
+References: <290069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290069
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9f3873f9be4b46153f973802f3202c5a6cfbbd.
+Merged into master as 1e6da059ee1df84e9492f4031ef5ee6a737b140e.

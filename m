@@ -1,46 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Korny666" <Korny666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/go: fix eval of `vendorSha256` accesses
-Date: Tue, 20 Feb 2024 13:21:01 +0000
-Message-ID: <290198.patch.daab39063fb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport nixos 23.11]: build-support/go: fix eval of `vendorSha256` accesses
+Date: Tue, 20 Feb 2024 13:21:51 +0000
+Message-ID: <290198.closed.1708435311@nixpkgs.nixlore.dev>
 In-Reply-To: <290198@nixpkgs.nixlore.dev>
 References: <290198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290198/commits/daab39063fb0057b356834f3bfc41b2275ca7786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290198
 X-GitHub-Login: Korny666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the change there was no way to poll for presence of
-`vendorSha256` attribute:
-
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; _3mux.vendorSha256 or "no hash"'
-       error: attribute 'vendorSha256' missing
-          292|     passthru = passthru // { inherit go goModules vendorHash; } // { inherit (args') vendorSha256; };
-             |                                                                     ^
-
-After the change the poll happens as expected:
-
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; _3mux.vendorSha256 or "no hash"'
-    "no hash"
-
-(cherry picked from commit a1422a7f8f12b68e307b92b7daa254f412e9ff96)
----
- pkgs/build-support/go/module.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index d0fd8928c91a..2fb59c634829 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -289,7 +289,8 @@ let
- 
-     disallowedReferences = lib.optional (!allowGoReference) go;
- 
--    passthru = passthru // { inherit go goModules vendorHash; } // { inherit (args') vendorSha256; };
-+    passthru = passthru // { inherit go goModules vendorHash; }
-+                        // lib.optionalAttrs (args' ? vendorSha256 ) { inherit (args') vendorSha256; };
- 
-     meta = {
-       # Add default meta information
+Closed without merging.

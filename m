@@ -1,19 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd-ui: 0.5 -> 0.6
-Date: Tue, 20 Feb 2024 12:12:55 +0000
-Message-ID: <290142.c1954086128@nixpkgs.nixlore.dev>
-In-Reply-To: <290142@nixpkgs.nixlore.dev>
-References: <290142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sopwith: init at 2.3.0
+Date: Tue, 20 Feb 2024 12:16:47 +0000
+Message-ID: <290116.rc1495721395@nixpkgs.nixlore.dev>
+In-Reply-To: <290116@nixpkgs.nixlore.dev>
+References: <290116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290142#issuecomment-1954086128
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290116#discussion_r1495721395
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lxd.ui
+> diff --git a/pkgs/games/sopwith/default.nix b/pkgs/games/sopwith/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/fragglet/sdl-sopwith";
+> +    description = "Classic biplane shoot ‘em-up game.";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ evilbulgarian ];
 
-this may also negatively impact the incus ui. 
-
-@ofborg test incus.ui
+```suggestion
+    mainProgram = "sopwith";
+    maintainers = with maintainers; [ evilbulgarian ];
+```

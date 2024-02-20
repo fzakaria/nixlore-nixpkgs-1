@@ -1,66 +1,57 @@
-From: "mprasil" <mprasil@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Service configuration for keyd is missing CAP_SETGID
-Date: Tue, 20 Feb 2024 09:35:59 +0000
-Message-ID: <290161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octopus-caller: fix `gcc-13` build failure (drop `-Werror`)
+Date: Tue, 20 Feb 2024 09:39:54 +0000
+Message-ID: <290162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290161
-X-GitHub-Login: mprasil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290162
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When service is starting it will print out the following line:
-```
-WARNING: failed to set effective group to "keyd" (make sure the group exists)
-```
-This suggests that the service [wants to](https://github.com/rvaiya/keyd/blob/88b9b81b8d6255858b68e408ff5500631c51824d/src/ipc.c#L13-L24) `setgid` into the `keyd` group. However if user tries and adds `users.groups.keyd = {};` into their config, keyd no longer starts properly:
-```
-keyd[74488]: setgid: Operation not permitted
-systemd[1]: keyd.service: Main process exited, code=exited, status=255/EXCEPTION
-```
-The reason is that the [configuration](https://github.com/NixOS/nixpkgs/blob/e0da498ad77ac8909a980f07eff060862417ccf7/nixos/modules/services/hardware/keyd.nix#L146) is missing `CAP_SETGID`.
+Without the change the build on `master` fails as
+https://hydra.nixos.org/build/249090788:
 
-This can be resolved by setting following:
-```nix
-systemd.services.keyd.serviceConfig.CapabilityBoundingSet = [
-  "CAP_SETGID"                                               
-];                                                           
-```
-But perhaps that capability should be there by default or conditionally if `keyd` group exists?
+    /build/source/src/config/option_collation.cpp: In function 'auto octopus::options::make_variant_generator_builder(const OptionMap&, boost::optional<const octopus::ReadSetProfile&>)':
+    /build/source/src/config/option_collation.cpp:1298: error: redundant move in initialization [-Werror=redundant-move]
+     1298 |                 throw ConflictingSourceVariantFile {std::move(source_path), *output_path};
+          |
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable keyd service: `services.keyd.enable = true;`
-2. Declare keyd group: `users.groups.keyd = {};`
-3. Observe keyd crashing on startup: `journalctl -u keyd`
+Blanket `-Werror` frequently causes build failures unless upstream is quick at addressing build failures.
 
-### Expected behavior
-The service starts.
+## Description of changes
 
-### Additional context
-Add any other context about the problem here.
+## Things done
 
-### Notify maintainers
-@peterhoeg
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.76, NixOS, 23.11 (Tapir), 23.11.20240213.01885a0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290161
+GitHub: https://github.com/NixOS/nixpkgs/pull/290162
+base-commit: 43c67a96f77dd54b0feb0e5b8f932887a7223368

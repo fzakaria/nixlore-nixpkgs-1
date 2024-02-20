@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.3.5 -> 24.0.1
-Date: Tue, 20 Feb 2024 21:07:10 +0000
-Message-ID: <289051.c1955098713@nixpkgs.nixlore.dev>
-In-Reply-To: <289051@nixpkgs.nixlore.dev>
-References: <289051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rehex: 0.60.1 -> 0.61.0
+Date: Tue, 20 Feb 2024 21:08:53 +0000
+Message-ID: <288967.merged.1708463333@nixpkgs.nixlore.dev>
+In-Reply-To: <288967@nixpkgs.nixlore.dev>
+References: <288967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289051#issuecomment-1955098713
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288967
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Man, memstream on x86_64-darwin again :-(
-  https://hydra.nixos.org/build/250348311/nixlog/1/tail
-
-EDIT: I fail to see why it happened this time.
+Merged into master as 3c5150697cb10cc5355749ca54eccc7d71f5bc7f.

@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] hamster: 3.0.2 -> 3.0.3
-Date: Tue, 20 Feb 2024 09:04:41 +0000
-Message-ID: <290152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hamster: 3.0.2 -> 3.0.3
+Date: Tue, 20 Feb 2024 09:04:42 +0000
+Message-ID: <290152.patch.0e37d674868e@nixpkgs.nixlore.dev>
+In-Reply-To: <290152@nixpkgs.nixlore.dev>
+References: <290152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290152/commits/0e37d674868ed825b25b73484e1457c87ab45061
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #282942.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3acbd72d27e0d5ab040983b99c90c496e9a5c210)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290152
-base-commit: a56230f51fe59a583b0ed7e688e7a1dc1802f4a3
+ pkgs/applications/misc/hamster/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/hamster/default.nix b/pkgs/applications/misc/hamster/default.nix
+index 925d246ba844..5f7b51bb6ee6 100644
+--- a/pkgs/applications/misc/hamster/default.nix
++++ b/pkgs/applications/misc/hamster/default.nix
+@@ -3,15 +3,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "hamster";
+-  version = "3.0.2";
++  version = "3.0.3";
+ 
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "projecthamster";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "09ikiwc2izjvwqbbyp8knn190x5y4anwslkmb9k2h3r3jwrg2vd2";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-cUmUvJP9Y3de5OaNgIxvigDsX2ww7NNRY5son/gg+WI=";
+   };
+ 
+   nativeBuildInputs = [

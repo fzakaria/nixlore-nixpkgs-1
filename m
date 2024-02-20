@@ -1,15 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.bitsandbytes: 0.41.0 -> 0.42.0
-Date: Tue, 20 Feb 2024 00:41:47 +0000
-Message-ID: <289763.merged.1708389707@nixpkgs.nixlore.dev>
-In-Reply-To: <289763@nixpkgs.nixlore.dev>
-References: <289763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
+Date: Tue, 20 Feb 2024 00:59:37 +0000
+Message-ID: <289595.r1889332568@nixpkgs.nixlore.dev>
+In-Reply-To: <289595@nixpkgs.nixlore.dev>
+References: <289595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289763
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#pullrequestreview-1889332568
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 141bedcbc13de1e2c21d2584958eaf8259c01fd9.
+Approved.
+
+let's give others time to have a look
+
+also small nitpick is to squash related commits ( eg hash updates, or change to wayland attribute alias etc )
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

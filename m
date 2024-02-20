@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhauser" <fabianhauser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tesla-fleet-api: 0.4.3 -> 0.4.4
-Date: Tue, 20 Feb 2024 09:06:44 +0000
-Message-ID: <290154.patch.0a2141b2e9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <290154@nixpkgs.nixlore.dev>
-References: <290154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] hamster: 3.0.2 -> 3.0.3
+Date: Tue, 20 Feb 2024 09:09:25 +0000
+Message-ID: <290152.c1953769415@nixpkgs.nixlore.dev>
+In-Reply-To: <290152@nixpkgs.nixlore.dev>
+References: <290152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290154/commits/0a2141b2e9d8030df1f6481b639026c0356852d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290152#issuecomment-1953769415
+X-GitHub-Login: fabianhauser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> - [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
 
-diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-index 18bfafa0ec8c..598c68884d3b 100644
---- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
-+++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "tesla-fleet-api";
--  version = "0.4.3";
-+  version = "0.4.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Teslemetry";
-     repo = "python-tesla-fleet-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HsD7Q12Pa2gzEaRvZ2WEMiJDilgxgBHcHuptecJAZTI=";
-+    hash = "sha256-80VjSg94gCXzqy6Z/yuDblYgo4TlJdxR+jsOiY/Zhng=";
-   };
- 
-   nativeBuildInputs = [
+Resolves #289433

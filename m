@@ -1,85 +1,53 @@
-From: "acuteaura" <acuteaura@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman: userspace networking DNS broken when network has dns_enabled=true
-Date: Tue, 20 Feb 2024 21:49:29 +0000
-Message-ID: <290281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uefisettings: init at unstable-2024-02-20
+Date: Tue, 20 Feb 2024 21:52:41 +0000
+Message-ID: <290282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290281
-X-GitHub-Login: acuteaura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290282
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Userspace networking DNS does not work when running Podman in rootless mode and a pod is attached to a network with `dns_enabled: true`. This is not usually the default network, but using compose will create one with it enabled by default.
+## Description of changes
 
-Logs show messages like:
+this thing just saved my ass so im packaging it
+basically allows to modify ALL settings on AMI BIOS that your GaMiNg mobo OEM hidden from you.
+(what if declarative uefi settings??????????????)
 
-```
-aardvark-dns[1173831]: 59974 dns request got empty response
-```
+Tests are disabled because of thingies like this https://github.com/linuxboot/uefisettings/blob/eae8b8b622b7ac3c572eeb3b3513ed623e272fcc/src/lib/hii/efivarfs.rs#L158
 
-### Steps To Reproduce
+## Things done
 
-```nix
-  virtualisation.containers.enable = true;
-  virtualisation.podman = {
-    enable = true;
-    package = unstable.podman;
-    dockerSocket.enable = true;
-  };
-
-  environment.systemPackages = with pkgs; [
-    docker-client
-    docker-compose
-  ];
-
-  networking.firewall.enable = false;
-```
-
-```
-podman network create test
-podman run --rm -it --network test alpine
-wget google.com # broken
-wget 1.1.1.1 # works
-```
-
-### Expected behavior
-Networking works.
-
-### Additional context
-
-Problem also reported here:
-https://discourse.nixos.org/t/no-dns-resolution-in-user-rootless-podman-container/38665
-
-Might be related to using resolved, but I haven't extensively tested this yet.
-
-### Notify maintainers
-
-@marsam
-@adisbladis
-@saschagrunert
-@vdemeester
-
-### Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.17, NixOS, 23.11 (Tapir), 23.11.20240218.e0da498`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-(podman package is locked to unstable, b98a4e1746acceb92c509bc496ef3d0e5ad8d4aa)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290281
+GitHub: https://github.com/NixOS/nixpkgs/pull/290282
+base-commit: b795634da493b74ffa22630d2b678bcae6678210

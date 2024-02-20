@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-02-16
-Date: Tue, 20 Feb 2024 11:18:12 +0000
-Message-ID: <290150.merged.1708427892@nixpkgs.nixlore.dev>
-In-Reply-To: <290150@nixpkgs.nixlore.dev>
-References: <290150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flottbot: init at 0.13.0
+Date: Tue, 20 Feb 2024 11:27:15 +0000
+Message-ID: <290084.rc1495662837@nixpkgs.nixlore.dev>
+In-Reply-To: <290084.rc1495337039@nixpkgs.nixlore.dev>
+References: <290084@nixpkgs.nixlore.dev> <290084.rc1495337039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290150
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290084#discussion_r1495662837
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4839cbc6df01ca18a3cc1aaa32cd7b927c4f02b7.
+> diff --git a/pkgs/by-name/fl/flottbot/package.nix b/pkgs/by-name/fl/flottbot/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +}:
+> +buildGoModule rec {
+> +  pname = "flottbot";
+> +  version = "0.13.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "target";
+> +    repo = pname;
+
+Didn't know about this, thanks!

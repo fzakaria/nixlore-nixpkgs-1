@@ -1,31 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jason-nz" <Jason-nz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.objax: disable failing tests
-Date: Tue, 20 Feb 2024 09:52:42 +0000
-Message-ID: <290167.patch.fe85853abeab@nixpkgs.nixlore.dev>
-In-Reply-To: <290167@nixpkgs.nixlore.dev>
-References: <290167@nixpkgs.nixlore.dev>
+Subject: Byobu has permanently moved development to GitHub
+Date: Tue, 20 Feb 2024 09:54:41 +0000
+Message-ID: <290168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290167/commits/fe85853abeabdd441d4b21c56ab695e4dd312a48
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290168
+X-GitHub-Login: Jason-nz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/objax/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- Package name: Byobu
+- Latest released version: 6.12
 
-diff --git a/pkgs/development/python-modules/objax/default.nix b/pkgs/development/python-modules/objax/default.nix
-index 15c09722fe8f..7f2725e9d286 100644
---- a/pkgs/development/python-modules/objax/default.nix
-+++ b/pkgs/development/python-modules/objax/default.nix
-@@ -70,6 +70,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Test requires internet access for prefetching some weights
-     "test_pretrained_keras_weight_0_ResNet50V2"
-+    # ModuleNotFoundError: No module named 'tree'
-+    "TestResNetV2Pretrained"
-   ];
- 
-   meta = with lib; {
+- Current version on the unstable channel: 5.133
+- Current version on the stable/release channel: 5.133
+
+Byobu development has permanently moved from Launchpad to GitHub
+[https://bazaar.launchpad.net/~kirkland/byobu/trunk/revision/2646](url)
+[https://github.com/dustinkirkland/byobu](url)
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290168

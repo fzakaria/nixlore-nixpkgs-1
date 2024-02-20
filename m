@@ -1,15 +1,20 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nb: 7.11.0 -> 7.12.1
-Date: Tue, 20 Feb 2024 14:42:37 +0000
-Message-ID: <289647.merged.1708440157@nixpkgs.nixlore.dev>
-In-Reply-To: <289647@nixpkgs.nixlore.dev>
-References: <289647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigpy-cli: init at 1.0.4
+Date: Tue, 20 Feb 2024 14:51:32 +0000
+Message-ID: <289805.c1954380964@nixpkgs.nixlore.dev>
+In-Reply-To: <289805@nixpkgs.nixlore.dev>
+References: <289805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289647
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289805#issuecomment-1954380964
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85b6c102462f9d7495c4d260fd4c05f27dec832e.
+Result of `nixpkgs-review pr 289805` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- zigpy-cli
+- zigpy-cli.dist

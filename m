@@ -1,19 +1,31 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
-Date: Tue, 20 Feb 2024 08:16:13 +0000
-Message-ID: <289664.c1953683518@nixpkgs.nixlore.dev>
-In-Reply-To: <289664@nixpkgs.nixlore.dev>
-References: <289664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx-gui: init at 0.1.1
+Date: Tue, 20 Feb 2024 08:54:45 +0000
+Message-ID: <289576.rc1495449058@nixpkgs.nixlore.dev>
+In-Reply-To: <289576.rc1495074255@nixpkgs.nixlore.dev>
+References: <289576@nixpkgs.nixlore.dev> <289576.rc1495074255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#issuecomment-1953683518
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289576#discussion_r1495449058
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works quite well 👍 Better than the deb-based package (#289131).
-> 
-> That said, I'm a bit unsure about the `bin/gitbutler-app`, where-as the released version is named `bin/git-butler`. I couldn't figure out where in the release process this new name is applied, but it might be a good idea to align the Nix output with the released naming. Renaming in fixup could be enough if there is no proper way to do it.
+> diff --git a/pkgs/by-name/ap/apx-gui/package.nix b/pkgs/by-name/ap/apx-gui/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  buildInputs = [
+> +    libadwaita
+> +  ];
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix PYTHONPATH : "${python3.pkgs.makePythonPath [ python3.pkgs.pygobject3 ]}"
+> +      --prefix PATH : "${lib.makeBinPath [ apx gnome-console ]}"
 
-Good point - I've renamed the binary to `git-butler`.
+> Why gnome-console
+
+Good question! Basically `apx-gui` is a frontend for `apx` so opening a terminal to run `apx` is one of the key functions of the program. Ideally this would be done in a DE agnostic way (is there a DE agnostic way to open a terminal on linux?). But the program hard-codes `kgx` i.e. `gnome-console`. This could be easily replaced with `substituteInPlace` but then what would we replace it with?  I thought bringing in `gnome-console` so that the program runs without expecting the user to have the right terminal program installed was the lesser of two evils. 
+
+The alternative would be e.g. to call a script which goes through a list of default terminals and opens up the first one it finds, or something along those lines.

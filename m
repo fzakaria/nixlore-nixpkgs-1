@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.340 -> 0.0.341
-Date: Tue, 20 Feb 2024 15:22:02 +0000
-Message-ID: <290214.patch.45e5991b78b5@nixpkgs.nixlore.dev>
-In-Reply-To: <290214@nixpkgs.nixlore.dev>
-References: <290214@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mixxx_2.3.6_=E2=86=92_2.4.0?=
+Date: Tue, 20 Feb 2024 15:28:23 +0000
+Message-ID: <290215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290214/commits/45e5991b78b50cd9fb9c8114c80bb56598e6069c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290215
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: mixxx
+- Latest released version: 2.4.0
+- Current version on the unstable channel: 2.3.6
+- Current version on the stable/release channel: 2.3.5 
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 2de1a84b4f30..954b864670bc 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "namespace-cli";
--  version = "0.0.340";
-+  version = "0.0.341";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     rev = "v${version}";
--    hash = "sha256-EzBkM4CCPaKg0wSnfU6U6cC83an8+VwH38dEspTJqSw=";
-+    hash = "sha256-NslWnWYJpGbCOUnAyPhGqC2CNPifl5j9lBQ1YzS1UsQ=";
-   };
- 
--  vendorHash = "sha256-8VO+VKd6vsCzWeU1Bh33TvAmpiyCIEJbZ2HebpuwU5g=";
-+  vendorHash = "sha256-a/e+xPOD9BDSlKknmfcX2tTMyIUrzKxqtUpFXcFIDSE=";
- 
-   subPackages = ["cmd/nsc" "cmd/ns" "cmd/docker-credential-nsc"];
- 
+**Notify maintainers**
+
+@cillianderoiste  
+@bfortz
+
+https://github.com/mixxxdj/mixxx/blob/2.4.0/CHANGELOG.md
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290215

@@ -1,15 +1,27 @@
-From: "alexflurieagility" <alexflurieagility@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel 7 PATH issues
-Date: Tue, 20 Feb 2024 15:28:06 +0000
-Message-ID: <289505.c1954463630@nixpkgs.nixlore.dev>
-In-Reply-To: <289505@nixpkgs.nixlore.dev>
-References: <289505@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: workDir doesn't work
+Date: Tue, 20 Feb 2024 16:02:14 +0000
+Message-ID: <289422.c1954535056@nixpkgs.nixlore.dev>
+In-Reply-To: <289422@nixpkgs.nixlore.dev>
+References: <289422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289505#issuecomment-1954463630
-X-GitHub-Login: alexflurieagility
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289422#issuecomment-1954535056
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Strum355 I wonder if `use_default_shell_env` should get a trinary value like stamping that defaults to the value of `--incompatible_merge_fixed_and_default_shell_env`? It would still run the risk of breaking some random workflows, but it would have a fairly simple mitigation.
+I can very much relate to the memory issue stemming from the tmpfs. That's how we solve that:
+
+```nix
+services.github-runners."a-runner" = {
+    # ...
+    # Use an additional `StateDirectory=` as `workDir`
+    serviceOverrides.StateDirectory = [
+      "github-runner/a-runner" # module default
+      "github-runner-work/a-runner"
+    ];
+    workDir = "/var/lib/github-runner-work/a-runner";
+};
+```

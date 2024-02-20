@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "EBADBEEF" <EBADBEEF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaaaxy: 1.4.160 -> 1.5.6
-Date: Tue, 20 Feb 2024 17:56:39 +0000
-Message-ID: <290130.c1954768345@nixpkgs.nixlore.dev>
-In-Reply-To: <290130@nixpkgs.nixlore.dev>
-References: <290130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxtune: 5055 -> 5056
+Date: Tue, 20 Feb 2024 18:34:21 +0000
+Message-ID: <290121.r1891209771@nixpkgs.nixlore.dev>
+In-Reply-To: <290121@nixpkgs.nixlore.dev>
+References: <290121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290130#issuecomment-1954768345
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290121#pullrequestreview-1891209771
+X-GitHub-Login: EBADBEEF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi merge not permitted: 
-bot is running in dry-run mode
+Approved.
+
+Reviewed-by: EBADBEEF <EBADBEEF@users.noreply.github.com>

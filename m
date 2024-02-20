@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Tue, 20 Feb 2024 20:51:31 +0000
-Message-ID: <289865.c1955063743@nixpkgs.nixlore.dev>
-In-Reply-To: <289865@nixpkgs.nixlore.dev>
-References: <289865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vikunja: 0.22.1 -> 0.23.0
+Date: Tue, 20 Feb 2024 21:06:13 +0000
+Message-ID: <289961.r1891586400@nixpkgs.nixlore.dev>
+In-Reply-To: <289961@nixpkgs.nixlore.dev>
+References: <289961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1955063743
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289961#pullrequestreview-1891586400
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we're dealing with #288357 here. I've cherry-picked that PR onto this one and at least eventlet builds now. Everything else is still compiling. @dotlambda could it be that you're running a linux kernel older than 6.6? That might explain why it builds for you.
+Approved.
 
-Indeed, I run 6.1 on my build server and I can reproduce the failure on kernel 6.7.
+Tested locally, LGTM
+
+I'd also add the release blog post: https://vikunja.io/blog/2024/02/whats-new-in-vikunja-0.23.0/
+
+Reviewed-by: kolaente <kolaente@users.noreply.github.com>

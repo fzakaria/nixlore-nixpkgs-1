@@ -1,49 +1,76 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.oscscreen: init at unstable-2023-03-23
-Date: Tue, 20 Feb 2024 08:57:22 +0000
-Message-ID: <290148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.oscscreen: init at unstable-2023-03-23
+Date: Tue, 20 Feb 2024 08:57:23 +0000
+Message-ID: <290148.patch.3cbe64e9d15e@nixpkgs.nixlore.dev>
+In-Reply-To: <290148@nixpkgs.nixlore.dev>
+References: <290148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290148/commits/3cbe64e9d15ef3f76ad8096c1dae1bdc45848378
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a fork of [npyscreen](https://github.com/npcole/npyscreen) by [Outscale](https://outscale.com). There are a few changes that have been done and the library will be required as a dependency to another package I’m working on rn.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/oscscreen/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 2 files changed, 36 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/oscscreen/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290148
-base-commit: 2e4dec050ba7613b98043181d5ca82d1e943ef0a
+diff --git a/pkgs/development/python-modules/oscscreen/default.nix b/pkgs/development/python-modules/oscscreen/default.nix
+new file mode 100644
+index 000000000000..c0eab771d148
+--- /dev/null
++++ b/pkgs/development/python-modules/oscscreen/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib
++  , buildPythonPackage
++  , fetchFromGitHub
++  , setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "oscscreen";
++  version = "unstable-2023-03-23";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "outscale";
++    repo = "npyscreen";
++    rev = "e2a97e4a201e2d7d5de3ee033071a7f93592b422";
++    hash = "sha256-0Im1kVFa11AW+7Oe95XvkfxSlaux6bkKaHSQy6hJCN8=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [ "oscscreen" ];
++
++  meta = with lib; {
++    description = "Framework for developing console applications using Python and curses";
++    homepage = "http://github.com/outscale/npyscreen";
++    changelog = "https://github.com/outscale/npyscreen/blob/${src.rev}/CHANGELOG";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ nicolas-goudry ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 317059621291..458cf2376305 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8948,9 +8948,11 @@ self: super: with self; {
+ 
+   osc-lib = callPackage ../development/python-modules/osc-lib { };
+ 
++  oscpy = callPackage ../development/python-modules/oscpy { };
++
+   oscrypto = callPackage ../development/python-modules/oscrypto { };
+ 
+-  oscpy = callPackage ../development/python-modules/oscpy { };
++  oscscreen = callPackage ../development/python-modules/oscscreen { };
+ 
+   oset = callPackage ../development/python-modules/oset { };
+ 

@@ -1,48 +1,48 @@
-From: "cbourjau" <cbourjau@users.noreply.github.com>
+From: "Christian Bourjau" <christian.bourjau@quantco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onnxruntime: Use default gtest
-Date: Tue, 20 Feb 2024 19:49:33 +0000
-Message-ID: <290249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onnxruntime: Use default gtest
+Date: Tue, 20 Feb 2024 19:49:34 +0000
+Message-ID: <290249.patch.29bc9e290b46@nixpkgs.nixlore.dev>
+In-Reply-To: <290249@nixpkgs.nixlore.dev>
+References: <290249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290249/commits/29bc9e290b461afb5899477c49528df33aec3315
 X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-gtest has been update in https://github.com/NixOS/nixpkgs/pull/282245 causing a failure when using it in onnxruntime. onnxruntime 1.16.3 may be build using the default gtest of nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/onnxruntime/default.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290249
-base-commit: 999dc2b653b4dd22dd86aa665b860048125480ce
+diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+index af4d061d015b..f804dcdc1d4b 100644
+--- a/pkgs/development/libraries/onnxruntime/default.nix
++++ b/pkgs/development/libraries/onnxruntime/default.nix
+@@ -70,16 +70,6 @@ let
+     hash = "sha256-L1B5Y/c897Jg9fGwT2J3+vaXsZ+lfXnskp8Gto1p/Tg=";
+   };
+ 
+-  gtest' = gtest.overrideAttrs (oldAttrs: rec {
+-    version = "1.13.0";
+-    src = fetchFromGitHub {
+-      owner = "google";
+-      repo = "googletest";
+-      rev = "v${version}";
+-      hash = "sha256-LVLEn+e7c8013pwiLzJiiIObyrlbBHYaioO/SWbItPQ=";
+-    };
+-  });
+-
+   onnx = fetchFromGitHub {
+     owner = "onnx";
+     repo = "onnx";
+@@ -143,7 +133,7 @@ effectiveStdenv.mkDerivation rec {
+     nlohmann_json
+     microsoft-gsl
+   ] ++ lib.optionals pythonSupport (with python3Packages; [
+-    gtest'
++    gtest
+     numpy
+     pybind11
+     packaging

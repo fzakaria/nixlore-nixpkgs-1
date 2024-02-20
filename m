@@ -1,27 +1,37 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
-Date: Tue, 20 Feb 2024 20:33:05 +0000
-Message-ID: <289999.rc1496460261@nixpkgs.nixlore.dev>
-In-Reply-To: <289999.rc1496447032@nixpkgs.nixlore.dev>
-References: <289999@nixpkgs.nixlore.dev> <289999.rc1496447032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
+Date: Tue, 20 Feb 2024 20:35:16 +0000
+Message-ID: <289865.c1955036484@nixpkgs.nixlore.dev>
+In-Reply-To: <289865@nixpkgs.nixlore.dev>
+References: <289865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1496460261
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1955036484
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
-> @@ -1,149 +1,234 @@
-> [...]
-> +    # Install Docs
-> +    install -m 755 -d "$out/share/doc"
-> +    install -m 644 -t "$out/share/doc" "README.txt"
-> +
-> +    # Install final executable
->      install -m 755 -d "$out/bin"
-> -    makeWrapper "$out/libexec/${pname}/ovftool.bin" "$out/bin/ovftool" \
-> -      --set-default LC_CTYPE C.UTF-8 \
+Result of `nixpkgs-review pr 289865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tried it without it, it seems to be just fine.
+  4 packages marked as broken and skipped:
+
+- python311Packages.pynitrokey
+- python311Packages.pynitrokey.dist
+- python311Packages.spsdk
+- python311Packages.spsdk.dist
+
+  12 packages built:
+
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey
+- pynitrokey.dist
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+- python311Packages.nbdime
+- python311Packages.nbdime.dist
+- python311Packages.pyocd-pemicro
+- python311Packages.pyocd-pemicro.dist
+- python311Packages.pytest-notebook
+- python311Packages.pytest-notebook.dist

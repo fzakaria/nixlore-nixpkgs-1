@@ -1,45 +1,17 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd-ui: 0.5 -> 0.6
-Date: Tue, 20 Feb 2024 08:30:36 +0000
-Message-ID: <290142.patch.645052a1e09e@nixpkgs.nixlore.dev>
-In-Reply-To: <290142@nixpkgs.nixlore.dev>
-References: <290142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.19.0 -> 0.19.1
+Date: Tue, 20 Feb 2024 08:30:47 +0000
+Message-ID: <290125.c1953705159@nixpkgs.nixlore.dev>
+In-Reply-To: <290125@nixpkgs.nixlore.dev>
+References: <290125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290142/commits/645052a1e09eac26f95eaa731960329e17973cf1
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290125#issuecomment-1953705159
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/canonical/lxd-ui/compare/0.5...0.6
----
- pkgs/tools/admin/lxd/ui.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/admin/lxd/ui.nix b/pkgs/tools/admin/lxd/ui.nix
-index d2110d4c4d7c..afcb062630a5 100644
---- a/pkgs/tools/admin/lxd/ui.nix
-+++ b/pkgs/tools/admin/lxd/ui.nix
-@@ -10,18 +10,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lxd-ui";
--  version = "0.5";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "lxd-ui";
-     rev = "refs/tags/${version}";
--    hash = "sha256-52MRf7bk8Un9wqz00+JjDmuJgPKYhgAhIbMbcAuf8W8=";
-+    hash = "sha256-3Ts6lKyzpMDVATCKD1fFIGTskWzWpQUT9S8cPFnlEOs=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-WWnNjwzhN57PzTPmLWWzPoj66VFUnuzW1hTjKlVV8II=";
-+    hash = "sha256-0pyxwMGGqogEe1w3sail8NUDHtxLQZU9Wg8E6rQNy4o=";
-   };
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1460

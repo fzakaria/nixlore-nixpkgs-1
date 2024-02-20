@@ -1,23 +1,47 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Refactor icu and init 74.2
-Date: Tue, 20 Feb 2024 20:42:36 +0000
-Message-ID: <289814.c1955047123@nixpkgs.nixlore.dev>
-In-Reply-To: <289814@nixpkgs.nixlore.dev>
-References: <289814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
+Date: Tue, 20 Feb 2024 20:49:13 +0000
+Message-ID: <289999.rc1496484604@nixpkgs.nixlore.dev>
+In-Reply-To: <289999.rc1496449236@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev> <289999.rc1496449236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289814#issuecomment-1955047123
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1496484604
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll reply to your previous comments here, @7c6f434c, after that—if your onboard with it—let's continue the conversation on the replacement PR #290266.
+> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+> @@ -1,149 +1,234 @@
+> [...]
+> +      libname=$(basename $lib)
+> +      install_name_tool -id "$libname" "$lib"
+> +      install_name_tool "''${change_args[@]}" "$lib"
+> +    done
+>    '';
+>  
+> -  doInstallCheck = true;
+> +  # Tests fail on darwin as ovftool tries many things that breaks the sandbox.
 
-To answer your initial question "Why staging?" I had assumed that ICU being such an essential package there will be a lot of rebuilds. Is this something I could check upfront locally prior to creating a PR? If yes, how?
+These are the logs from Sandboxd durring the InstallCheck. Notably, it's trying to read `/private/etc/passwd`
 
-Thanks for the context, that's very helpful. Now I understand what you meant with zero-rebuild. Usually I build locally, but with the changes being on staging the rebuild took too long for the patience I had.
-
-With the additional context and especially the verified zero-rebuild: No, I do not see a reason not to retarget to the `master` branch and have done so in #290266.
-
-As you see from my comment above and this PR being close, something went wrong while rebasing the branches. Hopefully this doesn't disrupt too many peoples day… The 🌙 icon seems to sugggest that have not been pinged, but would have should this PR have been re-ready'd (thanks for the tip! :100:).
+```
+error	12:40:21.842670-0800	kernel	Sandbox: bash(48538) deny(1) sysctl-write kern.system_version_compat
+error	12:40:21.844640-0800	kernel	Sandbox: bash(48538) deny(1) file-read-data /private/etc/passwd
+error	12:40:21.844721-0800	kernel	Sandbox: bash(48538) deny(1) file-read-metadata /private/etc/passwd
+error	12:40:21.845894-0800	kernel	Sandbox: bash(48538) deny(1) mach-lookup com.apple.system.notification_center
+error	12:40:21.857345-0800	kernel	Sandbox: bash(48538) deny(1) mach-lookup com.apple.diagnosticd
+error	12:40:21.868379-0800	kernel	Sandbox: bash(48538) deny(1) file-read-data /private/etc/passwd
+error	12:40:21.868424-0800	kernel	Sandbox: bash(48538) deny(1) file-read-metadata /private/etc/passwd
+error	12:40:21.869431-0800	kernel	Sandbox: bash(48538) deny(1) mach-lookup com.apple.diagnosticd
+error	12:40:25.883889-0800	kernel	Sandbox: ovftool(48538) deny(1) file-read-data /dev/autofs_nowait
+error	12:40:25.904944-0800	kernel	Sandbox: ovftool(48538) deny(1) file-read-metadata /private/var/db/timezone/zoneinfo
+error	12:40:25.905636-0800	kernel	4 duplicate reports for Sandbox: ovftool(48538) deny(1) file-read-metadata /private/var/db/timezone/zoneinfo
+error	12:40:25.905646-0800	kernel	Sandbox: ovftool(48538) deny(1) file-read-data /private/etc/passwd
+error	12:40:25.905668-0800	kernel	Sandbox: ovftool(48538) deny(1) file-read-metadata /private/etc/passwd
+error	12:40:25.905790-0800	kernel	Sandbox: ovftool(48538) deny(1) mach-lookup com.apple.diagnosticd
+error	12:40:25.906562-0800	kernel	Sandbox: ovftool(48538) deny(1) file-read-data /private/etc/passwd
+error	12:40:25.906586-0800	kernel	Sandbox: ovftool(48538) deny(1) file-read-metadata /private/etc/passwd
+error	12:40:25.906658-0800	kernel	Sandbox: ovftool(48538) deny(1) mach-lookup com.apple.diagnosticd
+```

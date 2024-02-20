@@ -1,15 +1,15 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Emacs_Magit_doesn=E2=80=99t_work_on_23.11?=
-Date: Mon, 19 Feb 2024 13:47:06 +0000
-Message-ID: <272019.c1952489186@nixpkgs.nixlore.dev>
-In-Reply-To: <272019@nixpkgs.nixlore.dev>
-References: <272019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.buildPythonPackage: Separate runtime & build time dependencies
+Date: Tue, 20 Feb 2024 04:05:20 +0000
+Message-ID: <271597.merged.1708401920@nixpkgs.nixlore.dev>
+In-Reply-To: <271597@nixpkgs.nixlore.dev>
+References: <271597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272019#issuecomment-1952489186
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know, isn’t that approapriate when such an important package is broken?
+Merged into master as fa83add1b94552238053367a0cf0286c33c4d716.

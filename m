@@ -1,12 +1,12 @@
 From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord: fix krisp module
-Date: Tue, 20 Feb 2024 21:49:27 +0000
-Message-ID: <290077.rc1496569941@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2024 21:50:33 +0000
+Message-ID: <290077.rc1496571233@nixpkgs.nixlore.dev>
 In-Reply-To: <290077.patch.f8d61c37dbf2@nixpkgs.nixlore.dev>
 References: <290077@nixpkgs.nixlore.dev> <290077.patch.f8d61c37dbf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290077#discussion_r1496569941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290077#discussion_r1496571233
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/instant-messengers/discord/fix-krisp.py b/pkgs/applications/networking/instant-messengers/discord/fix-krisp.py
 > @@ -0,0 +1,114 @@
 > [...]
-> +    print("[Nix] Krisp not found")
-> +    getKrisp()
 > +
-> +elf = ELFFile(open(executable, "rb"))
-> +symtab = elf.get_section_by_name('.symtab')
+> +XDG_CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(
+> +    os.path.expanduser("~"), ".config"
+> +)
 > +
-> +krisp_initialize_address = symtab.get_symbol_by_name("_ZN7discord15KrispInitializeEv")[0].entry.st_value
-> +isSignedByDiscord_address = symtab.get_symbol_by_name("_ZN7discord4util17IsSignedByDiscordERKNSt2Cr12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE")[0].entry.st_value
-
-a note about how these were derived could be useful in the future:
+> +executable = f"{XDG_CONFIG_HOME}/@configDirName@/@version@/modules/discord_krisp/discord_krisp.node"
+> +
+> +if (not os.path.exists(Path(executable))):
 
 ```suggestion
-
-# see e.g. `objdump -t | grep IsSignedByDiscord`
-krisp_initialize_address = symtab.get_symbol_by_name("_ZN7discord15KrispInitializeEv")[0].entry.st_value
-isSignedByDiscord_address = symtab.get_symbol_by_name("_ZN7discord4util17IsSignedByDiscordERKNSt2Cr12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE")[0].entry.st_value
+if not Path(executable).exists():
 ```

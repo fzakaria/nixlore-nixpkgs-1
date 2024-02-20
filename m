@@ -1,23 +1,25 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitversion: init at 5.12.0
-Date: Tue, 20 Feb 2024 19:58:57 +0000
-Message-ID: <289799.r1891476389@nixpkgs.nixlore.dev>
-In-Reply-To: <289799@nixpkgs.nixlore.dev>
-References: <289799@nixpkgs.nixlore.dev>
+Subject: Re: Investigate failing PR check (check-by-name)
+Date: Tue, 20 Feb 2024 20:17:07 +0000
+Message-ID: <289649.c1954986352@nixpkgs.nixlore.dev>
+In-Reply-To: <289649@nixpkgs.nixlore.dev>
+References: <289649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289799#pullrequestreview-1891476389
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289649#issuecomment-1954986352
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If failing CI is ignored, I expect the one merging it to have made sure that it won't cause problems, which was not done here.
 
-lgtm, just dropped that short tested on a private repo, i can re-test on some work repos tomorrow where we also use gitversion in production
+I'll bite the bait: as long as the mass-renaming has not landed anywhere, violating `by-name` rules does not cause real problems yet. Unlike eval errors, that usually mean cryptic errors for a priori plausible attempts to install something. 
 
-**edit:** as hint you might want to split the commits about adding yourself as maintainer and the package add and the commit message should follow the contribution guidelines (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions & https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+> but by now these are all fixed, and I actively informed all affected PRs of this. 
 
-sadly i can not dismiss my approval :(
+You are handling the error reports very well and impressively quickly. Sorry if I had given the impression I doubt that part.
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+However, not many false positives are needed to burn the confidence temporarily. So yeah, people will ignore some of the complaints from CI until the classes of CI check complaints get to be common knowledge. And it is hard to predict which ones.
+
+(I am not sure what is the true situation with the multi-versioned packages, to be honest, but I am kind of waiting for what the mass-migration PR will do with them… because I am not 100% sure everything is settled right now)

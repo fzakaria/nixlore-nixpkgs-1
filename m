@@ -1,71 +1,23 @@
-From: "Rafael Mazzutti" <rafaelmazz22@gmail.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wayland-pipewire-idle-inhibit: init at 0.4.5
-Date: Tue, 20 Feb 2024 21:16:10 +0000
-Message-ID: <290278.patch.b79fd410c383@nixpkgs.nixlore.dev>
-In-Reply-To: <290278@nixpkgs.nixlore.dev>
-References: <290278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_=5F1password-gui-beta:_8.10.26-1_=E2=86=92_8.10?= =?utf-8?q?.26-38?=
+Date: Tue, 20 Feb 2024 21:16:37 +0000
+Message-ID: <290226.r1891601977@nixpkgs.nixlore.dev>
+In-Reply-To: <290226@nixpkgs.nixlore.dev>
+References: <290226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290278/commits/b79fd410c38349c8761d832761bb1e4d1af1b358
-X-GitHub-Login: rafameou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290226#pullrequestreview-1891601977
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../wayland-pipewire-idle-inhibit/package.nix | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-new file mode 100644
-index 000000000000..e6f159786210
---- /dev/null
-+++ b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-@@ -0,0 +1,46 @@
-+{ clang
-+, lib
-+, libclang
-+, fetchFromGitHub
-+, pipewire
-+, pkg-config
-+, rustPlatform
-+, wayland
-+, wayland-protocols
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "wayland-pipewire-idle-inhibit";
-+  version = "0.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "rafaelrc7";
-+    repo = "wayland-pipewire-idle-inhibit";
-+    rev = "v${version}";
-+    sha256 = "sha256-VOP1VOeXOyjn+AJfSHzVNT0l+rgm63ev9p4uTfMfYY0=";
-+  };
-+
-+  cargoSha256 = "sha256-7XuDZ57+F8Ot5oNO9/BXjFljNmoMgNgURfmPEIy2PHo=";
-+
-+  nativeBuildInputs = [
-+    clang
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    pipewire
-+    wayland
-+    wayland-protocols
-+  ];
-+
-+  LIBCLANG_PATH = "${libclang.lib}/lib";
-+
-+  meta = with lib; {
-+    description = "Suspends automatic idling of Wayland compositors when media is being played through Pipewire.";
-+    homepage = "https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit/";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ rafameou ];
-+    mainProgram = "wayland-pipewire-idle-inhibit";
-+  };
-+}
-+
+Result of `nixpkgs-review pr 290226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- _1password-gui-beta
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

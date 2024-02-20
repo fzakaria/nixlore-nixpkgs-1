@@ -1,19 +1,26 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix python scripts for adapter
-Date: Tue, 20 Feb 2024 21:37:24 +0000
-Message-ID: <290279.c1955158882@nixpkgs.nixlore.dev>
-In-Reply-To: <290279@nixpkgs.nixlore.dev>
-References: <290279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.45 -> 1.34.46
+Date: Tue, 20 Feb 2024 21:38:05 +0000
+Message-ID: <290274.c1955159765@nixpkgs.nixlore.dev>
+In-Reply-To: <290274@nixpkgs.nixlore.dev>
+References: <290274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290279#issuecomment-1955158882
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290274#issuecomment-1955159765
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 290274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  8 packages built:
 
-- vscode-extensions.vadimcn.vscode-lldb
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

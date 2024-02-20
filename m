@@ -1,60 +1,52 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "heijligen" <heijligen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE file open/save dialogs cannot mount CIFS shares when used by Firefox through XDG Portal
-Date: Tue, 20 Feb 2024 18:55:49 +0000
-Message-ID: <290237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.e3-core: v22.3.1 -> v22.4.0
+Date: Tue, 20 Feb 2024 19:05:21 +0000
+Message-ID: <290238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290237
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290238
+X-GitHub-Login: heijligen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the following entry in my `/etc/fstab`:
+## Description of changes
+* Use one line per item in list
+* Add autoPatchelfHook for included binaries
+* Update to version 22.4.0
 
-```
-//server/Share /mnt/share cifs x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,credentials=/run/agenix/samba-password,uid=1000,gid=100 0 0
-```
+Not building as python3.12 package due to "python312Packages.pbr" marked as broken (https://github.com/NixOS/nixpkgs/pull/289893/commits/1d899c604a78f8a8a64bf840429a19d6d0fc592f)
 
-I have XDG portals enabled:
+## Things done
 
-```
-  xdg = {
-    portal = {
-      enable = true;
-      xdgOpenUsePortal = true;
-    };
-  };
-```
-
-When I'm trying to open `/mnt/share` in Firefox (which properly uses KDE file dialogs), I'm getting the following message unless I've accessed the path outside of Firefox before:
-
-```
-An error occurred while accessing '/mnt/share', the system responded: This program is not installed setuid root -  "user" CIFS mounts not supported.
-```
-
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
-these 5 paths will be fetched (0.68 MiB download, 9.97 MiB unpacked):
-  /nix/store/hnz8p5w9xc0ivsiyrgky6f6h7sjb28a5-file-5.45
-  /nix/store/y83pz60av31hpr11zlbvc7bb93bk5fkd-gnu-config-2023-09-19
-  /nix/store/452v8bl3sjaq4kil1d9vqxc5vns4cvpp-gnumake-4.4.1
-  /nix/store/d4jf1cbbk494zwgbqz31pxgigpsbh6w2-stdenv-linux
-  /nix/store/j0blrlhddcnqgq1v1cd4pfggjr2wah8n-update-autotools-gnu-config-scripts-hook
-copying path '/nix/store/y83pz60av31hpr11zlbvc7bb93bk5fkd-gnu-config-2023-09-19' from 'https://cache.nixos.org'...
-copying path '/nix/store/hnz8p5w9xc0ivsiyrgky6f6h7sjb28a5-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/452v8bl3sjaq4kil1d9vqxc5vns4cvpp-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/j0blrlhddcnqgq1v1cd4pfggjr2wah8n-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/d4jf1cbbk494zwgbqz31pxgigpsbh6w2-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.5, NixOS, 24.05 (Uakari), 24.05.20240218.13e47ea`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290237
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290238
+base-commit: d0b85d47c63eafa5e27cff8524254ccdd0dc66c2

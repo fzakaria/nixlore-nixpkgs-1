@@ -1,27 +1,19 @@
-From: "peterablehmann" <peterablehmann@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc-go: init at 1.5.1
-Date: Tue, 20 Feb 2024 09:53:05 +0000
-Message-ID: <289946.rc1495534428@nixpkgs.nixlore.dev>
-In-Reply-To: <289946.rc1495403166@nixpkgs.nixlore.dev>
-References: <289946@nixpkgs.nixlore.dev> <289946.rc1495403166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
+Date: Tue, 20 Feb 2024 10:07:19 +0000
+Message-ID: <289934.r1890026984@nixpkgs.nixlore.dev>
+In-Reply-To: <289934@nixpkgs.nixlore.dev>
+References: <289934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289946#discussion_r1495534428
-X-GitHub-Login: peterablehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#pullrequestreview-1890026984
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keepassxc-go/package.nix b/pkgs/by-name/ke/keepassxc-go/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "keepassxc-go";
-> +  version = "1.5.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "MarkusFreitag";
-> +    repo = pname;
+Approved.
 
-Thank you, I missed that the variable was only used once.
+LGTM! One possible improvement would be to use a [RFC42-style](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) settings attribute to allow users to adapt additional config options, such as the notification URLS in https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>

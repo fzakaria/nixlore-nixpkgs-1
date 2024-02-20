@@ -1,21 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
-Date: Tue, 20 Feb 2024 00:59:37 +0000
-Message-ID: <289595.r1889332568@nixpkgs.nixlore.dev>
-In-Reply-To: <289595@nixpkgs.nixlore.dev>
-References: <289595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ical: 6.1.1 -> 7.0.0
+Date: Tue, 20 Feb 2024 01:16:37 +0000
+Message-ID: <289703.r1889342226@nixpkgs.nixlore.dev>
+In-Reply-To: <289703@nixpkgs.nixlore.dev>
+References: <289703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595#pullrequestreview-1889332568
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289703#pullrequestreview-1889342226
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-let's give others time to have a look
+The bump itself looks fine to me.
 
-also small nitpick is to squash related commits ( eg hash updates, or change to wayland attribute alias etc )
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

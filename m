@@ -1,15 +1,19 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prevent Brave browser to request autoupdate
-Date: Tue, 20 Feb 2024 00:40:12 +0000
-Message-ID: <289020.c1953317940@nixpkgs.nixlore.dev>
-In-Reply-To: <289020@nixpkgs.nixlore.dev>
-References: <289020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.2.1 -> 3.2.3
+Date: Tue, 20 Feb 2024 01:31:07 +0000
+Message-ID: <288870.r1889351354@nixpkgs.nixlore.dev>
+In-Reply-To: <288870@nixpkgs.nixlore.dev>
+References: <288870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289020#issuecomment-1953317940
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288870#pullrequestreview-1889351354
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recreated with the flake :+1:
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "ElleNajt" <ElleNajt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.ibis-framework: 7.1.0 -> 8.0.0
-Date: Tue, 20 Feb 2024 01:34:24 +0000
-Message-ID: <288207.r1889352781@nixpkgs.nixlore.dev>
-In-Reply-To: <288207@nixpkgs.nixlore.dev>
-References: <288207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.46.0 -> 2.46.1
+Date: Tue, 20 Feb 2024 01:41:54 +0000
+Message-ID: <288203.r1889357989@nixpkgs.nixlore.dev>
+In-Reply-To: <288203@nixpkgs.nixlore.dev>
+References: <288203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288207#pullrequestreview-1889352781
-X-GitHub-Login: ElleNajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288203#pullrequestreview-1889357989
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

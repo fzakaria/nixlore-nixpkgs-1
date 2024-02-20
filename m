@@ -1,17 +1,19 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-dash: 3.13.1 -> 3.14.0
-Date: Tue, 20 Feb 2024 10:00:06 +0000
-Message-ID: <290108.r1890011523@nixpkgs.nixlore.dev>
-In-Reply-To: <290108@nixpkgs.nixlore.dev>
-References: <290108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.122.0 -> 0.123.0
+Date: Tue, 20 Feb 2024 10:00:43 +0000
+Message-ID: <290069.c1953860692@nixpkgs.nixlore.dev>
+In-Reply-To: <290069@nixpkgs.nixlore.dev>
+References: <290069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290108#pullrequestreview-1890011523
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290069#issuecomment-1953860692
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 290069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+  1 package built:
+
+- hugo

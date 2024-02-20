@@ -1,27 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.whenever: init at 0.3.4
-Date: Tue, 20 Feb 2024 21:19:31 +0000
-Message-ID: <290139.rc1496526253@nixpkgs.nixlore.dev>
-In-Reply-To: <290139.rc1495498547@nixpkgs.nixlore.dev>
-References: <290139@nixpkgs.nixlore.dev> <290139.rc1495498547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fix krisp module
+Date: Tue, 20 Feb 2024 21:33:24 +0000
+Message-ID: <290077.rc1496545216@nixpkgs.nixlore.dev>
+In-Reply-To: <290077.patch.f8d61c37dbf2@nixpkgs.nixlore.dev>
+References: <290077@nixpkgs.nixlore.dev> <290077.patch.f8d61c37dbf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290139#discussion_r1496526253
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290077#discussion_r1496545216
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/fix-krisp.py b/pkgs/applications/networking/instant-messengers/discord/fix-krisp.py
+> @@ -0,0 +1,114 @@
 > [...]
 > +
-> +  meta = with lib; {
-> +    description = "Strict, predictable, and typed datetimes";
-> +    homepage = "https://github.com/ariebovenberg/whenever";
-> +    changelog = "https://github.com/ariebovenberg/whenever/blob/${src.rev}/CHANGELOG.rst";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ pbsds ];
-> +    mainProgram = "whenever";
+> +from pathlib import Path
+> +from elftools.elf.elffile import ELFFile
+> +from capstone import *
+> +from capstone.x86 import *
+> +
+> +def getKrisp():
+> +    process = subprocess.Popen(sys.argv[1], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=False, universal_newlines=True, preexec_fn=os.setsid)
 
-good catch, this was added by `nix-init`.
+- `stderr=subprocess.STDOUT` seems dubious – presumably this should search either stdout or stderr, whichever this log goes to, and pass the other one through?
+- `shell=False` is the default
+- I would be inclined to drop `universal_newlines=True` and search for bytes in the output instead (`b"installed-module ..."`), but _shrug_
+- pass `start_new_session=True` rather than using `preexec_fn=os.setsid`

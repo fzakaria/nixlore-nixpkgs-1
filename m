@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-wallet: fix `gcc-13` build failure
-Date: Tue, 20 Feb 2024 00:43:49 +0000
-Message-ID: <290047.merged.1708389829@nixpkgs.nixlore.dev>
-In-Reply-To: <290047@nixpkgs.nixlore.dev>
-References: <290047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.optimum: 1.17.0 -> 1.17.1
+Date: Tue, 20 Feb 2024 00:43:54 +0000
+Message-ID: <289996.r1889321035@nixpkgs.nixlore.dev>
+In-Reply-To: <289996@nixpkgs.nixlore.dev>
+References: <289996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290047
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289996#pullrequestreview-1889321035
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7304ab323155c376ec474c31545e5384b002ff0f.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

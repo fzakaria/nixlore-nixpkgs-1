@@ -1,39 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.boto3-stubs: 1.34.44 -> 1.34.45
-Date: Tue, 20 Feb 2024 09:19:27 +0000
-Message-ID: <290158.patch.134827f61cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <290158@nixpkgs.nixlore.dev>
-References: <290158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_threema-desktop_1.2.31=E2=86=92_1.2.40?=
+Date: Tue, 20 Feb 2024 09:21:59 +0000
+Message-ID: <290159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290158/commits/134827f61cbe960ac4a321658fc5b59145441413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290159
+X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package name: threema-desktop
+Latest released version: 1.2.40
+Current version on the unstable channel: 1.2.31
+Current version on the stable/release channel: 1.2.31
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index f91a8dc12c87..4149bfc5764c 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -365,14 +365,14 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.34.44";
-+  version = "1.34.45";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FXLl1Ro/kpZE6qRQqTKYDPmgDjKbJjzgpTAtdEolVMM=";
-+    hash = "sha256-1V1TzKG/tLOIBo4rVtWJQOshnUcuvF0wrnfWdS6gLtc=";
-   };
- 
-   nativeBuildInputs = [
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@WolfangAukang @saltrocks
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290159

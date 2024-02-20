@@ -1,13 +1,13 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildPythonPackage: Add support for running tests in a separate derivation
-Date: Tue, 20 Feb 2024 09:45:34 +0000
-Message-ID: <272177.rc1495523532@nixpkgs.nixlore.dev>
-In-Reply-To: <272177.rc1415451836@nixpkgs.nixlore.dev>
-References: <272177@nixpkgs.nixlore.dev> <272177.rc1415451836@nixpkgs.nixlore.dev>
+Date: Tue, 20 Feb 2024 10:26:14 +0000
+Message-ID: <272177.rc1495581257@nixpkgs.nixlore.dev>
+In-Reply-To: <272177.patch.b315c18d6523@nixpkgs.nixlore.dev>
+References: <272177@nixpkgs.nixlore.dev> <272177.patch.b315c18d6523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272177#discussion_r1495523532
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272177#discussion_r1495581257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  checkArgs = {
 
-We'd still want a separate argument. We don't want to rebuild the main package when you change some check arguments.
+Having to migrate all packages to this pattern sounds like major pain point. Can't we fish out the attrs we know are required for testing? Worst case we miss some and cause some cache misses which we can later improve?

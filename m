@@ -1,66 +1,51 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dns2tcp: init at 0.5.2
-Date: Tue, 20 Feb 2024 20:01:20 +0000
-Message-ID: <290256.patch.001f63ce689a@nixpkgs.nixlore.dev>
-In-Reply-To: <290256@nixpkgs.nixlore.dev>
-References: <290256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trueseeing: 2.1.10 -> 2.2.1
+Date: Tue, 20 Feb 2024 20:02:47 +0000
+Message-ID: <290257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290256/commits/001f63ce689ac459e833d6033ff88b66d5cf9850
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290257
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fedc5e1196144f065bba27378095575b4a5ad2e)
----
- pkgs/by-name/dn/dns2tcp/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/dn/dns2tcp/package.nix
+Diff: https://github.com/alterakey/trueseeing/compare/refs/tags/v2.1.10...v2.2.1
 
-diff --git a/pkgs/by-name/dn/dns2tcp/package.nix b/pkgs/by-name/dn/dns2tcp/package.nix
-new file mode 100644
-index 000000000000..2cbd2149d0e5
---- /dev/null
-+++ b/pkgs/by-name/dn/dns2tcp/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dns2tcp";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "alex-sector";
-+    repo = "dns2tcp";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-oBKkuQGVQNVzx8pds3qkZkZpwg8b44g1ovonrq2nqKw=";
-+  };
-+
-+  patches = [
-+    # fixes gcc-10 build issues.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/86b518ce169e88488d71c6b0270d4fc814dc1fbc/debian/patches/01_fix_gcc10_issues.patch.";
-+      hash = "sha256-IGpUIajkhruou7meZZJEJ5nnsQ/hVflyPfAuh3J0otI=";
-+    })
-+    # fixes some spelling errors.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/13481f37b7184e52b83cc0c41edfc6b20a5debed/debian/patches/fix_spelling_errors.patch";
-+      hash = "sha256-b65olctlwLOY2GnVb7i7axGFiR0iLoTYstXdtVkU3vQ=";
-+    })
-+  ];
-+
-+
-+  meta = with lib; {
-+    description = "A tool for relaying TCP connections over DNS";
-+    homepage = "https://github.com/alex-sector/dns2tcp";
-+    license = licenses.gpl2Plus;
-+    mainProgram = "dns2tcpc";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+  };
-+})
+Changelog: https://github.com/alterakey/trueseeing/releases/tag/v2.2.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290257
+base-commit: c55877fec80f586f8205c98ae3024bcc05e04689

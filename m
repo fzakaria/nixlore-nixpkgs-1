@@ -1,27 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
-Date: Tue, 20 Feb 2024 09:30:38 +0000
-Message-ID: <289934.rc1495502498@nixpkgs.nixlore.dev>
-In-Reply-To: <289934.rc1495469084@nixpkgs.nixlore.dev>
-References: <289934@nixpkgs.nixlore.dev> <289934.rc1495469084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer{,bin}: 2024.131.0 -> 2024.219.0, use dotnet 8
+Date: Tue, 20 Feb 2024 09:48:47 +0000
+Message-ID: <290041.r1889983552@nixpkgs.nixlore.dev>
+In-Reply-To: <290041@nixpkgs.nixlore.dev>
+References: <290041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#discussion_r1495502498
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290041#pullrequestreview-1889983552
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
-> @@ -0,0 +1,216 @@
-> [...]
-> +
-> +        scrutiny-collector = lib.mkIf cfg.collector.enable {
-> +          description = "Scrutiny Collector Service";
-> +          environment = {
-> +            COLLECTOR_API_ENDPOINT = "${cfg.collector.endpoint}";
-> +          };
-> +          serviceConfig = {
-> +            Type = "oneshot";
+Approved.
 
-Oh right, i misread!
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.signify: relax pyasn1 constraint
-Date: Tue, 20 Feb 2024 03:37:00 +0000
-Message-ID: <290036.r1889443837@nixpkgs.nixlore.dev>
-In-Reply-To: <290036@nixpkgs.nixlore.dev>
-References: <290036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-cosmic: set `meta.mainProgram`
+Date: Tue, 20 Feb 2024 04:02:37 +0000
+Message-ID: <290004.r1889460994@nixpkgs.nixlore.dev>
+In-Reply-To: <290004@nixpkgs.nixlore.dev>
+References: <290004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290036#pullrequestreview-1889443837
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290004#pullrequestreview-1889460994
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: baloo <baloo@users.noreply.github.com>
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

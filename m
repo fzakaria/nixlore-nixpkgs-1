@@ -1,51 +1,51 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "expenses" <expenses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wyoming-piper: 1.4.0 -> 1.5.0
-Date: Tue, 20 Feb 2024 03:06:24 +0000
-Message-ID: <290099.patch.2af496159e45@nixpkgs.nixlore.dev>
-In-Reply-To: <290099@nixpkgs.nixlore.dev>
-References: <290099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocl-icd: build for windows
+Date: Tue, 20 Feb 2024 03:12:04 +0000
+Message-ID: <290100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290099/commits/2af496159e45a0f171e3bfc57fe8f5e1ed5d0999
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290100
+X-GitHub-Login: expenses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/wyoming/piper.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
-index 32d21bfa4eaf..dc69c907ee2a 100644
---- a/pkgs/tools/audio/wyoming/piper.nix
-+++ b/pkgs/tools/audio/wyoming/piper.nix
-@@ -6,25 +6,16 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "wyoming-piper";
--  version = "1.4.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "wyoming-piper";
--    # https://github.com/rhasspy/wyoming-piper/issues/3
--    rev = "560927437c72eca4d334ca503d15863f0b42980d";
--    hash = "sha256-Q4S96zs856zXVAGo4mB466an60naHiS2S/qxYxPE4sI=";
-+    rev = "v${version}";
-+    hash = "sha256-aI1CWtSpSPX1aK4UR/lsCQZQwNs7qOLKfatlSomJx1Q=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # add console script
--      url = "https://github.com/rhasspy/wyoming-piper/commit/4c27fbd067fd543adede4626fc5868a3f2458734.patch";
--      hash = "sha256-YPjDjeY9RLsgCtbBZoNgPyQTv3rbCJGcqTNSSwiqqEE=";
--    })
--  ];
--
-   nativeBuildInputs = with python3Packages; [
-     setuptools
-     pythonRelaxDepsHook
+Building ocl-icd requires `dlfcn.h` as well as `-no-undefined` - a trick I got from: https://github.com/NixOS/nixpkgs/blob/a41cc628170e0c3d42f250c7a8be4d0d41a78c82/pkgs/development/libraries/libxcrypt/default.nix#L31-L32
+
+Optionally requires https://github.com/NixOS/nixpkgs/pull/290098 to not need `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` and `--impure`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290100
+base-commit: 92cf4feb2b9091466a82b27e4bb045cbccc2ba09

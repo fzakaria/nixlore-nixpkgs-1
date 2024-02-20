@@ -1,31 +1,15 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flottbot: init at 0.13.0
-Date: Tue, 20 Feb 2024 10:57:33 +0000
-Message-ID: <290084.rc1495623775@nixpkgs.nixlore.dev>
-In-Reply-To: <290084.rc1495345592@nixpkgs.nixlore.dev>
-References: <290084@nixpkgs.nixlore.dev> <290084.rc1495345592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.4.1 -> 7.4.2
+Date: Tue, 20 Feb 2024 11:00:54 +0000
+Message-ID: <290153.merged.1708426854@nixpkgs.nixlore.dev>
+In-Reply-To: <290153@nixpkgs.nixlore.dev>
+References: <290153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290084#discussion_r1495623775
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290153
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flottbot/version.patch b/pkgs/by-name/fl/flottbot/version.patch
-> @@ -0,0 +1,37 @@
-> [...]
-> + 	"fmt"
-> +-	"runtime/debug"
-> +-
-> +-	"github.com/Masterminds/semver/v3"
-> + )
-> + 
-> + // Version supplies the semantic version.
-> +@@ -14,20 +11,8 @@ var Version string
-
-That works for the version, yes. But it doesn't work for the git hash. Since it uses the debug module. 
-
-I tried being consistent in the method applied to get these versions in there. But, I have no strong opinion on how we get it there.
-
-Would you rather see the ldFlags approach for the version, and the patch for the git hash?
+Merged into master as dc6c9e35b666c328da8759cceedc8e96028f9ce9.

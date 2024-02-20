@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: 0.13.1 -> 0.13.2
-Date: Tue, 20 Feb 2024 19:49:01 +0000
-Message-ID: <289933.merged.1708458541@nixpkgs.nixlore.dev>
-In-Reply-To: <289933@nixpkgs.nixlore.dev>
-References: <289933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
+Date: Tue, 20 Feb 2024 20:02:45 +0000
+Message-ID: <289865.rc1496417966@nixpkgs.nixlore.dev>
+In-Reply-To: <289865.rc1496335353@nixpkgs.nixlore.dev>
+References: <289865@nixpkgs.nixlore.dev> <289865.rc1496335353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289933
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#discussion_r1496417966
+X-GitHub-Login: marzipankaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57d41a34f2e7e9b8b612f47bb249355d7fc55e0b.
+> diff --git a/pkgs/by-name/py/pynitrokey/package.nix b/pkgs/by-name/py/pynitrokey/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +        cargoDeps = rustPlatform.fetchCargoTarball {
+> +          inherit src;
+> +          sourceRoot = "${old.pname}-${version}/${old.cargoRoot}";
+> +          name = "${old.pname}-${version}";
+> +          hash = "sha256-VeZhKisCPDRvmSjGNwCgJJeVj65BZ0Ge+yvXbZw86Rw=";
+> +        };
+> +        patches = [ ];
+> +        doCheck = false; # would require overriding cryptography-vectors
+
+Ah, I see. Then this makes sense, of course :)

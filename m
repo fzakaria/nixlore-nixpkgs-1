@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zxtune: 5055 -> 5056
-Date: Tue, 20 Feb 2024 06:36:13 +0000
-Message-ID: <290121.patch.d98d93bdc372@nixpkgs.nixlore.dev>
-In-Reply-To: <290121@nixpkgs.nixlore.dev>
-References: <290121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: guest additions resize & clipboard fixes
+Date: Tue, 20 Feb 2024 06:56:31 +0000
+Message-ID: <290122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290121/commits/d98d93bdc372e6f84948c2df7b6b996f3ae82639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290122
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zx/zxtune/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/zx/zxtune/package.nix b/pkgs/by-name/zx/zxtune/package.nix
-index 959b80952c1e..436a24153366 100644
---- a/pkgs/by-name/zx/zxtune/package.nix
-+++ b/pkgs/by-name/zx/zxtune/package.nix
-@@ -41,7 +41,7 @@ let
-     ++ lib.optional withQt (if (supportWayland) then qt5.qtwayland else qt5.qtbase);
- in stdenv.mkDerivation rec {
-   pname = "zxtune";
--  version = "5055";
-+  version = "5056";
- 
-   outputs = [ "out" ];
- 
-@@ -49,7 +49,7 @@ in stdenv.mkDerivation rec {
-     owner = "zxtune";
-     repo = "zxtune";
-     rev = "r${version}";
--    hash = "sha256-ABXGbzjdsPUuQnwZQOho4s2xRSDGzbZdA6/hCkBb7zE=";
-+    hash = "sha256-zvLbgS8AFW4kkvTccGXcr1KEw3EH47XcHwzq6CKzusQ=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+- Build virtualbox guest additions from source and fix paths (fixes #243671)
+- Install VBoxDRMClient to support resizing (fixes #243671)
+- Support resizing and clipboard on wayland and x11
+- Adding multiple new options
+  - conditionVirtualization: On some systems the conditionVirtualization can differ from "oracle"
+  - clipboard
+  - seamless
+  - vmsvga
+- Support linux 5.8
+
+Patches:
+- no-legay-xorg.patch: https://www.virtualbox.org/changeset/100258/vbox
+- strlcpy.patch
+  - https://www.virtualbox.org//changeset/102989/vbox
+  - https://www.virtualbox.org/changeset/102990/vbox
+The commit "Fix makeself header path" will removed from the PR once #289436 is merged.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290122
+base-commit: 560066b6e055ad6a976110ef11a82d938b6739ac

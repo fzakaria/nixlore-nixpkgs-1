@@ -1,49 +1,56 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_=5F1password-gui-beta:_8.10.26-1_=E2=86=92_8.10.26-?= =?utf-8?q?38?=
-Date: Tue, 20 Feb 2024 17:10:53 +0000
-Message-ID: <290226@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_=5F1password-gui-beta:_8.10.26-1_=E2=86=92_8.10.26-?= =?utf-8?q?38?=
+Date: Tue, 20 Feb 2024 17:10:54 +0000
+Message-ID: <290226.patch.9911cf212851@nixpkgs.nixlore.dev>
+In-Reply-To: <290226@nixpkgs.nixlore.dev>
+References: <290226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290226/commits/9911cf21285153ed5f3d5735c5f03847527d9c86
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://releases.1password.com/linux/beta/#1password-for-linux-8.10.26-38
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/1password-gui/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290226
-base-commit: fb0ed7258e9b50c4483481751233c07927ace913
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index 7fccd80e71c7..fad043aa6c82 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -9,7 +9,7 @@
+ let
+ 
+   pname = "1password";
+-  version = if channel == "stable" then "8.10.24" else "8.10.26-1.BETA";
++  version = if channel == "stable" then "8.10.24" else "8.10.26-38.BETA";
+ 
+   sources = {
+     stable = {
+@@ -33,19 +33,19 @@ let
+     beta = {
+       x86_64-linux = {
+         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
+-        hash = "sha256-dAasy1D5HXQ8Eu5cx0u9exobNMf2TIV4iCTcys/uCtQ=";
++        hash = "sha256-7+rwEX/BP5KD77djrJXCl41zviwHfiEi+WZfQeOQksc=";
+       };
+       aarch64-linux = {
+         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
+-        hash = "sha256-sIPNv4HiU/6CLaER6deMG88zOOFwu6cm5XoB2Cr4qLQ=";
++        hash = "sha256-ELnO6cRgyZQHWTdB0143Z37Tdkc2iZUauFWTf3eL8AE=";
+       };
+       x86_64-darwin = {
+         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
+-        hash = "sha256-Va4WgbPKrI7u+GYzVmA8Gp6NRY4EdJuoz00Pc5HsMIg=";
++        hash = "sha256-fTpz1POmnqWcMtKCfkwyEFoyrZcpV5y7UP4DamsKbzU=";
+       };
+       aarch64-darwin = {
+         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
+-        hash = "sha256-Dj96QoEcmJxV7qBkb68ovonr+XYqQdScb9GMeL8OCJo=";
++        hash = "sha256-vAWPcOrjrcY8rC0N9PuNe+vivOkWvB6etW2QQWJJz1k=";
+       };
+     };
+   };

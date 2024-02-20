@@ -1,19 +1,19 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
-Date: Tue, 20 Feb 2024 10:07:19 +0000
-Message-ID: <289934.r1890026984@nixpkgs.nixlore.dev>
-In-Reply-To: <289934@nixpkgs.nixlore.dev>
-References: <289934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 1.4.0 -> 2.0.4
+Date: Tue, 20 Feb 2024 10:15:11 +0000
+Message-ID: <290026.c1953887188@nixpkgs.nixlore.dev>
+In-Reply-To: <290026@nixpkgs.nixlore.dev>
+References: <290026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#pullrequestreview-1890026984
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290026#issuecomment-1953887188
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 290026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM! One possible improvement would be to use a [RFC42-style](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) settings attribute to allow users to adapt additional config options, such as the notification URLS in https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml
+  1 package built:
 
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+- git-cliff

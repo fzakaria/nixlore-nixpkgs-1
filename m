@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.autoflake: 2.2.1 -> 2.3.0
-Date: Tue, 20 Feb 2024 09:01:01 +0000
-Message-ID: <290149.patch.909dc5abf1c2@nixpkgs.nixlore.dev>
-In-Reply-To: <290149@nixpkgs.nixlore.dev>
-References: <290149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-02-16
+Date: Tue, 20 Feb 2024 09:01:48 +0000
+Message-ID: <290150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290149/commits/909dc5abf1c2f9c26a73059d47af63c219fb6671
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290150
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/autoflake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #289516.
 
-diff --git a/pkgs/development/python-modules/autoflake/default.nix b/pkgs/development/python-modules/autoflake/default.nix
-index 0897abe77b84..64d429629276 100644
---- a/pkgs/development/python-modules/autoflake/default.nix
-+++ b/pkgs/development/python-modules/autoflake/default.nix
-@@ -9,12 +9,12 @@
- }:
- buildPythonPackage rec {
-   pname = "autoflake";
--  version = "2.2.1";
-+  version = "2.3.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Yre2RJppLDybDJFpGbvCFkjacoHoUGvPjT+CgOQx68E=";
-+    hash = "sha256-jCAR+jRwG519zwW5hzvEhZ1Pzk5i3+qQ3/79FXb18B0=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290150
+base-commit: a56230f51fe59a583b0ed7e688e7a1dc1802f4a3

@@ -1,26 +1,17 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Mon, 19 Feb 2024 19:00:12 +0000
-Message-ID: <277531.rc1494936503@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.rc1477346157@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.rc1477346157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: don't export `multiPaths` attribute
+Date: Tue, 20 Feb 2024 19:56:59 +0000
+Message-ID: <277494.c1954956909@nixpkgs.nixlore.dev>
+In-Reply-To: <277494@nixpkgs.nixlore.dev>
+References: <277494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1494936503
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277494#issuecomment-1954956909
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
-> @@ -0,0 +1,79 @@
-> +{ config
-> +, pkgs
-> +, lib
-> +, ...
-> +}:
-> +let
-> +  cfg = config.xdg.portal.termfilechooser;
-> +  package = pkgs.xdg-desktop-portal-termfilechooser;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Add in the last commit
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3480

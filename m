@@ -1,127 +1,55 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: Split tests into separate attributes
-Date: Tue, 20 Feb 2024 23:01:21 +0000
-Message-ID: <290298.patch.de01ad8151b3@nixpkgs.nixlore.dev>
-In-Reply-To: <290298@nixpkgs.nixlore.dev>
-References: <290298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] particl-core: 23.0.3.0 -> 23.2.7.0
+Date: Tue, 20 Feb 2024 23:06:27 +0000
+Message-ID: <290299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290298/commits/de01ad8151b341b1715337f41da3b6dc05ac8238
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290299
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it easier to run single tests for debugging purposes.
+Without the change the build against `gcc-13` fails on `master` as https://hydra.nixos.org/build/249150842:
 
-Co-authored-by: Robert Schütz <github@dotlambda.de>
+    In file included from ./util/strencodings.h:14,
+                     from util/strencodings.cpp:6:
+    ./util/string.h:100:50: error: 'uint8_t' was not declared in this scope
+      100 |                                 const std::array<uint8_t, PREFIX_LEN>& prefix)
+          |                                                  ^~~~~~~
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/gdal/default.nix |  4 +-
- pkgs/development/libraries/gdal/tests.nix   | 58 ++++++++++++---------
- 2 files changed, 34 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 64801dd5b714..5d0fc7a65706 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -270,9 +270,7 @@ stdenv.mkDerivation (finalAttrs: {
-     popd # autotest
-   '';
- 
--  passthru.tests = {
--    gdal = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
--  };
-+  passthru.tests = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
- 
-   __darwinAllowLocalNetworking = true;
- 
-diff --git a/pkgs/development/libraries/gdal/tests.nix b/pkgs/development/libraries/gdal/tests.nix
-index 87fbff2d5fa5..e6d767301403 100644
---- a/pkgs/development/libraries/gdal/tests.nix
-+++ b/pkgs/development/libraries/gdal/tests.nix
-@@ -1,34 +1,40 @@
--{ runCommand, gdal, jdk }:
-+{ runCommand, gdal, jdk, lib, testers }:
- 
- let
-   inherit (gdal) pname version;
- 
- in
--runCommand "${pname}-tests" { meta.timeout = 60; }
--  ''
--    # test version
--    ${gdal}/bin/ogrinfo --version \
--      | grep 'GDAL ${version}'
--
--    ${gdal}/bin/gdalinfo --version \
--      | grep 'GDAL ${version}'
--
--
--    # test formats
--    ${gdal}/bin/ogrinfo --formats \
-+{
-+  ogrinfo-version = testers.testVersion {
-+    package = gdal;
-+    command = "ogrinfo --version";
-+  };
-+
-+  gdalinfo-version = testers.testVersion {
-+    package = gdal;
-+    command = "gdalinfo --version";
-+  };
-+
-+  ogrinfo-format-geopackage = runCommand "${pname}-ogrinfo-format-geopackage" { } ''
-+    ${lib.getExe' gdal "ogrinfo"} --formats \
-       | grep 'GPKG.*GeoPackage'
-+    touch $out
-+  '';
- 
--    ${gdal}/bin/gdalinfo --formats \
-+  gdalinfo-format-geotiff = runCommand "${pname}-gdalinfo-format-geotiff" { } ''
-+    ${lib.getExe' gdal "gdalinfo"} --formats \
-       | grep 'GTiff.*GeoTIFF'
-+    touch $out
-+  '';
- 
--
--    # test vector file
-+  vector-file = runCommand "${pname}-vector-file" { } ''
-     echo -e "Latitude,Longitude,Name\n48.1,0.25,'Test point'" > test.csv
--    ${gdal}/bin/ogrinfo ./test.csv
--
-+    ${lib.getExe' gdal "ogrinfo"} ./test.csv
-+    touch $out
-+  '';
- 
--    # test raster file
--    ${gdal}/bin/gdal_create \
-+  raster-file = runCommand "${pname}-raster-file" { } ''
-+    ${lib.getExe' gdal "gdal_create"} \
-       -a_srs "EPSG:4326" \
-       -of GTiff \
-       -ot UInt16 \
-@@ -38,9 +44,11 @@ runCommand "${pname}-tests" { meta.timeout = 60; }
-       -co COMPRESS=LZW \
-       test.tif
- 
--    ${gdal}/bin/gdalinfo ./test.tif
-+    ${lib.getExe' gdal "gdalinfo"} ./test.tif
-+    touch $out
-+  '';
- 
--    # test java bindings
-+  java-bindings = runCommand "${pname}-java-bindings" { } ''
-     cat <<EOF > main.java
-     import org.gdal.gdal.gdal;
-     class Main {
-@@ -49,7 +57,7 @@ runCommand "${pname}-tests" { meta.timeout = 60; }
-       }
-     }
-     EOF
--    ${jdk}/bin/java -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
--
-+    ${lib.getExe jdk} -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
-     touch $out
--  ''
-+  '';
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290299
+base-commit: 5eeded8e3518579daa13887297efa79f5be74b41

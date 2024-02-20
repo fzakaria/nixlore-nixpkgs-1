@@ -1,46 +1,53 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.pak: fix build failure
-Date: Tue, 20 Feb 2024 22:25:42 +0000
-Message-ID: <290290.patch.2b7bbda415f7@nixpkgs.nixlore.dev>
-In-Reply-To: <290290@nixpkgs.nixlore.dev>
-References: <290290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.logs: allow overriding logs
+Date: Tue, 20 Feb 2024 22:29:03 +0000
+Message-ID: <290291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290290/commits/2b7bbda415f72fe4268cff0e1a3452eb9ca50120
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290291
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index c2e35530b305..eb843beebee4 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -372,6 +372,7 @@ let
-     nloptr = with pkgs; [ nlopt pkg-config ];
-     n1qn1 = [ pkgs.gfortran ];
-     odbc = [ pkgs.unixODBC ];
-+    pak = [ pkgs.curl.dev ];
-     pander = with pkgs; [ pandoc which ];
-     pbdMPI = [ pkgs.mpi ];
-     pbdPROF = [ pkgs.mpi ];
-@@ -1422,6 +1423,15 @@ let
-         patchShebangs configure
-       '';
-     });
-+
-+    pak = old.pak.overrideAttrs (attrs: {
-+      preConfigure = ''
-+        patchShebangs configure
-+        patchShebangs src/library/curl/configure
-+        patchShebangs src/library/pkgdepends/configure
-+        patchShebangs src/library/ps/configure
-+      '';
-+    });
-   };
- in
-   self
+it's currently not possible to override `logs` from outside the `mdx` derivation. This leads to the conflicting OCaml packages detected error when using _any_ other library that also uses logs:
+```
+       > Conflicting ocaml packages detected
+       > findlib: [WARNING] Package logs has multiple definitions in /nix/store/yqjs4q77pnv1i4dmmp23bp2i3aqxxmag-ocaml4.14.1-logs-0.7.0/lib/ocaml/4.14.1/site-lib/logs/META, /nix/store/c6md31db2iw69l988kjs00yw2vfbkrwx-ocaml4.14.1-logs-0.7.0/lib/ocaml/4.14.1/site-lib/logs/META
+       > Set dontDetectOcamlConflicts to true to disable this check.
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290291
+base-commit: 77ff543e9975759eb5299571f3258327da954819

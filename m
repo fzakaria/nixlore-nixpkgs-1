@@ -1,19 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [23.11] mlflow: 2.7.0 -> 2.12.1
-Date: Tue, 20 Feb 2024 19:02:23 +0000
-Message-ID: <289835.c1954877500@nixpkgs.nixlore.dev>
-In-Reply-To: <289835@nixpkgs.nixlore.dev>
-References: <289835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
+Date: Tue, 20 Feb 2024 19:12:38 +0000
+Message-ID: <289865.rc1496361353@nixpkgs.nixlore.dev>
+In-Reply-To: <289865.rc1496333465@nixpkgs.nixlore.dev>
+References: <289865@nixpkgs.nixlore.dev> <289865.rc1496333465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289835#issuecomment-1954877500
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#discussion_r1496361353
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah OK I did not see https://huntr.com/repos/mlflow/mlflow and they do not mention all the security issues in their release notes...
+> diff --git a/pkgs/by-name/py/pynitrokey/package.nix b/pkgs/by-name/py/pynitrokey/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +, fetchPypi
+> +, rustPlatform
+> +}:
+> +
+> +let
+> +  python = python3.override {
+> +    packageOverrides = self: super: {
+> +      cryptography = super.cryptography.overridePythonAttrs (old: rec {
 
-I might take a look to see if we can only backport the sec fixes but it will likely have to wait this week end.
-
-If the bump to 2.10.2 is considered safe enough to be backported the PR should be rewritten to cherry-pack the patches from `master`, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+Overrides within `python3Packages` are not permitted.

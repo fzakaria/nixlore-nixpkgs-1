@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Tue, 20 Feb 2024 15:50:52 +0000
-Message-ID: <289865.c1954511637@nixpkgs.nixlore.dev>
-In-Reply-To: <289865@nixpkgs.nixlore.dev>
-References: <289865@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build flutter app with flutter 3.19 new Gradle structure
+Date: Tue, 20 Feb 2024 15:51:58 +0000
+Message-ID: <289936.c1954513934@nixpkgs.nixlore.dev>
+In-Reply-To: <289936@nixpkgs.nixlore.dev>
+References: <289936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1954511637
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289936#issuecomment-1954513934
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That might be a flaky test. Please re-run.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/problem-building-flutter-app-for-android/35593/3

@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clboss: 0.12 -> 0.13
-Date: Tue, 20 Feb 2024 01:18:14 +0000
-Message-ID: <289784.merged.1708391894@nixpkgs.nixlore.dev>
-In-Reply-To: <289784@nixpkgs.nixlore.dev>
-References: <289784@nixpkgs.nixlore.dev>
+Subject: Re: Investigate failing PR check (check-by-name)
+Date: Tue, 20 Feb 2024 03:03:15 +0000
+Message-ID: <289649.c1953410364@nixpkgs.nixlore.dev>
+In-Reply-To: <289649@nixpkgs.nixlore.dev>
+References: <289649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289784
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289649#issuecomment-1953410364
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d8b9afbac76880d9ad1970eff24d354bd127fe6.
+@infinisil @7c6f434c Should we reopen this issue to have more discussion ?

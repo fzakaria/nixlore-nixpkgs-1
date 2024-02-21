@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [staging] libmicrohttpd: 0.9.74 -> 0.9.77, several unpinnings
-Date: Wed, 21 Feb 2024 09:20:02 +0000
-Message-ID: <278920.c1956213702@nixpkgs.nixlore.dev>
-In-Reply-To: <278920@nixpkgs.nixlore.dev>
-References: <278920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.119.3 -> 3.122.5, use appimage
+Date: Wed, 21 Feb 2024 18:24:50 +0000
+Message-ID: <278953.c1957628144@nixpkgs.nixlore.dev>
+In-Reply-To: <278953@nixpkgs.nixlore.dev>
+References: <278953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278920#issuecomment-1956213702
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278953#issuecomment-1957628144
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps it would be nice to have a look at pruning the set of versions?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3485

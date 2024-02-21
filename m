@@ -1,49 +1,66 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "Alesya Huzik" <public@aguzik.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-monitor-config: init at unstable-2023-09-26
-Date: Wed, 21 Feb 2024 14:44:37 +0000
-Message-ID: <290444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-monitor-config: init at unstable-2023-09-26
+Date: Wed, 21 Feb 2024 14:44:38 +0000
+Message-ID: <290444.patch.054bec14dbee@nixpkgs.nixlore.dev>
+In-Reply-To: <290444@nixpkgs.nixlore.dev>
+References: <290444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290444/commits/054bec14dbeec5e41f7903caba835f3e9bdf296e
 X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging https://github.com/jadahl/gnome-monitor-config . It allows to configure monitors in GNOME from the command line and scripts. I use it in https://github.com/alesya-h/zenbook-duo-2024-ux8406ma-linux/ , see https://discourse.nixos.org/t/asus-zenbook-duo-2024-ux8406ma-nixos/39792 .
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gn/gnome-monitor-config/package.nix       | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-monitor-config/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290444
-base-commit: 449a98844247ddbf5b6fc8f516e3bed5b87ef3f6
+diff --git a/pkgs/by-name/gn/gnome-monitor-config/package.nix b/pkgs/by-name/gn/gnome-monitor-config/package.nix
+new file mode 100644
+index 000000000000..2e537e857859
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-monitor-config/package.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, cairo
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-monitor-config";
++  version = "unstable-2023-09-26";
++
++  src = fetchFromGitHub {
++    owner = "jadahl";
++    repo = "gnome-monitor-config";
++    rev = "04b854e6411cd9ca75582c108aea63ae3c202f0e";
++    hash = "sha256-uVWhQ5SCyadDkeOd+pY2cYZAQ0ZvWMlgndcr1ZIEf50=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [ cairo ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp src/gnome-monitor-config $out/bin/
++  '';
++
++  meta = with lib; {
++    description = "CLI tool to configure monitors in gnome";
++    homepage = "https://github.com/jadahl/gnome-monitor-config";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ ahuzik ];
++    platforms = platforms.linux;
++  };
++}

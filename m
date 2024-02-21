@@ -1,15 +1,19 @@
-From: "ntamas" <ntamas@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] igraph: 0.10.9 -> 0.10.10
-Date: Wed, 21 Feb 2024 12:30:27 +0000
-Message-ID: <288639.c1956548135@nixpkgs.nixlore.dev>
-In-Reply-To: <288639@nixpkgs.nixlore.dev>
-References: <288639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZLUDA: init at 3
+Date: Wed, 21 Feb 2024 14:05:01 +0000
+Message-ID: <288644.rc1497621973@nixpkgs.nixlore.dev>
+In-Reply-To: <288644@nixpkgs.nixlore.dev>
+References: <288644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288639#issuecomment-1956548135
-X-GitHub-Login: ntamas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1497621973
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to retry the build? This particular test is flaky on certain architectures due to a numerical instability in ARPACK. Retrying the build might help. If it still fails after a retry, let me know and I'll look into this (or just disable the test).
+> diff --git a/pkgs/by-name/zl/zluta/package.nix b/pkgs/by-name/zl/zluta/package.nix
+
+> So problem currently is that while while compiling with the same buildinputs works when just running the cargo xtask --release builds fine, nix-build -A zluta with this configuration results in the following:
+
+Hi! Are you still blocked by this? Did you check if fixing the native/buildInputs confusion magically helps the issue

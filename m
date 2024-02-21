@@ -1,17 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "landam" <landam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.32.3 -> 0.33.0
-Date: Wed, 21 Feb 2024 14:22:14 +0000
-Message-ID: <290025.r1893342882@nixpkgs.nixlore.dev>
-In-Reply-To: <290025@nixpkgs.nixlore.dev>
-References: <290025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: drop obsolete configure option
+Date: Wed, 21 Feb 2024 16:51:44 +0000
+Message-ID: <289948.c1957281124@nixpkgs.nixlore.dev>
+In-Reply-To: <289948@nixpkgs.nixlore.dev>
+References: <289948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290025#pullrequestreview-1893342882
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289948#issuecomment-1957281124
+X-GitHub-Login: landam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+As one of GRASS devs I can approve this PR. The `--with-wxwidgets` configure option was removed in GRASS GIS version 8.3.0, see https://github.com/OSGeo/grass/pull/2593

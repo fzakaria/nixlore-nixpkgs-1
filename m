@@ -1,15 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Wed, 21 Feb 2024 16:16:35 +0000
-Message-ID: <287852.c1957160139@nixpkgs.nixlore.dev>
-In-Reply-To: <287852@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lightning: 2.2.2 -> 2.2.3
+Date: Wed, 21 Feb 2024 21:04:32 +0000
+Message-ID: <287768.c1957927956@nixpkgs.nixlore.dev>
+In-Reply-To: <287768@nixpkgs.nixlore.dev>
+References: <287768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#issuecomment-1957160139
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287768#issuecomment-1957927956
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also added a forgotten feature `buildFactorApplication` and added proper documentation in the Nixpkgs manual.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3486

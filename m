@@ -1,36 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbd: init at 1.37
-Date: Wed, 21 Feb 2024 01:36:09 +0000
-Message-ID: <290280.rc1496757203@nixpkgs.nixlore.dev>
-In-Reply-To: <290280.patch.8cdaf9cd1492@nixpkgs.nixlore.dev>
-References: <290280@nixpkgs.nixlore.dev> <290280.patch.8cdaf9cd1492@nixpkgs.nixlore.dev>
+Subject: Package request: `hyprlock`
+Date: Wed, 21 Feb 2024 01:39:34 +0000
+Message-ID: <290334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290280#discussion_r1496757203
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290334
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sb/sbd/package.nix b/pkgs/by-name/sb/sbd/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "sbd";
-> +  version = "1.36";
-> +
-> +  src = fetchurl {
-> +    url = "https://dl.packetstormsecurity.net/UNIX/netcat/sbd-${finalAttrs.version}.tar.gz";
+**Project description**
 
-```suggestion
-    url = "https://web.archive.org/web/20220626230420/http://www.tigerteam.se/dl/sbd/sbd-${finalAttrs.version}.tar.gz"
-```
-the packetsotrmsecurity url failed for me.
-```console
- curl  -O https://dl.packetstormsecurity.net/UNIX/netcat/sbd-1.36.tar.gz
-curl: (7) Failed to connect to dl.packetstormsecurity.net port 443 after 18 ms: Connection refused
-```
+Hyprland lock screen utility
 
-oh it is on the pihole block list...
+**Metadata**
+
+* homepage URL: https://wiki.hyprland.org/Hypr-Ecosystem/hyprlock/
+* source URL: https://github.com/hyprwm/hyprlock/tree/main
+* license: BSD3
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290334

@@ -1,65 +1,62 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] pango: add tests for pkg-config modules
-Date: Wed, 21 Feb 2024 15:19:59 +0000
-Message-ID: <290448.patch.61b9b25d4204@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] fribidi: add pkgConfigModules metadata and corresponding test
+Date: Wed, 21 Feb 2024 15:20:00 +0000
+Message-ID: <290448.patch.ae8b023ac916@nixpkgs.nixlore.dev>
 In-Reply-To: <290448@nixpkgs.nixlore.dev>
 References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/61b9b25d42040f73fd0fcf23bb038f004b79ab9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/ae8b023ac91648a2bec0d2bd71d284832a399df4
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pango/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/fribidi/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index 0fae50cdbfed..fc722257a9c1 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -19,16 +19,17 @@
- , x11Support? !stdenv.isDarwin, libXft
- , withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
- , buildPackages, gobject-introspection
+diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+index 613725a2672e..5672ff5375bb 100644
+--- a/pkgs/development/libraries/fribidi/default.nix
++++ b/pkgs/development/libraries/fribidi/default.nix
+@@ -6,9 +6,10 @@
+ , pkg-config
+ , fixDarwinDylibNames
+ , python3
 +, testers
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "pango";
-   version = "1.51.0";
+   pname = "fribidi";
+   version = "1.0.13";
  
-   outputs = [ "bin" "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
  
+   # NOTE: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of some rare ancient `c2man` fossil application.
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = with finalAttrs; "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "dO/BCa5vkDu+avd+qirGCUuO4kWi4j8TKnqPCGLRqfU=";
+-    url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
++    url = with finalAttrs; "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
+     sha256 = "sha256-f6FsgMgb1iL3sZjTE1baE5zDGKY/x3YSF69BMJA/VKI=";
    };
  
-@@ -93,10 +94,15 @@ stdenv.mkDerivation rec {
+@@ -32,10 +33,17 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   nativeCheckInputs = [ python3 ];
  
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = finalAttrs.pname;
-       # 1.90 is alpha for API 2.
-       freeze = "1.90.0";
-     };
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
 +    };
-   };
- 
++  };
++
    meta = with lib; {
-@@ -125,4 +131,4 @@ stdenv.mkDerivation rec {
-       "pangoxft"
-     ];
+     homepage = "https://github.com/fribidi/fribidi";
+     description = "GNU implementation of the Unicode Bidirectional Algorithm (bidi)";
+     license = licenses.lgpl21;
+     platforms = platforms.unix;
++    pkgConfigModules = [ "fribidi" ];
    };
 -}
 +})

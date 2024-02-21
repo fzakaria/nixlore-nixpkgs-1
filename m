@@ -1,40 +1,17 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/consul: enable unfree
-Date: Wed, 21 Feb 2024 13:42:46 +0000
-Message-ID: <290433.patch.96e208a60558@nixpkgs.nixlore.dev>
-In-Reply-To: <290433@nixpkgs.nixlore.dev>
-References: <290433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: add deps for wayland support
+Date: Wed, 21 Feb 2024 13:50:45 +0000
+Message-ID: <290320.c1956697333@nixpkgs.nixlore.dev>
+In-Reply-To: <290320@nixpkgs.nixlore.dev>
+References: <290320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290433/commits/96e208a60558f7a6acb7b51cff2ac6339ab28a23
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290320#issuecomment-1956697333
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/consul.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> I thought this was already supported, but apparently not 🤷
 
-diff --git a/nixos/tests/consul.nix b/nixos/tests/consul.nix
-index 6233234ff083..c819312068dc 100644
---- a/nixos/tests/consul.nix
-+++ b/nixos/tests/consul.nix
-@@ -42,6 +42,8 @@ let
-         ];
-         networking.firewall = firewallSettings;
- 
-+        nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "consul" ];
-+
-         services.consul = {
-           enable = true;
-           inherit webUi;
-@@ -65,6 +67,8 @@ let
-         ];
-         networking.firewall = firewallSettings;
- 
-+        nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "consul" ];
-+
-         services.consul =
-           assert builtins.elem thisConsensusServerHost allConsensusServerHosts;
-           {
+I thought the same thing, too. I figured it out the hard way. My GPU crashes when Xwayland windows use a lot of its resources, and the only fix I have found is to run games without Xwayland. ([Proton-TKG 9+](https://github.com/Frogging-Family/wine-tkg-git?tab=readme-ov-file#proton-nightly-builds) with these [tweaks](https://github.com/Frogging-Family/wine-tkg-git/issues/1104) is an example).

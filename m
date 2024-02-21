@@ -1,54 +1,61 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] delfin: 0.3.0 -> 0.4.0
-Date: Wed, 21 Feb 2024 13:24:54 +0000
-Message-ID: <290432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] delfin: 0.3.0 -> 0.4.0
+Date: Wed, 21 Feb 2024 13:24:55 +0000
+Message-ID: <290432.patch.fe399695cd1a@nixpkgs.nixlore.dev>
+In-Reply-To: <290432@nixpkgs.nixlore.dev>
+References: <290432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290432/commits/fe399695cd1a53b1d5d87ddf98474c4cc73fe176
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [release notes](https://codeberg.org/avery42/delfin/releases/tag/v0.4.0). of note:
-  - UI improvements
-  - translation updates
-  - added keyboard shortcuts
-  - client now reports play/pause status to the server
-- upstream is actually at 0.4.1, but it requires rust 1.76 whereas nixpkgs is still at rust 1.75. 0.4.0 is the latest compatible with nixpkgs without patching.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+release notes: <https://codeberg.org/avery42/delfin/releases/tag/v0.4.0>
+of note:
+- UI improvements
+- translation updates
+- added keyboard shortcuts
+- client now reports play/pause status to the server
 ---
+ pkgs/by-name/de/delfin/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290432
-base-commit: b0e2f850516c4f570037da67a0b77c25a2218acf
+diff --git a/pkgs/by-name/de/delfin/package.nix b/pkgs/by-name/de/delfin/package.nix
+index b494f6890d8c..cdb73e2d8c79 100644
+--- a/pkgs/by-name/de/delfin/package.nix
++++ b/pkgs/by-name/de/delfin/package.nix
+@@ -21,29 +21,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "delfin";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "avery42";
+     repo = "delfin";
+     rev = "v${version}";
+-    hash = "sha256-1Q3Aywf80CCXxorWSymwxJwMU1I4k7juDoWG5J18AXY=";
++    hash = "sha256-QwxdNPLL7PBokq5WaPylD4bBmXmJWyEQsWKN7DM2utk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-/RZD4b7hrbC1Z5MtHDdib5TFEmxAh9odjNPo4m+FqK4=";
++    hash = "sha256-ElB9TbfmYn/A1Y3+oQ752zHqkC+f2RJPxfGXH0m5C/E=";
+   };
+ 
+-  # upstream pinned the linker to clang/mold through 0.3.0, unnecessarily.
+-  # remove this patch for version > 0.3.0.
+-  # see: <https://codeberg.org/avery42/delfin/commit/e6deee77e9a6a6ba2425d1cc88dcbdeb471d1fdc>
+-  postPatch = ''
+-    rm .cargo/config.toml
+-  '';
+-
+   nativeBuildInputs = [
+     appstream
+     desktop-file-utils

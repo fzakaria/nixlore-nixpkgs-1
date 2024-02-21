@@ -1,72 +1,62 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] expat: Add meta.pkgConfigModules
-Date: Wed, 21 Feb 2024 15:20:07 +0000
-Message-ID: <290448.patch.c5a228e1b16d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] fontconfig: Add meta.pkgConfigModules
+Date: Wed, 21 Feb 2024 15:20:08 +0000
+Message-ID: <290448.patch.6b3baaf8d64e@nixpkgs.nixlore.dev>
 In-Reply-To: <290448@nixpkgs.nixlore.dev>
 References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/c5a228e1b16d3f47594dc1f6ca0fb585f09b328d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/6b3baaf8d64e804155d82a62a83f509debbc1939
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/expat/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/fontconfig/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
-index 248e3774f4cd..aab8e0e3b721 100644
---- a/pkgs/development/libraries/expat/default.nix
-+++ b/pkgs/development/libraries/expat/default.nix
-@@ -7,6 +7,7 @@
- , haskellPackages
- , luaPackages
- , ocamlPackages
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 9ff72c202193..669c2dec851c 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -10,16 +10,17 @@
+ , dejavu_fonts
+ , autoreconfHook
+ , CoreFoundation
 +, testers
  }:
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -14,12 +15,12 @@
- # cgit) that are needed here should be included directly in Nixpkgs as
- # files.
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "expat";
-   version = "2.5.0";
+   pname = "fontconfig";
+   version = "2.15.0";
+ 
+   outputs = [ "bin" "dev" "lib" "out" ]; # $out contains all the config
  
    src = fetchurl {
--    url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
-+    url = with finalAttrs; "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
-     sha256 = "1gnwihpfz4x18rwd6cbrdggmfqjzwsdfh1gpmc0ph21c4gq2097g";
+-    url = "https://www.freedesktop.org/software/fontconfig/release/${pname}-${version}.tar.xz";
++    url = with finalAttrs; "https://www.freedesktop.org/software/fontconfig/release/${pname}-${version}.tar.xz";
+     hash = "sha256-Y6BljQ4G4PqIYQZFK1jvBPIfWCAuoCqUw53g0zNdfA4=";
    };
  
-@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
-   # CMake files incorrectly calculate library path from dev prefix
-   # https://github.com/libexpat/libexpat/issues/501
-   postFixup = ''
--    substituteInPlace $dev/lib/cmake/expat-${version}/expat-noconfig.cmake \
-+    substituteInPlace $dev/lib/cmake/expat-${finalAttrs.version}/expat-noconfig.cmake \
-       --replace "$"'{_IMPORT_PREFIX}' $out
+@@ -77,11 +78,18 @@ stdenv.mkDerivation rec {
+     rm -r $bin/share/man/man3
    '';
  
-@@ -54,6 +55,9 @@ stdenv.mkDerivation rec {
-     inherit (perlPackages) XMLSAXExpat XMLParser;
-     inherit (luaPackages) luaexpat;
-     inherit (ocamlPackages) ocaml_expat;
++  passthru.tests = {
 +    pkg-config = testers.hasPkgConfigModules {
 +      package = finalAttrs.finalPackage;
 +    };
-   };
- 
++  };
++
    meta = with lib; {
-@@ -61,5 +65,6 @@ stdenv.mkDerivation rec {
-     description = "A stream-oriented XML parser library written in C";
+     description = "A library for font customization and configuration";
+     homepage = "http://fontconfig.org/";
+     license = licenses.bsd2; # custom but very bsd-like
      platforms = platforms.all;
-     license = licenses.mit; # expat version
-+    pkgConfigModules = [ "expat" ];
+     maintainers = with maintainers; teams.freedesktop.members ++ [ ];
++    pkgConfigModules = [ "fontconfig" ];
    };
 -}
 +})

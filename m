@@ -1,17 +1,15 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware-image: ERROR: cptofs failed. diskSize might be too small for closure
-Date: Thu, 15 Feb 2024 20:48:55 +0000
-Message-ID: <263676.c1947317730@nixpkgs.nixlore.dev>
-In-Reply-To: <263676@nixpkgs.nixlore.dev>
-References: <263676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dazl: init at 7.11.0
+Date: Wed, 21 Feb 2024 15:27:57 +0000
+Message-ID: <263614.merged.1708529277@nixpkgs.nixlore.dev>
+In-Reply-To: <263614@nixpkgs.nixlore.dev>
+References: <263614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263676#issuecomment-1947317730
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263614
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you have /tmp on a tmpfs? if yes that is probably running full? or maybe the VM is running out of memory
-
-No, it's not. But in the linked issue some think it may be resolved by https://github.com/nix-community/nixos-generators/pull/292
+Merged into master as 5e8bb6c92e4025961678040b90e6436bca097b7a.

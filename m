@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: fix longstanding bug in lua envHook causing relative module imports to stop working
-Date: Wed, 21 Feb 2024 22:43:25 +0000
-Message-ID: <289135.c1958196266@nixpkgs.nixlore.dev>
-In-Reply-To: <289135@nixpkgs.nixlore.dev>
-References: <289135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nhentai: remove link to adult content
+Date: Wed, 21 Feb 2024 22:59:17 +0000
+Message-ID: <289418.c1958242810@nixpkgs.nixlore.dev>
+In-Reply-To: <289418@nixpkgs.nixlore.dev>
+References: <289418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135#issuecomment-1958196266
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289418#issuecomment-1958242810
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ty
+*sigh* git why..

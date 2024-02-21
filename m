@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunt: 2.0.0 -> 2.1.0
-Date: Wed, 21 Feb 2024 10:01:26 +0000
-Message-ID: <290303.merged.1708509686@nixpkgs.nixlore.dev>
-In-Reply-To: <290303@nixpkgs.nixlore.dev>
-References: <290303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wasmtime: 17.0.1 -> 18.0.1
+Date: Wed, 21 Feb 2024 10:01:41 +0000
+Message-ID: <290395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290303
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290395
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca0467fc514ff884b704de35144470b1433d328.
+Bot-based backport to `release-23.11`, triggered by a label in #290314.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290395
+base-commit: dceb0c46f869f13ce987cdb726dfccc1a9bce2c1

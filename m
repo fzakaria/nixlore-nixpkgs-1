@@ -1,24 +1,24 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
-Date: Wed, 21 Feb 2024 10:48:01 +0000
-Message-ID: <286125.rc1497305249@nixpkgs.nixlore.dev>
-In-Reply-To: <286125.rc1497295965@nixpkgs.nixlore.dev>
-References: <286125@nixpkgs.nixlore.dev> <286125.rc1497295965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] nextcloudPackages: update, nextcloud-notify_push: 0.6.7 -> 0.6.9
+Date: Wed, 21 Feb 2024 11:29:10 +0000
+Message-ID: <286339.c1956449520@nixpkgs.nixlore.dev>
+In-Reply-To: <286339@nixpkgs.nixlore.dev>
+References: <286339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1497305249
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286339#issuecomment-1956449520
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-> @@ -0,0 +1,54 @@
-> +{ lib, buildPythonPackage, pythonOlder, fetchFromGitHub, cmake, eigen, ninja
-> +, scikit-build, pytestCheckHook, numpy, scipy, torch, jax, jaxlib, tensorflow
-> +, setuptools }:
-> +buildPythonPackage rec {
-> +  pname = "nanobind";
-> +  version = "1.8.0";
-
-thanks for the headsup
+Works on my setup
+```
+sudo -u nextcloud nextcloud-occ notify_push:self-test
+✓ redis is configured
+✓ push server is receiving redis messages
+✓ push server can load mount info from database
+✓ push server can connect to the Nextcloud server
+✓ push server is a trusted proxy
+✓ push server is running the same version as the app
+```

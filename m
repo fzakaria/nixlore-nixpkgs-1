@@ -1,19 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: unstable-2024-01-29 -> 0.20.1-unstable-2024-02-18, cleanup
-Date: Wed, 21 Feb 2024 08:20:55 +0000
-Message-ID: <289943.r1892362373@nixpkgs.nixlore.dev>
-In-Reply-To: <289943@nixpkgs.nixlore.dev>
-References: <289943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
+Date: Wed, 21 Feb 2024 09:05:47 +0000
+Message-ID: <289934.rc1497138087@nixpkgs.nixlore.dev>
+In-Reply-To: <289934.patch.96d9e2a14c5f@nixpkgs.nixlore.dev>
+References: <289934@nixpkgs.nixlore.dev> <289934.patch.96d9e2a14c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289943#pullrequestreview-1892362373
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#discussion_r1497138087
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "AnalogJ";
+> +    repo = "scrutiny";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-UYKi+WTsasUaE6irzMAHr66k7wXyec8FXc8AWjEk0qs=";
+> +  };
+> +
+> +  subPackages = "collector/cmd/collector-metrics/collector-metrics.go";
 
-This seems to be in a good state now ! Thank you once again @999eagle
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+```suggestion
+  subPackages = "collector/cmd/collector-metrics";
+```
+I think this should reference just the package.

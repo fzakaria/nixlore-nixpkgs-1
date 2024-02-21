@@ -1,49 +1,52 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cue: 0.7.1 -> 0.8.0
-Date: Wed, 21 Feb 2024 14:38:12 +0000
-Message-ID: <290442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cue: 0.7.1 -> 0.8.0
+Date: Wed, 21 Feb 2024 14:38:13 +0000
+Message-ID: <290442.patch.465151cdb235@nixpkgs.nixlore.dev>
+In-Reply-To: <290442@nixpkgs.nixlore.dev>
+References: <290442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290442/commits/465151cdb2355c845de03e538ea8f6862aa93396
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/cue-lang/cue/releases/tag/v0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/cue/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290442
-base-commit: 8cac26901ac9211cc537d1f9a848db4553f7180f
+diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
+index ad89197fcf64..ee9af03bb888 100644
+--- a/pkgs/development/tools/cue/default.nix
++++ b/pkgs/development/tools/cue/default.nix
+@@ -8,18 +8,18 @@
+ 
+ buildGoModule rec {
+   pname = "cue";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cue-lang";
+     repo = "cue";
+     rev = "v${version}";
+-    hash = "sha256-x8DXAKrkqrZE6mxkIfjMhxZBnFbQnqWhmrvjrFjnQuc=";
++    hash = "sha256-7gn8/35rpbyzSP4ZM21ig6Wsq5Tp18x1Ex/IVb2iE7k=";
+   };
+ 
+-  vendorHash = "sha256-Eq51sydt2eu3pSCRjepvxpU01T0vr0axx9XEk34db28=";
++  vendorHash = "sha256-0OZtKIDdEnQLnSj109EpGvaZvMIy7gPAZ+weHzYKGSg=";
+ 
+-  subPackages = [ "cmd/cue" ];
++  subPackages = [ "cmd/*" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -48,5 +48,6 @@ buildGoModule rec {
+     homepage = "https://cuelang.org/";
+     license = lib.licenses.asl20;
+     maintainers = with maintainers; [ aaronjheng ];
++    mainProgram = "cue";
+   };
+ }

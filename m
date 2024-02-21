@@ -1,15 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.119.3 -> 3.122.5
-Date: Wed, 21 Feb 2024 18:22:30 +0000
-Message-ID: <288433.closed.1708539750@nixpkgs.nixlore.dev>
-In-Reply-To: <288433@nixpkgs.nixlore.dev>
-References: <288433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: Add test for object store
+Date: Wed, 21 Feb 2024 18:44:59 +0000
+Message-ID: <288323.rc1498116822@nixpkgs.nixlore.dev>
+In-Reply-To: <288323.rc1493369474@nixpkgs.nixlore.dev>
+References: <288323@nixpkgs.nixlore.dev> <288323.rc1493369474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288433
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288323#discussion_r1498116822
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/nextcloud/with-objectstore.nix b/nixos/tests/nextcloud/with-objectstore.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    nextcloud.succeed("curl -sSf http://nextcloud/login")
+> +    nextcloud.succeed(
+> +        "${withRcloneEnv} ${copySharedFile}"
+> +    )
+> +    client.wait_for_unit("multi-user.target")
+> +    client.succeed(
+> +        "${withRcloneEnv} ${diffSharedFile}"
+> +    )
+
+What about `awscli`? And perhaps it helps to use what's in the minio VM test?

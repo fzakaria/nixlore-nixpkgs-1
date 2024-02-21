@@ -1,42 +1,19 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitui: 0.24.3 -> 0.25.0
-Date: Wed, 21 Feb 2024 13:13:53 +0000
-Message-ID: <290428.patch.68264510efd0@nixpkgs.nixlore.dev>
-In-Reply-To: <290428@nixpkgs.nixlore.dev>
-References: <290428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kompose: 1.26.1 -> 1.32.0
+Date: Wed, 21 Feb 2024 13:13:54 +0000
+Message-ID: <290415.r1893166093@nixpkgs.nixlore.dev>
+In-Reply-To: <290415@nixpkgs.nixlore.dev>
+References: <290415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290428/commits/68264510efd0c9aa47d4669b417be1d622b20929
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290415#pullrequestreview-1893166093
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/gitui/default.nix b/pkgs/applications/version-management/gitui/default.nix
-index 257d7fd4aacc..a1e7f109c972 100644
---- a/pkgs/applications/version-management/gitui/default.nix
-+++ b/pkgs/applications/version-management/gitui/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitui";
--  version = "0.24.3";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-mT5toF4mKRP0dlwlfKHjmFFQJ/cWSb2vwg1uZbhZRhI=";
-+    hash = "sha256-1sr/7Um+qp3HZ5jUKlSnjqkDJGVtnztCsyFplWEs/Wg=";
-   };
- 
--  cargoHash = "sha256-8j0NtJB2ErrpljPHSMRD/4IGZuqA8wLuzPnuQqxaXRg=";
-+  cargoHash = "sha256-EATj4UQUEZxkGY7sKKxUuWi5cA+IOjHnICUi3Fk3v9M=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+LGTM
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

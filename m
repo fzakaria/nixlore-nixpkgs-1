@@ -1,67 +1,68 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] libepoxy: added test for pkg-config modules
-Date: Wed, 21 Feb 2024 15:20:01 +0000
-Message-ID: <290448.patch.51c7525a649c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] libxkbcommon: add tests for pkg-config modules
+Date: Wed, 21 Feb 2024 15:20:02 +0000
+Message-ID: <290448.patch.81bf7630b9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <290448@nixpkgs.nixlore.dev>
 References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/51c7525a649cb24dd12d6e686a32150ab5cf4631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/81bf7630b9eeb89851a801c9b1842e31af32428c
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libepoxy/default.nix | 15 +++++++++++----
+ .../libraries/libxkbcommon/default.nix            | 15 +++++++++++----
  1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
-index cd98e2229fe2..9fab4c72947e 100644
---- a/pkgs/development/libraries/libepoxy/default.nix
-+++ b/pkgs/development/libraries/libepoxy/default.nix
-@@ -11,13 +11,14 @@
- , Carbon
- , OpenGL
- , x11Support ? !stdenv.isDarwin
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index b4683f673fba..03064a7e7b2a 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -17,14 +17,15 @@
+ , wayland
+ , wayland-protocols
+ , wayland-scanner
 +, testers
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libepoxy";
-   version = "1.5.10";
+   pname = "libxkbcommon";
+   version = "1.5.0";
  
--  src = fetchFromGitHub {
-+  src = with finalAttrs; fetchFromGitHub {
-     owner = "anholt";
-     repo = pname;
-     rev = version;
-@@ -58,7 +59,7 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Degl=${if (x11Support && !stdenv.isDarwin) then "yes" else "no"}"
-     "-Dglx=${if x11Support then "yes" else "no"}"
--    "-Dtests=${lib.boolToString doCheck}"
-+    "-Dtests=${lib.boolToString finalAttrs.doCheck}"
-     "-Dx11=${lib.boolToString x11Support}"
-   ];
+   src = fetchurl {
+-    url = "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
++    url = with finalAttrs; "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
+     sha256 = "sha256-Vg8RxLu8oQ9JXz7306aqTKYrT4+wtS59RZ0Yom5G4Bc=";
+   };
  
-@@ -66,6 +67,12 @@ stdenv.mkDerivation rec {
+@@ -49,6 +50,12 @@ stdenv.mkDerivation rec {
+     patchShebangs ../test/
+   '';
  
-   doCheck = true;
- 
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
++  passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules {
 +      package = finalAttrs.finalPackage;
 +    };
 +  };
 +
    meta = with lib; {
-     description = "A library for handling OpenGL function pointer management";
-     homepage = "https://github.com/anholt/libepoxy";
-@@ -74,4 +81,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     pkgConfigModules = [ "epoxy" ];
+     description = "A library to handle keyboard descriptions";
+     longDescription = ''
+@@ -58,7 +65,7 @@ stdenv.mkDerivation rec {
+       and dead keys.
+     ''; # and a separate library for listing available keyboard layouts.
+     homepage = "https://xkbcommon.org";
+-    changelog = "https://github.com/xkbcommon/libxkbcommon/blob/xkbcommon-${version}/NEWS";
++    changelog = "https://github.com/xkbcommon/libxkbcommon/blob/xkbcommon-${finalAttrs.version}/NEWS";
+     license = licenses.mit;
+     maintainers = with maintainers; [ primeos ttuegel ];
+     mainProgram = "xkbcli";
+@@ -69,4 +76,4 @@ stdenv.mkDerivation rec {
+       "xkbregistry"
+     ];
    };
 -}
 +})

@@ -1,28 +1,26 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: add deps for wayland support
-Date: Wed, 21 Feb 2024 05:46:38 +0000
-Message-ID: <290320.c1955939002@nixpkgs.nixlore.dev>
-In-Reply-To: <290320@nixpkgs.nixlore.dev>
-References: <290320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.azure-eventhub: 5.11.5 -> 5.11.6
+Date: Wed, 21 Feb 2024 05:47:01 +0000
+Message-ID: <290322.c1955939302@nixpkgs.nixlore.dev>
+In-Reply-To: <290322@nixpkgs.nixlore.dev>
+References: <290322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290320#issuecomment-1955939002
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290322#issuecomment-1955939302
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought this was already supported, but apparently not :shrug: 
+Result of `nixpkgs-review pr 290322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ QT_QPA_PLATFORM=wayland rpcs3
-Debugger: 0
-Failed to set RLIMIT_MEMLOCK size to 2 GiB. Try to update your system configuration.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+  2 packages marked as broken and skipped:
 
-Available platform plugins are: vkkhrdisplay, eglfs, minimal, minimalegl, offscreen, linuxfb, vnc, xcb.
+- python312Packages.azure-eventhub
+- python312Packages.azure-eventhub.dist
 
-Aborted (core dumped)
-```
+  3 packages built:
 
-lgtm assuming ofborg completes
+- home-assistant-component-tests.azure_event_hub
+- python311Packages.azure-eventhub
+- python311Packages.azure-eventhub.dist

@@ -1,38 +1,38 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromedriver: 121.0.6167.85 -> 122.0.6261.57
-Date: Wed, 21 Feb 2024 01:02:18 +0000
-Message-ID: <290325.patch.c563706a1648@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chromedriver: fix src download link
+Date: Wed, 21 Feb 2024 01:02:19 +0000
+Message-ID: <290325.patch.46c7c8a7774f@nixpkgs.nixlore.dev>
 In-Reply-To: <290325@nixpkgs.nixlore.dev>
 References: <290325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290325/commits/c563706a164839efcd3b0a14e8584cffc6a261e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290325/commits/46c7c8a7774fdc697c32e3ecbdffb3c5014fea91
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Upstream migrated to a new bucket for their chromedriver releases.
+See https://github.com/GoogleChromeLabs/chrome-for-testing/commit/dd90f461197402d01208a690b58f8a7776db6e7c
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 2ea3fdde3568..daaad6ae08f4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -1,11 +1,11 @@
- {
-   stable = {
-     chromedriver = {
--      hash_darwin = "sha256-IDPdjq3FpLy6Y9xkR15mzbIal8wjeQzzWtWuZ4uKmzA=";
-+      hash_darwin = "sha256-Mdm+aOd8czNX7oJcNCSdu5TFwIlh5Y37OLdiPpOD+mk=";
-       hash_darwin_aarch64 =
--        "sha256-3Mol45MrvrSqrpkKy2Trt0JFNfV4ekXTxEveUUGmJm4=";
--      hash_linux = "sha256-O8U4pZ76/N7q9bV7d0A+wlIqqaoz6WyfZQO4cIV2CIM=";
--      version = "121.0.6167.85";
-+        "sha256-ZF8nfAXX99I4x6RUEvQkiXZ/SMugXYYyzgC1SzcE1OE=";
-+      hash_linux = "sha256-DIC7Ew7aCvtYMVXVXsnMItdeLPDdkNZXZH35I0ZdWEs=";
-+      version = "122.0.6261.57";
-     };
-     deps = {
-       gn = {
+Our chromium/update.py (and by proxy upstream-info.nix) does not need to
+by changed in any way, since it already uses the new API endpoint since
+65e801cb43a4ec4d9d7445fc42b9c51d3c1cad81 (which already uses the new
+bucket URL).
+---
+ pkgs/development/tools/selenium/chromedriver/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 55ce40832f9e..c40a32ff30e8 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
+   version = upstream-info.version;
+ 
+   src = fetchurl {
+-    url = "https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/${version}/${spec.system}/chromedriver-${spec.system}.zip";
++    url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/${spec.system}/chromedriver-${spec.system}.zip";
+     hash = spec.hash;
+   };
+ 

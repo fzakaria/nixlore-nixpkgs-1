@@ -1,15 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts: clean up file names
-Date: Wed, 21 Feb 2024 19:38:35 +0000
-Message-ID: <290000.c1957770112@nixpkgs.nixlore.dev>
-In-Reply-To: <290000@nixpkgs.nixlore.dev>
-References: <290000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: make supportedFilesystems an attrset
+Date: Wed, 21 Feb 2024 19:39:39 +0000
+Message-ID: <289856.r1894260959@nixpkgs.nixlore.dev>
+In-Reply-To: <289856@nixpkgs.nixlore.dev>
+References: <289856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290000#issuecomment-1957770112
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289856#pullrequestreview-1894260959
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that we can realistically test for this, as we work a lot with fallbacks in this script due to the inconsistency in what variation fonts exits.
+Approved.
+
+That makes a lot of sense, thank you so much for this.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

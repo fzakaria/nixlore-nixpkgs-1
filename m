@@ -1,51 +1,54 @@
-From: "kyswtn" <kyswtn@users.noreply.github.com>
+From: "Kyaw" <mail@kyswtn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] biome: 1.4.1 -> 1.5.3
-Date: Wed, 21 Feb 2024 15:39:04 +0000
-Message-ID: <290450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] biome: 1.4.1 -> 1.5.3
+Date: Wed, 21 Feb 2024 15:39:05 +0000
+Message-ID: <290450.patch.cff72f4b32b9@nixpkgs.nixlore.dev>
+In-Reply-To: <290450@nixpkgs.nixlore.dev>
+References: <290450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290450/commits/cff72f4b32b991db8a4cbfd0d8fd8c197c238336
 X-GitHub-Login: kyswtn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated biome from 1.4.1 to 1.5.3. A single line of test was broken on 1.5.3 release and it has been addressed on upstream biome repo (tag `cli/v1.5.3-nightly.d2858ee`). We can skip that one test for v1.5.3 and remove that back once a new version comes out (which will be in the first week of March 2024).
-
-Closes #283962.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/biome/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290450
-base-commit: 12af34720fe9f029503ada7471c3bd9ba8ba32b2
+diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
+index 8ad3611ccb09..c7f3632a0846 100644
+--- a/pkgs/development/tools/biome/default.nix
++++ b/pkgs/development/tools/biome/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "biome";
+-  version = "1.4.1";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "biomejs";
+     repo = "biome";
+     rev = "cli/v${version}";
+-    hash = "sha256-lzY1Eh1jZixsKi+ObQlhzV4KSV7ZSGPBJtaO9ZiJjEk=";
++    hash = "sha256-70LHsmS01ssD4yCbHfBouV+NyhMIlBbX0jcHFu8aLMw=";
+   };
+ 
+-  cargoHash = "sha256-Hy5UH2VwqboRD+akl1FxBZoXr2+SmVH5Jx0lSAB/P7w=";
++  cargoHash = "sha256-wf6X6aY1O9EABQ6sDNAb3XsVrC0lgUtpgoieiPZ7r3k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -40,7 +40,10 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   cargoBuildFlags = [ "-p=biome_cli" ];
+-  cargoTestFlags = cargoBuildFlags;
++  cargoTestFlags = cargoBuildFlags ++
++    # skip a broken test from v1.5.3 release
++    # this will be removed on the next version
++    [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
+ 
+   env = {
+     BIOME_VERSION = version;

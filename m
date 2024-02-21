@@ -1,126 +1,113 @@
-From: "DataHearth" <dev@antoine-langlois.net>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nosql-workbench: init at 3.11.0
-Date: Wed, 21 Feb 2024 21:59:02 +0000
-Message-ID: <290491.patch.ea6c85e31970@nixpkgs.nixlore.dev>
-In-Reply-To: <290491@nixpkgs.nixlore.dev>
-References: <290491@nixpkgs.nixlore.dev>
+Subject: Should we enforce `passthru.tests` to be an attrset (and not a list)?
+Date: Wed, 21 Feb 2024 21:59:24 +0000
+Message-ID: <290492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491/commits/ea6c85e3197065bcee7888d8da98ccebe658fc7b
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290492
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nosql-workbench/package.nix | 101 ++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/no/nosql-workbench/package.nix
+### Describe the bug
 
-diff --git a/pkgs/by-name/no/nosql-workbench/package.nix b/pkgs/by-name/no/nosql-workbench/package.nix
-new file mode 100644
-index 000000000000..5bba91c28584
---- /dev/null
-+++ b/pkgs/by-name/no/nosql-workbench/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  appimageTools,
-+  lib,
-+  fetchurl,
-+  jdk21,
-+  stdenv,
-+  undmg
-+}:
-+let
-+  pname = "nosql-workbench";
-+  version = "3.11.0";
-+
-+  src = fetchurl {
-+    x86_64-darwin = {
-+      url = "https://s3.amazonaws.com/nosql-workbench/NoSQL%20Workbench-mac-x64-${version}.dmg";
-+      hash = "sha256-KM3aDDsQGZwUKU/or0eOoP8okAOPH7q8KL46RwfqhzM=";
-+    };
-+    aarch64-darwin = {
-+      url = "https://s3.amazonaws.com/nosql-workbench/NoSQL%20Workbench-mac-arm64-${version}.dmg";
-+      hash = "sha256-LzHiCMrDOWDuMNkkojLgKn+UG7x76wSAz0BapyWkAzU=";
-+    };
-+    x86_64-linux = {
-+      url = "https://s3.amazonaws.com/nosql-workbench/NoSQL%20Workbench-linux-${version}.AppImage";
-+      hash = "sha256-cDOSbhAEFBHvAluxTxqVpva1GJSlFhiozzRfuM4MK5c=";
-+    };
-+  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-+
-+  meta = {
-+    description = "Visual tool that provides data modeling, data visualization, and query development features to help you design, create, query, and manage DynamoDB tables";
-+    homepage = "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.html";
-+    changelog = "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkbenchDocumentHistory.html";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ DataHearth ];
-+    platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ];
-+  };
-+in
-+if stdenv.isDarwin then stdenv.mkDerivation {
-+  inherit pname version src meta;
-+
-+  sourceRoot = ".";
-+
-+  buildInputs = [ jdk21 ];
-+
-+  # DMG file is using APFS which is unsupported by "undmg".
-+  # Fix found: https://discourse.nixos.org/t/help-with-error-only-hfs-file-systems-are-supported-on-ventura/25873/8
-+  # "undmg" issue: https://github.com/matthewbauer/undmg/issues/4
-+  unpackCmd = ''
-+    echo "Creating temp directory"
-+    mnt=$(TMPDIR=/tmp mktemp -d -t nix-XXXXXXXXXX)
-+
-+    function finish {
-+      echo "Ejecting temp directory"
-+      /usr/bin/hdiutil detach $mnt -force
-+      rm -rf $mnt
-+    }
-+    # Detach volume when receiving SIG "0"
-+    trap finish EXIT
-+
-+    # Mount DMG file
-+    echo "Mounting DMG file into \"$mnt\""
-+    /usr/bin/hdiutil attach -nobrowse -mountpoint $mnt $curSrc
-+
-+    # Copy content to local dir for later use
-+    echo 'Copying extracted content into "sourceRoot"'
-+    cp -a $mnt/NoSQL\ Workbench.app $PWD/
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/Applications"
-+    mv NoSQL\ Workbench.app $out/Applications/
-+
-+    runHook postInstall
-+  '';
-+
-+} else appimageTools.wrapType2 {
-+  inherit pname version src meta;
-+
-+  extraPkgs = ps: (appimageTools.defaultFhsEnvArgs.multiPkgs ps) ++ [
-+    # Required to run DynamoDB locally
-+    ps.jdk21
-+  ];
-+
-+  extraInstallCommands = let
-+    appimageContents = appimageTools.extract {
-+      inherit pname version src;
-+    };
-+  in ''
-+    # Replace version from binary name
-+    mv $out/bin/${pname}-${version} $out/bin/${pname}
-+
-+    # Install XDG Desktop file and its icon
-+    install -Dm444 ${appimageContents}/nosql-workbench.desktop -t $out/share/applications
-+    install -Dm444 ${appimageContents}/nosql-workbench.png -t $out/share/pixmaps
-+
-+    # Replace wrong exec statement in XDG Desktop file
-+    substituteInPlace $out/share/applications/nosql-workbench.desktop \
-+        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=nosql-workbench'
-+  '';
-+}
+At [current master](https://github.com/NixOS/nixpkgs/commits/c55877fec80f586f8205c98ae3024bcc05e04689):
+
+- There are 19978 evaluable top-level packages:
+   ```
+   pkgs = import <nixpkgs> {}
+   evaluable = pkg: (builtins.tryEval pkg).success
+   evaluablePkgs = pkgs.lib.filterAttrs (_name: pkg: evaluable pkg) pkgs
+   builtins.length (builtins.attrNames evaluablePkgs)
+   ```
+- 2144 of these have `passthru.tests`:
+
+   ```
+   hasTests = pkg: (pkg.passthru or {}) ? tests
+   testedPkgs = pkgs.lib.filterAttrs (_name: pkg: hasTests pkg) evaluablePkgs
+   builtins.length (builtins.attrNames testedPkgs)
+   ```
+- 2138 of these evaluate:
+
+   ```
+   testable =  pkg: (builtins.tryEval pkg.passthru.tests).success
+   testablePkgs = pkgs.lib.filterAttrs (_name: pkg: testable pkg) testedPkgs
+   builtins.length (builtins.attrNames testablePkgs)
+   ```
+- 2081 of these are attrlists:
+
+   ```
+   builtins.length (builtins.attrNames (pkgs.lib.filterAttrs (_name: pkg: builtins.isAttrs pkg.passthru.tests) testablePkgs))
+   ```
+- 57 (2.7%) of these are lists:
+
+   ```
+   builtins.length (builtins.attrNames (pkgs.lib.filterAttrs (_name: pkg: builtins.isList pkg.passthru.tests) testablePkgs))
+   ```
+The packages where `passthru.tests` is a list:
+```json
+[
+  "betterbird-unwrapped",
+  "docker-client",
+  "firefox-beta-unwrapped",
+  "firefox-devedition-unwrapped",
+  "firefox-esr-115-unwrapped",
+  "firefox-esr-unwrapped",
+  "firefox-unwrapped",
+  "floorp-unwrapped",
+  "jre17_minimal",
+  "jre_minimal",
+  "librewolf-unwrapped",
+  "linux",
+  "linux-libre",
+  "linux-rt",
+  "linux-rt_5_10",
+  "linux-rt_5_15",
+  "linux-rt_5_4",
+  "linux-rt_6_1",
+  "linux-rt_latest",
+  "linux_4_19",
+  "linux_4_19_hardened",
+  "linux_5_10",
+  "linux_5_10_hardened",
+  "linux_5_15",
+  "linux_5_15_hardened",
+  "linux_5_4",
+  "linux_5_4_hardened",
+  "linux_6_1",
+  "linux_6_1_hardened",
+  "linux_6_5",
+  "linux_6_5_hardened",
+  "linux_6_6",
+  "linux_6_6_hardened",
+  "linux_6_7",
+  "linux_6_7_hardened",
+  "linux_hardened",
+  "linux_latest",
+  "linux_latest-libre",
+  "linux_lqx",
+  "linux_rpi0",
+  "linux_rpi02w",
+  "linux_rpi1",
+  "linux_rpi2",
+  "linux_rpi3",
+  "linux_rpi4",
+  "linux_testing",
+  "linux_xanmod",
+  "linux_xanmod_latest",
+  "linux_xanmod_stable",
+  "linux_zen",
+  "raylib",
+  "thunderbird-unwrapped",
+  "xulrunner",
+  "zfs",
+  "zfsStable",
+  "zfsUnstable",
+  "zfs_2_1"
+]
+```
+Would it be possible to convert these to attrsets, and enforce that `passthru.tests` should be an attrset, for ease of development?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290492

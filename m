@@ -1,17 +1,23 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Add meta.pkgConfigModules to gtk4 and dependencies
-Date: Wed, 21 Feb 2024 15:46:34 +0000
-Message-ID: <290448.r1893574047@nixpkgs.nixlore.dev>
-In-Reply-To: <290448@nixpkgs.nixlore.dev>
-References: <290448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 1.4.1 -> 1.5.3
+Date: Wed, 21 Feb 2024 15:48:38 +0000
+Message-ID: <290450.rc1497822073@nixpkgs.nixlore.dev>
+In-Reply-To: <290450.patch.cff72f4b32b9@nixpkgs.nixlore.dev>
+References: <290450@nixpkgs.nixlore.dev> <290450.patch.cff72f4b32b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448#pullrequestreview-1893574047
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290450#discussion_r1497822073
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
+> @@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+>    ];
+>  
+>    cargoBuildFlags = [ "-p=biome_cli" ];
+> -  cargoTestFlags = cargoBuildFlags;
+> +  cargoTestFlags = cargoBuildFlags ++ [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
 
-from reading the ofborg automated checks on the meta.changelog attribute there is a reference to src which given that rec was removed should refer to finalAttrs.src https://github.com/NixOS/nixpkgs/blob/1454e6ff9a743ac6df84e810e060f7c25c67038b/pkgs/development/libraries/libadwaita/default.nix#L118
+Please add a Comment to remove this with the next update.

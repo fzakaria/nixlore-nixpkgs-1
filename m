@@ -1,40 +1,19 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux/hardened/patches/6.7: 6.7.4-hardened1 -> 6.7.5-hardened1
-Date: Wed, 21 Feb 2024 22:46:03 +0000
-Message-ID: <290503.patch.99cc0fa19505@nixpkgs.nixlore.dev>
-In-Reply-To: <290503@nixpkgs.nixlore.dev>
-References: <290503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.8.2 -> 10.8.3
+Date: Wed, 21 Feb 2024 22:53:43 +0000
+Message-ID: <290484.c1958226156@nixpkgs.nixlore.dev>
+In-Reply-To: <290484@nixpkgs.nixlore.dev>
+References: <290484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290503/commits/99cc0fa19505fb5dfe2539c333a620f5fd69a084
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290484#issuecomment-1958226156
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52675a11673de4715f297ae23bd3e4d9f9991b3b)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 290484` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 57906643c3f1..f082e0cd4776 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -72,11 +72,11 @@
-     "6.7": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.7.4-hardened1.patch",
--            "sha256": "1g3waasdsba65rgb6f58drj5qd61b0072hfmzl783jphj8iq045x",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.7.4-hardened1/linux-hardened-6.7.4-hardened1.patch"
-+            "name": "linux-hardened-6.7.5-hardened1.patch",
-+            "sha256": "0z5m37712rnnd2hy1qfgrzr09falgy1l0vx607660pblbmh8a4m1",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.7.5-hardened1/linux-hardened-6.7.5-hardened1.patch"
-         },
--        "sha256": "036nk3h7vqzd7gnxan2173kpss5qm2pci1lvd58gh90azigrz3gn",
--        "version": "6.7.4"
-+        "sha256": "1zrralagnv9yr8qdg7lc05735691dbh92mgwfyxrq5xqc504dxi9",
-+        "version": "6.7.5"
-     }
- }
+  1 package built:
+
+- fastly

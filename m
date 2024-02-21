@@ -1,15 +1,20 @@
-From: "ryze312" <ryze312@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vinegar: 1.6.1 -> 1.7.3 + update sigregrevert patch
-Date: Wed, 21 Feb 2024 07:22:26 +0000
-Message-ID: <289310.closed.1708500146@nixpkgs.nixlore.dev>
-In-Reply-To: <289310@nixpkgs.nixlore.dev>
-References: <289310@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam-run
+Date: Wed, 21 Feb 2024 07:42:43 +0000
+Message-ID: <289232.c1956059712@nixpkgs.nixlore.dev>
+In-Reply-To: <289232@nixpkgs.nixlore.dev>
+References: <289232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289310
-X-GitHub-Login: ryze312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289232#issuecomment-1956059712
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't think anyone would be able to tell where the problem is without your full overlays.
+But you can try tracing it from the error you get - which is failing to build `qtbase`.
+
+Also in issue description you wrote:
+`nix-build '<nixpkgs>' -A steam-run -o /tmp/result --show-trace`
+which would get it from your `nixpkgs` channel, do you lock it to your system one ?

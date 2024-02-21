@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satellite: init at 0.4.2
-Date: Wed, 21 Feb 2024 09:21:22 +0000
-Message-ID: <289156.c1956216167@nixpkgs.nixlore.dev>
-In-Reply-To: <289156@nixpkgs.nixlore.dev>
-References: <289156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.neoteroi-mkdocs: 1.0.4 -> 1.0.5
+Date: Wed, 21 Feb 2024 09:26:42 +0000
+Message-ID: <289326.merged.1708507602@nixpkgs.nixlore.dev>
+In-Reply-To: <289326@nixpkgs.nixlore.dev>
+References: <289326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289156#issuecomment-1956216167
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289326
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3482
+Merged into master as 4c60b979f547e2104082ae7b40c0006c3969d58b.

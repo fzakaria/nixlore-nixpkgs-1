@@ -1,66 +1,60 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] xz: Add meta.pkgConfigModules
-Date: Wed, 21 Feb 2024 15:20:10 +0000
-Message-ID: <290448.patch.a20c0d5675c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] libffi: Add meta.pkgConfigModules
+Date: Wed, 21 Feb 2024 15:20:11 +0000
+Message-ID: <290448.patch.d239ca5ca15c@nixpkgs.nixlore.dev>
 In-Reply-To: <290448@nixpkgs.nixlore.dev>
 References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/a20c0d5675c121f644b62d41c07024c703f2a426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/d239ca5ca15c4d7381e54bdd39501f86e5035be2
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/xz/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libffi/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 9e195a0aa7db..e02be74b60d3 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv, fetchurl
- , enableStatic ? stdenv.hostPlatform.isStatic
- , writeScript
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 6394a35d782d..ac910dc3d649 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -6,14 +6,15 @@
+ , doCheck ? !(stdenv.hostPlatform.isStatic)
+ , dejagnu
+ , nix-update-script
 +, testers
  }:
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -8,12 +9,12 @@
- # cgit) that are needed here should be included directly in Nixpkgs as
- # files.
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xz";
-   version = "5.4.6";
+   pname = "libffi";
+   version = "3.4.4";
  
    src = fetchurl {
--    url = "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.bz2";
-+    url = with finalAttrs; "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.bz2";
-     sha256 = "sha256-kThRsnTo4dMXgeyUnxwj6NvPDs9uc6JDbcIXad0+b0k=";
+-    url = "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
++    url = with finalAttrs; "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+     sha256 = "sha256-1mxWrSWags8qnfxAizK/XaUjcVALhHRff7i2RXEt9nY=";
    };
  
-@@ -47,8 +48,11 @@ stdenv.mkDerivation rec {
-       new_version="$(curl -s https://tukaani.org/xz/ |
-           pcregrep -o1 '>xz-([0-9.]+)[.]tar[.]bz2</a>' |
-           head -n1)"
--      update-source-version ${pname} "$new_version"
-+      update-source-version ${finalAttrs.pname} "$new_version"
-     '';
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
+@@ -53,6 +54,11 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = nix-update-script { };
++    tests = {
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
 +    };
    };
  
    meta = with lib; {
-@@ -72,5 +76,6 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ gpl2Plus lgpl21Plus ];
-     maintainers = with maintainers; [ sander ];
+@@ -75,5 +81,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ matthewbauer ];
      platforms = platforms.all;
-+    pkgConfigModules = [ "liblzma" ];
++    pkgConfigModules = [ "libffi" ];
    };
 -}
 +})

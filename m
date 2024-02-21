@@ -1,31 +1,33 @@
-From: "K900" <me@0upti.me>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] xorg.xserver: add explicit Mesa dependency to Darwin build
-Date: Wed, 21 Feb 2024 12:26:34 +0000
-Message-ID: <290421.patch.079e86e5e0d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python3Packages.vispy: use OpenGL.framework on Darwin
+Date: Wed, 21 Feb 2024 12:26:35 +0000
+Message-ID: <290421.patch.48d86441f265@nixpkgs.nixlore.dev>
 In-Reply-To: <290421@nixpkgs.nixlore.dev>
 References: <290421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/079e86e5e0d4dd4aab2b918e3ce37cd5cad87793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/48d86441f265ff480c90a0165680dad220f5aa17
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for GLX
 ---
- pkgs/servers/x11/xorg/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/vispy/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index cd7e116c17d5..7bf46d945251 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -835,6 +835,7 @@ self: super:
-         buildInputs = commonBuildInputs ++ [
-           bootstrap_cmds automake autoconf
-           Xplugin Carbon Cocoa
-+          mesa
-         ];
-         propagatedBuildInputs = commonPropagatedBuildInputs ++ [
-           libAppleWM xorgproto
+diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
+index 36833c75ff48..e5bac31c47ad 100644
+--- a/pkgs/development/python-modules/vispy/default.nix
++++ b/pkgs/development/python-modules/vispy/default.nix
+@@ -35,7 +35,9 @@ buildPythonPackage rec {
+     (substituteAll {
+       src = ./library-paths.patch;
+       fontconfig = "${fontconfig.lib}/lib/libfontconfig${stdenv.hostPlatform.extensions.sharedLibrary}";
+-      gl = "${libGL.out}/lib/libGL${stdenv.hostPlatform.extensions.sharedLibrary}";
++      gl = if stdenv.isDarwin
++        then "/System/Library/Frameworks/OpenGL.framework/Versions/Current/OpenGL"
++        else "${libGL.out}/lib/libGL${stdenv.hostPlatform.extensions.sharedLibrary}";
+     })
+   ];
+ 

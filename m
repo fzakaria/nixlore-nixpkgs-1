@@ -1,47 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 10.8.2 -> 10.8.3
-Date: Wed, 21 Feb 2024 20:07:24 +0000
-Message-ID: <290484.patch.900c4d849c69@nixpkgs.nixlore.dev>
-In-Reply-To: <290484@nixpkgs.nixlore.dev>
-References: <290484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aiocsv: 1.2.5 -> 1.3.0
+Date: Wed, 21 Feb 2024 20:08:57 +0000
+Message-ID: <290475.c1957818560@nixpkgs.nixlore.dev>
+In-Reply-To: <290475@nixpkgs.nixlore.dev>
+References: <290475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290484/commits/900c4d849c698345cfdae06b8ff58fd5f79a24ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290475#issuecomment-1957818560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 290475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index da323d734239..464b8ccb279b 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.8.2";
-+  version = "10.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IUdpnbYxwiS1ibmqvULAhXRAzr9hmJeRKVWo2w1Odrk=";
-+    hash = "sha256-vxtO1QR3ltDWJc6aktIXiywHDez+djeNs8IQHDMYngc=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-EzryGtjLwxyqjVt544LFBEO8T3Shte60C8RO0Uo2Boc=";
-+  vendorHash = "sha256-lTpj9fZ4SJzOdLwIVZxiZCUJxHC41BvwvDOctwckO5k=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  4 packages built:
+
+- python311Packages.aiocsv
+- python311Packages.aiocsv.dist
+- python312Packages.aiocsv
+- python312Packages.aiocsv.dist

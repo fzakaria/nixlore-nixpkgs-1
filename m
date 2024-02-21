@@ -1,23 +1,27 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 1.4.1 -> 1.5.3
-Date: Wed, 21 Feb 2024 15:48:38 +0000
-Message-ID: <290450.rc1497822073@nixpkgs.nixlore.dev>
-In-Reply-To: <290450.patch.cff72f4b32b9@nixpkgs.nixlore.dev>
-References: <290450@nixpkgs.nixlore.dev> <290450.patch.cff72f4b32b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] mesa: default to Apple libGL on Darwin
+Date: Wed, 21 Feb 2024 15:50:52 +0000
+Message-ID: <290421.rc1497825636@nixpkgs.nixlore.dev>
+In-Reply-To: <290421.rc1497786409@nixpkgs.nixlore.dev>
+References: <290421@nixpkgs.nixlore.dev> <290421.rc1497786409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290450#discussion_r1497822073
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#discussion_r1497825636
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
-> @@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
->    ];
+> diff --git a/pkgs/development/libraries/mesa/stubs.nix b/pkgs/development/libraries/mesa/stubs.nix
+> @@ -1,50 +1,34 @@
+> [...]
+> +  version = if stdenv.hostPlatform.isDarwin then "4.1" else libglvnd.version;
+>    outputs = [ "out" "dev" ];
 >  
->    cargoBuildFlags = [ "-p=biome_cli" ];
-> -  cargoTestFlags = cargoBuildFlags;
-> +  cargoTestFlags = cargoBuildFlags ++ [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
+> -  # On macOS, libglvnd is not supported, so we just use what mesa
+> -  # build. We need to also include OpenGL.framework, and some
+> -  # extra tricks to go along with. We add mesa’s libGLX to support
+> -  # the X extensions to OpenGL.
+> +  # On macOS, libglvnd is not supported, and mesa no longer builds (but it only
 
-Please add a Comment to remove this with the next update.
+We've discussing it a bit more on Matrix FWIW, though so far to no success.

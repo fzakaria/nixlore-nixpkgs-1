@@ -1,19 +1,23 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter develop always hard on nixos , help please
-Date: Wed, 21 Feb 2024 08:08:59 +0000
-Message-ID: <290354.c1956094592@nixpkgs.nixlore.dev>
-In-Reply-To: <290354@nixpkgs.nixlore.dev>
-References: <290354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.logs: allow overriding logs
+Date: Wed, 21 Feb 2024 08:11:05 +0000
+Message-ID: <290291.r1892343175@nixpkgs.nixlore.dev>
+In-Reply-To: <290291@nixpkgs.nixlore.dev>
+References: <290291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290354#issuecomment-1956094592
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290291#pullrequestreview-1892343175
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CMakeLists.txt for Flutter on Linux seems to be missing the necessary header files. I manually added the following lines to include the directories:
-include_directories("/usr/include/c++/v1/")
-include_directories("/usr/include")
-include_directories("/usr/lib64/clang/17/include")
-This temporarily resolved the issue.
+Approved.
+
+The change makes sense.
+
+~~I'm however wondering if anyone really cares about the closure size since it's in the `ocamlPackages` scope so maybe we could drop the override all together. Thoughts on this @vbgl?~~
+
+Edit: I guess @Julow cared since he added this to start with.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

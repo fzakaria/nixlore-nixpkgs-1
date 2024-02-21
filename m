@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghunt: 2.0.1 -> 2.1.0
-Date: Wed, 21 Feb 2024 07:37:31 +0000
-Message-ID: <290262.merged.1708501051@nixpkgs.nixlore.dev>
-In-Reply-To: <290262@nixpkgs.nixlore.dev>
-References: <290262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.45 -> 1.34.46
+Date: Wed, 21 Feb 2024 07:38:03 +0000
+Message-ID: <290319.merged.1708501083@nixpkgs.nixlore.dev>
+In-Reply-To: <290319@nixpkgs.nixlore.dev>
+References: <290319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290319
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5406ee3bc9563ec86af88b4e996913cb790f5901.
+Merged into master as 7fe5caa8f0c3098ac64aea5a38f789690a803665.

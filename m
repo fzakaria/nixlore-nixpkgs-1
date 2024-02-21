@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: unstable-2024-02-15 -> unstable-2024-02-20
-Date: Wed, 21 Feb 2024 18:56:56 +0000
-Message-ID: <290472.patch.94537b83481a@nixpkgs.nixlore.dev>
-In-Reply-To: <290472@nixpkgs.nixlore.dev>
-References: <290472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.14.1 -> 2.14.2
+Date: Wed, 21 Feb 2024 18:58:09 +0000
+Message-ID: <290357.c1957708059@nixpkgs.nixlore.dev>
+In-Reply-To: <290357@nixpkgs.nixlore.dev>
+References: <290357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290472/commits/94537b83481a645da560fc8d37b53d0d17efda00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290357#issuecomment-1957708059
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/home-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 290357` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/package-management/home-manager/default.nix b/pkgs/tools/package-management/home-manager/default.nix
-index 77498f9538a3..7a427300f85e 100644
---- a/pkgs/tools/package-management/home-manager/default.nix
-+++ b/pkgs/tools/package-management/home-manager/default.nix
-@@ -16,14 +16,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "unstable-2024-02-15";
-+  version = "unstable-2024-02-20";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "3d6791b3897b526c82920a2ab5f61d71985b3cf8";
--    hash = "sha256-EH20hJfNnc1/ODdDVat9B7aKm0B95L3YtkIRwKLvQG8=";
-+    rev = "517601b37c6d495274454f63c5a483c8e3ca6be1";
-+    hash = "sha256-tgZ38NummEdnXvxj4D0StHBzXgceAw8CptytHljH790=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages marked as broken and skipped:
+
+- postgresql12JitPackages.timescaledb
+- postgresql12JitPackages.timescaledb-apache
+- postgresql12Packages.timescaledb
+- postgresql12Packages.timescaledb-apache
+
+  16 packages built:
+
+- postgresql13JitPackages.timescaledb
+- postgresql13JitPackages.timescaledb-apache
+- postgresql13Packages.timescaledb
+- postgresql13Packages.timescaledb-apache
+- postgresql14JitPackages.timescaledb
+- postgresql14JitPackages.timescaledb-apache
+- postgresql14Packages.timescaledb
+- postgresql14Packages.timescaledb-apache
+- postgresqlJitPackages.timescaledb (postgresql15JitPackages.timescaledb)
+- postgresqlJitPackages.timescaledb-apache (postgresql15JitPackages.timescaledb-apache)
+- postgresqlPackages.timescaledb (postgresql15Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql15Packages.timescaledb-apache)
+- postgresql16JitPackages.timescaledb
+- postgresql16JitPackages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache

@@ -1,15 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] igraph: 0.10.9 -> 0.10.10
-Date: Tue, 20 Feb 2024 21:53:51 +0000
-Message-ID: <288639.c1955182395@nixpkgs.nixlore.dev>
-In-Reply-To: <288639@nixpkgs.nixlore.dev>
-References: <288639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.universal-pathlib: 0.1.4 -> 0.2.1
+Date: Wed, 21 Feb 2024 00:15:43 +0000
+Message-ID: <288628.c1955468298@nixpkgs.nixlore.dev>
+In-Reply-To: <288628@nixpkgs.nixlore.dev>
+References: <288628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288639#issuecomment-1955182395
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288628#issuecomment-1955468298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think hydra has managed to successfully build this on x86_64 https://hydra.nixos.org/build/249823501
+Result of `nixpkgs-review pr 288628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.universal-pathlib
+- python312Packages.universal-pathlib.dist
+
+  4 packages failed to build:
+
+- browsr
+- browsr.dist
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+
+  2 packages built:
+
+- python311Packages.universal-pathlib
+- python311Packages.universal-pathlib.dist

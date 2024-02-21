@@ -1,30 +1,15 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "stelcodes" <stelcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rpl: Set myself as maintainer
-Date: Wed, 21 Feb 2024 19:57:48 +0000
-Message-ID: <290482.patch.afc0e00116da@nixpkgs.nixlore.dev>
-In-Reply-To: <290482@nixpkgs.nixlore.dev>
-References: <290482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mako: add sh to runtime PATH to enable exec functionality
+Date: Wed, 21 Feb 2024 20:00:26 +0000
+Message-ID: <290387.c1957804338@nixpkgs.nixlore.dev>
+In-Reply-To: <290387@nixpkgs.nixlore.dev>
+References: <290387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290482/commits/afc0e00116da5d0f9a65cc14f3fc9785cb6e0208
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290387#issuecomment-1957804338
+X-GitHub-Login: stelcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/rpl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-index c35c9a8163e9..cc36f93baf0f 100644
---- a/pkgs/tools/text/rpl/default.nix
-+++ b/pkgs/tools/text/rpl/default.nix
-@@ -31,6 +31,6 @@ python3Packages.buildPythonApplication rec {
-     description = "Replace strings in files";
-     homepage = "https://github.com/rrthomas/rpl";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ teto ];
-+    maintainers = with maintainers; [ cbley ];
-   };
- }
+@chewblacka Added and pushed now.

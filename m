@@ -1,46 +1,17 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-hookshot: 5.2.0 -> 5.2.1
-Date: Wed, 21 Feb 2024 16:58:45 +0000
-Message-ID: <290457.patch.7c85d5f454ef@nixpkgs.nixlore.dev>
-In-Reply-To: <290457@nixpkgs.nixlore.dev>
-References: <290457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] aemet-opendata: 0.4.7 -> 0.4.9;adlfs: 2023.10.0 -> 2024.2.0;accelerate: 0.26.1 -> 0.27.0
+Date: Wed, 21 Feb 2024 17:00:41 +0000
+Message-ID: <290456.r1893848348@nixpkgs.nixlore.dev>
+In-Reply-To: <290456@nixpkgs.nixlore.dev>
+References: <290456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290457/commits/7c85d5f454ef6ba663a67970777bbec982c7f56a
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290456#pullrequestreview-1893848348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-hookshot/releases/tag/5.2.1
----
- pkgs/servers/matrix-synapse/matrix-hookshot/package.json | 2 +-
- pkgs/servers/matrix-synapse/matrix-hookshot/pin.json     | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+If you don't want to use `nix-update` then you need to take care that the commit messages matches the guidelines.
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-index 1515ad958a3c..68f75d734bd7 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "matrix-hookshot",
--  "version": "5.2.0",
-+  "version": "5.2.1",
-   "description": "A bridge between Matrix and multiple project management services, such as GitHub, GitLab and JIRA.",
-   "main": "lib/app.js",
-   "repository": "https://github.com/matrix-org/matrix-hookshot",
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-index 71fb6b97ee29..08607edb9505 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "5.2.0",
--  "srcHash": "sha256-YRc883pk9ibsg2osSyggfHGBjQiXCFqacrPswi8kTuA=",
-+  "version": "5.2.1",
-+  "srcHash": "sha256-yh8erXI1r9BqdJvEdk2WuBojXUK7VQf9bc4GQ2a2vIo=",
-   "yarnHash": "0nps2wbpkaivi9wb9zcqsrg77w9mm7inls9jqsx7xmyn4ashbs1p",
--  "cargoHash": "sha256-GmfrdPZLUK4fg2HDadnu+zWuS+fWwDxaVVydp9eOge4="
-+  "cargoHash": "sha256-3euxhE9Y3N9bxo5S+l2mhYF575EoC/A5pH/mD+Ey86g="
- }
+Also, it makes the review easier if the changelog is liked in the commit message Some tools, e. .g, `nix-update`, help with this.

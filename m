@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] mesa: default to Apple libGL on Darwin
-Date: Wed, 21 Feb 2024 15:50:52 +0000
-Message-ID: <290421.rc1497825636@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2024 15:51:28 +0000
+Message-ID: <290421.rc1497826572@nixpkgs.nixlore.dev>
 In-Reply-To: <290421.rc1497786409@nixpkgs.nixlore.dev>
 References: <290421@nixpkgs.nixlore.dev> <290421.rc1497786409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#discussion_r1497825636
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#discussion_r1497826572
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # the X extensions to OpenGL.
 > +  # On macOS, libglvnd is not supported, and mesa no longer builds (but it only
 
-We've discussing it a bit more on Matrix FWIW, though so far to no success.
+Is there a way to build only the accelerated GLX implementation and not the software renderer? How is libGLX handled on Linux?

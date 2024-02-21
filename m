@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.19.0_=E2=86=92_2.20.0?=
-Date: Wed, 21 Feb 2024 23:37:16 +0000
-Message-ID: <288859.c1958349323@nixpkgs.nixlore.dev>
-In-Reply-To: <288859@nixpkgs.nixlore.dev>
-References: <288859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Wed, 21 Feb 2024 23:47:32 +0000
+Message-ID: <288841.c1958377602@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288859#issuecomment-1958349323
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#issuecomment-1958377602
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've refactored it to use `--compiler=`, however that's only for the usage inside `buildDubPackage`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3490
+There's an extra invocation of `dub build` in `generic.nix`, which mostly repeats what's being set inside `buildDubPackage`. Sadly, AFAICT, there's no `DUB_FLAGS` env-var, which automatically gets applied to all dub invocations, so I don't know, if there's a better way than duplication.

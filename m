@@ -1,38 +1,17 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-devedition-unwrapped: 123.0b9 -> 124.0b2
-Date: Wed, 21 Feb 2024 21:41:51 +0000
-Message-ID: <290488.patch.32fb53bddfa7@nixpkgs.nixlore.dev>
-In-Reply-To: <290488@nixpkgs.nixlore.dev>
-References: <290488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.8.2 -> 10.8.3
+Date: Wed, 21 Feb 2024 21:43:04 +0000
+Message-ID: <290484.r1894474171@nixpkgs.nixlore.dev>
+In-Reply-To: <290484@nixpkgs.nixlore.dev>
+References: <290484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290488/commits/32fb53bddfa7ff2c00f155b0692134cbcfcf5b93
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290484#pullrequestreview-1894474171
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index d6aaa12c406a..e21ec0ec7414 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -62,13 +62,13 @@
- 
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "123.0b9";
-+    version = "124.0b2";
-     applicationName = "Mozilla Firefox Developer Edition";
-     requireSigning = false;
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "63b3e99fab51a219c537baef4f613c1efd174d8c567d7e77007b901d0800b88cfe872b56293473e5406aef15a5c6ab35b9ddf9966a447c001ca16e92469d984f";
-+      sha512 = "a65a522130d95ef5ffd4ee351c79a64517abdd60a80a74e66b147f6b179613240ab2abd6eb9cd939dfe31dd5b971773e882eb234a358e9546ab0272d8ed94145";
-     };
- 
-     meta = {
+Reviewed-by: shyim <shyim@users.noreply.github.com>

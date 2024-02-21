@@ -1,87 +1,43 @@
 From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/ollama: add option for hardware acceleration
-Date: Wed, 21 Feb 2024 06:30:08 +0000
-Message-ID: <290363.patch.b8d8c1f207a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ollama: test that rocm and cuda build successfully
+Date: Wed, 21 Feb 2024 06:30:09 +0000
+Message-ID: <290363.patch.59a240579c40@nixpkgs.nixlore.dev>
 In-Reply-To: <290363@nixpkgs.nixlore.dev>
 References: <290363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290363/commits/b8d8c1f207a8c80f7267920efa70db785e5d441e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290363/commits/59a240579c40ab80d299e30bf84b24b2892095c7
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/ollama.nix | 33 ++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ pkgs/tools/misc/ollama/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index d9359d2b5cd4..0d3574a2bac0 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -1,9 +1,14 @@
--{ config, lib, pkgs, ... }: let
-+{ config, lib, pkgs, ... }:
-+let
-+  inherit (lib.types) nullOr enum;
+diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
+index 307e287777cd..32b7f5fcbfc3 100644
+--- a/pkgs/tools/misc/ollama/default.nix
++++ b/pkgs/tools/misc/ollama/default.nix
+@@ -8,6 +8,7 @@
+ , makeWrapper
+ , stdenv
  
-   cfg = config.services.ollama;
--
--in {
--
-+  ollamaPackage = cfg.package.override {
-+    inherit (cfg) acceleration;
-+    linuxPackages.nvidia_x11 = config.hardware.nvidia.package;
++, pkgs
+ , cmake
+ , gcc12
+ , clblast
+@@ -163,6 +164,12 @@ goBuild ((lib.optionalAttrs enableRocm {
+     "-X=github.com/jmorganca/ollama/server.mode=release"
+   ];
+ 
++  # for now, just test that rocm and cuda build
++  passthru.tests = lib.optionalAttrs stdenv.isLinux {
++    rocm = pkgs.ollama.override { acceleration = "rocm"; };
++    cuda = pkgs.ollama.override { acceleration = "cuda"; };
 +  };
-+in
-+{
-   options = {
-     services.ollama = {
-       enable = lib.mkEnableOption (
-@@ -16,12 +21,22 @@ in {
-           Specifies the bind address on which the ollama server HTTP interface listens.
-         '';
-       };
-+      acceleration = lib.mkOption {
-+        type = nullOr (enum [ "rocm" "cuda" ]);
-+        default = null;
-+        example = "rocm";
-+        description = lib.mdDoc ''
-+          Specifies the interface to use for hardware acceleration.
 +
-+          - `rocm`: supported by modern AMD GPUs
-+          - `cuda`: supported by modern NVIDIA GPUs
-+        '';
-+      };
-       package = lib.mkPackageOption pkgs "ollama" { };
-     };
-   };
- 
-   config = lib.mkIf cfg.enable {
--
-     systemd = {
-       services.ollama = {
-         wantedBy = [ "multi-user.target" ];
-@@ -33,7 +48,7 @@ in {
-           OLLAMA_HOST = cfg.listenAddress;
-         };
-         serviceConfig = {
--          ExecStart = "${lib.getExe cfg.package} serve";
-+          ExecStart = "${lib.getExe ollamaPackage} serve";
-           WorkingDirectory = "/var/lib/ollama";
-           StateDirectory = [ "ollama" ];
-           DynamicUser = true;
-@@ -41,10 +56,8 @@ in {
-       };
-     };
- 
--    environment.systemPackages = [ cfg.package ];
--
-+    environment.systemPackages = [ ollamaPackage ];
-   };
- 
--  meta.maintainers = with lib.maintainers; [ onny ];
--
-+  meta.maintainers = with lib.maintainers; [ abysssol onny ];
- }
+   meta = {
+     description = "Get up and running with large language models locally";
+     homepage = "https://github.com/jmorganca/ollama";

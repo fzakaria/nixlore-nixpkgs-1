@@ -1,15 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "ryze312" <ryze312@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
-Date: Wed, 21 Feb 2024 06:32:18 +0000
-Message-ID: <289108.c1955983025@nixpkgs.nixlore.dev>
-In-Reply-To: <289108@nixpkgs.nixlore.dev>
-References: <289108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vinegar: 1.6.1 -> 1.7.3 + update sigregrevert patch
+Date: Wed, 21 Feb 2024 07:22:26 +0000
+Message-ID: <289310.closed.1708500146@nixpkgs.nixlore.dev>
+In-Reply-To: <289310@nixpkgs.nixlore.dev>
+References: <289310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1955983025
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289310
+X-GitHub-Login: ryze312
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a preliminary [pull request](https://github.com/NixOS/nixpkgs/pull/290363) to update ollama to 0.1.26 once it leaves prerelease.
+Closed without merging.

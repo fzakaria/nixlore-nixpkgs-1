@@ -1,53 +1,63 @@
-From: "johnnywalker" <johnnywalker@users.noreply.github.com>
+From: "Johnny Walker" <jwalker@designsforhealth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/ec2-metadata-fetcher: decompress EC2 user data if compressed
-Date: Wed, 21 Feb 2024 03:32:46 +0000
-Message-ID: <290346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/ec2-metadata-fetcher: decompress gzip-compressed user data
+Date: Wed, 21 Feb 2024 03:32:47 +0000
+Message-ID: <290346.patch.80a4ce9ab841@nixpkgs.nixlore.dev>
+In-Reply-To: <290346@nixpkgs.nixlore.dev>
+References: <290346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290346/commits/80a4ce9ab841664bf10211a49b052b7a6def05a0
 X-GitHub-Login: johnnywalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Decompress EC2 user data when compressed with `gzip`.
-
-Closes https://github.com/NixOS/nixpkgs/issues/290336.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-This has been tested with uncompressed user data and user data compressed by Terraform's `base64gzip()` function. We are actively using these changes locally.
-
+Closes https://github.com/NixOS/nixpkgs/issues/290336
 ---
+ nixos/modules/virtualisation/amazon-image.nix      |  7 ++++++-
+ .../modules/virtualisation/ec2-metadata-fetcher.sh | 14 +++++++++++++-
+ 2 files changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290346
-base-commit: 068c1884101671ac3ef921fb732596e6018315ce
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index 640c81cff474..5d582e130fc3 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -96,7 +96,12 @@ in
+       wantedBy = [ "multi-user.target" ];
+       wants = [ "network-online.target" ];
+       after = [ "network-online.target" ];
+-      path = [ pkgs.curl ];
++      path = with pkgs; [
++        curl
++        file
++        gzip
++        mktemp
++      ];
+       script = builtins.readFile ./ec2-metadata-fetcher.sh;
+       serviceConfig.Type = "oneshot";
+       serviceConfig.StandardOutput = "journal+console";
+diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.sh b/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
+index 3035b0bdd8f2..a34b9c2d6f6e 100644
+--- a/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
++++ b/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
+@@ -61,7 +61,19 @@ get_imds() {
+   curl --silent --show-error --fail --header "X-aws-ec2-metadata-token: $IMDS_TOKEN" "$@" || true
+ }
+ 
++try_decompress() {
++  local temp
++  ftype=$(file --brief "$1")
++  case $ftype in
++    gzip*)
++      echo "decompressing: $1"
++      temp=$(mktemp)
++      zcat "$1" > "$temp"
++      mv "$temp" "$1"
++  esac
++}
++
+ get_imds -o "$metaDir/ami-manifest-path" http://169.254.169.254/1.0/meta-data/ami-manifest-path
+-(umask 077 && get_imds -o "$metaDir/user-data" http://169.254.169.254/1.0/user-data)
++(umask 077 && get_imds -o "$metaDir/user-data" http://169.254.169.254/1.0/user-data && try_decompress "$metaDir/user-data")
+ get_imds -o "$metaDir/hostname" http://169.254.169.254/1.0/meta-data/hostname
+ get_imds -o "$metaDir/public-keys-0-openssh-key" http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key

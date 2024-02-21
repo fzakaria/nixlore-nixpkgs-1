@@ -1,39 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.autoit-ripper: 1.1.1 -> 1.1.2
-Date: Wed, 21 Feb 2024 03:52:05 +0000
-Message-ID: <290350.patch.19f52860390a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.autoit-ripper: refactor
+Date: Wed, 21 Feb 2024 03:52:06 +0000
+Message-ID: <290350.patch.4750d55cb055@nixpkgs.nixlore.dev>
 In-Reply-To: <290350@nixpkgs.nixlore.dev>
 References: <290350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290350/commits/19f52860390aeb254080186527d9948c714b540e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290350/commits/4750d55cb0550aeebd1336ef2d4b6931f84a8bbe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/autoit-ripper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/autoit-ripper/default.nix   | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/autoit-ripper/default.nix b/pkgs/development/python-modules/autoit-ripper/default.nix
-index ed0c716bbc95..d97f1dc78a44 100644
+index d97f1dc78a44..0789f6bcc9a7 100644
 --- a/pkgs/development/python-modules/autoit-ripper/default.nix
 +++ b/pkgs/development/python-modules/autoit-ripper/default.nix
-@@ -7,14 +7,14 @@
+@@ -3,12 +3,13 @@
+ , fetchPypi
+ , pefile
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "autoit-ripper";
--  version = "1.1.1";
-+  version = "1.1.2";
-   format = "setuptools";
+   version = "1.1.2";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-a30SDJdKoljWjV0O1sZ35NnQPFcJ0XOPcmTanozWpHY=";
-+    hash = "sha256-+BHWDkeVewoRUgaHln5TyoajpCvJiowCiC2dFYyp1MA=";
+@@ -17,15 +18,19 @@ buildPythonPackage rec {
+     hash = "sha256-+BHWDkeVewoRUgaHln5TyoajpCvJiowCiC2dFYyp1MA=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
+-    pefile
+-  ];
+-
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "pefile==2019.4.18" "pefile>=2019.4.18"
++      --replace-fail "pefile==2019.4.18" "pefile>=2019.4.18"
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    pefile
++  ];
++
+   # Project has no tests
+   doCheck = false;
+ 
+@@ -36,6 +41,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module to extract AutoIt scripts embedded in PE binaries";
+     homepage = "https://github.com/nazywam/AutoIt-Ripper";
++    changelog = "https://github.com/nazywam/AutoIt-Ripper/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

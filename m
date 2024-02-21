@@ -1,15 +1,17 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.resumeDevice: document this needs to be specified for systemd stage1
-Date: Tue, 20 Feb 2024 18:18:27 +0000
-Message-ID: <278122.c1954804372@nixpkgs.nixlore.dev>
-In-Reply-To: <278122@nixpkgs.nixlore.dev>
-References: <278122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: init at 0.10.1
+Date: Wed, 21 Feb 2024 10:52:19 +0000
+Message-ID: <278126.c1956386686@nixpkgs.nixlore.dev>
+In-Reply-To: <278126@nixpkgs.nixlore.dev>
+References: <278126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278122#issuecomment-1954804372
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278126#issuecomment-1956386686
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that systemd 255 has been released, I've just tested this and it doesn't appear to be the case.  If I don't specify this option my machine never resumes from hibernation.  If this is expected behavriour, should I raise an issue?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-xr-nightly-packages-for-xr-ar-vr-tools-and-apps/40083/1

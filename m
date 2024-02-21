@@ -1,26 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelet: set kubelet parameters via an intermediate configuration file
-Date: Wed, 21 Feb 2024 04:52:56 +0000
-Message-ID: <290119.rc1496907749@nixpkgs.nixlore.dev>
-In-Reply-To: <290119.rc1496719754@nixpkgs.nixlore.dev>
-References: <290119@nixpkgs.nixlore.dev> <290119.rc1496719754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: 1.4.160 -> 1.5.6
+Date: Wed, 21 Feb 2024 06:12:50 +0000
+Message-ID: <290130.merged.1708495970@nixpkgs.nixlore.dev>
+In-Reply-To: <290130@nixpkgs.nixlore.dev>
+References: <290130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290119#discussion_r1496907749
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290130
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-> @@ -33,6 +33,41 @@ let
->  
->    kubeconfig = top.lib.mkKubeConfig "kubelet" cfg.kubeconfig;
->  
-> +  # Flag based settings are deprecated, use the `--config` flag with a
-> +  # `KubeletConfiguration` struct.
-> +  # https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/
-> +  #
-> +  # NOTE: registerWithTains requires a []core/v1.Taint, therefore requires
-
-Nice catch :+1: fixed in force push
+Merged into master as 175b1e037093152eecdc4e877667862e4007955a.

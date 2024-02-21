@@ -1,56 +1,56 @@
-From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: polling_condition argument seconds_interval is not passed down into retry mechanism
-Date: Wed, 21 Feb 2024 10:44:12 +0000
-Message-ID: <290405@nixpkgs.nixlore.dev>
+Subject: Documentation: akkoma federation policies chapter contains wrong example + typo
+Date: Wed, 21 Feb 2024 10:49:51 +0000
+Message-ID: <290406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290405
-X-GitHub-Login: Bert-Proesmans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290406
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In the nixos test driver there is an attribute available to continuously poll a set of condition parallel to a block of imperative test code.
-When calling `<polling_condition_fn>.wait()`, `<polling_condition_fn>` function is **executed every second.** This is not expected behaviour according to API contract and documentation.
+## Problem
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create test case with generic machine machine configuration bound to node attribute `machine`
-2. Append to testScript
-```python
-@polling_condition(seconds_interval=5)
-def do_poll():
-   machine.fail("ping -c 1 127.0.0.1", timeout=1)
+https://nixos.org/manual/nixos/unstable/#modules-services-akkoma-federation-policies
 
-do_poll().wait(timeout=60)
+In this chapter there is a proposed skeleton for [:mrf_simple](https://docs.akkoma.dev/stable/configuration/cheatsheet/#mrf_simple) configuration, but it ignored by akkoma as is.
+Akkoma expects a list of tuples, while the proposed config uses an Elixir map.
+
+There is also a typo in https://nixos.org/manual/nixos/unstable/#modules-services-akkoma-service-configuration where `registration_open = false` should be replaced by `registrations_open = false` (should I open a separate issue?).
+
+## Proposal
+
+Replace `mkMap { ... }` with `map mkTuple [ ... ]`.
+For instance to reject all messages from example.com because of spam, do this:
 ```
-3. Run test (test will fail after 60 seconds, as designed)
-
-### Expected behavior
-The do_poll method is run every 5 seconds, as instructed by the argument `seconds_interval` of function attribute `polling_condition`.
-
-### Additional context
-Poll.wait() calls into machine.py#retry(). The retry function has statement `time.sleep(1)`.
-
-https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/lib/test-driver/test_driver/driver.py#L255-L255
-
-https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/lib/test-driver/test_driver/machine.py#L123-L123
-
-### Notify maintainers
-No maintainers hardcoded for the nixos test-driver package. Pinging @Synthetica9 because of git blame result on function Poll.wait()
-
-### Metadata
-Flake, lib from input `github:NixOS/nixpkgs/nixos-23.11`
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.11 (Tapir), 23.11.20230828.48516a8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/9y932x095yqpr33blix323r3ybn75c27-source`
+reject = map mkTuple [
+  ["example.com" "spam"]
+];
 ```
+instead of
+```
+reject = mkMap {
+  "example.com" = "spam";
+}
+```
+Using the configuration as proposed above, akkoma corretly loads the configuration and it is visible in nodeinfo.
+
+Also, again, replace `registration_open = false` with `registrations_open = false`.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -59,4 +59,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290405
+GitHub: https://github.com/NixOS/nixpkgs/issues/290406

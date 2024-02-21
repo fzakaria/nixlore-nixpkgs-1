@@ -1,51 +1,79 @@
-From: "universenox" <universenox@users.noreply.github.com>
+From: "Kimberly Swanson" <khswanson24@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: add guiPasswordFile option
-Date: Wed, 21 Feb 2024 20:14:11 +0000
-Message-ID: <290485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: add guiPasswordFile option
+Date: Wed, 21 Feb 2024 20:14:12 +0000
+Message-ID: <290485.patch.61015ad8032c@nixpkgs.nixlore.dev>
+In-Reply-To: <290485@nixpkgs.nixlore.dev>
+References: <290485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485/commits/61015ad8032ce09607bb2554421cfdcba6122d61
 X-GitHub-Login: universenox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds an option so that you can set the syncthing gui password from a file, ie, using sops-nix.
-
-Similar to this PR which I only noticed afterwards https://github.com/NixOS/nixpkgs/pull/121811 and is related to some discussion here https://github.com/NixOS/nixpkgs/issues/85336.
-
-## Things done
-I tested that with setting `guiPasswordFile = "${config.sops.secrets."syncthing-gui-pw".path}";` and `settings.gui.user="kim";` inside `services.syncthing` that I was asked prompted for credentials on launching the web gui and that it accepted the ones expected. Also tried with different password values; I use mkpasswd output rather than the plaintext password into the curl argument to avoid issues with special characters as seen by bash/json.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/syncthing.nix | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290485
-base-commit: a2c8bd06d5aa11e77afdd8ae201f0851ac7d79b7
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 70a96e4740d6..f55c419db304 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -236,13 +236,14 @@ let
+     +
+       /*
+         Now we update the other settings defined in cleanedConfig which are not
+-        "folders" or "devices".
++        "folders", "devices", or the "guiPasswordFile".
+       */
+       (lib.pipe cleanedConfig [
+         builtins.attrNames
+         (lib.subtractLists [
+           "folders"
+           "devices"
++          "guiPasswordFile"
+         ])
+         (map (subOption: ''
+           curl -X PUT -d ${
+@@ -251,6 +252,12 @@ let
+         ''))
+         (lib.concatStringsSep "\n")
+       ])
++    +
++      # Now we hash the contents of guiPasswordFile and use the result to update the gui password
++      (lib.optionalString (cfg.guiPasswordFile != null) ''
++        ${pkgs.mkpasswd}/bin/mkpasswd -m bcrypt --stdin <"${cfg.guiPasswordFile}" | tr -d "\n" > "$RUNTIME_DIRECTORY/password_bcrypt"
++        curl -X PATCH --variable "pw_bcrypt@$RUNTIME_DIRECTORY/password_bcrypt" --expand-json '{ "password": "{{pw_bcrypt}}" }' ${curlAddressArgs "/rest/config/gui"}
++      '')
+     + ''
+       # restart Syncthing if required
+       if curl ${curlAddressArgs "/rest/config/restart-required"} |
+@@ -285,6 +292,14 @@ in
+         '';
+       };
+ 
++      guiPasswordFile = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Path to file containing the plaintext password for Syncthing's GUI.
++        '';
++      };
++
+       overrideDevices = mkOption {
+         type = types.bool;
+         default = true;
+@@ -837,6 +852,12 @@ in
+           from the configuration, creating path conflicts.
+         '';
+       }
++      {
++        assertion = (cfg.settings.gui.password or false) -> cfg.guiPasswordFile == null;
++        message = ''
++          Please use only one of services.syncthing.settings.gui.password or services.syncthing.guiPasswordFile.
++        '';
++      }
+     ];
+ 
+     networking.firewall = mkIf cfg.openDefaultPorts {

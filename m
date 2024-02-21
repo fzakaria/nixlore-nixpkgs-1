@@ -1,18 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lightning: 2.2.2 -> 2.2.3
-Date: Wed, 21 Feb 2024 13:21:59 +0000
-Message-ID: <287768.c1956641227@nixpkgs.nixlore.dev>
-In-Reply-To: <287768@nixpkgs.nixlore.dev>
-References: <287768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
+Date: Wed, 21 Feb 2024 16:16:35 +0000
+Message-ID: <287852.c1957160139@nixpkgs.nixlore.dev>
+In-Reply-To: <287852@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287768#issuecomment-1956641227
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#issuecomment-1957160139
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres merge not permitted: 
-bot is running in dry-run mode
-pr author is not in restricted authors list, in the list are: r-ryantm
-pkgs/top-level/all-packages.nix is not in pkgs/by-name/
+I have also added a forgotten feature `buildFactorApplication` and added proper documentation in the Nixpkgs manual.

@@ -1,47 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "usul0184" <usul0184@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-notify_push.test_client: add meta
-Date: Wed, 21 Feb 2024 23:15:09 +0000
-Message-ID: <290507.patch.16e379fa03c0@nixpkgs.nixlore.dev>
-In-Reply-To: <290507@nixpkgs.nixlore.dev>
-References: <290507@nixpkgs.nixlore.dev>
+Subject: Package request: PyExifTool
+Date: Wed, 21 Feb 2024 23:33:10 +0000
+Message-ID: <290508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290507/commits/16e379fa03c0f4b9d9d9f39920cf08a0b78e2ef0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290508
+X-GitHub-Login: usul0184
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nextcloud/with-postgresql-and-redis.nix | 2 +-
- pkgs/servers/nextcloud/notify_push.nix              | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 3c090f0d3c3b..201a3d6258fe 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -84,7 +84,7 @@ in {
-         "${withRcloneEnv} ${copySharedFile}"
-     )
-     client.wait_for_unit("multi-user.target")
--    client.execute("${pkgs.nextcloud-notify_push.passthru.test_client}/bin/test_client http://nextcloud ${adminuser} ${adminpass} >&2 &")
-+    client.execute("${pkgs.lib.getExe pkgs.nextcloud-notify_push.passthru.test_client} http://nextcloud ${adminuser} ${adminpass} >&2 &")
-     client.succeed(
-         "${withRcloneEnv} ${diffSharedFile}"
-     )
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index 10ec5a6c6589..2322c4f7eac3 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -25,6 +25,10 @@ rustPlatform.buildRustPackage rec {
-       buildAndTestSubdir = "test_client";
- 
-       cargoHash = "sha256-OUALNd64rr2qXyRNV/O+pi+dE0HYogwlbWx5DCACzyk=";
-+
-+      meta = meta // {
-+        mainProgram = "test_client";
-+      };
-     };
-     tests = {
-       inherit (nixosTests.nextcloud)
+Python library for exiftool
+
+**Metadata**
+
+* homepage URL: https://github.com/sylikc/pyexiftool
+* source URL: https://github.com/sylikc/pyexiftool
+* license: bsd and gpl3+
+* platforms: python
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290508

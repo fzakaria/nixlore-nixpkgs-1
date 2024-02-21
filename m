@@ -1,33 +1,39 @@
-From: "K900" <me@0upti.me>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] ddnet: skip tests on Darwin
-Date: Wed, 21 Feb 2024 12:26:36 +0000
-Message-ID: <290421.patch.12414839ac25@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] mesa-glu: depend on Mesa explicitly
+Date: Wed, 21 Feb 2024 12:26:37 +0000
+Message-ID: <290421.patch.5978be763c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <290421@nixpkgs.nixlore.dev>
 References: <290421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/12414839ac250ad3810fb523088151c767fe8e78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/5978be763c1cdb821660ea4f8b0c6b1f8f93843b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't really related to this change, but makes nixpkgs-review runs a lot nicer.
 ---
- pkgs/games/ddnet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/mesa-glu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index 84ecbf4e91cf..ce83238aa184 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -101,7 +101,8 @@ stdenv.mkDerivation rec {
-     "-DCLIENT=${if buildClient then "ON" else "OFF"}"
-   ];
+diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
+index bcff20f1847c..e5f7de185d95 100644
+--- a/pkgs/development/libraries/mesa-glu/default.nix
++++ b/pkgs/development/libraries/mesa-glu/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl
+ , meson, ninja
+-, pkg-config, libGL, ApplicationServices
++, pkg-config, mesa, ApplicationServices
+ , testers
+ , gitUpdater
+ }:
+@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
--  doCheck = true;
-+  # Tests loop forever on Darwin for some reason
-+  doCheck = !stdenv.isDarwin;
-   checkTarget = "run_tests";
+   nativeBuildInputs = [ meson ninja pkg-config ];
+-  propagatedBuildInputs = [ libGL ]
++  propagatedBuildInputs = [ mesa ]
+     ++ lib.optional stdenv.isDarwin ApplicationServices;
  
-   postInstall = lib.optionalString (!buildClient) ''
+   outputs = [ "out" "dev" ];

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tests.nixpkgs-check-by-name: Syntactic `callPackage` detection and allow new package variants
-Date: Mon, 19 Feb 2024 10:25:31 +0000
-Message-ID: <285089.c1952142375@nixpkgs.nixlore.dev>
-In-Reply-To: <285089@nixpkgs.nixlore.dev>
-References: <285089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] add pkgConfigModules metadata to some dependencies of gtk
+Date: Wed, 21 Feb 2024 15:24:38 +0000
+Message-ID: <285125.c1956936079@nixpkgs.nixlore.dev>
+In-Reply-To: <285125@nixpkgs.nixlore.dev>
+References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089#issuecomment-1952142375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125#issuecomment-1956936079
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-54/39990/1
+We can close this for #290448

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.119.3 -> 3.122.5, use appimage
-Date: Wed, 21 Feb 2024 18:24:50 +0000
-Message-ID: <278953.c1957628144@nixpkgs.nixlore.dev>
-In-Reply-To: <278953@nixpkgs.nixlore.dev>
-References: <278953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo_5: Init at 5.0.2
+Date: Wed, 21 Feb 2024 21:01:37 +0000
+Message-ID: <278896.r1894406947@nixpkgs.nixlore.dev>
+In-Reply-To: <278896@nixpkgs.nixlore.dev>
+References: <278896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278953#issuecomment-1957628144
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278896#pullrequestreview-1894406947
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3485
+Reviewed-by: dpausp <dpausp@users.noreply.github.com>

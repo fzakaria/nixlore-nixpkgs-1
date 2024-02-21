@@ -1,47 +1,38 @@
-From: "stalkerhumanoid" <stalkerhumanoid@users.noreply.github.com>
+From: "stalkerhumanoid" <yamamoto.artie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update beets unstable
-Date: Wed, 21 Feb 2024 01:59:44 +0000
-Message-ID: <290335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update beets-unstable to 2024-01-17
+Date: Wed, 21 Feb 2024 01:59:45 +0000
+Message-ID: <290335.patch.73e91f1cf1af@nixpkgs.nixlore.dev>
+In-Reply-To: <290335@nixpkgs.nixlore.dev>
+References: <290335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290335/commits/73e91f1cf1af0aeb2d9d77ab62893e0c952c6619
 X-GitHub-Login: stalkerhumanoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/beets/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290335
-base-commit: 4b701257ce81feec45c50a38054589ad3cce0c76
+diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+index 391974c4a4fd..0f705342338f 100644
+--- a/pkgs/tools/audio/beets/default.nix
++++ b/pkgs/tools/audio/beets/default.nix
+@@ -70,12 +70,12 @@ lib.makeExtensible (self: {
+ 
+   beets-unstable = callPackage ./common.nix {
+     inherit python3Packages;
+-    version = "unstable-2023-10-26";
++    version = "unstable-2024-01-17";
+     src = fetchFromGitHub {
+       owner = "beetbox";
+       repo = "beets";
+-      rev = "6655760732100f5387fad2d2890c015ee5039981";
+-      hash = "sha256-Nz9BHtacYpJMLmB3f9WFg6GvMa+BuUhiNbJ9cyannek=";
++      rev = "7f1250dd0a286b099d032fe65d1c287b0ed37d46";
++      hash = "sha256-XZEJeG0s6xEjhzxYvroGhFJ9hrIRZfVyccA1RkL1Vxc=";
+     };
+     extraPatches = [
+       # Bash completion fix for Nix

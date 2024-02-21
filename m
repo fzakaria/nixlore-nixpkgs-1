@@ -1,91 +1,95 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] Add meta.pkgConfigModules to gtk4 and dependencies
-Date: Wed, 21 Feb 2024 15:19:55 +0000
-Message-ID: <290448@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] gtk4: add meta.pkgConfigModules and tests.pkg-config
+Date: Wed, 21 Feb 2024 15:19:56 +0000
+Message-ID: <290448.patch.c28dc44c0130@nixpkgs.nixlore.dev>
+In-Reply-To: <290448@nixpkgs.nixlore.dev>
+References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/c28dc44c0130d2bce00308e0e6d13f4f93d11aaa
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is PR #285125 from @eldritch-cookie, with review comments fixed, and rebased.
-
-## Things done
-
-Built on platform: `x86_64-linux`
-
-I used the following file to test the changes:
-```nix
-{ pkgs ? import ./default.nix { } }:
-
-with pkgs;
-
-let
-  changed = [
-    appstream
-    expat
-    fontconfig
-    fribidi
-    graphene
-    gtk4
-    isocodes
-    libadwaita
-    libdeflate
-    libepoxy
-    libffi
-    libtiff
-    libxkbcommon
-    libxml2
-    pango
-    pixman
-    graphite2
-    tracker
-    vulkan-loader
-    wayland
-    xz
-  ];
-
-  relevant = [
-    libxml2Python
-  ];
-
-in
-{
-  together = linkFarmFromDrvs "eval-meta-pkgConfigModules" (changed ++ relevant);
-
-  newChecks = linkFarmFromDrvs "test-pkgConfigModules"
-    (lib.concatMap (drv: map (output: output.tests.pkg-config) drv.all) changed);
-
-  metas = let
-    dumpJSON = xs: "[\n${lib.concatMapStringsSep ",\n" builtins.toJSON xs}\n]\n";
-    getMeta = drv: builtins.removeAttrs drv.meta [ "pkgConfigModules" "position" ];
-  in
-    runCommandLocal "metas.json" {
-    nativeBuildInputs = [ jq ];
-    metas = dumpJSON (map getMeta changed);
-  } ''
-    jq . <<< "$metas" > $out
-  '';
-}
-```
-To ensure that only package `meta` has changed, not the derivations, I compare store paths before and after applying these changes:
-```
-$ nix path-info -f ./test-meta-pkgConfigModules.nix together
-/nix/store/q072z4gx5wa16lw15rjh7r4cy867vki7-eval-meta-pkgConfigModules
-```
-And to run `testers.hasPkgConfigModules` for each modified package:
-```
-$ nix build -L -f test-meta-pkgConfigModules.nix newChecks
-```
-Checking that `meta` has not changed for any package (besides `meta.pkgConfigModules`), I run this before and after applying these changes, and check that the resulting file is exactly the same:
-```
-$ nix build -L -f test-meta-pkgConfigModules.nix metas -o metas-after
-```
-
+Co-authored-by: Rodney Lorrimar <dev@rodney.id.au>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290448
-base-commit: f433c05d56393df721d791029402f676d262c399
+ pkgs/development/libraries/gtk/4.x.nix | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 2d14823accf4..f56a6eaad013 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -54,6 +54,7 @@
+ , Cocoa
+ , libexecinfo
+ , broadwaySupport ? true
++, testers
+ }:
+ 
+ let
+@@ -66,7 +67,7 @@ let
+ 
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+   version = "4.12.4";
+ 
+@@ -79,7 +80,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
++    url = with finalAttrs; "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+     sha256 = "umfGSY5Vmfko7a+54IoyCt+qUKsvDab8arIlL8LVdSA=";
+   };
+ 
+@@ -109,7 +110,7 @@ stdenv.mkDerivation rec {
+     wayland-scanner
+   ] ++ lib.optionals vulkanSupport [
+     shaderc # for glslc
+-  ] ++ setupHooks;
++  ] ++ finalAttrs.setupHooks;
+ 
+   buildInputs = [
+     libxkbcommon
+@@ -245,7 +246,7 @@ stdenv.mkDerivation rec {
+ 
+     for program in ''${demos[@]}; do
+       wrapProgram $dev/bin/$program \
+-        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
++        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${finalAttrs.pname}-${finalAttrs.version}"
+     done
+   '' + lib.optionalString x11Support ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+@@ -258,6 +259,11 @@ stdenv.mkDerivation rec {
+       versionPolicy = "odd-unstable";
+       attrPath = "gtk4";
+     };
++    tests = {
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++    };
+   };
+ 
+   meta = with lib; {
+@@ -276,6 +282,13 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl2Plus;
+     maintainers = teams.gnome.members ++ (with maintainers; [ raskin ]);
+     platforms = platforms.all;
+-    changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${version}/NEWS";
++    changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${finalAttrs.version}/NEWS";
++    pkgConfigModules = [
++      "gtk4"
++      "gtk4-broadway"
++      "gtk4-unix-print"
++      "gtk4-wayland"
++      "gtk4-x11"
++    ];
+   };
+-}
++})

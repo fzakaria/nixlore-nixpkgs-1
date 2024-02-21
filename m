@@ -1,66 +1,19 @@
-From: "Alesya Huzik" <public@aguzik.net>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-monitor-config: init at unstable-2023-09-26
-Date: Wed, 21 Feb 2024 14:44:38 +0000
-Message-ID: <290444.patch.054bec14dbee@nixpkgs.nixlore.dev>
-In-Reply-To: <290444@nixpkgs.nixlore.dev>
-References: <290444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.123.0 -> 0.123.1
+Date: Wed, 21 Feb 2024 14:44:58 +0000
+Message-ID: <290439.c1956809115@nixpkgs.nixlore.dev>
+In-Reply-To: <290439@nixpkgs.nixlore.dev>
+References: <290439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290444/commits/054bec14dbeec5e41f7903caba835f3e9bdf296e
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290439#issuecomment-1956809115
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gn/gnome-monitor-config/package.nix       | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/gn/gnome-monitor-config/package.nix
+Result of `nixpkgs-review pr 290439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/gn/gnome-monitor-config/package.nix b/pkgs/by-name/gn/gnome-monitor-config/package.nix
-new file mode 100644
-index 000000000000..2e537e857859
---- /dev/null
-+++ b/pkgs/by-name/gn/gnome-monitor-config/package.nix
-@@ -0,0 +1,41 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, cairo
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-monitor-config";
-+  version = "unstable-2023-09-26";
-+
-+  src = fetchFromGitHub {
-+    owner = "jadahl";
-+    repo = "gnome-monitor-config";
-+    rev = "04b854e6411cd9ca75582c108aea63ae3c202f0e";
-+    hash = "sha256-uVWhQ5SCyadDkeOd+pY2cYZAQ0ZvWMlgndcr1ZIEf50=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ cairo ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp src/gnome-monitor-config $out/bin/
-+  '';
-+
-+  meta = with lib; {
-+    description = "CLI tool to configure monitors in gnome";
-+    homepage = "https://github.com/jadahl/gnome-monitor-config";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ ahuzik ];
-+    platforms = platforms.linux;
-+  };
-+}
+  1 package built:
+
+- hugo

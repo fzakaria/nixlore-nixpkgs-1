@@ -1,113 +1,49 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Should we enforce `passthru.tests` to be an attrset (and not a list)?
-Date: Wed, 21 Feb 2024 21:59:24 +0000
-Message-ID: <290492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: 6.6.2 -> 6.6.3
+Date: Wed, 21 Feb 2024 22:00:03 +0000
+Message-ID: <290493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290492
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290493
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Changes: https://wiki.mercurial-scm.org/Release6.6
 
-At [current master](https://github.com/NixOS/nixpkgs/commits/c55877fec80f586f8205c98ae3024bcc05e04689):
+## Description of changes
 
-- There are 19978 evaluable top-level packages:
-   ```
-   pkgs = import <nixpkgs> {}
-   evaluable = pkg: (builtins.tryEval pkg).success
-   evaluablePkgs = pkgs.lib.filterAttrs (_name: pkg: evaluable pkg) pkgs
-   builtins.length (builtins.attrNames evaluablePkgs)
-   ```
-- 2144 of these have `passthru.tests`:
+## Things done
 
-   ```
-   hasTests = pkg: (pkg.passthru or {}) ? tests
-   testedPkgs = pkgs.lib.filterAttrs (_name: pkg: hasTests pkg) evaluablePkgs
-   builtins.length (builtins.attrNames testedPkgs)
-   ```
-- 2138 of these evaluate:
-
-   ```
-   testable =  pkg: (builtins.tryEval pkg.passthru.tests).success
-   testablePkgs = pkgs.lib.filterAttrs (_name: pkg: testable pkg) testedPkgs
-   builtins.length (builtins.attrNames testablePkgs)
-   ```
-- 2081 of these are attrlists:
-
-   ```
-   builtins.length (builtins.attrNames (pkgs.lib.filterAttrs (_name: pkg: builtins.isAttrs pkg.passthru.tests) testablePkgs))
-   ```
-- 57 (2.7%) of these are lists:
-
-   ```
-   builtins.length (builtins.attrNames (pkgs.lib.filterAttrs (_name: pkg: builtins.isList pkg.passthru.tests) testablePkgs))
-   ```
-The packages where `passthru.tests` is a list:
-```json
-[
-  "betterbird-unwrapped",
-  "docker-client",
-  "firefox-beta-unwrapped",
-  "firefox-devedition-unwrapped",
-  "firefox-esr-115-unwrapped",
-  "firefox-esr-unwrapped",
-  "firefox-unwrapped",
-  "floorp-unwrapped",
-  "jre17_minimal",
-  "jre_minimal",
-  "librewolf-unwrapped",
-  "linux",
-  "linux-libre",
-  "linux-rt",
-  "linux-rt_5_10",
-  "linux-rt_5_15",
-  "linux-rt_5_4",
-  "linux-rt_6_1",
-  "linux-rt_latest",
-  "linux_4_19",
-  "linux_4_19_hardened",
-  "linux_5_10",
-  "linux_5_10_hardened",
-  "linux_5_15",
-  "linux_5_15_hardened",
-  "linux_5_4",
-  "linux_5_4_hardened",
-  "linux_6_1",
-  "linux_6_1_hardened",
-  "linux_6_5",
-  "linux_6_5_hardened",
-  "linux_6_6",
-  "linux_6_6_hardened",
-  "linux_6_7",
-  "linux_6_7_hardened",
-  "linux_hardened",
-  "linux_latest",
-  "linux_latest-libre",
-  "linux_lqx",
-  "linux_rpi0",
-  "linux_rpi02w",
-  "linux_rpi1",
-  "linux_rpi2",
-  "linux_rpi3",
-  "linux_rpi4",
-  "linux_testing",
-  "linux_xanmod",
-  "linux_xanmod_latest",
-  "linux_xanmod_stable",
-  "linux_zen",
-  "raylib",
-  "thunderbird-unwrapped",
-  "xulrunner",
-  "zfs",
-  "zfsStable",
-  "zfsUnstable",
-  "zfs_2_1"
-]
-```
-Would it be possible to convert these to attrsets, and enforce that `passthru.tests` should be an attrset, for ease of development?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290492
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290493
+base-commit: 897e2da9daaaabfaf0bf2d3fbf6cba6529c159ef

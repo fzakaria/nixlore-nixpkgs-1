@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.signify: relax pyasn1 constraint
-Date: Wed, 21 Feb 2024 05:43:50 +0000
-Message-ID: <290036.merged.1708494230@nixpkgs.nixlore.dev>
-In-Reply-To: <290036@nixpkgs.nixlore.dev>
-References: <290036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmark3: 4.17768 -> 4.18218
+Date: Wed, 21 Feb 2024 06:07:25 +0000
+Message-ID: <289877.r1892174358@nixpkgs.nixlore.dev>
+In-Reply-To: <289877@nixpkgs.nixlore.dev>
+References: <289877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290036
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289877#pullrequestreview-1892174358
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30447f49798575663118d374b108845178fe4039.
+Approved.
+
+cli runs fine, don't have hardware handy to test atm
+
+Reviewed-by: nyanotech <nyanotech@users.noreply.github.com>

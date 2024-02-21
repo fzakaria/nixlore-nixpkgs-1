@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.whoisdomain: init at 1.20240129.1
-Date: Wed, 21 Feb 2024 13:59:39 +0000
-Message-ID: <290435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.whoisdomain: init at 1.20240129.1
+Date: Wed, 21 Feb 2024 13:59:40 +0000
+Message-ID: <290435.patch.ed68c860e90b@nixpkgs.nixlore.dev>
+In-Reply-To: <290435@nixpkgs.nixlore.dev>
+References: <290435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290435/commits/ed68c860e90be4252e36859f8495302df35ac9a5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,68 @@ Content-Transfer-Encoding: 8bit
 Module to perform whois lookups
 
 https://github.com/mboot-github/WhoisDomain
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/whoisdomain/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/whoisdomain/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290435
-base-commit: 153bd5e4b0450671a06e315f008c541b02ed2715
+diff --git a/pkgs/development/python-modules/whoisdomain/default.nix b/pkgs/development/python-modules/whoisdomain/default.nix
+new file mode 100644
+index 000000000000..08dd213c3bec
+--- /dev/null
++++ b/pkgs/development/python-modules/whoisdomain/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, hatchling
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "whoisdomain";
++  version = "1.20240129.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "mboot-github";
++    repo = "WhoisDomain";
++    rev = "refs/tags/${version}";
++    hash = "sha256-nRj/WkYjMZuQoYF+QFIHABlek4DxvvEnOTeFYLHYvZc=";
++  };
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  pythonImportsCheck = [
++    "whoisdomain"
++  ];
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Module to perform whois lookups";
++    homepage = "https://github.com/mboot-github/WhoisDomain";
++    changelog = "https://github.com/mboot-github/WhoisDomain/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 317059621291..bb2c1afa7ea1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16278,6 +16278,8 @@ self: super: with self; {
+ 
+   whois-api = callPackage ../development/python-modules/whois-api { };
+ 
++  whoisdomain = callPackage ../development/python-modules/whoisdomain { };
++
+   whoosh = callPackage ../development/python-modules/whoosh { };
+ 
+   widgetsnbextension = callPackage ../development/python-modules/widgetsnbextension { };

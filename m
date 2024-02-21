@@ -1,16 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.8.2 -> 10.8.3
+Subject: [PATCH 1/1] fastly: 10.8.2 -> 10.8.3
 Date: Wed, 21 Feb 2024 22:54:59 +0000
-Message-ID: <290484.c1958229809@nixpkgs.nixlore.dev>
-In-Reply-To: <290484@nixpkgs.nixlore.dev>
-References: <290484@nixpkgs.nixlore.dev>
+Message-ID: <290504.patch.202dd1130282@nixpkgs.nixlore.dev>
+In-Reply-To: <290504@nixpkgs.nixlore.dev>
+References: <290504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290484#issuecomment-1958229809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290504/commits/202dd1130282134fb069678cc1bb4d3c80c21676
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #290504
+(cherry picked from commit 900c4d849c698345cfdae06b8ff58fd5f79a24ba)
+---
+ pkgs/misc/fastly/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index 3faca59c4390..e107a5b3d666 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "10.8.2";
++  version = "10.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IUdpnbYxwiS1ibmqvULAhXRAzr9hmJeRKVWo2w1Odrk=";
++    hash = "sha256-vxtO1QR3ltDWJc6aktIXiywHDez+djeNs8IQHDMYngc=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -33,7 +33,7 @@ buildGoModule rec {
+     "cmd/fastly"
+   ];
+ 
+-  vendorHash = "sha256-EzryGtjLwxyqjVt544LFBEO8T3Shte60C8RO0Uo2Boc=";
++  vendorHash = "sha256-lTpj9fZ4SJzOdLwIVZxiZCUJxHC41BvwvDOctwckO5k=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

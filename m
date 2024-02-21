@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] salt: 3006.6 -> 3006.7
-Date: Wed, 21 Feb 2024 20:51:33 +0000
-Message-ID: <290486.patch.167f334f73f0@nixpkgs.nixlore.dev>
-In-Reply-To: <290486@nixpkgs.nixlore.dev>
-References: <290486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.imagededup: fix build
+Date: Wed, 21 Feb 2024 20:51:40 +0000
+Message-ID: <290474.rc1498296765@nixpkgs.nixlore.dev>
+In-Reply-To: <290474.rc1498290299@nixpkgs.nixlore.dev>
+References: <290474@nixpkgs.nixlore.dev> <290474.rc1498290299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290486/commits/167f334f73f0d0dd0ba52c2142937f4d6043b709
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290474#discussion_r1498296765
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/salt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
+> @@ -23,50 +25,57 @@ let
+> [...]
+>      hash = "sha256-I6uLzVvb72GnpDuRrcrYH2Iv1/NvtJNaVpgo13iIxE4=";
+>    };
+>  in
+>  buildPythonPackage rec {
+>    pname = "imagededup";
+>    version = "0.3.2";
+> -  format = "setuptools";
+> +  pypject = true;
 
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index a08e4c5a812a..9988029f1f77 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -11,12 +11,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3006.6";
-+  version = "3006.7";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X6tojYa3Dh6ExRtMqlZfNnGVBQaBPDcp1EQIzC9a+8M=";
-+    hash = "sha256-7ZLSG4TrnUefk7qJRoRTQIEX4NwQEGFCFJmejQwhCv0=";
-   };
- 
-   patches = [
+Yes :see_no_evil:

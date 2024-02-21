@@ -1,17 +1,17 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawterm: unstable-2023-12-23 -> unstable-2024-02-18
-Date: Wed, 21 Feb 2024 14:39:36 +0000
-Message-ID: <290364.r1893394319@nixpkgs.nixlore.dev>
-In-Reply-To: <290364@nixpkgs.nixlore.dev>
-References: <290364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.blackjax: 1.1.0 -> 1.1.1
+Date: Wed, 21 Feb 2024 14:41:48 +0000
+Message-ID: <290408.r1893399849@nixpkgs.nixlore.dev>
+In-Reply-To: <290408@nixpkgs.nixlore.dev>
+References: <290408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290364#pullrequestreview-1893394319
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290408#pullrequestreview-1893399849
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openai: 1.12.0 -> 1.13.2
-Date: Wed, 21 Feb 2024 01:36:03 +0000
-Message-ID: <290333.patch.9dfe6ffa93a0@nixpkgs.nixlore.dev>
-In-Reply-To: <290333@nixpkgs.nixlore.dev>
-References: <290333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbd: init at 1.37
+Date: Wed, 21 Feb 2024 01:36:09 +0000
+Message-ID: <290280.rc1496757203@nixpkgs.nixlore.dev>
+In-Reply-To: <290280.patch.8cdaf9cd1492@nixpkgs.nixlore.dev>
+References: <290280@nixpkgs.nixlore.dev> <290280.patch.8cdaf9cd1492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290333/commits/9dfe6ffa93a0108f825b693a7ed18c7e1c55e015
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290280#discussion_r1496757203
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sb/sbd/package.nix b/pkgs/by-name/sb/sbd/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "sbd";
+> +  version = "1.36";
+> +
+> +  src = fetchurl {
+> +    url = "https://dl.packetstormsecurity.net/UNIX/netcat/sbd-${finalAttrs.version}.tar.gz";
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 5b8140e1d0a3..dab58b533265 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.12.0";
-+  version = "1.13.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7.1";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-v623+dxttNDAfVh+2h64SqT4FvaOGRe0zvHCchIy/Wg=";
-+    hash = "sha256-3otPmMVV/Wx7k/oec5c1r6GcZGzhMSKifJB8S5nBSZw=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    url = "https://web.archive.org/web/20220626230420/http://www.tigerteam.se/dl/sbd/sbd-${finalAttrs.version}.tar.gz"
+```
+the packetsotrmsecurity url failed for me.
+```console
+ curl  -O https://dl.packetstormsecurity.net/UNIX/netcat/sbd-1.36.tar.gz
+curl: (7) Failed to connect to dl.packetstormsecurity.net port 443 after 18 ms: Connection refused
+```
+
+oh it is on the pihole block list...

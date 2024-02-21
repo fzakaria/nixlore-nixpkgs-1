@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.aiohue: 4.7.0 -> 4.7.1
-Date: Wed, 21 Feb 2024 08:11:34 +0000
-Message-ID: <288982.c1956098171@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2024 08:13:28 +0000
+Message-ID: <288982.c1956100906@nixpkgs.nixlore.dev>
 In-Reply-To: <288982@nixpkgs.nixlore.dev>
 References: <288982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288982#issuecomment-1956098171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288982#issuecomment-1956100906
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 288982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages failed to build:
+  3 packages failed to build:
 
-- home-assistant-component-tests.rpi_power
-- home-assistant-component-tests.songpal
 - home-assistant-component-tests.telegram
 - home-assistant-component-tests.telegram_bot
-- home-assistant-component-tests.unifi
 - home-assistant-component-tests.wyoming
 
-  803 packages built:
+  806 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -589,6 +586,7 @@ Result of `nixpkgs-review pr 288982` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.roku
 - home-assistant-component-tests.roomba
 - home-assistant-component-tests.roon
+- home-assistant-component-tests.rpi_power
 - home-assistant-component-tests.rss_feed_template
 - home-assistant-component-tests.rtsp_to_webrtc
 - home-assistant-component-tests.ruckus_unleashed
@@ -648,6 +646,7 @@ Result of `nixpkgs-review pr 288982` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.soma
 - home-assistant-component-tests.somfy_mylink
 - home-assistant-component-tests.sonarr
+- home-assistant-component-tests.songpal
 - home-assistant-component-tests.sonos
 - home-assistant-component-tests.soundtouch
 - home-assistant-component-tests.spaceapi
@@ -740,6 +739,7 @@ Result of `nixpkgs-review pr 288982` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.twitch
 - home-assistant-component-tests.uk_transport
 - home-assistant-component-tests.ukraine_alarm
+- home-assistant-component-tests.unifi
 - home-assistant-component-tests.unifiprotect
 - home-assistant-component-tests.universal
 - home-assistant-component-tests.upb

@@ -1,38 +1,98 @@
-From: "emilylange" <git@emilylange.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chromium: unbreak overwritten `gn`
-Date: Wed, 21 Feb 2024 16:29:43 +0000
-Message-ID: <290453.patch.27a7dd0c9850@nixpkgs.nixlore.dev>
-In-Reply-To: <290453@nixpkgs.nixlore.dev>
-References: <290453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.37.2 -> 4.38.0
+Date: Wed, 21 Feb 2024 16:30:34 +0000
+Message-ID: <290436.c1957210236@nixpkgs.nixlore.dev>
+In-Reply-To: <290436@nixpkgs.nixlore.dev>
+References: <290436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290453/commits/27a7dd0c9850d5cfc6a78209e98d86ec2d441417
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290436#issuecomment-1957210236
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of 6de0b4ce3f0ef1aa8a298a7af0bef36b02e2f8c5 (more of less).
-Since this hasn't been backported before branch-off and prevents
-building our overwritten gn on 23.11 with gn 2024-01-22 (chromium M122).
----
- pkgs/applications/networking/browsers/chromium/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 290436` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 9da0f725ed56..438e142995ea 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -58,6 +58,12 @@ let
-         src = fetchgit {
-           inherit (upstream-info.deps.gn) url rev hash;
-         };
-+        # Backport of https://github.com/NixOS/nixpkgs/commit/6de0b4ce3f0ef1aa8a298a7af0bef36b02e2f8c5 (more of less).
-+        # Since this hasn't been backported before branch-off and prevents building our overwritten gn on 23.11 with
-+        # gn 2024-01-22 (chromium M122).
-+        env = oldAttrs.env or {} // {
-+          NIX_CFLAGS_COMPILE = (oldAttrs.env.NIX_CFLAGS_COMPILE or "") + " -Wno-error";
-+        };
-       });
-       recompressTarball = callPackage ./recompress-tarball.nix { };
-     });
+  44 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- openai-whisper
+- openai-whisper.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.openai-whisper
+- python311Packages.openai-whisper.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+  6 packages failed to build:
+
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+
+  24 packages built:
+
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- rclip
+- rclip.dist

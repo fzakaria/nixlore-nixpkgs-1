@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: 115.6.0 -> 115.7.0
-Date: Wed, 21 Feb 2024 09:46:44 +0000
-Message-ID: <289752.c1956263161@nixpkgs.nixlore.dev>
-In-Reply-To: <289752@nixpkgs.nixlore.dev>
-References: <289752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hypridle: init at 0.1.0, hyprlang: 0.3.2 -> 0.4.0
+Date: Wed, 21 Feb 2024 10:35:49 +0000
+Message-ID: <289630.rc1497284232@nixpkgs.nixlore.dev>
+In-Reply-To: <289630.rc1496823395@nixpkgs.nixlore.dev>
+References: <289630@nixpkgs.nixlore.dev> <289630.rc1496823395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289752#issuecomment-1956263161
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#discussion_r1497284232
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #290392
+> diff --git a/pkgs/by-name/hy/hypridle/package.nix b/pkgs/by-name/hy/hypridle/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Hyprland's idle daemon";
+> +    homepage = "https://github.com/hyprwm/hypridle";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ iogamaster ];
+> +    mainProgram = "hypridle";
+> +    inherit (wayland.meta) platforms;
+
+If other platforms aren't tested on, how would they be supported?

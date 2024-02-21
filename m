@@ -1,19 +1,37 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hypridle: init at 0.1.0, hyprlang: 0.3.2 -> 0.4.0
-Date: Wed, 21 Feb 2024 16:55:58 +0000
-Message-ID: <289630.rc1497927751@nixpkgs.nixlore.dev>
-In-Reply-To: <289630.rc1496822913@nixpkgs.nixlore.dev>
-References: <289630@nixpkgs.nixlore.dev> <289630.rc1496822913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hare: unstable-2024-02-08 -> 0.24.0
+Date: Wed, 21 Feb 2024 16:57:00 +0000
+Message-ID: <289620.c1957298761@nixpkgs.nixlore.dev>
+In-Reply-To: <289620@nixpkgs.nixlore.dev>
+References: <289620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#discussion_r1497927751
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289620#issuecomment-1957298761
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprlang/package.nix b/pkgs/by-name/hy/hyprlang/package.nix
+Result of `nixpkgs-review pr 289620` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> I have never neededg a separate commit for adding myself as a maintainer before? Why do I need to now?
+  1 package marked as broken and skipped:
 
-I don't have any issue with doing this, I just have never been requested to do this before.
+- himitsu-firefox
+
+  15 packages built:
+
+- bonsai
+- hare
+- hare.man
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-json
+- hareThirdParty.hare-png
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- harec
+- haredo
+- haredo.man
+- himitsu
+- treecat
+- treecat.man

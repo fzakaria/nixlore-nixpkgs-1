@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: namespace confusion: OCI containers / Oracle Cloud Infrastructure
-Date: Wed, 21 Feb 2024 14:10:44 +0000
-Message-ID: <289949.c1956737910@nixpkgs.nixlore.dev>
-In-Reply-To: <289949@nixpkgs.nixlore.dev>
-References: <289949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.32.3 -> 0.33.0
+Date: Wed, 21 Feb 2024 14:22:14 +0000
+Message-ID: <290025.r1893342882@nixpkgs.nixlore.dev>
+In-Reply-To: <290025@nixpkgs.nixlore.dev>
+References: <290025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289949#issuecomment-1956737910
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290025#pullrequestreview-1893342882
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a OCI maintainer, but sounds good to me. Would you be willing to open a PR? Some care would be needed to ensure deprecated aliases exists, if these images are available on 23.11
+Approved.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

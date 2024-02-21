@@ -1,91 +1,115 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.pybrowsers: init at 0.5.2
-Date: Wed, 21 Feb 2024 16:41:09 +0000
-Message-ID: <290454.patch.8f96ec330ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.webdriver-manager: init at 4.0.1
+Date: Wed, 21 Feb 2024 16:41:10 +0000
+Message-ID: <290454.patch.14e86093cc4a@nixpkgs.nixlore.dev>
 In-Reply-To: <290454@nixpkgs.nixlore.dev>
 References: <290454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290454/commits/8f96ec330ce8c50e320eae9486b0505661678f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290454/commits/14e86093cc4a3020b364740946d725deab801c58
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python library for detecting and launching browsers
+Module to manage the binary drivers for different browsers
 
-https://github.com/roniemartinez/browsers
+https://github.com/SergeyPirogov/webdriver_manager/
 ---
- .../python-modules/pybrowsers/default.nix     | 49 +++++++++++++++++++
+ .../webdriver-manager/default.nix             | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybrowsers/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webdriver-manager/default.nix
 
-diff --git a/pkgs/development/python-modules/pybrowsers/default.nix b/pkgs/development/python-modules/pybrowsers/default.nix
+diff --git a/pkgs/development/python-modules/webdriver-manager/default.nix b/pkgs/development/python-modules/webdriver-manager/default.nix
 new file mode 100644
-index 000000000000..07b686d2df69
+index 000000000000..6680fa7eea6b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybrowsers/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/webdriver-manager/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
++, packaging
++, pybrowsers
++, pytestCheckHook
++, python-dotenv
 +, pythonOlder
-+, pyxdg
++, requests
++, selenium
++, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pybrowsers";
-+  version = "0.5.2";
++  pname = "webdriver-manager";
++  version = "4.0.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "roniemartinez";
-+    repo = "browsers";
-+    rev = version;
-+    hash = "sha256-bsmOUa33VzqWCv2jhu6oukdRhWfpkeAM3FBjiBBwjSQ=";
++    owner = "SergeyPirogov";
++    repo = "webdriver_manager";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-PdUlloJ4DncnktKQHofn/OLVrgSVyWhaeEEhl3Hgjek=";
 +  };
 +
-+  postPatch = ''
-+    sed -i "/--cov/d" pyproject.toml
-+  '';
-+
 +  nativeBuildInputs = [
-+    poetry-core
++    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pyxdg
++    packaging
++    python-dotenv
++    requests
 +  ];
 +
-+  # Tests want to interact with actual browsers
-+  doCheck = false;
++  nativeCheckInputs = [
++    pybrowsers
++    pytestCheckHook
++    selenium
++  ];
 +
 +  pythonImportsCheck = [
-+    "browsers"
++    "webdriver_manager"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access and browsers available
++    "tests_negative/"
++    "tests_xdist/"
++    "tests/test_brave_driver.py"
++    "tests/test_chrome_driver.py"
++    "tests/test_chrome_driver.py"
++    "tests/test_chromium_driver.py"
++    "tests/test_custom_http_client.py"
++    "tests/test_downloader.py"
++    "tests/test_edge_driver.py"
++    "tests/test_firefox_manager.py"
++    "tests/test_ie_driver.py"
++    "tests/test_opera_manager.py"
++    "tests/test_opera_manager.py"
++    "tests/test_silent_global_logs.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python library for detecting and launching browsers";
-+    homepage = "https://github.com/roniemartinez/browsers";
-+    changelog = "https://github.com/roniemartinez/browsers/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Module to manage the binary drivers for different browsers";
++    homepage = "https://github.com/SergeyPirogov/webdriver_manager/";
++    changelog = "https://github.com/SergeyPirogov/webdriver_manager/blob/${version}/CHANGELOG.md";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c2562bb99f9..adc14f900616 100644
+index adc14f900616..565094796c8b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10253,6 +10253,8 @@ self: super: with self; {
+@@ -16248,6 +16248,8 @@ self: super: with self; {
  
-   pybravia = callPackage ../development/python-modules/pybravia { };
+   webdavclient3 = callPackage ../development/python-modules/webdavclient3 { };
  
-+  pybrowsers = callPackage ../development/python-modules/pybrowsers { };
++  webdriver-manager = callPackage ../development/python-modules/webdriver-manager { };
 +
-   pybrowserid = callPackage ../development/python-modules/pybrowserid { };
+   webencodings = callPackage ../development/python-modules/webencodings { };
  
-   pybtex = callPackage ../development/python-modules/pybtex { };
+   webexteamssdk = callPackage ../development/python-modules/webexteamssdk { };

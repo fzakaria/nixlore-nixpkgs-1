@@ -1,24 +1,29 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet-sdk_8: 8.0.101 -> 8.0.201, dotnet-sdk_7: 7.0.405 -> 7.0.406, dotnet-sdk: 6.0.418 -> 6.0.419
-Date: Wed, 21 Feb 2024 04:30:58 +0000
-Message-ID: <289808.rc1496888006@nixpkgs.nixlore.dev>
-In-Reply-To: <289808.rc1496855569@nixpkgs.nixlore.dev>
-References: <289808@nixpkgs.nixlore.dev> <289808.rc1496855569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python311Packages.vallox-websocket-api: 4.2.0 -> 5.1.0
+Date: Wed, 21 Feb 2024 05:36:34 +0000
+Message-ID: <289761.c1955930650@nixpkgs.nixlore.dev>
+In-Reply-To: <289761@nixpkgs.nixlore.dev>
+References: <289761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289808#discussion_r1496888006
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289761#issuecomment-1955930650
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -252,7 +252,8 @@ sdk_packages () {
->        "Microsoft.NETCore.App.Crossgen2.linux-arm64" \
->        "Microsoft.NETCore.App.Crossgen2.linux-x64" \
->        "Microsoft.NETCore.App.Crossgen2.osx-x64" \
-> -      "Microsoft.NETCore.App.Crossgen2.osx-arm64"
-> +      "Microsoft.NETCore.App.Crossgen2.osx-arm64" \
-> +      "Microsoft.NET.ILLink.Tasks"
+Result of `nixpkgs-review pr 289761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I made a PR with my update script changes: #290351
+  2 packages marked as broken and skipped:
+
+- python312Packages.vallox-websocket-api
+- python312Packages.vallox-websocket-api.dist
+
+  1 package failed to build:
+
+- home-assistant-component-tests.vallox
+
+  2 packages built:
+
+- python311Packages.vallox-websocket-api
+- python311Packages.vallox-websocket-api.dist

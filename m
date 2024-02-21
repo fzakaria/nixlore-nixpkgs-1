@@ -1,56 +1,55 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] kicad.libraries.packages3d: switch to gzip for reproducibility
-Date: Wed, 21 Feb 2024 02:12:41 +0000
-Message-ID: <290338.patch.a31506a6fc83@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] fetchZip: add repack option
+Date: Wed, 21 Feb 2024 02:12:42 +0000
+Message-ID: <290338.patch.635356253a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <290338@nixpkgs.nixlore.dev>
 References: <290338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290338/commits/a31506a6fc8301c3b45c97ce197abcde14b6b931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290338/commits/635356253a4d4521ca1bd0735e03eac61411181d
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/kicad/libraries.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/build-support/fetchzip/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
-index c29b72440abc..97b61198bb08 100644
---- a/pkgs/applications/science/electronics/kicad/libraries.nix
-+++ b/pkgs/applications/science/electronics/kicad/libraries.nix
-@@ -4,7 +4,7 @@
- , libSrc
- , stepreduce
- , parallel
--, zip
-+, gzip
- }:
- let
-   mkLib = name:
-@@ -18,20 +18,20 @@ let
-         ++ lib.optionals (name == "packages3d") [
-           stepreduce
-           parallel
--          zip
-+          gzip
-         ];
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index dd04ccb6e093..582839f4f793 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -21,6 +21,13 @@
+ # an appropriate unpacking tool.
+ , extension ? null
  
--      # stepreduce and zip the .step files (required to make packages3d fit on hydra)
-+      # stepreduce and gzip the .step files (required to make packages3d fit on hydra)
-       # exclude the 1 step file that is directly referenced by a footprint (on 2024-02-14)
-       # can't compress the .wrl files because the footprints references include the extension
-       # .stpZ only works because KiCad implicitly looks for a step file when doing a step export
-       # and apparently can handle the .stpZ extension and compression in that export
++# Optionally recompress the output (deterministically)
++# This is slow and only intended for the rare case where it exceeds
++# hydra's very sensible 3GB output size limit (at the time of writing)
++# Note: requires renaming `name` to something ending in `.tar.gz`
++# otherwise mkDerivation won't attempt to decompress it
++, repack ? false
++
+ # the rest are given to fetchurl as is
+ , ... } @ args:
  
--      # and stepreduce that one step file (can't zip this as the footprint doesn't refer to .stpZ)
-+      # and stepreduce that one step file (can't gzip this as the footprint doesn't refer to .stpZ)
- 
-       postInstall = lib.optional (name == "packages3d") ''
-         find $out -type f -name '*.step' -not -name 'EasterEgg_EWG1308-2013_ClassA.step' \
--        | parallel 'stepreduce {} {} && zip -9 {.}.stpZ {} && rm {}'
-+        | parallel 'stepreduce {} {} && gzip -c9 {} > {.}.stpZ && rm {}'
- 
-         find $out -type f -name 'EasterEgg_EWG1308-2013_ClassA.step' -exec stepreduce {} {} \;
-       '';
+@@ -70,8 +77,17 @@ fetchurl ({
+     '') + ''
+       ${postFetch}
+       ${extraPostFetch}
++    '' + (if (repack == true) then ''
++      echo "repacking into $name"
++      mkdir -p $TMPDIR/repack
++      mv $out/* $TMPDIR/repack/.
++      rm -rf $out
++      tar --create --file "$TMPDIR/repacked.tar.gz" --use-compress-program='gzip --no-name' \
++        --sort=name --mode='a+rw' --mtime='1970-01-01' -C "$TMPDIR" repack
++      mv $TMPDIR/repacked.tar.gz $out
++    '' else "") + ''
+       chmod 755 "$out"
+     '';
+     # ^ Remove non-owner write permissions
+     # Fixes https://github.com/NixOS/nixpkgs/issues/38649
+-} // removeAttrs args [ "stripRoot" "extraPostFetch" "postFetch" "extension" "nativeBuildInputs" ])
++} // removeAttrs args [ "stripRoot" "extraPostFetch" "postFetch" "extension" "nativeBuildInputs" "repack" ])

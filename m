@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.earthly.earthfile-syntax-highlighting: init at 0.0.16
-Date: Wed, 21 Feb 2024 22:16:51 +0000
-Message-ID: <289148.c1958116069@nixpkgs.nixlore.dev>
-In-Reply-To: <289148@nixpkgs.nixlore.dev>
-References: <289148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Wed, 21 Feb 2024 22:43:12 +0000
+Message-ID: <289135.merged.1708555392@nixpkgs.nixlore.dev>
+In-Reply-To: <289135@nixpkgs.nixlore.dev>
+References: <289135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289148#issuecomment-1958116069
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3488
+Merged into staging as 90aaea8dfb3731c7b97b0f0d5d280124b5dc2f59.

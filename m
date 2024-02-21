@@ -1,23 +1,27 @@
 From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdal: Test LERC support
-Date: Wed, 21 Feb 2024 04:48:17 +0000
-Message-ID: <290292.rc1496900016@nixpkgs.nixlore.dev>
-In-Reply-To: <290292.rc1496862539@nixpkgs.nixlore.dev>
-References: <290292@nixpkgs.nixlore.dev> <290292.rc1496862539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: Split tests into separate attributes
+Date: Wed, 21 Feb 2024 04:49:28 +0000
+Message-ID: <290298.rc1496901952@nixpkgs.nixlore.dev>
+In-Reply-To: <290298.rc1496861049@nixpkgs.nixlore.dev>
+References: <290298@nixpkgs.nixlore.dev> <290298.rc1496861049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290292#discussion_r1496900016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290298#discussion_r1496901952
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -166,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
->        giflib
->        libjpeg
->        json_c
-> -      lerc
-> +      lerc # TODO: Remove?
+> @@ -270,8 +271,60 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  passthru.tests = {
+> -    gdal = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
+> +  passthru.tests = let
+> +    gdal = finalAttrs.finalPackage;
+> +  in {
+> +    ogrinfo-gdal-version = runCommand "${gdal.pname}-ogrinfo-gdal-version" { } ''
+> +      ${gdal}/bin/ogrinfo --version | grep 'GDAL ${gdal.version}'
 
-Once LERC support works I want to check whether removing this changes anything. That is, once we change the rest of the derivation to fix LERC support, is this line redundant?
+Isn't `lib.getExe'` (with the apostrophe) an internal function? Is it actually meant to be used like that?

@@ -1,38 +1,51 @@
 From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add melvyn2
-Date: Wed, 21 Feb 2024 22:17:23 +0000
-Message-ID: <290495.patch.fb54c9ea84ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pterodactyl-wings: init at 1.11.8
+Date: Wed, 21 Feb 2024 22:17:24 +0000
+Message-ID: <290495.patch.b3160a243baf@nixpkgs.nixlore.dev>
 In-Reply-To: <290495@nixpkgs.nixlore.dev>
 References: <290495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290495/commits/fb54c9ea84ba6a191a5f2daf3c76cb2e38ee3f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290495/commits/b3160a243baf0c7ac1c592395ec6f10ce4d4809e
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/pt/pterodactyl-wings/package.nix | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/pt/pterodactyl-wings/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1444b852f270..bf4da203d906 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12493,6 +12493,15 @@
-     githubId = 15093162;
-     name = "Melanie B. Sigl";
-   };
-+  melvyn2 = {
-+    email = "melvyn2@dnsense.pub";
-+    github = "melvyn2";
-+    githubId = 9157412;
-+    name = "melvyn";
-+    keys = [{
-+      fingerprint = "232B 9F00 2153 CA86 849C  9224 25A2 B728 0CE3 AFF6";
-+    }];
+diff --git a/pkgs/by-name/pt/pterodactyl-wings/package.nix b/pkgs/by-name/pt/pterodactyl-wings/package.nix
+new file mode 100644
+index 000000000000..85bde1accb94
+--- /dev/null
++++ b/pkgs/by-name/pt/pterodactyl-wings/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++buildGoModule rec {
++  name = "pterodactyl-wings";
++  version = "1.11.8";
++
++  meta = with lib; {
++    description = "The server control plane for Pterodactyl Panel. Written from the ground-up with security, speed, and stability in mind.";
++    homepage    = "https://github.com/pterodactyl/wings";
++    license     = licenses.mit;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ melvyn2 ];
 +  };
-   mephistophiles = {
-     email = "mussitantesmortem@gmail.com";
-     name = "Maxim Zhukov";
++
++  src = fetchFromGitHub {
++    owner = "pterodactyl";
++    repo = "wings";
++    rev = "v${version}";
++    hash = "sha256-JzbxROashDAL4NSeqMcWR9PgFqe9peBNpeofA347oE4=";
++  };
++
++  ldflags = [ "-s" "-w" "-X" "github.com/pterodactyl/wings/system.Version=${version}" ];
++  vendorHash = "sha256-fn+U91jX/rmL/gdMwRAIDEj/m0Zqgy81BUyv4El7Qxw=";
++}

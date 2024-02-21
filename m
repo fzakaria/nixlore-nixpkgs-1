@@ -1,17 +1,15 @@
-From: "imlonghao" <imlonghao@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 1.8.1 -> 1.8.8
-Date: Wed, 21 Feb 2024 13:33:44 +0000
-Message-ID: <264104.c1956663209@nixpkgs.nixlore.dev>
-In-Reply-To: <264104@nixpkgs.nixlore.dev>
-References: <264104@nixpkgs.nixlore.dev>
+Subject: Re: isso 0.13.0 build test fails
+Date: Wed, 21 Feb 2024 18:12:14 +0000
+Message-ID: <264081.c1957583134@nixpkgs.nixlore.dev>
+In-Reply-To: <264081@nixpkgs.nixlore.dev>
+References: <264081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264104#issuecomment-1956663209
-X-GitHub-Login: imlonghao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264081#issuecomment-1957583134
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Version 1.8.8 is out in the meantime. Maybe you could add it here if it isn't too much trouble?
-
-Will update this PR to 1.8.8 on weekend.
+Closing as fixed https://github.com/NixOS/nixpkgs/pull/264338#issuecomment-1784998040 - automation failed

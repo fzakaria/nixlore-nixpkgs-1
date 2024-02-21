@@ -1,78 +1,49 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incus: does not include openvswitch in path
-Date: Wed, 21 Feb 2024 14:36:42 +0000
-Message-ID: <290427.c1956791644@nixpkgs.nixlore.dev>
-In-Reply-To: <290427@nixpkgs.nixlore.dev>
-References: <290427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cue: 0.7.1 -> 0.8.0
+Date: Wed, 21 Feb 2024 14:38:12 +0000
+Message-ID: <290442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290427#issuecomment-1956791644
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290442
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but if I configure it using nixos, I get other problems (incus is deleting the whole bridge whenever I shut down a container and I don’t know what part of nixos is responsible for it), so I have switched to configuring it with networkmanager, where it all works well, as long as I add openvswitch to path.
+## Description of changes
 
-But here is a very simple example with a nixos configuration:
-  virtualisation.vswitch.enable = true;
-  networking.vswitches =
-  {
-    br0 = {
-      interfaces = {
-        eth0 = { };
-      };
-    };
-  };
-  networking.interfaces.vmbr0.useDHCP = true;
+https://github.com/cue-lang/cue/releases/tag/v0.8.0
 
-Just adjust eth0 to whatever device you want to add to the bridge.
+## Things done
 
-Then in incus, we can add a profile. Easy way to do this is set up the default profile. Then we copy it to a new one:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-incus copy profile default ovstest
+---
 
-and edit it
+Add a :+1: [reaction] to [pull requests you find important].
 
-incus profile edit ovstest
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Then replace the networking eth0 part with the below:
-
-devices:
-  eth0:
-    name: eth0
-    nictype: bridged
-    parent: br0
-    type: nic
-
-Then make a container on the profile:
-
-incus launch images:debian/bookworm mycontainer —profile ovstest
-
-It should work fine, but (this is a bug I think I haven’t reported because it could be my own stupidity) when you stop the container
-
-incus stop mycontainer
-
-All of your configured bridges will be missing, completely.
-
-So the way I do it now is enabling network manager. We can add eth0 to a network manager-defined ovs bridge this way:
-https://blog.oddbit.com/post/2020-02-15-configuring-open-vswitch-with/￼
-
-Setting it up like this, and adding the line below, everything is working as expected.
-
-(If I don’t add the path = line, the virtual ethernet devices don’t get cleaned up when incus shuts down a container, which is why I filed the bug report to try to have it included default)
-
-systemd.services.incus = {
-    path = [ pkgs.openvswitch ];
-
-Hopefully this answers what you are looking for.
-
-> On Feb 21, 2024, at 23:25, Adam C. Stephens ***@***.***> wrote:
->
->
-> Do you have a vswitch configuration you're able to share?
->
-> —
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/issues/290427#issuecomment-1956768582>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAV7MGPP4KB65MIVRLE3GUTYUX7XPAVCNFSM6AAAAABDS7YWESVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTSNJWG43DQNJYGI>.
-> You are receiving this because you authored the thread.
->
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290442
+base-commit: 8cac26901ac9211cc537d1f9a848db4553f7180f

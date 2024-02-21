@@ -1,48 +1,120 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.imagededup: fix build
-Date: Wed, 21 Feb 2024 19:21:04 +0000
-Message-ID: <290474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.imagededup: fix build
+Date: Wed, 21 Feb 2024 19:21:05 +0000
+Message-ID: <290474.patch.fea248807f71@nixpkgs.nixlore.dev>
+In-Reply-To: <290474@nixpkgs.nixlore.dev>
+References: <290474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290474/commits/fea248807f71038527131f9471fbc9985e81ea65
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/250198321)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- refactor
 ---
+ .../python-modules/imagededup/default.nix     | 47 +++++++++++--------
+ 1 file changed, 28 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290474
-base-commit: 6f8b3b6eab2bbc5e084aa5c3a5d65fc62b013c89
+diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
+index 94d06f6becbd..7b5be6e31709 100644
+--- a/pkgs/development/python-modules/imagededup/default.nix
++++ b/pkgs/development/python-modules/imagededup/default.nix
+@@ -1,17 +1,19 @@
+ { lib
+ , buildPythonPackage
++, cython
+ , fetchFromGitHub
+ , fetchurl
+-, cython
++, matplotlib
++, pillow
++, pytest-mock
++, pytestCheckHook
++, pythonOlder
++, pywavelets
++, scikit-learn
++, setuptools
+ , torch
+ , torchvision
+-, pillow
+ , tqdm
+-, scikit-learn
+-, pywavelets
+-, matplotlib
+-, pytestCheckHook
+-, pytest-mock
+ }:
+ let
+   MobileNetV3 = fetchurl {
+@@ -23,50 +25,57 @@ let
+     hash = "sha256-msG1N42ZJ71sg3TODNVX74Dhs/j7wYWd8zLE3J0P2CU=";
+   };
+   EfficientNet = fetchurl {
+-    url = "https://download.pytorch.org/models/efficientnet_b4_rwightman-7eb33cd5.pth";
++    url = "https://download.pytorch.org/models/efficientnet_b4_rwightman-23ab8bcd.pth";
+     hash = "sha256-I6uLzVvb72GnpDuRrcrYH2Iv1/NvtJNaVpgo13iIxE4=";
+   };
+ in
+ buildPythonPackage rec {
+   pname = "imagededup";
+   version = "0.3.2";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "idealo";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "imagededup";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-B2IuNMTZnzBi6IxrHBoMDsmIcqGQpznd/2f1XKo1Oa4=";
+   };
+ 
+   nativeBuildInputs = [
+     cython
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
++    matplotlib
++    pillow
++    pywavelets
++    scikit-learn
+     torch
+     torchvision
+-    pillow
+     tqdm
+-    scikit-learn
+-    pywavelets
+-    matplotlib
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook pytest-mock ];
++  nativeCheckInputs = [
++    pytest-mock
++    pytestCheckHook
++  ];
+ 
+   preCheck = ''
+-    # checks fail with: error: [Errno 13] Permission denied: '/homeless-shelter'
+     export HOME=$(mktemp -d)
+ 
+-    # checks with CNN are preloaded to avoid downloads in check-phase
++    # Checks with CNN are preloaded to avoid downloads in the check phase
+     mkdir -p $HOME/.cache/torch/hub/checkpoints/
+     ln -s ${MobileNetV3} $HOME/.cache/torch/hub/checkpoints/${MobileNetV3.name}
+     ln -s ${ViT} $HOME/.cache/torch/hub/checkpoints/${ViT.name}
+     ln -s ${EfficientNet} $HOME/.cache/torch/hub/checkpoints/${EfficientNet.name}
+   '';
+ 
+-  pythonImportsCheck = [ "imagededup" ];
++  pythonImportsCheck = [
++    "imagededup"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://idealo.github.io/imagededup/";

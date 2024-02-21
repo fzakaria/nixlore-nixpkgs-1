@@ -1,19 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor icu and init 74.2
-Date: Wed, 21 Feb 2024 15:40:51 +0000
-Message-ID: <290266.c1956992056@nixpkgs.nixlore.dev>
-In-Reply-To: <290266@nixpkgs.nixlore.dev>
-References: <290266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] mesa: default to Apple libGL on Darwin
+Date: Wed, 21 Feb 2024 15:44:49 +0000
+Message-ID: <290421.rc1497816081@nixpkgs.nixlore.dev>
+In-Reply-To: <290421.rc1497786409@nixpkgs.nixlore.dev>
+References: <290421@nixpkgs.nixlore.dev> <290421.rc1497786409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290266#issuecomment-1956992056
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#discussion_r1497816081
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am tempted to say that once the PR against staging is open, we might ask ofBorg to build at least something that has tests and depends on ICU, then ask people most recently having merged staging-next about the recommended procedure here.
+> diff --git a/pkgs/development/libraries/mesa/stubs.nix b/pkgs/development/libraries/mesa/stubs.nix
+> @@ -1,50 +1,34 @@
+> [...]
+> +  version = if stdenv.hostPlatform.isDarwin then "4.1" else libglvnd.version;
+>    outputs = [ "out" "dev" ];
+>  
+> -  # On macOS, libglvnd is not supported, so we just use what mesa
+> -  # build. We need to also include OpenGL.framework, and some
+> -  # extra tricks to go along with. We add mesa’s libGLX to support
+> -  # the X extensions to OpenGL.
+> +  # On macOS, libglvnd is not supported, and mesa no longer builds (but it only
 
-The total number of packages caring to pin an ICU version right now looks around 25; direct rev-deps are above 200, and then transitive rev-deps include Qt and GTK so basically all the GUI stuff is dependent.
-
-Usually either the impact is more narrow, or it is deeper (e.g. glibc updates)…
+Okay. Thanks for heads up, I will need to look.

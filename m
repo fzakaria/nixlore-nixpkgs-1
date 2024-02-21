@@ -1,66 +1,89 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/ec2-image: add test for gzip user-data decompression
-Date: Wed, 21 Feb 2024 03:32:49 +0000
-Message-ID: <290346.patch.ea11e1de4576@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/ec2-metadata-fetcher: add bzip2 user-data decompression
+Date: Wed, 21 Feb 2024 03:32:50 +0000
+Message-ID: <290346.patch.45d8ed8f4ec7@nixpkgs.nixlore.dev>
 In-Reply-To: <290346@nixpkgs.nixlore.dev>
 References: <290346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290346/commits/ea11e1de4576b8679f33a00d434d6cc742c2029c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290346/commits/45d8ed8f4ec758b6a3240305518383ef88775c30
 X-GitHub-Login: johnnywalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verify that fetch-ec2-metadata correctly decompresses gzip-compressed
-EC2 user data. Adds a test helper for reuse by subsequent compression
-format tests.
+Refactor try_decompress to use a decompress_cmd variable, making it
+straightforward to add new compression formats. Add bzip2 support
+and a corresponding NixOS test.
 ---
- nixos/tests/ec2-image.nix | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/amazon-image.nix |  1 +
+ .../virtualisation/ec2-metadata-fetcher.sh    | 22 ++++++++++---------
+ nixos/tests/ec2-image.nix                     |  5 +++++
+ 3 files changed, 18 insertions(+), 10 deletions(-)
 
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index 5d582e130fc3..73d8723e452f 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -97,6 +97,7 @@ in
+       wants = [ "network-online.target" ];
+       after = [ "network-online.target" ];
+       path = with pkgs; [
++        bzip2
+         curl
+         file
+         gzip
+diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.sh b/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
+index dcdd99ca6b38..49db37c09b8d 100644
+--- a/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
++++ b/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
+@@ -62,22 +62,24 @@ get_imds() {
+ }
+ 
+ try_decompress() {
+-  local temp ftype
++  local temp ftype decompress_cmd
+   if [ ! -s "$1" ]; then
+     return
+   fi
+   ftype=$(file --brief "$1")
+   case $ftype in
+-    gzip*)
+-      echo "decompressing: $1"
+-      temp=$(mktemp)
+-      if zcat "$1" > "$temp"; then
+-        mv "$temp" "$1"
+-      else
+-        echo "failed to decompress: $1"
+-        rm -f "$temp"
+-      fi
++    gzip*)  decompress_cmd=zcat ;;
++    bzip2*) decompress_cmd=bzcat ;;
++    *)      return ;;
+   esac
++  echo "decompressing: $1"
++  temp=$(mktemp)
++  if $decompress_cmd "$1" > "$temp"; then
++    mv "$temp" "$1"
++  else
++    echo "failed to decompress: $1"
++    rm -f "$temp"
++  fi
+ }
+ 
+ get_imds -o "$metaDir/ami-manifest-path" http://169.254.169.254/1.0/meta-data/ami-manifest-path
 diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index f3aa68b9b1e1..dcacbf75136f 100644
+index dcacbf75136f..cfd0b083befb 100644
 --- a/nixos/tests/ec2-image.nix
 +++ b/nixos/tests/ec2-image.nix
-@@ -182,7 +182,18 @@ in
-             + " $QEMU_OPTS"
-         )
+@@ -273,6 +273,11 @@ in
+             test_data = b"#!/bin/bash\necho gzip-decompression-test\n"
+             test_userdata_decompression(machine, user_data_path, gzip_mod.compress(test_data), "gzip")
  
--        return create_machine(start_command)
-+        return create_machine(start_command), metadata_dir
-+
-+    def test_userdata_decompression(machine, user_data_path, compressed_data, format_name):
-+        """Test that compressed user-data is decompressed by fetch-ec2-metadata"""
-+        test_marker = f"{format_name}-decompression-test"
-+        with open(user_data_path, "wb") as f:
-+            f.write(compressed_data)
-+        machine.succeed("systemctl restart fetch-ec2-metadata")
-+        result = machine.succeed("cat /etc/ec2-metadata/user-data")
-+        assert test_marker in result, f"Expected '{test_marker}' in decompressed {format_name} content, got: {result}"
-+        journal = machine.succeed("journalctl -u fetch-ec2-metadata --no-pager -b")
-+        assert "decompressing:" in journal, f"Expected decompression log in journal for {format_name}"
- 
-     # Create temporary directory for metadata (scoped for cleanup)
-     temp_dir = tempfile.TemporaryDirectory()
-@@ -194,7 +205,8 @@ in
-     client_pubkey, client_private_key = generate_client_ssh_key()
- 
-     # Set up machine with client's public key in metadata service
--    machine = setup_machine(temp_dir, client_pubkey)
-+    machine, metadata_dir = setup_machine(temp_dir, client_pubkey)
-+    user_data_path = os.path.join(metadata_dir, "1.0", "user-data")
- 
-     try:
-         machine.start()
-@@ -256,6 +268,11 @@ in
-         with subtest("Basic EC2 functionality"):
-             machine.succeed("findmnt / -o SIZE -n | grep -E '[0-9]+G'")
- 
-+        with subtest("Decompression of gzip-compressed user-data"):
-+            import gzip as gzip_mod
-+            test_data = b"#!/bin/bash\necho gzip-decompression-test\n"
-+            test_userdata_decompression(machine, user_data_path, gzip_mod.compress(test_data), "gzip")
++        with subtest("Decompression of bzip2-compressed user-data"):
++            import bz2
++            test_data = b"#!/bin/bash\necho bzip2-decompression-test\n"
++            test_userdata_decompression(machine, user_data_path, bz2.compress(test_data), "bzip2")
 +
      finally:
          machine.shutdown()

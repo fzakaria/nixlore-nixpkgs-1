@@ -1,27 +1,29 @@
-From: "kylechui" <kylechui@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logiops: init
-Date: Tue, 20 Feb 2024 19:30:26 +0000
-Message-ID: <287399.rc1496380509@nixpkgs.nixlore.dev>
-In-Reply-To: <287399.rc1496360051@nixpkgs.nixlore.dev>
-References: <287399@nixpkgs.nixlore.dev> <287399.rc1496360051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
+Date: Wed, 21 Feb 2024 09:44:54 +0000
+Message-ID: <287497.rc1497197347@nixpkgs.nixlore.dev>
+In-Reply-To: <287497.patch.ee28c27e50ce@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev> <287497.patch.ee28c27e50ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287399#discussion_r1496380509
-X-GitHub-Login: kylechui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1497197347
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/logiops.nix b/nixos/modules/services/hardware/logiops.nix
-> @@ -1,13 +1,16 @@
+> diff --git a/pkgs/by-name/on/one-click-backup/package.nix b/pkgs/by-name/on/one-click-backup/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
->    cfg = config.services.logiops;
->    format = pkgs.formats.libconfig { };
->  in {
->    options.services.logiops = {
->      enable = mkEnableOption
->        "logiops, an unofficial userspace driver for HID++ Logitech devices";
-> +    package = mkPackageOption pkgs "logiops" {
-> +      example = "logiops_0_2_3";
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    ninja
+> +    qt6.wrapQtAppsHook
+> +  ];
+> +
+> +   buildInputs = [
 
-It seems like `mkPackageOption` takes a `string`, and not the custom output type of `literalExpression`(?) Relevant CI failure: https://github.com/NixOS/nixpkgs/actions/runs/7978867807/job/21784925411?pr=287399
+```suggestion
+  buildInputs = [
+```

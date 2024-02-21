@@ -1,31 +1,22 @@
-From: "pandaninjas" <pandaninjas@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hashclash
-Date: Wed, 21 Feb 2024 04:45:37 +0000
-Message-ID: <290352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdal: Test LERC support
+Date: Wed, 21 Feb 2024 04:46:23 +0000
+Message-ID: <290292.rc1496897460@nixpkgs.nixlore.dev>
+In-Reply-To: <290292.rc1496862828@nixpkgs.nixlore.dev>
+References: <290292@nixpkgs.nixlore.dev> <290292.rc1496862828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290352
-X-GitHub-Login: pandaninjas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290292#discussion_r1496897460
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -103,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DGDAL_USE_INTERNAL_LIBS=OFF"
+>      "-DGEOTIFF_INCLUDE_DIR=${lib.getDev libgeotiff}/include"
+>      "-DGEOTIFF_LIBRARY_RELEASE=${lib.getLib libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    "-DLERC_INCLUDE_DIR=${lib.getDev lerc}/include" # TODO: GEOTIFF, GIF, JPEG, JSONC, LERC, OPENCAD, PNG, QHULL, TIFF, ZLIB
 
-Project that creates hash collisions in MD5 (and SHA1)
-**Metadata**
-
-* homepage URL: https://github.com/cr-marcstevens/hashclash
-* source URL: https://github.com/cr-marcstevens/hashclash
-* license: mit
-* platforms: linux (cuda is a plus)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/290352
+This was for my benefit, but basically once LERC support has been solved I want to also make sure all those internal libraries (disabled by `-DGDAL_USE_INTERNAL_LIBS=OFF`) work.

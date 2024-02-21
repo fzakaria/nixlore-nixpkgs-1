@@ -1,41 +1,38 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] unixbench: depend on libGLX explicitly
-Date: Wed, 21 Feb 2024 12:26:40 +0000
-Message-ID: <290421.patch.880858ef9ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] freeglut: explicitly depend on OpenGL.framework
+Date: Wed, 21 Feb 2024 12:26:41 +0000
+Message-ID: <290421.patch.b431d6039bac@nixpkgs.nixlore.dev>
 In-Reply-To: <290421@nixpkgs.nixlore.dev>
 References: <290421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/880858ef9ddd21548cd1f13af2defc2278f08b36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/b431d6039bac0c6978d492b4fb5bc95f1dea2f4e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for Darwin.
 ---
- pkgs/development/tools/misc/unixbench/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/freeglut/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/unixbench/default.nix b/pkgs/development/tools/misc/unixbench/default.nix
-index 4edd464a763d..d5f060af82cf 100644
---- a/pkgs/development/tools/misc/unixbench/default.nix
-+++ b/pkgs/development/tools/misc/unixbench/default.nix
-@@ -6,7 +6,7 @@
- , installShellFiles
- , perl
- , xorg
--, libGL
-+, libGLX
- , coreutils
- , unixtools
- , targetPackages
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ perl ] ++ lib.optionals withGL [
-     xorg.libX11
-     xorg.libXext
--    libGL
-+    libGLX
-   ];
+diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
+index 8e79b3e57dea..d70a06558258 100644
+--- a/pkgs/development/libraries/freeglut/default.nix
++++ b/pkgs/development/libraries/freeglut/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libICE, libXext, libXi, libXrandr, libXxf86vm, libGLX, libGLU, cmake
++{ lib, stdenv, fetchurl, libICE, libXext, libXi, libXrandr, libXxf86vm, libGLX, libGLU, cmake, darwin
+ , testers
+ }:
  
-   runtimeDependencies = [
+@@ -14,7 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libICE libXext libXi libXrandr libXxf86vm libGLU ];
++  buildInputs = [ libICE libXext libXi libXrandr libXxf86vm libGLU ]
++    ++ lib.optional stdenv.isDarwin [ darwin.apple_sdk.frameworks.OpenGL ];
+ 
+   cmakeFlags = lib.optionals stdenv.isDarwin [
+                  "-DOPENGL_INCLUDE_DIR=${libGLX.dev}/include"

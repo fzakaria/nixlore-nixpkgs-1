@@ -1,66 +1,76 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] appstream: Add meta.pkgConfigModules
-Date: Wed, 21 Feb 2024 15:20:15 +0000
-Message-ID: <290448.patch.9c0c72dd2bd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] libadwaita: Add meta.pkgConfigModules and tests.pkg-config
+Date: Wed, 21 Feb 2024 15:20:16 +0000
+Message-ID: <290448.patch.ed1339536532@nixpkgs.nixlore.dev>
 In-Reply-To: <290448@nixpkgs.nixlore.dev>
 References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/9c0c72dd2bd9b1334a8abd34723330548e1438fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/ed1339536532ddc51c579c8e656059faf200245e
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/appstream/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../libraries/libadwaita/default.nix            | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
-index c5fb2036d324..ff953b621635 100644
---- a/pkgs/development/libraries/appstream/default.nix
-+++ b/pkgs/development/libraries/appstream/default.nix
-@@ -25,10 +25,11 @@
- , curl
- , systemd
- , nixosTests
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index 40ff3f9b807f..c46d69efbdc8 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -17,9 +17,10 @@
+ , xvfb-run
+ , AppKit
+ , Foundation
 +, testers
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "appstream";
-   version = "1.0.1";
+   pname = "libadwaita";
+   version = "1.4.3";
  
-@@ -37,7 +38,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ximion";
-     repo = "appstream";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-ULqRHepWVuAluXsXJUoqxqJfrN168MGlwdVkoLLwSN0=";
+@@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "libadwaita";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-ctHAN0SY6k68jaBpmIpMm8DngC9DPiL1vAmGhECpNic=";
    };
  
-@@ -97,9 +98,10 @@ stdenv.mkDerivation rec {
-     "-Dsystemd=false"
+@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dgtk_doc=true"
+-  ] ++ lib.optionals (!doCheck) [
++  ] ++ lib.optionals (!finalAttrs.doCheck) [
+     "-Dtests=false"
    ];
  
--  passthru = {
--    tests = {
--      installed-tests = nixosTests.installed-tests.appstream;
-+  passthru.tests = {
-+    installed-tests = nixosTests.installed-tests.appstream;
-+    pkg-config = testers.hasPkgConfigModules {
+@@ -106,16 +107,20 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = finalAttrs.pname;
++    };
++    tests.pkg-config = testers.hasPkgConfigModules {
 +      package = finalAttrs.finalPackage;
      };
    };
  
-@@ -115,5 +117,6 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+-    changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${src.rev}/NEWS";
++    changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.src.rev}/NEWS";
+     description = "Library to help with developing UI for mobile devices using GTK/GNOME";
+     homepage = "https://gitlab.gnome.org/GNOME/libadwaita";
      license = licenses.lgpl21Plus;
-     mainProgram = "appstreamcli";
+     maintainers = teams.gnome.members ++ (with maintainers; [ dotlambda ]);
      platforms = platforms.unix;
-+    pkgConfigModules = [ "appstream" ];
++    pkgConfigModules = [ "libadwaita-1" ];
    };
 -}
 +})

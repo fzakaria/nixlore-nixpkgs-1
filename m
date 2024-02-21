@@ -1,15 +1,27 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: power-profiles-daemon 0.13 -> 0.20
-Date: Wed, 21 Feb 2024 10:00:46 +0000
-Message-ID: <289019.c1956289002@nixpkgs.nixlore.dev>
-In-Reply-To: <289019@nixpkgs.nixlore.dev>
-References: <289019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stereotool: init at 10.21
+Date: Wed, 21 Feb 2024 10:14:54 +0000
+Message-ID: <288992.rc1497242657@nixpkgs.nixlore.dev>
+In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
+References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289019#issuecomment-1956289002
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1497242657
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#289748
+> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +    runHook preInstall
+> +    install -Dm755 alsa $out/bin/stereo_tool_gui
+> +    wrapProgram $out/bin/stereo_tool_gui --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
+> +    install -Dm755 jack $out/bin/stereo_tool_gui_jack
+> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
+> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
+> +    mkdir -p $out/share/icons/hicolor/48x48/apps
+> +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
+
+No, I don't have the right to change it myself. I can only propose a change (you would need to accept it), and since anyway the indentation needs to be fixed, I guess it is simpler to just do it yourself. No worries, there is nothing urgent ;-)

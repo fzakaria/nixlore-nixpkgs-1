@@ -1,62 +1,80 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] graphite2: Add meta.pkgConfigModules
-Date: Wed, 21 Feb 2024 15:20:13 +0000
-Message-ID: <290448.patch.1bf46b324fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] wayland: Add meta.pkgConfigModules and corresponding test
+Date: Wed, 21 Feb 2024 15:20:14 +0000
+Message-ID: <290448.patch.bac7f13dedb0@nixpkgs.nixlore.dev>
 In-Reply-To: <290448@nixpkgs.nixlore.dev>
 References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/1bf46b324fa5c6c2026efa187c4fa33c5f7eea86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448/commits/bac7f13dedb05bec53c396b39f1bc14692788f98
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/silgraphite/graphite2.nix           | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../development/libraries/wayland/default.nix | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index 7c1f7c0d3b40..03926aebbcea 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -5,15 +5,15 @@
- , freetype
- , cmake
- , static ? stdenv.hostPlatform.isStatic
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index 52a1d9db3d28..b4e203f5ed26 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -20,6 +20,7 @@
+ , docbook_xsl
+ , docbook_xml_dtd_45
+ , docbook_xml_dtd_42
 +, testers
  }:
  
+ # Documentation is only built when building libraries.
+@@ -31,12 +32,12 @@ assert withTests -> withLibraries;
+ let
+   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+ in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   version = "1.3.14";
-   pname = "graphite2";
+   pname = "wayland";
+   version = "1.22.0";
  
    src = fetchurl {
--    url = "https://github.com/silnrsi/graphite/releases/download/"
--      + "${version}/graphite2-${version}.tgz";
-+    url = with finalAttrs; "https://github.com/silnrsi/graphite/releases/download/${version}/${pname}-${version}.tgz";
-     sha256 = "1790ajyhk0ax8xxamnrk176gc9gvhadzy78qia4rd8jzm89ir7gr";
+-    url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
++    url = with finalAttrs; "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
+     hash = "sha256-FUCvHqaYpHHC2OnSiDMsfg/TYMjx0Sk267fny8JCWEI=";
    };
  
-@@ -46,12 +46,19 @@ stdenv.mkDerivation rec {
+@@ -102,11 +103,16 @@ stdenv.mkDerivation rec {
  
-   doCheck = true;
+     Name: Wayland Scanner
+     Description: Wayland scanner
+-    Version: ${version}
++    Version: ${finalAttrs.version}
+     EOF
+   '';
  
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
+-  passthru = { inherit withLibraries; };
++  passthru = {
++    inherit withLibraries;
++    tests.pkg-config = testers.hasPkgConfigModules {
 +      package = finalAttrs.finalPackage;
 +    };
 +  };
-+
+ 
    meta = with lib; {
-     description = "An advanced font engine";
-     homepage = "https://graphite.sil.org/";
-     license = licenses.lgpl21;
-     maintainers = [ maintainers.raskin ];
-+    pkgConfigModules = [ "graphite2" ];
-     mainProgram = "gr2fonttest";
-     platforms = platforms.unix ++ platforms.windows;
+     description = "Core Wayland window system code and protocol";
+@@ -122,5 +128,14 @@ stdenv.mkDerivation rec {
+     license = licenses.mit; # Expat version
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ primeos codyopel qyliss ];
++    pkgConfigModules = [
++      "wayland-scanner"
++    ] ++ lib.optionals withLibraries [
++      "wayland-client"
++      "wayland-cursor"
++      "wayland-egl"
++      "wayland-egl-backend"
++      "wayland-server"
++    ];
    };
 -}
 +})

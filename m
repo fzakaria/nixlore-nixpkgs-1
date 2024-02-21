@@ -1,53 +1,44 @@
-From: "jerrita" <jerrita@users.noreply.github.com>
+From: "jerrita" <je5r1ta@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.r8168: 8.048.03 -> 8.052.01
-Date: Wed, 21 Feb 2024 07:40:17 +0000
-Message-ID: <290379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.r8168: 8.048.03 -> 8.052.01
+Date: Wed, 21 Feb 2024 07:40:18 +0000
+Message-ID: <290379.patch.ef22d82d56fc@nixpkgs.nixlore.dev>
+In-Reply-To: <290379@nixpkgs.nixlore.dev>
+References: <290379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290379/commits/ef22d82d56fc2b5ff8b1b078ca1f78c0404cdcd3
 X-GitHub-Login: jerrita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump r8168 version.
-
-Related: #256329
-
-Maybe it can be used under linux 6.x now?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/r8168/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290379
-base-commit: 4d6c7b966e0403e5bb712ae471258fbbb60907af
+diff --git a/pkgs/os-specific/linux/r8168/default.nix b/pkgs/os-specific/linux/r8168/default.nix
+index 69e779dfaa66..6eb53ca17f7a 100644
+--- a/pkgs/os-specific/linux/r8168/default.nix
++++ b/pkgs/os-specific/linux/r8168/default.nix
+@@ -6,18 +6,18 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
+ in stdenv.mkDerivation rec {
+   name = "r8168-${kernel.version}-${version}";
+   # on update please verify that the source matches the realtek version
+-  version = "8.048.03";
++  version = "8.052.01";
+ 
+   # This is a mirror. The original website[1] doesn't allow non-interactive
+   # downloads, instead emailing you a download link.
+   # [1] https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
+-  # I've verified manually (`diff -r`) that the source code for version 8.046.00
++  # I've verified manually (`diff -r`) that the source code for version 8.052.01
+   # is the same as the one available on the realtek website.
+   src = fetchFromGitHub {
+     owner = "mtorromeo";
+     repo = "r8168";
+     rev = version;
+-    sha256 = "1l8llpcnapcaafxp7wlyny2ywh7k6q5zygwwjl9h0l6p04cghss4";
++    sha256 = "01mi7hh92nc7jaxkfrpz7j0ci78djrhgmq0im4k1270mwmvr0yzj";
+   };
+ 
+   hardeningDisable = [ "pic" ];

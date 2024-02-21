@@ -1,27 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] mesa: default to Apple libGL on Darwin
-Date: Wed, 21 Feb 2024 15:44:49 +0000
-Message-ID: <290421.rc1497816081@nixpkgs.nixlore.dev>
-In-Reply-To: <290421.rc1497786409@nixpkgs.nixlore.dev>
-References: <290421@nixpkgs.nixlore.dev> <290421.rc1497786409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Add meta.pkgConfigModules to gtk4 and dependencies
+Date: Wed, 21 Feb 2024 15:46:34 +0000
+Message-ID: <290448.r1893574047@nixpkgs.nixlore.dev>
+In-Reply-To: <290448@nixpkgs.nixlore.dev>
+References: <290448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#discussion_r1497816081
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290448#pullrequestreview-1893574047
+X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/stubs.nix b/pkgs/development/libraries/mesa/stubs.nix
-> @@ -1,50 +1,34 @@
-> [...]
-> +  version = if stdenv.hostPlatform.isDarwin then "4.1" else libglvnd.version;
->    outputs = [ "out" "dev" ];
->  
-> -  # On macOS, libglvnd is not supported, so we just use what mesa
-> -  # build. We need to also include OpenGL.framework, and some
-> -  # extra tricks to go along with. We add mesa’s libGLX to support
-> -  # the X extensions to OpenGL.
-> +  # On macOS, libglvnd is not supported, and mesa no longer builds (but it only
+Changes requested.
 
-Okay. Thanks for heads up, I will need to look.
+from reading the ofborg automated checks on the meta.changelog attribute there is a reference to src which given that rec was removed should refer to finalAttrs.src https://github.com/NixOS/nixpkgs/blob/1454e6ff9a743ac6df84e810e060f7c25c67038b/pkgs/development/libraries/libadwaita/default.nix#L118

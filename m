@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.blackjax: 1.1.0 -> 1.1.1
-Date: Wed, 21 Feb 2024 11:41:36 +0000
-Message-ID: <290408.c1956469104@nixpkgs.nixlore.dev>
-In-Reply-To: <290408@nixpkgs.nixlore.dev>
-References: <290408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: wrap with x11 libraries
+Date: Wed, 21 Feb 2024 11:42:11 +0000
+Message-ID: <290409.r1892951017@nixpkgs.nixlore.dev>
+In-Reply-To: <290409@nixpkgs.nixlore.dev>
+References: <290409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290408#issuecomment-1956469104
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290409#pullrequestreview-1892951017
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  4 packages built:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
+Reword the pull request according to contributing guide.

@@ -1,53 +1,105 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprlock: init at 0.1.0
-Date: Wed, 21 Feb 2024 03:06:04 +0000
-Message-ID: <290344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprlock: init at 0.1.0
+Date: Wed, 21 Feb 2024 03:06:05 +0000
+Message-ID: <290344.patch.051c623791f6@nixpkgs.nixlore.dev>
+In-Reply-To: <290344@nixpkgs.nixlore.dev>
+References: <290344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290344/commits/051c623791f67f362b1fb538ca749e9135840a58
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #290334.
-
-Adds hyprlock, Hyprland's screen locker.
-
-Homepage: https://github.com/hyprwm/hyprlock
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprlock/package.nix | 80 ++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprlock/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290344
-base-commit: 28fb70c4cdfda8a70bbe2a87b7432b483adffc53
+diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
+new file mode 100644
+index 000000000000..29d34b8ad83a
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprlock/package.nix
+@@ -0,0 +1,80 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, libGL
++, libxkbcommon
++, hyprlang
++, pam
++, wayland
++, wayland-protocols
++, cairo
++, pango
++, libdrm
++, mesa
++, nix-update-script
++, expat
++, libXdmcp
++, pcre2
++, util-linux
++, libselinux
++, libsepol
++, pcre
++, fribidi
++, libthai
++, libdatrie
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hyprlock";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "hyprwm";
++    repo = "hyprlock";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-SX3VRcewkqeAIY6ptgfk9+C6KB9aCEUOacb2pKl3kO0=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    cairo
++    expat
++    fribidi
++    hyprlang
++    libdatrie
++    libdrm
++    libGL
++    libselinux
++    libsepol
++    libthai
++    libXdmcp
++    libxkbcommon
++    mesa
++    pam
++    pango
++    pcre
++    pcre2
++    util-linux
++    wayland
++    wayland-protocols
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Hyprland's GPU-accelerated screen locking utility";
++    homepage = "https://github.com/hyprwm/hyprlock";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    mainProgram = "hyprlock";
++    platforms = [ "aarch64-linux" "x86_64-linux" ];
++  };
++})

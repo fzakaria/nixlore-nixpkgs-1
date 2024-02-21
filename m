@@ -1,35 +1,52 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] kicad-unstable.base: substit... use --replace-warn
-Date: Wed, 21 Feb 2024 02:12:45 +0000
-Message-ID: <290338.patch.f11f93f9e27b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] kicad: doInstallCheck -> doCheck
+Date: Wed, 21 Feb 2024 02:12:46 +0000
+Message-ID: <290338.patch.12d12f83d6b4@nixpkgs.nixlore.dev>
 In-Reply-To: <290338@nixpkgs.nixlore.dev>
 References: <290338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290338/commits/f11f93f9e27b9197521600d5e4d9585eb8e520fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290338/commits/12d12f83d6b44503a86e0c37e23745c2024730af
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+no longer seems necessary to use installCheckPhase
+  which isn't available when building with ninja...
 ---
- pkgs/applications/science/electronics/kicad/base.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/electronics/kicad/base.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-index 5939229a1367..07c52ced865b 100644
+index 07c52ced865b..3d674fa7f9ac 100644
 --- a/pkgs/applications/science/electronics/kicad/base.nix
 +++ b/pkgs/applications/science/electronics/kicad/base.nix
-@@ -85,10 +85,10 @@ stdenv.mkDerivation rec {
-   # nix removes .git, so its approximated here
-   postPatch = lib.optionalString (!stable || testing) ''
-     substituteInPlace cmake/KiCadVersion.cmake \
--      --replace "unknown" "${builtins.substring 0 10 src.rev}"
-+      --replace-warn "unknown" "${builtins.substring 0 10 src.rev}"
+@@ -113,7 +113,7 @@ stdenv.mkDerivation rec {
+   ++ optionals (withI18n) [
+     "-DKICAD_BUILD_I18N=ON"
+   ]
+-  ++ optionals (!doInstallCheck) [
++  ++ optionals (!doCheck) [
+     "-DKICAD_BUILD_QA_TESTS=OFF"
+   ]
+   ++ optionals (debug) [
+@@ -191,8 +191,7 @@ stdenv.mkDerivation rec {
+   HOME = "$TMP";
  
-     substituteInPlace cmake/CreateGitVersionHeader.cmake \
--      --replace "0000000000000000000000000000000000000000" "${src.rev}"
-+      --replace-warn "0000000000000000000000000000000000000000" "${src.rev}"
-   '';
+   # debug builds fail all but the python test
+-  doInstallCheck = !(debug);
+-  installCheckTarget = "test";
++  doCheck = !(debug);
  
-   makeFlags = optionals (debug) [ "CFLAGS+=-Og" "CFLAGS+=-ggdb" ];
+   pythonForTests = python.withPackages(ps: with ps; [
+     numpy
+@@ -200,7 +199,7 @@ stdenv.mkDerivation rec {
+     cairosvg
+     pytest-image-diff
+   ]);
+-  nativeInstallCheckInputs = optional (!stable) pythonForTests;
++  nativeCheckInputs = optional (!stable) pythonForTests;
+ 
+   dontStrip = debug;
+ 

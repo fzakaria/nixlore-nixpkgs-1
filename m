@@ -1,12 +1,12 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendir: 0.39.0 -> 0.40.0
-Date: Wed, 21 Feb 2024 12:14:04 +0000
-Message-ID: <290311.r1893035588@nixpkgs.nixlore.dev>
-In-Reply-To: <290311@nixpkgs.nixlore.dev>
-References: <290311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-pipewire-idle-inhibit: init at 0.4.5
+Date: Wed, 21 Feb 2024 12:15:36 +0000
+Message-ID: <290278.r1893039026@nixpkgs.nixlore.dev>
+In-Reply-To: <290278@nixpkgs.nixlore.dev>
+References: <290278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290311#pullrequestreview-1893035588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290278#pullrequestreview-1893039026
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM 🐯
+LGTM 😻
 
 Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

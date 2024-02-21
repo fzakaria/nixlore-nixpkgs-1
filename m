@@ -1,16 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor icu and init 74.2
-Date: Wed, 21 Feb 2024 14:15:02 +0000
-Message-ID: <290266.c1956746860@nixpkgs.nixlore.dev>
-In-Reply-To: <290266@nixpkgs.nixlore.dev>
-References: <290266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.47.1 -> 6.48.0
+Date: Wed, 21 Feb 2024 14:19:42 +0000
+Message-ID: <290317.r1893336095@nixpkgs.nixlore.dev>
+In-Reply-To: <290317@nixpkgs.nixlore.dev>
+References: <290317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290266#issuecomment-1956746860
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290317#pullrequestreview-1893336095
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be happy to draft a PR; the change is trivial, but as you said the challenge is figuring out what breaks with the update and fixing that.
-Anything that needs to happen to prepare for a draft PR? Should more folks be involved to lend their expertise on "scaling staging"?
+Approved.
+
+LGTM!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

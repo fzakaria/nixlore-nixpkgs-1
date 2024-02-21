@@ -1,27 +1,20 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlock: init at 0.1.0
-Date: Wed, 21 Feb 2024 09:43:11 +0000
-Message-ID: <290344.rc1497194949@nixpkgs.nixlore.dev>
-In-Reply-To: <290344.patch.051c623791f6@nixpkgs.nixlore.dev>
-References: <290344@nixpkgs.nixlore.dev> <290344.patch.051c623791f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] thunderbird-bin: 115.6.0 -> 115.7.0
+Date: Wed, 21 Feb 2024 09:46:44 +0000
+Message-ID: <290392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290344#discussion_r1497194949
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290392
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +, cairo
-> +, pango
-> +, unstableGitUpdater
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "hyprlock";
-> +  version = "0-unstable-2024-02-20";
+Bot-based backport to `release-23.11`, triggered by a label in #289752.
 
-Is `0-` some new convention?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290392
+base-commit: dceb0c46f869f13ce987cdb726dfccc1a9bce2c1

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] element-desktop-nightly: added package
-Date: Tue, 20 Feb 2024 22:12:04 +0000
-Message-ID: <285179.closed.1708467124@nixpkgs.nixlore.dev>
-In-Reply-To: <285179@nixpkgs.nixlore.dev>
-References: <285179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5; nixVersions.unstable: 2.19 -> 2.20
+Date: Wed, 21 Feb 2024 15:28:42 +0000
+Message-ID: <285264.c1956950059@nixpkgs.nixlore.dev>
+In-Reply-To: <285264@nixpkgs.nixlore.dev>
+References: <285264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285179
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#issuecomment-1956950059
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+2.20.2 is now released, with fixes for the fetchGit issues.

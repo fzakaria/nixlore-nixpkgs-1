@@ -1,27 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "ntamas" <ntamas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Wed, 21 Feb 2024 10:14:54 +0000
-Message-ID: <288992.rc1497242657@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] igraph: 0.10.9 -> 0.10.10
+Date: Wed, 21 Feb 2024 12:30:27 +0000
+Message-ID: <288639.c1956548135@nixpkgs.nixlore.dev>
+In-Reply-To: <288639@nixpkgs.nixlore.dev>
+References: <288639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1497242657
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288639#issuecomment-1956548135
+X-GitHub-Login: ntamas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +    runHook preInstall
-> +    install -Dm755 alsa $out/bin/stereo_tool_gui
-> +    wrapProgram $out/bin/stereo_tool_gui --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 jack $out/bin/stereo_tool_gui_jack
-> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
-> +    mkdir -p $out/share/icons/hicolor/48x48/apps
-> +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
-
-No, I don't have the right to change it myself. I can only propose a change (you would need to accept it), and since anyway the indentation needs to be fixed, I guess it is simpler to just do it yourself. No worries, there is nothing urgent ;-)
+Is there a way to retry the build? This particular test is flaky on certain architectures due to a numerical instability in ARPACK. Retrying the build might help. If it still fails after a retry, let me know and I'll look into this (or just disable the test).

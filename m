@@ -1,31 +1,44 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] all-packages: add libGLX alias, as it's platform specific
-Date: Wed, 21 Feb 2024 12:26:31 +0000
-Message-ID: <290421.patch.af7ae1936eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] freeglut: use libGLX explicitly
+Date: Wed, 21 Feb 2024 12:26:32 +0000
+Message-ID: <290421.patch.3bac47ef6e00@nixpkgs.nixlore.dev>
 In-Reply-To: <290421@nixpkgs.nixlore.dev>
 References: <290421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/af7ae1936eebc92ba4a4ff3626b8f01a985c5216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421/commits/3bac47ef6e00bc9f7d2f22638f8595ace186ef51
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Required on Darwin.
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/freeglut/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cdca4c0bd7d3..8b9769d51a16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23231,6 +23231,8 @@ with pkgs;
-   # Default libGLU
-   libGLU = mesa_glu;
+diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
+index 69c3b65e4a51..8e79b3e57dea 100644
+--- a/pkgs/development/libraries/freeglut/default.nix
++++ b/pkgs/development/libraries/freeglut/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libICE, libXext, libXi, libXrandr, libXxf86vm, libGL, libGLU, cmake
++{ lib, stdenv, fetchurl, libICE, libXext, libXi, libXrandr, libXxf86vm, libGLX, libGLU, cmake
+ , testers
+ }:
  
-+  libGLX = if stdenv.isDarwin then mesa else libglvnd;
-+
-   mesa = if stdenv.isDarwin
-     then darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/darwin.nix {
-       inherit (darwin.apple_sdk_11_0.libs) Xplugin;
+@@ -14,11 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libICE libXext libXi libXrandr libXxf86vm libGL libGLU ];
++  buildInputs = [ libICE libXext libXi libXrandr libXxf86vm libGLU ];
+ 
+   cmakeFlags = lib.optionals stdenv.isDarwin [
+-                 "-DOPENGL_INCLUDE_DIR=${libGL}/include"
+-                 "-DOPENGL_gl_LIBRARY:FILEPATH=${libGL}/lib/libGL.dylib"
++                 "-DOPENGL_INCLUDE_DIR=${libGLX.dev}/include"
++                 "-DOPENGL_gl_LIBRARY:FILEPATH=${libGLX}/lib/libGL.dylib"
+                  "-DOPENGL_glu_LIBRARY:FILEPATH=${libGLU}/lib/libGLU.dylib"
+                  "-DFREEGLUT_BUILD_DEMOS:BOOL=OFF"
+                  "-DFREEGLUT_BUILD_STATIC:BOOL=OFF"

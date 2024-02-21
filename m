@@ -1,19 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trezor-suite fails to see device
-Date: Wed, 21 Feb 2024 13:59:05 +0000
-Message-ID: <281975.c1956713682@nixpkgs.nixlore.dev>
-In-Reply-To: <281975@nixpkgs.nixlore.dev>
-References: <281975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops: update the PrettyTable package pin to accomodate the currently available version
+Date: Wed, 21 Feb 2024 16:27:03 +0000
+Message-ID: <281879.c1957198215@nixpkgs.nixlore.dev>
+In-Reply-To: <281879@nixpkgs.nixlore.dev>
+References: <281879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-1956713682
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281879#issuecomment-1957198215
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea what might be causing the bug and I cannot investigate because I am travelling without a NixOS machine.
+> Let's do it upstream.
+> 
+>     * [PrettyTable: ^0.7.2 -> ^3 nixops#1575](https://github.com/NixOS/nixops/pull/1575)
+> 
+> 
+> Sorry for the abysmal response time.
 
-In the meantime there will be a new release of Trezor Suite soon, which I will try to package and we'll test if that did not fix the issue.
-
-If not, I will investigate once I am back to my NixOS testing machine (start of March).
+Sure, makes sense, closing.

@@ -1,25 +1,27 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flutter develop always hard on nixos , help please
-Date: Wed, 21 Feb 2024 05:00:05 +0000
-Message-ID: <290354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: Split tests into separate attributes
+Date: Wed, 21 Feb 2024 05:10:47 +0000
+Message-ID: <290298.rc1496920277@nixpkgs.nixlore.dev>
+In-Reply-To: <290298.rc1496861049@nixpkgs.nixlore.dev>
+References: <290298@nixpkgs.nixlore.dev> <290298.rc1496861049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290354
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290298#discussion_r1496920277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
-Launching lib/main.dart on Linux in debug mode...
-/nix/store/2cmlvrk52m9xs4saln8ahcgd2a36vwdn-glib-2.78.4-dev/include/glib-2.0/glib/gmacros.h:40:10: fatal error: 'stddef.h' file not found
-/nix/store/2cmlvrk52m9xs4saln8ahcgd2a36vwdn-glib-2.78.4-dev/include/glib-2.0/glib/gmacros.h:40:10: fatal error: 'stddef.h' file not found
-/nix/store/2cmlvrk52m9xs4saln8ahcgd2a36vwdn-glib-2.78.4-dev/include/glib-2.0/glib/gmacros.h:40:10: fatal error: 'stddef.h' file not found
-Building Linux application...                                           
-Error: Build process failed
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -270,8 +271,60 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  passthru.tests = {
+> -    gdal = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
+> +  passthru.tests = let
+> +    gdal = finalAttrs.finalPackage;
+> +  in {
+> +    ogrinfo-gdal-version = runCommand "${gdal.pname}-ogrinfo-gdal-version" { } ''
+> +      ${gdal}/bin/ogrinfo --version | grep 'GDAL ${gdal.version}'
 
-this is my nix file:  https://pastebin.com/XsSHK8Zw   
-this is log: https://pastebin.com/kp0AnVMr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/290354
+No it's already used quite a bit in nixpkgs.

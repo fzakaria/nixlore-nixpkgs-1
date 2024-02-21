@@ -1,17 +1,19 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hypridle: init at 0.1.0, hyprlang: 0.3.2 -> 0.4.0
-Date: Wed, 21 Feb 2024 16:47:55 +0000
-Message-ID: <289630.rc1497915195@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2024 16:51:44 +0000
+Message-ID: <289630.rc1497921289@nixpkgs.nixlore.dev>
 In-Reply-To: <289630.rc1496822913@nixpkgs.nixlore.dev>
 References: <289630@nixpkgs.nixlore.dev> <289630.rc1496822913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#discussion_r1497915195
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#discussion_r1497921289
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/hy/hyprlang/package.nix b/pkgs/by-name/hy/hyprlang/package.nix
 
-I have never neededg a separate commit for adding myself as a maintainer before? Why do I need to now?
+> hyprlang does not currently have any maintainers
+
+That's my bad, I forgot to add myself when adding the package. @IogaMaster can you add me as well?

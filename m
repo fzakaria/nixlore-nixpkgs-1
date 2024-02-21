@@ -1,17 +1,15 @@
-From: "JojOatXGME" <JojOatXGME@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_FreeRDP_2.11.2_=E2=86=92_3.2.0?=
-Date: Wed, 21 Feb 2024 21:58:45 +0000
-Message-ID: <282102.c1958062293@nixpkgs.nixlore.dev>
-In-Reply-To: <282102@nixpkgs.nixlore.dev>
-References: <282102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] macOS support for NixOS tests
+Date: Wed, 21 Feb 2024 23:21:18 +0000
+Message-ID: <282401.c1958305894@nixpkgs.nixlore.dev>
+In-Reply-To: <282401@nixpkgs.nixlore.dev>
+References: <282401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282102#issuecomment-1958062293
-X-GitHub-Login: JojOatXGME
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401#issuecomment-1958305894
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that FreeRDP 3.1+ will be required for the upcoming _gnome-remote-desktop_ 46.
-https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/blob/46.beta/NEWS?ref_type=tags
-@jtojnar @bobby285271, I am just pinging you because you seem to be the most active maintainers of _gnome-remote-desktop_.
+@roberth: Alright, I think I finally understood what you were proposing and implemented that.  The main caveat is that I had to get rid of the `nixpkgs.pkgs = lib.mkDefault pkgs;` in the `nixosTest` entry point because that breaks this (and some other stuff, too) since defining `nixpkgs.pkgs` (even just as a default) causes all other `nixpkgs.*` options to be ignored.  I don't know if making that change to the `nixosTest` entry point will break other stuff, though.

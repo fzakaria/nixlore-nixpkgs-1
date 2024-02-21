@@ -1,22 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.whoisdomain: init at 1.20240129.1
-Date: Wed, 21 Feb 2024 14:03:29 +0000
-Message-ID: <290435.c1956722457@nixpkgs.nixlore.dev>
-In-Reply-To: <290435@nixpkgs.nixlore.dev>
-References: <290435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.22
+Date: Wed, 21 Feb 2024 14:07:38 +0000
+Message-ID: <290212.rc1497626679@nixpkgs.nixlore.dev>
+In-Reply-To: <290212.rc1497137234@nixpkgs.nixlore.dev>
+References: <290212@nixpkgs.nixlore.dev> <290212.rc1497137234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290435#issuecomment-1956722457
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290212#discussion_r1497626679
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25753,9 +25753,9 @@ with pkgs;
+>    ### DEVELOPMENT / GO
+>  
+>    # the unversioned attributes should always point to the same go version
+> -  go = go_1_21;
+> -  buildGoModule = buildGo121Module;
+> -  buildGoPackage = buildGo121Package;
+> +  go = go_1_22;
 
-  4 packages built:
+I once got a review ([link](https://github.com/NixOS/nixpkgs/pull/250345#discussion_r1299381294)), that we wait for the first point release instead of a big major bump.
+e.g if we are moving from go1.21 -> go1.22; we should prefer go1.22.1 instead of go1.22.0
 
-- python311Packages.whoisdomain
-- python311Packages.whoisdomain.dist
-- python312Packages.whoisdomain
-- python312Packages.whoisdomain.dist
+/cc @zowoq

@@ -1,38 +1,15 @@
-From: "emilylange" <git@emilylange.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chromedriver: fix src download link
-Date: Wed, 21 Feb 2024 01:02:19 +0000
-Message-ID: <290325.patch.46c7c8a7774f@nixpkgs.nixlore.dev>
-In-Reply-To: <290325@nixpkgs.nixlore.dev>
-References: <290325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20240208184303 -> 20240217140518
+Date: Wed, 21 Feb 2024 01:11:19 +0000
+Message-ID: <290277.merged.1708477879@nixpkgs.nixlore.dev>
+In-Reply-To: <290277@nixpkgs.nixlore.dev>
+References: <290277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290325/commits/46c7c8a7774fdc697c32e3ecbdffb3c5014fea91
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290277
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream migrated to a new bucket for their chromedriver releases.
-See https://github.com/GoogleChromeLabs/chrome-for-testing/commit/dd90f461197402d01208a690b58f8a7776db6e7c
-
-Our chromium/update.py (and by proxy upstream-info.nix) does not need to
-by changed in any way, since it already uses the new API endpoint since
-65e801cb43a4ec4d9d7445fc42b9c51d3c1cad81 (which already uses the new
-bucket URL).
----
- pkgs/development/tools/selenium/chromedriver/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 55ce40832f9e..c40a32ff30e8 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
-   version = upstream-info.version;
- 
-   src = fetchurl {
--    url = "https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/${version}/${spec.system}/chromedriver-${spec.system}.zip";
-+    url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/${spec.system}/chromedriver-${spec.system}.zip";
-     hash = spec.hash;
-   };
- 
+Merged into master as 4ef9a3bd083a5c960571209c72b024b3fe36ad3d.

@@ -1,26 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emeinhardt" <emeinhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-html5lib: 1.1.11.20240217 -> 1.1.11.20240221
-Date: Wed, 21 Feb 2024 07:55:00 +0000
-Message-ID: <290380.c1956075365@nixpkgs.nixlore.dev>
-In-Reply-To: <290380@nixpkgs.nixlore.dev>
-References: <290380@nixpkgs.nixlore.dev>
+Subject: Package request: cosh
+Date: Wed, 21 Feb 2024 07:59:12 +0000
+Message-ID: <290381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290380#issuecomment-1956075365
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290381
+X-GitHub-Login: emeinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  8 packages built:
+`cosh` is a concatenative command-line shell written in Rust.
 
-- python311Packages.types-beautifulsoup4
-- python311Packages.types-beautifulsoup4.dist
-- python311Packages.types-html5lib
-- python311Packages.types-html5lib.dist
-- python312Packages.types-beautifulsoup4
-- python312Packages.types-beautifulsoup4.dist
-- python312Packages.types-html5lib
-- python312Packages.types-html5lib.dist
+**Metadata**
+
+* homepage URL: https://github.com/tomhrr/cosh
+* source URL: https://github.com/tomhrr/cosh
+* license: BSD
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290381

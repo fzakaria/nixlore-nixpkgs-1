@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hare: unstable-2024-02-08 -> 0.24.0
-Date: Wed, 21 Feb 2024 16:12:50 +0000
-Message-ID: <289620.c1957146873@nixpkgs.nixlore.dev>
-In-Reply-To: <289620@nixpkgs.nixlore.dev>
-References: <289620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hypridle: init at 0.1.0, hyprlang: 0.3.2 -> 0.4.0
+Date: Wed, 21 Feb 2024 16:43:50 +0000
+Message-ID: <289630.rc1497909274@nixpkgs.nixlore.dev>
+In-Reply-To: <289630.rc1496822913@nixpkgs.nixlore.dev>
+References: <289630@nixpkgs.nixlore.dev> <289630.rc1496822913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289620#issuecomment-1957146873
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289630#discussion_r1497909274
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/hy/hyprlang/package.nix b/pkgs/by-name/hy/hyprlang/package.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3483
+I am already a maintainer?

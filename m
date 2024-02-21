@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.9 -> 13.0.10
-Date: Wed, 21 Feb 2024 00:29:21 +0000
-Message-ID: <290241.c1955509286@nixpkgs.nixlore.dev>
-In-Reply-To: <290241@nixpkgs.nixlore.dev>
-References: <290241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.eventlet: 0.33.3 -> 0.35.2
+Date: Wed, 21 Feb 2024 00:31:05 +0000
+Message-ID: <290272.r1891826022@nixpkgs.nixlore.dev>
+In-Reply-To: <290272@nixpkgs.nixlore.dev>
+References: <290272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290241#issuecomment-1955509286
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290272#pullrequestreview-1891826022
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/99
+Cherry-picked to staging-next for testing, built `python3Packages.{gunicorn,watchdog,celery}` on macos 12 x86_64 & nixos x86_64.
+
+(these would make good `passthru.tests` additions along with `pgadmin4` when it's not otherwise-broken)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

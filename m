@@ -1,27 +1,21 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
-Date: Wed, 21 Feb 2024 11:44:47 +0000
-Message-ID: <289934.rc1497380858@nixpkgs.nixlore.dev>
-In-Reply-To: <289934.rc1497170464@nixpkgs.nixlore.dev>
-References: <289934@nixpkgs.nixlore.dev> <289934.rc1497170464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo,rustc: 1.75.0 -> 1.76.0
+Date: Wed, 21 Feb 2024 13:07:55 +0000
+Message-ID: <289940.r1893153771@nixpkgs.nixlore.dev>
+In-Reply-To: <289940@nixpkgs.nixlore.dev>
+References: <289940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#discussion_r1497380858
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289940#pullrequestreview-1893153771
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scrutiny/package.nix b/pkgs/by-name/sc/scrutiny/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    "static"
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin $out/share/scrutiny
-> +    cp $GOPATH/bin/scrutiny $out/bin/scrutiny
-> +    cp -r ${frontend}/* $out/share/scrutiny
+Approved.
 
-Good idea! Thanks!
+LGTM.
+
+Even managed to get the VM tests for kernel with Rust building by cherry-picking ruff 0.2.2 and disabling all tests in python3.pkgs.eventlet.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

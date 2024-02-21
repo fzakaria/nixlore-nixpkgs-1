@@ -1,25 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "goatchurchprime" <goatchurchprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: Add support for running tests in a separate derivation
-Date: Tue, 20 Feb 2024 10:27:10 +0000
-Message-ID: <272177.rc1495582559@nixpkgs.nixlore.dev>
-In-Reply-To: <272177.patch.8d16281ba045@nixpkgs.nixlore.dev>
-References: <272177@nixpkgs.nixlore.dev> <272177.patch.8d16281ba045@nixpkgs.nixlore.dev>
+Subject: Re: esphome: Component not found: font.
+Date: Wed, 21 Feb 2024 19:34:48 +0000
+Message-ID: <272334.c1957764157@nixpkgs.nixlore.dev>
+In-Reply-To: <272334@nixpkgs.nixlore.dev>
+References: <272334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272177#discussion_r1495582559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272334#issuecomment-1957764157
+X-GitHub-Login: goatchurchprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -265,6 +269,10 @@ let
->        wheelUnpackHook
->      ] ++ lib.optionals (format' == "egg") [
->        eggUnpackHook eggBuildHook eggInstallHook
-> +    ] ++ (
-> +      unpackHooks
-> +    ) ++ lib.optionals (format' == "egg") [
-> +      eggBuildHook eggInstallHook
+Still not working for me, no matter what.
 
-looks like a bad rebase
+I've checked everything I can, including the pillow version 10.2.0, which is correct in latest unstable.  I am not able to isolate the problem.  The error is too unhelpful in not saying why the font component is broken.
+
+I've been reduced to doing the following (because I have no alternative):
+
+pip-shell.nix:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+(pkgs.buildFHSUserEnv {
+  name = "pipzone";
+  targetPkgs = pkgs: (with pkgs; [
+    python311
+    python311Packages.pip
+    python311Packages.virtualenv
+  ]);
+  runScript = "bash";
+}).env
+```
+Then
+
+> export NIXPKGS_ALLOW_UNFREE=1
+> nix-shell pip-shell.nix
+> python -m venv venv_esphome    # [ONCE]
+> source venv_esphome/bin/activate
+> pip install esphome    # [ONCE]
+
+try esphome compiling something with a font to get:
+
+* Please install the pillow python package to use this feature. (pip install "pillow==10.2.0").
+
+> pip install "pillow==10.2.0" # [ONCE]

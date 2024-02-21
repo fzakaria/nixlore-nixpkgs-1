@@ -1,24 +1,15 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: chromium
-Date: Wed, 21 Feb 2024 15:11:31 +0000
-Message-ID: <290446.c1956887591@nixpkgs.nixlore.dev>
-In-Reply-To: <290446@nixpkgs.nixlore.dev>
-References: <290446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-capacity: 0.7.4 -> 0.8.0
+Date: Wed, 21 Feb 2024 15:11:33 +0000
+Message-ID: <290420.merged.1708528293@nixpkgs.nixlore.dev>
+In-Reply-To: <290420@nixpkgs.nixlore.dev>
+References: <290420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290446#issuecomment-1956887591
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290420
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `ungoogled` flag you are trying to override is internal to the build system. Please use
-
-```nix
-environment.systemPackages = with pkgs; [
-  ungoogled-chromium
-  ...
-];
-```
-
-instead.
+Merged into master as fe77399a763469d1b4ce9e6ad103894f6dde74b5.

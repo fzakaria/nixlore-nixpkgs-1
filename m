@@ -1,49 +1,57 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo-lang: 2.4.0 -> 2.5.4
-Date: Wed, 21 Feb 2024 01:23:56 +0000
-Message-ID: <290329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo-lang: 2.4.0 -> 2.5.4
+Date: Wed, 21 Feb 2024 01:23:57 +0000
+Message-ID: <290329.patch.317870f86007@nixpkgs.nixlore.dev>
+In-Reply-To: <290329@nixpkgs.nixlore.dev>
+References: <290329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290329/commits/317870f86007aecc962a4e0f8bd820595722ae99
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/starkware-libs/cairo/releases/tag/v2.4.1 https://github.com/starkware-libs/cairo/releases/tag/v2.4.2 https://github.com/starkware-libs/cairo/releases/tag/v2.4.3 https://github.com/starkware-libs/cairo/releases/tag/v2.4.4 https://github.com/starkware-libs/cairo/releases/tag/v2.5.0 https://github.com/starkware-libs/cairo/releases/tag/v2.5.1 https://github.com/starkware-libs/cairo/releases/tag/v2.5.2 https://github.com/starkware-libs/cairo/releases/tag/v2.5.3 https://github.com/starkware-libs/cairo/releases/tag/v2.5.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/starkware-libs/cairo/releases/tag/v2.4.1
+https://github.com/starkware-libs/cairo/releases/tag/v2.4.2
+https://github.com/starkware-libs/cairo/releases/tag/v2.4.3
+https://github.com/starkware-libs/cairo/releases/tag/v2.4.4
+https://github.com/starkware-libs/cairo/releases/tag/v2.5.0
+https://github.com/starkware-libs/cairo/releases/tag/v2.5.1
+https://github.com/starkware-libs/cairo/releases/tag/v2.5.2
+https://github.com/starkware-libs/cairo/releases/tag/v2.5.3
+https://github.com/starkware-libs/cairo/releases/tag/v2.5.4
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/development/compilers/cairo/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290329
-base-commit: 4b701257ce81feec45c50a38054589ad3cce0c76
+diff --git a/pkgs/development/compilers/cairo/default.nix b/pkgs/development/compilers/cairo/default.nix
+index 0e7283e52caa..51b6c641da94 100644
+--- a/pkgs/development/compilers/cairo/default.nix
++++ b/pkgs/development/compilers/cairo/default.nix
+@@ -6,21 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cairo";
+-  version = "2.4.0";
++  version = "2.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "starkware-libs";
+     repo = "cairo";
+     rev = "v${version}";
+-    hash = "sha256-5bCPklk9u21/9cZYisszK0Lo7is9+iFrQxve41Fy5hg=";
++    hash = "sha256-ctb5VingMczzHLyyEjKgFKNAZI3/fqzjFW/RQGDSsyQ=";
+   };
+ 
+-  cargoPatches = [
+-    # Upstream Cargo.lock is not up-to-date.
+-    # https://github.com/starkware-libs/cairo/issues/4530
+-    ./ensure-consistency-of-cargo-lock.patch
+-  ];
+-  cargoHash = "sha256-YCW6nwmUXMiP65QHCH6k29672gIkuz+MCmTqI+qaOyA=";
++  cargoHash = "sha256-T21GuGQaX/VD907MEGp68bQPXrRK0it4o1nLEdHwTsE=";
+ 
+   nativeCheckInputs = [
+     rustfmt

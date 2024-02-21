@@ -1,15 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: create outputsToInstall outputs in main derivation
-Date: Fri, 16 Feb 2024 10:24:05 +0000
-Message-ID: <270232.c1948116600@nixpkgs.nixlore.dev>
-In-Reply-To: <270232@nixpkgs.nixlore.dev>
-References: <270232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
+Date: Wed, 21 Feb 2024 01:39:06 +0000
+Message-ID: <270372.c1955707262@nixpkgs.nixlore.dev>
+In-Reply-To: <270372@nixpkgs.nixlore.dev>
+References: <270372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270232#issuecomment-1948116600
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#issuecomment-1955707262
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xworld21 As also mentioned in https://github.com/NixOS/infra/issues/309#issuecomment-1948102382, this either doesn't seem to have fixed the problem, or is also making the same thing appear on texlive-2023. Can you take a look?
+Great! I did get the application to run and was able to log-in through the browser. It was also able to auto-discover Skyrim in the steam folder.
+
+This is about as far as I got. I couldn't get it to download any mods or run any games through either the GUI or the CLI.

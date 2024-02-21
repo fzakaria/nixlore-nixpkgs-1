@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [23.11] mlflow: 2.7.0 -> 2.12.1
-Date: Wed, 21 Feb 2024 00:33:20 +0000
-Message-ID: <289835.c1955520750@nixpkgs.nixlore.dev>
-In-Reply-To: <289835@nixpkgs.nixlore.dev>
-References: <289835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
+Date: Wed, 21 Feb 2024 01:27:44 +0000
+Message-ID: <289934.rc1496752153@nixpkgs.nixlore.dev>
+In-Reply-To: <289934.patch.96d9e2a14c5f@nixpkgs.nixlore.dev>
+References: <289934@nixpkgs.nixlore.dev> <289934.patch.96d9e2a14c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289835#issuecomment-1955520750
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#discussion_r1496752153
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the other option is `knownVulnerabilities`, but offering a second version in parallel for those who would rather upgrade doesn't work quite so well in the python packageset.
+> diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  tags = [
+> +    "netgo"
+> +    "static"
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+
+```suggestion
+    runhook preInstall
+    mkdir -p $out/bin
+```

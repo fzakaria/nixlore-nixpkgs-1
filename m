@@ -1,15 +1,17 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_hyprshade_0.12.1_=E2=86=92_3.0.1?=
-Date: Tue, 20 Feb 2024 23:09:36 +0000
-Message-ID: <278677.closed.1708470576@nixpkgs.nixlore.dev>
-In-Reply-To: <278677@nixpkgs.nixlore.dev>
-References: <278677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [staging] libmicrohttpd: 0.9.74 -> 0.9.77, several unpinnings
+Date: Wed, 21 Feb 2024 09:12:57 +0000
+Message-ID: <278920.r1892473778@nixpkgs.nixlore.dev>
+In-Reply-To: <278920@nixpkgs.nixlore.dev>
+References: <278920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278677
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278920#pullrequestreview-1892473778
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>

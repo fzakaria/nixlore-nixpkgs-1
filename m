@@ -1,27 +1,22 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: Split tests into separate attributes
-Date: Wed, 21 Feb 2024 04:49:28 +0000
-Message-ID: <290298.rc1496901952@nixpkgs.nixlore.dev>
-In-Reply-To: <290298.rc1496861049@nixpkgs.nixlore.dev>
-References: <290298@nixpkgs.nixlore.dev> <290298.rc1496861049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.18.3 -> 0.19.0
+Date: Wed, 21 Feb 2024 04:54:12 +0000
+Message-ID: <290190.rc1496909766@nixpkgs.nixlore.dev>
+In-Reply-To: <290190.rc1496606667@nixpkgs.nixlore.dev>
+References: <290190@nixpkgs.nixlore.dev> <290190.rc1496606667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290298#discussion_r1496901952
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290190#discussion_r1496909766
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -270,8 +271,60 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  passthru.tests = {
-> -    gdal = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
-> +  passthru.tests = let
-> +    gdal = finalAttrs.finalPackage;
-> +  in {
-> +    ogrinfo-gdal-version = runCommand "${gdal.pname}-ogrinfo-gdal-version" { } ''
-> +      ${gdal}/bin/ogrinfo --version | grep 'GDAL ${gdal.version}'
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16871,6 +16871,7 @@ with pkgs;
+>    cargo-apk = callPackage ../development/tools/rust/cargo-apk { };
+>    cargo-audit = callPackage ../development/tools/rust/cargo-audit {
+>      inherit (darwin.apple_sdk.frameworks) Security;
+> +    inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
 
-Isn't `lib.getExe'` (with the apostrophe) an internal function? Is it actually meant to be used like that?
+Ohh that's nicer, fixed it :+1:

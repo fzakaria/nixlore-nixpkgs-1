@@ -1,72 +1,98 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ocamlPackages.icalendar: init at 0.1.7
-Date: Wed, 21 Feb 2024 11:39:48 +0000
-Message-ID: <290412.patch.e326099474c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ocamlPackages.caldav: init at 0.2.1
+Date: Wed, 21 Feb 2024 11:39:49 +0000
+Message-ID: <290412.patch.24b33978e728@nixpkgs.nixlore.dev>
 In-Reply-To: <290412@nixpkgs.nixlore.dev>
 References: <290412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290412/commits/e326099474c75426d6cef6dd77c572412d8aaa9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290412/commits/24b33978e72807a71792bb3e65813541d878a178
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/icalendar/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/icalendar/default.nix
+ .../ocaml-modules/caldav/default.nix          | 59 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/caldav/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/icalendar/default.nix b/pkgs/development/ocaml-modules/icalendar/default.nix
+diff --git a/pkgs/development/ocaml-modules/caldav/default.nix b/pkgs/development/ocaml-modules/caldav/default.nix
 new file mode 100644
-index 000000000000..35cdd616a45a
+index 000000000000..be8a479528b9
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/icalendar/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/ocaml-modules/caldav/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildDunePackage
 +, fetchurl
-+, fmt
-+, gmap
++, cohttp
++, cohttp-lwt
++, dispatch
++, hex
++, icalendar
++, lwt
++, metrics
++, mirage-clock
++, mirage-crypto-rng
++, mirage-kv
++, mirage-random
 +, ppx_deriving
 +, ptime
-+, re
-+, uri
++, sexplib
++, tyxml
++, xmlm
 +}:
 +
 +buildDunePackage rec {
-+  pname = "icalendar";
-+  version = "0.1.7";
++  pname = "caldav";
++  version = "0.2.1";
 +
 +  minimalOCamlVersion = "4.08.0";
 +
 +  src = fetchurl {
 +    url =
 +      "https://github.com/robur-coop/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+    sha256 = "4f88b5b211fb8e84c54ead56a2c50a134987e23b9cff418dcd289a6cfc1c25f5";
++    sha256 = "5cc85adbf892ea676e67a2451d12cabd930fba45f534bced7e7b00e2d282ddba";
 +  };
 +
-+  propagatedBuildInputs = [ fmt gmap ppx_deriving ptime re uri ];
++  propagatedBuildInputs = [
++    cohttp
++    cohttp-lwt
++    dispatch
++    hex
++    icalendar
++    lwt
++    metrics
++    mirage-clock
++    mirage-crypto-rng
++    mirage-kv
++    mirage-random
++    ppx_deriving
++    ptime
++    sexplib
++    tyxml
++    xmlm
++  ];
 +
 +  meta = {
-+    description =
-+      "A library to parse and print the iCalendar (RFC 5545) format";
-+    homepage = "https://github.com/robur-coop/icalendar";
++    description = "A CalDAV server";
++    homepage = "https://github.com/robur-coop/caldav";
 +    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ ehmry ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5e59435d789b..278b697d0b34 100644
+index 278b697d0b34..d4e4bdaabb69 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -667,6 +667,8 @@ let
+@@ -127,6 +127,8 @@ let
+       inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices;
+     };
  
-     ### I ###
- 
-+    icalendar = callPackage ../development/ocaml-modules/icalendar { };
++    caldav = callPackage ../development/ocaml-modules/caldav { };
 +
-     imagelib = callPackage ../development/ocaml-modules/imagelib { };
+     calendar = callPackage ../development/ocaml-modules/calendar { };
  
-     index = callPackage ../development/ocaml-modules/index { mtime = mtime_1; };
+     callipyge = callPackage ../development/ocaml-modules/callipyge { };

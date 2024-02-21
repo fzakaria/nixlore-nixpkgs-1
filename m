@@ -1,50 +1,84 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osu-lazer{,bin}: 2024.219.0 -> 2024.221.0
-Date: Wed, 21 Feb 2024 22:24:23 +0000
-Message-ID: <290498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osu-lazer{,bin}: 2024.219.0 -> 2024.221.0
+Date: Wed, 21 Feb 2024 22:24:24 +0000
+Message-ID: <290498.patch.5e4c6c5c885f@nixpkgs.nixlore.dev>
+In-Reply-To: <290498@nixpkgs.nixlore.dev>
+References: <290498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290498/commits/5e4c6c5c885f9dc558c83724a7140b7b8d6822dc
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR bumps the `osu-lazer` package version.
-Changelog: https://github.com/ppy/osu/releases/tag/2024.221.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/osu-lazer/bin.nix     | 8 ++++----
+ pkgs/games/osu-lazer/default.nix | 4 ++--
+ pkgs/games/osu-lazer/deps.nix    | 2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290498
-base-commit: 3ce7f9e4f54f85c6a94614329d02a3af6d918bc1
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+index fc8214b36e62..30affcd8f8ef 100644
+--- a/pkgs/games/osu-lazer/bin.nix
++++ b/pkgs/games/osu-lazer/bin.nix
+@@ -7,22 +7,22 @@
+ 
+ let
+   pname = "osu-lazer-bin";
+-  version = "2024.219.0";
++  version = "2024.221.0";
+ 
+   src = {
+     aarch64-darwin = fetchzip {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
+-      hash = "sha256-U7i3rO7NVbBdOFMYpGrjI7LC//TEon3vdAHzjKeGsuk=";
++      hash = "sha256-R//GKMpOelPBqRQoEHrjG56xvlZvEYqG8nJSS0iwUkM=";
+       stripRoot = false;
+     };
+     x86_64-darwin = fetchzip {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
+-      hash = "sha256-HEx1ZxxXnsHUD8Cqzld3RQoPZOfiXEmInlUMZVdDt6E=";
++      hash = "sha256-nz8zUbhv/rWy+MXLMBAoG3B0f4QVrhu6p/AAkrFvhVc=";
+       stripRoot = false;
+     };
+     x86_64-linux = fetchurl {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
+-      hash = "sha256-EqQJolzai0LrVpYE6yjbEUURNiUgi9Lw+otdmKIyoXo=";
++      hash = "sha256-UY1HSOpcir9ybcxDuicklArynOFWkDtKqJe/LGeQOEM=";
+     };
+   }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+ 
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+index a94f70681012..eb9b4a670a3d 100644
+--- a/pkgs/games/osu-lazer/default.nix
++++ b/pkgs/games/osu-lazer/default.nix
+@@ -17,13 +17,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "osu-lazer";
+-  version = "2024.219.0";
++  version = "2024.221.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     rev = version;
+-    hash = "sha256-xL/dTBcbrxTX1C4E5kfveHzzBNagnEvlAcPPcyYRsQk=";
++    hash = "sha256-isRGruIMU05/4WDI0jkgycmA0sxkBL4pu9fclTr8VtY=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
+diff --git a/pkgs/games/osu-lazer/deps.nix b/pkgs/games/osu-lazer/deps.nix
+index c4f4b006d1c6..6045847e2777 100644
+--- a/pkgs/games/osu-lazer/deps.nix
++++ b/pkgs/games/osu-lazer/deps.nix
+@@ -137,7 +137,7 @@
+   (fetchNuGet { pname = "ppy.ManagedBass.Fx"; version = "2022.1216.0"; sha256 = "1vw573mkligpx9qiqasw1683cqaa1kgnxhlnbdcj9c4320b1pwjm"; })
+   (fetchNuGet { pname = "ppy.ManagedBass.Mix"; version = "2022.1216.0"; sha256 = "185bpvgbnd8y20r7vxb1an4pd1aal9b7b5wvmv3knz0qg8j0chd9"; })
+   (fetchNuGet { pname = "ppy.ManagedBass.Wasapi"; version = "2022.1216.0"; sha256 = "0h2ncf59sza8whvrwwqi8b6fcrkqrnfgfhd0vnhyw0s98nj74f0z"; })
+-  (fetchNuGet { pname = "ppy.osu.Framework"; version = "2024.217.0"; sha256 = "1rq6jpkkqf7wic2z4dp1l8ig7wf9jl9z80yl0dnm15d6prnkasgk"; })
++  (fetchNuGet { pname = "ppy.osu.Framework"; version = "2024.221.0"; sha256 = "0lwvmxssd88vir3a3199i4rasn2c1v850vzcqchkc1z7h9xl3b82"; })
+   (fetchNuGet { pname = "ppy.osu.Framework.NativeLibs"; version = "2023.1225.0-nativelibs"; sha256 = "008kj91i9486ff2q7fcgb8mmpinskvnmfsqza2m5vafh295y3h7m"; })
+   (fetchNuGet { pname = "ppy.osu.Framework.SourceGeneration"; version = "2023.720.0"; sha256 = "001vvxyv483ibid25fdknvij77x0y983mp4psx2lbg3x2al7yxax"; })
+   (fetchNuGet { pname = "ppy.osu.Game.Resources"; version = "2024.207.0"; sha256 = "0960jg0a860f545phscimv5qw6bzijpc4pyplx126zcm1w1cpmfi"; })

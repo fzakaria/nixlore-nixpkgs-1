@@ -1,27 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpl: 1.10 -> 1.15.5
-Date: Thu, 22 Feb 2024 17:20:11 +0000
-Message-ID: <290482.rc1499602914@nixpkgs.nixlore.dev>
-In-Reply-To: <290482.rc1499207069@nixpkgs.nixlore.dev>
-References: <290482@nixpkgs.nixlore.dev> <290482.rc1499207069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.20 -> 1.1.21
+Date: Thu, 22 Feb 2024 17:40:27 +0000
+Message-ID: <290462.merged.1708623627@nixpkgs.nixlore.dev>
+In-Reply-To: <290462@nixpkgs.nixlore.dev>
+References: <290462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290482#discussion_r1499602914
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290462
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-> @@ -1,38 +1,48 @@
-> [...]
-> -
->    meta = with lib; {
->      description = "Replace strings in files";
-> -    homepage    = "https://github.com/rrthomas/rpl";
-> -    license     = licenses.gpl2;
-> +    homepage = "https://github.com/rrthomas/rpl";
-> +    license = licenses.gpl2;
->      maintainers = with maintainers; [ teto ];
-
-Yes, sounds good to me :+1:
+Merged into master as eac67b202017921b8ebc69fa18748cb7e93cfa6e.

@@ -1,44 +1,37 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] CODEOWNERS: Remove myself as codeowner from PHP
-Date: Thu, 22 Feb 2024 19:43:26 +0000
-Message-ID: <290690.patch.79dff2c99bb0@nixpkgs.nixlore.dev>
-In-Reply-To: <290690@nixpkgs.nixlore.dev>
-References: <290690@nixpkgs.nixlore.dev>
+Subject: `xdg-terminal` is missing from `xdg-utils`
+Date: Thu, 22 Feb 2024 19:43:56 +0000
+Message-ID: <290691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290690/commits/79dff2c99bb02b7098ed8f6ddbc2d900783bdd2b
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290691
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d216170770635164e272ff8991be428e17e0a606)
----
- .github/CODEOWNERS | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Describe the bug
+`xdg-terminal` is missing from `xdg-utils`. It's a potentially very useful package as it provides a DE-independent way of launching a terminal.
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 20303e98b871..85bce4ebb2d0 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -245,13 +245,13 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/applications/editors/vscode/extensions   @jonringer
- 
- # PHP interpreter, packages, extensions, tests and documentation
--/doc/languages-frameworks/php.section.md          @aanderse @drupol @etu @globin @ma27 @talyz
--/nixos/tests/php                                  @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/build-support/php/build-pecl.nix            @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/build-support/php                                     @drupol @etu
--/pkgs/development/interpreters/php       @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/development/php-packages                    @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/top-level/php-packages.nix         @aanderse @drupol @etu @globin @ma27 @talyz
-+/doc/languages-frameworks/php.section.md          @aanderse @drupol @globin @ma27 @talyz
-+/nixos/tests/php                                  @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/build-support/php/build-pecl.nix            @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/build-support/php                                     @drupol
-+/pkgs/development/interpreters/php                @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/development/php-packages                    @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/top-level/php-packages.nix                  @aanderse @drupol @globin @ma27 @talyz
- 
- # Podman, CRI-O modules and related
- /nixos/modules/virtualisation/containers.nix @adisbladis
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `xdg-utils`
+2. browse to the bin directory and you will see `xdg-terminal` is missing.
+
+### Expected behavior
+`xdg-terminal` should launch the default terminal for any given DE.
+
+### Additional context
+Not a bug per se. More of a feature request.
+
+### Notify maintainers
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290691

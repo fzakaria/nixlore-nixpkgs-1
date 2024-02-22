@@ -1,27 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Sun, 18 Feb 2024 10:10:34 +0000
-Message-ID: <270727.rc1493725673@nixpkgs.nixlore.dev>
-In-Reply-To: <270727.rc1472664989@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev> <270727.rc1472664989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: download source automatically
+Date: Thu, 22 Feb 2024 16:07:02 +0000
+Message-ID: <270689.c1959771436@nixpkgs.nixlore.dev>
+In-Reply-To: <270689@nixpkgs.nixlore.dev>
+References: <270689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1493725673
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270689#issuecomment-1959771436
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
-> @@ -0,0 +1,209 @@
-> [...]
-> +                    )
-> +                else:
-> +                    composefs_path = ComposefsPath(
-> +                        attrs,
-> +                        size=os.stat(source).st_size,
-> +                        filetype=FileType.file,
-> +                        mode=mode,
-> +                        payload=target,
-
-ah no, it should be a `payload=target.lstrip('/')`, the path is right but needs to be relative
+What is the status on this? As far as I see, the maintainer hasn't logged on github for quite some time now.

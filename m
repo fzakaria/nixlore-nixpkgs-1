@@ -1,49 +1,69 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] chez: 9.6.4 -> 10.0.0
-Date: Thu, 22 Feb 2024 01:00:47 +0000
-Message-ID: <290523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chez: 9.6.4 -> 10.0.0
+Date: Thu, 22 Feb 2024 01:00:48 +0000
+Message-ID: <290523.patch.91815b8f47bf@nixpkgs.nixlore.dev>
+In-Reply-To: <290523@nixpkgs.nixlore.dev>
+References: <290523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290523/commits/91815b8f47bf965539bb80bc2564af02a8ce2f28
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/cisco/ChezScheme/compare/v9.6.4...v10.0.0
 
 Changelog: https://cisco.github.io/ChezScheme/release_notes/v10.0/release_notes.html
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/chez/default.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290523
-base-commit: 17794b6925b05801829c07b5cada272998a73976
+diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
+index fc7dfa78cefe..9327b69998f7 100644
+--- a/pkgs/development/compilers/chez/default.nix
++++ b/pkgs/development/compilers/chez/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "chez-scheme";
+-  version = "9.6.4";
++  version = "10.0.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/cisco/ChezScheme/releases/download/v${finalAttrs.version}/csv${finalAttrs.version}.tar.gz";
+-    hash = "sha256-9YJ2gvolnEeXX/4Hh4X7Vh5KXFT3ZDMe9mwyEyhDaF0=";
++    hash = "sha256-03GZASte0ZhcQGnWqH/xjl4fWi3yfkApkfr0XcTyIyw=";
+   };
+ 
+   nativeBuildInputs = lib.optional stdenv.isDarwin cctools;
+@@ -28,18 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ** NixOS or in any chroot build.
+   */
+   patchPhase = ''
+-    substituteInPlace ./configure \
+-      --replace "git submodule init && git submodule update || exit 1" "true"
+-
+-    substituteInPlace ./workarea \
+-      --replace "/bin/ln" ln \
+-      --replace "/bin/cp" cp
+-
+     substituteInPlace ./makefiles/installsh \
+-      --replace "/usr/bin/true" "${coreutils}/bin/true"
++      --replace-warn "/usr/bin/true" "${coreutils}/bin/true"
+ 
+     substituteInPlace zlib/configure \
+-      --replace "/usr/bin/libtool" libtool
++      --replace-warn "/usr/bin/libtool" libtool
+   '';
+ 
+   /*
+@@ -52,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ** for.
+   */
+   configurePhase = ''
+-    ./configure --threads --installprefix=$out --installman=$out/share/man
++    ./configure --as-is --threads --installprefix=$out --installman=$out/share/man
+   '';
+ 
+   /*

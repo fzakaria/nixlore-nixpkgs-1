@@ -1,17 +1,26 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bavarder: init at 1.0.0-unstable-2024-03-23
-Date: Thu, 22 Feb 2024 12:12:29 +0000
-Message-ID: <290501.c1959330164@nixpkgs.nixlore.dev>
-In-Reply-To: <290501@nixpkgs.nixlore.dev>
-References: <290501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.9 -> 13.0.10
+Date: Thu, 22 Feb 2024 12:14:02 +0000
+Message-ID: <290241.r1895707955@nixpkgs.nixlore.dev>
+In-Reply-To: <290241@nixpkgs.nixlore.dev>
+References: <290241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290501#issuecomment-1959330164
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290241#pullrequestreview-1895707955
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-isn't that duplicate of https://github.com/NixOS/nixpkgs/pull/228585 ?
+Approved.
 
-Edit: just wanted to make sure to close duplicated PRs when one of them is merged.
+LGTM. I successfully tested audio and video.
+
+Result of `nixpkgs-review pr 290241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mullvad-browser
+- tor-browser
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>

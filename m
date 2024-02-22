@@ -1,49 +1,96 @@
-From: "9p4" <9p4@users.noreply.github.com>
+From: "Ersei Saggi" <vcs@ersei.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gegl:_0.4.46_=E2=86=92_0.4.48?=
-Date: Thu, 22 Feb 2024 20:23:13 +0000
-Message-ID: <290698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gegl:_0.4.46_=E2=86=92_0.4.48?=
+Date: Thu, 22 Feb 2024 20:23:14 +0000
+Message-ID: <290698.patch.043c25472154@nixpkgs.nixlore.dev>
+In-Reply-To: <290698@nixpkgs.nixlore.dev>
+References: <290698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290698/commits/043c254721543939684fcc02d290f72858476475
 X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/290505
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gegl/default.nix | 28 +++++++--------------
+ 1 file changed, 9 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290698
-base-commit: 9b640555cf4c8ca756775312e612da431e09bfb6
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index 914d72a7fe8a..93035b373eb4 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -1,13 +1,10 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch2
+ , pkg-config
+ , vala
++, gi-docgen
+ , gobject-introspection
+-, gtk-doc
+-, docbook-xsl-nons
+-, docbook_xml_dtd_43
+ , glib
+ , babl
+ , libpng
+@@ -38,25 +35,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gegl";
+-  version = "0.4.46";
++  version = "0.4.48";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor version}/gegl-${version}.tar.xz";
+-    hash = "sha256-0LOySBvId0xfPQpIdhGRAWbRju+COoWfuR54Grex6JI=";
++    hash = "sha256-QYwm2UvogF19mPbeDGglyia9dPystsGI2kdTPZ7igkc=";
+   };
+ 
+-  patches = [
+-    # https://gitlab.gnome.org/GNOME/gegl/-/merge_requests/136
+-    # Fix missing libm dependency.
+-    (fetchpatch2 {
+-      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/ee970f10f4fe442cbf8a4f5cb94049deab33e786.patch";
+-      hash = "sha256-0LLKH+Gg+1H83kN7hJGK2u+oLrw7Hxed7R4tTwT3C5s=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     gettext
+@@ -64,9 +52,7 @@ stdenv.mkDerivation rec {
+     ninja
+     vala
+     gobject-introspection
+-    gtk-doc
+-    docbook-xsl-nons
+-    docbook_xml_dtd_43
++    gi-docgen
+   ];
+ 
+   buildInputs = [
+@@ -102,7 +88,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dgtk-doc=true"
+     "-Dmrg=disabled" # not sure what that is
+     "-Dsdl2=disabled"
+     "-Dpygobject=disabled"
+@@ -119,6 +104,11 @@ stdenv.mkDerivation rec {
+     patchShebangs tests/ff-load-save/tests_ff_load_save.sh tests/opencl/opencl_test.sh tools/xml_insert.sh
+   '';
+ 
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
++
+   # tests fail to connect to the com.apple.fonts daemon in sandboxed mode
+   doCheck = !stdenv.isDarwin;
+ 

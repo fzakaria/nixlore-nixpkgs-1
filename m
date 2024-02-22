@@ -1,10 +1,12 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnet: fix dotnet executables in darwin sandbox
-Date: Thu, 22 Feb 2024 19:16:57 +0000
-Message-ID: <290684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dotnet: fix dotnet executables in darwin sandbox
+Date: Thu, 22 Feb 2024 19:16:58 +0000
+Message-ID: <290684.patch.26c3d6878a3c@nixpkgs.nixlore.dev>
+In-Reply-To: <290684@nixpkgs.nixlore.dev>
+References: <290684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684/commits/26c3d6878a3c30b726fba660bf31d22adef2edcf
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +16,167 @@ This fixes:
 
     Could not load ICU data. UErrorCode: 2
 
-FYI @NixOS/dotnet
-
-I pulled this out of #190129, since it's useful on its own.
-
-Without this, `dotnet-sdk_8.tests` will fail in a sandbox, because:
-
-- it expects to find ICU in `/usr/lib`
-
-We fix this by setting DYLD_LIBRARY_PATH, both in a wrapper of `/bin/dotnet`, and in a hook.  The hook is helpful for things that use `DOTNET_ROOT` to find the dotnet CLI.  The root executable itself can't be wrapped because if you change the name of the executable, it will fail to run.
-
-- it expects to find `/usr/bin/codesign`
-
-We fix this by patching a few things in `Sdk.targets`, and by removing the signatures from the apphost/singlefilehost binaries.  This is quite hacky, but I think it's reliable, and the actual calls to `codesign` are in C# so they aren't easy to patch.
-
-Source builds (#190129) won't suffer from either of these problems, because they can patch the paths correctly.
-
-I've had to temporarily bring in a fork of `sigtool`, because it depends on https://github.com/thefloweringash/sigtool/pull/16.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We're using a hook instead of a wrapper because various things like to
+reference the unwrapped dotnet executable.
 ---
+ .../dotnet/build-dotnet-module/default.nix    | 10 +++----
+ .../compilers/dotnet/build-dotnet.nix         | 28 ++++++++++++++++++-
+ pkgs/development/compilers/dotnet/common.nix  | 19 +++++++++----
+ pkgs/development/compilers/dotnet/stage0.nix  |  8 ------
+ 4 files changed, 45 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290684
-base-commit: dd1e778bf69f2741a5cd41f60f6150834f8b0a1b
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 15a753df0772..4548616c7d80 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -185,6 +185,10 @@ stdenvNoCC.mkDerivation (args // {
+ 
+   inherit selfContainedBuild useAppHost useDotnetFromEnv;
+ 
++  # propagate the runtime sandbox profile since the contents apply to published
++  # executables
++  propagatedSandboxProfile = toString dotnet-runtime.__propagatedSandboxProfile;
++
+   passthru = {
+     inherit nuget-source;
+   } // lib.optionalAttrs (!lib.isDerivation nugetDeps) {
+@@ -316,8 +320,4 @@ stdenvNoCC.mkDerivation (args // {
+   } // args.passthru or { };
+ 
+   meta = (args.meta or { }) // { inherit platforms; };
+-}
+-  # ICU tries to unconditionally load files from /usr/share/icu on Darwin, which makes builds fail
+-  # in the sandbox, so disable ICU on Darwin. This, as far as I know, shouldn't cause any built packages
+-  # to behave differently, just the dotnet build tool.
+-  // lib.optionalAttrs stdenvNoCC.isDarwin { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = 1; })
++})
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index f6802e62c70d..11ece5397166 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -26,6 +26,7 @@ assert if type == "sdk" then packages != null else true;
+ , mkNugetDeps
+ , callPackage
+ , dotnetCorePackages
++, xmlstarlet
+ }:
+ 
+ let
+@@ -47,6 +48,9 @@ let
+ 
+   targetRid = dotnetCorePackages.systemToDotnetRid stdenv.targetPlatform.system;
+ 
++  sigtool = callPackage ./sigtool.nix {};
++  signAppHost = callPackage ./sign-apphost.nix {};
++
+ in
+ mkCommon type rec {
+   inherit pname version;
+@@ -54,7 +58,11 @@ mkCommon type rec {
+   # Some of these dependencies are `dlopen()`ed.
+   nativeBuildInputs = [
+     makeWrapper
+-  ] ++ lib.optional stdenv.isLinux autoPatchelfHook;
++  ] ++ lib.optional stdenv.isLinux autoPatchelfHook
++  ++ lib.optionals (type == "sdk" && stdenv.isDarwin) [
++    xmlstarlet
++    sigtool
++  ];
+ 
+   buildInputs = [
+     stdenv.cc.cc
+@@ -71,6 +79,16 @@ mkCommon type rec {
+ 
+   sourceRoot = ".";
+ 
++  postPatch = if type == "sdk" && stdenv.isDarwin then ''
++    xmlstarlet ed \
++      --inplace \
++      -s //_:Project -t elem -n Import \
++      -i \$prev -t attr -n Project -v "${signAppHost}" \
++      sdk/*/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets
++
++    codesign --remove-signature packs/Microsoft.NETCore.App.Host.osx-*/*/runtimes/osx-*/native/{apphost,singlefilehost}
++  '' else null;
++
+   dontPatchELF = true;
+   noDumpEnvVars = true;
+ 
+@@ -108,6 +126,14 @@ mkCommon type rec {
+       $out/packs/Microsoft.NETCore.App.Host.${targetRid}/*/runtimes/${targetRid}/native/*host
+   '';
+ 
++  # fixes: Could not load ICU data. UErrorCode: 2
++  propagatedSandboxProfile = lib.optionalString stdenv.isDarwin ''
++    (allow file-read* (subpath "/usr/share/icu"))
++    (allow file-read* (subpath "/private/var/db/mds/system"))
++    (allow mach-lookup (global-name "com.apple.SecurityServer")
++                       (global-name "com.apple.system.opendirectoryd.membership"))
++  '';
++
+   passthru = {
+     inherit icu;
+   } // lib.optionalAttrs (type == "sdk") {
+diff --git a/pkgs/development/compilers/dotnet/common.nix b/pkgs/development/compilers/dotnet/common.nix
+index 49f3e3be4d77..69503147ea07 100644
+--- a/pkgs/development/compilers/dotnet/common.nix
++++ b/pkgs/development/compilers/dotnet/common.nix
+@@ -52,7 +52,12 @@
+           run ? null,
+         }:
+         let
+-          built = runCommand "dotnet-test-${name}" { buildInputs = [ finalAttrs.finalPackage ]; } (''
++          sdk = finalAttrs.finalPackage;
++          built = runCommand "dotnet-test-${name}" {
++            buildInputs = [ sdk ];
++            # make sure ICU works in a sandbox
++            propagatedSandboxProfile = toString sdk.__propagatedSandboxProfile;
++          } (''
+             HOME=$PWD/.home
+             dotnet new nugetconfig
+             dotnet nuget disable source nuget
+@@ -65,11 +70,13 @@
+           if run == null
+             then built
+           else
+-            runCommand "${built.name}-run" { src = built; nativeBuildInputs = runInputs; } (
+-              lib.optionalString (runtime != null) ''
+-                # TODO: use runtime here
+-                export DOTNET_ROOT=${runtime}
+-              '' + run);
++            runCommand "${built.name}-run" {
++              src = built;
++              nativeBuildInputs = [ built ] ++ runInputs;
++            } (lib.optionalString (runtime != null) ''
++              # TODO: use runtime here
++              export DOTNET_ROOT=${runtime}
++            '' + run);
+ 
+       # Setting LANG to something other than 'C' forces the runtime to search
+       # for ICU, which will be required in most user environments.
+diff --git a/pkgs/development/compilers/dotnet/stage0.nix b/pkgs/development/compilers/dotnet/stage0.nix
+index e0caad3f9a67..5806a5ee6de8 100644
+--- a/pkgs/development/compilers/dotnet/stage0.nix
++++ b/pkgs/development/compilers/dotnet/stage0.nix
+@@ -25,8 +25,6 @@ let
+ 
+   patchNupkgs = pkgsBuildHost.callPackage ./patch-nupkgs.nix {};
+ 
+-  signAppHost = callPackage ./sign-apphost.nix {};
+-
+   deps = mkNugetDeps {
+     name = "dotnet-vmr-deps";
+     sourceFile = depsFile;
+@@ -51,12 +49,6 @@ let
+         -s //Project -t elem -n Import \
+         -i \$prev -t attr -n Project -v "${./patch-restored-packages.proj}" \
+         src/*/Directory.Build.targets
+-    '' + lib.optionalString stdenv.isDarwin ''
+-      xmlstarlet ed \
+-        --inplace \
+-        -s //Project -t elem -n Import \
+-        -i \$prev -t attr -n Project -v "${signAppHost}" \
+-        src/runtime/Directory.Build.targets
+     '';
+ 
+     postConfigure = old.postConfigure or "" + ''

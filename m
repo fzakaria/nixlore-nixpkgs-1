@@ -1,50 +1,54 @@
-From: "Ellipse0934" <Ellipse0934@users.noreply.github.com>
+From: "Ellipse0934" <7466364+Ellipse0934@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.nord: update repo and metadata
-Date: Thu, 22 Feb 2024 06:29:22 +0000
-Message-ID: <290575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins: Update nord theme repo and metadata
+Date: Thu, 22 Feb 2024 06:29:23 +0000
+Message-ID: <290575.patch.c9fa7b4dc758@nixpkgs.nixlore.dev>
+In-Reply-To: <290575@nixpkgs.nixlore.dev>
+References: <290575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290575/commits/c9fa7b4dc75810c18765d118fa3e634cf0397d1b
 X-GitHub-Login: Ellipse0934
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update pkgs/misc/tmux-plugins/default.nix
 
-1. Updated the repository of tmuxPlugins.nord to the new one. There was a migration.
-2. Added metadata with official homepage and descriptions.
+Change sha256->hash
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Marcus Ramberg <marcus@means.no>
 ---
+ pkgs/misc/tmux-plugins/default.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290575
-base-commit: f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 9e6bf4911342..3d2f237d4df0 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -397,10 +397,23 @@ in rec {
+     pluginName = "nord";
+     version = "0.3.0";
+     src = pkgs.fetchFromGitHub {
+-      owner = "arcticicestudio";
+-      repo = "nord-tmux";
++      owner = "nordtheme";
++      repo = "tmux";
+       rev = "v${version}";
+-      sha256 = "14xhh49izvjw4ycwq5gx4if7a0bcnvgsf3irywc3qps6jjcf5ymk";
++      hash = "sha256-s/rimJRGXzwY9zkOp9+2bAF1XCT9FcyZJ1zuHxOBsJM=";
++    };
++    meta = {
++      homepage = "https://www.nordtheme.com/ports/tmux";
++      description = "Nord Tmux theme with plugin support";
++      longDescription =
++        ''
++          > An arctic, north-bluish clean and elegant tmux theme.
++          > Designed for a fluent and clear workflow with support for third-party plugins.
++
++          This plugin requires that tmux be used with a Nord terminal emulator
++          theme in order to work properly.
++      '';
++      license = lib.licenses.mit;
+     };
+   };
+ 

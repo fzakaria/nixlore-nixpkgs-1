@@ -1,30 +1,29 @@
-From: "ChaosAttractor" <lostattractor@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] v2raya: change maintainers to ChaosAttractor
-Date: Thu, 22 Feb 2024 16:42:05 +0000
-Message-ID: <290663.patch.1e4f602e447c@nixpkgs.nixlore.dev>
-In-Reply-To: <290663@nixpkgs.nixlore.dev>
-References: <290663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqtdbustest: unstable-2017-01-06 -> 0.3.2; libqtdbusmock: unstable-2017-03-16 -> 0.9.1
+Date: Thu, 22 Feb 2024 16:42:35 +0000
+Message-ID: <290647.rc1499552238@nixpkgs.nixlore.dev>
+In-Reply-To: <290647.patch.33aae84dddb5@nixpkgs.nixlore.dev>
+References: <290647@nixpkgs.nixlore.dev> <290647.patch.33aae84dddb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290663/commits/1e4f602e447c09c8df008e0aeeb871952b4503e1
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290647#discussion_r1499552238
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/v2raya/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libqtdbusmock/default.nix b/pkgs/development/libraries/libqtdbusmock/default.nix
+> @@ -17,19 +17,16 @@
+> [...]
+> -  src = fetchbzr {
+> -    url = "lp:libqtdbusmock";
+> -    rev = "49";
+> -    sha256 = "sha256-q3jL8yGLgcNxXHPh9M9cTVtUvonrBUPNxuPJIvu7Q/s=";
+> +  src = fetchFromGitLab {
+> +    owner = "ubports";
+> +    repo = "development/core/libqtdbusmock";
+> +    rev = "0.9.1";
 
-diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
-index 01dc8a27d46b..298b27a14ef4 100644
---- a/pkgs/tools/networking/v2raya/default.nix
-+++ b/pkgs/tools/networking/v2raya/default.nix
-@@ -94,6 +94,6 @@ buildGoModule {
-     mainProgram = "v2rayA";
-     license = licenses.agpl3Only;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ elliot ];
-+    maintainers = with maintainers; [ ChaosAttractor ];
-   };
- }
+```suggestion
+    rev = finalAttrs.version;
+```

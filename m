@@ -1,29 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neocities-cli: init at 0.0.18
-Date: Thu, 22 Feb 2024 19:23:47 +0000
-Message-ID: <290514.rc1499801581@nixpkgs.nixlore.dev>
-In-Reply-To: <290514.patch.c22626adf93a@nixpkgs.nixlore.dev>
-References: <290514@nixpkgs.nixlore.dev> <290514.patch.c22626adf93a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nosql-workbench: init at 3.11.0
+Date: Thu, 22 Feb 2024 19:27:37 +0000
+Message-ID: <290491.rc1499809073@nixpkgs.nixlore.dev>
+In-Reply-To: <290491.patch.ea6c85e31970@nixpkgs.nixlore.dev>
+References: <290491@nixpkgs.nixlore.dev> <290491.patch.ea6c85e31970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1499801581
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491#discussion_r1499809073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neocities-cli/package.nix b/pkgs/by-name/ne/neocities-cli/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/by-name/no/nosql-workbench/package.nix b/pkgs/by-name/no/nosql-workbench/package.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +, installShellFiles
-> +}:
+> +  };
+> +in
+> +if stdenv.isDarwin then stdenv.mkDerivation {
+> +  inherit pname version src meta;
 > +
-> +let
-> +  ttBundlerApp = bundlerApp rec {
-> +    pname = "neocities";
-> +    gemdir = ./.;
-> +    exes = [ pname ];
+> +  sourceRoot = ".";
+> +
+> +  buildInputs = with pkgs; [ jdk21 ];
 
-more on pname
-
-https://github.com/NixOS/nixpkgs/issues/277994
+```suggestion
+  buildInputs = [ jdk21 ];
+```

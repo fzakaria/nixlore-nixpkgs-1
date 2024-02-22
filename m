@@ -1,17 +1,24 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.e3-core: v22.3.1 -> v22.4.0
-Date: Thu, 22 Feb 2024 05:08:25 +0000
-Message-ID: <290238.r1894914225@nixpkgs.nixlore.dev>
-In-Reply-To: <290238@nixpkgs.nixlore.dev>
-References: <290238@nixpkgs.nixlore.dev>
+Subject: Re: Incus: does not include openvswitch in path
+Date: Thu, 22 Feb 2024 05:08:42 +0000
+Message-ID: <290427.c1958712294@nixpkgs.nixlore.dev>
+In-Reply-To: <290427@nixpkgs.nixlore.dev>
+References: <290427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290238#pullrequestreview-1894914225
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290427#issuecomment-1958712294
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! Sounds like you have a workaround until this can get fixed in the module.
 
-Reviewed-by: atalii <atalii@users.noreply.github.com>
+I'm not quite sure why your bridge is being removed when the container is stopped. You could try creating a bridge instead, but then it looks like you should be setting `bridge.driver` https://linuxcontainers.org/incus/docs/main/reference/network_bridge/#network-bridge
+
+I tried to test this, but creating an ovs bridge yields:
+
+```
+─❯ incus network create test1 --type=bridge bridge.driver=openvswitch
+Error: open /proc/sys/net/ipv6/conf/test1/disable_ipv6: no such file or directory
+```

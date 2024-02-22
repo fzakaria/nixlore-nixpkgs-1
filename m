@@ -1,76 +1,51 @@
-From: "abeforgit" <abeforgit@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdenetwork-filesharing does not work in dolphin
-Date: Thu, 22 Feb 2024 00:18:10 +0000
-Message-ID: <290515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 1.7.3 -> 1.7.4
+Date: Thu, 22 Feb 2024 00:21:29 +0000
+Message-ID: <290516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290515
-X-GitHub-Login: abeforgit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290516
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As described at https://apps.kde.org/kdenetwork_filesharing/ this app is supposed to enable the "share" screen of file properties in dolphin. For me this doesn't work: the "share" tab is available but it is empty.
+Diff: https://github.com/hashicorp/terraform/compare/v1.7.3...v1.7.4
 
-As far as I can tell I have set up samba and usershares correctly, as I'm able to make new usershares and connect to other hosts on the network using the command line tools.
-Usershares I make also show up as expected in the "samba status" app.
+Changelog: https://github.com/hashicorp/terraform/blob/v1.7.4/CHANGELOG.md
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install the kdenetwork_filesharing package in a KDE environment
-2. open up dolphin and right-click a folder (not a symlink)
-3. choose "properties"
-4. go to the "share" tab
-5. observe it is empty
+## Description of changes
 
-### Expected behavior
-I expect the share tab to contain similar options as shown at https://apps.kde.org/kdenetwork_filesharing/
+## Things done
 
-### Screenshots
-the empty "share" tab:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-![image](https://github.com/NixOS/nixpkgs/assets/16419862/859163fe-e2b0-49f9-8df0-05bd62d90dab)
-
-the usershares showing up correctly in the "samba status" app:
-
-![image](https://github.com/NixOS/nixpkgs/assets/16419862/cd666bbc-9551-4fa7-a47d-5c06adf5b4c9)
-
-### Additional context
-
-When launching dolphin from the command line, I get the following output when accessing the "file properties":
-```
-true
-actions!!!
-QQmlComponent: Component is not ready
-qrc:/org.kde.filesharing.samba/qml/main.qml:12:1: QML StackView: push: qrc:/org.kde.filesharing.samba/qml/MissingSambaPage.qml:18 Cannot assign to non-existent property "explanation"
-```
-To me this seems to be trying to render the missing samba page and somehow failing. From looking around I noticed that the plugin has a feature to let you install samba if you don't have it, for less ehm "strict" OSes. This could mean that despite my efforts it still doesn't find samba, and that resolving that will resolve the issue.
-
-### Notify maintainers
-
-@ttuegel
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.01 MiB download, 0.05 MiB unpacked):
-  /nix/store/yq9qag5ak3w15nhcqplnhxpny6295l36-stdenv-linux
-copying path '/nix/store/yq9qag5ak3w15nhcqplnhxpny6295l36-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.78, NixOS, 24.05 (Uakari), 24.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/gzf4zwcakda1nykn6h0avh45xhjhvsz4-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290515
+GitHub: https://github.com/NixOS/nixpkgs/pull/290516
+base-commit: 827a4c5ead75715a54a817e80ccf6c3f8471c18c

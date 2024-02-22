@@ -1,19 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: unstable-2023-11-15 -> unstable-2024-01-17
-Date: Thu, 22 Feb 2024 06:17:15 +0000
-Message-ID: <290573.c1958776571@nixpkgs.nixlore.dev>
-In-Reply-To: <290573@nixpkgs.nixlore.dev>
-References: <290573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: update outdated version string
+Date: Thu, 22 Feb 2024 06:25:14 +0000
+Message-ID: <290574.rc1498708807@nixpkgs.nixlore.dev>
+In-Reply-To: <290574.patch.4ed2297e2f2f@nixpkgs.nixlore.dev>
+References: <290574@nixpkgs.nixlore.dev> <290574.patch.4ed2297e2f2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290573#issuecomment-1958776571
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290574#discussion_r1498708807
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -17,7 +17,7 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "libfive";
+> -  version = "unstable-2023-06-07";
+> +  version = "unstable-2024-02-14";
 
-  1 package built:
+```suggestion
+  version = "0-unstable-2024-02-14";
+```
 
-- raspberrypiWirelessFirmware
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming

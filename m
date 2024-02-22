@@ -1,35 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelet: set kubelet parameters via an intermediate configuration file
-Date: Thu, 22 Feb 2024 20:35:18 +0000
-Message-ID: <290119.rc1499904964@nixpkgs.nixlore.dev>
-In-Reply-To: <290119.patch.26036ecf319c@nixpkgs.nixlore.dev>
-References: <290119@nixpkgs.nixlore.dev> <290119.patch.26036ecf319c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osc-cli: init at 1.11.0
+Date: Thu, 22 Feb 2024 21:30:40 +0000
+Message-ID: <290058.rc1499958747@nixpkgs.nixlore.dev>
+In-Reply-To: <290058.rc1499876013@nixpkgs.nixlore.dev>
+References: <290058@nixpkgs.nixlore.dev> <290058.rc1499876013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290119#discussion_r1499904964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290058#discussion_r1499958747
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-> @@ -33,6 +33,41 @@ let
+> diff --git a/pkgs/by-name/os/osc-cli/package.nix b/pkgs/by-name/os/osc-cli/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    healthzPort = cfg.healthz.port;
-> +    healthzBindAddress = cfg.healthz.bind;
-> +  } // (lib.optionalAttrs (cfg.tlsCertFile != null)  { tlsCertFile = cfg.tlsCertFile; })
-> +    // (lib.optionalAttrs (cfg.tlsKeyFile != null)   { tlsPrivateKeyFile = cfg.tlsKeyFile; })
-> +    // (lib.optionalAttrs (cfg.clusterDomain != "")  { clusterDomain = cfg.clusterDomain; })
-> +    // (lib.optionalAttrs (cfg.clusterDns != "")     { clusterDNS = [ cfg.clusterDns ] ; })
-> +    // (lib.optionalAttrs (cfg.featureGates != [])   { featureGates = cfg.featureGates; })
-> +  ));
+> +    repo = "osc-cli";
+> +    rev = "v${version}";
+> +    hash = "sha256-7WXy+1NHwFvYmyi5xGfWpq/mbVGJ3WkgP5WQd5pvcC0=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
 
-```suggestion
-  } // lib.optionalAttrs (cfg.tlsCertFile != null)  { tlsCertFile = cfg.tlsCertFile; }
-    // lib.optionalAttrs (cfg.tlsKeyFile != null)   { tlsPrivateKeyFile = cfg.tlsKeyFile; }
-    // lib.optionalAttrs (cfg.clusterDomain != "")  { clusterDomain = cfg.clusterDomain; }
-    // lib.optionalAttrs (cfg.clusterDns != "")     { clusterDNS = [ cfg.clusterDns ] ; }
-    // lib.optionalAttrs (cfg.featureGates != [])   { featureGates = cfg.featureGates; }
-  );
-```
-those are purely optional
+`wheel` doesn’t seem to be needed, but without `setuptools` there is an error during build phase: `ModuleNotFoundError: No module named 'setuptools'`.

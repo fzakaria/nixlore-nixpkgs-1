@@ -1,70 +1,17 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_lsd2dsl:_0.5.4_=E2=86=92_0.6.0?=
-Date: Thu, 22 Feb 2024 23:41:49 +0000
-Message-ID: <290728.patch.dfc25f4e049a@nixpkgs.nixlore.dev>
-In-Reply-To: <290728@nixpkgs.nixlore.dev>
-References: <290728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] floorp: 11.9.0 -> 11.10.2
+Date: Thu, 22 Feb 2024 23:50:36 +0000
+Message-ID: <290699.r1897180292@nixpkgs.nixlore.dev>
+In-Reply-To: <290699@nixpkgs.nixlore.dev>
+References: <290699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290728/commits/dfc25f4e049ae65152cab9642037ce0585a0fd17
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290699#pullrequestreview-1897180292
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lsd2dsl/package.nix | 31 ++++++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ls/lsd2dsl/package.nix b/pkgs/by-name/ls/lsd2dsl/package.nix
-index 40907c2c0e9d..4ab26b40a7c2 100644
---- a/pkgs/by-name/ls/lsd2dsl/package.nix
-+++ b/pkgs/by-name/ls/lsd2dsl/package.nix
-@@ -1,23 +1,40 @@
- { lib, stdenv, fetchFromGitHub
- , makeDesktopItem, copyDesktopItems, cmake
--, boost, libvorbis, libsndfile, minizip, gtest, qt5 }:
-+, boost, cups, fmt, libvorbis, libsndfile, minizip, gtest, qt6 }:
- 
- stdenv.mkDerivation rec {
-   pname = "lsd2dsl";
--  version = "0.5.4";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "nongeneric";
-     repo = "lsd2dsl";
-     rev = "v${version}";
--    sha256 = "sha256-PLgfsVVrNBTxI4J0ukEOFRoBkbmB55/sLNn5KyiHeAc=";
-+    hash = "sha256-0UsxDNpuWpBrfjh4q3JhZnOyXhHatSa3t/cApiG2JzM=";
-   };
- 
--  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ] ++ lib.optional stdenv.isLinux copyDesktopItems;
--
--  buildInputs = [ boost libvorbis libsndfile minizip gtest qt5.qtwebkit ];
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace "-Werror" ""
-+  '';
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=missing-braces";
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ] ++ lib.optional stdenv.isLinux copyDesktopItems;
-+
-+  buildInputs = [
-+    boost
-+    cups
-+    fmt
-+    libvorbis
-+    libsndfile
-+    minizip
-+    gtest
-+    qt6.qt5compat
-+    qt6.qtwebengine
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-int-conversion";
- 
-   desktopItems = lib.singleton (makeDesktopItem {
-     name = "lsd2dsl";
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>

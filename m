@@ -1,48 +1,49 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] floorp: 11.9.0 -> 11.10.2
-Date: Thu, 22 Feb 2024 20:30:12 +0000
-Message-ID: <290699.patch.80f6f0fa130e@nixpkgs.nixlore.dev>
-In-Reply-To: <290699@nixpkgs.nixlore.dev>
-References: <290699@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_babl:_0.1.106_=E2=86=92_0.1.108?=
+Date: Thu, 22 Feb 2024 20:30:30 +0000
+Message-ID: <290700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290699/commits/80f6f0fa130e8f4e4a414e7ba20fafcbec396b19
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290700
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit 66ff6548d0805de1d1de59ff570bf69759abec91)
----
- pkgs/applications/networking/browsers/floorp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 758730bfc407..fa022637b10b 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -7,20 +7,20 @@
- 
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.9.0";
-+  packageVersion = "11.10.2";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-   branding = "browser/branding/official";
- 
-   # Must match the contents of `browser/config/version.txt` in the source tree
--  version = "115.7.0";
-+  version = "115.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "Floorp-Projects";
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-Mk/5bkaSLQYFFGhCSjVho8CUilZSYDGarnIt4Wg9/6g=";
-+    hash = "sha256-fjLYR59AZaR6S1zcAT+DNpdsCdrW+3NdkRQBoVNdwYw=";
-   };
- 
-   extraConfigureFlags = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290700
+base-commit: 7482cf277e8517f51917ef825d6a5a32611510b6

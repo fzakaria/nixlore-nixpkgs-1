@@ -1,30 +1,23 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw32 support qtbase
-Date: Thu, 22 Feb 2024 18:59:44 +0000
-Message-ID: <287077.rc1499757210@nixpkgs.nixlore.dev>
-In-Reply-To: <287077.rc1495088812@nixpkgs.nixlore.dev>
-References: <287077@nixpkgs.nixlore.dev> <287077.rc1495088812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: add withWaylandClipboard argument
+Date: Thu, 22 Feb 2024 20:28:37 +0000
+Message-ID: <287307.rc1499899261@nixpkgs.nixlore.dev>
+In-Reply-To: <287307.patch.00d6265f186d@nixpkgs.nixlore.dev>
+References: <287307@nixpkgs.nixlore.dev> <287307.patch.00d6265f186d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287077#discussion_r1499757210
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307#discussion_r1499899261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -174,35 +177,44 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [ bison flex gperf lndir perl pkg-config which cmake xmlstarlet ninja ]
->      ++ lib.optionals stdenv.isDarwin [ moveBuildTree ];
->  
->    propagatedNativeBuildInputs = [ lndir ];
->  
-> +  depsBuildBuild = lib.optionals stdenv.hostPlatform.isMinGW [
-> +    pkgsBuildBuild.qt6.qtbase
-> +  ];
+> diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
+> @@ -7,6 +7,8 @@
+>  , qtsvg
+>  , nix-update-script
+>  , fetchpatch
+> +, kguiaddons
+> +, withWaylandClipboard ? true
 
-> But why is mingw special? Shouldn't the same apply to cross compilation to all platforms?
-
-https://doc.qt.io/qt-6/cmake-variable-qt-host-path.html
-You are correct. Will update the logic.
+Is this disabling any features or having any downside on x11 other than having this extra dependency? If not, I think we should just enabled it by default and not bother with an extra option here

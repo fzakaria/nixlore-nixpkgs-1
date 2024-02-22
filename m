@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Septias" <Septias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvim-tree.lua update on 2024-02-20
-Date: Thu, 22 Feb 2024 10:49:26 +0000
-Message-ID: <290403.merged.1708598966@nixpkgs.nixlore.dev>
-In-Reply-To: <290403@nixpkgs.nixlore.dev>
-References: <290403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: wrap with x11 libraries
+Date: Thu, 22 Feb 2024 11:26:14 +0000
+Message-ID: <290409.c1959252842@nixpkgs.nixlore.dev>
+In-Reply-To: <290409@nixpkgs.nixlore.dev>
+References: <290409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290403
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290409#issuecomment-1959252842
+X-GitHub-Login: Septias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b0b5eab17f5a5b3d54b527972a6102fda1c1254.
+Testing with `nixpkgs-review pr 290409` times out somehow...?
+
+Edit: seems like I had to wait for CI to finish

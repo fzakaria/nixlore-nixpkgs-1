@@ -1,21 +1,32 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [23.11] Fixes for myself
-Date: Thu, 22 Feb 2024 19:43:23 +0000
-Message-ID: <290690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: Set the correct matrix handle
+Date: Thu, 22 Feb 2024 19:43:24 +0000
+Message-ID: <290690.patch.a3ea3706cea2@nixpkgs.nixlore.dev>
+In-Reply-To: <290690@nixpkgs.nixlore.dev>
+References: <290690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290690/commits/a3ea3706cea29852a76e49d06f1bbc99adbe025c
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport of https://github.com/NixOS/nixpkgs/pull/290655
-
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8d222b4cdca1cd1116612e0d291c4884470f4d8a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290690
-base-commit: a6aab8d3be1a3a6d540651af7db553ff7d7f48a4
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index da1ca692fa81..97a617b939e7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5556,7 +5556,7 @@
+   };
+   etu = {
+     email = "elis@hirwing.se";
+-    matrix = "@etu:semi.social";
++    matrix = "@etu:failar.nu";
+     github = "etu";
+     githubId = 461970;
+     name = "Elis Hirwing";

@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.imagededup: fix build
-Date: Thu, 22 Feb 2024 07:38:16 +0000
-Message-ID: <290474.rc1498783698@nixpkgs.nixlore.dev>
-In-Reply-To: <290474.rc1498297842@nixpkgs.nixlore.dev>
-References: <290474@nixpkgs.nixlore.dev> <290474.rc1498297842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor icu and init 74.2
+Date: Thu, 22 Feb 2024 07:41:29 +0000
+Message-ID: <290266.c1958869815@nixpkgs.nixlore.dev>
+In-Reply-To: <290266@nixpkgs.nixlore.dev>
+References: <290266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290474#discussion_r1498783698
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290266#issuecomment-1958869815
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
-> @@ -23,50 +25,57 @@ let
->      hash = "sha256-msG1N42ZJ71sg3TODNVX74Dhs/j7wYWd8zLE3J0P2CU=";
->    };
->    EfficientNet = fetchurl {
-> -    url = "https://download.pytorch.org/models/efficientnet_b4_rwightman-7eb33cd5.pth";
-> +    url = "https://download.pytorch.org/models/efficientnet_b4_rwightman-23ab8bcd.pth";
->      hash = "sha256-I6uLzVvb72GnpDuRrcrYH2Iv1/NvtJNaVpgo13iIxE4=";
-
-I don't know why but it seems that way.
+… and conveniently it looks like calling the relevant people is happening even before we got around to it ourselves!

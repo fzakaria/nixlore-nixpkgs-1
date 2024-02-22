@@ -1,20 +1,105 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] nixos/prometheus-fastly-exporter: fix runtime environment, refactor, make things prettier
-Date: Thu, 22 Feb 2024 15:38:24 +0000
-Message-ID: <290646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prometheus-fastly-exporter: fix runtime environment
+Date: Thu, 22 Feb 2024 15:38:25 +0000
+Message-ID: <290646.patch.19a6103e4262@nixpkgs.nixlore.dev>
+In-Reply-To: <290646@nixpkgs.nixlore.dev>
+References: <290646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290646/commits/19a6103e4262daa42d99015fe7139d73531b76d0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #287348.
+- Make the token a required option
+- Drop the proto from the listen parameter
+- Use systemd credentials to pass the token file
+- Drop debug flag, use extraArgs instead
+- Actually hook up extraArgs
+- Escape shell arguments
+- Drop overly broad `with lib` statement
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a43d9cd69a2d02561217b56415edc95a9366a09e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290646
-base-commit: 343712c54eeac1089b05b7ffbc41ad55549c9990
+ .../prometheus/exporters/fastly.nix           | 51 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
+index 36409caccf2e..2a8b7fc0818d 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
+@@ -1,41 +1,54 @@
+-{ config, lib, pkgs, options }:
++{ config
++, lib
++, pkgs
++, options
++}:
+ 
+-with lib;
++let
++  inherit (lib)
++    escapeShellArgs
++    mkOption
++    optionals
++    types
++  ;
+ 
+-let cfg = config.services.prometheus.exporters.fastly;
++  cfg = config.services.prometheus.exporters.fastly;
+ in
+ {
+   port = 9118;
+-  extraOpts = {
+-    debug = mkEnableOption (lib.mdDoc "Debug logging mode for fastly-exporter");
+-
++  extraOpts = with types; {
+     configFile = mkOption {
+-      type = types.nullOr types.path;
++      type = nullOr path;
+       default = null;
+-      description = lib.mdDoc ''
++      example = "./fastly-exporter-config.txt";
++      description = ''
+         Path to a fastly-exporter configuration file.
+         Example one can be generated with `fastly-exporter --config-file-example`.
+       '';
+-      example = "./fastly-exporter-config.txt";
+     };
+ 
+     tokenPath = mkOption {
+-      type = types.nullOr types.path;
+-      apply = final: if final == null then null else toString final;
+-      description = lib.mdDoc ''
++      type = path;
++      description = ''
+         A run-time path to the token file, which is supposed to be provisioned
+         outside of Nix store.
+       '';
+     };
+   };
+   serviceOpts = {
+-    script = ''
+-      ${optionalString (cfg.tokenPath != null)
+-      "export FASTLY_API_TOKEN=$(cat ${toString cfg.tokenPath})"}
+-      ${pkgs.prometheus-fastly-exporter}/bin/fastly-exporter \
+-        -listen http://${cfg.listenAddress}:${toString cfg.port}
+-        ${optionalString cfg.debug "-debug true"} \
+-        ${optionalString (cfg.configFile != null) "-config-file ${cfg.configFile}"}
++    serviceConfig = {
++      LoadCredential = "fastly-api-token:${cfg.tokenPath}";
++    };
++    script = let
++      call = escapeShellArgs ([
++        "${pkgs.prometheus-fastly-exporter}/bin/fastly-exporter"
++        "-listen" "${cfg.listenAddress}:${toString cfg.port}"
++      ] ++ optionals (cfg.configFile != null) [
++        "--config-file" cfg.configFile
++      ] ++ cfg.extraFlags);
++    in ''
++      export FASTLY_API_TOKEN="$(cat $CREDENTIALS_DIRECTORY/fastly-api-token)"
++      ${call}
+     '';
+   };
+ }

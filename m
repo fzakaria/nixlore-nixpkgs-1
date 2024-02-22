@@ -1,54 +1,61 @@
-From: "remi-dupre" <remi-dupre@users.noreply.github.com>
+From: =?utf-8?q?R=C3=A9mi_Dupr=C3=A9?= <remi@dupre.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rawtherapee: update to 5.10 from 5.9
-Date: Thu, 22 Feb 2024 21:43:29 +0000
-Message-ID: <290710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rawtherapee: 5.9 -> 5.10
+Date: Thu, 22 Feb 2024 21:43:30 +0000
+Message-ID: <290710.patch.c890046bd2d3@nixpkgs.nixlore.dev>
+In-Reply-To: <290710@nixpkgs.nixlore.dev>
+References: <290710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290710/commits/c890046bd2d3df4bf986cc6a48ad86d2ea713d74
 X-GitHub-Login: remi-dupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New release from the 16th of February. See release notes on the official website: https://www.rawtherapee.com/downloads/5.10/#news-relevant-to-package-maintainers
+New release from the 16th of February. See release notes on the official
+website: https://www.rawtherapee.com/downloads/5.10/#news-relevant-to-package-maintainers
 
 Noticeably:
 
 - new exiv2 >= 0.24 dependency (nixpkgs currently distributes 0.28)
 - avoid using Github releases as recommended in the release notes above
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/rawtherapee/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290710
-base-commit: 940cf87956b2648ccbbe787e1008664c2852ea55
+diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
+index cbf4efce28f5..2038b09dd822 100644
+--- a/pkgs/applications/graphics/rawtherapee/default.nix
++++ b/pkgs/applications/graphics/rawtherapee/default.nix
+@@ -20,17 +20,21 @@
+ , librsvg
+ , libcanberra-gtk3
+ , gtk-mac-integration
++, exiv2
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rawtherapee";
+-  version = "5.9";
++  version = "5.10";
+ 
+   src = fetchFromGitHub {
+     owner = "Beep6581";
+     repo = "RawTherapee";
+     rev = version;
+-    hash = "sha256-kdctfjss/DHEcaSDPXcmT20wXTwkI8moRX/i/5wT5Hg=";
++    hash = "sha256-rIwwKNm7l7oPEt95sHyRj4aF3mtnvM4KAu8oVaIMwyE=";
++    # The developpers ask not to use the tarball from Github releases, see
++    # https://www.rawtherapee.com/downloads/5.10/#news-relevant-to-package-maintainers
++    forceFetchGit = true;
+   };
+ 
+   postPatch = ''
+@@ -61,6 +65,7 @@ stdenv.mkDerivation rec {
+     libsigcxx
+     lensfun
+     librsvg
++    exiv2
+   ] ++ lib.optionals stdenv.isLinux [
+     libcanberra-gtk3
+   ] ++ lib.optionals stdenv.isDarwin [

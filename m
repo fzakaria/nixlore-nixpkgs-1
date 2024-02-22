@@ -1,32 +1,29 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] memstreamHook: fix for derivations that call gcc/clang as assembler
-Date: Thu, 22 Feb 2024 01:21:53 +0000
-Message-ID: <290527.patch.a7c5b443073a@nixpkgs.nixlore.dev>
-In-Reply-To: <290527@nixpkgs.nixlore.dev>
-References: <290527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: Split tests into separate attributes
+Date: Thu, 22 Feb 2024 01:36:21 +0000
+Message-ID: <290298.rc1498509245@nixpkgs.nixlore.dev>
+In-Reply-To: <290298.patch.de01ad8151b3@nixpkgs.nixlore.dev>
+References: <290298@nixpkgs.nixlore.dev> <290298.patch.de01ad8151b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290527/commits/a7c5b443073adee0b770bddda64c1c83f9dab509
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290298#discussion_r1498509245
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/memstream/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/libraries/gdal/tests.nix b/pkgs/development/libraries/gdal/tests.nix
+> @@ -1,34 +1,40 @@
+> [...]
+> -
+> -
+> -    # test formats
+> -    ${gdal}/bin/ogrinfo --formats \
+> +{
+> +  ogrinfo-version = testers.testVersion {
+> +    package = gdal;
+> +    command = "${lib.getExe' gdal "ogrinfo"} --version";
 
-diff --git a/pkgs/development/libraries/memstream/default.nix b/pkgs/development/libraries/memstream/default.nix
-index 90505a56a931..dfe1e22cdac0 100644
---- a/pkgs/development/libraries/memstream/default.nix
-+++ b/pkgs/development/libraries/memstream/default.nix
-@@ -13,6 +13,9 @@ stdenv.mkDerivation rec {
- 
-   postBuild = ''
-     $AR rcs libmemstream.a memstream.o
-+    sed -i memstream.h \
-+      -e '1i#ifndef __ASSEMBLER__' \
-+      -e '$a#endif'
-   '';
- 
-   doCheck = true;
+```suggestion
+    command = "ogrinfo --version";
+```

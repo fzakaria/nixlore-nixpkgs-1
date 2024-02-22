@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hoppscotch: init at 23.12.5
-Date: Thu, 22 Feb 2024 19:25:19 +0000
-Message-ID: <289271.rc1499804501@nixpkgs.nixlore.dev>
-In-Reply-To: <289271.patch.3dd025b28c1f@nixpkgs.nixlore.dev>
-References: <289271@nixpkgs.nixlore.dev> <289271.patch.3dd025b28c1f@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 19:32:03 +0000
+Message-ID: <289271.rc1499817041@nixpkgs.nixlore.dev>
+In-Reply-To: <289271.rc1499804501@nixpkgs.nixlore.dev>
+References: <289271@nixpkgs.nixlore.dev> <289271.rc1499804501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289271#discussion_r1499804501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289271#discussion_r1499817041
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
 
-```suggestion
-  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-```
-that's the standard throw line we are usually using
+Ok, got it. I'll stick with it next time 👍 . Thanks ^^

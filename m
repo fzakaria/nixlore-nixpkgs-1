@@ -1,19 +1,30 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
-Date: Thu, 22 Feb 2024 17:10:46 +0000
-Message-ID: <289513.r1896403816@nixpkgs.nixlore.dev>
-In-Reply-To: <289513@nixpkgs.nixlore.dev>
-References: <289513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.earthly.earthfile-syntax-highlighting: init at 0.0.16
+Date: Thu, 22 Feb 2024 19:22:56 +0000
+Message-ID: <289148.rc1499800142@nixpkgs.nixlore.dev>
+In-Reply-To: <289148.patch.4bf9291caa8b@nixpkgs.nixlore.dev>
+References: <289148@nixpkgs.nixlore.dev> <289148.patch.4bf9291caa8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#pullrequestreview-1896403816
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289148#discussion_r1499800142
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1303,6 +1303,23 @@ let
+> [...]
+>        };
+>  
+> +      earthly.earthfile-syntax-highlighting = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "earthfile-syntax-highlighting";
+> +          publisher = "earthly";
+> +          version = "0.0.16";
+> +          sha256 = "c54d6fd4d2f503a1031be92ff118b5eb1b997907511734e730e08b1a90a6960f";
 
-Please integrate the changes from https://github.com/ggerganov/llama.cpp/pull/5311, then we can test on x86_64-linux, x86_64-darwin, and aarch64-darwin, ensure it works, then check it in.
-
-https://github.com/NixOS/nixpkgs/pull/289513/files#r1493855899 also needs to be addressed in the nixpkgs context.
+```suggestion
+          hash = "sha256-xU1v1NL1A6EDG+kv8Ri16xuZeQdRFzTnMOCLGpCmlg8=";
+```
+this should be an SRI hash

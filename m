@@ -1,28 +1,29 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Thu, 22 Feb 2024 20:36:42 +0000
-Message-ID: <289593.rc1499906139@nixpkgs.nixlore.dev>
-In-Reply-To: <289593.rc1494541671@nixpkgs.nixlore.dev>
-References: <289593@nixpkgs.nixlore.dev> <289593.rc1494541671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 0.1.1 -> 0.1.2
+Date: Thu, 22 Feb 2024 20:40:03 +0000
+Message-ID: <289578.rc1499909228@nixpkgs.nixlore.dev>
+In-Reply-To: <289578.patch.d2c4fa1bd52d@nixpkgs.nixlore.dev>
+References: <289578@nixpkgs.nixlore.dev> <289578.patch.d2c4fa1bd52d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1499906139
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289578#discussion_r1499909228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
-> @@ -98,8 +98,9 @@ in {
->          wantsAPIVFS = lib.mkDefault (config.confinement.mode == "full-apivfs");
->        in lib.mkIf config.confinement.enable {
->          serviceConfig = {
-> -          RootDirectory = "/var/empty";
-> -          TemporaryFileSystem = "/";
-> +          RuntimeDirectory = [ "confinement/${mkPathSafeName name}" ];
-> +          RootDirectory = lib.mkForce "/run/confinement/${mkPathSafeName name}";
-> +          InaccessiblePaths = [ "-+/run/confinement/${mkPathSafeName name}" ];
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -64,6 +64,22 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    LIBCLANG_PATH = "${libclang.lib}/lib";
+>  
+> +  passthru.providedSessions = ["niri"];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/systemd/user
+> +    mkdir -p $out/share/wayland-sessions
+> +    mkdir -p $out/share/xdg-desktop-portal
 
-So far `systemd-confinement` is [never enabled by default in NixOS](https://discourse.nixos.org/t/nixos-policy-regarding-systemd-confinement/18976), and currently uses `TemporaryFileSystem = "/"` which undermines `RootDirectory=`.
-@martinetd and I considered using a `mkOverride`, but `mkForce` being much more often used in `nixos/`, I've kept using it, to indeed make it possible to enable `systemd-confinement` on services which already have a transient `RootDirectory=`, as I don't see the point of using `systemd-confinement` if that's to use anything else than a transient `RootDirectory=`.
-On second thought, reusing any transient `RootDirectory=` already set by the service would achieve the same, so I propose to switch to `mkDefault`.
+```suggestion
+    mkdir -p $out/share/{systemd/user,wayland-sessions,xdg-desktop-portal}
+```

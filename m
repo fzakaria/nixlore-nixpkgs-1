@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] kiwitalk: use pnpm.fetchDeps
-Date: Thu, 22 Feb 2024 22:25:09 +0000
-Message-ID: <290715.patch.18b124840fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] gephgui-wry: use pnpm.fetchDeps
+Date: Thu, 22 Feb 2024 22:25:10 +0000
+Message-ID: <290715.patch.6fe1507ab21f@nixpkgs.nixlore.dev>
 In-Reply-To: <290715@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/18b124840feaf69c7cff3914d9258cc2a2b0ce25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/6fe1507ab21f6cb4d00f899440329c7a234bc01f
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,131 +14,142 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ki/kiwitalk/package.nix | 60 +++++-----------------------
- pkgs/top-level/all-packages.nix      |  2 +
- 2 files changed, 12 insertions(+), 50 deletions(-)
+ pkgs/applications/networking/geph/default.nix | 64 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 20 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kiwitalk/package.nix b/pkgs/by-name/ki/kiwitalk/package.nix
-index 2a581feb2684..23e87bdb43c3 100644
---- a/pkgs/by-name/ki/kiwitalk/package.nix
-+++ b/pkgs/by-name/ki/kiwitalk/package.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/applications/networking/geph/default.nix b/pkgs/applications/networking/geph/default.nix
+index 68cf0d61dacc..07775d238d77 100644
+--- a/pkgs/applications/networking/geph/default.nix
++++ b/pkgs/applications/networking/geph/default.nix
+@@ -4,7 +4,8 @@
  , fetchFromGitHub
- , copyDesktopItems
- , stdenv
--, stdenvNoCC
- , rustc
- , rustPlatform
- , cargo
-@@ -12,20 +11,18 @@
- , webkitgtk
- , pkg-config
- , makeDesktopItem
--, jq
--, moreutils
+ , buildGoModule
+ , makeWrapper
 -, nodePackages
--, cacert
-+, pnpm
 +, nodejs
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "kiwitalk";
-   version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "KiwiTalk";
-     repo = "KiwiTalk";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-Th8q+Zbc102fIk2v7O3OOeSriUV/ydz60QwxzmS7AY8=";
++, pnpm
+ , cacert
+ , esbuild
+ , jq
+@@ -48,7 +49,7 @@ in
+     };
    };
  
-@@ -34,43 +31,9 @@ stdenv.mkDerivation rec {
-       --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-   '';
+-  gui = stdenvNoCC.mkDerivation rec {
++  gui = stdenvNoCC.mkDerivation (finalAttrs: {
+     pname = "geph-gui";
+     inherit version;
  
--  pnpm-deps = stdenvNoCC.mkDerivation {
--    pname = "${pname}-pnpm-deps";
--    inherit src version;
--
--    nativeBuildInputs = [
--      jq
--      moreutils
--      nodePackages.pnpm
--      cacert
--    ];
--
--    installPhase = ''
--      export HOME=$(mktemp -d)
--      pnpm config set store-dir $out
--      # This version of the package has different versions of esbuild as a dependency.
--      # You can use the command below to get esbuild binaries for a specific platform and calculate hashes for that platforms. (linux, darwin for os, and x86, arm64, ia32 for cpu)
--      # cat package.json | jq '.pnpm.supportedArchitectures += { "os": ["linux"], "cpu": ["arm64"] }' | sponge package.json
--      pnpm install --frozen-lockfile --ignore-script
--
--      # Remove timestamp and sort the json files.
--      rm -rf $out/v3/tmp
--      for f in $(find $out -name "*.json"); do
--        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
--        jq --sort-keys . $f | sponge $f
--      done
--    '';
--
--    dontBuild = true;
--    dontFixup = true;
--    outputHashMode = "recursive";
--    outputHash = {
--      x86_64-linux = "sha256-LJPjWNpVfdUu8F5BMhAzpTo/h6ax7lxY2EESHj5P390=";
--      aarch64-linux = "sha256-N1K4pV5rbWmO/KonvYegzBoWa6TYQIqhQyxH/sWjOJQ=";
--      i686-linux = "sha256-/Q7VZahYhLdKVFB25CanROYxD2etQOcRg+4bXZUMqTc=";
--      x86_64-darwin = "sha256-9biFAbFD7Bva7KPKztgCvcaoX8E6AlJBKkjlDQdP6Zw=";
--      aarch64-darwin = "sha256-to5Y0R9tm9b7jUQAK3eBylLhpu+w5oDd63FbBCBAvd8=";
--    }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-gf3vmKUta8KksUOxyhQS4UO6ycAJDfEicyXVGMW8+4c=";
-   };
+@@ -60,42 +61,11 @@ in
+       fetchSubmodules = true;
+     };
  
-   cargoDeps = rustPlatform.importCargoLock {
-@@ -86,7 +49,8 @@ stdenv.mkDerivation rec {
-     cargo
-     rustc
-     cargo-tauri
--    nodePackages.pnpm
-+    nodejs
-+    pnpm.configHook
-     copyDesktopItems
-     pkg-config
-   ];
-@@ -98,10 +62,6 @@ stdenv.mkDerivation rec {
-   ];
+-    pnpm-deps = stdenvNoCC.mkDerivation {
+-      pname = "${pname}-pnpm-deps";
+-      inherit src version;
+-
+-      sourceRoot = "${src.name}/gephgui-wry/gephgui";
+-
+-      nativeBuildInputs = [
+-        jq
+-        moreutils
+-        nodePackages.pnpm
+-        cacert
+-      ];
+-
+-      installPhase = ''
+-        export HOME=$(mktemp -d)
+-        pnpm config set store-dir $out
+-        pnpm install --ignore-scripts
+-
+-        # Remove timestamp and sort the json files
+-        rm -rf $out/v3/tmp
+-        for f in $(find $out -name "*.json"); do
+-          sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
+-          jq --sort-keys . $f | sponge $f
+-        done
+-      '';
+-
+-      dontFixup = true;
+-      outputHashMode = "recursive";
+-      outputHash = "sha256-OKPx5xRI7DWd6m31nYx1biP0k6pcZ7fq7dfVlHda4O0=";
+-    };
+-
+     gephgui-wry = rustPlatform.buildRustPackage {
+       pname = "gephgui-wry";
+-      inherit version src;
++      inherit (finalAttrs) version src;
  
-   preBuild = ''
--    export HOME=$(mktemp -d)
--    pnpm config set store-dir ${pnpm-deps}
--    pnpm install --offline --frozen-lockfile --ignore-script
--    pnpm rebuild
-     cargo tauri build -b deb
-   '';
+-      sourceRoot = "${src.name}/gephgui-wry";
++      sourceRoot = "${finalAttrs.src.name}/gephgui-wry";
  
-@@ -131,4 +91,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux ++ platforms.darwin;
-     mainProgram = "kiwi-talk";
-   };
-- }
-+})
+       cargoLock = {
+         lockFile = ./Cargo.lock;
+@@ -105,10 +75,17 @@ in
+         };
+       };
+ 
++      pnpmDeps = pnpm.fetchDeps {
++        inherit (finalAttrs) pname version src;
++        sourceRoot = "${finalAttrs.src.name}/gephgui-wry/gephgui";
++        hash = "sha256-0MGlsLEgugQ1wEz07ROIwkanTa8PSKwIaxNahyS1014=";
++      };
++
+       nativeBuildInputs = [
+         pkg-config
+-        nodePackages.pnpm
++        pnpm.configHook
+         makeWrapper
++        nodejs
+       ];
+ 
+       buildInputs = [
+@@ -132,22 +109,19 @@ in
+         });
+       })}";
+ 
++      pnpmRoot = "gephgui";
++
+       preBuild = ''
+-        cd gephgui
+-        export HOME=$(mktemp -d)
+-        pnpm config set store-dir ${pnpm-deps}
+-        pnpm install --ignore-scripts --offline
+-        chmod -R +w node_modules
+-        pnpm rebuild
++        pushd gephgui
+         pnpm build
+-        cd ..
++        popd
+       '';
+     };
+ 
+     dontBuild = true;
+ 
+     installPhase = ''
+-      install -Dt $out/bin ${gephgui-wry}/bin/gephgui-wry
++      install -Dt $out/bin ${finalAttrs.gephgui-wry}/bin/gephgui-wry
+       install -d $out/share/icons/hicolor
+       for i in '16' '32' '64' '128' '256'
+       do
+@@ -163,5 +137,5 @@ in
+     meta = geph-meta // {
+       license = with lib.licenses; [ unfree ];
+     };
+-  };
++  });
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82ba984341b3..f50e956b7794 100644
+index f50e956b7794..99e79372b4e4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32126,6 +32126,8 @@ with pkgs;
+@@ -20827,7 +20827,7 @@ with pkgs;
+   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
+   gecode = gecode_6;
  
-   kitsas = libsForQt5.callPackage ../applications/office/kitsas { };
+-  geph = recurseIntoAttrs (callPackages ../applications/networking/geph { });
++  geph = recurseIntoAttrs (callPackages ../applications/networking/geph { pnpm = pnpm_8; });
  
-+  kiwitalk = callPackage ../by-name/ki/kiwitalk/package.nix { pnpm = pnpm_8; };
-+
-   kiwix = libsForQt5.callPackage ../applications/misc/kiwix { };
+   gephi = callPackage ../applications/science/misc/gephi { };
  
-   kiwix-tools = callPackage ../applications/misc/kiwix/tools.nix { };

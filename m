@@ -1,53 +1,88 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-toolbox: fix login flow
-Date: Thu, 22 Feb 2024 10:03:47 +0000
-Message-ID: <290614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-toolbox: fix login flow
+Date: Thu, 22 Feb 2024 10:03:48 +0000
+Message-ID: <290614.patch.9ff5c93ecf51@nixpkgs.nixlore.dev>
+In-Reply-To: <290614@nixpkgs.nixlore.dev>
+References: <290614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290614/commits/9ff5c93ecf516e4222a4bfa0968e43c720df6f9d
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This does two things:
 
-Switch to the upstream desktop file. There's no reason to be using our own, and overriding theirs means we'll miss out on potential changes and improvements. Their desktop file also registers the application as a handler for `jetbrains://` URLs, which was previously missing from ours.
+Switch to the upstream desktop file. There's no reason to be using our
+own, and overriding theirs means we'll miss out on potential changes and
+improvements. Their desktop file also registers the application as a
+handler for `jetbrains://` URLs, which was previously missing from ours.
 
-Fix the desktop file so that URLs are passed to the application. This argument was erroneously absent from both their and our `Exec=`, meaning that even with the scheme handler, it wouldn't actually see any URLs. `jetbrains://` URLs are used by the application for, among other things, callbacks during the login flow. Without them, it's not possible to smoothly log in; instead requiring the user to paste in an auth token.
+Fix the desktop file so that URLs are passed to the application. This
+argument was erroneously absent from both their and our `Exec=`, meaning
+that even with the scheme handler, it wouldn't actually see any URLs.
+`jetbrains://` URLs are used by the application for, among other things,
+callbacks during the login flow. Without them, it's not possible to
+smoothly log in; instead requiring the user to paste in an auth token.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: Ic20469f63c0c3cfbb87f0670afbf5cd68ad7f7c5
 ---
+ .../misc/jetbrains-toolbox/default.nix        | 23 +++++++------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290614
-base-commit: b58efbce813e4b43389c7f2bba34826ca4918997
+diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+index aae85f1e4384..1cb77d4e05f6 100644
+--- a/pkgs/applications/misc/jetbrains-toolbox/default.nix
++++ b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , fetchzip
+ , copyDesktopItems
+-, makeDesktopItem
+ , makeWrapper
+ , runCommand
+ , appimageTools
+@@ -24,6 +23,13 @@ let
+     }
+     ''
+       appimage-exec.sh -x $out ${src}/${pname}-${version}/${pname}
++
++      # JetBrains ship a broken desktop file. Despite registering a custom
++      # scheme handler for jetbrains:// URLs, they never mark the command as
++      # being suitable for passing URLs to. Ergo, the handler never receives
++      # its payload. This causes various things to break, including login.
++      # Reported upstream at: https://youtrack.jetbrains.com/issue/TBX-11478/
++      sed -Ei '/^Exec=/s/( %U)?$/ %U/' $out/jetbrains-toolbox.desktop
+     '';
+ 
+   appimage = appimageTools.wrapAppImage {
+@@ -31,19 +37,6 @@ let
+     src = appimageContents;
+     extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.targetPkgs pkgs);
+   };
+-
+-  desktopItem = makeDesktopItem {
+-    name = "JetBrains Toolbox";
+-    exec = "jetbrains-toolbox";
+-    comment = "JetBrains Toolbox";
+-    desktopName = "JetBrains Toolbox";
+-    type = "Application";
+-    icon = "jetbrains-toolbox";
+-    terminal = false;
+-    categories = [ "Development" ];
+-    startupWMClass = "jetbrains-toolbox";
+-    startupNotify = false;
+-  };
+ in
+ stdenv.mkDerivation {
+   inherit pname version src appimage;
+@@ -61,7 +54,7 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  desktopItems = [ desktopItem ];
++  desktopItems = [ "${appimageContents}/jetbrains-toolbox.desktop" ];
+ 
+   # Disabling the tests, this seems to be very difficult to test this app.
+   doCheck = false;

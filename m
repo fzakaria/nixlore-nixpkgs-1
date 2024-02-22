@@ -1,19 +1,15 @@
-From: "liclac" <liclac@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bozohttpd: 20220517 -> 20240126
-Date: Thu, 22 Feb 2024 20:35:54 +0000
-Message-ID: <286656.r1896898578@nixpkgs.nixlore.dev>
-In-Reply-To: <286656@nixpkgs.nixlore.dev>
-References: <286656@nixpkgs.nixlore.dev>
+Subject: Re: anytype: UI not rendering properly
+Date: Thu, 22 Feb 2024 20:55:04 +0000
+Message-ID: <286733.c1960297408@nixpkgs.nixlore.dev>
+In-Reply-To: <286733@nixpkgs.nixlore.dev>
+References: <286733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286656#pullrequestreview-1896898578
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286733#issuecomment-1960297408
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Whoops, I thought I approved this already.
-
-Reviewed-by: liclac <liclac@users.noreply.github.com>
+try deleting `~/.config/<app name>/GPUCache` (don't use the app so I don't know the directory name)

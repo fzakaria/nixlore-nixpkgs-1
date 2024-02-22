@@ -1,49 +1,126 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaynotificationcenter: 0.9.0 -> 0.10.0
-Date: Thu, 22 Feb 2024 12:24:29 +0000
-Message-ID: <290627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaynotificationcenter: 0.9.0 -> 0.10.0
+Date: Thu, 22 Feb 2024 12:24:30 +0000
+Message-ID: <290627.patch.d0684c6ab756@nixpkgs.nixlore.dev>
+In-Reply-To: <290627@nixpkgs.nixlore.dev>
+References: <290627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290627/commits/d0684c6ab75601b6d7a61c41cf6313c839bb59e1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-the new version fixes https://github.com/ErikReider/SwayNotificationCenter/issues/377
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../001-backport-pr296.patch                  | 50 -------------------
+ .../misc/swaynotificationcenter/default.nix   | 14 +++---
+ 2 files changed, 6 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/applications/misc/swaynotificationcenter/001-backport-pr296.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290627
-base-commit: 7713853c8624abf65e020ee7f07c081ac7dbf07b
+diff --git a/pkgs/applications/misc/swaynotificationcenter/001-backport-pr296.patch b/pkgs/applications/misc/swaynotificationcenter/001-backport-pr296.patch
+deleted file mode 100644
+index 61fcda5593fd..000000000000
+--- a/pkgs/applications/misc/swaynotificationcenter/001-backport-pr296.patch
++++ /dev/null
+@@ -1,50 +0,0 @@
+-diff --git a/src/functions.vala b/src/functions.vala
+-index cf7fefc..9b4d82a 100644
+---- a/src/functions.vala
+-+++ b/src/functions.vala
+-@@ -102,10 +102,7 @@ namespace SwayNotificationCenter {
+- 
+-         public static string get_style_path (owned string ? custom_path,
+-                                              bool only_system = false) {
+--            string[] paths = {
+--                // Fallback location. Specified in postinstall.py
+--                "/usr/local/etc/xdg/swaync/style.css"
+--            };
+-+            string[] paths = {};
+-             if (custom_path != null && custom_path.length > 0) {
+-                 // Replaces the home directory relative path with a absolute path
+-                 if (custom_path.get (0) == '~') {
+-@@ -123,7 +120,9 @@ namespace SwayNotificationCenter {
+-                 paths += Path.build_path (Path.DIR_SEPARATOR.to_string (),
+-                                           path, "swaync/style.css");
+-             }
+--
+-+            // Fallback location. Specified in postinstall.py. Mostly for Debian
+-+            paths += "/usr/local/etc/xdg/swaync/style.css";
+-+            
+-             string path = "";
+-             foreach (string try_path in paths) {
+-                 if (File.new_for_path (try_path).query_exists ()) {
+-@@ -140,10 +139,7 @@ namespace SwayNotificationCenter {
+-         }
+- 
+-         public static string get_config_path (owned string ? custom_path) {
+--            string[] paths = {
+--                // Fallback location. Specified in postinstall.py
+--                "/usr/local/etc/xdg/swaync/config.json"
+--            };
+-+            string[] paths = {};
+-             if (custom_path != null && custom_path.length > 0) {
+-                 // Replaces the home directory relative path with a absolute path
+-                 if (custom_path.get (0) == '~') {
+-@@ -158,7 +154,9 @@ namespace SwayNotificationCenter {
+-                 paths += Path.build_path (Path.DIR_SEPARATOR.to_string (),
+-                                           path, "swaync/config.json");
+-             }
+--
+-+            // Fallback location. Specified in postinstall.py. Mostly for Debian
+-+            paths += "/usr/local/etc/xdg/swaync/config.json";
+-+ 
+-             string path = "";
+-             foreach (string try_path in paths) {
+-                 if (File.new_for_path (try_path).query_exists ()) {
+diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
+index 065ed941c386..a9643e707e5a 100644
+--- a/pkgs/applications/misc/swaynotificationcenter/default.nix
++++ b/pkgs/applications/misc/swaynotificationcenter/default.nix
+@@ -24,23 +24,21 @@
+ , scdoc
+ , vala
+ , xvfb-run
++, sassc
++, pantheon
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: rec {
+   pname = "SwayNotificationCenter";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ErikReider";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-mwwSTs4d9jUXUy33nSYJCRFlpH6naCmbRUSpfVacMBE=";
++    hash = "sha256-7O+DX4uuncUqx5zEKQprZE6tctteT6NU01V2EBHiFqA=";
+   };
+ 
+-  patches = [
+-    ./001-backport-pr296.patch
+-  ];
+-
+   nativeBuildInputs = [
+     bash-completion
+     # cmake # currently conflicts with meson
+@@ -51,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: rec {
+     ninja
+     pkg-config
+     python3
++    sassc
++    pantheon.granite
+     scdoc
+     vala
+     wrapGAppsHook
+@@ -74,8 +74,6 @@ stdenv.mkDerivation (finalAttrs: rec {
+   postPatch = ''
+     chmod +x build-aux/meson/postinstall.py
+     patchShebangs build-aux/meson/postinstall.py
+-
+-    substituteInPlace src/functions.vala --replace /usr/local/etc $out/etc
+   '';
+ 
+   passthru.tests.version = testers.testVersion {

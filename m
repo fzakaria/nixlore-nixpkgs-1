@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ledfx: 2.0.93 -> 2.0.94
-Date: Thu, 22 Feb 2024 23:23:29 +0000
-Message-ID: <290681.r1897155550@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 23:25:00 +0000
+Message-ID: <290681.merged.1708644300@nixpkgs.nixlore.dev>
 In-Reply-To: <290681@nixpkgs.nixlore.dev>
 References: <290681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290681#pullrequestreview-1897155550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290681
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 6a71ae534532161d946e474f5491cdd2d0bc2073.

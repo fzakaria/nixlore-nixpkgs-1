@@ -1,21 +1,19 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: update outdated version string
-Date: Thu, 22 Feb 2024 07:38:37 +0000
-Message-ID: <290574.c1958866170@nixpkgs.nixlore.dev>
-In-Reply-To: <290574@nixpkgs.nixlore.dev>
-References: <290574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.xmlschema: 3.0.1 -> 3.0.2
+Date: Thu, 22 Feb 2024 07:41:03 +0000
+Message-ID: <290578.r1895130320@nixpkgs.nixlore.dev>
+In-Reply-To: <290578@nixpkgs.nixlore.dev>
+References: <290578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290574#issuecomment-1958866170
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290578#pullrequestreview-1895130320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe add an update script so that doesn't happen in the future?
-> 
-> ```nix
-> passthru.updateScript = unstableGitUpdater { };
-> ```
+Approved.
 
-Done, tested locally and it works! That said, it doesn't currently seem to conform to the naming standard (it does not prefix a `0-`), but it's still nice.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

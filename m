@@ -1,20 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethnt" <ethnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] gitui: 0.24.3 -> 0.25.0
-Date: Thu, 22 Feb 2024 04:03:35 +0000
-Message-ID: <290447.c1958616609@nixpkgs.nixlore.dev>
-In-Reply-To: <290447@nixpkgs.nixlore.dev>
-References: <290447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] credo: init at 1.7.4
+Date: Thu, 22 Feb 2024 04:23:32 +0000
+Message-ID: <290445.rc1498620274@nixpkgs.nixlore.dev>
+In-Reply-To: <290445.rc1498577070@nixpkgs.nixlore.dev>
+References: <290445@nixpkgs.nixlore.dev> <290445.rc1498577070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290447#issuecomment-1958616609
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290445#discussion_r1498620274
+X-GitHub-Login: ethnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       > error: package `clap_lex v0.7.0` cannot be built because it requires rustc 1.74 or newer, while the currently active rustc version is 1.73.0
-       > Either upgrade to rustc 1.74 or newer, or use
-       > cargo update -p clap_lex@0.7.0 --precise ver
-       > where `ver` is the latest version of `clap_lex` supporting rustc 1.73.0
-```
+> diff --git a/pkgs/development/beam-modules/credo/default.nix b/pkgs/development/beam-modules/credo/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    mix escript.build
+> +
+> +    mkdir -p $out/bin
+> +    mv ./credo $out/bin
+> +  '';
+
+Done, thank you!

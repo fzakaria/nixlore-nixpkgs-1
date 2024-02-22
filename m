@@ -1,48 +1,67 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "binarycat" <binarycat@envs.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chadwm: init at 0-unstable-2024-02-14
-Date: Thu, 22 Feb 2024 01:18:13 +0000
-Message-ID: <290526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chadwm: init at unstable-2024-02-14
+Date: Thu, 22 Feb 2024 01:18:14 +0000
+Message-ID: <290526.patch.f5047f2d4484@nixpkgs.nixlore.dev>
+In-Reply-To: <290526@nixpkgs.nixlore.dev>
+References: <290526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290526/commits/f5047f2d448454b1a8bc9c2ed12e3565c96172f7
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #282239
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chadwm/package.nix | 42 ++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chadwm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290526
-base-commit: f8946c68b259168dc6678c0cdb475b147ad767e5
+diff --git a/pkgs/by-name/ch/chadwm/package.nix b/pkgs/by-name/ch/chadwm/package.nix
+new file mode 100644
+index 000000000000..0f84d69739a3
+--- /dev/null
++++ b/pkgs/by-name/ch/chadwm/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, xorg
++, imlib2
++, picom
++, feh
++, acpi
++, rofi
++}:
++
++stdenv.mkDerivation {
++  name = "chadwm";
++  version = "unstable-2024-02-14";
++  src = fetchFromGitHub {
++    owner = "siduck";
++    repo = "chadwm";
++    rev = "566de97abf2c06a18abec7c776a9d2d2edd12055";
++    hash = "sha256-WX1vsbivOCEduAmTfXNTEKzNHQuh62LVkr5SmYrfte0=";
++  };
++  buildInputs = [
++    imlib2
++    picom
++    feh
++    acpi
++    rofi
++    xorg.libX11
++    xorg.libXft
++    xorg.libXinerama
++    xorg.xsetroot
++  ];
++  makeFlags = [ "PREFIX=$(out)" ];
++  preBuild = "cd chadwm";
++
++    meta = with lib; {
++    homepage = "https://github.com/siduck/chadwm";
++    description = "Dwm fork that is amazingly efficient";
++    license = licenses.mit;
++    maintainers = with maintainers; [ binarycat ];
++    platforms = platforms.linux;
++  };
++}

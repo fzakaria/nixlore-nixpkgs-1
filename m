@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.67 -> 0.0.69
-Date: Thu, 22 Feb 2024 15:44:31 +0000
-Message-ID: <289494.c1959722913@nixpkgs.nixlore.dev>
-In-Reply-To: <289494@nixpkgs.nixlore.dev>
-References: <289494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Thu, 22 Feb 2024 17:10:46 +0000
+Message-ID: <289513.r1896403816@nixpkgs.nixlore.dev>
+In-Reply-To: <289513@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289494#issuecomment-1959722913
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#pullrequestreview-1896403816
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #290648
+Changes requested.
+
+Please integrate the changes from https://github.com/ggerganov/llama.cpp/pull/5311, then we can test on x86_64-linux, x86_64-darwin, and aarch64-darwin, ensure it works, then check it in.
+
+https://github.com/NixOS/nixpkgs/pull/289513/files#r1493855899 also needs to be addressed in the nixpkgs context.

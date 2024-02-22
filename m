@@ -1,72 +1,50 @@
-From: "Rafael Mazzutti" <rafaelmazz22@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wayland-pipewire-idle-inhibit: init at 0.4.5
-Date: Thu, 22 Feb 2024 23:20:21 +0000
-Message-ID: <290724.patch.91ad15e1aa58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wayland-pipewire-idle-inhibit: use rustPlatform.bindgenHook, fix cross compilation
+Date: Thu, 22 Feb 2024 23:20:22 +0000
+Message-ID: <290724.patch.0ea0d507119b@nixpkgs.nixlore.dev>
 In-Reply-To: <290724@nixpkgs.nixlore.dev>
 References: <290724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290724/commits/91ad15e1aa58cefcab84dc2ffbe6df3ff5c46566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290724/commits/0ea0d507119be6f524ea89e6007ef7a04bf9b074
 X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b79fd410c38349c8761d832761bb1e4d1af1b358)
+(cherry picked from commit dfa08b768c23fe5fa21383fa190f05714cc72d7b)
 ---
- .../wayland-pipewire-idle-inhibit/package.nix | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
+ pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-new file mode 100644
-index 000000000000..e6f159786210
---- /dev/null
+index e6f159786210..849b7c7a090e 100644
+--- a/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
 +++ b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-@@ -0,0 +1,46 @@
-+{ clang
-+, lib
-+, libclang
-+, fetchFromGitHub
-+, pipewire
-+, pkg-config
-+, rustPlatform
-+, wayland
-+, wayland-protocols
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "wayland-pipewire-idle-inhibit";
-+  version = "0.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "rafaelrc7";
-+    repo = "wayland-pipewire-idle-inhibit";
-+    rev = "v${version}";
-+    sha256 = "sha256-VOP1VOeXOyjn+AJfSHzVNT0l+rgm63ev9p4uTfMfYY0=";
-+  };
-+
-+  cargoSha256 = "sha256-7XuDZ57+F8Ot5oNO9/BXjFljNmoMgNgURfmPEIy2PHo=";
-+
-+  nativeBuildInputs = [
-+    clang
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    pipewire
-+    wayland
-+    wayland-protocols
-+  ];
-+
-+  LIBCLANG_PATH = "${libclang.lib}/lib";
-+
-+  meta = with lib; {
-+    description = "Suspends automatic idling of Wayland compositors when media is being played through Pipewire.";
-+    homepage = "https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit/";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ rafameou ];
-+    mainProgram = "wayland-pipewire-idle-inhibit";
-+  };
-+}
-+
+@@ -1,6 +1,4 @@
+-{ clang
+-, lib
+-, libclang
++{ lib
+ , fetchFromGitHub
+ , pipewire
+ , pkg-config
+@@ -22,8 +20,8 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-7XuDZ57+F8Ot5oNO9/BXjFljNmoMgNgURfmPEIy2PHo=";
+ 
+   nativeBuildInputs = [
+-    clang
+     pkg-config
++    rustPlatform.bindgenHook
+   ];
+ 
+   buildInputs = [
+@@ -32,8 +30,6 @@ rustPlatform.buildRustPackage rec {
+     wayland-protocols
+   ];
+ 
+-  LIBCLANG_PATH = "${libclang.lib}/lib";
+-
+   meta = with lib; {
+     description = "Suspends automatic idling of Wayland compositors when media is being played through Pipewire.";
+     homepage = "https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit/";

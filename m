@@ -1,27 +1,27 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chadwm: init at 0-unstable-2024-02-14
-Date: Thu, 22 Feb 2024 09:42:49 +0000
-Message-ID: <290526.rc1498954416@nixpkgs.nixlore.dev>
-In-Reply-To: <290526.rc1498953941@nixpkgs.nixlore.dev>
-References: <290526@nixpkgs.nixlore.dev> <290526.rc1498953941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neocities-cli: init at 0.0.18
+Date: Thu, 22 Feb 2024 09:44:15 +0000
+Message-ID: <290514.rc1498956415@nixpkgs.nixlore.dev>
+In-Reply-To: <290514.patch.c22626adf93a@nixpkgs.nixlore.dev>
+References: <290514@nixpkgs.nixlore.dev> <290514.patch.c22626adf93a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290526#discussion_r1498954416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1498956415
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chadwm/package.nix b/pkgs/by-name/ch/chadwm/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/ne/neocities-cli/package.nix b/pkgs/by-name/ne/neocities-cli/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    xorg.libXft
-> +    xorg.libXinerama
-> +    xorg.xsetroot
-> +  ];
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +  preBuild = "cd chadwm";
+> +  nativeBuildInputs = [ installShellFiles ];
 > +
-> +    meta = with lib; {
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ${ttBundlerApp}/bin/${name} $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
 
-mainProgram missing
+consider adding mainProgram

@@ -1,86 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "PierreBeucher" <PierreBeucher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyexiftool: init at 0.5.6
-Date: Thu, 22 Feb 2024 16:12:56 +0000
-Message-ID: <290657.patch.b177e9f700dd@nixpkgs.nixlore.dev>
-In-Reply-To: <290657@nixpkgs.nixlore.dev>
-References: <290657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] novops: init at v0.12.0
+Date: Thu, 22 Feb 2024 16:13:05 +0000
+Message-ID: <290658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290657/commits/b177e9f700ddb6cb25904da809f2cd10f8f47660
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290658
+X-GitHub-Login: PierreBeucher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyexiftool/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyexiftool/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pyexiftool/default.nix b/pkgs/development/python-modules/pyexiftool/default.nix
-new file mode 100644
-index 000000000000..e7240658ef33
---- /dev/null
-+++ b/pkgs/development/python-modules/pyexiftool/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, exiftool
-+, setuptools
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyexiftool";
-+  version = "0.5.6";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "sylikc";
-+    repo = "pyexiftool";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dgQkbpCbdq2JbupY0DyQbHPR9Bg+bwDo7yN03o3sX+A=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace exiftool/constants.py \
-+      --replace-fail 'DEFAULT_EXECUTABLE = "exiftool"' \
-+                     'DEFAULT_EXECUTABLE = "${lib.getExe exiftool}"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [ "exiftool" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/sylikc/pyexiftool/blob/${src.rev}/CHANGELOG.md";
-+    description = "Python wrapper for exiftool";
-+    homepage = "https://github.com/sylikc/pyexiftool";
-+    license = with lib.licenses; [ bsd3 /* or */ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bdd6908c95fe..64affaf3dff4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10533,6 +10533,8 @@ self: super: with self; {
- 
-   pyexcel-xls = callPackage ../development/python-modules/pyexcel-xls { };
- 
-+  pyexiftool = callPackage ../development/python-modules/pyexiftool { };
-+
-   pyexploitdb = callPackage ../development/python-modules/pyexploitdb { };
- 
-   pyezviz = callPackage ../development/python-modules/pyezviz { };
+[Novops](https://github.com/PierreBeucher/novops) is a secret and config manager for development and CI environment. It loads secrets and configs as files and environment variable in current environment. Secrets are securely loaded (as tmpfs files or directly in process memory) and only kept for as long as they are needed.
+
+Novops works on x86_64 / aarch64 and Linux / Darwin, though I was not able to test specifically aarch64 Nix build (non-Nix build works).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290658
+base-commit: fdb0ea883d77d90a07d8427f6cf324b5d6bc564d

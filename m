@@ -1,48 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.peaqevcore: refactor
-Date: Thu, 22 Feb 2024 04:30:25 +0000
-Message-ID: <290566.patch.c559445039b2@nixpkgs.nixlore.dev>
-In-Reply-To: <290566@nixpkgs.nixlore.dev>
-References: <290566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.11] goimapnotify: 2.3.9 -> 2.3.11
+Date: Thu, 22 Feb 2024 04:32:34 +0000
+Message-ID: <290567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290566/commits/c559445039b28e5ba8edb454d016953a64a90c51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290567
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peaqevcore/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 9c8fda15410f..b0bc305bbee9 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -2,12 +2,13 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
-   version = "19.7.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -20,6 +21,10 @@ buildPythonPackage rec {
-     sed -i "/extras_require/d" setup.py
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   # Tests are not shipped and source is not tagged
-   # https://github.com/elden1337/peaqev-core/issues/4
-   doCheck = false;
+This PR is a backport of recent updates of the `goimapnotify` package. The update is backwards compatible and adds a new feature and fixes a bug:
+- 2.3.9 -> 2.3.10 ([c132ec0](https://github.com/NixOS/nixpkgs/commit/c132ec0a5af8b058bfe4d30f26aa4593c6a6bfaf) from https://github.com/NixOS/nixpkgs/pull/278286): Implements STARTTLS support
+- 2.3.10 -> 2.3.11 ([a496969](https://github.com/NixOS/nixpkgs/commit/a4969691f8651560ad26aec8dc69d62bd386e7db) from https://github.com/NixOS/nixpkgs/pull/285954): Fixes settings typo
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290567
+base-commit: 3cb4ae6689d2aa3f363516234572613b31212b78

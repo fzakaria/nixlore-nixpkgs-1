@@ -1,27 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5; nixVersions.unstable: 2.19 -> 2.20
-Date: Thu, 22 Feb 2024 19:20:28 +0000
-Message-ID: <285264.rc1499795748@nixpkgs.nixlore.dev>
-In-Reply-To: <285264.rc1499191814@nixpkgs.nixlore.dev>
-References: <285264@nixpkgs.nixlore.dev> <285264.rc1499191814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobang: 0.10.1 -> 0.10.5
+Date: Thu, 22 Feb 2024 19:54:03 +0000
+Message-ID: <285550.rc1499862138@nixpkgs.nixlore.dev>
+In-Reply-To: <285550.patch.5f7ee2108b26@nixpkgs.nixlore.dev>
+References: <285550@nixpkgs.nixlore.dev> <285550.patch.5f7ee2108b26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#discussion_r1499795748
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285550#discussion_r1499862138
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -242,6 +253,19 @@ in lib.makeExtensible (self: ({
+> diff --git a/pkgs/applications/misc/cobang/default.nix b/pkgs/applications/misc/cobang/default.nix
+> @@ -1,72 +1,72 @@
 > [...]
-> +    version = "2.20.2";
-> +    hash = "sha256-avydDtF3k+FfBMh60TIVqoqPy0mjqwjZnw1gFba+7T0=";
-> +    patches = [
-> +      # Handle empty Git repositories / workdirs
-> +      # required for /lib/tests/release.nix
-> +      (fetchpatch {
-> +        url = "https://github.com/NixOS/nix/pull/10044.patch";
-> +        hash = "sha256-82msSjZs53eJ8XHPKViv7NagXjOQr7C2GzXdg/B4C50=";
+>  
+> -  pythonRelaxDeps = [
+> -    "logbook"
+> -    "Pillow"
+> -  ];
+> +  postPatch = ''
+> +    # Fixes "Multiple top-level packages discovered in a flat-layout"
+> +    sed -i '$ a\' pyproject.toml
 
-same here
+```suggestion
+```
+I don't think that makes a difference and less sed lines are probably easier to manage here

@@ -1,16 +1,15 @@
-From: "sss123next" <sss123next@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix/nixos randomly loosing access to /dev/null
-Date: Thu, 22 Feb 2024 05:31:20 +0000
-Message-ID: <286716.c1958733940@nixpkgs.nixlore.dev>
-In-Reply-To: <286716@nixpkgs.nixlore.dev>
-References: <286716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.6.2 -> 2.6.3
+Date: Thu, 22 Feb 2024 09:43:09 +0000
+Message-ID: <286713.merged.1708594989@nixpkgs.nixlore.dev>
+In-Reply-To: <286713@nixpkgs.nixlore.dev>
+References: <286713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286716#issuecomment-1958733940
-X-GitHub-Login: sss123next
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286713
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately it happens randomly and not specific to  nixpkgs version/commit.
-i guessing it may be related to something in configuration nix, because it does not happening on non-nixos nix installation
+Merged into master as dd9c7a6966f81272c3b6521e04a90ea868ce3a66.

@@ -1,20 +1,63 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_mozillavpn:_2.19.0_?= =?utf-8?q?=E2=86=92_2.20.0?=
-Date: Thu, 22 Feb 2024 19:15:40 +0000
-Message-ID: <290683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.19.0_=E2=86=92_2.20.0?=
+Date: Thu, 22 Feb 2024 19:15:41 +0000
+Message-ID: <290683.patch.11c58735d34a@nixpkgs.nixlore.dev>
+In-Reply-To: <290683@nixpkgs.nixlore.dev>
+References: <290683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290683/commits/11c58735d34a2a9b362c123a5425c8fefae3973e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #288859.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit dc25d29e5f29e8b9cc17cdb5aa54ab119a1e3731)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290683
-base-commit: a6aab8d3be1a3a6d540651af7db553ff7d7f48a4
+ pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index 1812dc690e18..194ac57d2cbf 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -26,13 +26,13 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.19.0";
++  version = "2.20.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-aXfxUtGm+vq8U3jYTxYhOP7UXL6ukCJgmGQO2Wsqobo=";
++    hash = "sha256-pPc7++m21DO349VJsaJZRk3xY+qqzgv6Jj5cwYQI3NI=";
+   };
+   patches = [ ];
+ 
+@@ -46,19 +46,19 @@ let
+     inherit src patches;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-23GTXsbjL8qfGA5NdPlrbdaA8rg8vOZsZCXvevi7Chc=";
++    hash = "sha256-wXr9+eyHBQcwEHy/DLixLZ/0DnFHhtiqrbl5q/7qx0U=";
+   };
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-TB172hVIilDTl+y0shNp55if+FhrXjWSaGNF7K6GSH8=";
++    hash = "sha256-7Gz4T5wF/xpbNJZqudEaEs67q1Y6NMUuXe6u34FWqIA=";
+   };
+   qtgleanDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}-qtglean";
+     preBuild = "cd qtglean";
+-    hash = "sha256-tfQ2ogSDDXNPeygBy+el+71iwcafSfY78hvYPHurKPE=";
++    hash = "sha256-CTubwS4O3az8AHGa5YQgvjXQfh1j9w6jFmiX37aYjOw=";
+   };
+ 
+ in

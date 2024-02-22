@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep-all: add missing dependency - fzf
-Date: Thu, 22 Feb 2024 18:58:26 +0000
-Message-ID: <290220.rc1499755257@nixpkgs.nixlore.dev>
-In-Reply-To: <290220.patch.21e27095c889@nixpkgs.nixlore.dev>
-References: <290220@nixpkgs.nixlore.dev> <290220.patch.21e27095c889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.8.3 -> 0.8.4
+Date: Thu, 22 Feb 2024 19:00:53 +0000
+Message-ID: <290532.r1896723720@nixpkgs.nixlore.dev>
+In-Reply-To: <290532@nixpkgs.nixlore.dev>
+References: <290532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290220#discussion_r1499755257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290532#pullrequestreview-1896723720
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ripgrep-all/default.nix b/pkgs/tools/text/ripgrep-all/default.nix
-> @@ -45,6 +47,10 @@ in rustPlatform.buildRustPackage rec {
->    postInstall = ''
->      wrapProgram $out/bin/rga \
->        --prefix PATH ":" "${lib.makeBinPath path}"
-> +    wrapProgram $out/bin/rga-fzf \
-> +      --prefix PATH ":" "${lib.makeBinPath path}"
-> +    wrapProgram $out/bin/rga-fzf-open \
-> +      --prefix PATH ":" "${lib.makeBinPath path}"
+Approved.
 
-```suggestion
-    for bin in $out/bin/; do
-      wrapProgram $bin \
-        --prefix PATH ":" "${lib.makeBinPath path}"
-     done
-```
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

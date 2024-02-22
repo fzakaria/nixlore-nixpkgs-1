@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primesieve: 11.2 -> 12.0
-Date: Thu, 22 Feb 2024 09:21:06 +0000
-Message-ID: <290040.merged.1708593666@nixpkgs.nixlore.dev>
-In-Reply-To: <290040@nixpkgs.nixlore.dev>
-References: <290040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo,rustc: 1.75.0 -> 1.76.0
+Date: Thu, 22 Feb 2024 10:19:26 +0000
+Message-ID: <289940.r1895464628@nixpkgs.nixlore.dev>
+In-Reply-To: <289940@nixpkgs.nixlore.dev>
+References: <289940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290040
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289940#pullrequestreview-1895464628
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 464832df1d07f0200a0e2adb2275ad626454eb61.
+PR LGTM, but the CI is broken, are we supposed to merge it as-is?

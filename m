@@ -1,47 +1,228 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openorienteering-mapper: fix on darwin
-Date: Thu, 22 Feb 2024 18:11:56 +0000
-Message-ID: <290676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openorienteering-mapper: migrate to by-name
+Date: Thu, 22 Feb 2024 18:11:57 +0000
+Message-ID: <290676.patch.6e7184b10f8f@nixpkgs.nixlore.dev>
+In-Reply-To: <290676@nixpkgs.nixlore.dev>
+References: <290676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290676/commits/6e7184b10f8f98d344aff0d355f9fb97c0dd0c6d
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gis/openorienteering-mapper/default.nix   | 92 -------------------
+ .../op/openorienteering-mapper/package.nix    | 89 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 89 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/gis/openorienteering-mapper/default.nix
+ create mode 100644 pkgs/by-name/op/openorienteering-mapper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290676
-base-commit: eac67b202017921b8ebc69fa18748cb7e93cfa6e
+diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
+deleted file mode 100644
+index 81278c9184e7..000000000000
+--- a/pkgs/applications/gis/openorienteering-mapper/default.nix
++++ /dev/null
+@@ -1,92 +0,0 @@
+-{ lib
+-, stdenv
+-, mkDerivation
+-, fetchFromGitHub
+-, fetchpatch
+-, clipper
+-, cmake
+-, cups
+-, doxygen
+-, gdal
+-, ninja
+-, proj
+-, qtimageformats
+-, qtlocation
+-, qtsensors
+-, qttools
+-, zlib
+-}:
+-
+-mkDerivation rec {
+-  pname = "OpenOrienteering-Mapper";
+-  version = "0.9.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "OpenOrienteering";
+-    repo = "mapper";
+-    rev = "v${version}";
+-    hash = "sha256-BQbryRV5diBkOtva9sYuLD8yo3IwFqrkz3qC+C6eEfE=";
+-  };
+-
+-  patches = [
+-    # https://github.com/OpenOrienteering/mapper/pull/1907
+-    (fetchpatch {
+-      url = "https://github.com/OpenOrienteering/mapper/commit/bc52aa567e90a58d6963b44d5ae1909f3f841508.patch";
+-      sha256 = "1bkckapzccn6k0ri6bgrr0nhis9498fnwj7b32s2ysym8zcg0355";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    doxygen
+-    ninja
+-    qttools
+-  ];
+-
+-  buildInputs = [
+-    clipper
+-    cups
+-    gdal
+-    proj
+-    qtimageformats
+-    qtlocation
+-    qtsensors
+-    zlib
+-  ];
+-
+-  cmakeFlags = [
+-    # Building the manual and bundling licenses fails
+-    # See https://github.com/NixOS/nixpkgs/issues/85306
+-    "-DLICENSING_PROVIDER:BOOL=OFF"
+-    "-DMapper_MANUAL_QTHELP:BOOL=OFF"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # FindGDAL is broken and always finds /Library/Framework unless this is
+-    # specified
+-    "-DGDAL_INCLUDE_DIR=${gdal}/include"
+-    "-DGDAL_CONFIG=${gdal}/bin/gdal-config"
+-    "-DGDAL_LIBRARY=${gdal}/lib/libgdal.dylib"
+-    # Don't bundle libraries
+-    "-DMapper_PACKAGE_PROJ=0"
+-    "-DMapper_PACKAGE_QT=0"
+-    "-DMapper_PACKAGE_ASSISTANT=0"
+-    "-DMapper_PACKAGE_GDAL=0"
+-  ];
+-
+-  postInstall = with stdenv; lib.optionalString isDarwin ''
+-    mkdir -p $out/Applications
+-    mv $out/Mapper.app $out/Applications
+-    mkdir -p $out/bin
+-    ln -s $out/Applications/Mapper.app/Contents/MacOS/Mapper $out/bin/mapper
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.openorienteering.org/apps/mapper/";
+-    description = "An orienteering mapmaking program";
+-    changelog = "https://github.com/OpenOrienteering/mapper/releases/tag/v${version}";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ mpickering sikmir ];
+-    platforms = with platforms; unix;
+-    broken = stdenv.isDarwin;
+-    mainProgram = "Mapper";
+-  };
+-}
+diff --git a/pkgs/by-name/op/openorienteering-mapper/package.nix b/pkgs/by-name/op/openorienteering-mapper/package.nix
+new file mode 100644
+index 000000000000..50c1f89459cc
+--- /dev/null
++++ b/pkgs/by-name/op/openorienteering-mapper/package.nix
+@@ -0,0 +1,89 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, clipper
++, cmake
++, cups
++, doxygen
++, gdal
++, ninja
++, proj
++, qt5
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "OpenOrienteering-Mapper";
++  version = "0.9.5";
++
++  src = fetchFromGitHub {
++    owner = "OpenOrienteering";
++    repo = "mapper";
++    rev = "v${version}";
++    hash = "sha256-BQbryRV5diBkOtva9sYuLD8yo3IwFqrkz3qC+C6eEfE=";
++  };
++
++  patches = [
++    # https://github.com/OpenOrienteering/mapper/pull/1907
++    (fetchpatch {
++      url = "https://github.com/OpenOrienteering/mapper/commit/bc52aa567e90a58d6963b44d5ae1909f3f841508.patch";
++      sha256 = "1bkckapzccn6k0ri6bgrr0nhis9498fnwj7b32s2ysym8zcg0355";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    ninja
++    qt5.qttools
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    clipper
++    cups
++    gdal
++    proj
++    qt5.qtimageformats
++    qt5.qtlocation
++    qt5.qtsensors
++    zlib
++  ];
++
++  cmakeFlags = [
++    # Building the manual and bundling licenses fails
++    # See https://github.com/NixOS/nixpkgs/issues/85306
++    "-DLICENSING_PROVIDER:BOOL=OFF"
++    "-DMapper_MANUAL_QTHELP:BOOL=OFF"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # FindGDAL is broken and always finds /Library/Framework unless this is
++    # specified
++    "-DGDAL_INCLUDE_DIR=${gdal}/include"
++    "-DGDAL_CONFIG=${gdal}/bin/gdal-config"
++    "-DGDAL_LIBRARY=${gdal}/lib/libgdal.dylib"
++    # Don't bundle libraries
++    "-DMapper_PACKAGE_PROJ=0"
++    "-DMapper_PACKAGE_QT=0"
++    "-DMapper_PACKAGE_ASSISTANT=0"
++    "-DMapper_PACKAGE_GDAL=0"
++  ];
++
++  postInstall = with stdenv; lib.optionalString isDarwin ''
++    mkdir -p $out/Applications
++    mv $out/Mapper.app $out/Applications
++    mkdir -p $out/bin
++    ln -s $out/Applications/Mapper.app/Contents/MacOS/Mapper $out/bin/mapper
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.openorienteering.org/apps/mapper/";
++    description = "An orienteering mapmaking program";
++    changelog = "https://github.com/OpenOrienteering/mapper/releases/tag/v${version}";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ mpickering sikmir ];
++    platforms = with platforms; unix;
++    broken = stdenv.isDarwin;
++    mainProgram = "Mapper";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da5c8d5e0b37..f4695ef79c6f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30091,8 +30091,6 @@ with pkgs;
+     stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+   };
+ 
+-  openorienteering-mapper = libsForQt5.callPackage ../applications/gis/openorienteering-mapper { };
+-
+   qgis-ltr = callPackage ../applications/gis/qgis/ltr.nix { };
+ 
+   qgis = callPackage ../applications/gis/qgis { };

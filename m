@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
-Date: Thu, 22 Feb 2024 07:24:36 +0000
-Message-ID: <289934.c1958849993@nixpkgs.nixlore.dev>
-In-Reply-To: <289934@nixpkgs.nixlore.dev>
-References: <289934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] primesieve: 11.2 -> 12.0
+Date: Thu, 22 Feb 2024 07:52:01 +0000
+Message-ID: <290040.c1958884123@nixpkgs.nixlore.dev>
+In-Reply-To: <290040@nixpkgs.nixlore.dev>
+References: <290040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#issuecomment-1958849993
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290040#issuecomment-1958884123
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1465
+Sage failure on aarch64-linux seems to be different from the Hydra failure, but I am not sure it is related to this PR either way…

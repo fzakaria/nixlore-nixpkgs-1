@@ -1,15 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fearlessgeekmedia" <fearlessgeekmedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iodata: 0.1.7 -> 1.0.0a2
-Date: Thu, 22 Feb 2024 22:12:03 +0000
-Message-ID: <290649.c1960402932@nixpkgs.nixlore.dev>
-In-Reply-To: <290649@nixpkgs.nixlore.dev>
-References: <290649@nixpkgs.nixlore.dev>
+Subject: Package request: bitsy-savior
+Date: Thu, 22 Feb 2024 22:16:20 +0000
+Message-ID: <290713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290649#issuecomment-1960402932
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290713
+X-GitHub-Login: fearlessgeekmedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.iodata
+bitsy-savior
+[bitsy editor](https://ledoux.itch.io/bitsy) by [Adam Le Doux](https://twitter.com/adamledoux) packaged as a desktop app that can save things
+
+bitsy cat the savior! here they come!!! no longer will you need to copy-paste bitsy data into your exported bitsy game with all the [hacks](https://github.com/seleb/bitsy-hacks)! because bitsy savior can update game data in that html file as you work ✨✨✨
+
+whenever you make changes in the editor, it will update game data, keeping everything else in the file untouched
+
+**Metadata**
+
+* homepage URL: https://aloelazoe.itch.io/bitsy-savior
+* source URL: https://github.com/aloelazoe/bitsy-savior?files=1
+* license: mit
+* platforms: linux, macos, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290713

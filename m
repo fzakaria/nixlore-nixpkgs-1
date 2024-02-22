@@ -1,56 +1,62 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Thu, 22 Feb 2024 22:25:01 +0000
-Message-ID: <290715@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nodePackages: enable overriding src and name attrs
+Date: Thu, 22 Feb 2024 22:25:02 +0000
+Message-ID: <290715.patch.4549773edf11@nixpkgs.nixlore.dev>
+In-Reply-To: <290715@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/4549773edf119c40f3285fd46b662a5ceec2e456
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Nowadays [pnpm](https://pnpm.io/) is almost unavoidable when working with any larger Node.js project. In an effort to support this package manager in Nixpkgs, this PR introduces `pnpm.fetchDeps` which produces a FOD containing a pnpm store that can be used for a reproducible offline build.
-
-Closes #231513
-
-### To-dos
-- [ ] Disable `withNode` for `pnpm` when used in a derivation
-- [x] Add a `pnpm server start` script to `pnpmDeps` FODs
-- [ ] Support `pnpm-workspace.yaml` projects
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/development/node-packages/node-env.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290715
-base-commit: db091571fe083f5428bc310a7ac44b18cb15b0b5
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+index bc1e36628ac8..5400fc63588e 100644
+--- a/pkgs/development/node-packages/node-env.nix
++++ b/pkgs/development/node-packages/node-env.nix
+@@ -109,7 +109,7 @@ let
+     );
+ 
+   # Recursively composes the dependencies of a package
+-  composePackage = { name, packageName, src, dependencies ? [], ... }@args:
++  composePackage = { name, packageName, src, dependencies ? [], ... }:
+     builtins.addErrorContext "while evaluating node package '${packageName}'" ''
+       installPackage "${packageName}" "${src}"
+       ${includeDependencies { inherit dependencies; }}
+@@ -194,7 +194,7 @@ let
+   # dependencies in the package.json file to the versions that are actually
+   # being used.
+ 
+-  pinpointDependenciesOfPackage = { packageName, dependencies ? [], production ? true, ... }@args:
++  pinpointDependenciesOfPackage = { packageName, dependencies ? [], production ? true, ... }:
+     ''
+       if [ -d "${packageName}" ]
+       then
+@@ -496,7 +496,7 @@ let
+     let
+       extraArgs = removeAttrs args [ "name" "dependencies" "buildInputs" "dontStrip" "dontNpmInstall" "preRebuild" "unpackPhase" "buildPhase" "meta" ];
+     in
+-    stdenv.mkDerivation ({
++    stdenv.mkDerivation (finalAttrs: {
+       name = "${name}${if version == null then "" else "-${version}"}";
+       buildInputs = [ tarWrapper python nodejs ]
+         ++ lib.optional (stdenv.isLinux) utillinux
+@@ -508,8 +508,9 @@ let
+       inherit dontStrip; # Stripping may fail a build for some package deployments
+       inherit dontNpmInstall preRebuild unpackPhase buildPhase;
+ 
+-      compositionScript = composePackage args;
+-      pinpointDependenciesScript = pinpointDependenciesOfPackage args;
++      # TODO: enable overriding dependencies too?
++      compositionScript = composePackage { inherit packageName dependencies; inherit (finalAttrs) name src; };
++      pinpointDependenciesScript = pinpointDependenciesOfPackage { inherit packageName dependencies production; };
+ 
+       passAsFile = [ "compositionScript" "pinpointDependenciesScript" ];
+ 

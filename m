@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.elasticsearch8: 8.12.0 -> 8.12.1
-Date: Thu, 22 Feb 2024 08:32:35 +0000
-Message-ID: <290589.patch.b95489c6bb75@nixpkgs.nixlore.dev>
-In-Reply-To: <290589@nixpkgs.nixlore.dev>
-References: <290589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] uget: add meta.mainProgram
+Date: Thu, 22 Feb 2024 08:32:55 +0000
+Message-ID: <290590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290589/commits/b95489c6bb754c55f5bf40ebe38f91d9df0da696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290590
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elastic/elasticsearch-py/releases/tag/v8.12.1
----
- pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #290568.
 
-diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
-index 84376cdbdb19..c83de92d03bf 100644
---- a/pkgs/development/python-modules/elasticsearch8/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "elasticsearch8";
--  version = "8.12.0";
-+  version = "8.12.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YFsrdsAAelOest7Pw3+Zl3lV+Q/e7YMELmL3TodBKSM=";
-+    hash = "sha256-RuL1zYmEZEaaXb2LEW+BUmo7TcdGHH/5fjgesxXtbls=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290590
+base-commit: 3cb4ae6689d2aa3f363516234572613b31212b78

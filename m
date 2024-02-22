@@ -1,20 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] python311Packages.rlax: fix build
-Date: Thu, 22 Feb 2024 07:56:04 +0000
-Message-ID: <290407.r1895155444@nixpkgs.nixlore.dev>
-In-Reply-To: <290407@nixpkgs.nixlore.dev>
-References: <290407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 1.22.0 -> 1.22.1
+Date: Thu, 22 Feb 2024 07:56:31 +0000
+Message-ID: <290530.c1958889854@nixpkgs.nixlore.dev>
+In-Reply-To: <290530@nixpkgs.nixlore.dev>
+References: <290530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290407#pullrequestreview-1895155444
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290530#issuecomment-1958889854
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 290530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM -- plotnine now builds builds.
-https://hydra.nixos.org/build/250062548
+  2 packages built:
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+- delve
+- vimPlugins.vim-go

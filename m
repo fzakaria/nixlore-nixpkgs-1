@@ -1,86 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shitikovkirill" <shitikovkirill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.38.0 -> 4.38.1
-Date: Thu, 22 Feb 2024 12:30:21 +0000
-Message-ID: <290603.c1959360336@nixpkgs.nixlore.dev>
-In-Reply-To: <290603@nixpkgs.nixlore.dev>
-References: <290603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogs: fix problem to connect gogs to postgres
+Date: Thu, 22 Feb 2024 12:41:30 +0000
+Message-ID: <290628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290603#issuecomment-1959360336
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290628
+X-GitHub-Login: shitikovkirill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+Fix problem to connect Gogs to postgres
 
-  6 packages marked as broken and skipped:
+When connecting to PostgreSQL db I got error:
+```
+failed SASL auth (FATAL: password authentication failed for user "gogs" (SQLSTATE 28P01))
+```
+ It heppends because in go by default use ssl mode. For fix need add to config `SSL_MODE = disable`
 
-- python311Packages.farm-haystack
-- python311Packages.farm-haystack.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
+## Things done
 
-  10 packages failed to build:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- khoj
-- khoj.dist
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- tts
-- tts.dist
+---
 
-  46 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- openai-whisper (python311Packages.openai-whisper)
-- openai-whisper.dist (python311Packages.openai-whisper.dist)
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- rclip
-- rclip.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290628
+base-commit: 2a56c2ca6814a31f8211dad09302398a06acbcdf

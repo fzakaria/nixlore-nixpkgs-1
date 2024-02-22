@@ -1,20 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.3.5 -> 24.0.1
-Date: Thu, 22 Feb 2024 01:15:56 +0000
-Message-ID: <289051.c1958486054@nixpkgs.nixlore.dev>
-In-Reply-To: <289051@nixpkgs.nixlore.dev>
-References: <289051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Thu, 22 Feb 2024 01:41:42 +0000
+Message-ID: <288841.r1894710730@nixpkgs.nixlore.dev>
+In-Reply-To: <288841@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289051#issuecomment-1958486054
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#pullrequestreview-1894710730
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Man, memstream on x86_64-darwin again :-( https://hydra.nixos.org/build/250348311/nixlog/1/tail
-> 
-> EDIT: I fail to see why it happened this time.
+Approved.
 
-This happened https://gitlab.freedesktop.org/mesa/mesa/-/commit/c0dd2eabaaca939883a6c9b73ea7bfc476907e36
-Let's address that in #290525
+Looks good, well done :+1:
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

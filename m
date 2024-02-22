@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: 6.1 -> 6.6
-Date: Thu, 22 Feb 2024 22:33:47 +0000
-Message-ID: <285845.c1960440894@nixpkgs.nixlore.dev>
-In-Reply-To: <285845@nixpkgs.nixlore.dev>
-References: <285845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psst: unstable-2024-01-28 -> unstable-2024-02-25
+Date: Thu, 22 Feb 2024 23:20:26 +0000
+Message-ID: <286054.r1897152921@nixpkgs.nixlore.dev>
+In-Reply-To: <286054@nixpkgs.nixlore.dev>
+References: <286054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285845#issuecomment-1960440894
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286054#pullrequestreview-1897152921
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFS released
+Approved.
+
+Still fine
+
+Reviewed-by: vbrandl <vbrandl@users.noreply.github.com>

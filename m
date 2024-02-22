@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: 6.1.0 -> 7.0.0
-Date: Thu, 22 Feb 2024 00:24:53 +0000
-Message-ID: <290051.merged.1708561493@nixpkgs.nixlore.dev>
-In-Reply-To: <290051@nixpkgs.nixlore.dev>
-References: <290051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] primesieve: 11.2 -> 12.0
+Date: Thu, 22 Feb 2024 05:15:05 +0000
+Message-ID: <290040.c1958717103@nixpkgs.nixlore.dev>
+In-Reply-To: <290040@nixpkgs.nixlore.dev>
+References: <290040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290051
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290040#issuecomment-1958717103
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e8178e50dea472798215a0e86429a1f47181bbc.
+@ofborg build sageWithDoc

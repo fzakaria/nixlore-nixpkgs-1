@@ -1,17 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut 21.09.20 crash to desktop (NixOS 23.11)
-Date: Thu, 22 Feb 2024 20:35:46 +0000
-Message-ID: <290687.c1960272566@nixpkgs.nixlore.dev>
-In-Reply-To: <290687@nixpkgs.nixlore.dev>
-References: <290687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] alsa-ucm-conf: drop conflicting upstream patch
+Date: Thu, 22 Feb 2024 20:36:39 +0000
+Message-ID: <290702.merged.1708634199@nixpkgs.nixlore.dev>
+In-Reply-To: <290702@nixpkgs.nixlore.dev>
+References: <290702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290687#issuecomment-1960272566
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290702
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this.
-
-This bug does not occur in nixos-unstable (shotcut-24.01.31 or later), so I'd just run `nix run nixpkgs/nixos-unstable#shotcut` and be happy. Or wait for 24.05, or backport the shotcut updates to 23.11. I'm not sure what's the preferred policy in NixOS.
+Merged into staging-23.11 as e32e704f7a231dbcc7b2a5a0feea037f97d0e8c3.

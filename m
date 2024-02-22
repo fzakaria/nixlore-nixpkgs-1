@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] vesktop: use pnpm.fetchDeps
-Date: Thu, 22 Feb 2024 22:25:06 +0000
-Message-ID: <290715.patch.444b9863a94d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] pot: use pnpm.fetchDeps
+Date: Thu, 22 Feb 2024 22:25:07 +0000
+Message-ID: <290715.patch.1ec98f0d1080@nixpkgs.nixlore.dev>
 In-Reply-To: <290715@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/444b9863a94dbc5f0040e6a615f5c0c2b15e57f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/1ec98f0d1080443e28730e2db2de3ddd0a5f1817
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,144 +14,149 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ve/vesktop/package.nix | 84 +++--------------------------
- pkgs/top-level/all-packages.nix     |  2 +
- 2 files changed, 10 insertions(+), 76 deletions(-)
+ pkgs/by-name/po/pot/package.nix | 65 ++++++++++-----------------------
+ pkgs/top-level/all-packages.nix |  2 +
+ 2 files changed, 21 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 9e45802d392e..d133fe56ca12 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  stdenvNoCC,
-   fetchFromGitHub,
-   substituteAll,
-   makeWrapper,
-@@ -10,13 +9,11 @@
-   vencord,
-   electron,
-   libicns,
--  jq,
--  moreutils,
--  cacert,
--  nodePackages,
-   pipewire,
-   libpulseaudio,
-   autoPatchelfHook,
-+  pnpm,
-+  nodejs,
-   withTTS ? true,
-   # Enables the use of vencord from nixpkgs instead of
-   # letting vesktop manage it's own version
-@@ -33,66 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-cZOyydwpIW9Xq716KVi1RGtSlgVnOP3w8vXDwouS70E=";
+diff --git a/pkgs/by-name/po/pot/package.nix b/pkgs/by-name/po/pot/package.nix
+index 0547e72f4819..3f461b4b3341 100644
+--- a/pkgs/by-name/po/pot/package.nix
++++ b/pkgs/by-name/po/pot/package.nix
+@@ -1,76 +1,49 @@
+ { lib
+ , stdenv
+-, stdenvNoCC
+ , rustPlatform
+ , fetchFromGitHub
++, nodejs
++, pnpm
+ , wrapGAppsHook3
+ , cargo
+ , rustc
+ , cargo-tauri
+ , pkg-config
+-, nodePackages
+ , esbuild
+ , buildGoModule
+-, jq
+-, moreutils
+ , libayatana-appindicator
+ , gtk3
+ , webkitgtk
+ , libsoup
+ , openssl
+ , xdotool
+-, cacert
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pot";
+   version = "2.7.9";
+ 
+   src = fetchFromGitHub {
+     owner = "pot-app";
+     repo = "pot-desktop";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-Y2gFLvRNBjOGxdpIeoY1CXEip0Ht73aymWIP5wuc9kU=";
    };
  
--  # NOTE: This requires pnpm 8.10.0 or newer
--  # https://github.com/pnpm/pnpm/pull/7214
--  pnpmDeps =
--    assert lib.versionAtLeast nodePackages.pnpm.version "8.10.0";
--    stdenvNoCC.mkDerivation {
--      pname = "${finalAttrs.pname}-pnpm-deps";
--      inherit (finalAttrs)
--        src
--        version
--        patches
--        ELECTRON_SKIP_BINARY_DOWNLOAD
--        ;
--
--      nativeBuildInputs = [
--        cacert
--        jq
--        moreutils
--        nodePackages.pnpm
--      ];
--
--      # inspired by https://github.com/NixOS/nixpkgs/blob/763e59ffedb5c25774387bf99bc725df5df82d10/pkgs/applications/misc/pot/default.nix#L56
--      # and based on https://github.com/NixOS/nixpkgs/pull/290715
--      installPhase = ''
--        runHook preInstall
--
--        export HOME=$(mktemp -d)
--        pnpm config set store-dir $out
--        # Some packages produce platform dependent outputs. We do not want to cache those in the global store
--        pnpm config set side-effects-cache false
--        # pnpm is going to warn us about using --force
--        # --force allows us to fetch all dependencies including ones that aren't meant for our host platform
--        pnpm install --force --frozen-lockfile --ignore-script
--
--      '';
--
--      fixupPhase = ''
--        runHook preFixup
--
--        # Remove timestamp and sort the json files
--        rm -rf $out/v3/tmp
--        for f in $(find $out -name "*.json"); do
--          sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
--          jq --sort-keys . $f | sponge $f
--        done
--
--        runHook postFixup
--      '';
--
--      dontConfigure = true;
--      dontBuild = true;
--      outputHashMode = "recursive";
--      outputHash = "sha256-PogE8uf3W5cKSCqFHMz7FOvT7ONUP4FiFWGBgtk3UC8=";
--    };
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs) pname version src patches;
-+    hash = "sha256-PogE8uf3W5cKSCqFHMz7FOvT7ONUP4FiFWGBgtk3UC8=";
-+  };
+-  sourceRoot = "${src.name}/src-tauri";
++  sourceRoot = "${finalAttrs.src.name}/src-tauri";
  
-   nativeBuildInputs = [
-     autoPatchelfHook
-     copyDesktopItems
-     makeWrapper
--    nodePackages.pnpm
--    nodePackages.nodejs
+   postPatch = ''
+     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+       --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+   '';
+ 
+-  pnpm-deps = stdenvNoCC.mkDerivation {
+-    pname = "${pname}-pnpm-deps";
+-    inherit src version;
+-
+-    nativeBuildInputs = [
+-      jq
+-      moreutils
+-      nodePackages.pnpm
+-      cacert
+-    ];
+-
+-    installPhase = ''
+-      export HOME=$(mktemp -d)
+-      pnpm config set store-dir $out
+-      # use --ignore-script and --no-optional to avoid downloading binaries
+-      # use --frozen-lockfile to avoid checking git deps
+-      pnpm install --frozen-lockfile --no-optional --ignore-script
+-
+-      # Remove timestamp and sort the json files
+-      rm -rf $out/v3/tmp
+-      for f in $(find $out -name "*.json"); do
+-        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
+-        jq --sort-keys . $f | sponge $f
+-      done
+-    '';
+-
+-    dontFixup = true;
+-    outputHashMode = "recursive";
+-    outputHash = "sha256-LuY5vh642DgSa91eUcA/AT+ovDcP9tZFE2dKyicCOeQ=";
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-nRRUX6CH3s1cEoI80gtRmu0ovXpIwS+h1rFJo8kw60E=";
+   };
+ 
++  pnpmRoot = "..";
++
+   cargoDeps = rustPlatform.importCargoLock {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+@@ -84,8 +57,9 @@ stdenv.mkDerivation rec {
+     cargo
+     rustc
+     cargo-tauri
 +    nodejs
 +    pnpm.configHook
+     wrapGAppsHook3
+-    nodePackages.pnpm
+     pkg-config
    ];
  
-   buildInputs = [
-@@ -110,22 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -111,13 +85,13 @@ stdenv.mkDerivation rec {
+     });
+   })}";
  
-   ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
- 
--  configurePhase = ''
--    runHook preConfigure
--
+-  preBuild = ''
 -    export HOME=$(mktemp -d)
--    export STORE_PATH=$(mktemp -d)
+-    pnpm config set store-dir ${pnpm-deps}
++  preConfigure = ''
++    # pnpm.configHook has to write to .., as our sourceRoot is set to src-tauri
++    # TODO: move frontend into its own drv
+     chmod +w ..
+-    pnpm install --offline --frozen-lockfile --no-optional --ignore-script
+-    chmod -R +w ../node_modules
+-    pnpm rebuild
++  '';
++
++  preBuild = ''
+     # Use cargo-tauri from nixpkgs instead of pnpm tauri from npm
+     cargo tauri build -b deb
+   '';
+@@ -134,5 +108,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ linsui ];
+   };
+-}
 -
--    cp -Tr "$pnpmDeps" "$STORE_PATH"
--    chmod -R +w "$STORE_PATH"
--
--    pnpm config set store-dir "$STORE_PATH"
--    pnpm install --frozen-lockfile --ignore-script --offline
--    patchShebangs node_modules/{*,.*}
--
--    runHook postConfigure
--  '';
--
-   buildPhase = ''
-     runHook preBuild
- 
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38b3978aabc3..bef4d9234dcd 100644
+index bef4d9234dcd..7aa67527f4b4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24773,6 +24773,8 @@ with pkgs;
+@@ -2913,6 +2913,8 @@ with pkgs;
  
-   vencord-web-extension = callPackage ../by-name/ve/vencord/package.nix { buildWebExtension = true; };
+   portfolio-filemanager = callPackage ../applications/file-managers/portfolio-filemanager { };
  
-+  vesktop = callPackage ../by-name/ve/vesktop/package.nix { pnpm = pnpm_8; };
++  pot = callPackage ../by-name/po/pot/package.nix { pnpm = pnpm_8; };
 +
-   vid-stab = callPackage ../development/libraries/vid-stab {
-     inherit (llvmPackages) openmp;
-   };
+   potreeconverter = callPackage ../applications/graphics/potreeconverter { };
+ 
+   ranger = callPackage ../applications/file-managers/ranger { };

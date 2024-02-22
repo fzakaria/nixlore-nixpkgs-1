@@ -1,120 +1,47 @@
-From: "Vonfry" <moooffice@vonfry.name>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-fzf-tab: unstable-2024-02-01 -> 1.0
-Date: Thu, 22 Feb 2024 09:43:34 +0000
-Message-ID: <290612.patch.a5ac6562de2b@nixpkgs.nixlore.dev>
-In-Reply-To: <290612@nixpkgs.nixlore.dev>
-References: <290612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.19.0 -> 0.20.0
+Date: Thu, 22 Feb 2024 09:43:45 +0000
+Message-ID: <290613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290612/commits/a5ac6562de2b3edf5f031e11022921d897737414
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290613
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-fzf-tab/default.nix | 67 ++++++++++++++++++-------
- 1 file changed, 49 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-index 89e4fe783b93..97a6992ee672 100644
---- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-+++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, lib, fetchFromGitHub, ncurses, nix-update-script }:
-+{ stdenv, lib, fetchFromGitHub, zsh, ncurses, nix-update-script }:
- 
- let
-   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
- in stdenv.mkDerivation rec {
-   pname = "zsh-fzf-tab";
--  version = "unstable-2024-02-01";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Aloxaf";
-     repo = "fzf-tab";
--    rev = "b06e7574577cd729c629419a62029d31d0565a7a";
--    hash = "sha256-ilUavAIWmLiMh2PumtErMCpOcR71ZMlQkKhVOTDdHZw=";
-+    rev = "v${version}";
-+    hash = "sha256-o3R9dh9t8w/SVO3IUeJqP8kkQxwnRjNX8oZ4wSZxBYo=";
-   };
- 
-   strictDeps = true;
-@@ -24,31 +24,62 @@ in stdenv.mkDerivation rec {
-     ];
-   };
- 
--  postConfigure = ''
-+  # this script is modified according to fzf-tab/lib-ftb-build-module
-+  configurePhase = ''
-+    runHook preConfigure
-+
-     pushd modules
--    ./configure --disable-gdbm --without-tcsetpgrp
-+
-+    tar -xf ${zsh.src}
-+    ln -s $(pwd)/src/fzftab.c zsh-${zsh.version}/Src/Modules/
-+    ln -s $(pwd)/src/fzftab.mdd zsh-${zsh.version}/Src/Modules/
-+
-+    pushd zsh-${zsh.version}
-+
-+
-+    if [[ ! -f ./configure ]]; then
-+      ./Util/preconfig
-+    fi
-+    if [[ ! -f ./Makefile ]]; then
-+      ./configure --disable-gdbm --without-tcsetpgrp
-+    fi
-+
-     popd
-+    popd
-+
-+    runHook postConfigure
-   '';
- 
--  postBuild = ''
--    pushd modules
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pushd modules/zsh-${zsh.version}
-     make -j$NIX_BUILD_CORES
-     popd
-+
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
--     mkdir -p ${INSTALL_PATH}
--     cp -r lib ${INSTALL_PATH}/lib
--     install -D fzf-tab.zsh ${INSTALL_PATH}/fzf-tab.zsh
--     install -D fzf-tab.plugin.zsh ${INSTALL_PATH}/fzf-tab.plugin.zsh
--     install -D modules/Src/aloxaf/fzftab.so ${INSTALL_PATH}/modules/Src/aloxaf/fzftab.so
-+    runHook preInstall
-+
-+    mkdir -p ${INSTALL_PATH}
-+    cp -r lib ${INSTALL_PATH}/lib
-+    install -D fzf-tab.zsh ${INSTALL_PATH}/fzf-tab.zsh
-+    install -D fzf-tab.plugin.zsh ${INSTALL_PATH}/fzf-tab.plugin.zsh
-+    pushd modules/zsh-${zsh.version}/Src/Modules
-+    if [[ -e "fzftab.so" ]]; then
-+       install -D -t ${INSTALL_PATH}/modules/Src/aloxaf/ fzftab.so
-+    fi
-+    if [[ -e "fzftab.bundle" ]]; then
-+       install -D -t ${INSTALL_PATH}/modules/Src/aloxaf/ fzftab.bundle
-+    fi
-+    popd
-+
-+    runHook postInstall
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script {
--      extraArgs = [ "--version" "branch=master" ];
--    };
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     homepage = "https://github.com/Aloxaf/fzf-tab";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290613
+base-commit: dd9c7a6966f81272c3b6521e04a90ea868ce3a66

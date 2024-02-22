@@ -1,64 +1,54 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-fastly-exporter: refactor
-Date: Thu, 22 Feb 2024 15:38:26 +0000
-Message-ID: <290646.patch.679f635bbfb8@nixpkgs.nixlore.dev>
-In-Reply-To: <290646@nixpkgs.nixlore.dev>
-References: <290646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libqtdbustest: unstable-2017-01-06 -> 0.3.2; libqtdbusmock: unstable-2017-03-16 -> 0.9.1
+Date: Thu, 22 Feb 2024 15:38:43 +0000
+Message-ID: <290647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290646/commits/679f635bbfb825a5a740748aa0fe638608b6d706
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290647
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update source repo, it was migrated to fastly
-- Hook up the NixOS test
-- Add meta.mainProgram
+## Description of changes
 
-(cherry picked from commit d679c69737ffc14b8d00339fa52ec45ae5fce9cb)
+https://gitlab.com/ubports/development/core/libqtdbustest/-/blob/0.3.2/ChangeLog
+https://gitlab.com/ubports/development/core/libqtdbusmock/-/blob/0.9.1/ChangeLog
+
+Note: this changes the source of the repositories.  This change is following the same upstream move which Debian has already performed between bookworm and trixie.
+
+This fixes breakage caused by #282245 as newer versions of libqtdbustest use C++17 by default.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../monitoring/prometheus/fastly-exporter.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-index 0659ead43ccc..ba2d5217e344 100644
---- a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-@@ -1,22 +1,31 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, nixosTests
-+}:
- 
- buildGoModule rec {
-   pname = "fastly-exporter";
-   version = "7.6.1";
- 
-   src = fetchFromGitHub {
--    owner = "peterbourgon";
--    repo = pname;
-+    owner = "fastly";
-+    repo = "fastly-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-JUbjWAJ70iq0RCr6U2thbtZ3nmCic9wGtSf2ArRy4uA=";
-+    hash = "sha256-JUbjWAJ70iq0RCr6U2thbtZ3nmCic9wGtSf2ArRy4uA=";
-   };
- 
-   vendorHash = "sha256-lEaMhJL/sKNOXx0W+QHMG4QUUE6Pc4AqulhgyCMQQNY=";
- 
-+  passthru.tests = {
-+    inherit (nixosTests.prometheus-exporters) fastly;
-+  };
-+
-   meta = with lib; {
-     description = "Prometheus exporter for the Fastly Real-time Analytics API";
--    homepage = "https://github.com/peterbourgon/fastly-exporter";
-+    homepage = "https://github.com/fastly/fastly-exporter";
-     license = licenses.asl20;
-     maintainers = teams.deshaw.members;
-+    mainProgram = "fastly-exporter";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290647
+base-commit: a331a49cf7bbc33aee0698d5cc6e5e458e0d73e9

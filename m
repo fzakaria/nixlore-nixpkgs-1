@@ -1,15 +1,15 @@
 From: "rayanamal" <rayanamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nix-shell regression: shells other than bash do not get the correct $PATH when --pure flag is used
-Date: Thu, 22 Feb 2024 11:23:58 +0000
-Message-ID: <286976.c1959248183@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 11:24:28 +0000
+Message-ID: <286976.closed.1708601068@nixpkgs.nixlore.dev>
 In-Reply-To: <286976@nixpkgs.nixlore.dev>
 References: <286976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286976#issuecomment-1959248183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286976
 X-GitHub-Login: rayanamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, noticed now.
+Closed as not planned.

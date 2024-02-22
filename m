@@ -1,49 +1,35 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "Simon Hollingshead" <me@simonhollingshead.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] net-cpp: Force building with C++14.
-Date: Thu, 22 Feb 2024 18:18:41 +0000
-Message-ID: <290677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] net-cpp: Force building with C++14.
+Date: Thu, 22 Feb 2024 18:18:42 +0000
+Message-ID: <290677.patch.ccb8f4f193b9@nixpkgs.nixlore.dev>
+In-Reply-To: <290677@nixpkgs.nixlore.dev>
+References: <290677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290677/commits/ccb8f4f193b9f92bbbf203b02b2670932102558f
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is to maintain compatibility with gtest 1.13+ (staging-next breakage caused by #282245).  I am using the debian patch because they've had to do this too.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is to maintain compatibility with gtest 1.13+.
 ---
+ pkgs/by-name/ne/net-cpp/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290677
-base-commit: a331a49cf7bbc33aee0698d5cc6e5e458e0d73e9
+diff --git a/pkgs/by-name/ne/net-cpp/package.nix b/pkgs/by-name/ne/net-cpp/package.nix
+index 49f9c50721dd..00815ff66ca8 100644
+--- a/pkgs/by-name/ne/net-cpp/package.nix
++++ b/pkgs/by-name/ne/net-cpp/package.nix
+@@ -47,6 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://salsa.debian.org/ubports-team/net-cpp/-/raw/941d9eceaa66a06eabb1eb79554548b47d4a60ab/debian/patches/1007_wait-for-flask.patch";
+       hash = "sha256-nsGkZBuqahsg70PLUxn5EluDjmfZ0/wSnOYimfAI4ag=";
+     })
++    # Bump std version to 14 for gtest 1.13+
++    (fetchpatch {
++      url = "https://salsa.debian.org/ubports-team/net-cpp/-/raw/f3a031eb7e4ce7df00781100f16de58a4709afcb/debian/patches/0001-Bump-std-version-to-14-needed-for-googletest-1.13.0.patch";
++      hash = "sha256-3ykqCfZjtTx7zWQ5rkMhVp7D5fkpoCjl0CVFwwEd4U4=";
++    })
+   ];
+ 
+   postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''

@@ -1,20 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] johnny-reborn: move to xesf's fork
-Date: Thu, 22 Feb 2024 16:31:11 +0000
-Message-ID: <290661.c1959818739@nixpkgs.nixlore.dev>
-In-Reply-To: <290661@nixpkgs.nixlore.dev>
-References: <290661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] nixos/prometheus-fastly-exporter: fix runtime environment, refactor, make things prettier
+Date: Thu, 22 Feb 2024 16:35:56 +0000
+Message-ID: <290646.merged.1708619756@nixpkgs.nixlore.dev>
+In-Reply-To: <290646@nixpkgs.nixlore.dev>
+References: <290646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290661#issuecomment-1959818739
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290646
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- johnny-reborn
-- johnny-reborn-engine
+Merged into release-23.11 as d1a47596ea1386096c240214965c576844dbfb63.

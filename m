@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pyquil: 4.2.0 -> 4.6.1
-Date: Thu, 22 Feb 2024 07:45:12 +0000
-Message-ID: <287872.merged.1708587912@nixpkgs.nixlore.dev>
-In-Reply-To: <287872@nixpkgs.nixlore.dev>
-References: <287872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
+Date: Thu, 22 Feb 2024 14:03:05 +0000
+Message-ID: <287852.c1959514073@nixpkgs.nixlore.dev>
+In-Reply-To: <287852@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#issuecomment-1959514073
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55b280d6b6af85f48f246f6eedd829528d268bbd.
+Regarding the change in `CODEOWNERS`. I would like to take the responsibility but, obviously, need some kind of higher-up approval. I can also revert the change again.

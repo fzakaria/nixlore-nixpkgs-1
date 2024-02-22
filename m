@@ -1,13 +1,13 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Thu, 22 Feb 2024 09:27:46 +0000
-Message-ID: <288992.rc1498931432@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 09:50:50 +0000
+Message-ID: <288992.rc1498965743@nixpkgs.nixlore.dev>
 In-Reply-To: <288992.rc1491428801@nixpkgs.nixlore.dev>
 References: <288992@nixpkgs.nixlore.dev> <288992.rc1491428801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1498931432
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1498965743
+X-GitHub-Login: RudiOnTheAir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/icons/hicolor/48x48/apps
 > +    cp ${ ./stereo-tool-icon.png } $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
 
-Yes, exactly, the parenthesis on line 30 should be closed at the end of line 107, so that you get:
-```
-] ++ (
-  {
-    … 
-  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}"));
-```
+.. and one day i hopefully understand why it was missing on that position and not on any other... I mean i had error messages that not point direct to error... ?! I had ran the fmt tool and would commit then...

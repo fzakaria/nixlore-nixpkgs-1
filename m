@@ -1,61 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.rova: refactor
-Date: Thu, 22 Feb 2024 19:52:30 +0000
-Message-ID: <290695.patch.b7f5a7569e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <290695@nixpkgs.nixlore.dev>
-References: <290695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj-data: add proj-data package and integration support
+Date: Thu, 22 Feb 2024 19:53:53 +0000
+Message-ID: <290643.rc1499861961@nixpkgs.nixlore.dev>
+In-Reply-To: <290643.patch.74783d86d138@nixpkgs.nixlore.dev>
+References: <290643@nixpkgs.nixlore.dev> <290643.patch.74783d86d138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290695/commits/b7f5a7569e1f3658070ee4ca10b4ff38ae759c4c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290643#discussion_r1499861961
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rova/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+> @@ -62,10 +62,27 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    proj = callPackage ./tests.nix { proj = finalAttrs.finalPackage; };
+> -  };
+> +  passthru =
+> +    let
+> +      proj = finalAttrs.finalPackage;
+> +    in
+> +    {
+> +      withProjData = gridPackages:
 
-diff --git a/pkgs/development/python-modules/rova/default.nix b/pkgs/development/python-modules/rova/default.nix
-index 9135d5e4e8fc..57b1b2a8e318 100644
---- a/pkgs/development/python-modules/rova/default.nix
-+++ b/pkgs/development/python-modules/rova/default.nix
-@@ -4,22 +4,27 @@
- , pytestCheckHook
- , pythonOlder
- , requests
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "rova";
-   version = "0.4.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "GidoHakvoort";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "rova";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-6tICjph+ffS6OSMxzR4ANB4Q6sG1AKAgUN83DyEGpvo=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     requests
-   ];
-@@ -34,6 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to access for ROVA calendars";
-     homepage = "https://github.com/GidoHakvoort/rova";
-+    changelog = "https://github.com/GidoHakvoort/rova/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Don't most packages implement optional add-ons as parameters to `default.nix`? That is, rather than installing `pkgs.foo.overrides.withBar` I'd install `(pkgs.foo.override { withBar = true; })`. See for example [1](https://discourse.nixos.org/t/pass-arguments-to-nixpkgs-package/29756), [2](https://discourse.nixos.org/t/how-to-use-package-specific-settings/30008).

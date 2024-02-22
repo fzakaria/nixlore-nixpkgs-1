@@ -1,91 +1,47 @@
-From: "Simon Hollingshead" <me@simonhollingshead.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boolector: 3.2.2 -> 3.2.3 + upstream patch for C++14 compatibility.
-Date: Thu, 22 Feb 2024 19:51:16 +0000
-Message-ID: <290693.patch.f0b157a76490@nixpkgs.nixlore.dev>
-In-Reply-To: <290693@nixpkgs.nixlore.dev>
-References: <290693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.lxml-stubs: 0.4.0 -> 0.5.1
+Date: Thu, 22 Feb 2024 19:51:54 +0000
+Message-ID: <290694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290693/commits/f0b157a7649063ddb1f9dca0e72f1f45ec142f1a
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290694
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Boolector/boolector/compare/3.2.2...3.2.3
-https://github.com/Boolector/boolector/commit/cc13f371c0c5093d98638ddd213dc835ef3aadf3
----
- .../science/logic/boolector/cmake-gtest.patch | 16 ----------------
- .../science/logic/boolector/default.nix       | 19 ++++++++-----------
- 2 files changed, 8 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/boolector/cmake-gtest.patch
+## Description of changes
 
-diff --git a/pkgs/applications/science/logic/boolector/cmake-gtest.patch b/pkgs/applications/science/logic/boolector/cmake-gtest.patch
-deleted file mode 100644
-index 61a64d3abbbf..000000000000
---- a/pkgs/applications/science/logic/boolector/cmake-gtest.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/cmake/googletest-download.cmake b/cmake/googletest-download.cmake
--index 0ec4d558..d0910313 100644
----- a/cmake/googletest-download.cmake
--+++ b/cmake/googletest-download.cmake
--@@ -9,10 +9,7 @@ ExternalProject_Add(
--   googletest
--   SOURCE_DIR "@GOOGLETEST_DOWNLOAD_ROOT@/googletest-src"
--   BINARY_DIR "@GOOGLETEST_DOWNLOAD_ROOT@/googletest-build"
---  GIT_REPOSITORY
---    https://github.com/google/googletest.git
---  GIT_TAG
---    release-1.10.0
--+  URL REPLACEME
--   CONFIGURE_COMMAND ""
--   BUILD_COMMAND ""
--   INSTALL_COMMAND ""
-diff --git a/pkgs/applications/science/logic/boolector/default.nix b/pkgs/applications/science/logic/boolector/default.nix
-index 1d7e01c553b6..d23db163aeb6 100644
---- a/pkgs/applications/science/logic/boolector/default.nix
-+++ b/pkgs/applications/science/logic/boolector/default.nix
-@@ -4,34 +4,31 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boolector";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner  = "boolector";
-     repo   = "boolector";
-     rev    = version;
--    sha256 = "1smcy6yp8wvnw2brgnv5bf40v87k4v4fbdbrhi7987vja632k50z";
-+    hash   = "sha256-CdfpXUbU1+yEmrNyl+hvHlJfpzzzx356naim6vRafDg=";
-   };
- 
-   patches = [
--    # present in master - remove after 3.2.2
-+    # present in master - remove after 3.2.3
-     (fetchpatch {
--      name = "fix-parser-getc-char-casts.patch";
--      url = "https://github.com/Boolector/boolector/commit/cc3a70918538c1e71ea5e7273fa1ac098da37c1b.patch";
--      sha256 = "0pjvagcy74vxa2q75zbshcz8j7rvhl98549xfcf5y8yyxf5h8hyq";
-+      name = "update-unit-tests-to-cpp-14.patch";
-+      url = "https://github.com/Boolector/boolector/commit/cc13f371c0c5093d98638ddd213dc835ef3aadf3.patch";
-+      hash = "sha256-h8DBhAvUu+wXBwmvwRhHnJv3XrbEpBpvX9D1FI/+avc=";
-     })
-   ];
- 
--  postPatch = ''
--    sed s@REPLACEME@file://${gtest.src}@ ${./cmake-gtest.patch} | patch -p1
--  '';
--
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake gtest ];
-   buildInputs = [ lingeling btor2tools gmp ];
- 
-   cmakeFlags =
-     [ "-DBUILD_SHARED_LIBS=ON"
-       "-DUSE_LINGELING=YES"
-+      "-DBtor2Tools_INCLUDE_DIR=${btor2tools.dev}/include/btor2parser"
-     ] ++ (lib.optional (gmp != null) "-DUSE_GMP=YES");
- 
-   nativeCheckInputs = [ python3 ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290694
+base-commit: 1224787f132838ab781bbf0d4b3874496d94a3b3

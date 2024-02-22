@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nv-codec-headers: adopt and refactor
-Date: Wed, 21 Feb 2024 21:04:33 +0000
-Message-ID: <287918.c1957927997@nixpkgs.nixlore.dev>
-In-Reply-To: <287918@nixpkgs.nixlore.dev>
-References: <287918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnsproxy: 0.54.0 -> 0.65.2
+Date: Thu, 22 Feb 2024 02:56:22 +0000
+Message-ID: <287998.r1894769505@nixpkgs.nixlore.dev>
+In-Reply-To: <287998@nixpkgs.nixlore.dev>
+References: <287998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287918#issuecomment-1957927997
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287998#pullrequestreview-1894769505
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3486
+It's now working. Thanks.
+
+Reviewed-by: contrun <contrun@users.noreply.github.com>

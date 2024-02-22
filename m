@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] phpExtensions.mailparse: 3.1.4 -> 3.1.6
-Date: Thu, 22 Feb 2024 21:19:58 +0000
-Message-ID: <290709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.mailparse: 3.1.4 -> 3.1.6
+Date: Thu, 22 Feb 2024 21:19:59 +0000
+Message-ID: <290709.patch.ed9d3c2cab80@nixpkgs.nixlore.dev>
+In-Reply-To: <290709@nixpkgs.nixlore.dev>
+References: <290709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290709/commits/ed9d3c2cab8053a0e046384d1f028c59c94f5117
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #290625.
+Changes:
+https://github.com/php/pecl-mail-mailparse/compare/v3.1.4...v3.1.6
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+It notably includes changes needed for PHP 8.3 compatibility.
 
+(cherry picked from commit 24ff7d3eccad302f47290d13f16feb71512efbf7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290709
-base-commit: c99fe65f1d6437c1a23f5488dadddca83bff14c6
+ pkgs/development/php-packages/mailparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/mailparse/default.nix b/pkgs/development/php-packages/mailparse/default.nix
+index b1eda79d915c..c6d0975d7bcf 100644
+--- a/pkgs/development/php-packages/mailparse/default.nix
++++ b/pkgs/development/php-packages/mailparse/default.nix
+@@ -3,8 +3,8 @@
+ buildPecl {
+   pname = "mailparse";
+ 
+-  version = "3.1.4";
+-  sha256 = "sha256-FHSSGzLH7vglFE4r4ZsenUdQWtQJcpgz/VDCXqzflXc=";
++  version = "3.1.6";
++  hash = "sha256-pp8WBVg+q9tZws1MFzNLMmc5ih1H4f1+25LYvvne4Ag=";
+ 
+   internalDeps = [ php.extensions.mbstring ];
+   postConfigure = ''

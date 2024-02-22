@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furmark: init at 2.3.0.0
-Date: Thu, 22 Feb 2024 23:32:33 +0000
-Message-ID: <290458.rc1500066823@nixpkgs.nixlore.dev>
-In-Reply-To: <290458.rc1498292885@nixpkgs.nixlore.dev>
-References: <290458@nixpkgs.nixlore.dev> <290458.rc1498292885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nosql-workbench: init at 3.11.0
+Date: Thu, 22 Feb 2024 23:36:04 +0000
+Message-ID: <290491.rc1500068818@nixpkgs.nixlore.dev>
+In-Reply-To: <290491.rc1499811323@nixpkgs.nixlore.dev>
+References: <290491@nixpkgs.nixlore.dev> <290491.rc1499811323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290458#discussion_r1500066823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491#discussion_r1500068818
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/by-name/no/nosql-workbench/package.nix b/pkgs/by-name/no/nosql-workbench/package.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +    libGLU
-> +    makeWrapper
-> +  ];
 > +
-> +  installPhase = ''
-> +    runHook preInstall
+> +  buildInputs = with pkgs; [ jdk21 ];
 > +
-> +    mkdir -p $out/opt/furmark
+> +  # DMG file is using APFS which is unsupported by "undmg".
+> +  # Fix found: https://discourse.nixos.org/t/help-with-error-only-hfs-file-systems-are-supported-on-ventura/25873/8
+> +  # "undmg" issue: https://github.com/matthewbauer/undmg/issues/4
+> +  unpackCmd = ''
+> +    if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
 
-The binaries should definitely be in $out/bin, the libs in $out/lib and the rest probably in $out/share/furmark
+Ok, that seems a good point. I just removed it 👍 .

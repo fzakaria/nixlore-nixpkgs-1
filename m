@@ -1,27 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furmark: init at 2.3.0.0
-Date: Thu, 22 Feb 2024 20:01:04 +0000
-Message-ID: <290458.rc1499871508@nixpkgs.nixlore.dev>
-In-Reply-To: <290458.rc1498292885@nixpkgs.nixlore.dev>
-References: <290458@nixpkgs.nixlore.dev> <290458.rc1498292885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.8.3 -> 0.8.4
+Date: Thu, 22 Feb 2024 20:03:04 +0000
+Message-ID: <290532.merged.1708632184@nixpkgs.nixlore.dev>
+In-Reply-To: <290532@nixpkgs.nixlore.dev>
+References: <290532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290458#discussion_r1499871508
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290532
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    libGLU
-> +    makeWrapper
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/opt/furmark
-
-idk, so - would you prefer if everything got unpacked into $out and furmark + FurMark_GUI would be in $out/bin?
+Merged into master as ef602e9355cb62ee6f1918b96f86c485186ae9e8.

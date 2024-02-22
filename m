@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 2167 -> 2212
-Date: Thu, 22 Feb 2024 07:55:36 +0000
-Message-ID: <290117.merged.1708588536@nixpkgs.nixlore.dev>
-In-Reply-To: <290117@nixpkgs.nixlore.dev>
-References: <290117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge: 1.6.1 -> 1.6.2
+Date: Thu, 22 Feb 2024 08:14:31 +0000
+Message-ID: <290155.c1958918315@nixpkgs.nixlore.dev>
+In-Reply-To: <290155@nixpkgs.nixlore.dev>
+References: <290155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290117
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290155#issuecomment-1958918315
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44dbbcea48ff4fd6337a8376519ebc4219927229.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3493

@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incus: does not include openvswitch in path
-Date: Thu, 22 Feb 2024 14:04:35 +0000
-Message-ID: <290427.c1959516779@nixpkgs.nixlore.dev>
-In-Reply-To: <290427@nixpkgs.nixlore.dev>
-References: <290427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 5.2.0 -> 5.2.1
+Date: Thu, 22 Feb 2024 14:04:41 +0000
+Message-ID: <290457.merged.1708610681@nixpkgs.nixlore.dev>
+In-Reply-To: <290457@nixpkgs.nixlore.dev>
+References: <290457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290427#issuecomment-1959516779
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290457
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not able to reproduce your issue where the stopping of the container removes a bridge from the host. Are you on 23.11 or unstable?
+Merged into master as 1a7a74117614a3653a0e111b254767337ac98db3.

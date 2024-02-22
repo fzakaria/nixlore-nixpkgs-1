@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.9.0 -> 3.10.0
-Date: Thu, 22 Feb 2024 17:09:07 +0000
-Message-ID: <290461.merged.1708621747@nixpkgs.nixlore.dev>
-In-Reply-To: <290461@nixpkgs.nixlore.dev>
-References: <290461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rpl: 1.10 -> 1.15.5
+Date: Thu, 22 Feb 2024 17:20:11 +0000
+Message-ID: <290482.rc1499602914@nixpkgs.nixlore.dev>
+In-Reply-To: <290482.rc1499207069@nixpkgs.nixlore.dev>
+References: <290482@nixpkgs.nixlore.dev> <290482.rc1499207069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290461
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290482#discussion_r1499602914
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96172c623948723a66b5bd0d10a437bb13ecdd22.
+> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
+> @@ -1,38 +1,48 @@
+> [...]
+> -
+>    meta = with lib; {
+>      description = "Replace strings in files";
+> -    homepage    = "https://github.com/rrthomas/rpl";
+> -    license     = licenses.gpl2;
+> +    homepage = "https://github.com/rrthomas/rpl";
+> +    license = licenses.gpl2;
+>      maintainers = with maintainers; [ teto ];
+
+Yes, sounds good to me :+1:

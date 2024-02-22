@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.frozenlist: 1.4.0 -> 1.4.1
-Date: Wed, 21 Feb 2024 07:28:45 +0000
-Message-ID: <274934.c1956042513@nixpkgs.nixlore.dev>
-In-Reply-To: <274934@nixpkgs.nixlore.dev>
-References: <274934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipa: fix proper hostname handling
+Date: Thu, 22 Feb 2024 00:16:48 +0000
+Message-ID: <274560.c1958434291@nixpkgs.nixlore.dev>
+In-Reply-To: <274560@nixpkgs.nixlore.dev>
+References: <274560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274934#issuecomment-1956042513
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274560#issuecomment-1958434291
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved by 156362008d63c8966f9d7498a0e0a0bcf55b480e
+@s1341 why there is requirement for `ntp` in this module? This module override my default `networking.timeServers`
+```
+    services.ntp.servers = singleton cfg.server;
+    services.ntp.enable = true;
+```

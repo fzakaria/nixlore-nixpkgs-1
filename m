@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] gephgui-wry: use pnpm.fetchDeps
-Date: Thu, 22 Feb 2024 22:25:10 +0000
-Message-ID: <290715.patch.6fe1507ab21f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] youtube-music: use pnpm.fetchDeps
+Date: Thu, 22 Feb 2024 22:25:11 +0000
+Message-ID: <290715.patch.b69250022976@nixpkgs.nixlore.dev>
 In-Reply-To: <290715@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/6fe1507ab21f6cb4d00f899440329c7a234bc01f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715/commits/b69250022976c1e91b27e2762cea0b417e087206
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,142 +14,98 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/applications/networking/geph/default.nix | 64 ++++++-------------
+ .../audio/youtube-music/default.nix           | 52 +++----------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 20 insertions(+), 46 deletions(-)
+ 2 files changed, 7 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/applications/networking/geph/default.nix b/pkgs/applications/networking/geph/default.nix
-index 68cf0d61dacc..07775d238d77 100644
---- a/pkgs/applications/networking/geph/default.nix
-+++ b/pkgs/applications/networking/geph/default.nix
-@@ -4,7 +4,8 @@
- , fetchFromGitHub
- , buildGoModule
- , makeWrapper
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+index 642ba8e3fc0f..32a94f4eb7ce 100644
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ b/pkgs/applications/audio/youtube-music/default.nix
+@@ -4,12 +4,9 @@
+ , electron
+ , python3
+ , stdenv
+-, stdenvNoCC
+ , copyDesktopItems
+-, moreutils
+-, cacert
+-, jq
 -, nodePackages
 +, nodejs
 +, pnpm
- , cacert
- , esbuild
- , jq
-@@ -48,7 +49,7 @@ in
-     };
+ , makeDesktopItem
+ }:
+ 
+@@ -24,54 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-nxpctEG4XoxW6jOAxGdgTEYr6YnhFRR8+5HUQLxRJB0=";
    };
  
--  gui = stdenvNoCC.mkDerivation rec {
-+  gui = stdenvNoCC.mkDerivation (finalAttrs: {
-     pname = "geph-gui";
-     inherit version;
- 
-@@ -60,42 +61,11 @@ in
-       fetchSubmodules = true;
-     };
- 
--    pnpm-deps = stdenvNoCC.mkDerivation {
--      pname = "${pname}-pnpm-deps";
--      inherit src version;
+-  pnpmDeps = stdenvNoCC.mkDerivation {
+-    pname = "${finalAttrs.pname}-pnpm-deps";
+-    inherit (finalAttrs) src version ELECTRON_SKIP_BINARY_DOWNLOAD;
 -
--      sourceRoot = "${src.name}/gephgui-wry/gephgui";
+-    nativeBuildInputs = [ jq moreutils nodePackages.pnpm cacert ];
 -
--      nativeBuildInputs = [
--        jq
--        moreutils
--        nodePackages.pnpm
--        cacert
--      ];
+-    installPhase = ''
+-      export HOME=$(mktemp -d)
 -
--      installPhase = ''
--        export HOME=$(mktemp -d)
--        pnpm config set store-dir $out
--        pnpm install --ignore-scripts
+-      pnpm config set store-dir $out
+-      pnpm install --frozen-lockfile --ignore-script
 -
--        # Remove timestamp and sort the json files
--        rm -rf $out/v3/tmp
--        for f in $(find $out -name "*.json"); do
--          sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
--          jq --sort-keys . $f | sponge $f
--        done
--      '';
+-      rm -rf $out/v3/tmp
+-      for f in $(find $out -name "*.json"); do
+-        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
+-        jq --sort-keys . $f | sponge $f
+-      done
+-    '';
 -
--      dontFixup = true;
--      outputHashMode = "recursive";
--      outputHash = "sha256-OKPx5xRI7DWd6m31nYx1biP0k6pcZ7fq7dfVlHda4O0=";
--    };
+-    dontBuild = true;
+-    dontFixup = true;
+-    outputHashMode = "recursive";
+-    outputHash = {
+-      x86_64-linux = "sha256-bujlQxP6Lr3qPUDxYXKyb702ZJY/xbuCsu3wVDhcb+8=";
+-      aarch64-linux = "sha256-0kyjjttpXpFVhdza5NAjGrRn++qc/N5/u2dQl7VufLE=";
+-      x86_64-darwin = "sha256-Q37QJt/mhfpSguOlkJGKFTCrIOrpbG3OBwaD/Bg09Us=";
+-      aarch64-darwin = "sha256-wbfjzoGa/6vIlOOVX3bKNQ2uxzph3WSofo3MGXqA6yQ=";
+-    }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-8oeloQYiwUy+GDG4R+XtiynT+8Fad4WYFWTO1KANZKQ=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper python3 nodePackages.pnpm nodePackages.nodejs ]
++  nativeBuildInputs = [ makeWrapper python3 nodejs pnpm.configHook ]
+     ++ lib.optionals (!stdenv.isDarwin) [ copyDesktopItems ];
+ 
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 
+-  preBuild = ''
+-    export HOME=$(mktemp -d)
+-    export STORE_PATH=$(mktemp -d)
 -
-     gephgui-wry = rustPlatform.buildRustPackage {
-       pname = "gephgui-wry";
--      inherit version src;
-+      inherit (finalAttrs) version src;
- 
--      sourceRoot = "${src.name}/gephgui-wry";
-+      sourceRoot = "${finalAttrs.src.name}/gephgui-wry";
- 
-       cargoLock = {
-         lockFile = ./Cargo.lock;
-@@ -105,10 +75,17 @@ in
-         };
-       };
- 
-+      pnpmDeps = pnpm.fetchDeps {
-+        inherit (finalAttrs) pname version src;
-+        sourceRoot = "${finalAttrs.src.name}/gephgui-wry/gephgui";
-+        hash = "sha256-0MGlsLEgugQ1wEz07ROIwkanTa8PSKwIaxNahyS1014=";
-+      };
-+
-       nativeBuildInputs = [
-         pkg-config
--        nodePackages.pnpm
-+        pnpm.configHook
-         makeWrapper
-+        nodejs
-       ];
- 
-       buildInputs = [
-@@ -132,22 +109,19 @@ in
-         });
-       })}";
- 
-+      pnpmRoot = "gephgui";
-+
-       preBuild = ''
--        cd gephgui
--        export HOME=$(mktemp -d)
--        pnpm config set store-dir ${pnpm-deps}
--        pnpm install --ignore-scripts --offline
--        chmod -R +w node_modules
--        pnpm rebuild
-+        pushd gephgui
-         pnpm build
--        cd ..
-+        popd
-       '';
-     };
- 
-     dontBuild = true;
- 
-     installPhase = ''
--      install -Dt $out/bin ${gephgui-wry}/bin/gephgui-wry
-+      install -Dt $out/bin ${finalAttrs.gephgui-wry}/bin/gephgui-wry
-       install -d $out/share/icons/hicolor
-       for i in '16' '32' '64' '128' '256'
-       do
-@@ -163,5 +137,5 @@ in
-     meta = geph-meta // {
-       license = with lib.licenses; [ unfree ];
-     };
--  };
-+  });
- }
+-    cp -Tr "$pnpmDeps" "$STORE_PATH"
+-    chmod -R +w "$STORE_PATH"
+-
+-    pnpm config set store-dir "$STORE_PATH"
+-    pnpm install --offline --frozen-lockfile --ignore-script
+-    patchShebangs node_modules/{*,.*}
+-  '';
+-
+   postBuild = lib.optionalString stdenv.isDarwin ''
+     cp -R ${electron}/Applications/Electron.app Electron.app
+     chmod -R u+w Electron.app
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f50e956b7794..99e79372b4e4 100644
+index 99e79372b4e4..a90c5d034bcd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20827,7 +20827,7 @@ with pkgs;
-   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
-   gecode = gecode_6;
+@@ -35833,7 +35833,7 @@ with pkgs;
  
--  geph = recurseIntoAttrs (callPackages ../applications/networking/geph { });
-+  geph = recurseIntoAttrs (callPackages ../applications/networking/geph { pnpm = pnpm_8; });
+   youtube-dl-light = with python3Packages; toPythonApplication youtube-dl-light;
  
-   gephi = callPackage ../applications/science/misc/gephi { };
+-  youtube-music = callPackage ../applications/audio/youtube-music { };
++  youtube-music = callPackage ../applications/audio/youtube-music { pnpm = pnpm_8; };
  
+   youtube-tui = callPackage ../applications/video/youtube-tui {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security AppKit;

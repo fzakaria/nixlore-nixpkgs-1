@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ddns-updater: init at 2.6.0
-Date: Thu, 22 Feb 2024 20:23:17 +0000
-Message-ID: <284822.rc1499894317@nixpkgs.nixlore.dev>
-In-Reply-To: <284822.patch.c12078dfa0d9@nixpkgs.nixlore.dev>
-References: <284822@nixpkgs.nixlore.dev> <284822.patch.c12078dfa0d9@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 20:50:49 +0000
+Message-ID: <284822.c1960292191@nixpkgs.nixlore.dev>
+In-Reply-To: <284822@nixpkgs.nixlore.dev>
+References: <284822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284822#discussion_r1499894317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284822#issuecomment-1960292191
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dd/ddns-updater/package.nix b/pkgs/by-name/dd/ddns-updater/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/updater $out/bin/ddns-updater
-
-We should probably set ``subPackages = [ "cmd/updater" ];`` to not compile something else by accident
+Thank you for the review @SuperSandro2000. I believe the issues raised have been resolved?

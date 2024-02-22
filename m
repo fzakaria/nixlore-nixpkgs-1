@@ -1,15 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: add shell completions and fix version output
-Date: Thu, 22 Feb 2024 20:43:49 +0000
-Message-ID: <288146.r1896905846@nixpkgs.nixlore.dev>
-In-Reply-To: <288146@nixpkgs.nixlore.dev>
-References: <288146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python/hooks/setuptools-build-hook.sh:_use_`--p?= =?utf-8?q?arallel`_flag_only_for=E2=80=A6?=
+Date: Thu, 22 Feb 2024 21:04:34 +0000
+Message-ID: <288407.c1960311223@nixpkgs.nixlore.dev>
+In-Reply-To: <288407@nixpkgs.nixlore.dev>
+References: <288407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288146#pullrequestreview-1896905846
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288407#issuecomment-1960311223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @SuperSandro2000 for the review!
+@ofborg eval

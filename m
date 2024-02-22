@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin: don't install packages using freeimage by default
-Date: Tue, 20 Feb 2024 19:27:47 +0000
-Message-ID: <281058.merged.1708457267@nixpkgs.nixlore.dev>
-In-Reply-To: <281058@nixpkgs.nixlore.dev>
-References: <281058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-testutils: 1.3.3 -> 1.4.0
+Date: Thu, 22 Feb 2024 08:41:38 +0000
+Message-ID: <281116.merged.1708591298@nixpkgs.nixlore.dev>
+In-Reply-To: <281116@nixpkgs.nixlore.dev>
+References: <281116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281058
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5e1de76b7a21aec400f5b6e3376820388f8cacc.
+Merged into master as bc79dc30fdf28f42fadea0a62529ee589b8e0824.

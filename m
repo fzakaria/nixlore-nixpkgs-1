@@ -1,15 +1,25 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rwpspread: 0.1.9 -> 0.2.1
-Date: Thu, 22 Feb 2024 21:00:10 +0000
-Message-ID: <290005.c1960304294@nixpkgs.nixlore.dev>
-In-Reply-To: <290005@nixpkgs.nixlore.dev>
-References: <290005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
+Date: Thu, 22 Feb 2024 21:02:19 +0000
+Message-ID: <289934.rc1499930206@nixpkgs.nixlore.dev>
+In-Reply-To: <289934.rc1499915565@nixpkgs.nixlore.dev>
+References: <289934@nixpkgs.nixlore.dev> <289934.rc1499915565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290005#issuecomment-1960304294
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#discussion_r1499930206
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged?
+> diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
+> @@ -0,0 +1,54 @@
+> +{ buildGoModule
+> +, fetchFromGitHub
+> +, makeWrapper
+> +, smartmontools
+> +, nixosTests
+> +, lib
+> +, ...
+
+fixed!

@@ -1,17 +1,27 @@
-From: "Septias" <Septias@users.noreply.github.com>
+From: "Dawoox" <Dawoox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onagre: wrap with x11 libraries
-Date: Thu, 22 Feb 2024 11:26:14 +0000
-Message-ID: <290409.c1959252842@nixpkgs.nixlore.dev>
-In-Reply-To: <290409@nixpkgs.nixlore.dev>
-References: <290409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neocities-cli: init at 0.0.18
+Date: Thu, 22 Feb 2024 11:27:03 +0000
+Message-ID: <290514.rc1499098777@nixpkgs.nixlore.dev>
+In-Reply-To: <290514.rc1498956415@nixpkgs.nixlore.dev>
+References: <290514@nixpkgs.nixlore.dev> <290514.rc1498956415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290409#issuecomment-1959252842
-X-GitHub-Login: Septias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1499098777
+X-GitHub-Login: Dawoox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with `nixpkgs-review pr 290409` times out somehow...?
+> diff --git a/pkgs/by-name/ne/neocities-cli/package.nix b/pkgs/by-name/ne/neocities-cli/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ${ttBundlerApp}/bin/${name} $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
 
-Edit: seems like I had to wait for CI to finish
+done

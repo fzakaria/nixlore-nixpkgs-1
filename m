@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.mailparse: 3.1.4 -> 3.1.6
-Date: Thu, 22 Feb 2024 19:28:39 +0000
-Message-ID: <290625.c1960111624@nixpkgs.nixlore.dev>
-In-Reply-To: <290625@nixpkgs.nixlore.dev>
-References: <290625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for my maintainer status
+Date: Thu, 22 Feb 2024 19:29:29 +0000
+Message-ID: <290655.c1960112782@nixpkgs.nixlore.dev>
+In-Reply-To: <290655@nixpkgs.nixlore.dev>
+References: <290655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290625#issuecomment-1960111624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290655#issuecomment-1960112782
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build phpExtensions.mailparse
+Alea jacta est...

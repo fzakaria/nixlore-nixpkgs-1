@@ -1,15 +1,15 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nosql-workbench: init at 3.11.0
-Date: Thu, 22 Feb 2024 12:17:04 +0000
-Message-ID: <290491.c1959338462@nixpkgs.nixlore.dev>
-In-Reply-To: <290491@nixpkgs.nixlore.dev>
-References: <290491@nixpkgs.nixlore.dev>
+Subject: Re: Incus: does not include openvswitch in path
+Date: Thu, 22 Feb 2024 12:47:24 +0000
+Message-ID: <290427.c1959387947@nixpkgs.nixlore.dev>
+In-Reply-To: <290427@nixpkgs.nixlore.dev>
+References: <290427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491#issuecomment-1959338462
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290427#issuecomment-1959387947
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems related https://github.com/NixOS/nixpkgs/pull/154802
+Actually the error I encountered is a bug. https://github.com/lxc/incus/pull/518

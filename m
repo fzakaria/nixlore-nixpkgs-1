@@ -1,40 +1,25 @@
-From: "patrl" <patrl@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Megasync: program not installed
-Date: Thu, 22 Feb 2024 13:05:05 +0000
-Message-ID: <290629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.9.0 -> 0.10.0
+Date: Thu, 22 Feb 2024 13:05:23 +0000
+Message-ID: <290627.r1895807401@nixpkgs.nixlore.dev>
+In-Reply-To: <290627@nixpkgs.nixlore.dev>
+References: <290627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290629
-X-GitHub-Login: patrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290627#pullrequestreview-1895807401
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the [megasync package](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/megasync/default.nix) doesn't make the `megasync` command available. The `megasync` binary is in the nix store, but not symlinked into `/run/current-system/sw/bin/`. Probably relatedly, the NixOS package search webapp says "This package provides no programs".
+Approved.
 
-### Steps To Reproduce
-Install `megasync`. Attempt to run `megasync`.
+Tested launching `swaync` and sending a notification to it, worked flawlessly.
 
-### Expected behavior
-`megasync` should be available on the path.
-
-### Notify maintainers
-
-Paging @michojel @bbigras 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
+As usual:
 ```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.12, NixOS, 24.05 (Uakari), 24.05.20240119.bbe7d8f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - channels(patrl): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+╰─λ ./results/swaynotificationcenter/bin/swaync-client --version
+swaync 0.10.0
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/290629
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

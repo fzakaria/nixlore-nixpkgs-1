@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rpl: 1.10 -> 1.15.5
-Date: Thu, 22 Feb 2024 13:00:40 +0000
-Message-ID: <290482.rc1499207069@nixpkgs.nixlore.dev>
-In-Reply-To: <290482.patch.afc0e00116da@nixpkgs.nixlore.dev>
-References: <290482@nixpkgs.nixlore.dev> <290482.patch.afc0e00116da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nosql-workbench: init at 3.11.0
+Date: Thu, 22 Feb 2024 13:03:57 +0000
+Message-ID: <290491.c1959416112@nixpkgs.nixlore.dev>
+In-Reply-To: <290491@nixpkgs.nixlore.dev>
+References: <290491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290482#discussion_r1499207069
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491#issuecomment-1959416112
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-> @@ -1,38 +1,48 @@
-> [...]
-> -
->    meta = with lib; {
->      description = "Replace strings in files";
-> -    homepage    = "https://github.com/rrthomas/rpl";
-> -    license     = licenses.gpl2;
-> +    homepage = "https://github.com/rrthomas/rpl";
-> +    license = licenses.gpl2;
->      maintainers = with maintainers; [ teto ];
-
-do you want to set yourself as maintainer ? I dont use it anymore
+@raspher It is the same software. I didn't found this PR, mb.
+But the previous PR is lacking support for `darwin` and lacks the `jdk` package to open a dynamodb locally. 
+Also it is outdated ^^.

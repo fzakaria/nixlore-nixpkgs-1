@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logiops: 0.2.3 -> 0.3.3
-Date: Thu, 22 Feb 2024 20:02:44 +0000
-Message-ID: <289701.rc1499873783@nixpkgs.nixlore.dev>
-In-Reply-To: <289701.patch.5533f8b7189e@nixpkgs.nixlore.dev>
-References: <289701@nixpkgs.nixlore.dev> <289701.patch.5533f8b7189e@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 20:03:36 +0000
+Message-ID: <289701.rc1499874912@nixpkgs.nixlore.dev>
+In-Reply-To: <289701.rc1499873783@nixpkgs.nixlore.dev>
+References: <289701@nixpkgs.nixlore.dev> <289701.rc1499873783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289701#discussion_r1499873783
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289701#discussion_r1499874912
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # In v0.3.0, the `ipcgull` submodule was added as a dependency
 > +    # https://github.com/PixlOne/logiops/releases/tag/v0.3.0
 
-Could we package that instead of vendoring it?
+It's small, only used in this project and not worth it.

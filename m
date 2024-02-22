@@ -1,21 +1,17 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Thu, 22 Feb 2024 15:09:54 +0000
-Message-ID: <286522.c1959652148@nixpkgs.nixlore.dev>
-In-Reply-To: <286522@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules.doRename: Add doc comments
+Date: Thu, 22 Feb 2024 16:01:54 +0000
+Message-ID: <286544.c1959760246@nixpkgs.nixlore.dev>
+In-Reply-To: <286544@nixpkgs.nixlore.dev>
+References: <286544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1959652148
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544#issuecomment-1959760246
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> xdg-desktop-portal-kde automatically pulls in kpipewire, which then pulls in libpipewire. It's very unlikely that what you did actually changed anything.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That was the only thing i changed to get it to work.
-
-On the other hand, it stopped working after a restart, and is now half working after removing the overlays so I have no clue what's happening now :laughing: 
-
-EDIT: Updated to the latest beta nvidia driver and set fbdev=1 in the kernel parameters and everything seems to be working ok now.
+https://discourse.nixos.org/t/2024-02-22-documentation-team-meeting-notes-110/40145/1

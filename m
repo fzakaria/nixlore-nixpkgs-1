@@ -1,12 +1,12 @@
 From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rawtherapee: update to 5.10 from 5.9
-Date: Thu, 22 Feb 2024 22:00:58 +0000
-Message-ID: <290710.rc1499986443@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 22:01:10 +0000
+Message-ID: <290710.rc1499986614@nixpkgs.nixlore.dev>
 In-Reply-To: <290710.rc1499979855@nixpkgs.nixlore.dev>
 References: <290710@nixpkgs.nixlore.dev> <290710.rc1499979855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290710#discussion_r1499986443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290710#discussion_r1499986614
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    repo = "RawTherapee";
 > +  src = fetchgit {
 
-I see
+Should be fine

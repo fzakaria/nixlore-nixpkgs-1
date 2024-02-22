@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scrutiny: init at 0.7.2 (+nix module, tests)
-Date: Thu, 22 Feb 2024 20:48:25 +0000
-Message-ID: <289934.r1896912887@nixpkgs.nixlore.dev>
-In-Reply-To: <289934@nixpkgs.nixlore.dev>
-References: <289934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rwpspread: 0.1.9 -> 0.2.1
+Date: Thu, 22 Feb 2024 21:00:10 +0000
+Message-ID: <290005.c1960304294@nixpkgs.nixlore.dev>
+In-Reply-To: <290005@nixpkgs.nixlore.dev>
+References: <290005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289934#pullrequestreview-1896912887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290005#issuecomment-1960304294
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Can this be merged?

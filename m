@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: don't replace existing passthru
-Date: Thu, 22 Feb 2024 21:09:18 +0000
-Message-ID: <290707.c1960318111@nixpkgs.nixlore.dev>
-In-Reply-To: <290707@nixpkgs.nixlore.dev>
-References: <290707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] Fixes for myself
+Date: Thu, 22 Feb 2024 21:10:44 +0000
+Message-ID: <290690.merged.1708636244@nixpkgs.nixlore.dev>
+In-Reply-To: <290690@nixpkgs.nixlore.dev>
+References: <290690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290707#issuecomment-1960318111
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290690
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into release-23.11 as c99fe65f1d6437c1a23f5488dadddca83bff14c6.

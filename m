@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.xmlschema: 3.0.1 -> 3.0.2
-Date: Thu, 22 Feb 2024 07:04:00 +0000
-Message-ID: <290578.patch.30120631aa26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.xmlschema: refactor
+Date: Thu, 22 Feb 2024 07:04:01 +0000
+Message-ID: <290578.patch.debe29016091@nixpkgs.nixlore.dev>
 In-Reply-To: <290578@nixpkgs.nixlore.dev>
 References: <290578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290578/commits/30120631aa269718e1cb45f3a026b0106fe3e7d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290578/commits/debe29016091766a77dc1d80eadfbd19f19d2518
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xmlschema/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index f8752d5d2321..6b2d5cfda09a 100644
+index 6b2d5cfda09a..5869ad70fcea 100644
 --- a/pkgs/development/python-modules/xmlschema/default.nix
 +++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -10,7 +10,7 @@
+@@ -6,12 +6,13 @@
+ , lxml
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "xmlschema";
--  version = "3.0.1";
-+  version = "3.0.2";
-   format = "setuptools";
+   version = "3.0.2";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7gko4BFbTnQ+MpSQiGVaAldZcb1X16hinXaHg+nvPgs=";
-+    hash = "sha256-jYFhoNx4Oxm7c0LsSQ0xw9fY/yxfQU5JoP5RteHzeYM=";
+ 
+@@ -22,6 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-jYFhoNx4Oxm7c0LsSQ0xw9fY/yxfQU5JoP5RteHzeYM=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     elementpath
+   ];

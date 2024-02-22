@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jishaku: init at 2.5.2
-Date: Thu, 22 Feb 2024 20:08:31 +0000
-Message-ID: <287864.rc1499879488@nixpkgs.nixlore.dev>
-In-Reply-To: <287864.patch.8c85a5534086@nixpkgs.nixlore.dev>
-References: <287864@nixpkgs.nixlore.dev> <287864.patch.8c85a5534086@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 20:32:41 +0000
+Message-ID: <287864.rc1499902699@nixpkgs.nixlore.dev>
+In-Reply-To: <287864.rc1499879488@nixpkgs.nixlore.dev>
+References: <287864@nixpkgs.nixlore.dev> <287864.rc1499879488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287864#discussion_r1499879488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287864#discussion_r1499902699
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,41 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeCheckInputs = [ pytestCheckHook ];
 > +  pytestFlagsArray = [ "tests.py" ];
 
-```suggestion
-  pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "ioistired";
-    repo = "import-expression-parser";
-    rev = "refs/tags/v${version}";
-    hash = "sha256-mll2NePB7fthzltLOk6D9BgaDpH6GaW4psqcGun/0qM=";
-  };
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/ioistired/import-expression-parser/commit/3daf968c3163b64685aa529740e132f0df5ab262.patch";
-      hash = "sha256-2Ubv3onor2D26udZbDDMb3iNLopEIRnIcO/X6WUVmJU=";
-    })
-  ];
-
-  nativeBuildInputs = [
-    setuptools
-  ];
-
-  propagatedBuildInputs = [
-    astunparse
-  ];
-
-  nativeCheckInputs = [
-    pytestCheckHook
-  ];
-
-  pytestFlagsArray = [ "tests.py" ];
-
-  pythonImportsCheck = [
-    "import_expression"
-    "import_expression._codec"
-  ];
-
-```
-it would be great, if we could keep the more standard formatting used in python packages
+I'll move the variables in the order presented here but it looks rather ugly having 3 lines for one package versus one line.

@@ -1,32 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nosql-workbench: init at 3.11.0
-Date: Thu, 22 Feb 2024 19:29:38 +0000
-Message-ID: <290491.rc1499812536@nixpkgs.nixlore.dev>
-In-Reply-To: <290491.patch.ea6c85e31970@nixpkgs.nixlore.dev>
-References: <290491@nixpkgs.nixlore.dev> <290491.patch.ea6c85e31970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] byobu: 5.133 -> 6.12
+Date: Thu, 22 Feb 2024 19:31:33 +0000
+Message-ID: <290328.rc1499816159@nixpkgs.nixlore.dev>
+In-Reply-To: <290328.patch.38a30e160df3@nixpkgs.nixlore.dev>
+References: <290328@nixpkgs.nixlore.dev> <290328.patch.38a30e160df3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491#discussion_r1499812536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290328#discussion_r1499816159
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nosql-workbench/package.nix b/pkgs/by-name/no/nosql-workbench/package.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/by-name/by/byobu/package.nix b/pkgs/by-name/by/byobu/package.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> +  '';
 > +
-> +} else appimageTools.wrapType2 {
-> +  inherit pname version src meta;
-> +
-> +  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [
-> +    # Required to run DynamoDB locally
-> +    pkgs.jdk21
+> +    for file in $out/bin/byobu*; do
+> +      # We don't use the usual "-wrapped" suffix because arg0 within the shebang
+> +      # scripts points to the filename and byobu matches against this to know
+> +      # which backend to start with
+> +      bname="$(basename $file)"
+> +      mv "$file" "$out/bin/.$bname"
+> +      makeWrapper "$out/bin/.$bname" "$out/bin/$bname" --argv0 $bname \
 
 ```suggestion
-  extraPkgs = ps: (appimageTools.defaultFhsEnvArgs.multiPkgs ps) ++ [
-    # Required to run DynamoDB locally
-    ps.jdk21
+      makeWrapper "$out/bin/.$bname" "$out/bin/$bname" \
+        --argv0 $bname \
 ```
-to avoid confusion with pkgs, we usually use something different

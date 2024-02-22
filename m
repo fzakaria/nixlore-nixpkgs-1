@@ -1,58 +1,123 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Rudimentary support of VPP
-Date: Thu, 22 Feb 2024 01:38:54 +0000
-Message-ID: <290529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vpp: init at 23.10
+Date: Thu, 22 Feb 2024 01:38:55 +0000
+Message-ID: <290529.patch.e896fe9c5635@nixpkgs.nixlore.dev>
+In-Reply-To: <290529@nixpkgs.nixlore.dev>
+References: <290529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290529/commits/e896fe9c5635f7c5cc4cc713da1fec462f0d0699
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-VPP is a packet processing framework building on the top of existing packet processors facilities like DPDK, XDP or similar.
-
 https://s3-docs.fd.io/vpp/23.10/
-
-TODO:
-
-- Network testing
-- Hugepages emulation in the VM (?)
-- Better support of DPDK
-- Documentation: manual *and* release notes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/by-name/vp/vpp/package.nix | 96 +++++++++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+ create mode 100644 pkgs/by-name/vp/vpp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290529
-base-commit: abfa1a3219a44fe18a4c9932217258038035f99e
+diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
+new file mode 100644
+index 000000000000..283fd51f8d4e
+--- /dev/null
++++ b/pkgs/by-name/vp/vpp/package.nix
+@@ -0,0 +1,96 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, openssl
++, python3
++, subunit
++, dpdk
++, mbedtls_2
++, rdma-core
++, libnl
++, libmnl
++, libpcap
++, check
++, fetchpatch
++}:
++
++stdenv.mkDerivation rec {
++  pname = "vpp";
++  version = "23.10";
++
++  src = fetchFromGitHub {
++    owner = "FDio";
++    repo = "vpp";
++    rev = "v${version}";
++    hash = "sha256-YcDMDHvKIL2tOD98hTcuyQrL5pk80olYKNWiN+BA49U=";
++  };
++
++  patches = [
++    # Important fix part of 24.02 for the Linux Control Plane.
++    (fetchpatch {
++      name = "fix-looping-netlink-messages.patch";
++      url = "https://gerrit.fd.io/r/changes/vpp~39622/revisions/9/patch?download";
++      decode = "base64 -d";
++      stripLen = 1;
++      hash = "sha256-0ZDKJgXrmTzlVSSapdEoP27znKuWUrnjTXZZ4JrximA=";
++    })
++# Does not apply cleanly.
++#    (fetchpatch {
++#      name = "fix-optional-labels-for-prometheus.patch";
++#      url = "https://gerrit.fd.io/r/changes/vpp~40199/revisions/4/patch?download";
++#      decode = "base64 -d";
++#      stripLen = 1;
++#      hash = "sha256-exuR4DucNtER2t1ecsjuNxzmhfZkhx6ABeeXmf/qQ4U=";
++#    })
++  ];
++
++  postPatch = ''
++    patchShebangs scripts/
++    substituteInPlace CMakeLists.txt \
++      --replace "plugins tools/vppapigen tools/g2 tools/perftool cmake pkg" "plugins tools/vppapigen tools/g2 tools/perftool cmake"
++  '';
++
++  preConfigure = ''
++    echo "${version}-nixos" > scripts/.version
++    scripts/version
++  '';
++
++  postConfigure = ''
++    patchShebangs ../tools/
++    patchShebangs ../vpp-api/
++  '';
++
++  sourceRoot = "source/src";
++
++  cmakeFlags = [ "-DVPP_PLATFORM=default" ];
++
++  # A bunch of GCC13 warnings I suppose.
++  env.NIX_CFLAGS_COMPILE = "-Wno-array-bounds -Wno-error";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    openssl
++    subunit
++    dpdk
++    rdma-core
++    mbedtls_2
++    check
++    libnl
++    libmnl
++    libpcap
++    (python3.withPackages (ps: [ ps.ply ]))
++  ];
++
++  meta = with lib; {
++    description = "";
++    homepage = "https://github.com/FDio/vpp";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ raitobezarius ];
++    mainProgram = "vpp";
++    platforms = platforms.all;
++  };
++}

@@ -1,13 +1,13 @@
-From: "Dawoox" <Dawoox@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neocities-cli: init at 0.0.18
-Date: Thu, 22 Feb 2024 20:13:19 +0000
-Message-ID: <290514.rc1499884963@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 20:15:41 +0000
+Message-ID: <290514.rc1499887173@nixpkgs.nixlore.dev>
 In-Reply-To: <290514.rc1499801581@nixpkgs.nixlore.dev>
 References: <290514@nixpkgs.nixlore.dev> <290514.rc1499801581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1499884963
-X-GitHub-Login: Dawoox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1499887173
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +    gemdir = ./.;
 > +    exes = [ pname ];
 
-so should I just hardcode `exes` attribute ?
+yes
+
+have a look at these
+
+```
+[kirillvr@tsutenkaku:~/nixpkgs/pkgs/by-name]$ rg bundlerApp
+pd/pdk/package.nix
+ma/maid/package.nix
+ba/bashly/package.nix
+pr/pru/package.nix
+yo/youplot/package.nix
+```

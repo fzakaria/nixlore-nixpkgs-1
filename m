@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] cargo-machete: 0.6.0 -> 0.6.1
-Date: Thu, 22 Feb 2024 14:14:39 +0000
-Message-ID: <290635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-machete: 0.6.0 -> 0.6.1
+Date: Thu, 22 Feb 2024 14:14:40 +0000
+Message-ID: <290635.patch.5eccc0fa66fc@nixpkgs.nixlore.dev>
+In-Reply-To: <290635@nixpkgs.nixlore.dev>
+References: <290635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290635/commits/5eccc0fa66fc9c1b71d5540f90b2ad65f920e1c9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #290521.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f79b0ec6115e365f4fbbe6297906de5216eae79f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290635
-base-commit: 8763c70bc5340a509c39eb114074b279f5a1eea3
+ pkgs/development/tools/rust/cargo-machete/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-machete/default.nix b/pkgs/development/tools/rust/cargo-machete/default.nix
+index 75d83e7be5af..b9bbafafb380 100644
+--- a/pkgs/development/tools/rust/cargo-machete/default.nix
++++ b/pkgs/development/tools/rust/cargo-machete/default.nix
+@@ -5,16 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-machete";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bnjbvr";
+     repo = "cargo-machete";
+     rev = "v${version}";
+-    hash = "sha256-LDhC/vwhyY4KD1RArCxl+nZl5IVj0zAjxlRLwWpnTvI=";
++    hash = "sha256-xLquursKMpV6ZELCRBrAEZ40Ypx2+vtpTVmVvOPdYS4=";
+   };
+ 
+-  cargoHash = "sha256-vygAznYd/mtArSkLjoIpIxS4RiE3drRfKwNhD1w7KoY=";
++  cargoHash = "sha256-F0pNAZ5ZcpGrfYt1TqtBcC2WUwjOEYf/yHero250fl0=";
+ 
+   # tests require internet access
+   doCheck = false;

@@ -1,27 +1,27 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oscscreen: init at unstable-2023-03-23
-Date: Thu, 22 Feb 2024 21:37:26 +0000
-Message-ID: <290148.rc1499965441@nixpkgs.nixlore.dev>
-In-Reply-To: <290148.rc1499875719@nixpkgs.nixlore.dev>
-References: <290148@nixpkgs.nixlore.dev> <290148.rc1499875719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osc-cli: init at 1.11.0
+Date: Thu, 22 Feb 2024 23:46:29 +0000
+Message-ID: <290058.rc1500074831@nixpkgs.nixlore.dev>
+In-Reply-To: <290058.rc1499876013@nixpkgs.nixlore.dev>
+References: <290058@nixpkgs.nixlore.dev> <290058.rc1499876013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290148#discussion_r1499965441
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290058#discussion_r1500074831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/oscscreen/default.nix b/pkgs/development/python-modules/oscscreen/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/os/osc-cli/package.nix b/pkgs/by-name/os/osc-cli/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    repo = "npyscreen";
-> +    rev = "e2a97e4a201e2d7d5de3ee033071a7f93592b422";
-> +    hash = "sha256-0Im1kVFa11AW+7Oe95XvkfxSlaux6bkKaHSQy6hJCN8=";
+> +    repo = "osc-cli";
+> +    rev = "v${version}";
+> +    hash = "sha256-7WXy+1NHwFvYmyi5xGfWpq/mbVGJ3WkgP5WQd5pvcC0=";
 > +  };
 > +
 > +  nativeBuildInputs = [
-> +    setuptools
-> +    wheel
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
 
-It seems to not be needed indeed. I removed it.
+I was specifically referring to wheel. That setuptools is required, is clear for me.

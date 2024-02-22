@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: update outdated version string
-Date: Thu, 22 Feb 2024 11:56:57 +0000
-Message-ID: <290574.merged.1708603017@nixpkgs.nixlore.dev>
-In-Reply-To: <290574@nixpkgs.nixlore.dev>
-References: <290574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mixxx: 2.3.6 -> 2.4.0
+Date: Thu, 22 Feb 2024 12:07:27 +0000
+Message-ID: <290571.c1959319069@nixpkgs.nixlore.dev>
+In-Reply-To: <290571@nixpkgs.nixlore.dev>
+References: <290571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290574
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290571#issuecomment-1959319069
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a56c2ca6814a31f8211dad09302398a06acbcdf.
+fixes https://github.com/NixOS/nixpkgs/issues/290215

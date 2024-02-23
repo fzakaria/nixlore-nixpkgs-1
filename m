@@ -1,27 +1,15 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nosql-workbench: init at 3.11.0
-Date: Thu, 22 Feb 2024 23:36:04 +0000
-Message-ID: <290491.rc1500068818@nixpkgs.nixlore.dev>
-In-Reply-To: <290491.rc1499811323@nixpkgs.nixlore.dev>
-References: <290491@nixpkgs.nixlore.dev> <290491.rc1499811323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3006.6 -> 3006.7
+Date: Fri, 23 Feb 2024 00:38:57 +0000
+Message-ID: <290486.merged.1708648737@nixpkgs.nixlore.dev>
+In-Reply-To: <290486@nixpkgs.nixlore.dev>
+References: <290486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290491#discussion_r1500068818
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290486
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nosql-workbench/package.nix b/pkgs/by-name/no/nosql-workbench/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +
-> +  buildInputs = with pkgs; [ jdk21 ];
-> +
-> +  # DMG file is using APFS which is unsupported by "undmg".
-> +  # Fix found: https://discourse.nixos.org/t/help-with-error-only-hfs-file-systems-are-supported-on-ventura/25873/8
-> +  # "undmg" issue: https://github.com/matthewbauer/undmg/issues/4
-> +  unpackCmd = ''
-> +    if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
-
-Ok, that seems a good point. I just removed it 👍 .
+Merged into master as 96e66a7b0de34a7b11c52c6f38d30f970672196f.

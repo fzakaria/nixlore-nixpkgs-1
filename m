@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.litellm: 1.23.9 -> 1.26.8
-Date: Fri, 23 Feb 2024 01:44:39 +0000
-Message-ID: <290630.merged.1708652679@nixpkgs.nixlore.dev>
-In-Reply-To: <290630@nixpkgs.nixlore.dev>
-References: <290630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.grpcio-channelz: 1.60.1 -> 1.62.0
+Date: Fri, 23 Feb 2024 01:45:23 +0000
+Message-ID: <290561.merged.1708652723@nixpkgs.nixlore.dev>
+In-Reply-To: <290561@nixpkgs.nixlore.dev>
+References: <290561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290561
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 437acdc72789ece2be895bd6be480a1345e8574c.
+Merged into master as cb7b84d5f6501a984f1d5c2e4c97fbe037311df8.

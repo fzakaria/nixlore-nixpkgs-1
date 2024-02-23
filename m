@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-speech: 2.24.1 -> 2.25.0
-Date: Fri, 23 Feb 2024 11:00:01 +0000
-Message-ID: <290849.c1961122841@nixpkgs.nixlore.dev>
-In-Reply-To: <290849@nixpkgs.nixlore.dev>
-References: <290849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mystmd: 1.1.42 -> 1.1.43
+Date: Fri, 23 Feb 2024 11:00:38 +0000
+Message-ID: <290773.merged.1708686038@nixpkgs.nixlore.dev>
+In-Reply-To: <290773@nixpkgs.nixlore.dev>
+References: <290773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290849#issuecomment-1961122841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290773
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python311Packages.google-cloud-speech
-- python311Packages.google-cloud-speech.dist
+Merged into master as 6f7a3e99a424475863c17c1b37bbcd654455d724.

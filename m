@@ -1,44 +1,27 @@
-From: "AdoPi" <AdoPi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] add withMailUtils option for Emacs
-Date: Fri, 23 Feb 2024 23:08:16 +0000
-Message-ID: <291017@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_babl:_0.1.106_=E2=86=92_0.1.108?=
+Date: Fri, 23 Feb 2024 23:10:13 +0000
+Message-ID: <290700.rc1501256336@nixpkgs.nixlore.dev>
+In-Reply-To: <290700.patch.20db324f5383@nixpkgs.nixlore.dev>
+References: <290700@nixpkgs.nixlore.dev> <290700.patch.20db324f5383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291017
-X-GitHub-Login: AdoPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290700#discussion_r1501256336
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+> diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+> @@ -5,26 +5,28 @@
+> [...]
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "babl";
+> -  version = "0.1.106";
+> +  version = "0.1.108";
+>  
+>    outputs = [ "out" "dev" ];
 
-I've added an option for compiling emacs with mailutils, useful for those who want to override pkgs.emacs and use `withMailUtils = true;`.
-
-I compiled it on my laptop on Linux, then checked that `system-configuration-options` contains `--with-mailutils` option.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291017
-base-commit: 8e9536d9642e07a7706d3343ad367406b1a9d7dd
+Would probably want to move the docs to `devdoc` output. See e.g. https://github.com/NixOS/nixpkgs/blob/93fa760066046491264a5e6fb8c82677f7b83b2f/pkgs/development/libraries/pango/default.nix#L90-L93

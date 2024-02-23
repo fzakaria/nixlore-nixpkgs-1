@@ -1,29 +1,29 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] api-linter: add meta.mainProgram
-Date: Fri, 23 Feb 2024 21:42:28 +0000
-Message-ID: <290989.patch.4d4d5556959c@nixpkgs.nixlore.dev>
-In-Reply-To: <290989@nixpkgs.nixlore.dev>
-References: <290989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.29.1 -> 1.29.2
+Date: Fri, 23 Feb 2024 21:42:52 +0000
+Message-ID: <290783.rc1501202022@nixpkgs.nixlore.dev>
+In-Reply-To: <290783.patch.50f953be9b5b@nixpkgs.nixlore.dev>
+References: <290783@nixpkgs.nixlore.dev> <290783.patch.50f953be9b5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290989/commits/4d4d5556959c5188e81a801f892323545044899d
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290783#discussion_r1501202022
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/api-linter/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+> @@ -15,13 +15,13 @@
+> [...]
+> +  version = "1.29.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cri-o";
+>      repo = "cri-o";
+>      rev = "v${version}";
+> -    sha256 = "sha256-RL4JkEJMVduG06udIVlVdr+bj9wIGbun3rpeTCUehhk=";
+> +    sha256 = "sha256-il28u2+Jv2gh6XqRV4y6u0FDZ4flmcp+bOj9aibL+ro=";
 
-diff --git a/pkgs/by-name/ap/api-linter/package.nix b/pkgs/by-name/ap/api-linter/package.nix
-index 3ae89cf046da..04f721430b71 100644
---- a/pkgs/by-name/ap/api-linter/package.nix
-+++ b/pkgs/by-name/ap/api-linter/package.nix
-@@ -29,5 +29,6 @@ buildGoModule rec {
-     changelog = "https://github.com/googleapis/api-linter/releases/tag/${src.rev}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ xrelkd ];
-+    mainProgram = "api-linter";
-   };
- }
+```suggestion
+    hash = "sha256-il28u2+Jv2gh6XqRV4y6u0FDZ4flmcp+bOj9aibL+ro=";
+```

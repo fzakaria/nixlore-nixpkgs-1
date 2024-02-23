@@ -1,19 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_osm2pgsql:_1.10.0_=E2=86=92_1.11.0?=
-Date: Fri, 23 Feb 2024 13:48:01 +0000
-Message-ID: <289548.r1898156384@nixpkgs.nixlore.dev>
-In-Reply-To: <289548@nixpkgs.nixlore.dev>
-References: <289548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdkmanager: 0.6.5 -> 0.6.6
+Date: Fri, 23 Feb 2024 13:49:27 +0000
+Message-ID: <289284.c1961360442@nixpkgs.nixlore.dev>
+In-Reply-To: <289284@nixpkgs.nixlore.dev>
+References: <289284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289548#pullrequestreview-1898156384
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289284#issuecomment-1961360442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I didn't yet get around to test this, but the changes indeed look good.
-
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3501

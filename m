@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] sbcl: remove patches, enable checks, allow overriding
-Date: Fri, 23 Feb 2024 19:06:14 +0000
-Message-ID: <262107.c1961847707@nixpkgs.nixlore.dev>
-In-Reply-To: <262107@nixpkgs.nixlore.dev>
-References: <262107@nixpkgs.nixlore.dev>
+Subject: Re: Package request: phpExtensions.php-systemd
+Date: Fri, 23 Feb 2024 22:13:45 +0000
+Message-ID: <262142.c1962071947@nixpkgs.nixlore.dev>
+In-Reply-To: <262142@nixpkgs.nixlore.dev>
+References: <262142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107#issuecomment-1961847707
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262142#issuecomment-1962071947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obviously, I will _gladly_ defer to you for any Darwin-only decisions! (Given me not having any macOS devices around and all that)
+It is probably related to that https://github.com/systemd/php-systemd is abondand. It didn't receive a commit for 6 years. There a important fixes open for 3 years https://github.com/systemd/php-systemd/pull/8 and IMO there is nothing we can do about this if systemd doesn't want to support this project and I don't think keeping this issue open adds anything.

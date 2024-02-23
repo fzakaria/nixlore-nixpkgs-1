@@ -1,19 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.62.165 -> 1.63.161
-Date: Fri, 23 Feb 2024 01:37:30 +0000
-Message-ID: <290689.r1897264739@nixpkgs.nixlore.dev>
-In-Reply-To: <290689@nixpkgs.nixlore.dev>
-References: <290689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mplhep: 0.3.33 -> 0.3.34
+Date: Fri, 23 Feb 2024 01:40:56 +0000
+Message-ID: <290711.merged.1708652456@nixpkgs.nixlore.dev>
+In-Reply-To: <290711@nixpkgs.nixlore.dev>
+References: <290711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290689#pullrequestreview-1897264739
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290711
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Merged into master as f4e2bea85e4e4ae057f2aa786e18a932a2b0b658.

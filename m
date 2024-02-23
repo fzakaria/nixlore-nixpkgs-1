@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw support gnutls
-Date: Fri, 23 Feb 2024 19:17:11 +0000
-Message-ID: <290003.merged.1708715831@nixpkgs.nixlore.dev>
-In-Reply-To: <290003@nixpkgs.nixlore.dev>
-References: <290003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
+Date: Fri, 23 Feb 2024 20:41:07 +0000
+Message-ID: <289999.rc1501146258@nixpkgs.nixlore.dev>
+In-Reply-To: <289999.patch.a5c2fa9641a0@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev> <289999.patch.a5c2fa9641a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290003
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1501146258
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 629acbdc085a80c006f10b03f9af4308bb2e9ca1.
+> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+> @@ -1,149 +1,260 @@
+> [...]
+> +    (allow file-read* (subpath "/usr/share/locale"))
+> +    (allow file-read* (subpath "/var/db/timezone"))
+> +    (allow file-read* (subpath "/System/Library/TextEncodings"))
+>    '';
+>  
+>    doInstallCheck = true;
+>  
+>    installCheckPhase = ''
+
+You could just have this phase be postInstallCheck?

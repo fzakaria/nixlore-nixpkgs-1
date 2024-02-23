@@ -1,58 +1,38 @@
-From: "AsPulse" <AsPulse@users.noreply.github.com>
+From: =?utf-8?q?AsPulse_/_=E3=81=82=E3=81=99=E3=81=B1=E3=82=8B?= <contact@aspulse.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gh-poi: init at 0.9.8
-Date: Fri, 23 Feb 2024 04:45:31 +0000
-Message-ID: <290766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aspulse
+Date: Fri, 23 Feb 2024 04:45:32 +0000
+Message-ID: <290766.patch.637caf331a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <290766@nixpkgs.nixlore.dev>
+References: <290766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290766/commits/637caf331a6a27b894f803d0626e250805b6e879
 X-GitHub-Login: AsPulse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New package:  [seachicken/gh-poi](https://github.com/seachicken/gh-poi)
-
-It is used as gh's extension:
-```nix
-programs.gh = {
-  enable = true;
-  extensions = with pkgs; [
-    gh-poi
-  ];
-};
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290766
-base-commit: 7794d8a78570335f10b0f97ae72b14b33c6addc2
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 21c1cbd98b88..9f2aead5f21b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1755,6 +1755,15 @@
+     githubId = 453170;
+     name = "Alastair Pharo";
+   };
++  aspulse = {
++    email = "contact@aspulse.dev";
++    github = "aspulse";
++    githubId = 84216737;
++    name = "AsPulse / あすぱる";
++    keys = [{
++      fingerprint = "C919 E69E A7C0 E147 9E0F  C26E 1EDA D0C6 70BD 062D";
++    }];
++  };
+   astavie = {
+     email = "astavie@pm.me";
+     github = "astavie";

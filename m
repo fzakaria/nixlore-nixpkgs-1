@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simpleBuildTool: 1.9.8 -> 1.9.9
-Date: Fri, 23 Feb 2024 08:50:48 +0000
-Message-ID: <290819.patch.65ebe229267b@nixpkgs.nixlore.dev>
-In-Reply-To: <290819@nixpkgs.nixlore.dev>
-References: <290819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osc-sdk-python: init at 0.27.0
+Date: Fri, 23 Feb 2024 08:52:12 +0000
+Message-ID: <290714.c1960941977@nixpkgs.nixlore.dev>
+In-Reply-To: <290714@nixpkgs.nixlore.dev>
+References: <290714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290819/commits/65ebe229267b87239c890153d67a9f179679e003
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290714#issuecomment-1960941977
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index e554268e102a..580cf127b3c6 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sbt";
--  version = "1.9.8";
-+  version = "1.9.9";
- 
-   src = fetchurl {
-     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
--    hash = "sha256-qG//418Ga2XV4C67SiytHPu0GPgwv19z0n8wc+7K/c0=";
-+    hash = "sha256-xXyuYMISLKG7p3GE37TQ0l/GwYgFOUqzarYgiwwPJi8=";
-   };
- 
-   postPatch = ''
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3498

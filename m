@@ -1,52 +1,265 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] gitea: apply XSS fixes from 1.21.6
-Date: Fri, 23 Feb 2024 22:37:56 +0000
-Message-ID: <291005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: apply XSS fixes from 1.21.6
+Date: Fri, 23 Feb 2024 22:37:57 +0000
+Message-ID: <291005.patch.b5e03ca00f58@nixpkgs.nixlore.dev>
+In-Reply-To: <291005@nixpkgs.nixlore.dev>
+References: <291005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291005/commits/b5e03ca00f58b7dd162053e894997e2db212785e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Patch has been slightly adjusted to be applied on top of 1.20.6.
 
 Upstream PR:
 https://github.com/go-gitea/gitea/pull/29336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gitea/XSS-vulnerabilities-1.21.6.patch    | 223 ++++++++++++++++++
+ .../version-management/gitea/default.nix      |   1 +
+ 2 files changed, 224 insertions(+)
+ create mode 100644 pkgs/applications/version-management/gitea/XSS-vulnerabilities-1.21.6.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291005
-base-commit: b3a11caa7eb976a944678681aac7f43a36af3c56
+diff --git a/pkgs/applications/version-management/gitea/XSS-vulnerabilities-1.21.6.patch b/pkgs/applications/version-management/gitea/XSS-vulnerabilities-1.21.6.patch
+new file mode 100644
+index 000000000000..40488aefd700
+--- /dev/null
++++ b/pkgs/applications/version-management/gitea/XSS-vulnerabilities-1.21.6.patch
+@@ -0,0 +1,223 @@
++From f1ecf76550fe6ae9ddd8e77fa76f0afff248ac72 Mon Sep 17 00:00:00 2001
++From: 6543 <6543@obermui.de>
++Date: Thu, 22 Feb 2024 23:37:21 +0100
++Subject: [PATCH] Fix XSS vulnerabilities (#29336)
++
++- The Wiki page did not sanitize author name
++- the reviewer name on a "dismiss review" comment is also affected
++- the migration page has some spots
++
++---------
++
++Signed-off-by: jolheiser <john.olheiser@gmail.com>
++Co-authored-by: Gusted <postmaster@gusted.xyz>
++Co-authored-by: jolheiser <john.olheiser@gmail.com>
++(cherry picked from commit 4435d8a4b6a2c4a2aa667a9a326e7aaf6a988932)
++---
++ .../repo/issue/view_content/comments.tmpl     |  2 +-
++ templates/repo/migrate/migrating.tmpl         |  6 +-
++ templates/repo/settings/options.tmpl          |  4 +-
++ templates/repo/wiki/revision.tmpl             |  2 +-
++ templates/repo/wiki/view.tmpl                 |  2 +-
++ tests/integration/xss_test.go                 | 85 +++++++++++++++++++
++ 6 files changed, 93 insertions(+), 8 deletions(-)
++
++diff --git a/templates/repo/issue/view_content/comments.tmpl b/templates/repo/issue/view_content/comments.tmpl
++index 0e3fccd1c..ecf77083d 100644
++--- a/templates/repo/issue/view_content/comments.tmpl
+++++ b/templates/repo/issue/view_content/comments.tmpl
++@@ -775,7 +775,7 @@
++ 						{{else}}
++ 							{{$reviewerName = .Review.OriginalAuthor}}
++ 						{{end}}
++-						{{$.locale.Tr "repo.issues.review.dismissed" $reviewerName $createdStr | Safe}}
+++						{{$.locale.Tr "repo.issues.review.dismissed" ($reviewerName | Escape) $createdStr | Safe}}
++ 					</span>
++ 				</div>
++ 				{{if .Content}}
++diff --git a/templates/repo/migrate/migrating.tmpl b/templates/repo/migrate/migrating.tmpl
++index 58c453fe5..8c8bb9291 100644
++--- a/templates/repo/migrate/migrating.tmpl
+++++ b/templates/repo/migrate/migrating.tmpl
++@@ -21,12 +21,12 @@
++ 					<div class="ui stackable middle very relaxed page grid">
++ 						<div class="sixteen wide center aligned centered column">
++ 							<div id="repo_migrating_progress">
++-								<p>{{.locale.Tr "repo.migrate.migrating" .CloneAddr | Safe}}</p>
+++								<p>{{.locale.Tr "repo.migrate.migrating" (.CloneAddr | Escape) | Safe}}</p>
++ 								<p id="repo_migrating_progress_message"></p>
++ 							</div>
++ 							<div id="repo_migrating_failed" class="gt-hidden">
++ 								{{if .CloneAddr}}
++-									<p>{{.locale.Tr "repo.migrate.migrating_failed" .CloneAddr | Safe}}</p>
+++									<p>{{.locale.Tr "repo.migrate.migrating_failed" (.CloneAddr | Escape) | Safe}}</p>
++ 								{{else}}
++ 									<p>{{.locale.Tr "repo.migrate.migrating_failed_no_addr" | Safe}}</p>
++ 								{{end}}
++@@ -57,7 +57,7 @@
++ 	<div class="content">
++ 		<div class="ui warning message">
++ 			{{.locale.Tr "repo.settings.delete_notices_1" | Safe}}<br>
++-			{{.locale.Tr "repo.settings.delete_notices_2" .Repository.FullName | Safe}}
+++			{{.locale.Tr "repo.settings.delete_notices_2" (.Repository.FullName | Escape) | Safe}}
++ 			{{if .Repository.NumForks}}<br>
++ 			{{.locale.Tr "repo.settings.delete_notices_fork_1"}}
++ 			{{end}}
++diff --git a/templates/repo/settings/options.tmpl b/templates/repo/settings/options.tmpl
++index d02254414..c02db1c3e 100644
++--- a/templates/repo/settings/options.tmpl
+++++ b/templates/repo/settings/options.tmpl
++@@ -943,7 +943,7 @@
++ 		<div class="content">
++ 			<div class="ui warning message">
++ 				{{.locale.Tr "repo.settings.delete_notices_1" | Safe}}<br>
++-				{{.locale.Tr "repo.settings.delete_notices_2" .Repository.FullName | Safe}}
+++				{{.locale.Tr "repo.settings.delete_notices_2" (.Repository.FullName | Escape) | Safe}}
++ 				{{if .Repository.NumForks}}<br>
++ 				{{.locale.Tr "repo.settings.delete_notices_fork_1"}}
++ 				{{end}}
++@@ -978,7 +978,7 @@
++ 		<div class="content">
++ 			<div class="ui warning message">
++ 				{{.locale.Tr "repo.settings.delete_notices_1" | Safe}}<br>
++-				{{.locale.Tr "repo.settings.wiki_delete_notices_1" .Repository.Name | Safe}}
+++				{{.locale.Tr "repo.settings.wiki_delete_notices_1" (.Repository.Name | Escape) | Safe}}
++ 			</div>
++ 			<form class="ui form" action="{{.Link}}" method="post">
++ 				{{.CsrfTokenHtml}}
++diff --git a/templates/repo/wiki/revision.tmpl b/templates/repo/wiki/revision.tmpl
++index b2d6e6392..4d8fa25d3 100644
++--- a/templates/repo/wiki/revision.tmpl
+++++ b/templates/repo/wiki/revision.tmpl
++@@ -10,7 +10,7 @@
++ 					{{$title}}
++ 					<div class="ui sub header gt-word-break">
++ 						{{$timeSince := TimeSince .Author.When $.locale}}
++-						{{.locale.Tr "repo.wiki.last_commit_info" .Author.Name $timeSince | Safe}}
+++						{{.locale.Tr "repo.wiki.last_commit_info" (.Author.Name | Escape) $timeSince | Safe}}
++ 					</div>
++ 				</div>
++ 			</div>
++diff --git a/templates/repo/wiki/view.tmpl b/templates/repo/wiki/view.tmpl
++index c294af316..e64a106bc 100644
++--- a/templates/repo/wiki/view.tmpl
+++++ b/templates/repo/wiki/view.tmpl
++@@ -40,7 +40,7 @@
++ 					{{$title}}
++ 					<div class="ui sub header">
++ 						{{$timeSince := TimeSince .Author.When $.locale}}
++-						{{.locale.Tr "repo.wiki.last_commit_info" .Author.Name $timeSince | Safe}}
+++						{{.locale.Tr "repo.wiki.last_commit_info" (.Author.Name | Escape) $timeSince | Safe}}
++ 					</div>
++ 				</div>
++ 				<div class="eight wide right aligned column">
++diff --git a/tests/integration/xss_test.go b/tests/integration/xss_test.go
++index e575ed399..9ed4d3560 100644
++--- a/tests/integration/xss_test.go
+++++ b/tests/integration/xss_test.go
++@@ -4,13 +4,23 @@
++ package integration
++ 
++ import (
+++	"context"
+++	"fmt"
++ 	"net/http"
+++	"net/url"
+++	"os"
+++	"path/filepath"
+++	"strings"
++ 	"testing"
+++	"time"
++ 
++ 	"code.gitea.io/gitea/models/unittest"
++ 	user_model "code.gitea.io/gitea/models/user"
+++	"code.gitea.io/gitea/modules/git"
++ 	"code.gitea.io/gitea/tests"
++ 
+++	gogit "github.com/go-git/go-git/v5"
+++	"github.com/go-git/go-git/v5/plumbing/object"
++ 	"github.com/stretchr/testify/assert"
++ )
++ 
++@@ -37,3 +47,78 @@ func TestXSSUserFullName(t *testing.T) {
++ 		htmlDoc.doc.Find("div.content").Find(".header.text.center").Text(),
++ 	)
++ }
+++
+++func TestXSSWikiLastCommitInfo(t *testing.T) {
+++	onGiteaRun(t, func(t *testing.T, u *url.URL) {
+++		// Prepare the environment.
+++		dstPath := t.TempDir()
+++		r := fmt.Sprintf("%suser2/repo1.wiki.git", u.String())
+++		u, err := url.Parse(r)
+++		assert.NoError(t, err)
+++		u.User = url.UserPassword("user2", userPassword)
+++		assert.NoError(t, git.CloneWithArgs(context.Background(), git.AllowLFSFiltersArgs(), u.String(), dstPath, git.CloneRepoOptions{}))
+++
+++		// Use go-git here, because using git wouldn't work, it has code to remove
+++		// `<`, `>` and `\n` in user names. Even though this is permitted and
+++		// wouldn't result in a error by a Git server.
+++		gitRepo, err := gogit.PlainOpen(dstPath)
+++		if err != nil {
+++			panic(err)
+++		}
+++
+++		w, err := gitRepo.Worktree()
+++		if err != nil {
+++			panic(err)
+++		}
+++
+++		filename := filepath.Join(dstPath, "Home.md")
+++		err = os.WriteFile(filename, []byte("Oh, a XSS attack?"), 0o644)
+++		if !assert.NoError(t, err) {
+++			t.FailNow()
+++		}
+++
+++		_, err = w.Add("Home.md")
+++		if !assert.NoError(t, err) {
+++			t.FailNow()
+++		}
+++
+++		_, err = w.Commit("Yay XSS", &gogit.CommitOptions{
+++			Author: &object.Signature{
+++				Name:  `Gusted <script class="evil">alert('Oh no!');</script>`,
+++				Email: "valid@example.org",
+++				When:  time.Date(2024, time.January, 31, 0, 0, 0, 0, time.UTC),
+++			},
+++		})
+++		if !assert.NoError(t, err) {
+++			t.FailNow()
+++		}
+++
+++		// Push.
+++		_, _, err = git.NewCommand(git.DefaultContext, "push").AddArguments(git.ToTrustedCmdArgs([]string{"origin", "master"})...).RunStdString(&git.RunOpts{Dir: dstPath})
+++		assert.NoError(t, err)
+++
+++		// Check on page view.
+++		t.Run("Page view", func(t *testing.T) {
+++			defer tests.PrintCurrentTest(t)()
+++
+++			req := NewRequest(t, http.MethodGet, "/user2/repo1/wiki/Home")
+++			resp := MakeRequest(t, req, http.StatusOK)
+++			htmlDoc := NewHTMLParser(t, resp.Body)
+++
+++			htmlDoc.AssertElement(t, "script.evil", false)
+++			assert.EqualValues(t, `Gusted edited this page 0001-01-01 00:00:00 +00:00`, strings.TrimSpace(htmlDoc.Find(".ui.sub.header").Text()))
+++		})
+++
+++		// Check on revisions page.
+++		t.Run("Revision page", func(t *testing.T) {
+++			defer tests.PrintCurrentTest(t)()
+++
+++			req := NewRequest(t, http.MethodGet, "/user2/repo1/wiki/Home?action=_revision")
+++			resp := MakeRequest(t, req, http.StatusOK)
+++			htmlDoc := NewHTMLParser(t, resp.Body)
+++
+++			htmlDoc.AssertElement(t, "script.evil", false)
+++			assert.EqualValues(t, `Gusted edited this page 0001-01-01 00:00:00 +00:00`, strings.TrimSpace(htmlDoc.Find(".ui.sub.header").Text()))
+++		})
+++	})
+++}
++-- 
++2.43.2
++
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index f3c05bdbeb73..9f452d73f46e 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -38,6 +38,7 @@ buildGoModule rec {
+       url = "https://patch-diff.githubusercontent.com/raw/go-gitea/gitea/pull/28877.patch";
+       hash = "sha256-cThW3EnHR695thajbnmfNziVB/iBP9OPeDgWbszYIeg=";
+     })
++    ./XSS-vulnerabilities-1.21.6.patch
+   ];
+ 
+   postPatch = ''

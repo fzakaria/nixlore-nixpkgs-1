@@ -1,25 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: coreutils
-Date: Fri, 23 Feb 2024 23:35:27 +0000
-Message-ID: <290777.c1962136955@nixpkgs.nixlore.dev>
-In-Reply-To: <290777@nixpkgs.nixlore.dev>
-References: <290777@nixpkgs.nixlore.dev>
+Subject: Package request: fm
+Date: Fri, 23 Feb 2024 23:40:06 +0000
+Message-ID: <291024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290777#issuecomment-1962136955
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291024
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy: I suspect this might be caused by changes introduced by asahi in `fcntl`, see this [commit](https://github.com/AsahiLinux/linux/commit/081abc5fa701738699705a6c0a41c824df77cb37)
+**Project description**
 
+ A terminal based file manager
 
-Build log says:
-```
-FAIL: test-fcntl
-================
+**Metadata**
 
-test-fcntl.c:269: assertion 'fcntl (fd, F_DUPFD_CLOEXEC, -1) == -1' failed
-FAIL test-fcntl (exit status: 134)
-```
+* homepage URL: https://github.com/mistakenelf/fm
+* source URL: https://github.com/mistakenelf/fm
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+note this is distinct from the previously packaged [`fm`](https://nixpkgs.dev/fm) package, also a file manager tho using GTK rather than using Bubbles
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291024

@@ -1,29 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: 2.53.2 -> 2.53.4
-Date: Fri, 23 Feb 2024 22:07:50 +0000
-Message-ID: <290078.rc1501221225@nixpkgs.nixlore.dev>
-In-Reply-To: <290078.patch.f844dad6ee0a@nixpkgs.nixlore.dev>
-References: <290078@nixpkgs.nixlore.dev> <290078.patch.f844dad6ee0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.moshfeu.compare-folders: init at 0.24.2
+Date: Fri, 23 Feb 2024 22:08:45 +0000
+Message-ID: <290057.rc1501221853@nixpkgs.nixlore.dev>
+In-Reply-To: <290057.patch.ad5464deab15@nixpkgs.nixlore.dev>
+References: <290057@nixpkgs.nixlore.dev> <290057.patch.ad5464deab15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290078#discussion_r1501221225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290057#discussion_r1501221853
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unison/package.nix b/pkgs/by-name/un/unison/package.nix
-> @@ -2,50 +2,37 @@
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2583,6 +2583,19 @@ let
 > [...]
-> +    ++ lib.optionals enableX11 [ copyDesktopItems wrapGAppsHook ];
-> +  buildInputs = lib.optionals enableX11 [ gsettings-desktop-schemas ocamlPackages.lablgtk3 ];
->  
-> -  preInstall = ''
-> -    mkdir -p $out/bin
-> -  '';
-> +  makeFlags = [ "PREFIX=$(out)" ]
-> +    ++ lib.optional (!ocamlPackages.ocaml.nativeCompilers) "NATIVE=false";
+> +          name = "compare-folders";
+> +          publisher = "moshfeu";
+> +          version = "0.24.2";
+> +          sha256 = "sha256-EiGuYRMN8bXq+Cya38U+dCX2W0wzIeP0yb39WBJaX1U=";
+> +        };
+> +
+> +        meta = {
+> +          license = lib.licenses.mit;
 
-```suggestion
-    ++ lib.optionals (!ocamlPackages.ocaml.nativeCompilers) [ "NATIVE=false" ];
-```
+Please add missing meta information, just like pretty much all the other extensions in this file.

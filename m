@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
-Date: Fri, 23 Feb 2024 23:10:13 +0000
-Message-ID: <290949.c1962118756@nixpkgs.nixlore.dev>
-In-Reply-To: <290949@nixpkgs.nixlore.dev>
-References: <290949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.httpx-auth: 0.19.0 -> 0.21.0
+Date: Fri, 23 Feb 2024 23:13:15 +0000
+Message-ID: <290966.merged.1708729995@nixpkgs.nixlore.dev>
+In-Reply-To: <290966@nixpkgs.nixlore.dev>
+References: <290966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-1962118756
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/manual/nixpkgs/unstable/#sec-allow-insecure and on NixOS:
-
-```nix
-nixpkgs.config.permittedInsecurePackages = [
-  "freeimage-unstable-2021-11-01"
-];
-```
+Merged into master as a19b52326b5df6855d0299de60e42d4c80a3b9d8.

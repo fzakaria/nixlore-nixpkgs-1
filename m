@@ -1,65 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python312Packages.eth-utils: 2.1.1 -> 4.0.0
-Date: Fri, 23 Feb 2024 21:15:36 +0000
-Message-ID: <290981.patch.f784710a1a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.eth-typing: 3.2.0 -> 4.0.0
+Date: Fri, 23 Feb 2024 21:15:37 +0000
+Message-ID: <290981.patch.7d0ac96293b1@nixpkgs.nixlore.dev>
 In-Reply-To: <290981@nixpkgs.nixlore.dev>
 References: <290981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290981/commits/f784710a1a0c7363f79aa0fd048245af8c8a081f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290981/commits/7d0ac96293b167e0f039bb93f1075d99679134de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ethereum/eth-utils/compare/v2.1.1...v4.0.0
+Diff: https://github.com/ethereum/eth-typing/compare/refs/tags/v3.2.0...v4.0.0
 
-Changelog: https://github.com/ethereum/eth-utils/blob/v4.0.0/docs/release_notes.rst
+Changelog: https://github.com/ethereum/eth-typing/blob/v4.0.0/docs/release_notes.rst
 ---
- .../python-modules/eth-utils/default.nix           | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../development/python-modules/eth-typing/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
-index 6d4cbf930f56..8686da98d92a 100644
---- a/pkgs/development/python-modules/eth-utils/default.nix
-+++ b/pkgs/development/python-modules/eth-utils/default.nix
-@@ -8,22 +8,27 @@
- , isPyPy
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/eth-typing/default.nix b/pkgs/development/python-modules/eth-typing/default.nix
+index 434fc6d8c10d..60bafffaea2a 100644
+--- a/pkgs/development/python-modules/eth-typing/default.nix
++++ b/pkgs/development/python-modules/eth-typing/default.nix
+@@ -3,12 +3,13 @@
+ , buildPythonPackage
  , pythonOlder
+ , pytestCheckHook
 +, setuptools
- , toolz
  }:
  
  buildPythonPackage rec {
-   pname = "eth-utils";
--  version = "2.1.1";
+   pname = "eth-typing";
+-  version = "3.2.0";
 -  format = "setuptools";
 +  version = "4.0.0";
 +  pyproject = true;
+ 
    disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
+@@ -16,9 +17,13 @@ buildPythonPackage rec {
      owner = "ethereum";
--    repo = pname;
-+    repo = "eth-utils";
-     rev = "v${version}";
--    hash = "sha256-Ogp4o99smw5qVwDec6zd/xVqqKMyNk41iBfRNzrwuvE=";
-+    hash = "sha256-k2pHM1eKPzoGxZlU6yT7bZMv4CCWGaZaSnFHSbT76Zo=";
+     repo = "eth-typing";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-klN38pIQ9ZOFV7dzXNvylPGfifR8pXRLTJ3VE579AY0=";
++    hash = "sha256-JT/2bCPYFSRNt3V7QnHSAJR7HrZ1JpRKdU7gQpoYIn0=";
    };
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   propagatedBuildInputs = [
-     eth-hash
-     eth-typing
-@@ -44,6 +49,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "eth_utils" ];
- 
-   meta = {
-+    changelog = "https://github.com/ethereum/eth-utils/blob/${src.rev}/docs/release_notes.rst";
-     description = "Common utility functions for codebases which interact with ethereum";
-     homepage = "https://github.com/ethereum/eth-utils";
-     license = lib.licenses.mit;
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];

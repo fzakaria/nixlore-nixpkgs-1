@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] formats.envvars: init
-Date: Fri, 23 Feb 2024 10:38:19 +0000
-Message-ID: <287633.rc1500483625@nixpkgs.nixlore.dev>
-In-Reply-To: <287633.rc1485690445@nixpkgs.nixlore.dev>
-References: <287633@nixpkgs.nixlore.dev> <287633.rc1485690445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tinygrad: init at 0.8.0
+Date: Fri, 23 Feb 2024 11:30:23 +0000
+Message-ID: <287914.rc1500537613@nixpkgs.nixlore.dev>
+In-Reply-To: <287914.patch.24833cd162ba@nixpkgs.nixlore.dev>
+References: <287914@nixpkgs.nixlore.dev> <287914.patch.24833cd162ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287633#discussion_r1500483625
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914#discussion_r1500537613
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -473,4 +473,56 @@ rec {
+> diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+> @@ -0,0 +1,111 @@
 > [...]
-> +  envvars = {
-> +    export ? false
-> +  , listToStringSep ? ","
-> +  , listToStringFn ? lib.concatStringsSep listToStringSep
-> +  , boolToStringFn ? lib.boolToString
-> +  }: {
-> +    type = with lib.types; let
-> +      unescapedType = addCheck (attrsOf str) (attrs: (lib.attrNames attrs) == [ "_type" "value" ] && attrs._type == "unescaped");
+> +  ];
+> +
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+> +  disabledTests = [
+> +    # Require internet access
 
-Could be done too, but shouldn't be necessary because `?` fails on non-attrs too.
+A note for future: for small, compact, and reusable things like MNIST, maybe would could actually add a FOD. If we ever do, we probably want to expose it somewhere as an attribute so we can use it other derivations. A subject for a separate discussion really

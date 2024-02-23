@@ -1,79 +1,59 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nvidia-container-toolkit: add `mount-nvidia-executables` and `mount-nvidia-docker-1-directories` options
-Date: Fri, 23 Feb 2024 21:10:11 +0000
-Message-ID: <290979.patch.de3ce5ffa78e@nixpkgs.nixlore.dev>
-In-Reply-To: <290979@nixpkgs.nixlore.dev>
-References: <290979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {chromedriver,chromium}: 122.0.6261.57 -> 122.0.6261.69, ungoogled-chromium: 121.0.6167.184-1 -> 122.0.6261.69-1
+Date: Fri, 23 Feb 2024 21:11:22 +0000
+Message-ID: <290980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979/commits/de3ce5ffa78eace4fadcd71b51026a37b56e609a
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290980
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `mount-nvidia-binaries`: this option allows users to avoid mounting
-nvidia binaries on the container.
+## Description of changes
 
-- `mount-nvidia-docker-1-directories`: this option allows users to
-avoid mounting `/usr/local/nvidia/lib{,64}` on containers.
+This pull request updates `chromedriver`, `chromium` and `ungoogled-chromium` to latest.
+
+Release notes for the latest chromium release: https://chromereleases.googleblog.com/2024/02/stable-channel-update-for-desktop_22.html
+
+Additional release notes for `.57`, this applies only to `ungoogled-chromium` which didn't get updated in #290325 as there wasn't a release at time of creation: https://chromereleases.googleblog.com/2024/02/stable-channel-update-for-desktop_20.html
+
+This update includes 12 security fixes.
+
+CVEs:
+CVE-2024-1669 CVE-2024-1670 CVE-2024-1671 CVE-2024-1672 CVE-2024-1673
+CVE-2024-1674 CVE-2024-1675 CVE-2024-1676
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../nvidia-container-toolkit/default.nix      | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index f4f3b69e1dc6..7b4973d3c6b0 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-@@ -42,6 +42,24 @@
-         default = [];
-         description = "Mounts to be added to every container under the Nvidia CDI profile.";
-       };
-+
-+      mount-nvidia-executables = lib.mkOption {
-+        default = true;
-+        type = lib.types.bool;
-+        description = ''
-+          Mount executables nvidia-smi, nvidia-cuda-mps-control, nvidia-cuda-mps-server,
-+          nvidia-debugdump, nvidia-powerd and nvidia-ctk on containers.
-+        '';
-+      };
-+
-+      mount-nvidia-docker-1-directories = lib.mkOption {
-+        default = true;
-+        type = lib.types.bool;
-+        description = ''
-+          Mount nvidia-docker-1 directories on containers: /usr/local/nvidia/lib and
-+          /usr/local/nvidia/lib64.
-+        '';
-+      };
-     };
- 
-   };
-@@ -57,6 +75,26 @@
-          containerPath = "${lib.getLib pkgs.glibc}/lib"; }
-        { hostPath = "${lib.getLib pkgs.glibc}/lib64";
-          containerPath = "${lib.getLib pkgs.glibc}/lib64"; }]
-+      (lib.mkIf config.hardware.nvidia-container-toolkit.mount-nvidia-executables
-+        [{ hostPath = lib.getExe' nvidia-driver "nvidia-cuda-mps-control";
-+           containerPath = "/usr/bin/nvidia-cuda-mps-control"; }
-+         { hostPath = lib.getExe' nvidia-driver "nvidia-cuda-mps-server";
-+           containerPath = "/usr/bin/nvidia-cuda-mps-server"; }
-+         { hostPath = lib.getExe' nvidia-driver "nvidia-debugdump";
-+           containerPath = "/usr/bin/nvidia-debugdump"; }
-+         { hostPath = lib.getExe' nvidia-driver "nvidia-powerd";
-+           containerPath = "/usr/bin/nvidia-powerd"; }
-+         { hostPath = lib.getExe' nvidia-driver "nvidia-smi";
-+           containerPath = "/usr/bin/nvidia-smi"; }])
-+      # nvidia-docker 1.0 uses /usr/local/nvidia/lib{,64}
-+      #   e.g.
-+      #     - https://gitlab.com/nvidia/container-images/cuda/-/blob/e3ff10eab3a1424fe394899df0e0f8ca5a410f0f/dist/12.3.1/ubi9/base/Dockerfile#L44
-+      #     - https://github.com/NVIDIA/nvidia-docker/blob/01d2c9436620d7dde4672e414698afe6da4a282f/src/nvidia/volumes.go#L104-L173
-+      (lib.mkIf config.hardware.nvidia-container-toolkit.mount-nvidia-docker-1-directories
-+        [{ hostPath = "${lib.getLib nvidia-driver}/lib";
-+           containerPath = "/usr/local/nvidia/lib"; }
-+         { hostPath = "${lib.getLib nvidia-driver}/lib";
-+           containerPath = "/usr/local/nvidia/lib64"; }])
-     ]);
- 
-     systemd.services.nvidia-container-toolkit-cdi-generator = lib.mkIf config.hardware.nvidia-container-toolkit.enable {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290980
+base-commit: 899fe5550bd324dd8356c1ef652faf892cefb88e

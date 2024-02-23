@@ -1,121 +1,109 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/qemu-vm: use new overlayfs API
-Date: Fri, 23 Feb 2024 00:02:16 +0000
-Message-ID: <290730.patch.ded6d983d69c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/tests/qemu-vm-store: init
+Date: Fri, 23 Feb 2024 00:02:17 +0000
+Message-ID: <290730.patch.0e5f92985160@nixpkgs.nixlore.dev>
 In-Reply-To: <290730@nixpkgs.nixlore.dev>
 References: <290730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290730/commits/ded6d983d69cde4eadbfdc2d4725953464b0850c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290730/commits/0e5f92985160e5a9064861882179b6d4878f2220
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 57 +++++++-----------------
- 1 file changed, 16 insertions(+), 41 deletions(-)
+ nixos/tests/all-tests.nix     |  1 +
+ nixos/tests/qemu-vm-store.nix | 71 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 nixos/tests/qemu-vm-store.nix
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index f8a9602697a4..215e5f2b9cf5 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -1046,13 +1046,6 @@ in
- 
-     boot.loader.supportsInitrdSecrets = mkIf (!cfg.useBootLoader) (mkVMOverride false);
- 
--    boot.initrd.postMountCommands = lib.mkIf (!config.boot.initrd.systemd.enable && cfg.writableStore) ''
--      echo "mounting overlay filesystem on /nix/store..."
--      mkdir -p -m 0755 $targetRoot/nix/.rw-store/store $targetRoot/nix/.rw-store/work $targetRoot/nix/store
--      mount -t overlay overlay $targetRoot/nix/store \
--        -o lowerdir=$targetRoot/nix/.ro-store,upperdir=$targetRoot/nix/.rw-store/store,workdir=$targetRoot/nix/.rw-store/work || fail
--    '';
--
-     systemd.tmpfiles.settings."10-qemu-vm" = {
-       "/etc/NIXOS".f = {
-         mode = "0644";
-@@ -1081,8 +1074,7 @@ in
-       '';
- 
-     boot.initrd.availableKernelModules =
--      optional cfg.writableStore "overlay"
--      ++ optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
-+      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
-       ++ optional (cfg.tpm.enable) "tpm_tis";
- 
-     virtualisation.additionalPaths = [ config.system.build.toplevel ];
-@@ -1090,7 +1082,9 @@ in
-     virtualisation.sharedDirectories = {
-       nix-store = mkIf cfg.mountHostNixStore {
-         source = builtins.storeDir;
--        target = "/nix/store";
-+        # Always mount this to /nix/.ro-store because we never want to actually
-+        # write to the host Nix Store.
-+        target = "/nix/.ro-store";
-         securityModel = "none";
-       };
-       xchg = {
-@@ -1200,10 +1194,7 @@ in
-     virtualisation.fileSystems = let
-       mkSharedDir = tag: share:
-         {
--          name =
--            if tag == "nix-store" && cfg.writableStore
--            then "/nix/.ro-store"
--            else share.target;
-+          name = share.target;
-           value.device = tag;
-           value.fsType = "9p";
-           value.neededForBoot = true;
-@@ -1228,7 +1219,17 @@ in
-           # Sync with systemd's tmp.mount;
-           options = [ "mode=1777" "strictatime" "nosuid" "nodev" "size=${toString config.boot.tmp.tmpfsSize}" ];
-         };
--        "/nix/${if cfg.writableStore then ".ro-store" else "store"}" = lib.mkIf cfg.useNixStoreImage {
-+        "/nix/store" = lib.mkIf (cfg.useNixStoreImage || cfg.mountHostNixStore) (if cfg.writableStore then {
-+          overlay = {
-+            lowerdir = [ "/nix/.ro-store" ];
-+            upperdir = "/nix/.rw-store/upper";
-+            workdir = "/nix/.rw-store/work";
-+          };
-+        } else {
-+          device = "/nix/.ro-store";
-+          options = [ "bind" ];
-+        });
-+        "/nix/.ro-store" = lib.mkIf cfg.useNixStoreImage {
-           device = "/dev/disk/by-label/${nixStoreFilesystemLabel}";
-           neededForBoot = true;
-           options = [ "ro" ];
-@@ -1246,32 +1247,6 @@ in
-       }
-     ];
- 
--    boot.initrd.systemd = lib.mkIf (config.boot.initrd.systemd.enable && cfg.writableStore) {
--      mounts = [{
--        where = "/sysroot/nix/store";
--        what = "overlay";
--        type = "overlay";
--        options = "lowerdir=/sysroot/nix/.ro-store,upperdir=/sysroot/nix/.rw-store/store,workdir=/sysroot/nix/.rw-store/work";
--        wantedBy = ["initrd-fs.target"];
--        before = ["initrd-fs.target"];
--        requires = ["rw-store.service"];
--        after = ["rw-store.service"];
--        unitConfig.RequiresMountsFor = "/sysroot/nix/.ro-store";
--      }];
--      services.rw-store = {
--        before = [ "shutdown.target" ];
--        conflicts = [ "shutdown.target" ];
--        unitConfig = {
--          DefaultDependencies = false;
--          RequiresMountsFor = "/sysroot/nix/.rw-store";
--        };
--        serviceConfig = {
--          Type = "oneshot";
--          ExecStart = "/bin/mkdir -p -m 0755 /sysroot/nix/.rw-store/store /sysroot/nix/.rw-store/work /sysroot/nix/store";
--        };
--      };
--    };
--
-     swapDevices = (if cfg.useDefaultFilesystems then mkVMOverride else mkDefault) [ ];
-     boot.initrd.luks.devices = (if cfg.useDefaultFilesystems then mkVMOverride else mkDefault) {};
- 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 29eb36ab1f28..6503aa5bda7f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -799,6 +799,7 @@ in {
+   qemu-vm-restrictnetwork = handleTest ./qemu-vm-restrictnetwork.nix {};
+   qemu-vm-volatile-root = runTest ./qemu-vm-volatile-root.nix;
+   qemu-vm-external-disk-image = runTest ./qemu-vm-external-disk-image.nix;
++  qemu-vm-store = runTest ./qemu-vm-store.nix;
+   qgis = handleTest ./qgis.nix { qgisPackage = pkgs.qgis; };
+   qgis-ltr = handleTest ./qgis.nix { qgisPackage = pkgs.qgis-ltr; };
+   qownnotes = handleTest ./qownnotes.nix {};
+diff --git a/nixos/tests/qemu-vm-store.nix b/nixos/tests/qemu-vm-store.nix
+new file mode 100644
+index 000000000000..9fb9f4baaafc
+--- /dev/null
++++ b/nixos/tests/qemu-vm-store.nix
+@@ -0,0 +1,71 @@
++{ lib, ... }: {
++
++  name = "qemu-vm-store";
++
++  meta.maintainers = with lib.maintainers; [ nikstur ];
++
++  nodes = {
++    sharedWritable = {
++      virtualisation.writableStore = true;
++    };
++
++    sharedReadOnly = {
++      virtualisation.writableStore = false;
++    };
++
++    imageWritable = {
++      virtualisation.useNixStoreImage = true;
++      virtualisation.writableStore = true;
++    };
++
++    imageReadOnly = {
++      virtualisation.useNixStoreImage = true;
++      virtualisation.writableStore = false;
++    };
++
++    fullDisk = {
++      virtualisation.useBootLoader = true;
++    };
++  };
++
++  testScript = ''
++    build_derivation = """
++      nix-build --option substitute false -E 'derivation {
++        name = "t";
++        builder = "/bin/sh";
++        args = ["-c" "echo something > $out"];
++        system = builtins.currentSystem;
++        preferLocalBuild = true;
++      }'
++    """
++
++    start_all()
++
++    with subtest("Nix Store is writable"):
++      sharedWritable.succeed(build_derivation)
++      imageWritable.succeed(build_derivation)
++      fullDisk.succeed(build_derivation)
++
++    with subtest("Nix Store is read only"):
++      sharedReadOnly.fail(build_derivation)
++      imageReadOnly.fail(build_derivation)
++
++    # Checking whether the fs type is 9P is just a proxy to test whether the
++    # Nix Store is shared. If we switch to a different technology (e.g.
++    # virtiofs) for sharing, we need to adjust these tests.
++
++    with subtest("Nix store is shared from the host via 9P"):
++      sharedWritable.succeed("findmnt --kernel --type 9P /nix/.ro-store")
++      sharedReadOnly.succeed("findmnt --kernel --type 9P /nix/.ro-store")
++
++    with subtest("Nix store is not shared via 9P"):
++      imageWritable.fail("findmnt --kernel --type 9P /nix/.ro-store")
++      imageReadOnly.fail("findmnt --kernel --type 9P /nix/.ro-store")
++
++    with subtest("Nix store is not mounted separately"):
++      rootDevice = fullDisk.succeed("stat -c %d /")
++      nixStoreDevice = fullDisk.succeed("stat -c %d /nix/store")
++      assert rootDevice == nixStoreDevice, "Nix store is mounted separately from the root fs"
++  '';
++
++}

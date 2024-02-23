@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-cpp: Force building with C++14.
-Date: Fri, 23 Feb 2024 11:20:37 +0000
-Message-ID: <290677.merged.1708687237@nixpkgs.nixlore.dev>
-In-Reply-To: <290677@nixpkgs.nixlore.dev>
-References: <290677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-language: 2.13.1 -> 2.13.2
+Date: Fri, 23 Feb 2024 11:21:20 +0000
+Message-ID: <290854.c1961152857@nixpkgs.nixlore.dev>
+In-Reply-To: <290854@nixpkgs.nixlore.dev>
+References: <290854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290677
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290854#issuecomment-1961152857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 03d5be4b0f75e34d3d51294a6a6ed77cecca8e19.
+Result of `nixpkgs-review pr 290854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.google-cloud-language
+- python311Packages.google-cloud-language.dist

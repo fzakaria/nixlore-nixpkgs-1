@@ -1,42 +1,42 @@
-From: "gytars" <gytars@users.noreply.github.com>
+From: "gytars" <161082146+gytars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eid-mw: add wrapGAppsHook
-Date: Fri, 23 Feb 2024 20:54:50 +0000
-Message-ID: <290977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eid-mw: add `wrapGAppsHook`
+Date: Fri, 23 Feb 2024 20:54:51 +0000
+Message-ID: <290977.patch.eb351bd1714a@nixpkgs.nixlore.dev>
+In-Reply-To: <290977@nixpkgs.nixlore.dev>
+References: <290977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290977/commits/eb351bd1714ad3249a556d3114f54ba08fe2aaaa
 X-GitHub-Login: gytars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 This fixes the error:
-`Settings schema 'org.gtk.Settings.FileChooser' is not installed` when trying to save during using eid-viewer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`Settings schema 'org.gtk.Settings.FileChooser' is not installed`
+when trying to save during using eid-viewer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290977
-base-commit: 937b1365a95bff3e57d8c2021a1a0824368d415d
+ pkgs/tools/security/eid-mw/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index 36f1245de43e..5a330c7126fa 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -16,6 +16,7 @@
+ , openssl
+ , p11-kit
+ , pcsclite
++, wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+ 
+-  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config makeWrapper ];
++  nativeBuildInputs = [ wrapGAppsHook autoreconfHook autoconf-archive pkg-config makeWrapper ];
+   buildInputs = [ curl gtk3 libassuan libbsd libproxy libxml2 openssl p11-kit pcsclite ];
+ 
+   preConfigure = ''

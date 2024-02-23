@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 2212 -> 2249
-Date: Fri, 23 Feb 2024 15:15:59 +0000
-Message-ID: <290904.r1898353902@nixpkgs.nixlore.dev>
-In-Reply-To: <290904@nixpkgs.nixlore.dev>
-References: <290904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-ai-generativelanguage: 0.5.2 -> 0.5.3
+Date: Fri, 23 Feb 2024 15:16:01 +0000
+Message-ID: <290792.merged.1708701361@nixpkgs.nixlore.dev>
+In-Reply-To: <290792@nixpkgs.nixlore.dev>
+References: <290792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290904#pullrequestreview-1898353902
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290792
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 5f21367669c4cf60f42de69d16d5b8105eb2b89e.

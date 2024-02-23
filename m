@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah-unwrapped: 1.34.0 -> 1.34.1
+Subject: [PATCH 1/1] python311Packages.types-awscrt: 0.20.3 -> 0.20.4
 Date: Fri, 23 Feb 2024 07:48:03 +0000
-Message-ID: <290800.patch.e7ebae2b897b@nixpkgs.nixlore.dev>
-In-Reply-To: <290800@nixpkgs.nixlore.dev>
-References: <290800@nixpkgs.nixlore.dev>
+Message-ID: <290801.patch.bf9d72cfb257@nixpkgs.nixlore.dev>
+In-Reply-To: <290801@nixpkgs.nixlore.dev>
+References: <290801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290800/commits/e7ebae2b897ba5ac7d0cd23b0bad463d65c2b3af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290801/commits/bf9d72cfb257592c4a8d61df681935353b67f9d3
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/youtype/types-awscrt/releases/tag/0.20.4
 ---
- pkgs/development/tools/buildah/default.nix | 4 ++--
+ pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index f67dba03c365..cc90695ff71f 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
+index c2adf4dd7b7b..ad5041ddea67 100644
+--- a/pkgs/development/python-modules/types-awscrt/default.nix
++++ b/pkgs/development/python-modules/types-awscrt/default.nix
+@@ -7,7 +7,7 @@
  
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.34.0";
-+  version = "1.34.1";
+ buildPythonPackage rec {
+   pname = "types-awscrt";
+-  version = "0.20.3";
++  version = "0.20.4";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    hash = "sha256-LX7yc2FnCiquHV/tESJV/VkuUYXbRNSxmMzVpSz/F8w=";
-+    hash = "sha256-0mH6s9BSTkXutwYVG3EpqEcildO3g37Us4pdTmLPcAQ=";
+   disabled = pythonOlder "3.7";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "types_awscrt";
+     inherit version;
+-    hash = "sha256-BqhZGJoynKjmbVbO7vI5FIjjm4ePvSFB8RXqtNQW/iI=";
++    hash = "sha256-ECRVcMcoXpSTYrSucQxUvyhdZKJ0U9QnYkd7zuXNd6M=";
    };
  
-   outputs = [ "out" "man" ];
+   nativeBuildInputs = [

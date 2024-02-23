@@ -1,27 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Fri, 23 Feb 2024 12:10:49 +0000
-Message-ID: <290715.rc1500575239@nixpkgs.nixlore.dev>
-In-Reply-To: <290715.rc1500067917@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev> <290715.rc1500067917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdriverio: init at 8.32.2
+Date: Fri, 23 Feb 2024 12:12:20 +0000
+Message-ID: <290867.c1961219874@nixpkgs.nixlore.dev>
+In-Reply-To: <290867@nixpkgs.nixlore.dev>
+References: <290867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1500575239
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290867#issuecomment-1961219874
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +
-> +      # https://github.com/NixOS/nixpkgs/blob/763e59ffedb5c25774387bf99bc725df5df82d10/pkgs/applications/misc/pot/default.nix#L56
-> +      installPhase = ''
-> +        runHook preInstall
-> +
-> +        export HOME=$(mktemp -d)
-> +        pnpm config set store-dir $out
-> +        pnpm install --frozen-lockfile --ignore-script
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I don't think we have any guarantees here. So far `vesktop` has been using this, and it seems to be fairly stable
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3500

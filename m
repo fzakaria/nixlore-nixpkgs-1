@@ -1,29 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cri-o: 1.29.1 -> 1.29.2
-Date: Fri, 23 Feb 2024 21:42:52 +0000
-Message-ID: <290783.rc1501202022@nixpkgs.nixlore.dev>
-In-Reply-To: <290783.patch.50f953be9b5b@nixpkgs.nixlore.dev>
-References: <290783@nixpkgs.nixlore.dev> <290783.patch.50f953be9b5b@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 21:42:55 +0000
+Message-ID: <290783.r1898986988@nixpkgs.nixlore.dev>
+In-Reply-To: <290783@nixpkgs.nixlore.dev>
+References: <290783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290783#discussion_r1501202022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290783#pullrequestreview-1898986988
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-> @@ -15,13 +15,13 @@
-> [...]
-> +  version = "1.29.2";
->  
->    src = fetchFromGitHub {
->      owner = "cri-o";
->      repo = "cri-o";
->      rev = "v${version}";
-> -    sha256 = "sha256-RL4JkEJMVduG06udIVlVdr+bj9wIGbun3rpeTCUehhk=";
-> +    sha256 = "sha256-il28u2+Jv2gh6XqRV4y6u0FDZ4flmcp+bOj9aibL+ro=";
-
-```suggestion
-    hash = "sha256-il28u2+Jv2gh6XqRV4y6u0FDZ4flmcp+bOj9aibL+ro=";
-```
+Changes requested.

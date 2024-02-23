@@ -1,25 +1,20 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update `ociTools.buildContainer` to the newest OCI runtime spec
-Date: Fri, 23 Feb 2024 12:51:27 +0000
-Message-ID: <290882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-23.11]_=5F1password-gui:_8.10.24_?= =?utf-8?q?=E2=86=92_8.10.26?=
+Date: Fri, 23 Feb 2024 12:51:48 +0000
+Message-ID: <290883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290882
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290883
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ociTools.buildContainer` currently follows the 1.0.0 spec (see #290881 for a slight deviation from that spec). However, the latest runtime spec is at 1.2.0.
+Bot-based backport to `release-23.11`, triggered by a label in #290738.
 
-I haven't done the effort to see what changed and what should change in the code to follow the latest spec, but this issue serves as a way to track this work for whoever decides to take it on.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290882
+GitHub: https://github.com/NixOS/nixpkgs/pull/290883
+base-commit: 9a2c9ae66c69db95e936d7beaf16ad8c8e08079b

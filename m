@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openorienteering-mapper: fix on darwin
-Date: Fri, 23 Feb 2024 11:05:36 +0000
-Message-ID: <290676.c1961130980@nixpkgs.nixlore.dev>
-In-Reply-To: <290676@nixpkgs.nixlore.dev>
-References: <290676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-texttospeech: 2.16.1 -> 2.16.2
+Date: Fri, 23 Feb 2024 11:09:53 +0000
+Message-ID: <290851.c1961136783@nixpkgs.nixlore.dev>
+In-Reply-To: <290851@nixpkgs.nixlore.dev>
+References: <290851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290676#issuecomment-1961130980
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290851#issuecomment-1961136783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 290851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3499
+  2 packages built:
+
+- python311Packages.google-cloud-texttospeech
+- python311Packages.google-cloud-texttospeech.dist

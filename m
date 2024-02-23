@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.47 -> 1.34.48
-Date: Fri, 23 Feb 2024 15:17:58 +0000
-Message-ID: <290786.merged.1708701478@nixpkgs.nixlore.dev>
-In-Reply-To: <290786@nixpkgs.nixlore.dev>
-References: <290786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-component: 0.7.1 -> 0.8.0
+Date: Fri, 23 Feb 2024 15:18:05 +0000
+Message-ID: <290799.c1961516749@nixpkgs.nixlore.dev>
+In-Reply-To: <290799@nixpkgs.nixlore.dev>
+References: <290799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290786
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290799#issuecomment-1961516749
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2127e1c516a1dca100acea02d51dffd6ebe39b3d.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-290799-to-release-23.11 origin/release-23.11
+cd .worktree/backport-290799-to-release-23.11
+git switch --create backport-290799-to-release-23.11
+git cherry-pick -x 5bd5143989bd1d24c7cd1ec5c15c9fe51ba3176c
+```

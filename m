@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvtop-amd: 3.0.2 -> 3.1.0
-Date: Fri, 23 Feb 2024 22:14:59 +0000
-Message-ID: <290998.patch.d3adf6d0b3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <290998@nixpkgs.nixlore.dev>
-References: <290998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
+Date: Fri, 23 Feb 2024 22:15:00 +0000
+Message-ID: <290949.c1962073076@nixpkgs.nixlore.dev>
+In-Reply-To: <290949@nixpkgs.nixlore.dev>
+References: <290949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290998/commits/d3adf6d0b3cba7f39c107c212157a86803999392
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-1962073076
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/nvtop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+hmm, i'm a little busy right now but it seems like it could be fixed by updating the freeimage derivation and unmarking it as unsecure.
 
-diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
-index e47291207f08..618bd9c3b2d5 100644
---- a/pkgs/tools/system/nvtop/default.nix
-+++ b/pkgs/tools/system/nvtop/default.nix
-@@ -28,13 +28,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nvtop";
--  version = "3.0.2";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Syllo";
-     repo = "nvtop";
-     rev = version;
--    hash = "sha256-SHKdjzbc3ZZfOW2p8RLFRKKBfLnO+Z8/bKVxcdLLqxw=";
-+    hash = "sha256-MkkBY2PR6FZnmRMqv9MWqwPWRgixfkUQW5TWJtHEzwA=";
-   };
- 
-   cmakeFlags = with lib; [
+I'd say that's probably my biggest gripe with nixos, not being able to update my whole system because megasync (or one of a few packages) broke again, having a temporary / hotfix --ignore feature woul be practical.
+i'll see if i can find some time for it next week, otherwise it shouldn't be too much effort if someone wants to do it before i do.

@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: drop scripted initrd networking
-Date: Fri, 23 Feb 2024 18:44:00 +0000
-Message-ID: <287043.c1961820486@nixpkgs.nixlore.dev>
-In-Reply-To: <287043@nixpkgs.nixlore.dev>
-References: <287043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.15 -> 0.5.17
+Date: Fri, 23 Feb 2024 18:46:51 +0000
+Message-ID: <286823.r1898731606@nixpkgs.nixlore.dev>
+In-Reply-To: <286823@nixpkgs.nixlore.dev>
+References: <286823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043#issuecomment-1961820486
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286823#pullrequestreview-1898731606
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that even a necessary condition?
+Approved.
 
-Not really, but replicating stage2 networking in stage1 is painful with scripted networking. Not having to even think about it would be awesome
+Reviewed-by: drupol <drupol@users.noreply.github.com>

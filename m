@@ -1,101 +1,49 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] incus: fix broken custom storage volume
-Date: Fri, 23 Feb 2024 19:52:51 +0000
-Message-ID: <290959.patch.d6e0a2203305@nixpkgs.nixlore.dev>
-In-Reply-To: <290959@nixpkgs.nixlore.dev>
-References: <290959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgmodeler: 1.0.6 -> 1.1.0
+Date: Fri, 23 Feb 2024 19:54:11 +0000
+Message-ID: <290960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290959/commits/d6e0a2203305a9255619d79d91170d690cc8b62c
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290960
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus/client.nix    |  3 ++-
- pkgs/by-name/in/incus/latest.nix    |  7 +++++++
- pkgs/by-name/in/incus/lts.nix       |  2 +-
- pkgs/by-name/in/incus/unwrapped.nix | 12 +++++++++---
- 4 files changed, 19 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/in/incus/client.nix b/pkgs/by-name/in/incus/client.nix
-index 46bf691c6951..76f792377b10 100644
---- a/pkgs/by-name/in/incus/client.nix
-+++ b/pkgs/by-name/in/incus/client.nix
-@@ -3,12 +3,13 @@
- 
-   lib,
-   buildGoModule,
-+  fetchpatch,
-   fetchFromGitHub,
-   installShellFiles,
- }:
- let
-   releaseFile = if lts then ./lts.nix else ./latest.nix;
--  inherit (import releaseFile) version hash vendorHash;
-+  inherit (import releaseFile { inherit fetchpatch; }) version hash vendorHash;
- in
- 
- buildGoModule rec {
-diff --git a/pkgs/by-name/in/incus/latest.nix b/pkgs/by-name/in/incus/latest.nix
-index b4e25bdb7a4f..78c09a857488 100644
---- a/pkgs/by-name/in/incus/latest.nix
-+++ b/pkgs/by-name/in/incus/latest.nix
-@@ -1,5 +1,12 @@
-+{ fetchpatch }:
- {
-   hash = "sha256-tGuAS0lZvoYb+TvmCklQ8TADZhbm4w/lhdI0ycS4/0o=";
-   version = "0.6.0";
-   vendorHash = "sha256-+WmgLOEBJ/7GF596iiTgyTPxn8l+hE6RVqjLKfCi5rs=";
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/lxc/incus/pull/529.patch";
-+      hash = "sha256-2aaPrzW/LVJidWeom0rqYOGpT2gvuV1yHLJN/TwQ1fk=";
-+    })
-+  ];
- }
-diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-index d70793f94dfa..a78deb48e23b 100644
---- a/pkgs/by-name/in/incus/lts.nix
-+++ b/pkgs/by-name/in/incus/lts.nix
-@@ -1,3 +1,3 @@
- # this release doesn't exist yet, but satisfay the by-name checks
- # will be added as incus-lts in all-packages.nix once ready
--{ }
-+_: { }
-diff --git a/pkgs/by-name/in/incus/unwrapped.nix b/pkgs/by-name/in/incus/unwrapped.nix
-index 73257c583940..7a28737ea390 100644
---- a/pkgs/by-name/in/incus/unwrapped.nix
-+++ b/pkgs/by-name/in/incus/unwrapped.nix
-@@ -3,6 +3,7 @@
- 
-   lib,
-   buildGoModule,
-+  fetchpatch,
-   fetchFromGitHub,
-   writeShellScript,
-   acl,
-@@ -19,14 +20,19 @@
- 
- let
-   releaseFile = if lts then ./lts.nix else ./latest.nix;
--  inherit (import releaseFile) version hash vendorHash;
-+  inherit (import releaseFile { inherit fetchpatch; })
-+    version
-+    hash
-+    patches
-+    vendorHash
-+    ;
-   name = "incus${lib.optionalString lts "-lts"}";
- in
- 
--buildGoModule rec {
-+buildGoModule {
-   pname = "${name}-unwrapped";
- 
--  inherit vendorHash version;
-+  inherit patches vendorHash version;
- 
-   src = fetchFromGitHub {
-     owner = "lxc";
+Today, pgmodeler v1.1.0 [has been released](https://github.com/pgmodeler/pgmodeler/releases/tag/v1.1.0).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290960
+base-commit: 535e77d73023b4fe1c492559d62e3e0d06365850

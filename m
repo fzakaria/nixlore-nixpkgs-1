@@ -1,157 +1,55 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] telescope: migrate to by-name
-Date: Fri, 23 Feb 2024 19:17:54 +0000
-Message-ID: <290955.patch.62d5a05922e1@nixpkgs.nixlore.dev>
-In-Reply-To: <290955@nixpkgs.nixlore.dev>
-References: <290955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] dav1d: add patch for CVE-2024-1580
+Date: Fri, 23 Feb 2024 19:18:22 +0000
+Message-ID: <290956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290955/commits/62d5a05922e1d017a555a8c34a16502ac5a2122e
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290956
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/telescope/default.nix | 55 -------------------
- pkgs/by-name/te/telescope/package.nix         | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 55 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/telescope/default.nix
- create mode 100644 pkgs/by-name/te/telescope/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/telescope/default.nix b/pkgs/applications/networking/browsers/telescope/default.nix
-deleted file mode 100644
-index 610a93ce84cc..000000000000
---- a/pkgs/applications/networking/browsers/telescope/default.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, pkg-config
--, bison
--, libevent
--, libgrapheme
--, libressl
--, ncurses
--, autoreconfHook
--, buildPackages
--, memstreamHook
--}:
--
--stdenv.mkDerivation rec {
--  pname = "telescope";
--  version = "0.9";
--
--  src = fetchFromGitHub {
--    owner = "omar-polo";
--    repo = pname;
--    rev = version;
--    hash = "sha256-eGntAAaKSwusm3e0zDXZmV9D5uX/uThPvQ5OjPNsxZ8=";
--  };
--
--  postPatch = ''
--    # Remove bundled libraries
--    rm -r libgrapheme
--  '';
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    bison
--  ];
--
--  buildInputs = [
--    libevent
--    libgrapheme
--    libressl
--    ncurses
--  ] ++ lib.optional stdenv.isDarwin memstreamHook;
--
--  configureFlags = [
--    "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
--  ];
--
--  meta = with lib; {
--    description = "Telescope is a w3m-like browser for Gemini";
--    homepage = "https://telescope.omarpolo.com/";
--    license = licenses.isc;
--    maintainers = with maintainers; [ heph2 ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/by-name/te/telescope/package.nix b/pkgs/by-name/te/telescope/package.nix
-new file mode 100644
-index 000000000000..610a93ce84cc
---- /dev/null
-+++ b/pkgs/by-name/te/telescope/package.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, pkg-config
-+, bison
-+, libevent
-+, libgrapheme
-+, libressl
-+, ncurses
-+, autoreconfHook
-+, buildPackages
-+, memstreamHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "telescope";
-+  version = "0.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "omar-polo";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-eGntAAaKSwusm3e0zDXZmV9D5uX/uThPvQ5OjPNsxZ8=";
-+  };
-+
-+  postPatch = ''
-+    # Remove bundled libraries
-+    rm -r libgrapheme
-+  '';
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    bison
-+  ];
-+
-+  buildInputs = [
-+    libevent
-+    libgrapheme
-+    libressl
-+    ncurses
-+  ] ++ lib.optional stdenv.isDarwin memstreamHook;
-+
-+  configureFlags = [
-+    "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Telescope is a w3m-like browser for Gemini";
-+    homepage = "https://telescope.omarpolo.com/";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ heph2 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac288e4d8f77..d1e742b11285 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13764,8 +13764,6 @@ with pkgs;
- 
-   teler = callPackage ../tools/security/teler { };
- 
--  telescope = callPackage ../applications/networking/browsers/telescope { };
--
-   termcolor = callPackage ../development/libraries/termcolor { };
- 
-   termscp = callPackage ../tools/networking/termscp {
+https://nvd.nist.gov/vuln/detail/CVE-2024-1580
+
+Commit deduced from vulnerability description, commit message and timing just before 1.4.0 release.
+
+Upstream already bumped to 1.4.0 in #288951
+
+Also built `ffmpeg_5` & `ffmpeg_4`. Built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux`, `pkgsLLVM` variants and built on aarch64-linux.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290956
+base-commit: 9c33f1ec455ee7fa3427409f8a2ce667ad2a2447

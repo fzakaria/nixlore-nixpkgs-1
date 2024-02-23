@@ -1,49 +1,43 @@
-From: "Elserjo" <Elserjo@users.noreply.github.com>
+From: "Serg" <reznov90210@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: add disable update patch
-Date: Fri, 23 Feb 2024 08:06:14 +0000
-Message-ID: <290805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: add disable update patch
+Date: Fri, 23 Feb 2024 08:06:15 +0000
+Message-ID: <290805.patch.d5decf6e964b@nixpkgs.nixlore.dev>
+In-Reply-To: <290805@nixpkgs.nixlore.dev>
+References: <290805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290805/commits/d5decf6e964b50425195ea8fd831931bb10b064f
 X-GitHub-Login: Elserjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This patch from Debian removes check for update function. It will no longer available from "File - Check For Update" and "File - Preferences - Update".
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/virtualization/virtualbox/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290805
-base-commit: f63ce824cd2f036216eb5f637dfef31e1a03ee89
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 948a8da2da7b..ebea2b78f50d 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -1,4 +1,4 @@
+-{ config, stdenv, fetchurl, lib, acpica-tools, dev86, pam, libxslt, libxml2, wrapQtAppsHook
++{ config, stdenv, fetchurl, fetchpatch, lib, acpica-tools, dev86, pam, libxslt, libxml2, wrapQtAppsHook
+ , libX11, xorgproto, libXext, libXcursor, libXmu, libIDL, SDL2, libcap, libGL, libGLU
+ , libpng, glib, lvm2, libXrandr, libXinerama, libopus, libtpms, qtbase, qtx11extras
+ , qttools, qtsvg, qtwayland, pkg-config, which, docbook_xsl, docbook_xml_dtd_43
+@@ -85,7 +85,13 @@ in stdenv.mkDerivation {
+   patches =
+      optional enableHardening ./hardened.patch
+      # Since VirtualBox 7.0.8, VBoxSDL requires SDL2, but the build framework uses SDL1
+-  ++ optional (!headless) ./fix-sdl.patch
++  ++ optionals (!headless) [ ./fix-sdl.patch
++     # No update patch disables check for update function
++     # https://bugs.launchpad.net/ubuntu/+source/virtualbox-ose/+bug/272212
++     (fetchpatch {
++       url = "https://salsa.debian.org/pkg-virtualbox-team/virtualbox/-/raw/debian/${version}-dfsg-1/debian/patches/16-no-update.patch";
++       hash = "sha256-UJHpuB6QB/BbxJorlqZXUF12lgq8gbLMRHRMsbyqRpY=";
++     })]
+   ++ [ ./extra_symbols.patch ]
+      # When hardening is enabled, we cannot use wrapQtApp to ensure that VirtualBoxVM sees
+      # the correct environment variables needed for Qt to work, specifically QT_PLUGIN_PATH.

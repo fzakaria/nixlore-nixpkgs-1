@@ -1,42 +1,27 @@
-From: "gytars" <161082146+gytars@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eid-mw: add `wrapGAppsHook`
-Date: Fri, 23 Feb 2024 20:54:51 +0000
-Message-ID: <290977.patch.eb351bd1714a@nixpkgs.nixlore.dev>
-In-Reply-To: <290977@nixpkgs.nixlore.dev>
-References: <290977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.google-cloud-artifact-registry: 1.11.1 -> 1.11.2
+Date: Fri, 23 Feb 2024 20:58:04 +0000
+Message-ID: <290961.rc1501158895@nixpkgs.nixlore.dev>
+In-Reply-To: <290961.patch.d93fb37c335a@nixpkgs.nixlore.dev>
+References: <290961@nixpkgs.nixlore.dev> <290961.patch.d93fb37c335a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290977/commits/eb351bd1714ad3249a556d3114f54ba08fe2aaaa
-X-GitHub-Login: gytars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290961#discussion_r1501158895
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the error:
-`Settings schema 'org.gtk.Settings.FileChooser' is not installed`
-when trying to save during using eid-viewer.
----
- pkgs/tools/security/eid-mw/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+> @@ -1,27 +1,38 @@
+> [...]
+>  , grpc-google-iam-v1
+> -, lib
+> +, proto-plus
+> +, protobuf
+>  , pytestCheckHook
+>  , pythonOlder
+> +, setuptools
+>  }:
 
-diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
-index 36f1245de43e..5a330c7126fa 100644
---- a/pkgs/tools/security/eid-mw/default.nix
-+++ b/pkgs/tools/security/eid-mw/default.nix
-@@ -16,6 +16,7 @@
- , openssl
- , p11-kit
- , pcsclite
-+, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
-   '';
- 
- 
--  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config makeWrapper ];
-+  nativeBuildInputs = [ wrapGAppsHook autoreconfHook autoconf-archive pkg-config makeWrapper ];
-   buildInputs = [ curl gtk3 libassuan libbsd libproxy libxml2 openssl p11-kit pcsclite ];
- 
-   preConfigure = ''
+nit: let's keep these alphabetical

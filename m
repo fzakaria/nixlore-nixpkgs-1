@@ -1,22 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] higan: 115-unstable-2023-11-13 -> 115-unstable-2024-02-17
-Date: Fri, 23 Feb 2024 13:04:37 +0000
-Message-ID: <290063.rc1500634337@nixpkgs.nixlore.dev>
-In-Reply-To: <290063.rc1499824771@nixpkgs.nixlore.dev>
-References: <290063@nixpkgs.nixlore.dev> <290063.rc1499824771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xsdata: 24.1 -> 24.2.1
+Date: Fri, 23 Feb 2024 17:16:31 +0000
+Message-ID: <290115.merged.1708708591@nixpkgs.nixlore.dev>
+In-Reply-To: <290115@nixpkgs.nixlore.dev>
+References: <290115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290063#discussion_r1500634337
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290115
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/bsnes/higan/default.nix b/pkgs/applications/emulators/bsnes/higan/default.nix
-> @@ -152,7 +171,6 @@ stdenv.mkDerivation rec {
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ AndersonTorres ];
->      platforms = platforms.unix;
-> -    broken = stdenv.isDarwin;
-
-I will break this again.
+Merged into master as b093dd8294d77aeb761a6f3c616e9e3dd9578c20.

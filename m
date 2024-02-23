@@ -1,96 +1,107 @@
 From: "pcasaretto" <pcasaretto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] wip
-Date: Fri, 23 Feb 2024 08:34:40 +0000
-Message-ID: <290808.patch.e2534cf8e0d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] wip on correto11 build
+Date: Fri, 23 Feb 2024 08:34:41 +0000
+Message-ID: <290808.patch.c6584912be2f@nixpkgs.nixlore.dev>
 In-Reply-To: <290808@nixpkgs.nixlore.dev>
 References: <290808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808/commits/e2534cf8e0d58284b5dfbb596b4834d925807279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808/commits/c6584912be2fadc6c7ba3cb9c284ecc0e3645e13
 X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/corretto/17.nix    |  5 ++---
- .../compilers/corretto/mk-corretto.nix        | 19 ++++++++++++++++---
- pkgs/top-level/java-packages.nix              |  3 +--
- 3 files changed, 19 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/corretto/11.nix    |  5 ++-
+ .../compilers/corretto/mk-corretto.nix        | 34 ++++++-------------
+ 2 files changed, 14 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/compilers/corretto/17.nix b/pkgs/development/compilers/corretto/17.nix
-index 558c1e7e675a..66f8468a4b1d 100644
---- a/pkgs/development/compilers/corretto/17.nix
-+++ b/pkgs/development/compilers/corretto/17.nix
-@@ -11,13 +11,12 @@
+diff --git a/pkgs/development/compilers/corretto/11.nix b/pkgs/development/compilers/corretto/11.nix
+index e5af5c3a55d6..f7b897224ca8 100644
+--- a/pkgs/development/compilers/corretto/11.nix
++++ b/pkgs/development/compilers/corretto/11.nix
+@@ -9,11 +9,14 @@
+ , testers
+ , which
  , xcbuild
- , zip
- , coreutils
--, xattr
--, setfile
++, zip
 +, darwin
++, cups
  }:
  
  let
    corretto = import ./mk-corretto.nix {
--    inherit lib stdenv autoconf rsync runCommand testers which xcbuild zip coreutils xattr setfile;
-+    inherit lib stdenv autoconf rsync runCommand testers which xcbuild zip coreutils darwin;
-     jdk = jdk17;
+-    inherit lib stdenv autoconf rsync runCommand testers which xcbuild;
++    inherit lib stdenv autoconf rsync runCommand testers which xcbuild zip darwin cups;
+     jdk = jdk11;
      gradle = gradle_7;
-     version = "17.0.8.8.1";
+     version = "11.0.20.9.1";
 diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
-index adcd5efd734a..49a555d39a43 100644
+index 49a555d39a43..b2bbbbdd3104 100644
 --- a/pkgs/development/compilers/corretto/mk-corretto.nix
 +++ b/pkgs/development/compilers/corretto/mk-corretto.nix
-@@ -12,8 +12,7 @@
+@@ -11,8 +11,8 @@
+ , which
  , xcbuild
  , zip
- , coreutils
--, xattr
--, setfile
-+, darwin
+-, coreutils
+ , darwin
++, cups
  }:
  
  # Each Corretto version is based on a corresponding OpenJDK version. So
-@@ -28,12 +27,26 @@ let
-   # The version scheme is different between OpenJDK & Corretto.
+@@ -28,33 +28,17 @@ let
    # See https://github.com/corretto/corretto-17/blob/release-17.0.8.8.1/build.gradle#L40
    # "major.minor.security.build.revision"
-+  #
-+  appleFrameworks = darwin.apple_sdk_11_0.frameworks;
-+  metalFrameworks = [
-+    appleFrameworks.Accelerate
-+    appleFrameworks.Metal
-+    appleFrameworks.MetalKit
-+    appleFrameworks.MetalPerformanceShaders
-+  ];
-+
+   #
+-  appleFrameworks = darwin.apple_sdk_11_0.frameworks;
+-  metalFrameworks = [
+-    appleFrameworks.Accelerate
+-    appleFrameworks.Metal
+-    appleFrameworks.MetalKit
+-    appleFrameworks.MetalPerformanceShaders
+-  ];
+-
  in
  jdk.overrideAttrs (finalAttrs: oldAttrs: {
    inherit pname version src;
    name = "${pname}-${version}";
  
--  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ jdk gradle rsync ] ++ lib.optionals stdenv.isDarwin [ coreutils zip autoconf which xcbuild xattr setfile ];
-+  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ jdk gradle rsync ] ++ lib.optionals stdenv.isDarwin
-+    (
-+    [ coreutils zip autoconf which xcbuild darwin.xattr darwin.stubs.setfile ]
-+      ++
-+      metalFrameworks
-+    );
+-  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ jdk gradle rsync ] ++ lib.optionals stdenv.isDarwin
+-    (
+-    [ coreutils zip autoconf which xcbuild darwin.xattr darwin.stubs.setfile ]
+-      ++
+-      metalFrameworks
+-    );
+-
+-  configurePhase = ''
+-    runHook preConfigure
++      # Fix "error: 'ptrauth.h' file not found"
++  env.NIX_CFLAGS_COMPILE="-I${darwin.xnu}/Library/Frameworks/Kernel.framework/Versions/A/Headers";
  
-   configurePhase = ''
-     runHook preConfigure
-diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index 5ce121017268..fb24984c3257 100644
---- a/pkgs/top-level/java-packages.nix
-+++ b/pkgs/top-level/java-packages.nix
-@@ -97,8 +97,7 @@ in {
+-    bash configure --with-xcode-path=$(xcode-select -p)
  
-     corretto11 = callPackage ../development/compilers/corretto/11.nix { };
-     corretto17 = callPackage ../development/compilers/corretto/17.nix {
--      xattr=darwin.xattr;
--      setfile=darwin.stubs.setfile;
-+      darwin=darwin;
-     };
-     corretto19 = callPackage ../development/compilers/corretto/19.nix { };
+-    runHook postConfigure
+-  '';
++  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ jdk gradle rsync ] ++ lib.optionals stdenv.isDarwin [ zip autoconf which xcbuild darwin.xattr darwin.stubs.setfile cups darwin.xnu ];
++   
  
+   postPatch = ''
+     # The rpm/deb task definitions require a Gradle plugin which we don't
+@@ -85,10 +69,12 @@ jdk.overrideAttrs (finalAttrs: oldAttrs: {
+       # OS X ..." because $HOME/.gradle is not accessible.
+       export GRADLE_USER_HOME=$(mktemp -d)
+ 
+-      # Corretto's actual built is triggered via `gradle`.
+-      gradle --console=plain --no-daemon ${task}
++      # Fix "configure: error: Invalid SDK or SYSROOT path, dependent framework headers not found"
++      # Fix error: 'new' file not found
++      # Fix missing cups
++      export EXTRA_CORRETTO_CONFIG_OPTIONS="--with-xcode-path=$(xcode-select -p) --disable-precompiled-headers --with-cups=${cups.dev}"
+ 
+-      set -xv
++      gradle -Pcorretto.extra_config="$EXTRA_CORRETTO_CONFIG_OPTIONS" --console=plain --no-daemon ${task}
+ 
+       # Prepare for the installPhase so that it looks like if a normal
+       # OpenJDK had been built.

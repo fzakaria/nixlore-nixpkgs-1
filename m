@@ -1,51 +1,137 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-meta: 1.16.0 -> 1.18.1
-Date: Fri, 23 Feb 2024 12:18:17 +0000
-Message-ID: <290873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-meta: 1.16.0 -> 1.18.1
+Date: Fri, 23 Feb 2024 12:18:18 +0000
+Message-ID: <290873.patch.b16061a47095@nixpkgs.nixlore.dev>
+In-Reply-To: <290873@nixpkgs.nixlore.dev>
+References: <290873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290873/commits/b16061a4709510636cc4aad797c37271f186c12e
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/MetaCubeX/mihomo/tree/Alpha
-https://github.com/MetaCubeX/mihomo/compare/v1.16.0...v1.18.1
- https://github.com/NixOS/nixpkgs/pull/271658
-As an optional replacement of ^ since there seems nobody wanna merge that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clash-meta/package.nix       | 45 ++++++++++++++++++++
+ pkgs/tools/networking/clash-meta/default.nix | 45 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/cl/clash-meta/package.nix
+ delete mode 100644 pkgs/tools/networking/clash-meta/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290873
-base-commit: b13bb492c717df11eaf63ad4af9a6d143b2fb8fa
+diff --git a/pkgs/by-name/cl/clash-meta/package.nix b/pkgs/by-name/cl/clash-meta/package.nix
+new file mode 100644
+index 000000000000..5ebb461a595b
+--- /dev/null
++++ b/pkgs/by-name/cl/clash-meta/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "clash-meta";
++  version = "1.18.1";
++
++  src = fetchFromGitHub {
++    owner = "MetaCubeX";
++    repo = "mihomo";
++    rev = "v${version}";
++    hash = "sha256-ezOkDrpytZQdc+Txe4eUyuWY6oipn9jIrmu7aO8lNlQ=";
++  };
++
++  vendorHash = "sha256-tvPR5kAta4MlMTwjfxwVOacRr2nVpfalbN08mfxml64=";
++
++  excludedPackages = [ "./test" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/metacubex/mihomo/constant.Version=${version}"
++  ];
++
++  tags = [
++    "with_gvisor"
++  ];
++
++  # network required
++  doCheck = false;
++
++  postInstall = ''
++    mv $out/bin/mihomo $out/bin/clash-meta
++  '';
++
++  meta = with lib; {
++    description = "A rule-based tunnel in Go. Present named mihomo";
++    homepage = "https://github.com/MetaCubeX/mihomo";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ oluceps ];
++    mainProgram = "clash-meta";
++  };
++}
+diff --git a/pkgs/tools/networking/clash-meta/default.nix b/pkgs/tools/networking/clash-meta/default.nix
+deleted file mode 100644
+index 2ec32960d7fa..000000000000
+--- a/pkgs/tools/networking/clash-meta/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-}:
+-buildGoModule rec {
+-  pname = "clash-meta";
+-  version = "1.16.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "MetaCubeX";
+-    repo = "Clash.Meta";
+-    rev = "v${version}";
+-    hash = "sha256-ORyjCYf2OPrSt/juiBk0Gf2Az4XoZipKBWWFXf8nIqE=";
+-  };
+-
+-  vendorHash = "sha256-ySCmHLuMTCxBcAYo7YD8zOpUAa90PQmeLLt+uOn40Pk=";
+-
+-  # Do not build testing suit
+-  excludedPackages = [ "./test" ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/Dreamacro/clash/constant.Version=${version}"
+-  ];
+-
+-  tags = [
+-    "with_gvisor"
+-  ];
+-
+-  # network required
+-  doCheck = false;
+-
+-  postInstall = ''
+-    mv $out/bin/clash $out/bin/clash-meta
+-  '';
+-
+-  meta = with lib; {
+-    description = "Another Clash Kernel";
+-    homepage = "https://github.com/MetaCubeX/Clash.Meta";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ oluceps ];
+-    mainProgram = "clash-meta";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed729a17982f..4af99a0f2fae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4718,8 +4718,6 @@ with pkgs;
+ 
+   clash-geoip = callPackage ../data/misc/clash-geoip { };
+ 
+-  clash-meta = callPackage ../tools/networking/clash-meta { };
+-
+   clash-verge = callPackage ../applications/networking/clash-verge { };
+ 
+   clevercsv = with python3Packages; toPythonApplication clevercsv;

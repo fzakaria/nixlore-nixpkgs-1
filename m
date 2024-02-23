@@ -1,51 +1,49 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pg_featureserv: install assets and configuration file
-Date: Fri, 23 Feb 2024 15:42:56 +0000
-Message-ID: <290909.patch.31d75ec2539f@nixpkgs.nixlore.dev>
-In-Reply-To: <290909@nixpkgs.nixlore.dev>
-References: <290909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lucenepp: Build with C++14 instead of C++11.
+Date: Fri, 23 Feb 2024 15:43:58 +0000
+Message-ID: <290910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290909/commits/31d75ec2539fd4652b9bebd6bac9f23a45eba5e9
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290910
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../geospatial/pg_featureserv/default.nix     | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/servers/geospatial/pg_featureserv/default.nix b/pkgs/servers/geospatial/pg_featureserv/default.nix
-index b6e68eb946e2..04a226650ac5 100644
---- a/pkgs/servers/geospatial/pg_featureserv/default.nix
-+++ b/pkgs/servers/geospatial/pg_featureserv/default.nix
-@@ -13,8 +13,28 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-BHiEVyi3FXPovYy3iDP8q+y+LgfI4ElDPVZexd7nnuo=";
- 
-+  postPatch = ''
-+    # fix default configuration file location
-+    substituteInPlace \
-+      internal/conf/config.go \
-+      --replace-fail "viper.AddConfigPath(\"/etc\")" "viper.AddConfigPath(\"$out/share/config\")"
-+
-+    # fix assets location in configuration file
-+    substituteInPlace \
-+      config/pg_featureserv.toml.example \
-+      --replace-fail "AssetsPath = \"./assets\"" "AssetsPath = \"$out/share/assets\""
-+  '';
-+
-   ldflags = [ "-s" "-w" "-X github.com/CrunchyData/pg_featureserv/conf.setVersion=${version}" ];
- 
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -r assets $out/share
-+
-+    mkdir -p $out/share/config
-+    cp config/pg_featureserv.toml.example $out/share/config/pg_featureserv.toml
-+  '';
-+
-   meta = with lib; {
-     description = "Lightweight RESTful Geospatial Feature Server for PostGIS in Go";
-     homepage = "https://github.com/CrunchyData/pg_featureserv";
+#282245 breaks C++11 compatibility.  This change therefore makes lucenepp build using C++14.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290910
+base-commit: 6d8aba54f305eb12a57d92ad4eaeb42049961f19

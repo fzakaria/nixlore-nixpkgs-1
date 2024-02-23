@@ -1,27 +1,29 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] svndumpsanitizer: init at 2.0.7
-Date: Thu, 22 Feb 2024 23:32:42 +0000
-Message-ID: <282398.rc1500066925@nixpkgs.nixlore.dev>
-In-Reply-To: <282398.rc1499774338@nixpkgs.nixlore.dev>
-References: <282398@nixpkgs.nixlore.dev> <282398.rc1499774338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pipewire: add configPackages options
+Date: Fri, 23 Feb 2024 07:02:13 +0000
+Message-ID: <282377.rc1500270045@nixpkgs.nixlore.dev>
+In-Reply-To: <282377.rc1499131880@nixpkgs.nixlore.dev>
+References: <282377@nixpkgs.nixlore.dev> <282377.rc1499131880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282398#discussion_r1500066925
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#discussion_r1500270045
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/svndumpsanitizer/package.nix b/pkgs/by-name/sv/svndumpsanitizer/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
+> @@ -23,51 +23,102 @@ in
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm555 svndumpsanitizer -t $out/bin
-> +    runHook postInstall
-> +  '';
-> +  meta = with lib; {
-> +    description = "Alternative to svndumpfilter that discovers which nodes should actually be kept";
-> +    homepage = "https://miria.homelinuxserver.org/svndumpsanitizer";
+> +    let
+> +      configPackages = cfg.configPackages
+> +          ++ lib.optional (!pwUsedForAudio) nixosConfigPkg
+> +          ++ lib.optionals config.services.pipewire.systemWide [ systemwideConfigPkg systemwideBluetoothConfigPkg ];
+>  
+> -    environment.etc."wireplumber/main.lua.d/80-nixos.lua" = lib.mkIf (!pwUsedForAudio) {
+> -      text = ''
+> +      nixosConfigPkg = pkgs.writeTextDir "share/wireplumber/main.lua.d/80-nixos.lua" ''
 
-Pushed as 85d25223fa9c68c50064e0967e82216c7c7f45f2.
+I've changed the name of this config file / config package variable to `pw-not-for-audio`/`pwNotForAudio`. Hopefully that is a more descriptive name. Just "nixos" was indeed a somewhat unhelpful name for the file/variable. Thanks for pointing that out.
+
+In case you're not happy with the new name just yet, I'd appreciate some hint at what you want from the name / perhaps a suggestion.

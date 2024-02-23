@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.1.4 -> 2.1.5
-Date: Fri, 23 Feb 2024 02:27:19 +0000
-Message-ID: <290083.merged.1708655239@nixpkgs.nixlore.dev>
-In-Reply-To: <290083@nixpkgs.nixlore.dev>
-References: <290083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocl-icd: build for windows
+Date: Fri, 23 Feb 2024 06:50:02 +0000
+Message-ID: <290100.rc1500263453@nixpkgs.nixlore.dev>
+In-Reply-To: <290100.patch.35f9c2bdbf03@nixpkgs.nixlore.dev>
+References: <290100@nixpkgs.nixlore.dev> <290100.patch.35f9c2bdbf03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290083
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290100#discussion_r1500263453
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbc4211f0afffe6dfd2478a62615dd5175a13f9a.
+> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
+> @@ -23,17 +24,22 @@ stdenv.mkDerivation rec {
+>      ruby
+>    ];
+>  
+> -  buildInputs = [ opencl-headers ];
+> +  buildInputs = [ opencl-headers ]
+> +    ++ lib.optionals stdenv.hostPlatform.isWindows [ windows.dlfcn ]
+> +  ;
+
+Nit: `;`on previous line

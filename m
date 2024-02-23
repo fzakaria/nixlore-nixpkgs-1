@@ -1,58 +1,49 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "h3ndrik" <h3ndrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Newsboat requires Rosetta (Intel emulation) on aarch64-darwin
-Date: Fri, 23 Feb 2024 22:57:14 +0000
-Message-ID: <291013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapcast: compile with opus codec support
+Date: Fri, 23 Feb 2024 23:01:11 +0000
+Message-ID: <291014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291013
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291014
+X-GitHub-Login: h3ndrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In order to install the [newsboat package](https://search.nixos.org/packages?channel=unstable&show=newsboat&from=0&size=50&sort=relevance&type=packages&query=newsboat) from nixpkgs on Darwin, Rosetta must be enabled. If not, a build failure occurs (in this snippet I was trying older branches of nixpkgs -- but the same issue happens with nixpkgs-unstable):
+## Description of changes
 
-```
-❯ nix shell github:nixos/nixpkgs/release-23.05#newsboat
-error: builder for '/nix/store/7kcayxwk8khycxw1agmcyfm9vpsqpw4s-bootstrap-tools.drv' failed with exit code 71;
-       last 1 log lines:
-       > sandbox-exec: execvp() of '/nix/store/0ihnd9fxych0030mxhg50pz0fivzpmmq-sh' failed: Bad CPU type in executable
-       For full logs, run 'nix log /nix/store/7kcayxwk8khycxw1agmcyfm9vpsqpw4s-bootstrap-tools.drv'.
-error: 1 dependencies of derivation '/nix/store/9kk68yl715mmrg38zd9gc7zpr9qhnm6b-0001-enable-cross-compilation.patch.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/688ci29zdwvp83l4r3835lhmwblkcyvq-025899b7b3593dedb0c681e689e57c0e7bbd9b80.patch.drv' failed to build
-...
-```
+Small change. Add `libopus` and cmake automatically figures it out. This way we compile with support for all of the 4 supported codecs. This isn't a recent change, seems Opus is supported by Snapcast for quite a while.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Attempt to install newsboat from nixpkgs on M1 Mac without Rosetta enabled
-2. Observe failure
+`services.snapserver.codec` can now be set to "opus". No further documentation change necessary, it doen't contain an exhaustive list of options anyways. And we don't need to promote it since not every client supports it.
 
+### Upstream info
+Snapcast supported codecs: https://github.com/badaix/snapcast#how-does-it-work
 
-### Expected behavior
-The `aarch64-darwin` app should be able to be built without Rosetta. Or Rosetta should be turned on as part of the installation perhaps.
+Upstream build instructions: https://github.com/badaix/snapcast/blob/develop/doc/build.md
 
-### Additional context
+## Things done
 
-I'll try to see if I can figure out how to fix the build (after I figure out how to uninstall Rosetta :smile:) and submit a PR
-
-### Notify maintainers
-
-@dotlambda
-@nicknovitski
-
-### Metadata
-
-```console
-❯ nix run nixpkgs#nix-info -- -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.3.0, macOS 14.3.1`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.3`
- - nixpkgs: `not found`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/291013
+GitHub: https://github.com/NixOS/nixpkgs/pull/291014
+base-commit: 93fa760066046491264a5e6fb8c82677f7b83b2f

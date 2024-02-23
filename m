@@ -1,27 +1,330 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `ociTools.buildContainer` ignores the `mount` attribute
-Date: Fri, 23 Feb 2024 12:45:09 +0000
-Message-ID: <290879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.0 -> 2.2.1
+Date: Fri, 23 Feb 2024 12:45:39 +0000
+Message-ID: <290815.c1961264747@nixpkgs.nixlore.dev>
+In-Reply-To: <290815@nixpkgs.nixlore.dev>
+References: <290815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290879
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290815#issuecomment-1961264747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 290815` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`ociTools.buildContainer` accepts a [`mount` attribute](https://github.com/NixOS/nixpkgs/blob/b13bb492c717df11eaf63ad4af9a6d143b2fb8fa/pkgs/build-support/oci-tools/default.nix#L6) which, according to the documentation, specifies additional mounts that should be added to the container config.
+  51 packages marked as broken and skipped:
 
-However, this attribute is completely ignored in the code of `buildContainer`.
+- libretranslate
+- libretranslate.dist
+- piper-train
+- piper-train.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python311Packages.pydmd
+- python311Packages.pydmd.dist
+- python311Packages.pymanopt
+- python311Packages.pymanopt.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.torchWithRocm
+- python311Packages.torchWithRocm.cxxdev
+- python311Packages.torchWithRocm.dev
+- python311Packages.torchWithRocm.dist
+- python311Packages.torchWithRocm.lib
+- python311Packages.torchio
+- python311Packages.torchio.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages.mivisionx-opencl
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
----
+  57 packages failed to build:
 
-Add a :+1: [reaction] to [issues you find important].
+- khoj
+- khoj.dist
+- openai-whisper (python311Packages.openai-whisper)
+- openai-whisper.dist (python311Packages.openai-whisper.dist)
+- pianotrans
+- pianotrans.dist
+- python311Packages.apricot-select
+- python311Packages.apricot-select.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.bitsandbytes
+- python311Packages.bitsandbytes.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.compressai
+- python311Packages.compressai.dist
+- python311Packages.fairseq
+- python311Packages.fairseq.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.flyingsquid
+- python311Packages.flyingsquid.dist
+- python311Packages.imagededup
+- python311Packages.imagededup.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.pgmpy
+- python311Packages.pgmpy.dist
+- python311Packages.piano-transcription-inference
+- python311Packages.piano-transcription-inference.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.skorch
+- python311Packages.skorch.dist
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tiny-cuda-nn
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torchgpipe
+- python311Packages.torchgpipe.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.torchlibrosa
+- python311Packages.torchlibrosa.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+  198 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/290879
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.apptools
+- python311Packages.apptools.dist
+- python311Packages.atomman
+- python311Packages.atomman.dist
+- python311Packages.ax
+- python311Packages.ax.dist
+- python311Packages.blosc2
+- python311Packages.blosc2.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.clean-fid
+- python311Packages.clean-fid.dist
+- python311Packages.clip
+- python311Packages.clip-anytorch
+- python311Packages.clip-anytorch.dist
+- python311Packages.clip.dist
+- python311Packages.dctorch
+- python311Packages.dctorch.dist
+- python311Packages.deepdish
+- python311Packages.deepdish.dist
+- python311Packages.detectron2
+- python311Packages.detectron2.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.encodec
+- python311Packages.encodec.dist
+- python311Packages.envisage
+- python311Packages.envisage.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.ezyrb
+- python311Packages.ezyrb.dist
+- python311Packages.facenet-pytorch
+- python311Packages.facenet-pytorch.dist
+- python311Packages.fairscale
+- python311Packages.fairscale.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.flammkuchen
+- python311Packages.flammkuchen.dist
+- python311Packages.funsor
+- python311Packages.funsor.dist
+- python311Packages.fvcore
+- python311Packages.fvcore.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.grad-cam
+- python311Packages.grad-cam.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.ignite
+- python311Packages.ignite.dist
+- python311Packages.invisible-watermark
+- python311Packages.invisible-watermark.dist
+- python311Packages.iopath
+- python311Packages.iopath.dist
+- python311Packages.julius
+- python311Packages.julius.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.kornia
+- python311Packages.kornia.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.linear-operator
+- python311Packages.linear-operator.dist
+- python311Packages.lion-pytorch
+- python311Packages.lion-pytorch.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.mdtraj
+- python311Packages.mdtraj.dist
+- python311Packages.monai
+- python311Packages.monai.dist
+- python311Packages.monty
+- python311Packages.monty.dist
+- python311Packages.nianet
+- python311Packages.nianet.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pandas-stubs
+- python311Packages.pandas-stubs.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python311Packages.pymatgen
+- python311Packages.pymatgen.dist
+- python311Packages.pyro-ppl
+- python311Packages.pyro-ppl.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-metric-learning.dist
+- python311Packages.pytorch-msssim
+- python311Packages.pytorch-msssim.dist
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- python311Packages.resize-right
+- python311Packages.resize-right.dist
+- python311Packages.rising
+- python311Packages.rising.dist
+- python311Packages.rotary-embedding-torch
+- python311Packages.rotary-embedding-torch.dist
+- python311Packages.safetensors
+- python311Packages.safetensors.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.shap
+- python311Packages.shap.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slicer
+- python311Packages.slicer.dist
+- python311Packages.snorkel
+- python311Packages.snorkel.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.sumo
+- python311Packages.sumo.dist
+- python311Packages.tables
+- python311Packages.tables.dist
+- python311Packages.tensorboardx
+- python311Packages.tensorboardx.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python311Packages.torch (python311Packages.torchWithoutCuda ,python311Packages.torchWithoutRocm)
+- python311Packages.torch-pitch-shift
+- python311Packages.torch-pitch-shift.dist
+- python311Packages.torch-tb-profiler
+- python311Packages.torch-tb-profiler.dist
+- python311Packages.torch.cxxdev (python311Packages.torchWithoutCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
+- python311Packages.torch.dev (python311Packages.torchWithoutCuda.dev ,python311Packages.torchWithoutRocm.dev)
+- python311Packages.torch.dist (python311Packages.torchWithoutCuda.dist ,python311Packages.torchWithoutRocm.dist)
+- python311Packages.torch.lib (python311Packages.torchWithoutCuda.lib ,python311Packages.torchWithoutRocm.lib)
+- python311Packages.torchWithCuda
+- python311Packages.torchWithCuda.cxxdev
+- python311Packages.torchWithCuda.dev
+- python311Packages.torchWithCuda.dist
+- python311Packages.torchWithCuda.lib
+- python311Packages.torchaudio
+- python311Packages.torchaudio-bin
+- python311Packages.torchaudio-bin.dist
+- python311Packages.torchaudio.dist
+- python311Packages.torchdiffeq
+- python311Packages.torchdiffeq.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python311Packages.torchsde
+- python311Packages.torchsde.dist
+- python311Packages.torchvision
+- python311Packages.torchvision.dist
+- python311Packages.trainer
+- python311Packages.trainer.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.ttach
+- python311Packages.ttach.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.webdataset
+- python311Packages.webdataset.dist
+- python311Packages.xformers
+- python311Packages.xformers.dist
+- rclip
+- rclip.dist

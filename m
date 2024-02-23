@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Fri, 23 Feb 2024 13:13:14 +0000
-Message-ID: <288644.c1961306754@nixpkgs.nixlore.dev>
-In-Reply-To: <288644@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stereotool: init at 10.21
+Date: Fri, 23 Feb 2024 16:18:49 +0000
+Message-ID: <288992.c1961617320@nixpkgs.nixlore.dev>
+In-Reply-To: <288992@nixpkgs.nixlore.dev>
+References: <288992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#issuecomment-1961306754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#issuecomment-1961617320
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-with-packaging-complex-rust-library/40197/1
+Have you checked the content of the commits before pushing with `git show COMMITID` as I recommended? You have removed many maintainers, I guess because you just copy/pasted the maintainer list without considering the fact that new maintainers have been added… Otherwise the indentation looks better now.

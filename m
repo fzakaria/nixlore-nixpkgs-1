@@ -1,17 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-23.11] forgejo: 1.20.6-1 -> 1.20.6-1-unstable-2024-02-22
-Date: Fri, 23 Feb 2024 10:56:19 +0000
-Message-ID: <290725.r1897853321@nixpkgs.nixlore.dev>
-In-Reply-To: <290725@nixpkgs.nixlore.dev>
-References: <290725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-icons: unstable-2024-02-07 -> unstable-2024-02-22
+Date: Fri, 23 Feb 2024 10:58:44 +0000
+Message-ID: <290770.r1897857096@nixpkgs.nixlore.dev>
+In-Reply-To: <290770@nixpkgs.nixlore.dev>
+References: <290770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290725#pullrequestreview-1897853321
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290770#pullrequestreview-1897857096
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

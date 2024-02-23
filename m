@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: fix wayland support, reduce runtime closure
-Date: Fri, 23 Feb 2024 14:28:20 +0000
-Message-ID: <290640.merged.1708698500@nixpkgs.nixlore.dev>
-In-Reply-To: <290640@nixpkgs.nixlore.dev>
-References: <290640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.9.0 -> 0.10.0
+Date: Fri, 23 Feb 2024 14:29:43 +0000
+Message-ID: <290627.c1961435737@nixpkgs.nixlore.dev>
+In-Reply-To: <290627@nixpkgs.nixlore.dev>
+References: <290627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290640
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290627#issuecomment-1961435737
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72041f6cc633ea43f1c325afb55decf12b6dd753.
+@teto I mean the release notes explicitly list these as new dependencies. Just have a look at the two links I sent you. Building works fine without gvfs but I guess some features will not work if granite and gvfs are not available as runtime dependencies. But I have asked upstream what they are needed for :)

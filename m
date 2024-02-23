@@ -1,66 +1,61 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig-mo: 6.20.0-mo1 -> 6.21.0-mo2
-Date: Fri, 23 Feb 2024 20:59:52 +0000
-Message-ID: <290978.patch.c2241c55cccd@nixpkgs.nixlore.dev>
-In-Reply-To: <290978@nixpkgs.nixlore.dev>
-References: <290978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
+Date: Fri, 23 Feb 2024 21:10:09 +0000
+Message-ID: <290979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290978/commits/c2241c55cccda0956ba99e2ab443d29b326657fc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/MoneroOcean/xmrig/releases/tag/v6.21.0-mo2
+Add three options to `hardware.nvidia-container-toolkit`:
 
-Without the change build fails on `master` against `gcc-13` as
-https://hydra.nixos.org/build/248994717:
+- `mounts`: list of  mounts that allow to mount arbitrary paths on the CDI enabled containers.
 
-    /build/source/src/backend/opencl/runners/OclRyoRunner.cpp: In member function 'virtual void xmrig::OclRyoRunner::set(const xmrig::Job&, uint8_t*)':
-    /build/source/src/backend/opencl/runners/OclRyoRunner.cpp:92:20: error: 'length_error' is not a member of 'std'
-       92 |         throw std::length_error("job size too big");
-          |                    ^~~~~~~~~~~~
+- `mount-nvidia-binaries`: this option allows users to avoid mounting nvidia binaries on the container.
+
+- `mount-nvidia-docker-1-directories`: this option allows users to avoid mounting `/usr/local/nvidia/lib{,64}` on containers.
+
+Related: https://github.com/NixOS/nixpkgs/issues/290609
+
+## Description of changes
+
+## Things done
+
+I have tested that `podman run --device=nvidia.com/gpu=all -d -p 11434:11434 --name ollama ollama/ollama` works as expected with this change, and is able to use all the GPU's in my system without any change.
+
+My NixOS configuration sets `virtualisation.containers.cdi.dynamic.nvidia.enable = true;`.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/xmrig/moneroocean.nix | 21 +++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/xmrig/moneroocean.nix b/pkgs/applications/misc/xmrig/moneroocean.nix
-index ba643eb77b45..0e4ac69cb813 100644
---- a/pkgs/applications/misc/xmrig/moneroocean.nix
-+++ b/pkgs/applications/misc/xmrig/moneroocean.nix
-@@ -1,16 +1,31 @@
--{ stdenv, fetchFromGitHub, lib, xmrig }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, xmrig
-+}:
- 
- xmrig.overrideAttrs (oldAttrs: rec {
-   pname = "xmrig-mo";
--  version = "6.20.0-mo1";
-+  version = "6.21.0-mo2";
- 
-   src = fetchFromGitHub {
-     owner = "MoneroOcean";
-     repo = "xmrig";
-     rev = "v${version}";
--    sha256 = "sha256-yHAipyZJXwH21u4YwjUqDCsXHVrI+eSnp4Iqt3AZC9A=";
-+    hash = "sha256-OKyJcmhlY8gfDKyBf83KHhokp4qA8EDyessTwKReaD8=";
-   };
- 
-+  patches = [
-+    # Fix build against gcc-13 due to missing <stdexcept> include
-+    #   https://github.com/MoneroOcean/xmrig/pull/123
-+    (fetchpatch {
-+      name = "gcc-13.patch";
-+      url = "https://github.com/MoneroOcean/xmrig/commit/7d3ea51d68049c35e9d4c75732c751eefbc5ab29.patch";
-+      hash = "sha256-iNrtZ8LxNJMzn8kXLhYGEFAy0ughfOZobDVRImpVPC0=";
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "A fork of the XMRig CPU miner with support for algorithm switching";
-     homepage = "https://github.com/MoneroOcean/xmrig";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290979
+base-commit: 62731445bddc226d2b09c1e2b714cf2dc0c18b67

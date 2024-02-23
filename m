@@ -1,23 +1,27 @@
 From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
-Date: Fri, 23 Feb 2024 18:54:21 +0000
-Message-ID: <286184.r1898733759@nixpkgs.nixlore.dev>
-In-Reply-To: <286184@nixpkgs.nixlore.dev>
-References: <286184@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 19:01:09 +0000
+Message-ID: <286184.rc1501061105@nixpkgs.nixlore.dev>
+In-Reply-To: <286184.rc1501049876@nixpkgs.nixlore.dev>
+References: <286184@nixpkgs.nixlore.dev> <286184.rc1501049876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184#pullrequestreview-1898733759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184#discussion_r1501061105
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -1,19 +1,90 @@
+> [...]
+> +      else if isBool value
+> +      then
+> +        if value then "yes" else "no"
+> +      else if isList value
+> +      then
+> +        concatMapStringsSep " " mkDovecotValue value
+> +      else
+> +        abort "mkDovecotValue: value not supported: ${toPretty {} value}"
 
-Very cool, thanks!
-
-(I didn't see this until now. Maybe I have to additionally add myself to the maintainers file to get reliably notified about stuff I maintain.)
-
-> (name in maintainers appears to be dated, btw)
-
-Hm? It's not.
+Actually, abort works too, I suppose. I just see throw usually, so use whichever you want.

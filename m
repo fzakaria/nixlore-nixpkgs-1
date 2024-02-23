@@ -1,49 +1,113 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] api-linter: add meta.mainProgram
-Date: Fri, 23 Feb 2024 21:42:26 +0000
-Message-ID: <290989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] api-linter: migrate to by-name
+Date: Fri, 23 Feb 2024 21:42:27 +0000
+Message-ID: <290989.patch.440deb904eaa@nixpkgs.nixlore.dev>
+In-Reply-To: <290989@nixpkgs.nixlore.dev>
+References: <290989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290989/commits/440deb904eaa0d4c5745f321c2f6cedda3b8750d
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- **api-linter: migrate to by-name**
-- **api-linter: add meta.mainProgram**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ap/api-linter/package.nix        | 33 +++++++++++++++++++
+ pkgs/development/tools/api-linter/default.nix | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/ap/api-linter/package.nix
+ delete mode 100644 pkgs/development/tools/api-linter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290989
-base-commit: 999e0cf59288584616a241c0d8bb7c3c3f1fb417
+diff --git a/pkgs/by-name/ap/api-linter/package.nix b/pkgs/by-name/ap/api-linter/package.nix
+new file mode 100644
+index 000000000000..3ae89cf046da
+--- /dev/null
++++ b/pkgs/by-name/ap/api-linter/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "api-linter";
++  version = "1.63.6";
++
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "api-linter";
++    rev = "v${version}";
++    hash = "sha256-v4giqOTfHVfrEZk/4zf19OFhXJ1n+kqe2Yeioi/VK5w=";
++  };
++
++  vendorHash = "sha256-1p7fcg6ZMHxwrk6+KwGhy3jdXX3FpgufbYIv1BIGNKk=";
++
++  subPackages = [ "cmd/api-linter" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "Linter for APIs defined in protocol buffers";
++    homepage = "https://github.com/googleapis/api-linter/";
++    changelog = "https://github.com/googleapis/api-linter/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ xrelkd ];
++  };
++}
+diff --git a/pkgs/development/tools/api-linter/default.nix b/pkgs/development/tools/api-linter/default.nix
+deleted file mode 100644
+index 3ae89cf046da..000000000000
+--- a/pkgs/development/tools/api-linter/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-}:
+-
+-buildGoModule rec {
+-  pname = "api-linter";
+-  version = "1.63.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "googleapis";
+-    repo = "api-linter";
+-    rev = "v${version}";
+-    hash = "sha256-v4giqOTfHVfrEZk/4zf19OFhXJ1n+kqe2Yeioi/VK5w=";
+-  };
+-
+-  vendorHash = "sha256-1p7fcg6ZMHxwrk6+KwGhy3jdXX3FpgufbYIv1BIGNKk=";
+-
+-  subPackages = [ "cmd/api-linter" ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Linter for APIs defined in protocol buffers";
+-    homepage = "https://github.com/googleapis/api-linter/";
+-    changelog = "https://github.com/googleapis/api-linter/releases/tag/${src.rev}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ xrelkd ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca2a54c7719c..1cc402fa4f59 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3227,8 +3227,6 @@ with pkgs;
+ 
+   apfs-fuse = callPackage ../tools/filesystems/apfs-fuse { };
+ 
+-  api-linter = callPackage ../development/tools/api-linter { };
+-
+   apk-tools = callPackage ../tools/package-management/apk-tools {
+     lua = lua5_3;
+   };

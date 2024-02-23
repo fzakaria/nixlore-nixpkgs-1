@@ -1,47 +1,133 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lightningcss:_1.23.0_=E2=86=92_1.24.0?=
-Date: Fri, 23 Feb 2024 12:09:37 +0000
-Message-ID: <290872@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lightningcss:_1.23.0_=E2=86=92_1.24.0?=
+Date: Fri, 23 Feb 2024 12:09:38 +0000
+Message-ID: <290872.patch.20eadafbf92a@nixpkgs.nixlore.dev>
+In-Reply-To: <290872@nixpkgs.nixlore.dev>
+References: <290872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290872/commits/20eadafbf92af4f983c22745d82552d79c5ccd8b
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/lightningcss/package.nix      | 43 +++++++++++++++++++
+ .../tools/lightningcss/default.nix            | 43 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 43 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/li/lightningcss/package.nix
+ delete mode 100644 pkgs/development/tools/lightningcss/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290872
-base-commit: b13bb492c717df11eaf63ad4af9a6d143b2fb8fa
+diff --git a/pkgs/by-name/li/lightningcss/package.nix b/pkgs/by-name/li/lightningcss/package.nix
+new file mode 100644
+index 000000000000..6388413bd43b
+--- /dev/null
++++ b/pkgs/by-name/li/lightningcss/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lightningcss";
++  version = "1.24.0";
++
++  src = fetchFromGitHub {
++    owner = "parcel-bundler";
++    repo = "lightningcss";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Ai6zvLR5w2AarjZIWMPoDsU1Dr5kvREgL6oyg6TF+TU=";
++  };
++
++  cargoHash = "sha256-HHuj7uAqipPtbjkOsxxMq+JWXww2vUDTNGgnHd3UY3o=";
++
++  buildFeatures = [
++    "cli"
++  ];
++
++  cargoBuildFlags = [
++    "--lib"
++    "--bin=lightningcss"
++  ];
++
++  cargoTestFlags = [
++    "--lib"
++  ];
++
++  meta = with lib; {
++    description = "Extremely fast CSS parser, transformer, and minifier written in Rust";
++    homepage = "https://lightningcss.dev/";
++    changelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ toastal ];
++    mainProgram = "lightningcss";
++    # never built on aarch64-linux since first introduction in nixpkgs
++    broken = stdenv.isLinux && stdenv.isAarch64;
++  };
++}
+diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
+deleted file mode 100644
+index 7edc7e3695aa..000000000000
+--- a/pkgs/development/tools/lightningcss/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "lightningcss";
+-  version = "1.23.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "parcel-bundler";
+-    repo = "lightningcss";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-vMxf5WQtoj7FycU1zHn5t/bJtwh6t4wqyKfoetzojzU=";
+-  };
+-
+-  cargoHash = "sha256-g7/1s3FvuwsJvypeHOqJA/lVBkQcLATWtlygI8IW+QA=";
+-
+-  buildFeatures = [
+-    "cli"
+-  ];
+-
+-  cargoBuildFlags = [
+-    "--lib"
+-    "--bin=lightningcss"
+-  ];
+-
+-  cargoTestFlags = [
+-    "--lib"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Extremely fast CSS parser, transformer, and minifier written in Rust";
+-    homepage = "https://lightningcss.dev/";
+-    changelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ toastal ];
+-    mainProgram = "lightningcss";
+-    # never built on aarch64-linux since first introduction in nixpkgs
+-    broken = stdenv.isLinux && stdenv.isAarch64;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 561247510148..5eadfd7b8822 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19420,8 +19420,6 @@ with pkgs;
+ 
+   lenmus = callPackage ../applications/misc/lenmus { };
+ 
+-  lightningcss = callPackage ../development/tools/lightningcss { };
+-
+   libtool = libtool_2;
+ 
+   libtool_1_5 = callPackage ../development/tools/misc/libtool { };

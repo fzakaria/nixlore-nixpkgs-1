@@ -1,84 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "ywwg" <ywwg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_470: 470.223.02 -> 470.239.06
-Date: Fri, 23 Feb 2024 18:56:09 +0000
-Message-ID: <290941.c1961834718@nixpkgs.nixlore.dev>
-In-Reply-To: <290941@nixpkgs.nixlore.dev>
-References: <290941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mixxx: 2.3.6 -> 2.4.0
+Date: Fri, 23 Feb 2024 18:59:30 +0000
+Message-ID: <290571.r1898749811@nixpkgs.nixlore.dev>
+In-Reply-To: <290571@nixpkgs.nixlore.dev>
+References: <290571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290941#issuecomment-1961834718
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290571#pullrequestreview-1898749811
+X-GitHub-Login: ywwg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290941 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  66 packages built:
+this is a new stable version and therefore recommended upgrade for everyone
 
-- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470
-- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470
-- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470
-- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470
-- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470)
-- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.lib32)
-- linuxKernel.packages.linux_6_5.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_5.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_5.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_6.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_6_7.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_7.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_7.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_6_7_hardened.nvidia_x11_legacy470
-- linuxKernel.packages.linux_6_7_hardened.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_6_7_hardened.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_legacy470
-- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.lib32
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.lib32)
-- linuxKernel.packages.linux_zen.nvidia_x11_legacy470
-- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.bin
-- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.lib32
+Reviewed-by: ywwg <ywwg@users.noreply.github.com>

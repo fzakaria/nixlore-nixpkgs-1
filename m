@@ -1,502 +1,67 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.0 -> 2.2.1
-Date: Fri, 23 Feb 2024 14:34:15 +0000
-Message-ID: <290815.c1961442940@nixpkgs.nixlore.dev>
-In-Reply-To: <290815@nixpkgs.nixlore.dev>
-References: <290815@nixpkgs.nixlore.dev>
+Subject: monado: monado.service has an invalid ExecStart binary path
+Date: Fri, 23 Feb 2024 14:34:33 +0000
+Message-ID: <290899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290815#issuecomment-1961442940
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290899
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290815` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+The service unit file packaged by `monado` references an invalid path for the `monado-service` binary:
+```ini
+...
+[Service]
+ExecStart=/nix/store/71nr70qm929x9b6fd0y2bmd4mxdc699a-monado-unstable-2024-01-02//nix/store/71nr70qm929x9b6fd0y2bmd4mxdc699a-monado-unstable-2024-01-02/bin/monado-service
+...
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Build monado
+2. Inspect `ExecStart` of the file `lib/systemd/user/monado.service`
 
-  233 packages marked as broken and skipped:
+### Expected behavior
+```ini
+...
+[Service]
+ExecStart=/nix/store/71nr70qm929x9b6fd0y2bmd4mxdc699a-monado-unstable-2024-01-02/bin/monado-service
+...
+```
+### Additional context
+The source of the service file references `@service_path@`[[1]] which is substituted by `$<TARGET_FILE:monado-service>` in the CMake file[[2]].
 
-- khoj
-- khoj.dist
-- libretranslate
-- libretranslate.dist
-- openai-whisper
-- openai-whisper.dist
-- piper-train
-- piper-train.dist
-- python311Packages.bitsandbytes
-- python311Packages.bitsandbytes.dist
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
-- python311Packages.farm-haystack
-- python311Packages.farm-haystack.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.openai-whisper
-- python311Packages.openai-whisper.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python311Packages.pymanopt
-- python311Packages.pymanopt.dist
-- python311Packages.stytra
-- python311Packages.stytra.dist
-- python311Packages.torchaudio-bin
-- python311Packages.torchaudio-bin.dist
-- python311Packages.torchio
-- python311Packages.torchio.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.apptools
-- python312Packages.apptools.dist
-- python312Packages.ax
-- python312Packages.ax.dist
-- python312Packages.bitsandbytes
-- python312Packages.bitsandbytes.dist
-- python312Packages.blosc2
-- python312Packages.blosc2.dist
-- python312Packages.botorch
-- python312Packages.botorch.dist
-- python312Packages.clean-fid
-- python312Packages.clean-fid.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.clip
-- python312Packages.clip-anytorch
-- python312Packages.clip-anytorch.dist
-- python312Packages.clip.dist
-- python312Packages.compressai
-- python312Packages.compressai.dist
-- python312Packages.dctorch
-- python312Packages.dctorch.dist
-- python312Packages.deepdish
-- python312Packages.deepdish.dist
-- python312Packages.detectron2
-- python312Packages.detectron2.dist
-- python312Packages.diffusers
-- python312Packages.diffusers.dist
-- python312Packages.easyocr
-- python312Packages.easyocr.dist
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.envisage
-- python312Packages.envisage.dist
-- python312Packages.experiment-utilities
-- python312Packages.experiment-utilities.dist
-- python312Packages.ezyrb
-- python312Packages.ezyrb.dist
-- python312Packages.facenet-pytorch
-- python312Packages.facenet-pytorch.dist
-- python312Packages.fairscale
-- python312Packages.fairscale.dist
-- python312Packages.farm-haystack
-- python312Packages.farm-haystack.dist
-- python312Packages.flammkuchen
-- python312Packages.flammkuchen.dist
-- python312Packages.flyingsquid
-- python312Packages.flyingsquid.dist
-- python312Packages.funsor
-- python312Packages.funsor.dist
-- python312Packages.fvcore
-- python312Packages.fvcore.dist
-- python312Packages.gpytorch
-- python312Packages.gpytorch.dist
-- python312Packages.grad-cam
-- python312Packages.grad-cam.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.guidance
-- python312Packages.guidance.dist
-- python312Packages.ignite
-- python312Packages.ignite.dist
-- python312Packages.imagededup
-- python312Packages.imagededup.dist
-- python312Packages.invisible-watermark
-- python312Packages.invisible-watermark.dist
-- python312Packages.iopath
-- python312Packages.iopath.dist
-- python312Packages.julius
-- python312Packages.julius.dist
-- python312Packages.kornia
-- python312Packages.kornia.dist
-- python312Packages.layoutparser
-- python312Packages.layoutparser.dist
-- python312Packages.linear-operator
-- python312Packages.linear-operator.dist
-- python312Packages.lion-pytorch
-- python312Packages.lion-pytorch.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.mdtraj
-- python312Packages.mdtraj.dist
-- python312Packages.monai
-- python312Packages.monai.dist
-- python312Packages.monty
-- python312Packages.monty.dist
-- python312Packages.nianet
-- python312Packages.nianet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.optimum
-- python312Packages.optimum.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.pandas-stubs
-- python312Packages.pandas-stubs.dist
-- python312Packages.pdfplumber
-- python312Packages.pdfplumber.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.pgmpy
-- python312Packages.pgmpy.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.pydmd
-- python312Packages.pydmd.dist
-- python312Packages.pymanopt
-- python312Packages.pymanopt.dist
-- python312Packages.pyro-ppl
-- python312Packages.pyro-ppl.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- python312Packages.pytorch-msssim
-- python312Packages.pytorch-msssim.dist
-- python312Packages.pytorch-pfn-extras
-- python312Packages.pytorch-pfn-extras.dist
-- python312Packages.rerun-sdk
-- python312Packages.rerun-sdk.dist
-- python312Packages.resize-right
-- python312Packages.resize-right.dist
-- python312Packages.rising
-- python312Packages.rising.dist
-- python312Packages.safetensors
-- python312Packages.safetensors.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.sfepy
-- python312Packages.sfepy.dist
-- python312Packages.skorch
-- python312Packages.skorch.dist
-- python312Packages.slicer
-- python312Packages.slicer.dist
-- python312Packages.snorkel
-- python312Packages.snorkel.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
-- python312Packages.tables
-- python312Packages.tables.dist
-- python312Packages.tensorboardx
-- python312Packages.tensorboardx.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.test-tube
-- python312Packages.test-tube.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python312Packages.torch
-- python312Packages.torch-pitch-shift
-- python312Packages.torch-pitch-shift.dist
-- python312Packages.torch-tb-profiler
-- python312Packages.torch-tb-profiler.dist
-- python312Packages.torch.cxxdev
-- python312Packages.torch.dev
-- python312Packages.torch.dist
-- python312Packages.torch.lib
-- python312Packages.torchWithoutCuda
-- python312Packages.torchWithoutCuda.cxxdev
-- python312Packages.torchWithoutCuda.dev
-- python312Packages.torchWithoutCuda.dist
-- python312Packages.torchWithoutCuda.lib
-- python312Packages.torchWithoutRocm
-- python312Packages.torchWithoutRocm.cxxdev
-- python312Packages.torchWithoutRocm.dev
-- python312Packages.torchWithoutRocm.dist
-- python312Packages.torchWithoutRocm.lib
-- python312Packages.torchaudio
-- python312Packages.torchaudio.dist
-- python312Packages.torchdiffeq
-- python312Packages.torchdiffeq.dist
-- python312Packages.torchgpipe
-- python312Packages.torchgpipe.dist
-- python312Packages.torchinfo
-- python312Packages.torchinfo.dist
-- python312Packages.torchio
-- python312Packages.torchio.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.torchsde
-- python312Packages.torchsde.dist
-- python312Packages.torchvision
-- python312Packages.torchvision.dist
-- python312Packages.trainer
-- python312Packages.trainer.dist
-- python312Packages.transformers
-- python312Packages.transformers.dist
-- python312Packages.ttach
-- python312Packages.ttach.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python312Packages.webdataset
-- python312Packages.webdataset.dist
-- python312Packages.xformers
-- python312Packages.xformers.dist
-- tts
-- tts.dist
+Installing the service file works as expected, but perhaps `$<TARGET_FILE:tgt>` also includes `CMAKE_INSTALL_PREFIX` in the full path?
 
-  118 packages failed to build:
+I wonder if this issue also occurs in other CMake repos but was yet unnoticed.
 
-- pianotrans
-- pianotrans.dist
-- python311Packages.apricot-select
-- python311Packages.apricot-select.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.ax
-- python311Packages.ax.dist
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.detectron2
-- python311Packages.detectron2.dist
-- python311Packages.ezyrb
-- python311Packages.ezyrb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.ffcv
-- python311Packages.ffcv.dist
-- python311Packages.flyingsquid
-- python311Packages.flyingsquid.dist
-- python311Packages.funsor
-- python311Packages.funsor.dist
-- python311Packages.gpytorch
-- python311Packages.gpytorch.dist
-- python311Packages.grad-cam
-- python311Packages.grad-cam.dist
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python311Packages.ignite
-- python311Packages.ignite.dist
-- python311Packages.imagededup
-- python311Packages.imagededup.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python311Packages.monai
-- python311Packages.monai.dist
-- python311Packages.nianet
-- python311Packages.nianet.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pgmpy
-- python311Packages.pgmpy.dist
-- python311Packages.piano-transcription-inference
-- python311Packages.piano-transcription-inference.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python311Packages.pydmd
-- python311Packages.pydmd.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.pytorch-pfn-extras
-- python311Packages.pytorch-pfn-extras.dist
-- python311Packages.rerun-sdk
-- python311Packages.rerun-sdk.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.sfepy
-- python311Packages.sfepy.dist
-- python311Packages.shap
-- python311Packages.shap.dist
-- python311Packages.skorch
-- python311Packages.skorch.dist
-- python311Packages.snorkel
-- python311Packages.snorkel.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.torch-audiomentations
-- python311Packages.torch-audiomentations.dist
-- python311Packages.torchlibrosa
-- python311Packages.torchlibrosa.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.webdataset
-- python311Packages.webdataset.dist
-- python311Packages.xformers
-- python311Packages.xformers.dist
-- rclip
-- rclip.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+### Notify maintainers
 
-  127 packages built:
+@Scrumplex @expipiplus1 @prusnak
 
-- easyocr (python311Packages.easyocr)
-- easyocr.dist (python311Packages.easyocr.dist)
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.apptools
-- python311Packages.apptools.dist
-- python311Packages.atomman
-- python311Packages.atomman.dist
-- python311Packages.blosc2
-- python311Packages.blosc2.dist
-- python311Packages.clean-fid
-- python311Packages.clean-fid.dist
-- python311Packages.clip
-- python311Packages.clip-anytorch
-- python311Packages.clip-anytorch.dist
-- python311Packages.clip.dist
-- python311Packages.compressai
-- python311Packages.compressai.dist
-- python311Packages.dctorch
-- python311Packages.dctorch.dist
-- python311Packages.deepdish
-- python311Packages.deepdish.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.envisage
-- python311Packages.envisage.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.facenet-pytorch
-- python311Packages.facenet-pytorch.dist
-- python311Packages.fairscale
-- python311Packages.fairscale.dist
-- python311Packages.flammkuchen
-- python311Packages.flammkuchen.dist
-- python311Packages.fvcore
-- python311Packages.fvcore.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.invisible-watermark
-- python311Packages.invisible-watermark.dist
-- python311Packages.iopath
-- python311Packages.iopath.dist
-- python311Packages.julius
-- python311Packages.julius.dist
-- python311Packages.kornia
-- python311Packages.kornia.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.linear-operator
-- python311Packages.linear-operator.dist
-- python311Packages.lion-pytorch
-- python311Packages.lion-pytorch.dist
-- python311Packages.mdtraj
-- python311Packages.mdtraj.dist
-- python311Packages.monty
-- python311Packages.monty.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.pandas-stubs
-- python311Packages.pandas-stubs.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.pymatgen
-- python311Packages.pymatgen.dist
-- python311Packages.pyro-ppl
-- python311Packages.pyro-ppl.dist
-- python311Packages.pytorch-msssim
-- python311Packages.pytorch-msssim.dist
-- python311Packages.resize-right
-- python311Packages.resize-right.dist
-- python311Packages.rising
-- python311Packages.rising.dist
-- python311Packages.rotary-embedding-torch
-- python311Packages.rotary-embedding-torch.dist
-- python311Packages.safetensors
-- python311Packages.safetensors.dist
-- python311Packages.slicer
-- python311Packages.slicer.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.sumo
-- python311Packages.sumo.dist
-- python311Packages.tables
-- python311Packages.tables.dist
-- python311Packages.tensorboardx
-- python311Packages.tensorboardx.dist
-- python311Packages.test-tube
-- python311Packages.test-tube.dist
-- python311Packages.timm
-- python311Packages.timm.dist
-- python311Packages.torch (python311Packages.torchWithoutCuda ,python311Packages.torchWithoutRocm)
-- python311Packages.torch-pitch-shift
-- python311Packages.torch-pitch-shift.dist
-- python311Packages.torch-tb-profiler
-- python311Packages.torch-tb-profiler.dist
-- python311Packages.torch.cxxdev (python311Packages.torchWithoutCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
-- python311Packages.torch.dev (python311Packages.torchWithoutCuda.dev ,python311Packages.torchWithoutRocm.dev)
-- python311Packages.torch.dist (python311Packages.torchWithoutCuda.dist ,python311Packages.torchWithoutRocm.dist)
-- python311Packages.torch.lib (python311Packages.torchWithoutCuda.lib ,python311Packages.torchWithoutRocm.lib)
-- python311Packages.torchaudio
-- python311Packages.torchaudio.dist
-- python311Packages.torchdiffeq
-- python311Packages.torchdiffeq.dist
-- python311Packages.torchgpipe
-- python311Packages.torchgpipe.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.torchsde
-- python311Packages.torchsde.dist
-- python311Packages.torchvision
-- python311Packages.torchvision-bin
-- python311Packages.torchvision-bin.dist
-- python311Packages.torchvision.dist
-- python311Packages.trainer
-- python311Packages.trainer.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.ttach
-- python311Packages.ttach.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.5-zen1, NixOS, 24.05 (Uakari), 24.05.20240221.0e74ca9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(scrumplex): `""`
+ - nixpkgs: `/etc/nix/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[1]: https://gitlab.freedesktop.org/monado/monado/-/blob/82f3264d88a1de7e94a2d1f021cdb5f9ce308857/src/xrt/targets/service/monado.in.service#L11
+[2]: https://gitlab.freedesktop.org/monado/monado/-/blob/82f3264d88a1de7e94a2d1f021cdb5f9ce308857/src/xrt/targets/service/CMakeLists.txt#L27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290899

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umpire: 2023.06.0 -> 2024.02.0
-Date: Fri, 23 Feb 2024 08:59:31 +0000
-Message-ID: <290820.patch.5278ca265e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <290820@nixpkgs.nixlore.dev>
-References: <290820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openusd: Initial support for x86_64 darwin
+Date: Fri, 23 Feb 2024 09:03:31 +0000
+Message-ID: <290746.r1897643452@nixpkgs.nixlore.dev>
+In-Reply-To: <290746@nixpkgs.nixlore.dev>
+References: <290746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290820/commits/5278ca265e1ef5040d81422c453bfe5402539d9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290746#pullrequestreview-1897643452
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umpire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm a bit surprised by the commit message. It's not really limited to python311, right, so my intuition would be to make it `python3.pkgs.openusd` or `python3Packages.openusd`, but it seems to be common practice here, so I don't think it matters.
 
-diff --git a/pkgs/by-name/um/umpire/package.nix b/pkgs/by-name/um/umpire/package.nix
-index d4fac1cd541c..8ddaa8a02e51 100644
---- a/pkgs/by-name/um/umpire/package.nix
-+++ b/pkgs/by-name/um/umpire/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "umpire";
--  version = "2023.06.0";
-+  version = "2024.02.0";
- 
-   src = fetchFromGitHub {
-     owner = "LLNL";
-     repo = "umpire";
-     rev = "v${version}";
--    hash = "sha256-gdwr0ACCfkrtlVROPhxM7zT7SaCo2Eg1etrPFN4JHaA=";
-+    hash = "sha256-0xJrICpGHQCLXfhDfS0/6gD3wrM9y6XB4XxyjG3vWGw=";
-     fetchSubmodules = true;
-   };
- 
+So besides the comment about `stdenv`, this looks good to me!

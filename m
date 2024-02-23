@@ -1,31 +1,38 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] rPackages.Rsamtools: fix build
-Date: Fri, 23 Feb 2024 22:31:23 +0000
-Message-ID: <291004.patch.6bd9d579ea4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] rPackages.Rhdf5lib: use newer hdf5
+Date: Fri, 23 Feb 2024 22:31:24 +0000
+Message-ID: <291004.patch.9fcadd013302@nixpkgs.nixlore.dev>
 In-Reply-To: <291004@nixpkgs.nixlore.dev>
 References: <291004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291004/commits/6bd9d579ea4eff7a426adb51e8e22c13b01e75f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291004/commits/9fcadd01330247042b1d5caacc886b299b909e60
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index af4fb622acca..7bfe4630b1d0 100644
+index 7bfe4630b1d0..b3c340e52790 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -478,7 +478,7 @@ let
-     gmapR = [ pkgs.zlib.dev ];
-     Rsubread = [ pkgs.zlib.dev ];
-     XVector = [ pkgs.zlib.dev ];
--    Rsamtools = with pkgs; [ zlib.dev curl.dev ];
-+    Rsamtools = with pkgs; [ zlib.dev curl.dev bzip2 xz ];
-     rtracklayer = [ pkgs.zlib.dev ];
-     affyio = [ pkgs.zlib.dev ];
-     VariantAnnotation = with pkgs; [ zlib.dev curl.dev ];
+@@ -1432,12 +1432,10 @@ let
+       buildInputs = attrs.buildInputs ++ [ opencvGtk ];
+     });
+ 
+-    Rhdf5lib = let
+-      hdf5 = pkgs.hdf5_1_10.overrideAttrs (attrs: {configureFlags = attrs.configureFlags ++ ["--enable-cxx"];});
+-    in old.Rhdf5lib.overrideAttrs (attrs: {
+-      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ hdf5.dev pkgs.libaec ];
++    Rhdf5lib = old.Rhdf5lib.overrideAttrs (attrs: {
++      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.hdf5.dev pkgs.libaec ];
+       patches = [ ./patches/Rhdf5lib.patch ];
+-      passthru.hdf5 = hdf5;
++      passthru.hdf5 = pkgs.hdf5;
+     });
+ 
+     rhdf5filters = old.rhdf5filters.overrideAttrs (attrs: {

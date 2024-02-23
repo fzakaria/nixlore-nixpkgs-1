@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-poi: init at 0.9.8
-Date: Fri, 23 Feb 2024 21:37:55 +0000
-Message-ID: <290766.rc1501195640@nixpkgs.nixlore.dev>
-In-Reply-To: <290766.patch.a9bfb0a872e6@nixpkgs.nixlore.dev>
-References: <290766@nixpkgs.nixlore.dev> <290766.patch.a9bfb0a872e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.5.3 -> 1.5.8
+Date: Fri, 23 Feb 2024 21:38:14 +0000
+Message-ID: <290892.r1898981277@nixpkgs.nixlore.dev>
+In-Reply-To: <290892@nixpkgs.nixlore.dev>
+References: <290892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290766#discussion_r1501195640
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290892#pullrequestreview-1898981277
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-poi/package.nix b/pkgs/by-name/gh/gh-poi/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/seachicken/gh-poi/releases/tag/${src.rev}";
-> +    description = "GitHub CLI extension to safely clean up your local branches";
-> +    homepage = "https://github.com/seachicken/gh-poi";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.aspulse ];
+Approved.
 
-```suggestion
-    maintainers = with maintainers; [ aspulse ];
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>

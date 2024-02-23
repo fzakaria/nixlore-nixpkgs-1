@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.msal: 1.26.0 -> 1.27.0
-Date: Fri, 23 Feb 2024 12:27:10 +0000
-Message-ID: <290875.patch.c38af0cb0ada@nixpkgs.nixlore.dev>
-In-Reply-To: <290875@nixpkgs.nixlore.dev>
-References: <290875@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_lightgbm_4.1.0_=E2=86=92_4.3.0?=
+Date: Fri, 23 Feb 2024 12:33:38 +0000
+Message-ID: <290876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290875/commits/c38af0cb0ada52ff6b1d0875881e7726edfa4ab8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290876
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/AzureAD/microsoft-authentication-library-for-python/releases/tag/1.27.0
----
- pkgs/development/python-modules/msal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: lightgbm
+- Latest released version: 4.3.0
 
-diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
-index fb6eff799fbf..6b983174f05f 100644
---- a/pkgs/development/python-modules/msal/default.nix
-+++ b/pkgs/development/python-modules/msal/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "msal";
--  version = "1.26.0";
-+  version = "1.27.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IkdWB5/jOL6DhzdoK0n468IKh8HF7q9ZDarkUyuD3hU=";
-+    hash = "sha256-MQlQPAOLprMHFSsOjTT5gRPy56eJhuKNC69bUwOv2lI=";
-   };
- 
-   nativeBuildInputs = [
+- Current version on the unstable channel: 4.1.0
+- Current version on the stable/release channel: 4.1.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Version 4.1.0 gets broken by #282245.  Version 4.3.0 incorporates https://github.com/microsoft/LightGBM/commit/b74528f3f7b5b2731920afb09ebd41e8f52fc976 which builds tests with C++14.
+
+**Notify maintainers**
+
+@nviets
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290876

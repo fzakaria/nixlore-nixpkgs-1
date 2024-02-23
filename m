@@ -1,42 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python312Packages.pbr: mark as broken"
-Date: Fri, 23 Feb 2024 12:53:59 +0000
-Message-ID: <290884.patch.a85f33d2b24c@nixpkgs.nixlore.dev>
-In-Reply-To: <290884@nixpkgs.nixlore.dev>
-References: <290884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiowaveform: Build with C++14.
+Date: Fri, 23 Feb 2024 12:57:58 +0000
+Message-ID: <290885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290884/commits/a85f33d2b24c987486779a8bbf2052705cab7cc5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290885
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 29b2ca9d21fa4ddce36e761ae4ceff98b1c179e1.
+## Description of changes
 
-Apparently not as broken was we thought. While holding distutils code
-paths, it does not always call into them.
+audiowaveform is broken by the new minimum C++ requirements of #282245 - this fixes it by swapping the build to use C++14.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pbr/default.nix | 2 --
- 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
-index fed9e7cd81fe..dbf6afe6f330 100644
---- a/pkgs/development/python-modules/pbr/default.nix
-+++ b/pkgs/development/python-modules/pbr/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pythonAtLeast
- , setuptools
- , callPackage
- }:
-@@ -33,7 +32,6 @@ buildPythonPackage rec {
-     description = "Python Build Reasonableness";
-     homepage = "https://github.com/openstack/pbr";
-     license = licenses.asl20;
--    broken = pythonAtLeast "3.12"; # uses removed distutils
-     maintainers = teams.openstack.members;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290885
+base-commit: 6d8aba54f305eb12a57d92ad4eaeb42049961f19

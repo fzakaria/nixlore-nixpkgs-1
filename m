@@ -1,75 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] immersed-vr: cleanup
-Date: Fri, 23 Feb 2024 14:00:00 +0000
-Message-ID: <290893.patch.6fc76199dcbc@nixpkgs.nixlore.dev>
-In-Reply-To: <290893@nixpkgs.nixlore.dev>
-References: <290893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simplex-chat-desktop: 5.4.4 -> 5.5.5
+Date: Fri, 23 Feb 2024 14:07:03 +0000
+Message-ID: <290894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290893/commits/6fc76199dcbc53ce9c01400f2fef5b01c15539df
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290894
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immersed-vr/darwin.nix  | 5 ++++-
- pkgs/by-name/im/immersed-vr/linux.nix   | 3 +--
- pkgs/by-name/im/immersed-vr/package.nix | 2 --
- 3 files changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/im/immersed-vr/darwin.nix b/pkgs/by-name/im/immersed-vr/darwin.nix
-index 68d3cfb1d712..c43d92ccfda1 100644
---- a/pkgs/by-name/im/immersed-vr/darwin.nix
-+++ b/pkgs/by-name/im/immersed-vr/darwin.nix
-@@ -3,7 +3,6 @@
- , version
- , src
- , meta
--, unzip
- , undmg
- }:
- 
-@@ -15,8 +14,12 @@ stdenv.mkDerivation {
-   sourceRoot = ".";
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/Applications
-     cp -r *.app $out/Applications
-+
-+    runHook postInstall
-   '';
- 
-   # Immersed is notarized.
-diff --git a/pkgs/by-name/im/immersed-vr/linux.nix b/pkgs/by-name/im/immersed-vr/linux.nix
-index c5c4ef8cef90..fa4332e9146c 100644
---- a/pkgs/by-name/im/immersed-vr/linux.nix
-+++ b/pkgs/by-name/im/immersed-vr/linux.nix
-@@ -1,5 +1,4 @@
--{ stdenv
--, pname
-+{ pname
- , version
- , src
- , meta
-diff --git a/pkgs/by-name/im/immersed-vr/package.nix b/pkgs/by-name/im/immersed-vr/package.nix
-index ae85f3ac2272..f9968e4485c3 100644
---- a/pkgs/by-name/im/immersed-vr/package.nix
-+++ b/pkgs/by-name/im/immersed-vr/package.nix
-@@ -7,14 +7,12 @@
- let
-   pname = "immersed-vr";
-   version = "9.10";
--  name = "${pname}-${version}";
- 
-   sources = rec {
-     x86_64-linux = {
-       url = "https://web.archive.org/web/20240210075929/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
-       hash = "sha256-Mx8UnV4fZSebj9ah650ZqsL/EIJpM6jl8tYmXJZiJpA=";
-     };
--    aarch64-linux = x86_64-linux;
-     x86_64-darwin = {
-       url = "https://web.archive.org/web/20240210075929/https://static.immersed.com/dl/Immersed.dmg";
-       hash = "sha256-CR2KylovlS7zerZIEScnadm4+ENNhib5QnS6z5Ihv1Y=";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290894
+base-commit: 1c42518208fd7b500630f2b02ef0ab813d3ed445

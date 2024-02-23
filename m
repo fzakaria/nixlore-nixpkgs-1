@@ -1,67 +1,59 @@
-From: "theduke" <theduke@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openobserve
-Date: Fri, 23 Feb 2024 09:41:15 +0000
-Message-ID: <290830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/tests/test-with-nix.nix: init entrypoint for NixOS/nix CI
+Date: Fri, 23 Feb 2024 09:41:48 +0000
+Message-ID: <290831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290830
-X-GitHub-Login: theduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290831
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
 
-`nix shell nipkgs#openobserve`
+## Description of changes
 
-On current nixpkgs nightly.
-
-### Build log
-
+Provide a file that the `nix` CI can import. This helps ascertain the release worthiness of Nix itself during its development.
+It previously used the following, but that broke somewhat recently.
+```nix
+              import (nixpkgs + "/lib/tests/release.nix")
+                { inherit pkgs;
+                  nixVersions = [ nix ];
+                }
 ```
-❯ nix shell self#openobserve
-warning: Ignoring setting 'auto-allocate-uids' because experimental feature 'auto-allocate-uids' is not enabled
-warning: Ignoring setting 'impure-env' because experimental feature 'configurable-impure-env' is not enabled
-error: builder for '/nix/store/54krrxb19xfy8lrypk1z9acp7jhnik63-openobserve-0.7.2.drv' failed with exit code 101;
-       last 10 log lines:
-       >    Compiling datafusion-physical-plan v33.0.0 (https://github.com/apache/arrow-datafusion.git?rev=b648d4e22e82989c65523e62312e1995a1543888#b648d4e2)
-       >    Compiling datafusion-optimizer v33.0.0 (https://github.com/apache/arrow-datafusion.git?rev=b648d4e22e82989c65523e62312e1995a1543888#b648d4e2)
-       >    Compiling datafusion v33.0.0 (https://github.com/apache/arrow-datafusion.git?rev=b648d4e22e82989c65523e62312e1995a1543888#b648d4e2)
-       >    Compiling sqlx v0.7.2
-       >    Compiling openobserve v0.7.1 (/build/source)
-       > thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:91:39:
-       > called `Option::unwrap()` on a `None` value
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       > error: could not compile `openobserve` (lib)
-       > warning: build failed, waiting for other jobs to finish...
-       For full logs, run 'nix log /nix/store/54krrxb19xfy8lrypk1z9acp7jhnik63-openobserve-0.7.2.drv'.
-```
+This is intended to be used on the Nix side in
+- https://github.com/NixOS/nix/pull/9900
 
-### Notify maintainers
+## Things done
 
-@happysalada 
-
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.1, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.3`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/290830
+GitHub: https://github.com/NixOS/nixpkgs/pull/290831
+base-commit: f305ff3011bbbac55d894a865343a656fe77ee62

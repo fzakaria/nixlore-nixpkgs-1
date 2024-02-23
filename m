@@ -1,13 +1,13 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] sbcl: remove patches, enable checks, allow overriding
-Date: Fri, 23 Feb 2024 04:25:58 +0000
-Message-ID: <262107.rc1500198681@nixpkgs.nixlore.dev>
-In-Reply-To: <262107.patch.3029b8dc4dcd@nixpkgs.nixlore.dev>
-References: <262107@nixpkgs.nixlore.dev> <262107.patch.3029b8dc4dcd@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 06:38:01 +0000
+Message-ID: <262107.rc1500257008@nixpkgs.nixlore.dev>
+In-Reply-To: <262107.rc1500198681@nixpkgs.nixlore.dev>
+References: <262107@nixpkgs.nixlore.dev> <262107.rc1500198681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107#discussion_r1500198681
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107#discussion_r1500257008
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      which
 > +    ] ++ lib.optionals (builtins.elem stdenv.system strace.meta.platforms) [
 
-`stdenv.system` or `stdenv.hostPlatform.system`?
+Hmmm, do we even test in cross-compilation anyway?

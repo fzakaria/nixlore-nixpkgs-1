@@ -1,15 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snyk: 1.1276.0 -> 1.1280.1
-Date: Fri, 23 Feb 2024 07:54:11 +0000
-Message-ID: <287305.c1960873554@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 07:54:15 +0000
+Message-ID: <287305.c1960873619@nixpkgs.nixlore.dev>
 In-Reply-To: <287305@nixpkgs.nixlore.dev>
 References: <287305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287305#issuecomment-1960873554
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287305#issuecomment-1960873619
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Lassulus merge not permitted: 
+pkgs/development/tools/analysis/snyk/default.nix is not in pkgs/by-name/

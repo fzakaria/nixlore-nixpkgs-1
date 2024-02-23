@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: fix backport PR title format inconsistency
-Date: Fri, 23 Feb 2024 10:33:54 +0000
-Message-ID: <288328.rc1500479176@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 12:55:25 +0000
+Message-ID: <288328.rc1500622396@nixpkgs.nixlore.dev>
 In-Reply-To: <288328.rc1486501253@nixpkgs.nixlore.dev>
 References: <288328@nixpkgs.nixlore.dev> <288328.rc1486501253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1500479176
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1500622396
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  The pull request title should include `[YY.MM]` matching the release you're backporting to.
 > +  The pull request title should include `[Backport release-YY.MM]` matching the release you're backporting to.
 
-How about doing it the other way, making the backport action use the `[23.11]` format? It's not trivial to implement technically, but much easier socially, because not everybody will have to change their habits.
+I don't think there are that many manual backports being down for it to be an issue, also, I personally prefer having "backport" in the title.

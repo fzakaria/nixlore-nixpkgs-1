@@ -1,25 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: add xdg-terminal
-Date: Fri, 23 Feb 2024 22:09:25 +0000
-Message-ID: <290860.rc1501223307@nixpkgs.nixlore.dev>
-In-Reply-To: <290860.patch.b26b1ed73919@nixpkgs.nixlore.dev>
-References: <290860@nixpkgs.nixlore.dev> <290860.patch.b26b1ed73919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytelegrambotapi: 4.15.2 -> 4.16.0
+Date: Fri, 23 Feb 2024 22:10:52 +0000
+Message-ID: <290994.c1962069360@nixpkgs.nixlore.dev>
+In-Reply-To: <290994@nixpkgs.nixlore.dev>
+References: <290994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290860#discussion_r1501223307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290994#issuecomment-1962069360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-> @@ -2,7 +2,7 @@
->  # docs deps
->  , libxslt, docbook_xml_dtd_412, docbook_xml_dtd_43, docbook_xsl, xmlto
->  # runtime deps
-> -, resholve, bash, coreutils, dbus, file, gawk, glib, gnugrep, gnused, jq, nettools, procmail, procps, xdg-user-dirs
-> +, resholve, bash, coreutils, dbus, file, gawk, glib, gnugrep, gnused, jq, lockfileProgs, nettools, procmail, procps, which, xdg-user-dirs
+Result of `nixpkgs-review pr 290994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-, resholve, bash, coreutils, dbus, file, gawk, glib, gnugrep, gnused, jq, nettools, procmail, procps, which, xdg-user-dirs
-```
+  4 packages built:
+
+- python311Packages.pytelegrambotapi
+- python311Packages.pytelegrambotapi.dist
+- python312Packages.pytelegrambotapi
+- python312Packages.pytelegrambotapi.dist

@@ -1,52 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.azure-core: 1.28.0 -> 1.30.0
-Date: Fri, 23 Feb 2024 15:07:13 +0000
-Message-ID: <290902.patch.cfb5ebb12dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.azure-keyvault-certificates: 4.7.0 -> 4.8.0
+Date: Fri, 23 Feb 2024 15:07:14 +0000
+Message-ID: <290902.patch.36d5ef97b3ed@nixpkgs.nixlore.dev>
 In-Reply-To: <290902@nixpkgs.nixlore.dev>
 References: <290902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290902/commits/cfb5ebb12ddedd8246b51da6882fb43ea6cf2a38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290902/commits/36d5ef97b3edd7e7371b56aec0a99c603b18da81
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-core_1.30.0/sdk/core/azure-core/CHANGELOG.md
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-keyvault-certificates_4.8.0/sdk/keyvault/azure-keyvault-certificates/CHANGELOG.md
 ---
- .../python-modules/azure-core/default.nix        | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../azure-keyvault-certificates/default.nix   | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index 44f3c1b81085..b376126432b5 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -12,15 +12,16 @@
- , pytest-trio
- , pytestCheckHook
- , requests
+diff --git a/pkgs/development/python-modules/azure-keyvault-certificates/default.nix b/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
+index 77d81c87ec31..e45f1b241517 100644
+--- a/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
++++ b/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
+@@ -3,36 +3,40 @@
+ , fetchPypi
+ , azure-common
+ , azure-core
+-, msrest
+-, msrestazure
++, isodate
+ , pythonOlder
 +, setuptools
- , six
- , trio
- , typing-extensions
++, typing-extensions
  }:
  
  buildPythonPackage rec {
--  version = "1.28.0";
-+  version = "1.30.0";
-   pname = "azure-core";
+   pname = "azure-keyvault-certificates";
+-  version = "4.7.0";
 -  format = "setuptools";
++  version = "4.8.0";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -28,10 +29,13 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
 -    extension = "zip";
--    hash = "sha256-6e78Zvwf3lbatvBNTl0SxgdU1an6Sb3P2FNPyW7ZNr0=";
-+    hash = "sha256-bzp4g+8YRyL2vZlyYu3a+Az+fls+DKqvjbFpVpWJPTU=";
+-    hash = "sha256-nkfZp0gl5QKxPVSByZwYIEDE9Ucj9DNx4AhZQ23888o=";
++    hash = "sha256-xWEnPkQCwlEUhzSGyYv6GyxHiGIp1BAOh9rxAO4Edyg=";
    };
  
 +  nativeBuildInputs = [
@@ -54,16 +55,30 @@ index 44f3c1b81085..b376126432b5 100644
 +  ];
 +
    propagatedBuildInputs = [
-     requests
-     six
-@@ -99,8 +103,8 @@ buildPythonPackage rec {
+     azure-common
+     azure-core
+-    msrest
+-    msrestazure
++    isodate
++    typing-extensions
+   ];
+ 
+   pythonNamespaces = [
+     "azure.keyvault"
+   ];
+ 
+-  # has no tests
++  # Module has no tests
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -41,7 +45,8 @@ buildPythonPackage rec {
  
    meta = with lib; {
-     description = "Microsoft Azure Core Library for Python";
+     description = "Microsoft Azure Key Vault Certificates Client Library for Python";
 -    homepage = "https://github.com/Azure/azure-sdk-for-python";
--    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/core/azure-core/CHANGELOG.md";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/core/azure-core";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-core_${version}/sdk/core/azure-core/CHANGELOG.md";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/keyvault/azure-keyvault-certificates";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-keyvault-certificates_${version}/sdk/keyvault/azure-keyvault-certificates/CHANGELOG.md";
      license = licenses.mit;
      maintainers = with maintainers; [ jonringer ];
    };

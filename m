@@ -1,15 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.grpcio-reflection: 1.60.1 -> 1.62.0
-Date: Fri, 23 Feb 2024 01:46:08 +0000
-Message-ID: <290555.merged.1708652768@nixpkgs.nixlore.dev>
-In-Reply-To: <290555@nixpkgs.nixlore.dev>
-References: <290555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 13.0.9 -> 13.0.10
+Date: Fri, 23 Feb 2024 02:19:23 +0000
+Message-ID: <290234.c1960645999@nixpkgs.nixlore.dev>
+In-Reply-To: <290234@nixpkgs.nixlore.dev>
+References: <290234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290555
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290234#issuecomment-1960645999
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af4b490bd06126108b78ae58ad6629d17cd22042.
+@marsam could you take a look at the backport PR as well?
+https://github.com/NixOS/nixpkgs/pull/290241

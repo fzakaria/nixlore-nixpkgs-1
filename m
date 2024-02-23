@@ -1,53 +1,51 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.maturinBuildHook: specify the output directory
-Date: Fri, 23 Feb 2024 23:44:35 +0000
-Message-ID: <291025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.maturinBuildHook: specify the output directory
+Date: Fri, 23 Feb 2024 23:44:36 +0000
+Message-ID: <291025.patch.2eb3bfa32a12@nixpkgs.nixlore.dev>
+In-Reply-To: <291025@nixpkgs.nixlore.dev>
+References: <291025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291025/commits/2eb3bfa32a12eeb3676f544d1eec0dda44d22544
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bumps package version
-
-TODO:
-- [x] use `patches` to apply https://github.com/milesgranger/cramjam/pull/140
-- [x] check/file issues for whether can we avoid unsetting cargoRoot for maturinBuildHook
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/hooks/maturin-build-hook.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291025
-base-commit: 871a7b4f289bc83ab456f8915a9fe6af5d603da1
+diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+index 028441d18160..31ac445ba180 100644
+--- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+@@ -3,6 +3,9 @@ maturinBuildHook() {
+ 
+     runHook preBuild
+ 
++    # Put the wheel to dist/ so that regular Python tooling can find it.
++    local dist="$PWD/dist"
++
+     if [ ! -z "${buildAndTestSubdir-}" ]; then
+         pushd "${buildAndTestSubdir}"
+     fi
+@@ -16,6 +19,7 @@ maturinBuildHook() {
+         --manylinux off \
+         --strip \
+         --release \
++        --out "$dist" \
+         ${maturinBuildFlags-}
+     )
+ 
+@@ -23,10 +27,6 @@ maturinBuildHook() {
+         popd
+     fi
+ 
+-    # Move the wheel to dist/ so that regular Python tooling can find it.
+-    mkdir -p dist
+-    mv ${cargoRoot:+$cargoRoot/}target/wheels/*.whl dist/
+-
+     # These are python build hooks and may depend on ./dist
+     runHook postBuild
+ 

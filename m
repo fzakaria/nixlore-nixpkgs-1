@@ -1,98 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.1.8 -> 0.1.9
-Date: Fri, 23 Feb 2024 08:11:57 +0000
-Message-ID: <290806.patch.bf4bbc969423@nixpkgs.nixlore.dev>
-In-Reply-To: <290806@nixpkgs.nixlore.dev>
-References: <290806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-utils: add xdg-terminal
+Date: Fri, 23 Feb 2024 08:22:16 +0000
+Message-ID: <290807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290806/commits/bf4bbc9694238d5628a1f8447fcda5366c053ac6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290807
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/uv/compare/0.1.8...0.1.9
----
- pkgs/by-name/uv/uv/Cargo.lock  | 15 ++++++++++++++-
- pkgs/by-name/uv/uv/package.nix |  4 ++--
- 2 files changed, 16 insertions(+), 3 deletions(-)
+## Description of changes
+Add `xdg-terminal` to `xdg-utils`
+`xdg-terminal` launches the default terminal on any given desktop environment.
 
-diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
-index 5a9ed65503db..3fc212fdec89 100644
---- a/pkgs/by-name/uv/uv/Cargo.lock
-+++ b/pkgs/by-name/uv/uv/Cargo.lock
-@@ -909,6 +909,7 @@ dependencies = [
-  "tracing",
-  "url",
-  "urlencoding",
-+ "uv-auth",
-  "uv-fs",
-  "uv-git",
-  "uv-normalize",
-@@ -4127,7 +4128,7 @@ checksum = "f00cc9702ca12d3c81455259621e676d0f7251cec66a21e98fe2e9a37db93b2a"
- 
- [[package]]
- name = "uv"
--version = "0.1.8"
-+version = "0.1.9"
- dependencies = [
-  "anstream",
-  "anyhow",
-@@ -4193,6 +4194,14 @@ dependencies = [
-  "which",
- ]
- 
-+[[package]]
-+name = "uv-auth"
-+version = "0.0.1"
-+dependencies = [
-+ "tracing",
-+ "url",
-+]
-+
- [[package]]
- name = "uv-build"
- version = "0.0.1"
-@@ -4284,6 +4293,7 @@ dependencies = [
-  "tracing",
-  "url",
-  "urlencoding",
-+ "uv-auth",
-  "uv-cache",
-  "uv-fs",
-  "uv-normalize",
-@@ -4590,9 +4600,12 @@ name = "uv-traits"
- version = "0.0.1"
- dependencies = [
-  "anyhow",
-+ "clap",
-  "distribution-types",
-  "once-map",
-  "pep508_rs",
-+ "serde",
-+ "serde_json",
-  "tokio",
-  "uv-cache",
-  "uv-interpreter",
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index ff250e58eec2..e7e0f8b217e2 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -15,14 +15,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "uv";
--  version = "0.1.8";
-+  version = "0.1.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     rev = version;
--    hash = "sha256-nFhCl/5s+Ts3pTXtweoUXfBA3PN2jm08eHalMekPwnM=";
-+    hash = "sha256-N9m0dvJXABAY7dFTE5i7KXIHF9AMEFptEwKFoBsxmyE=";
-   };
- 
-   cargoDeps = rustPlatform.importCargoLock {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290807
+base-commit: 6c705cbea0eb1260fe5a51bbb604bffdf4579e29

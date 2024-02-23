@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: 0.7.1 -> 0.8.0
-Date: Fri, 23 Feb 2024 15:18:05 +0000
-Message-ID: <290799.c1961516749@nixpkgs.nixlore.dev>
-In-Reply-To: <290799@nixpkgs.nixlore.dev>
-References: <290799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fastecdsa: 2.3.1 -> 2.3.2
+Date: Fri, 23 Feb 2024 15:18:45 +0000
+Message-ID: <290784.merged.1708701525@nixpkgs.nixlore.dev>
+In-Reply-To: <290784@nixpkgs.nixlore.dev>
+References: <290784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290799#issuecomment-1961516749
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290784
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-290799-to-release-23.11 origin/release-23.11
-cd .worktree/backport-290799-to-release-23.11
-git switch --create backport-290799-to-release-23.11
-git cherry-pick -x 5bd5143989bd1d24c7cd1ec5c15c9fe51ba3176c
-```
+Merged into master as f25b7939ec9aad2eba6cc1a0c5703d3a05e6782b.

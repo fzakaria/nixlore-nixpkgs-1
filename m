@@ -1,17 +1,15 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add localNetworkGameTransfers.openFirewall option
-Date: Fri, 23 Feb 2024 21:08:01 +0000
-Message-ID: <285627.c1961990795@nixpkgs.nixlore.dev>
-In-Reply-To: <285627@nixpkgs.nixlore.dev>
-References: <285627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cavalier: 2023.01.29 -> 2024.1.0, refactor
+Date: Fri, 23 Feb 2024 23:25:32 +0000
+Message-ID: <285967.merged.1708730732@nixpkgs.nixlore.dev>
+In-Reply-To: <285967@nixpkgs.nixlore.dev>
+References: <285967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285627#issuecomment-1961990795
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285967
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Merged client discovery port option into a single `mkIf` as recommended [here](https://github.com/NixOS/nixpkgs/pull/285627#discussion_r1477121437).
-- Renamed option from `localNetworkTransfers.openFirewall` to `localNetworkGameTransfers.openFirewall`.
-- Rebased onto latest `master`.
+Merged into master as cfffadfc63b886cdc0d42cac3a18fa6aa30fa417.

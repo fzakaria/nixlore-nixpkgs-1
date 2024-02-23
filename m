@@ -1,48 +1,50 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_telescope:_0.8.1_=E2=86=92_0.9?=
-Date: Fri, 23 Feb 2024 19:17:51 +0000
-Message-ID: <290955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libgrapheme: init at 2.0.2
+Date: Fri, 23 Feb 2024 19:17:52 +0000
+Message-ID: <290955.patch.4af152de2db2@nixpkgs.nixlore.dev>
+In-Reply-To: <290955@nixpkgs.nixlore.dev>
+References: <290955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290955/commits/4af152de2db21ffc14d6be7224e15f9191083fb3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/omar-polo/telescope/releases/tag/0.9
-https://libs.suckless.org/libgrapheme/
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libgrapheme/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/li/libgrapheme/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290955
-base-commit: 629acbdc085a80c006f10b03f9af4308bb2e9ca1
+diff --git a/pkgs/by-name/li/libgrapheme/package.nix b/pkgs/by-name/li/libgrapheme/package.nix
+new file mode 100644
+index 000000000000..1aaed5f1a604
+--- /dev/null
++++ b/pkgs/by-name/li/libgrapheme/package.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl, buildPackages }:
++
++stdenv.mkDerivation rec {
++  pname = "libgrapheme";
++  version = "2.0.2";
++
++  src = fetchurl {
++    url = "https://dl.suckless.org/libgrapheme/libgrapheme-${version}.tar.gz";
++    hash = "sha256-pou93edr1Vul1kEWzl5CoT3wRcgcCFLemrYIlqoUMSU=";
++  };
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  makeFlags = [ "AR:=$(AR)" "CC:=$(CC)" "RANLIB:=$(RANLIB)" "BUILD_CC=$(CC_FOR_BUILD)" ];
++
++  installFlags = [ "PREFIX=$(out)" "LDCONFIG=" ];
++
++  meta = with lib; {
++    description = "Unicode string library";
++    homepage = "https://libs.suckless.org/libgrapheme/";
++    license = licenses.isc;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ sikmir ];
++  };
++}

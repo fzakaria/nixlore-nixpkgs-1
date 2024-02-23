@@ -1,79 +1,114 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] tests.nixpkgs-check-by-name: Evaluate base and main branch in parallel
-Date: Fri, 23 Feb 2024 01:29:10 +0000
-Message-ID: <290743.patch.f5e9b88af41e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] tests.nixpkgs-check-by-name: More consistent errors
+Date: Fri, 23 Feb 2024 01:29:11 +0000
+Message-ID: <290743.patch.eb1f01440af0@nixpkgs.nixlore.dev>
 In-Reply-To: <290743@nixpkgs.nixlore.dev>
 References: <290743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/f5e9b88af41e5c11b766fa9846d5f65b68fb2351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/eb1f01440af0f73fdc8e4e214a9a8b70358df971
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/nixpkgs-check-by-name/src/main.rs | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs      | 6 +++---
+ .../nixpkgs-check-by-name/tests/alt-callPackage/expected    | 2 +-
+ .../tests/non-syntactical-callPackage-by-name/expected      | 2 +-
+ .../tests/override-no-call-package/expected                 | 2 +-
+ .../nixpkgs-check-by-name/tests/override-no-file/expected   | 2 +-
+ .../nixpkgs-check-by-name/tests/override-non-path/expected  | 2 +-
+ 6 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-index d5ea2c67438b..c92d0af64969 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-@@ -1,4 +1,5 @@
- use crate::nix_file::NixFileStore;
-+use std::panic;
- mod eval;
- mod nix_file;
- mod nixpkgs_problem;
-@@ -17,6 +18,7 @@ use colored::Colorize;
- use std::io;
- use std::path::{Path, PathBuf};
- use std::process::ExitCode;
-+use std::thread;
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs b/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
+index 54976306df32..808cda47cc1a 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
+@@ -202,7 +202,7 @@ impl fmt::Display for NixpkgsProblem {
+                     "
+                     - Because {} exists, the attribute `pkgs.{package_name}` must be defined like
  
- /// Program to check the validity of pkgs/by-name
- ///
-@@ -46,7 +48,7 @@ pub struct Args {
+-                        {package_name} = callPackage {} {{ /* ... */ }};
++                        {package_name} = callPackage ./{} {{ /* ... */ }};
  
- fn main() -> ExitCode {
-     let args = Args::parse();
--    match process(&args.base, &args.nixpkgs, false, &mut io::stderr()) {
-+    match process(args.base, args.nixpkgs, false, &mut io::stderr()) {
-         Ok(true) => ExitCode::SUCCESS,
-         Ok(false) => ExitCode::from(1),
-         Err(e) => {
-@@ -71,15 +73,19 @@ fn main() -> ExitCode {
- /// - `Ok(false)` if there are problems, all of which will be written to `error_writer`.
- /// - `Ok(true)` if there are no problems
- pub fn process<W: io::Write>(
--    base_nixpkgs: &Path,
--    main_nixpkgs: &Path,
-+    base_nixpkgs: PathBuf,
-+    main_nixpkgs: PathBuf,
-     keep_nix_path: bool,
-     error_writer: &mut W,
- ) -> anyhow::Result<bool> {
-+    // Very easy to parallelise this, since it's totally independent
-+    let base_thread = thread::spawn(move || check_nixpkgs(&base_nixpkgs, keep_nix_path));
-+    let main_result = check_nixpkgs(&main_nixpkgs, keep_nix_path)?;
+                       This is however not the case: A different `callPackage` is used.
+                       It is defined in {}:{} as
+@@ -220,7 +220,7 @@ impl fmt::Display for NixpkgsProblem {
+                     "
+                     - Because {} exists, the attribute `pkgs.{package_name}` must be defined like
  
--    // TODO: Run in parallel
--    let base_result = check_nixpkgs(base_nixpkgs, keep_nix_path)?;
--    let main_result = check_nixpkgs(main_nixpkgs, keep_nix_path)?;
-+    let base_result = match base_thread.join() {
-+        Ok(res) => res?,
-+        Err(e) => panic::resume_unwind(e),
-+    };
+-                        {package_name} = callPackage {} {{ /* ... */ }};
++                        {package_name} = callPackage ./{} {{ /* ... */ }};
  
-     match (base_result, main_result) {
-         (Failure(_), Failure(errors)) => {
-@@ -262,7 +268,7 @@ mod tests {
-         // We don't want coloring to mess up the tests
-         let writer = temp_env::with_var("NO_COLOR", Some("1"), || -> anyhow::Result<_> {
-             let mut writer = vec![];
--            process(base_nixpkgs, &path, true, &mut writer)
-+            process(base_nixpkgs.to_owned(), path.to_owned(), true, &mut writer)
-                 .with_context(|| format!("Failed test case {name}"))?;
-             Ok(writer)
-         })?;
+                       This is however not the case: The first callPackage argument is not right:
+                       It is defined in {}:{} as
+@@ -255,7 +255,7 @@ impl fmt::Display for NixpkgsProblem {
+                     "
+                     - Because {} exists, the attribute `pkgs.{package_name}` must be defined like
+ 
+-                        {package_name} = callPackage {} {{ /* ... */ }};
++                        {package_name} = callPackage ./{} {{ /* ... */ }};
+ 
+                       This is however not the case.
+                       It is defined in {}:{} as
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
+index 3abb613de096..80d79ecaba12 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
+@@ -1,6 +1,6 @@
+ - Because pkgs/by-name/fo/foo exists, the attribute `pkgs.foo` must be defined like
+ 
+-    foo = callPackage pkgs/by-name/fo/foo/package.nix { /* ... */ };
++    foo = callPackage ./pkgs/by-name/fo/foo/package.nix { /* ... */ };
+ 
+   This is however not the case: A different `callPackage` is used.
+   It is defined in all-packages.nix:5 as
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
+index d1a31336504a..5f914d1fce96 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
+@@ -1,6 +1,6 @@
+ - Because pkgs/by-name/fo/foo exists, the attribute `pkgs.foo` must be defined like
+ 
+-    foo = callPackage pkgs/by-name/fo/foo/package.nix { /* ... */ };
++    foo = callPackage ./pkgs/by-name/fo/foo/package.nix { /* ... */ };
+ 
+   This is however not the case.
+   It is defined in all-packages.nix:4 as
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
+index 54d1eb51be34..f1fc4892b2ab 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
+@@ -1,6 +1,6 @@
+ - Because pkgs/by-name/no/nonDerivation exists, the attribute `pkgs.nonDerivation` must be defined like
+ 
+-    nonDerivation = callPackage pkgs/by-name/no/nonDerivation/package.nix { /* ... */ };
++    nonDerivation = callPackage ./pkgs/by-name/no/nonDerivation/package.nix { /* ... */ };
+ 
+   This is however not the case.
+   It is defined in all-packages.nix:2 as
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
+index a1980fdc08da..040d7c635f7a 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
+@@ -1,6 +1,6 @@
+ - Because pkgs/by-name/no/nonDerivation exists, the attribute `pkgs.nonDerivation` must be defined like
+ 
+-    nonDerivation = callPackage pkgs/by-name/no/nonDerivation/package.nix { /* ... */ };
++    nonDerivation = callPackage ./pkgs/by-name/no/nonDerivation/package.nix { /* ... */ };
+ 
+   This is however not the case: The first callPackage argument is not right:
+   It is defined in all-packages.nix:2 as
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+index c8cb5be6d8ee..1f15c6473b4a 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+@@ -1,6 +1,6 @@
+ - Because pkgs/by-name/fo/foo exists, the attribute `pkgs.foo` must be defined like
+ 
+-    foo = callPackage pkgs/by-name/fo/foo/package.nix { /* ... */ };
++    foo = callPackage ./pkgs/by-name/fo/foo/package.nix { /* ... */ };
+ 
+   This is however not the case: The first callPackage argument is not right:
+   It is defined in all-packages.nix:3 as

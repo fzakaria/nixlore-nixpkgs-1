@@ -1,50 +1,102 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytest-benchmark: fix tests
-Date: Fri, 23 Feb 2024 22:40:23 +0000
-Message-ID: <291006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytest-benchmark: fix tests
+Date: Fri, 23 Feb 2024 22:40:24 +0000
+Message-ID: <291006.patch.ca63a1b87be6@nixpkgs.nixlore.dev>
+In-Reply-To: <291006@nixpkgs.nixlore.dev>
+References: <291006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291006/commits/ca63a1b87be6fd837af3ec20c56c2fcf3659a437
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #289726
-cc #289734
-
-## Things done
-
-- Built on platform(s) for 3.11/3.12
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Backports two patches to fix tests from Python 3.11
+- Updates the disabled test sets for failures that only happen for <3.12
+- Ignores DeprecationWarnings during the test run
+- Converted to use the PEP517 builder
 ---
+ .../pytest-benchmark/default.nix              | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291006
-base-commit: 8034cefe44c7c1e10f5a139faf0441fa40b9bff4
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+index f9011b6d721b..dc2c27137169 100644
+--- a/pkgs/development/python-modules/pytest-benchmark/default.nix
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -14,16 +14,16 @@
+ , pytestCheckHook
+ , pytest-xdist
+ , pythonOlder
+-, isPy311
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-benchmark";
+   version = "4.0.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "ionelmc";
+@@ -33,10 +33,24 @@ buildPythonPackage rec {
+   };
+ 
+   patches = [
++    # replace distutils.spawn.find_executable with shutil.which
+     (fetchpatch {
+       url = "https://github.com/ionelmc/pytest-benchmark/commit/728752d2976ef53fde7e40beb3e55f09cf4d4736.patch";
+       hash = "sha256-WIQADCLey5Y79UJUj9J5E02HQ0O86xBh/3IeGLpVrWI=";
+     })
++    # fix tests with python3.11+; https://github.com/ionelmc/pytest-benchmark/pull/232
++    (fetchpatch {
++      url = "https://github.com/ionelmc/pytest-benchmark/commit/b2f624afd68a3090f20187a46284904dd4baa4f6.patch";
++      hash = "sha256-cylxPj/d0YzvOGw+ncVSCnQHwq2cukrgXhBHePPwjO0=";
++    })
++    (fetchpatch {
++      url = "https://github.com/ionelmc/pytest-benchmark/commit/2b987f5be1873617f02f24cb6d76196f9aed21bd.patch";
++      hash = "sha256-92kWEd935Co6uc/1y5OGKsc5/or81bORSdaiQFjDyTw=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    setuptools
+   ];
+ 
+   buildInputs = [
+@@ -64,24 +78,23 @@ buildPythonPackage rec {
+     mercurial
+     pytestCheckHook
+     pytest-xdist
+-  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
++
++  pytestFlagsArray = [
++    "-W" "ignore::DeprecationWarning"
++  ];
+ 
+   preCheck = ''
+     export PATH="$out/bin:$PATH"
+   '';
+ 
+-  disabledTests = [
++  disabledTests = lib.optionals (pythonOlder "3.12") [
+     # AttributeError: 'PluginImportFixer' object has no attribute 'find_spec'
+     "test_compare_1"
+     "test_compare_2"
+     "test_regression_checks"
++    "test_regression_checks_inf"
+     "test_rendering"
+-  ]
+-  # tests are broken in 3.11
+-  # https://github.com/ionelmc/pytest-benchmark/issues/231
+-  ++ lib.optionals isPy311 [
+-    "test_abort_broken"
+-    "test_clonefunc"
+   ];
+ 
+   meta = with lib; {

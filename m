@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] biome: 1.4.1 -> 1.5.3
-Date: Fri, 23 Feb 2024 22:04:05 +0000
-Message-ID: <290450.r1899013376@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 22:04:13 +0000
+Message-ID: <290450.merged.1708725853@nixpkgs.nixlore.dev>
 In-Reply-To: <290450@nixpkgs.nixlore.dev>
 References: <290450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290450#pullrequestreview-1899013376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290450
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as bcbc9de4bd5537b059d4763f8856752dbbff3a21.

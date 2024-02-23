@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.fastecdsa: 2.3.1 -> 2.3.2
-Date: Fri, 23 Feb 2024 07:24:18 +0000
-Message-ID: <290784.patch.a881876899cc@nixpkgs.nixlore.dev>
-In-Reply-To: <290784@nixpkgs.nixlore.dev>
-References: <290784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-appengine-logging: 1.4.1 -> 1.4.2
+Date: Fri, 23 Feb 2024 07:25:16 +0000
+Message-ID: <290771.r1897495502@nixpkgs.nixlore.dev>
+In-Reply-To: <290771@nixpkgs.nixlore.dev>
+References: <290771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290784/commits/a881876899cc705eb72443324052c1cb60497d95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290771#pullrequestreview-1897495502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastecdsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/fastecdsa/default.nix b/pkgs/development/python-modules/fastecdsa/default.nix
-index bd1a8c673e42..d46bf58d861c 100644
---- a/pkgs/development/python-modules/fastecdsa/default.nix
-+++ b/pkgs/development/python-modules/fastecdsa/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "fastecdsa";
--  version = "2.3.1";
-+  version = "2.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8ZjORPaUbKuwKYip9J0U78QQ26XiEemDIbqdhzeyP/g=";
-+    hash = "sha256-81JVptPkEQkWa11LCIZtWsu5ny4eZNOn50x3RmTNqEI=";
-   };
- 
-   buildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

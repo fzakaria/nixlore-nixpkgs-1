@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NanuIjaz" <NanuIjaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-appengine-logging: 1.4.1 -> 1.4.2
-Date: Fri, 23 Feb 2024 05:30:35 +0000
-Message-ID: <290771.patch.bc55563749e8@nixpkgs.nixlore.dev>
-In-Reply-To: <290771@nixpkgs.nixlore.dev>
-References: <290771@nixpkgs.nixlore.dev>
+Subject: nix-shell fails
+Date: Fri, 23 Feb 2024 05:40:36 +0000
+Message-ID: <290772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290771/commits/bc55563749e8085e46fc80c9e6c8e2edc3b5279c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290772
+X-GitHub-Login: NanuIjaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+nix-shell is not opening , instead failing with below error
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index 2754c32c3c97..5c053874435b 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mQXHwww8K77dCxMuKycfyCRzM+vJMdLSOvG7vRG0Nf4=";
-+    hash = "sha256-E03mSoQBfP4mpLOjJbzJtKLboF+cnTkC7iS0sfo+KK8=";
-   };
- 
-   nativeBuildInputs = [
+nix-shell
+building '/nix/store/f2ksl5zgkx3vn3kwisfgjdri2m06l1id-source.drv'...
+
+trying https://api.github.com/repos/numtide/flake-utils/tarball/5aed5285a952e0b949eb3ba02c12fa4fcfef535f
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+100  7748  100  7748    0     0   3712      0  0:00:02  0:00:02 --:--:-- 14786
+unpacking source archive /build/5aed5285a952e0b949eb3ba02c12fa4fcfef535f
+do not know how to unpack source archive /build/5aed5285a952e0b949eb3ba02c12fa4fcfef535f
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:9:12:
+            8|
+            9|   strict = derivationStrict drvAttrs;
+             |            ^
+           10|
+
+       … while evaluating derivation 'nix-shell'
+         whose name attribute is located at /nix/store/b8i8r39n111n2w8vyw4myy8y8l1l8xbj-nixpkgs-src/pkgs/stdenv/generic/make-derivation.nix:205:7
+
+       … while evaluating attribute 'nativeBuildInputs' of derivation 'nix-shell'
+         at /nix/store/b8i8r39n111n2w8vyw4myy8y8l1l8xbj-nixpkgs-src/pkgs/stdenv/generic/make-derivation.nix:244:7:
+          243|       depsBuildBuild              = lib.elemAt (lib.elemAt dependencies 0) 0;
+          244|       nativeBuildInputs           = lib.elemAt (lib.elemAt dependencies 0) 1;
+             |       ^
+          245|       depsBuildTarget             = lib.elemAt (lib.elemAt dependencies 0) 2;
+
+       error: builder for '/nix/store/f2ksl5zgkx3vn3kwisfgjdri2m06l1id-source.drv' failed with exit code 1;
+       last 8 log lines:
+       >
+       > trying https://api.github.com/repos/numtide/flake-utils/tarball/5aed5285a952e0b949eb3ba02c12fa4fcfef535f
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+       > 100  7748  100  7748    0     0   3712      0  0:00:02  0:00:02 --:--:-- 14786
+       > unpacking source archive /build/5aed5285a952e0b949eb3ba02c12fa4fcfef535f
+       > do not know how to unpack source archive /build/5aed5285a952e0b949eb3ba02c12fa4fcfef535f
+       For full logs, run 'nix-store -l /nix/store/f2ksl5zgkx3vn3kwisfgjdri2m06l1id-source.drv'.
+
+### Steps to reproduce
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290772

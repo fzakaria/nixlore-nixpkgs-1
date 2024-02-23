@@ -1,42 +1,47 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: fix dotnet executables in darwin sandbox
-Date: Fri, 23 Feb 2024 15:03:51 +0000
-Message-ID: <290684.rc1500795175@nixpkgs.nixlore.dev>
-In-Reply-To: <290684.rc1499946550@nixpkgs.nixlore.dev>
-References: <290684@nixpkgs.nixlore.dev> <290684.rc1499946550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python311Packages.azure-core: 1.28.0 -> 1.30.0, python311Packages.azure-keyvault-certificates: 4.7.0 -> 4.8.0
+Date: Fri, 23 Feb 2024 15:07:12 +0000
+Message-ID: <290902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684#discussion_r1500795175
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290902
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-> @@ -46,30 +50,57 @@ let
->      nugetDeps = packages;
->    } else null;
->  
-> +  _icu = if stdenv.isDarwin then darwin.ICU else icu;
+## Description of changes
 
-I can get it to load `icu` if I make a shim package with a `libicucore.A.dylib` symlink to `libicuuc.dylib`.
+## Things done
 
-However, it fails like:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-dyld[96379]: dlsym(0x82baaca0, "u_charsToUChars")
-dyld[96379]:      dlsym("u_charsToUChars") => NULL
-dyld[96379]: dlerror()dyld[96379]:  => 'dlsym(0x82baaca0, u_charsToUChars): symbol not found'
-Cannot get symbol u_charsToUChars from libicuuc
-Error: dlsym(0x82baaca0, u_charsToUChars): symbol not found
-/nix/store/zf8hff9bnlfix7l7gjsnv3jc22lxzzxx-stdenv-darwin/setup: line 1591: 96379 Abort trap: 6           DYLD_PRINT_LIBRARIES=1 DYLD_PRINT_APIS=1 $out/dotnet
-```
+---
 
-The symbols in `libicuuc.dylib` have a version suffix, so `_u_charsToUChars_73` in this case, and the pal shim doesn't append that on darwin.
+Add a :+1: [reaction] to [pull requests you find important].
 
-If we renamed the symbols, we'd probably also have to deal with this assumption that it makes:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
-    // in OSX all ICU APIs exist in the same library libicucore.A.dylib
-    libicui18n = libicuuc;
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290902
+base-commit: cfd208ba41b8ea15b37bf6c2231e3595338ee167

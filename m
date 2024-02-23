@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Dawoox" <Dawoox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neocities-cli: init at 0.0.18
-Date: Fri, 23 Feb 2024 08:42:13 +0000
-Message-ID: <290514.rc1500356347@nixpkgs.nixlore.dev>
-In-Reply-To: <290514.patch.c22626adf93a@nixpkgs.nixlore.dev>
-References: <290514@nixpkgs.nixlore.dev> <290514.patch.c22626adf93a@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 08:47:38 +0000
+Message-ID: <290514.rc1500361570@nixpkgs.nixlore.dev>
+In-Reply-To: <290514.rc1500356347@nixpkgs.nixlore.dev>
+References: <290514@nixpkgs.nixlore.dev> <290514.rc1500356347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1500356347
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290514#discussion_r1500361570
+X-GitHub-Login: Dawoox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/neocities/neocities-ruby";
 > +    license = licenses.unfree;
 
-I just want to double check, if you are ok with sticking with this, there are implications of using unfree license, eg ofborg and hydra will not build such derivations.
+I'm ok with that, on the main github repo of the neocities cli there is no license so I guess I don't have the choice anyway.

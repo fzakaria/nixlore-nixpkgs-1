@@ -1,54 +1,56 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_=5F1password-gui:_8.10.24_=E2=86=92_8.10.26?=
-Date: Fri, 23 Feb 2024 01:09:23 +0000
-Message-ID: <290738.patch.66521dbc7996@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_=5F1password-gui-beta:_8.10.26-38_=E2=86=92_8.10.28?= =?utf-8?q?-1?=
+Date: Fri, 23 Feb 2024 01:09:24 +0000
+Message-ID: <290738.patch.f0f79dc055d2@nixpkgs.nixlore.dev>
 In-Reply-To: <290738@nixpkgs.nixlore.dev>
 References: <290738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290738/commits/66521dbc7996db242339bd12f916be0b22c3fc4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290738/commits/f0f79dc055d25d774f3e5c50728947eef1a50253
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://releases.1password.com/linux/8.10/#1password-for-linux-8.10.26
+https://releases.1password.com/linux/beta/#1password-for-linux-8.10.28-3
 ---
  pkgs/applications/misc/1password-gui/default.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index fad043aa6c82..a26e1a5c6554 100644
+index a26e1a5c6554..925dfaef5302 100644
 --- a/pkgs/applications/misc/1password-gui/default.nix
 +++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -9,25 +9,25 @@
+@@ -9,7 +9,7 @@
  let
  
    pname = "1password";
--  version = if channel == "stable" then "8.10.24" else "8.10.26-38.BETA";
-+  version = if channel == "stable" then "8.10.26" else "8.10.26-38.BETA";
+-  version = if channel == "stable" then "8.10.26" else "8.10.26-38.BETA";
++  version = if channel == "stable" then "8.10.26" else "8.10.28-1.BETA";
  
    sources = {
      stable = {
+@@ -33,19 +33,19 @@ let
+     beta = {
        x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
--        hash = "sha256-vYk7WHGVOzrrep6vmA58ELa6aDsZFUw5D2StCYP0Ioc=";
-+        hash = "sha256-w2Msl8eSQGX6euRcNJY4rET2yJpLWyfWzqvf0veFDU0=";
+         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
+-        hash = "sha256-7+rwEX/BP5KD77djrJXCl41zviwHfiEi+WZfQeOQksc=";
++        hash = "sha256-2XwSBJHvv0YYMQUHw2baiMJm5FizmxbaKoQaCIRc5UY=";
        };
        aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-${version}.arm64.tar.gz";
--        hash = "sha256-HuhoGG2aQ2NcbZlQfUmGUl0IvhXPO5uV7x4WKJRR7Ew=";
-+        hash = "sha256-3Hq202h2BOUnk1XiAgeW2Tc2BBq3ZCN0EXTh8u3OQ6o=";
+         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
+-        hash = "sha256-ELnO6cRgyZQHWTdB0143Z37Tdkc2iZUauFWTf3eL8AE=";
++        hash = "sha256-pxEGRpzMaxxJ+W2lSDZ7jNKHLQ22pgOKqD/Bt6ot2lk=";
        };
        x86_64-darwin = {
          url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        hash = "sha256-RHn1JJoRLWfqOTx0Di0nfHM7fbLs54DdWlI+PTQs1sQ=";
-+        hash = "sha256-PXlmJfcMiTHdUoXfnk2Za86xUHozQF8cpKMJ75SmCjg=";
+-        hash = "sha256-fTpz1POmnqWcMtKCfkwyEFoyrZcpV5y7UP4DamsKbzU=";
++        hash = "sha256-WoitPHQ6yW5jmCGL976am73TTGbcqBfCvYnDKUORAVU=";
        };
        aarch64-darwin = {
          url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        hash = "sha256-ZjmgkGTY6KQ0vv7ILMMLYsK7N2YLmJGCBS6954v0JX8=";
-+        hash = "sha256-Wd5rsln8itagb/F5ZaDenBiBjJc8SlRxtlWD+JCDrVY=";
+-        hash = "sha256-vAWPcOrjrcY8rC0N9PuNe+vivOkWvB6etW2QQWJJz1k=";
++        hash = "sha256-YE0TvbA7jXpISywC/AWFBfV09jjgY+DLHhRUYbxpaXE=";
        };
      };
-     beta = {
+   };

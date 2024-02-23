@@ -1,43 +1,47 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "Siddhartha" <dev@sdht.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: 2.2.2 -> 2.2.3
-Date: Fri, 23 Feb 2024 05:02:50 +0000
-Message-ID: <290768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: 2.2.2 -> 2.2.3
+Date: Fri, 23 Feb 2024 05:02:51 +0000
+Message-ID: <290768.patch.dddc87e33795@nixpkgs.nixlore.dev>
+In-Reply-To: <290768@nixpkgs.nixlore.dev>
+References: <290768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290768/commits/dddc87e337955be1b9cb1be378a867165ee31baf
 X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes: https://github.com/openzfs/zfs/releases/tag/zfs-2.2.3
-Linux kernel compatibility updated to 6.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/290768
-base-commit: 4a3d62623b733b0c39ef4a07e180bfe807cc9298
+ pkgs/os-specific/linux/zfs/stable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+index 5f879320b4dc..df06ea9a3285 100644
+--- a/pkgs/os-specific/linux/zfs/stable.nix
++++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -17,20 +17,20 @@ callPackage ./generic.nix args {
+   # check the release notes for compatible kernels
+   kernelCompatible =
+     if stdenv'.isx86_64 || removeLinuxDRM
+-    then kernel.kernelOlder "6.7"
++    then kernel.kernelOlder "6.8"
+     else kernel.kernelOlder "6.2";
+ 
+   latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
+-    then linuxKernel.packages.linux_6_6
++    then linuxKernel.packages.linux_6_7
+     else linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to the latest release.
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   tests = [
+     nixosTests.zfs.installer
+     nixosTests.zfs.stable
+   ];
+ 
+-  hash = "sha256-CqhETAwhWMhbld5ib3Rz1dxms+GQbLwjEZw/V7U/2nE=";
++  hash = "sha256-Bzkow15OitUUQ+mTYhCXgTrQl+ao/B4feleHY/rSSjg=";
+ }

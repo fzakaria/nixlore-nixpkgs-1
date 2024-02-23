@@ -1,19 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
-Date: Fri, 23 Feb 2024 10:57:26 +0000
-Message-ID: <289513.rc1500503236@nixpkgs.nixlore.dev>
-In-Reply-To: <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
-References: <289513@nixpkgs.nixlore.dev> <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_osm2pgsql:_1.10.0_=E2=86=92_1.11.0?=
+Date: Fri, 23 Feb 2024 12:03:31 +0000
+Message-ID: <289548.r1897959388@nixpkgs.nixlore.dev>
+In-Reply-To: <289548@nixpkgs.nixlore.dev>
+References: <289548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1500503236
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289548#pullrequestreview-1897959388
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+Approved.
 
-I'm maybe not following, but why integrating the Vulkan PR should be a blocker for merging this? I wouldn't mind if this was a separate PR, depending on whether it's easier to pull this together with or without the Vulkan enhancement.
+Thank you. Changes are all good, test are passing.
 
-@mschwaig's concerns need to be resolved indeed. Btw, @happysalada do you still have time for this?
+The only concern I have is whether we are supposed to move packages to by-name by hand as it is done in this PR.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>

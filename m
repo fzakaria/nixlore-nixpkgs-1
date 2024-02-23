@@ -1,22 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.autobahn: fix tests
-Date: Fri, 23 Feb 2024 23:31:39 +0000
-Message-ID: <290981.rc1501268875@nixpkgs.nixlore.dev>
-In-Reply-To: <290981.patch.921f8cf974d5@nixpkgs.nixlore.dev>
-References: <290981@nixpkgs.nixlore.dev> <290981.patch.921f8cf974d5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gegl:_0.4.46_=E2=86=92_0.4.48?=
+Date: Fri, 23 Feb 2024 23:31:44 +0000
+Message-ID: <290698.rc1501268901@nixpkgs.nixlore.dev>
+In-Reply-To: <290698.rc1499974758@nixpkgs.nixlore.dev>
+References: <290698@nixpkgs.nixlore.dev> <290698.rc1499974758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290981#discussion_r1501268875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290698#discussion_r1501268901
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -11600,6 +11600,16 @@ self: super: with self; {
->  
->    pytest-asyncio = callPackage ../development/python-modules/pytest-asyncio { };
->  
-> +  pytest-asyncio_0_21 = pytest-asyncio.overridePythonAttrs (old: rec {
+> diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+> @@ -65,6 +56,7 @@ stdenv.mkDerivation rec {
+>      vala
+>      gobject-introspection
+>      gtk-doc
+> +    gi-docgen
 
-Do we expect this to be used by more than autobahn? if not we might as well make it local for autobahn since it is only used in checkInputs
+Looking at the outputs the both docs appear to cover the same API.  And `gtk-doc` is actually [disabled by default](https://gitlab.gnome.org/GNOME/gegl/-/commit/239e060d71fc3a668374efecb0b173eee67eb381#ca9bb7eff80503c97c83505e8acea4002fd87ac6_10_10) so we should probably remove it (along with the docbook dependencies).
+
+And the devdoc should be moved to devdoc output either way.

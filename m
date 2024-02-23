@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
-Date: Fri, 23 Feb 2024 20:41:07 +0000
-Message-ID: <289999.rc1501146258@nixpkgs.nixlore.dev>
-In-Reply-To: <289999.patch.a5c2fa9641a0@nixpkgs.nixlore.dev>
-References: <289999@nixpkgs.nixlore.dev> <289999.patch.a5c2fa9641a0@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 20:45:59 +0000
+Message-ID: <289999.rc1501149813@nixpkgs.nixlore.dev>
+In-Reply-To: <289999.rc1501146258@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev> <289999.rc1501146258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1501146258
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1501149813
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    installCheckPhase = ''
 
-You could just have this phase be postInstallCheck?
+Yup. Just changed it.

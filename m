@@ -1,16 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.debian-inspector: 31.0.0 -> 31.1.0
-Date: Fri, 23 Feb 2024 10:48:14 +0000
-Message-ID: <290638.c1961105459@nixpkgs.nixlore.dev>
-In-Reply-To: <290638@nixpkgs.nixlore.dev>
-References: <290638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-websecurityscanner: 1.14.1 -> 1.14.2
+Date: Fri, 23 Feb 2024 10:49:26 +0000
+Message-ID: <290846.c1961107090@nixpkgs.nixlore.dev>
+In-Reply-To: <290846@nixpkgs.nixlore.dev>
+References: <290846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290638#issuecomment-1961105459
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290846#issuecomment-1961107090
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt merge not permitted: 
-pkgs/development/python-modules/debian-inspector/default.nix is not in pkgs/by-name/
+Result of `nixpkgs-review pr 290846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.google-cloud-websecurityscanner
+- python311Packages.google-cloud-websecurityscanner.dist

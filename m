@@ -1,42 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] [Backport release-23.11]: Cargo tools updates
-Date: Fri, 23 Feb 2024 01:09:53 +0000
-Message-ID: <286757.c1960600577@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 07:19:47 +0000
+Message-ID: <286757.c1960838967@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757#issuecomment-1960600577
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757#issuecomment-1960838967
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- cargo-tally
-
-  20 packages built:
-
-- cargo-about
-- cargo-careful
-- cargo-clone
-- cargo-crev
-- cargo-dist
-- cargo-fuzz
-- cargo-generate
-- cargo-license
-- cargo-nextest
-- cargo-public-api
-- cargo-run-bin
-- cargo-semver-checks
-- cargo-udeps
-- cargo-update
-- cargo-workspaces
-- castor
-- eureka-ideas
-- jujutsu
-- python-launcher
-- the-way
+Interesting. I'll roll back the changes to tally as soon as I am home again!

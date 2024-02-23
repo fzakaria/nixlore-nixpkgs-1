@@ -1,12 +1,12 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib3mf: Apply patch to support C++14.
-Date: Fri, 23 Feb 2024 11:22:38 +0000
-Message-ID: <290697.r1897898349@nixpkgs.nixlore.dev>
-In-Reply-To: <290697@nixpkgs.nixlore.dev>
-References: <290697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] it++: Build with C++14 instead of C++11.
+Date: Fri, 23 Feb 2024 11:24:03 +0000
+Message-ID: <290739.r1897900477@nixpkgs.nixlore.dev>
+In-Reply-To: <290739@nixpkgs.nixlore.dev>
+References: <290739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290697#pullrequestreview-1897898349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290739#pullrequestreview-1897900477
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

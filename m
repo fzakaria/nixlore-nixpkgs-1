@@ -1,51 +1,53 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "Simon Hollingshead" <me@simonhollingshead.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-reader: Build tests with C++14.
-Date: Fri, 23 Feb 2024 14:49:14 +0000
-Message-ID: <290900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-reader: Build tests with C++14.
+Date: Fri, 23 Feb 2024 14:49:15 +0000
+Message-ID: <290900.patch.2da1d924f777@nixpkgs.nixlore.dev>
+In-Reply-To: <290900@nixpkgs.nixlore.dev>
+References: <290900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290900/commits/2da1d924f777489216297acc829c6d770ae5b6e7
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes issues caused by #282245 which requires C++14 or higher now.
-
-This only changes the version used in tests, not in the rest of the build, because gtest isn't present in the rest of the build.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This makes them compatible with newer versions of gtest.
 ---
+ .../0001-build-tests-with-cpp-14.patch              | 13 +++++++++++++
+ pkgs/desktops/deepin/apps/deepin-reader/default.nix |  2 ++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-reader/0001-build-tests-with-cpp-14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290900
-base-commit: d08f9b58330f64cab4e402dcb7d1c641dc0f78e5
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/0001-build-tests-with-cpp-14.patch b/pkgs/desktops/deepin/apps/deepin-reader/0001-build-tests-with-cpp-14.patch
+new file mode 100644
+index 000000000000..cf88eb6db074
+--- /dev/null
++++ b/pkgs/desktops/deepin/apps/deepin-reader/0001-build-tests-with-cpp-14.patch
+@@ -0,0 +1,13 @@
++diff --git a/tests/tests.pro b/tests/tests2.pro
++index 314cad227646..48f1c66ee3f7 100644
++--- a/tests/tests.pro
+++++ b/tests/tests.pro
++@@ -6,7 +6,7 @@ QT += core gui sql printsupport dbus testlib widgets
++ #QMAKE_CXXFLAGS += -g -fsanitize=undefined,address -O2
++ #QMAKE_LFLAGS += -g -fsanitize=undefined,address -O2
++ 
++-CONFIG += c++11 link_pkgconfig resources_big testcase no_testcase_installs
+++CONFIG += c++14 link_pkgconfig resources_big testcase no_testcase_installs
++ 
++ #访问私有方法 -fno-access-control
++ QMAKE_CXXFLAGS += -g -Wall -fprofile-arcs -ftest-coverage -fno-access-control -O0 -fno-inline
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/default.nix b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+index e477917f5a1b..0d95349bf56e 100644
+--- a/pkgs/desktops/deepin/apps/deepin-reader/default.nix
++++ b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-G5UZ8lBrUo5G3jMae70p/zi9kOVqHWMNCedOy45L1PA=";
+   };
+ 
++  patches = [ ./0001-build-tests-with-cpp-14.patch ];
++
+   # don't use vendored htmltopdf
+   postPatch = ''
+     substituteInPlace deepin_reader.pro \

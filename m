@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flacon: add monkeysAudio codec to bin path
-Date: Fri, 23 Feb 2024 18:50:01 +0000
-Message-ID: <286777.merged.1708714201@nixpkgs.nixlore.dev>
-In-Reply-To: <286777@nixpkgs.nixlore.dev>
-References: <286777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_losslesscut-bin_3.58.0_=E2=86=92_3.59.1?=
+Date: Fri, 23 Feb 2024 20:06:18 +0000
+Message-ID: <286569.c1961918725@nixpkgs.nixlore.dev>
+In-Reply-To: <286569@nixpkgs.nixlore.dev>
+References: <286569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286569#issuecomment-1961918725
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f659f0e37d4bc06a5c943137bf1b40a73284ec40.
+Hi! Thanks for reminding, and sorry for late response.
+
+I just submitted a PR (#290953) that tries to automate the update of `losslesscut-bin`. Please take a look. (If merged, r-ryantm should be able to do the update from now on. User can update it through `nix-shell nix-shell maintainers/scripts/update.nix --argstr package losslesscut-bin` or create an update commit through `nix-shell maintainers/scripts/update.nix --argstr package losslesscut-bin --argstr commit true`).
+
+If you need the update now, I'll open another PR that updates `losslesscut-bin`.

@@ -1,22 +1,15 @@
-From: "NanuIjaz" <NanuIjaz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell fails
-Date: Fri, 23 Feb 2024 11:14:36 +0000
-Message-ID: <290772.c1961143230@nixpkgs.nixlore.dev>
-In-Reply-To: <290772@nixpkgs.nixlore.dev>
-References: <290772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umpire: 2023.06.0 -> 2024.02.0
+Date: Fri, 23 Feb 2024 11:14:59 +0000
+Message-ID: <290820.merged.1708686899@nixpkgs.nixlore.dev>
+In-Reply-To: <290820@nixpkgs.nixlore.dev>
+References: <290820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290772#issuecomment-1961143230
-X-GitHub-Login: NanuIjaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290820
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.133.1-microsoft-standard-WSL2, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.20.3`
- - channels(root): `"nixpkgs-22.11"`
- - nixpkgs: `/home/ijaz/.nix-defexpr/channels/nixpkgs`
+Merged into master as 482d357e06fafca4e3667e20328878683ddb806f.

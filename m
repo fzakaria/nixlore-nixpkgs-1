@@ -1,17 +1,23 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.70.0 -> 1.71.1
-Date: Fri, 23 Feb 2024 14:19:33 +0000
-Message-ID: <289896.r1898227463@nixpkgs.nixlore.dev>
-In-Reply-To: <289896@nixpkgs.nixlore.dev>
-References: <289896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7zz: add setup hook script to unpack DMG files
+Date: Fri, 23 Feb 2024 14:22:37 +0000
+Message-ID: <289900.rc1500737463@nixpkgs.nixlore.dev>
+In-Reply-To: <289900.rc1499901161@nixpkgs.nixlore.dev>
+References: <289900@nixpkgs.nixlore.dev> <289900.rc1499901161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289896#pullrequestreview-1898227463
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289900#discussion_r1500737463
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/archivers/undmg/setup-hook.sh b/pkgs/tools/archivers/undmg/setup-hook.sh
+> @@ -1,5 +1,25 @@
+>  unpackCmdHooks+=(_tryUnpackDmg)
+>  _tryUnpackDmg() {
+>      if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
+> -    undmg "$curSrc"
+> +    dmgFs="$(/usr/bin/hdiutil imageinfo "$curSrc" | sed -n '/Name: disk image/s/.*(Apple_\([^ ]*FS\).*)/\1/p')"
 
-Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>
+Sounds good. I need to think about how I'd approach this.

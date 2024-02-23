@@ -1,107 +1,137 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] tests.nixpkgs-check-by-name: Improve inherit detection
-Date: Fri, 23 Feb 2024 01:29:03 +0000
-Message-ID: <290743.patch.712ac796e5be@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] tests.nixpkgs-check-by-name: Fix allowing non-path overrides
+Date: Fri, 23 Feb 2024 01:29:04 +0000
+Message-ID: <290743.patch.a61c8c9f5c19@nixpkgs.nixlore.dev>
 In-Reply-To: <290743@nixpkgs.nixlore.dev>
 References: <290743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/712ac796e5be1c6bcafad54d46b7cdcd7fdc7bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/a61c8c9f5c19030102f62820db1ad037311702f7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Detect inherit's better, such that a future commit can use this
-information in an error message
----
- .../nixpkgs-check-by-name/src/nix_file.rs     | 36 +++++++++++++++----
- 1 file changed, 30 insertions(+), 6 deletions(-)
+An edge case was allowed when it shouldn't be: A package defined in
+`pkgs/by-name` could be overridden in `all-packages.nix` if it was of
+the form `callPackage (<expr>) { <non-empty> }`.
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs b/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
-index 836c5e2dcdda..ea0833792f3c 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
-@@ -5,7 +5,6 @@ use anyhow::Context;
- use rnix::ast;
- use rnix::ast::Expr;
- use rnix::ast::HasEntry;
--use rnix::SyntaxKind;
- use rowan::ast::AstNode;
- use rowan::TextSize;
- use rowan::TokenAtOffset;
-@@ -158,6 +157,22 @@ impl NixFile {
-             )
-         };
+This is not right, it's required that the first argument be the path
+matching the package to be overridden.
+---
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs   | 36 +++++++++----------
+ .../tests/override-non-path/all-packages.nix  |  5 +++
+ .../tests/override-non-path/default.nix       |  1 +
+ .../tests/override-non-path/expected          |  1 +
+ .../pkgs/by-name/fo/foo/package.nix           |  1 +
+ 5 files changed, 26 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix
+
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index e90a95533144..1322f0faaf91 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -195,7 +195,6 @@ fn by_name(
+     use ByNameAttribute::*;
  
-+        if ast::Attr::can_cast(node.kind()) {
-+            // Something like `foo`, `"foo"` or `${"foo"}`
-+        } else if ast::Inherit::can_cast(node.kind()) {
-+            // Something like `inherit <attr>` or `inherit (<source>) <attr>`
-+            // This is the only other way how `builtins.unsafeGetAttrPos` can return
-+            // attribute positions, but we only look for ones like `<attr-path> = <value>`, so
-+            // ignore this
-+            return Ok(None);
-+        } else {
-+            // However, anything else is not expected and smells like a bug
-+            anyhow::bail!(
-+                "Node in {} is neither an attribute node, nor an inherit node: {node:?}",
-+                self.path.display()
-+            )
-+        }
+     let relative_package_file = structure::relative_file_for_package(attribute_name);
+-    let absolute_package_file = nixpkgs_path.join(&relative_package_file);
+ 
+     // At this point we know that `pkgs/by-name/fo/foo/package.nix` has to exists.
+     // This match decides whether the attribute `foo` is defined accordingly
+@@ -284,23 +283,17 @@ fn by_name(
+                             .call_package_argument_info_at(
+                             location.line,
+                             location.column,
+-                            // We're passing `pkgs/by-name/fo/foo/package.nix` here, which causes
+-                            // the function to verify that `<arg1>` is the same path,
+-                            // making `syntactic_call_package.relative_path` end up as `""`
+-                            // TODO: This is confusing and should be improved
+-                            &absolute_package_file,
++                            nixpkgs_path,
+                         )?;
+ 
+                         // At this point, we completed two different checks for whether it's a
+                         // `callPackage`
+                         match (is_semantic_call_package, optional_syntactic_call_package) {
+                             // Something like `<attr> = { ... }`
+-                            // or a `pkgs.callPackage` but with the wrong file
+                             (false, None)
+-                            // Something like `<attr> = pythonPackages.callPackage ./pkgs/by-name/...`
++                            // Something like `<attr> = pythonPackages.callPackage ...`
+                             | (false, Some(_))
+                             // Something like `<attr> = bar` where `bar = pkgs.callPackage ...`
+-                            // or a `callPackage` but with the wrong file
+                             | (true, None) => {
+                                 // All of these are not of the expected form, so error out
+                                 // TODO: Make error more specific, don't lump everything together
+@@ -309,18 +302,25 @@ fn by_name(
+                                       package_name: attribute_name.to_owned(),
+                                 }.into()
+                             }
+-                            // Something like `<attr> = pkgs.callPackage ./pkgs/by-name/...`,
+-                            // with the correct file
++                            // Something like `<attr> = pkgs.callPackage ...`
+                             (true, Some(syntactic_call_package)) => {
+-                                Success(
+-                                    // Manual definitions with empty arguments are not allowed
+-                                    // anymore
+-                                    if syntactic_call_package.empty_arg {
+-                                        Loose(())
++                                if let Some(path) = syntactic_call_package.relative_path {
++                                    if path == relative_package_file {
++                                        // Manual definitions with empty arguments are not allowed
++                                        // anymore
++                                        Success(if syntactic_call_package.empty_arg { Loose(()) } else { Tight })
+                                     } else {
+-                                        Tight
++                                        NixpkgsProblem::WrongCallPackage {
++                                              relative_package_file: relative_package_file.to_owned(),
++                                              package_name: attribute_name.to_owned(),
++                                        }.into()
+                                     }
+-                                )
++                                } else {
++                                    NixpkgsProblem::WrongCallPackage {
++                                          relative_package_file: relative_package_file.to_owned(),
++                                          package_name: attribute_name.to_owned(),
++                                    }.into()
++                                }
+                             }
+                         }
+                     } else {
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix
+new file mode 100644
+index 000000000000..f07e7a42744a
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix
+@@ -0,0 +1,5 @@
++self: super: {
 +
-         // node looks like "foo"
-         let Some(attrpath_node) = node.parent() else {
-             anyhow::bail!(
-@@ -166,10 +181,14 @@ impl NixFile {
-             )
-         };
- 
--        if attrpath_node.kind() != SyntaxKind::NODE_ATTRPATH {
--            // This can happen for e.g. `inherit foo`, so definitely not a syntactic `callPackage`
--            return Ok(None);
-+        if !ast::Attrpath::can_cast(attrpath_node.kind()) {
-+            // We know that `node` is an attribute, its parent should be an attribute path
-+            anyhow::bail!(
-+                "In {}, attribute parent node is not an attribute path node: {attrpath_node:?}",
-+                self.path.display()
-+            )
-         }
++  foo = self.callPackage ({ someDrv, someFlag }: someDrv) { someFlag = true; };
 +
-         // attrpath_node looks like "foo.bar"
-         let Some(attrpath_value_node) = attrpath_node.parent() else {
-             anyhow::bail!(
-@@ -408,6 +427,7 @@ mod tests {
-               /**/quuux/**/=/**/5/**/;/*E*/
- 
-               inherit toInherit;
-+              inherit (toInherit) toInherit;
-             }
-         "#};
- 
-@@ -424,11 +444,13 @@ mod tests {
-             (8, 3, Some("quux\n  # B\n  =\n  # C\n  5\n  # D\n  ;")),
-             (17, 7, Some("quuux/**/=/**/5/**/;")),
-             (19, 10, None),
-+            (20, 22, None),
-         ];
- 
-         for (line, column, expected_result) in cases {
-             let actual_result = nix_file
--                .attrpath_value_at(line, column)?
-+                .attrpath_value_at(line, column)
-+                .context(format!("line {line}, column {column}"))?
-                 .map(|node| node.to_string());
-             assert_eq!(actual_result.as_deref(), expected_result);
-         }
-@@ -501,7 +523,9 @@ mod tests {
-         ];
- 
-         for (line, expected_result) in cases {
--            let actual_result = nix_file.call_package_argument_info_at(line, 3, temp_dir.path())?;
-+            let actual_result = nix_file
-+                .call_package_argument_info_at(line, 3, temp_dir.path())
-+                .context(format!("line {line}"))?;
-             assert_eq!(actual_result, expected_result);
-         }
- 
++}
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix
+new file mode 100644
+index 000000000000..861260cdca4b
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix
+@@ -0,0 +1 @@
++import <test-nixpkgs> { root = ./.; }
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+new file mode 100644
+index 000000000000..9df788191ece
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+@@ -0,0 +1 @@
++pkgs.foo: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/fo/foo/package.nix { ... }` with a non-empty second argument.
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix
+new file mode 100644
+index 000000000000..a1b92efbbadb
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix
+@@ -0,0 +1 @@
++{ someDrv }: someDrv

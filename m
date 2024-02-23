@@ -1,19 +1,15 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.0 -> 2.2.1
-Date: Fri, 23 Feb 2024 19:48:40 +0000
-Message-ID: <290815.r1898827832@nixpkgs.nixlore.dev>
-In-Reply-To: <290815@nixpkgs.nixlore.dev>
-References: <290815@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-23.11]_=5F1password-gui:_8.10?= =?utf-8?q?.24_=E2=86=92_8.10.26?=
+Date: Fri, 23 Feb 2024 19:49:59 +0000
+Message-ID: <290883.merged.1708717799@nixpkgs.nixlore.dev>
+In-Reply-To: <290883@nixpkgs.nixlore.dev>
+References: <290883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290815#pullrequestreview-1898827832
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290883
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thx!
-
-Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>
+Merged into release-23.11 as 981b486b3a5da79fbd210a67545b65da61adc29b.

@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gickup: 0.10.26 -> 0.10.27
-Date: Fri, 23 Feb 2024 19:57:48 +0000
-Message-ID: <290396.merged.1708718268@nixpkgs.nixlore.dev>
-In-Reply-To: <290396@nixpkgs.nixlore.dev>
-References: <290396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openloco: 23.02 -> 24.01.1
+Date: Fri, 23 Feb 2024 20:09:11 +0000
+Message-ID: <290275.closed.1708718951@nixpkgs.nixlore.dev>
+In-Reply-To: <290275@nixpkgs.nixlore.dev>
+References: <290275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290396
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290275
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7383c2e7ebfb742e5524e1d2a83fc296315dabda.
+Closed without merging.

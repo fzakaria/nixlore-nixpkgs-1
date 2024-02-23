@@ -1,17 +1,20 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-icons: unstable-2024-02-07 -> unstable-2024-02-22
-Date: Fri, 23 Feb 2024 10:58:44 +0000
-Message-ID: <290770.r1897857096@nixpkgs.nixlore.dev>
-In-Reply-To: <290770@nixpkgs.nixlore.dev>
-References: <290770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-speech: 2.24.1 -> 2.25.0
+Date: Fri, 23 Feb 2024 11:00:01 +0000
+Message-ID: <290849.c1961122841@nixpkgs.nixlore.dev>
+In-Reply-To: <290849@nixpkgs.nixlore.dev>
+References: <290849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290770#pullrequestreview-1897857096
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290849#issuecomment-1961122841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 290849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+  2 packages built:
+
+- python311Packages.google-cloud-speech
+- python311Packages.google-cloud-speech.dist

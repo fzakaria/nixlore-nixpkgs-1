@@ -1,56 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python312Packages.eth-typing: 3.2.0 -> 4.0.0
-Date: Fri, 23 Feb 2024 21:15:37 +0000
-Message-ID: <290981.patch.7d0ac96293b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.py-ecc: disable failing tests
+Date: Fri, 23 Feb 2024 21:15:38 +0000
+Message-ID: <290981.patch.c6d343cabd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <290981@nixpkgs.nixlore.dev>
 References: <290981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290981/commits/7d0ac96293b167e0f039bb93f1075d99679134de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290981/commits/c6d343cabd2a61d6a64b2f31ebf9306976c9e72e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ethereum/eth-typing/compare/refs/tags/v3.2.0...v4.0.0
-
-Changelog: https://github.com/ethereum/eth-typing/blob/v4.0.0/docs/release_notes.rst
 ---
- .../development/python-modules/eth-typing/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/py-ecc/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/eth-typing/default.nix b/pkgs/development/python-modules/eth-typing/default.nix
-index 434fc6d8c10d..60bafffaea2a 100644
---- a/pkgs/development/python-modules/eth-typing/default.nix
-+++ b/pkgs/development/python-modules/eth-typing/default.nix
-@@ -3,12 +3,13 @@
- , buildPythonPackage
- , pythonOlder
+diff --git a/pkgs/development/python-modules/py-ecc/default.nix b/pkgs/development/python-modules/py-ecc/default.nix
+index 6e2683104775..d7769ea4873d 100644
+--- a/pkgs/development/python-modules/py-ecc/default.nix
++++ b/pkgs/development/python-modules/py-ecc/default.nix
+@@ -5,6 +5,7 @@
+ , eth-typing
+ , eth-utils
  , pytestCheckHook
-+, setuptools
++, pythonAtLeast
+ , pythonOlder
+ , setuptools
  }:
- 
- buildPythonPackage rec {
-   pname = "eth-typing";
--  version = "3.2.0";
--  format = "setuptools";
-+  version = "4.0.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -16,9 +17,13 @@ buildPythonPackage rec {
-     owner = "ethereum";
-     repo = "eth-typing";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-klN38pIQ9ZOFV7dzXNvylPGfifR8pXRLTJ3VE579AY0=";
-+    hash = "sha256-JT/2bCPYFSRNt3V7QnHSAJR7HrZ1JpRKdU7gQpoYIn0=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   nativeCheckInputs = [
+@@ -36,6 +37,18 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++    # https://github.com/ethereum/py_ecc/issues/133
++    "test_FQ2_object"
++    "test_pairing_bilinearity_on_G1"
++    "test_pairing_bilinearity_on_G2"
++    "test_pairing_composit_check"
++    "test_pairing_is_non_degenerate"
++    "test_pairing_negative_G1"
++    "test_pairing_negative_G2"
++    "test_pairing_output_order"
++  ];
++
+   pythonImportsCheck = [ "py_ecc" ];
+ 
+   meta = with lib; {

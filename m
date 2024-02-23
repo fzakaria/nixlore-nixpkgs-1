@@ -1,54 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pytest-httpx: 0.27.0 -> 0.30.0
-Date: Fri, 23 Feb 2024 07:47:48 +0000
-Message-ID: <290797.patch.1bdbd431b654@nixpkgs.nixlore.dev>
-In-Reply-To: <290797@nixpkgs.nixlore.dev>
-References: <290797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.pytest-httpserver: 1.0.8 -> 1.0.9
+Date: Fri, 23 Feb 2024 07:47:55 +0000
+Message-ID: <290798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290797/commits/1bdbd431b654f9e53f82403d0e653fc53258fcfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290798
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Colin-b/pytest_httpx/compare/refs/tags/v0.27.0...v0.30.0
+Diff: https://github.com/csernazs/pytest-httpserver/compare/refs/tags/1.0.8...1.0.9
 
-Changelog: https://github.com/Colin-b/pytest_httpx/blob/v0.30.0/CHANGELOG.md
+Changelog: https://github.com/csernazs/pytest-httpserver/blob/1.0.9/CHANGES.rst
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pytest-httpx/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-httpx/default.nix b/pkgs/development/python-modules/pytest-httpx/default.nix
-index 186c81a93c60..85eabe87a76d 100644
---- a/pkgs/development/python-modules/pytest-httpx/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpx/default.nix
-@@ -8,11 +8,12 @@
- , pythonOlder
- , pythonRelaxDepsHook
- , setuptools
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-httpx";
--  version = "0.27.0";
-+  version = "0.30.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,12 +22,13 @@ buildPythonPackage rec {
-     owner = "Colin-b";
-     repo = "pytest_httpx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5CDmIjehW9/aBxoFVbo8W2fAwgIrPPxEqHQjxsTPlpY=";
-+    hash = "sha256-JfyqeOCHNHO4IEHVrh47TdWvb8lcy/1Prqnfphs0ufM=";
-   };
- 
-   nativeBuildInputs = [
-     pythonRelaxDepsHook
-     setuptools
-+    setuptools-scm
-   ];
- 
-   buildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/290798
+base-commit: e2610110a8e267500b8dcdbd5e8bee2209682a64

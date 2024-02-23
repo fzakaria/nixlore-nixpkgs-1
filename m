@@ -1,27 +1,31 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
-Date: Fri, 23 Feb 2024 20:45:59 +0000
-Message-ID: <289999.rc1501149813@nixpkgs.nixlore.dev>
-In-Reply-To: <289999.rc1501146258@nixpkgs.nixlore.dev>
-References: <289999@nixpkgs.nixlore.dev> <289999.rc1501146258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kchat: init at 2.4.0
+Date: Fri, 23 Feb 2024 21:50:12 +0000
+Message-ID: <289983.rc1501208821@nixpkgs.nixlore.dev>
+In-Reply-To: <289983.patch.597a204ef75a@nixpkgs.nixlore.dev>
+References: <289983@nixpkgs.nixlore.dev> <289983.patch.597a204ef75a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1501149813
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289983#discussion_r1501208821
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
-> @@ -1,149 +1,260 @@
+> diff --git a/pkgs/by-name/kc/kchat/package.nix b/pkgs/by-name/kc/kchat/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    (allow file-read* (subpath "/usr/share/locale"))
-> +    (allow file-read* (subpath "/var/db/timezone"))
-> +    (allow file-read* (subpath "/System/Library/TextEncodings"))
->    '';
->  
->    doInstallCheck = true;
->  
->    installCheckPhase = ''
+> +
+> +appimageTools.wrapType2 rec {
+> +  pname = "kchat";
+> +  version = "2.4.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.storage5.infomaniak.com/${pname}/${pname}-desktop-${version}-linux-x86_64.AppImage";
+> +    name = "${pname}-${version}.AppImage";
 
-Yup. Just changed it.
+Please don't use this.
+
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

@@ -1,18 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 535.154.05 -> 550.54.14
-Date: Fri, 23 Feb 2024 18:18:23 +0000
-Message-ID: <290938.c1961787895@nixpkgs.nixlore.dev>
-In-Reply-To: <290938@nixpkgs.nixlore.dev>
-References: <290938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: fix cross compilation
+Date: Fri, 23 Feb 2024 18:18:29 +0000
+Message-ID: <290761.c1961788029@nixpkgs.nixlore.dev>
+In-Reply-To: <290761@nixpkgs.nixlore.dev>
+References: <290761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290938#issuecomment-1961787895
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290761#issuecomment-1961788029
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why production ? is not latest instead ? Production is not use to avoid bug with some card ?
-
-Because 'production' refers to the release branch published by nvidia: https://www.nvidia.com/en-us/drivers/unix/
-If you need to stay on a specific version to avoid bugs, you will need to pin the driver with `nvidiaPackages.mkDriver`/
+I also took a quick look, but still a bit confused about why it's actually broken...

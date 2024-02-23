@@ -1,41 +1,107 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Better `pkgs/by-name` errors, minor fixes and improvements
-Date: Fri, 23 Feb 2024 01:29:02 +0000
-Message-ID: <290743@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] tests.nixpkgs-check-by-name: Improve inherit detection
+Date: Fri, 23 Feb 2024 01:29:03 +0000
+Message-ID: <290743.patch.712ac796e5be@nixpkgs.nixlore.dev>
+In-Reply-To: <290743@nixpkgs.nixlore.dev>
+References: <290743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/712ac796e5be1c6bcafad54d46b7cdcd7fdc7bcb
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a bit of a random assortment of `pkgs/by-name` improvements:
-- Better errors in many cases. In particular errors when a package in `pkgs/by-name` is overridden with a manual definition in `all-packages.nix`, but it's not of the expected form.
-- A more spaced-out error formatting for some errors (could do all in the future)
-- A minor false negative fix, for when a package in `pkgs/by-name` is overridden with a `callPackage` whose first argument is not a path. This also makes the code easier to understand.
-- A low-hanging performance improvement by running the check on two cores, which should shave around 25 seconds from CI.
-- Indications about whether the PR would break master, fixes master, or doesn't affect it when merged. This should make sure that we don't run into cases like https://github.com/NixOS/nixpkgs/issues/289649 again. This essentially re-implements https://github.com/NixOS/nixpkgs/pull/257735, but now in Rust
-
-I fully admit that the code isn't the best, but I've been getting side-tracked trying to improve it for like 2 days :upside_down_face: 
-
-This relates to https://github.com/NixOS/nixpkgs-check-by-name/issues/6, more is needed to address that, probably just more docs, but that can be done separately
-
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-## Things done
-
-- [x] Updated/added tests
-
+Detect inherit's better, such that a future commit can use this
+information in an error message
 ---
+ .../nixpkgs-check-by-name/src/nix_file.rs     | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290743
-base-commit: 0cbf7464eb6ed6edc6a0acd90a3530220f7b35ea
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs b/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
+index 836c5e2dcdda..ea0833792f3c 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
+@@ -5,7 +5,6 @@ use anyhow::Context;
+ use rnix::ast;
+ use rnix::ast::Expr;
+ use rnix::ast::HasEntry;
+-use rnix::SyntaxKind;
+ use rowan::ast::AstNode;
+ use rowan::TextSize;
+ use rowan::TokenAtOffset;
+@@ -158,6 +157,22 @@ impl NixFile {
+             )
+         };
+ 
++        if ast::Attr::can_cast(node.kind()) {
++            // Something like `foo`, `"foo"` or `${"foo"}`
++        } else if ast::Inherit::can_cast(node.kind()) {
++            // Something like `inherit <attr>` or `inherit (<source>) <attr>`
++            // This is the only other way how `builtins.unsafeGetAttrPos` can return
++            // attribute positions, but we only look for ones like `<attr-path> = <value>`, so
++            // ignore this
++            return Ok(None);
++        } else {
++            // However, anything else is not expected and smells like a bug
++            anyhow::bail!(
++                "Node in {} is neither an attribute node, nor an inherit node: {node:?}",
++                self.path.display()
++            )
++        }
++
+         // node looks like "foo"
+         let Some(attrpath_node) = node.parent() else {
+             anyhow::bail!(
+@@ -166,10 +181,14 @@ impl NixFile {
+             )
+         };
+ 
+-        if attrpath_node.kind() != SyntaxKind::NODE_ATTRPATH {
+-            // This can happen for e.g. `inherit foo`, so definitely not a syntactic `callPackage`
+-            return Ok(None);
++        if !ast::Attrpath::can_cast(attrpath_node.kind()) {
++            // We know that `node` is an attribute, its parent should be an attribute path
++            anyhow::bail!(
++                "In {}, attribute parent node is not an attribute path node: {attrpath_node:?}",
++                self.path.display()
++            )
+         }
++
+         // attrpath_node looks like "foo.bar"
+         let Some(attrpath_value_node) = attrpath_node.parent() else {
+             anyhow::bail!(
+@@ -408,6 +427,7 @@ mod tests {
+               /**/quuux/**/=/**/5/**/;/*E*/
+ 
+               inherit toInherit;
++              inherit (toInherit) toInherit;
+             }
+         "#};
+ 
+@@ -424,11 +444,13 @@ mod tests {
+             (8, 3, Some("quux\n  # B\n  =\n  # C\n  5\n  # D\n  ;")),
+             (17, 7, Some("quuux/**/=/**/5/**/;")),
+             (19, 10, None),
++            (20, 22, None),
+         ];
+ 
+         for (line, column, expected_result) in cases {
+             let actual_result = nix_file
+-                .attrpath_value_at(line, column)?
++                .attrpath_value_at(line, column)
++                .context(format!("line {line}, column {column}"))?
+                 .map(|node| node.to_string());
+             assert_eq!(actual_result.as_deref(), expected_result);
+         }
+@@ -501,7 +523,9 @@ mod tests {
+         ];
+ 
+         for (line, expected_result) in cases {
+-            let actual_result = nix_file.call_package_argument_info_at(line, 3, temp_dir.path())?;
++            let actual_result = nix_file
++                .call_package_argument_info_at(line, 3, temp_dir.path())
++                .context(format!("line {line}"))?;
+             assert_eq!(actual_result, expected_result);
+         }
+ 

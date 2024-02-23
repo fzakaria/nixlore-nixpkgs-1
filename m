@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.9 -> 13.0.10
-Date: Fri, 23 Feb 2024 02:33:45 +0000
-Message-ID: <290241.merged.1708655625@nixpkgs.nixlore.dev>
-In-Reply-To: <290241@nixpkgs.nixlore.dev>
-References: <290241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: add deps for wayland support
+Date: Fri, 23 Feb 2024 04:26:22 +0000
+Message-ID: <290320.c1960716030@nixpkgs.nixlore.dev>
+In-Reply-To: <290320@nixpkgs.nixlore.dev>
+References: <290320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290241
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290320#issuecomment-1960716030
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as cf51cc720846df9f42659cbe810903f13138e315.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1467

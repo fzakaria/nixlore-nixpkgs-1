@@ -1,49 +1,86 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webdriverio: init at 8.32.2
-Date: Fri, 23 Feb 2024 12:00:38 +0000
-Message-ID: <290867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webdriverio: init at 8.32.2
+Date: Fri, 23 Feb 2024 12:00:39 +0000
+Message-ID: <290867.patch.c9894ab176b0@nixpkgs.nixlore.dev>
+In-Reply-To: <290867@nixpkgs.nixlore.dev>
+References: <290867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290867/commits/c9894ab176b06f5aaf155906685475fc2526b6a5
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://webdriver.io
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/webdriverio/package.nix | 61 +++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/we/webdriverio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290867
-base-commit: a35c3d443236cf60f41afd2c60ab3b684fc5feb7
+diff --git a/pkgs/by-name/we/webdriverio/package.nix b/pkgs/by-name/we/webdriverio/package.nix
+new file mode 100644
+index 000000000000..2d39ed086abf
+--- /dev/null
++++ b/pkgs/by-name/we/webdriverio/package.nix
+@@ -0,0 +1,61 @@
++{ fetchFromGitHub
++, buildNpmPackage
++, lib
++, nodePackages
++, yq-go
++, makeWrapper
++, nodejs
++, fetchpatch
++, withChromedriver ? true, chromedriver
++, withGeckodriver ? true, geckodriver
++}:
++
++buildNpmPackage rec {
++  pname = "webdriverio";
++  version = "8.32.2";
++
++  src = fetchFromGitHub {
++    owner = "webdriverio";
++    repo = "webdriverio";
++    rev = "v${version}";
++    hash = "sha256-hDHIyDrnqG28f2npZy4AIhkZ89h+XVYNiYtmDqeTpdI=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "Regenerate-lockfile.patch";
++      url = "https://github.com/webdriverio/webdriverio/commit/33a588f9addacd55a48452c04ecf6a1b775fbc76.patch";
++      hash = "sha256-cM9fcSizzLIH73WChS0toNb3nGhLKEwrS76kRa5ZqBc=";
++    })
++    (fetchpatch {
++      name = "Add-chromedriver-env.patch";
++      url = "https://github.com/webdriverio/webdriverio/pull/12339/commits/3b4238d446dd7957147658e446e5fae4baad723b.patch";
++      hash = "sha256-okWEWliCOdNByRsv+AEaXmvsPr0cOSH2/AefRFrWaTM=";
++    })
++  ];
++
++  npmDepsHash = "sha256-KOC9woFDCh+nTLBzuNQQ6fBwqDV5q3S/vcpP+8BGXlw=";
++  npmFlags = [ "--legacy-peer-deps" "--ignore-scripts" ];
++
++  nativeBuildInputs = [ yq-go nodePackages.rimraf makeWrapper ];
++
++  postPatch = ''
++    yq -i -o json '. + {"version":"${version}"}' package.json
++  '';
++
++  postInstall = ''
++    makeWrapper ${lib.getExe nodejs} $out/bin/wdio \
++      ${lib.optionalString withGeckodriver "--set GECKODRIVER_FILEPATH ${lib.getExe geckodriver}"} \
++      ${lib.optionalString withChromedriver "--set CHROMEDRIVER_FILEPATH ${lib.getExe chromedriver}"} \
++      --add-flags $out/lib/node_modules/webdriverio-monorepo/node_modules/@wdio/cli/bin/wdio.js
++  '';
++
++  meta = {
++    description = "Next-gen browser and mobile automation test framework for Node.js";
++    homepage = "https://webdriver.io";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ marie ];
++    mainProgram = "wdio";
++    inherit (nodejs.meta) platforms;
++  };
++}

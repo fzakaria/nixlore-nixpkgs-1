@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.spacy: 3.7.3 -> 3.7.4
-Date: Fri, 23 Feb 2024 21:59:42 +0000
-Message-ID: <289693.c1962057734@nixpkgs.nixlore.dev>
-In-Reply-To: <289693@nixpkgs.nixlore.dev>
-References: <289693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.rust-lang.rust-analyzer: 2023-10-16 -> 2024-02-12
+Date: Fri, 23 Feb 2024 22:10:20 +0000
+Message-ID: <289809.merged.1708726220@nixpkgs.nixlore.dev>
+In-Reply-To: <289809@nixpkgs.nixlore.dev>
+References: <289809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289693#issuecomment-1962057734
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289809
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @GaetanLepage @fabaff
+Merged into master as 33957ecbd5047c3ad84abdc5ad67c289f3337561.

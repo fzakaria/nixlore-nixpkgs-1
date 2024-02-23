@@ -1,32 +1,38 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] rPackages.Rhdf5lib: downgrade hdf5
-Date: Fri, 23 Feb 2024 22:31:25 +0000
-Message-ID: <291004.patch.678dcdfa80f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] rPackages.VariantAnnotation: fix build
+Date: Fri, 23 Feb 2024 22:31:26 +0000
+Message-ID: <291004.patch.0b17d13eb21e@nixpkgs.nixlore.dev>
 In-Reply-To: <291004@nixpkgs.nixlore.dev>
 References: <291004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291004/commits/678dcdfa80f78b03a5356d90d5819149b7034b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291004/commits/0b17d13eb21e5dcb797b73b6a8ad26a84d21870c
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Major dependent rPackages.rhdf5 is not compatible with newer version
 ---
  pkgs/development/r-modules/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index b3c340e52790..8efd1ff17653 100644
+index 8efd1ff17653..108f90afd47e 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1433,7 +1433,7 @@ let
-     });
- 
-     Rhdf5lib = old.Rhdf5lib.overrideAttrs (attrs: {
--      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.hdf5.dev pkgs.libaec ];
-+      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.hdf5_1_10.dev pkgs.libaec ];
-       patches = [ ./patches/Rhdf5lib.patch ];
-       passthru.hdf5 = pkgs.hdf5;
-     });
+@@ -481,7 +481,6 @@ let
+     Rsamtools = with pkgs; [ zlib.dev curl.dev bzip2 xz ];
+     rtracklayer = [ pkgs.zlib.dev ];
+     affyio = [ pkgs.zlib.dev ];
+-    VariantAnnotation = with pkgs; [ zlib.dev curl.dev ];
+     snpStats = [ pkgs.zlib.dev ];
+     vcfppR = [ pkgs.curl.dev pkgs.bzip2 pkgs.zlib.dev pkgs.xz];
+     hdf5r = [ pkgs.hdf5.dev ];
+@@ -626,6 +625,7 @@ let
+     jackalope = with pkgs; [ zlib.dev xz.dev ];
+     largeList = [ pkgs.zlib.dev ];
+     mappoly = [ pkgs.zlib.dev ];
++    VariantAnnotation = with pkgs; [ zlib.dev curl.dev bzip2.dev xz.dev ];
+     matchingMarkets = [ pkgs.zlib.dev ];
+     methylKit = [ pkgs.zlib.dev ];
+     ndjson = [ pkgs.zlib.dev ];

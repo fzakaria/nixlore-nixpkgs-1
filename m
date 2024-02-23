@@ -1,15 +1,25 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_=5F1password-gui:_8.10.24_=E2=86=92_8.10.26?=
-Date: Fri, 23 Feb 2024 12:51:14 +0000
-Message-ID: <290738.merged.1708692674@nixpkgs.nixlore.dev>
-In-Reply-To: <290738@nixpkgs.nixlore.dev>
-References: <290738@nixpkgs.nixlore.dev>
+Subject: Update `ociTools.buildContainer` to the newest OCI runtime spec
+Date: Fri, 23 Feb 2024 12:51:27 +0000
+Message-ID: <290882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290738
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290882
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48b75eb6e521f2303cb3cd53a94ec80021b422aa.
+`ociTools.buildContainer` currently follows the 1.0.0 spec (see #290881 for a slight deviation from that spec). However, the latest runtime spec is at 1.2.0.
+
+I haven't done the effort to see what changed and what should change in the code to follow the latest spec, but this issue serves as a way to track this work for whoever decides to take it on.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/290882

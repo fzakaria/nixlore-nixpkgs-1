@@ -1,57 +1,169 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] losslesscut-bin: add passthru.updateScript
-Date: Fri, 23 Feb 2024 19:09:33 +0000
-Message-ID: <290953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lastversion, python3Packages.lastversion: init at 3.5.0
+Date: Fri, 23 Feb 2024 19:09:34 +0000
+Message-ID: <290953.patch.766a9c688c75@nixpkgs.nixlore.dev>
+In-Reply-To: <290953@nixpkgs.nixlore.dev>
+References: <290953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290953/commits/766a9c688c7547bdc8bb6b53d815e7e59e8d1c38
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add lastversion, a command-line utility and Python library to get the latest release of various projects.
-
-Aside from release version fetching from various sources, lastversion also identify pre-releases and exclude them by default. This is necessary for binary-based packages, since not all the projects vendor binaries along with pre-releases.
-
-A binary package like `losslesscut-bin` is made up with multiple binary format for different platforms. This means that it comes with different hashes, and the `losslesscut-bin.src.outputHash` only reflects the hash of the binary vendored for that specific platform. A custom update script is needed to handle such use case.
-
-This PR also provide `losslesscut-bin.passthru.updateBinaryPackage`, a `writeShellApplication`-based build helper to construct attrset-like updateScript that updates the Nix expression of a binary package of this kind (e.g. `caprine-bin`).
-
-Depends on: #291176 #291190
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/lastversion/default.nix    | 116 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 120 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lastversion/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290953
-base-commit: e89afe05e0371018e7832da87f728a4e6543c5b5
+diff --git a/pkgs/development/python-modules/lastversion/default.nix b/pkgs/development/python-modules/lastversion/default.nix
+new file mode 100644
+index 000000000000..cfefa0a32a20
+--- /dev/null
++++ b/pkgs/development/python-modules/lastversion/default.nix
+@@ -0,0 +1,116 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++  # nativeBuildInputs
++, pythonRelaxDepsHook
++, setuptools
++  # nativeCheckInputs
++, pytestCheckHook
++  # install_requires
++, appdirs
++, beautifulsoup4
++, cachecontrol
++, distro
++, feedparser
++, lockfile
++, packaging
++, python-dateutil
++, pyyaml
++, requests
++, tqdm
++, urllib3
++  # test_requires
++, pytest
++, flake8
++, flake8-bugbear
++, pytest-xdist
++, pytest-cov
++  # doc_requires
++, mkdocs
++, mkdocs-material
++, mkdocstrings
++, mkdocstrings-python
++}:
++let
++  self = buildPythonPackage rec {
++    pname = "lastversion";
++    version = "3.5.0";
++    pyproject = true;
++
++    disabled = pythonOlder "3.6";
++
++    src = fetchFromGitHub {
++      owner = "dvershinin";
++      repo = "lastversion";
++      rev = "v${version}";
++      hash = "sha256-SeDLpMP8cF6CC3qJ6V8dLErl6ihpnl4lHeBkp7jtQgI=";
++    };
++
++    nativeBuildInputs = [
++      pythonRelaxDepsHook
++      setuptools
++    ];
++
++    propagatedBuildInputs = [
++      appdirs
++      beautifulsoup4
++      cachecontrol
++      cachecontrol.optional-dependencies.filecache
++      distro
++      feedparser
++      packaging
++      python-dateutil
++      pyyaml
++      requests
++      tqdm
++      urllib3
++    ];
++
++    pythonImportsCheck = [ "lastversion" ];
++
++    pythonRelaxDeps = [
++      # install_requires
++      "cachecontrol" # Use newer cachecontrol that uses filelock instead of lockfile
++      "urllib3" # The cachecontrol and requests incompatibility issue is closed
++      # tests_requires
++      "pytest-xdist" # The upstream issue is closed
++      # docs_requires
++      "mkdocs"
++      "mkdors-material"
++    ];
++
++    pythonRemoveDeps = [
++      "lockfile" # "cachecontrol" now uses filelock instead
++    ];
++
++    passthru = {
++      optional-dependencies = {
++        docs = [
++          mkdocs
++          mkdocs-material
++          mkdocstrings
++          mkdocstrings-python
++        ];
++        # Not going to test here, as the tests require internet connection.
++        tests = [
++          pytest
++          flake8
++          flake8-bugbear
++          pytest-xdist
++          pytest-cov
++        ];
++      };
++    };
++
++    meta = with lib; {
++      description = "Find the latest release version of an arbitrary project";
++      homepage = "https://github.com/dvershinin/lastversion";
++      changelog = "https://github.com/dvershinin/lastversion/blob/master/CHANGELOG.md";
++      license = licenses.bsd2;
++      maintainers = with maintainers; [ ShamrockLee ];
++      mainProgram = "lastversion";
++    };
++  };
++in
++self
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afdc8ec9e00d..de9970e95db7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1926,6 +1926,8 @@ with pkgs;
+ 
+   kubevirt = callPackage ../tools/virtualization/kubevirt { };
+ 
++  lastversion = with python3Packages; toPythonApplication lastversion;
++
+   lektor = callPackage ../tools/misc/lektor { };
+ 
+   licenseclassifier = callPackage ../development/tools/misc/licenseclassifier { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 45683f15df3e..db2a7bcb9892 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6238,6 +6238,8 @@ self: super: with self; {
+ 
+   laspy = callPackage ../development/python-modules/laspy { };
+ 
++  lastversion = callPackage ../development/python-modules/lastversion { };
++
+   laszip = callPackage ../development/python-modules/laszip {
+     inherit (pkgs) cmake ninja;
+   };

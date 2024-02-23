@@ -1,31 +1,17 @@
 From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] libgit2: drop all old versions
-Date: Fri, 23 Feb 2024 05:48:17 +0000
-Message-ID: <288149.c1960764677@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 05:48:30 +0000
+Message-ID: <288149.r1897408281@nixpkgs.nixlore.dev>
 In-Reply-To: <288149@nixpkgs.nixlore.dev>
 References: <288149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#issuecomment-1960764677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#pullrequestreview-1897408281
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  13 packages built:
-
-- biome
-- cargo-audit
-- cargo-codspeed
-- cargo-dephell
-- cargo-generate
-- cargo-ui
-- cargo-unused-features
-- cargo-update
-- cargo-workspaces
-- git-dive
-- git-mit
-- nix-init
-- projectable
+Reviewed-by: newAM <newAM@users.noreply.github.com>

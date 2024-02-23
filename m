@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-stage-control: 1.25.7 -> 1.26.1
-Date: Fri, 23 Feb 2024 05:46:10 +0000
-Message-ID: <290774.patch.1698ab22202d@nixpkgs.nixlore.dev>
-In-Reply-To: <290774@nixpkgs.nixlore.dev>
-References: <290774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: fix dotnet executables in darwin sandbox
+Date: Fri, 23 Feb 2024 05:53:16 +0000
+Message-ID: <290684.rc1500235132@nixpkgs.nixlore.dev>
+In-Reply-To: <290684.rc1499948444@nixpkgs.nixlore.dev>
+References: <290684@nixpkgs.nixlore.dev> <290684.rc1499948444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290774/commits/1698ab22202db0b9432e829a551ea678cf76057b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684#discussion_r1500235132
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/open-stage-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sign-apphost.nix b/pkgs/development/compilers/dotnet/sign-apphost.nix
+> @@ -0,0 +1,10 @@
+> [...]
+> +, callPackage
+> +}:
+> +let
+> +  sigtool = callPackage ./sigtool.nix {};
+> +
+> +in substituteAll {
+> +  src = ./sign-apphost.proj;
+> +  codesign = "${sigtool}/bin/codesign";
 
-diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-index 2d446174fb11..b789dc668a8e 100644
---- a/pkgs/applications/audio/open-stage-control/default.nix
-+++ b/pkgs/applications/audio/open-stage-control/default.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage rec {
-   pname = "open-stage-control";
--  version = "1.25.7";
-+  version = "1.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "jean-emmanuel";
-     repo = "open-stage-control";
-     rev = "v${version}";
--    hash = "sha256-BvWr+AhNGh2t4DleKFqgCqijma4CcXOSMoDtSeEUiEc=";
-+    hash = "sha256-uw9vj12vs2N4nap6z1L6sGoCuPpRCmvfGoK/b+zHwHA=";
-   };
- 
-   # Remove some Electron stuff from package.json
+I'll take a look.  My instinct is that it would be better to write a wrapper for compatibility, like the one included with `sigtool`.  We currently just replace `/usr/bin/codesign`.  Without the wrapper we'd have to patch this code:
+
+```
+            if (_macosCodesign && RuntimeInformation.IsOSPlatform(OSPlatform.OSX) && HostModelUtils.IsCodesignAvailable())
+            {
+                var (exitCode, stdErr) = HostModelUtils.RunCodesign("-s -", bundlePath);
+                if (exitCode != 0)
+                {
+                    throw new InvalidOperationException($"Failed to codesign '{bundlePath}': {stdErr}");
+                }
+            }
+
+            return bundlePath;
+
+            // Remove mac code signature if applied before bundling
+            static void RemoveCodesignIfNecessary(string bundlePath)
+            {
+                Debug.Assert(RuntimeInformation.IsOSPlatform(OSPlatform.OSX));
+                Debug.Assert(HostModelUtils.IsCodesignAvailable());
+
+                // `codesign -v` returns 0 if app is signed
+                if (HostModelUtils.RunCodesign("-v", bundlePath).ExitCode == 0)
+                {
+                    var (exitCode, stdErr) = HostModelUtils.RunCodesign("--remove-signature", bundlePath);
+                    if (exitCode != 0)
+                    {
+                        throw new InvalidOperationException($"Removing codesign from '{bundlePath}' failed: {stdErr}");
+                    }
+                }
+            }
+```

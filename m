@@ -1,55 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.floret: fix build by supplying <cstdint>
-Date: Fri, 23 Feb 2024 21:38:33 +0000
-Message-ID: <290984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.floret: fix build by supplying <cstdint>
+Date: Fri, 23 Feb 2024 21:38:34 +0000
+Message-ID: <290984.patch.2892afcaebe4@nixpkgs.nixlore.dev>
+In-Reply-To: <290984@nixpkgs.nixlore.dev>
+References: <290984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290984/commits/2892afcaebe414b36cd2586eb47e49c17487d4cb
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #290983
-
-Hydra stopped building this package and it appears to be due to a gcc version change. `src/args.cc` depends on `uint64_t` being defined but it wasn't.
-
-The fix is to add `#include <cstdint>` to `src/args.cc`.
-
-This PR adds a patch file that makes that change and enables the patch in `default.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/floret/cstdint.patch | 12 ++++++++++++
+ pkgs/development/python-modules/floret/default.nix   |  2 ++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/python-modules/floret/cstdint.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290984
-base-commit: b3b5399edbaf09a3c6c27577ef4e2b195201e7a2
+diff --git a/pkgs/development/python-modules/floret/cstdint.patch b/pkgs/development/python-modules/floret/cstdint.patch
+new file mode 100644
+index 000000000000..f30f557cb701
+--- /dev/null
++++ b/pkgs/development/python-modules/floret/cstdint.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/args.cc b/src/args.cc
++index a8975e81624c..99854c919341 100644
++--- a/src/args.cc
+++++ b/src/args.cc
++@@ -10,6 +10,7 @@
++ 
++ #include <stdlib.h>
++ 
+++#include <cstdint>
++ #include <iostream>
++ #include <stdexcept>
++ #include <string>
+diff --git a/pkgs/development/python-modules/floret/default.nix b/pkgs/development/python-modules/floret/default.nix
+index 72248cf8dbaa..6ca020ac81df 100644
+--- a/pkgs/development/python-modules/floret/default.nix
++++ b/pkgs/development/python-modules/floret/default.nix
+@@ -23,6 +23,8 @@ buildPythonPackage rec {
+     hash = "sha256-7vkw6H0ZQoHEwNusY6QWh/vPbSCdP1ZaaqABHsZH6hQ=";
+   };
+ 
++  patches = [./cstdint.patch ];
++
+   nativeBuildInputs = [
+     pybind11
+     setuptools

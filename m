@@ -1,168 +1,246 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] tests.nixpkgs-check-by-name: More spaces in errors
-Date: Fri, 23 Feb 2024 01:29:13 +0000
-Message-ID: <290743.patch.ce271786deae@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] tests.nixpkgs-check-by-name: Improve errors for new packages
+Date: Fri, 23 Feb 2024 01:29:14 +0000
+Message-ID: <290743.patch.d2fa5bafa9fa@nixpkgs.nixlore.dev>
 In-Reply-To: <290743@nixpkgs.nixlore.dev>
 References: <290743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/ce271786deaef526b9c99da85bf84ab4ff24a472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743/commits/d2fa5bafa9faff354c13c3117deb3025ca4a5795
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Or rather, make it more consistent
 ---
- .../nixpkgs-check-by-name/src/nixpkgs_problem.rs  | 15 ++++++++++-----
- .../tests/alt-callPackage/expected                |  1 +
- .../tests/manual-definition/expected              |  2 ++
- .../non-syntactical-callPackage-by-name/expected  |  1 +
- .../tests/override-different-file/expected        |  1 +
- .../tests/override-empty-arg/expected             |  1 +
- .../tests/override-no-call-package/expected       |  1 +
- .../tests/override-no-file/expected               |  1 +
- .../tests/override-non-path/expected              |  1 +
- 9 files changed, 19 insertions(+), 5 deletions(-)
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs   |  2 +-
+ .../src/nixpkgs_problem.rs                    | 35 +++++++++++++------
+ .../test/nixpkgs-check-by-name/src/ratchet.rs |  7 ++--
+ .../tests/move-to-non-by-name/expected        | 16 ++++++---
+ .../tests/new-package-non-by-name/expected    | 24 ++++++++++---
+ .../tests/sorted-order/expected               | 14 ++++++--
+ 6 files changed, 75 insertions(+), 23 deletions(-)
 
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index 4748e907db72..a8427a27ee43 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -504,7 +504,7 @@ fn handle_non_by_name_attribute(
+                     _ => {
+                         // Otherwise, the path is outside `pkgs/by-name`, which means it can be
+                         // migrated
+-                        Loose(syntactic_call_package)
++                        Loose((syntactic_call_package, location.file))
+                     }
+                 }
+             }
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs b/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
-index cf40238f9cb6..762d0e9fb0e0 100644
+index 762d0e9fb0e0..fac789e3e03f 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
-@@ -204,7 +204,8 @@ impl fmt::Display for NixpkgsProblem {
-                       Notably the second argument must not be empty, which is not the case.
-                       It is defined in {}:{} as
- 
--                    {}",
-+                    {}
+@@ -121,11 +121,13 @@ pub enum NixpkgsProblem {
+         package_name: String,
+         call_package_path: Option<PathBuf>,
+         empty_arg: bool,
++        file: PathBuf,
+     },
+     NewPackageNotUsingByName {
+         package_name: String,
+         call_package_path: Option<PathBuf>,
+         empty_arg: bool,
++        file: PathBuf,
+     },
+     InternalCallPackageUsed {
+         attr_name: String,
+@@ -340,7 +342,7 @@ impl fmt::Display for NixpkgsProblem {
+                     subpath.display(),
+                     text,
+                 ),
+-            NixpkgsProblem::MovedOutOfByName { package_name, call_package_path, empty_arg } => {
++            NixpkgsProblem::MovedOutOfByName { package_name, call_package_path, empty_arg, file } => {
+                 let call_package_arg =
+                     if let Some(path) = &call_package_path {
+                         format!("./{}", path.display())
+@@ -348,22 +350,30 @@ impl fmt::Display for NixpkgsProblem {
+                         "...".into()
+                     };
+                 if *empty_arg {
+-                    write!(
++                    writedoc!(
+                         f,
+-                        "pkgs.{package_name}: This top-level package was previously defined in {}, but is now manually defined as `callPackage {call_package_arg} {{ }}` (e.g. in `pkgs/top-level/all-packages.nix`). Please move the package back and remove the manual `callPackage`.",
++                        "
++                        - Attribute `pkgs.{package_name} was previously defined in {}, but is now manually defined as `callPackage {call_package_arg} {{ /* ... */ }}` in {}.
++                          Please move the package back and remove the manual `callPackage`.
++                        ",
+                         structure::relative_file_for_package(package_name).display(),
++                        file.display(),
+                         )
+                 } else {
+                     // This can happen if users mistakenly assume that for custom arguments,
+                     // pkgs/by-name can't be used.
+-                    write!(
++                    writedoc!(
+                         f,
+-                        "pkgs.{package_name}: This top-level package was previously defined in {}, but is now manually defined as `callPackage {call_package_arg} {{ ... }}` (e.g. in `pkgs/top-level/all-packages.nix`). While the manual `callPackage` is still needed, it's not necessary to move the package files.",
++                        "
++                        - Attribute `pkgs.{package_name}` was previously defined in {}, but is now manually defined as `callPackage {call_package_arg} {{ ... }}` in {}.
++                          While the manual `callPackage` is still needed, it's not necessary to move the package files.
++                        ",
+                         structure::relative_file_for_package(package_name).display(),
++                        file.display(),
+                         )
+                 }
+             },
+-            NixpkgsProblem::NewPackageNotUsingByName { package_name, call_package_path, empty_arg } => {
++            NixpkgsProblem::NewPackageNotUsingByName { package_name, call_package_path, empty_arg, file } => {
+                 let call_package_arg =
+                     if let Some(path) = &call_package_path {
+                         format!("./{}", path.display())
+@@ -372,13 +382,18 @@ impl fmt::Display for NixpkgsProblem {
+                     };
+                 let extra =
+                     if *empty_arg {
+-                        "Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore."
++                        format!("Since the second `callPackage` argument is `{{ }}`, no manual `callPackage` in {} is needed anymore.", file.display())
+                     } else {
+-                        "Since the second `callPackage` argument is not `{ }`, the manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is still needed."
++                        format!("Since the second `callPackage` argument is not `{{ }}`, the manual `callPackage` in {} is still needed.", file.display())
+                     };
+-                write!(
++                writedoc!(
+                     f,
+-                    "pkgs.{package_name}: This is a new top-level package of the form `callPackage {call_package_arg} {{ }}`. Please define it in {} instead. See `pkgs/by-name/README.md` for more details. {extra}",
++                    "
++                    - Attribute `pkgs.{package_name}` is a new top-level package using `pkgs.callPackage {call_package_arg} {{ /* ... */ }}`.
++                      Please define it in {} instead.
++                      See `pkgs/by-name/README.md` for more details.
++                      {extra}
 +                    ",
-                     structure::relative_dir_for_package(package_name).display(),
                      structure::relative_file_for_package(package_name).display(),
-                     file.display(),
-@@ -222,7 +223,8 @@ impl fmt::Display for NixpkgsProblem {
-                       This is however not the case: A different `callPackage` is used.
-                       It is defined in {}:{} as
+                 )
+             },
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
+index bdc1fbec4a27..28036d3689f1 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
+@@ -6,6 +6,7 @@ use crate::nix_file::CallPackageArgumentInfo;
+ use crate::nixpkgs_problem::NixpkgsProblem;
+ use crate::validation::{self, Validation, Validation::Success};
+ use std::collections::HashMap;
++use std::path::PathBuf;
  
--                    {}",
-+                    {}
-+                    ",
-                     structure::relative_dir_for_package(package_name).display(),
-                     structure::relative_file_for_package(package_name).display(),
-                     file.display(),
-@@ -240,7 +242,8 @@ impl fmt::Display for NixpkgsProblem {
-                       This is however not the case: The first callPackage argument is not right:
-                       It is defined in {}:{} as
+ /// The ratchet value for the entirety of Nixpkgs.
+ #[derive(Default)]
+@@ -145,24 +146,26 @@ impl ToNixpkgsProblem for ManualDefinition {
+ pub enum UsesByName {}
  
--                    {}",
-+                    {}
-+                    ",
-                     structure::relative_dir_for_package(package_name).display(),
-                     structure::relative_file_for_package(package_name).display(),
-                     file.display(),
-@@ -258,7 +261,8 @@ impl fmt::Display for NixpkgsProblem {
-                       This is however not the case: The first `callPackage` argument is the wrong path.
-                       It is defined in {}:{}:{} as
+ impl ToNixpkgsProblem for UsesByName {
+-    type ToContext = CallPackageArgumentInfo;
++    type ToContext = (CallPackageArgumentInfo, PathBuf);
  
--                        {package_name} = callPackage {} {{ /* ... */ }};",
-+                        {package_name} = callPackage {} {{ /* ... */ }};
-+                    ",
-                     structure::relative_dir_for_package(package_name).display(),
-                     create_path_expr(file, expected_path),
-                     file.display(), line, column,
-@@ -275,7 +279,8 @@ impl fmt::Display for NixpkgsProblem {
-                       This is however not the case.
-                       It is defined in {}:{} as
- 
--                    {}",
-+                    {}
-+                    ",
-                     structure::relative_dir_for_package(package_name).display(),
-                     structure::relative_file_for_package(package_name).display(),
-                     file.display(),
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
-index 80d79ecaba12..2d05db0d4699 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
-@@ -6,4 +6,5 @@
-   It is defined in all-packages.nix:5 as
- 
-     foo = self.alt.callPackage ({ }: self.someDrv) { };
+     fn to_nixpkgs_problem(
+         name: &str,
+         optional_from: Option<()>,
+-        to: &Self::ToContext,
++        (to, file): &Self::ToContext,
+     ) -> NixpkgsProblem {
+         if let Some(()) = optional_from {
+             NixpkgsProblem::MovedOutOfByName {
+                 package_name: name.to_owned(),
+                 call_package_path: to.relative_path.clone(),
+                 empty_arg: to.empty_arg,
++                file: file.to_owned(),
+             }
+         } else {
+             NixpkgsProblem::NewPackageNotUsingByName {
+                 package_name: name.to_owned(),
+                 call_package_path: to.relative_path.clone(),
+                 empty_arg: to.empty_arg,
++                file: file.to_owned(),
+             }
+         }
+     }
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected
+index 8a2116aebcb9..3319cc271ac9 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected
+@@ -1,5 +1,13 @@
+-pkgs.foo1: This top-level package was previously defined in pkgs/by-name/fo/foo1/package.nix, but is now manually defined as `callPackage ... { }` (e.g. in `pkgs/top-level/all-packages.nix`). Please move the package back and remove the manual `callPackage`.
+-pkgs.foo2: This top-level package was previously defined in pkgs/by-name/fo/foo2/package.nix, but is now manually defined as `callPackage ./without-config.nix { }` (e.g. in `pkgs/top-level/all-packages.nix`). Please move the package back and remove the manual `callPackage`.
+-pkgs.foo3: This top-level package was previously defined in pkgs/by-name/fo/foo3/package.nix, but is now manually defined as `callPackage ... { ... }` (e.g. in `pkgs/top-level/all-packages.nix`). While the manual `callPackage` is still needed, it's not necessary to move the package files.
+-pkgs.foo4: This top-level package was previously defined in pkgs/by-name/fo/foo4/package.nix, but is now manually defined as `callPackage ./with-config.nix { ... }` (e.g. in `pkgs/top-level/all-packages.nix`). While the manual `callPackage` is still needed, it's not necessary to move the package files.
++- Attribute `pkgs.foo1 was previously defined in pkgs/by-name/fo/foo1/package.nix, but is now manually defined as `callPackage ... { /* ... */ }` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix.
++  Please move the package back and remove the manual `callPackage`.
 +
- This PR introduces the above problems, merging would break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected
-index e619887012d0..71d78019604b 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected
-@@ -6,6 +6,7 @@
-   It is defined in all-packages.nix:9 as
- 
-     noEval = self.callPackage ./pkgs/by-name/no/noEval/package.nix { };
++- Attribute `pkgs.foo2 was previously defined in pkgs/by-name/fo/foo2/package.nix, but is now manually defined as `callPackage ./without-config.nix { /* ... */ }` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix.
++  Please move the package back and remove the manual `callPackage`.
 +
- - Because pkgs/by-name/on/onlyMove exists, the attribute `pkgs.onlyMove` must be defined like
- 
-     onlyMove = callPackage ./pkgs/by-name/on/onlyMove/package.nix { /* ... */ };
-@@ -14,4 +15,5 @@
-   It is defined in all-packages.nix:7 as
- 
-     onlyMove = self.callPackage ./pkgs/by-name/on/onlyMove/package.nix { };
++- Attribute `pkgs.foo3` was previously defined in pkgs/by-name/fo/foo3/package.nix, but is now manually defined as `callPackage ... { ... }` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix.
++  While the manual `callPackage` is still needed, it's not necessary to move the package files.
++
++- Attribute `pkgs.foo4` was previously defined in pkgs/by-name/fo/foo4/package.nix, but is now manually defined as `callPackage ./with-config.nix { ... }` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix.
++  While the manual `callPackage` is still needed, it's not necessary to move the package files.
 +
  This PR introduces the above problems compared to the base branch, merging is discouraged, but would not break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
-index 5f914d1fce96..f56585ac4678 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
-@@ -6,4 +6,5 @@
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected
+index 31eff28f3c88..a7db19e5fd90 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected
+@@ -1,5 +1,21 @@
+-pkgs.new1: This is a new top-level package of the form `callPackage ... { }`. Please define it in pkgs/by-name/ne/new1/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore.
+-pkgs.new2: This is a new top-level package of the form `callPackage ./without-config.nix { }`. Please define it in pkgs/by-name/ne/new2/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore.
+-pkgs.new3: This is a new top-level package of the form `callPackage ... { }`. Please define it in pkgs/by-name/ne/new3/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is not `{ }`, the manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is still needed.
+-pkgs.new4: This is a new top-level package of the form `callPackage ./with-config.nix { }`. Please define it in pkgs/by-name/ne/new4/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is not `{ }`, the manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is still needed.
++- Attribute `pkgs.new1` is a new top-level package using `pkgs.callPackage ... { /* ... */ }`.
++  Please define it in pkgs/by-name/ne/new1/package.nix instead.
++  See `pkgs/by-name/README.md` for more details.
++  Since the second `callPackage` argument is `{ }`, no manual `callPackage` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix is needed anymore.
++
++- Attribute `pkgs.new2` is a new top-level package using `pkgs.callPackage ./without-config.nix { /* ... */ }`.
++  Please define it in pkgs/by-name/ne/new2/package.nix instead.
++  See `pkgs/by-name/README.md` for more details.
++  Since the second `callPackage` argument is `{ }`, no manual `callPackage` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix is needed anymore.
++
++- Attribute `pkgs.new3` is a new top-level package using `pkgs.callPackage ... { /* ... */ }`.
++  Please define it in pkgs/by-name/ne/new3/package.nix instead.
++  See `pkgs/by-name/README.md` for more details.
++  Since the second `callPackage` argument is not `{ }`, the manual `callPackage` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix is still needed.
++
++- Attribute `pkgs.new4` is a new top-level package using `pkgs.callPackage ./with-config.nix { /* ... */ }`.
++  Please define it in pkgs/by-name/ne/new4/package.nix instead.
++  See `pkgs/by-name/README.md` for more details.
++  Since the second `callPackage` argument is not `{ }`, the manual `callPackage` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix is still needed.
++
+ This PR introduces the above problems compared to the base branch, merging is discouraged, but would not break the base branch
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
+index d96d0d5638e5..2b3c2cdeee18 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
+@@ -6,7 +6,12 @@
+   It is defined in all-packages.nix:2 as
+ 
+     a = self.callPackage ./pkgs/by-name/a/a/package.nix { };
+-pkgs.b: This is a new top-level package of the form `callPackage ... { }`. Please define it in pkgs/by-name/b/b/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore.
++
++- Attribute `pkgs.b` is a new top-level package using `pkgs.callPackage ... { /* ... */ }`.
++  Please define it in pkgs/by-name/b/b/package.nix instead.
++  See `pkgs/by-name/README.md` for more details.
++  Since the second `callPackage` argument is `{ }`, no manual `callPackage` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix is needed anymore.
++
+ - Because pkgs/by-name/c/c exists, the attribute `pkgs.c` must be defined like
+ 
+     c = callPackage ./pkgs/by-name/c/c/package.nix { /* ... */ };
+@@ -15,5 +20,10 @@ pkgs.b: This is a new top-level package of the form `callPackage ... { }`. Pleas
    It is defined in all-packages.nix:4 as
  
-     foo = self.bar;
+     c = self.callPackage ./pkgs/by-name/c/c/package.nix { };
+-pkgs.d: This is a new top-level package of the form `callPackage ... { }`. Please define it in pkgs/by-name/d/d/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore.
 +
- This PR introduces the above problems, merging would break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
-index 6f439dd4b7d0..571ec8e09a5c 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
-@@ -6,4 +6,5 @@
-   It is defined in all-packages.nix:2:3 as
- 
-     nonDerivation = callPackage ./someDrv.nix { /* ... */ };
-+
- This PR introduces the above problems, merging would break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected
-index dc64698f4bfa..257030e9a6c0 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected
-@@ -6,4 +6,5 @@
-   It is defined in all-packages.nix:2 as
- 
-     nonDerivation = self.callPackage ./pkgs/by-name/no/nonDerivation/package.nix { };
++- Attribute `pkgs.d` is a new top-level package using `pkgs.callPackage ... { /* ... */ }`.
++  Please define it in pkgs/by-name/d/d/package.nix instead.
++  See `pkgs/by-name/README.md` for more details.
++  Since the second `callPackage` argument is `{ }`, no manual `callPackage` in /home/tweagysil/src/nixpkgs/by-name-improv/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix is needed anymore.
 +
  This PR introduces the above problems compared to the base branch, merging is discouraged, but would not break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
-index f1fc4892b2ab..eb13c4df1e88 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
-@@ -6,4 +6,5 @@
-   It is defined in all-packages.nix:2 as
- 
-     nonDerivation = self.someDrv;
-+
- This PR introduces the above problems, merging would break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
-index 040d7c635f7a..31679e55b7d6 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
-@@ -6,4 +6,5 @@
-   It is defined in all-packages.nix:2 as
- 
-     nonDerivation = self.callPackage ({ someDrv }: someDrv) { };
-+
- This PR introduces the above problems, merging would break the base branch
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
-index 1f15c6473b4a..e7fd8242f5f4 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
-@@ -6,4 +6,5 @@
-   It is defined in all-packages.nix:3 as
- 
-     foo = self.callPackage ({ someDrv, someFlag }: someDrv) { someFlag = true; };
-+
- This PR introduces the above problems, merging would break the base branch

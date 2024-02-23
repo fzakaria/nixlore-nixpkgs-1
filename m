@@ -1,45 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elan: 3.1.0 -> 3.1.1
-Date: Fri, 23 Feb 2024 00:55:38 +0000
-Message-ID: <290735.patch.e4de5ceffd58@nixpkgs.nixlore.dev>
-In-Reply-To: <290735@nixpkgs.nixlore.dev>
-References: <290735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: added initial linux support
+Date: Fri, 23 Feb 2024 01:03:01 +0000
+Message-ID: <290731.rc1500119941@nixpkgs.nixlore.dev>
+In-Reply-To: <290731.patch.046ea1a290d2@nixpkgs.nixlore.dev>
+References: <290731@nixpkgs.nixlore.dev> <290731.patch.046ea1a290d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290735/commits/e4de5ceffd581b47e8839b8c8f64675666858eab
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290731#discussion_r1500119941
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/leanprover/elan/compare/v3.1.0...v3.1.1
+> diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
+> @@ -2,11 +2,24 @@
+> [...]
+> +let
+> +pname = "warp-terminal";
+> +version = "0.2023.12.05.08.02.stable_00";
+> +
+> +linux = appimageTools.wrapType2 {
+> +  inherit pname version;
+> +  src = fetchurl {
+> +    url = "https://app.warp.dev/download?package=appimage";
 
-Changelog: https://github.com/leanprover/elan/blob/v3.1.1/CHANGELOG.md
----
- pkgs/applications/science/logic/elan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+web.archive.org can help with that
 
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index 6a899eec4dc8..245f8db13ce6 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "elan";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "leanprover";
-     repo = "elan";
-     rev = "v${version}";
--    hash = "sha256-IC/xb4tZer2cbwIusdCwXxJS3K7kN/XFoU4mxKW4dVc=";
-+    hash = "sha256-/g5bO3UQcg0XYm62KdoWcVQqOV3SIedWUYLufEcblmE=";
-   };
- 
--  cargoHash = "sha256-F80iiXb0UpV+N9q7Msef6/Uzas1DGjMKPWuOKrk8tqU=";
-+  cargoHash = "sha256-f8YVUTxHX1FY2p73DlnLDtCJaG/0JImUtJFraV6ErNM=";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
- 
+```suggestion
+    url = "https://web.archive.org/web/20240223005144/https://releases.warp.dev/stable/v0.2024.02.20.08.01.stable_01/Warp-x86_64.AppImage";
+```
+
+Oh? see, now we have a stable URL 😂 
+
+```suggestion
+    url = "https://releases.warp.dev/stable/v${version}/Warp-x86_64.AppImage";
+```

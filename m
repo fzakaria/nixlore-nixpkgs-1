@@ -1,15 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: drop scripted initrd networking
-Date: Fri, 23 Feb 2024 08:54:57 +0000
-Message-ID: <287043.c1960945390@nixpkgs.nixlore.dev>
-In-Reply-To: <287043@nixpkgs.nixlore.dev>
-References: <287043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] [Backport release-23.11]: Cargo tools updates
+Date: Fri, 23 Feb 2024 09:35:49 +0000
+Message-ID: <286757.c1961000086@nixpkgs.nixlore.dev>
+In-Reply-To: <286757@nixpkgs.nixlore.dev>
+References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043#issuecomment-1960945390
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757#issuecomment-1961000086
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fully implementing https://github.com/NixOS/nixpkgs/issues/251388 should leave no reasons to continue using scripted initrd networking
+Rebased to latest `release-23.11` and removed the `cargo-tally` update patches.
+
+The issue here was that `cargo-tally` requires an up-to-date compiler to build its dependencies, and we have a compiler that is too old to build them (namingly `clap_lex`).
+
+The simple thing here is to not update it, which is what I did.

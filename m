@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s2n-tls: 1.4.3 -> 1.4.5
-Date: Fri, 23 Feb 2024 20:23:52 +0000
-Message-ID: <289028.c1961940923@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 22:05:15 +0000
+Message-ID: <289028.c1962063454@nixpkgs.nixlore.dev>
 In-Reply-To: <289028@nixpkgs.nixlore.dev>
 References: <289028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289028#issuecomment-1961940923
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289028#issuecomment-1962063454
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worth updating to `1.4.5`? https://github.com/aws/s2n-tls/releases/tag/v1.4.5
+Probably yes, I'm already building locally for aarch64-darwin, will push as soon as it builds successfully.

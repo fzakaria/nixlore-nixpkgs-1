@@ -1,51 +1,126 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] immersed-vr: add support for darwin
-Date: Fri, 23 Feb 2024 13:59:58 +0000
-Message-ID: <290893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] immersed-vr: add support for darwin
+Date: Fri, 23 Feb 2024 13:59:59 +0000
+Message-ID: <290893.patch.ef812dcaac6d@nixpkgs.nixlore.dev>
+In-Reply-To: <290893@nixpkgs.nixlore.dev>
+References: <290893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290893/commits/ef812dcaac6dc9bda4f903ad1929c6230fbf2237
 X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add support for darwin machines for the immersed-vr package.
-
-## Description of changes
-
-Added support for darwin machines for the immersed-vr package. I took inspiration from the 1password-gui package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
+ pkgs/by-name/im/immersed-vr/darwin.nix  | 24 ++++++++++++++++++++
+ pkgs/by-name/im/immersed-vr/linux.nix   | 15 +++++++++++++
+ pkgs/by-name/im/immersed-vr/package.nix | 29 +++++++++++++++++--------
+ 3 files changed, 59 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/by-name/im/immersed-vr/darwin.nix
+ create mode 100644 pkgs/by-name/im/immersed-vr/linux.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/290893
-base-commit: 3d676bbf34d431556f8c8d405f24ff9f5b19677d
+diff --git a/pkgs/by-name/im/immersed-vr/darwin.nix b/pkgs/by-name/im/immersed-vr/darwin.nix
+new file mode 100644
+index 000000000000..68d3cfb1d712
+--- /dev/null
++++ b/pkgs/by-name/im/immersed-vr/darwin.nix
+@@ -0,0 +1,24 @@
++{ stdenv
++, pname
++, version
++, src
++, meta
++, unzip
++, undmg
++}:
++
++stdenv.mkDerivation {
++  inherit pname version src meta;
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/Applications
++    cp -r *.app $out/Applications
++  '';
++
++  # Immersed is notarized.
++  dontFixup = true;
++}
+diff --git a/pkgs/by-name/im/immersed-vr/linux.nix b/pkgs/by-name/im/immersed-vr/linux.nix
+new file mode 100644
+index 000000000000..c5c4ef8cef90
+--- /dev/null
++++ b/pkgs/by-name/im/immersed-vr/linux.nix
+@@ -0,0 +1,15 @@
++{ stdenv
++, pname
++, version
++, src
++, meta
++, appimageTools
++}:
++appimageTools.wrapType2 rec {
++  inherit pname version src meta;
++  name = "${pname}-${version}";
++
++  extraInstallCommands = ''
++    mv $out/bin/{${name},${pname}}
++  '';
++}
+diff --git a/pkgs/by-name/im/immersed-vr/package.nix b/pkgs/by-name/im/immersed-vr/package.nix
+index 985c7cc38b4c..ae85f3ac2272 100644
+--- a/pkgs/by-name/im/immersed-vr/package.nix
++++ b/pkgs/by-name/im/immersed-vr/package.nix
+@@ -1,27 +1,38 @@
+ { lib
+ , appimageTools
++, callPackage
+ , fetchurl
++, stdenv
+ }:
+-appimageTools.wrapType2 rec {
++let
+   pname = "immersed-vr";
+   version = "9.10";
+   name = "${pname}-${version}";
+ 
+-  src = fetchurl {
+-    url = "https://web.archive.org/web/20240210075929/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
+-    hash = "sha256-Mx8UnV4fZSebj9ah650ZqsL/EIJpM6jl8tYmXJZiJpA=";
++  sources = rec {
++    x86_64-linux = {
++      url = "https://web.archive.org/web/20240210075929/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
++      hash = "sha256-Mx8UnV4fZSebj9ah650ZqsL/EIJpM6jl8tYmXJZiJpA=";
++    };
++    aarch64-linux = x86_64-linux;
++    x86_64-darwin = {
++      url = "https://web.archive.org/web/20240210075929/https://static.immersed.com/dl/Immersed.dmg";
++      hash = "sha256-CR2KylovlS7zerZIEScnadm4+ENNhib5QnS6z5Ihv1Y=";
++    };
++    aarch64-darwin = x86_64-darwin;
+   };
+ 
+-  extraInstallCommands = ''
+-    mv $out/bin/{${name},${pname}}
+-  '';
++  src = fetchurl (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}"));
+ 
+   meta = with lib; {
+     description = "A VR coworking platform";
+     homepage = "https://immersed.com";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ haruki7049 ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = builtins.attrNames sources;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+-}
++
++in if stdenv.isDarwin
++then callPackage ./darwin.nix { inherit pname version src meta; }
++else callPackage ./linux.nix { inherit pname version src meta; }

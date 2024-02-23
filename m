@@ -1,12 +1,12 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snyk: 1.1276.0 -> 1.1280.1
-Date: Fri, 23 Feb 2024 06:47:46 +0000
-Message-ID: <287305.c1960811351@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 06:49:13 +0000
+Message-ID: <287305.c1960812516@nixpkgs.nixlore.dev>
 In-Reply-To: <287305@nixpkgs.nixlore.dev>
 References: <287305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287305#issuecomment-1960811351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287305#issuecomment-1960812516
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

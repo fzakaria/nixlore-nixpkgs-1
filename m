@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umpire: 2023.06.0 -> 2024.02.0
-Date: Fri, 23 Feb 2024 11:14:59 +0000
-Message-ID: <290820.merged.1708686899@nixpkgs.nixlore.dev>
-In-Reply-To: <290820@nixpkgs.nixlore.dev>
-References: <290820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.9.0 -> 0.10.0
+Date: Fri, 23 Feb 2024 11:15:07 +0000
+Message-ID: <290627.c1961143927@nixpkgs.nixlore.dev>
+In-Reply-To: <290627@nixpkgs.nixlore.dev>
+References: <290627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290820
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290627#issuecomment-1961143927
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 482d357e06fafca4e3667e20328878683ddb806f.
+I removed the `substituteInPlace src/functions.vala --replace /usr/local/etc $out/etc` as for the rest I think it was already the case. I am unclear about gvfs but as the package works for me, I am not inclined to look further

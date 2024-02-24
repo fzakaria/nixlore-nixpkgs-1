@@ -1,171 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.msal: 1.26.0 -> 1.27.0
-Date: Sat, 24 Feb 2024 09:33:17 +0000
-Message-ID: <290875.c1962310931@nixpkgs.nixlore.dev>
-In-Reply-To: <290875@nixpkgs.nixlore.dev>
-References: <290875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
+Date: Sat, 24 Feb 2024 09:34:10 +0000
+Message-ID: <290979.rc1501378043@nixpkgs.nixlore.dev>
+In-Reply-To: <290979.rc1501377020@nixpkgs.nixlore.dev>
+References: <290979@nixpkgs.nixlore.dev> <290979.rc1501377020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290875#issuecomment-1962310931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#discussion_r1501378043
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit-cdi-generator/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit-cdi-generator/cdi-generate.nix
+> @@ -11,6 +11,12 @@
+> [...]
+>      { hostPath = "${lib.getBin config.hardware.nvidia.package}/bin/nvidia-smi";
+>        containerPath = "/usr/bin/nvidia-smi"; }
+> +    # nvidia-docker 1.0 uses /usr/local/nvidia/lib{,64} on their LD_LIBRARY_PATH
+> +    #   e.g. https://gitlab.com/nvidia/container-images/cuda/-/blob/e3ff10eab3a1424fe394899df0e0f8ca5a410f0f/dist/12.3.1/ubi9/base/Dockerfile#L44
+> +    { hostPath = "${config.hardware.nvidia.package}/lib";
+> +      containerPath = "/usr/local/nvidia/lib"; }
+> +    { hostPath = "${config.hardware.nvidia.package}/lib";
+> +      containerPath = "/usr/local/nvidia/lib64"; }
 
-  18 packages failed to build:
+It's not about institutionalizing upstream hacks, in my opinion it's a matter of having a reasonable expectation of running container images that are already published in multiple places without having to worry about them as a user.
 
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python312Packages.adlfs
-- python312Packages.adlfs.dist
-- python312Packages.dvc-azure
-- python312Packages.dvc-azure.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- tts
-- tts.dist
-
-  132 packages built:
-
-- authentik
-- azure-cli
-- azure-cli.dist
-- barman
-- barman.dist
-- baserow
-- baserow.dist
-- browsr
-- browsr.dist
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- oauth2ms
-- paperless-ngx
-- parsedmarc (python311Packages.parsedmarc)
-- parsedmarc.dist (python311Packages.parsedmarc.dist)
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- prowler
-- prowler.dist
-- python311Packages.adlfs
-- python311Packages.adlfs.dist
-- python311Packages.aiogithubapi
-- python311Packages.aiogithubapi.dist
-- python311Packages.azure-datalake-store
-- python311Packages.azure-datalake-store.dist
-- python311Packages.azure-identity
-- python311Packages.azure-identity.dist
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-google-analytics-app
-- python311Packages.django-google-analytics-app.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.dvc-azure
-- python311Packages.dvc-azure.dist
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.kombu
-- python311Packages.kombu.dist
-- python311Packages.msal
-- python311Packages.msal-extensions
-- python311Packages.msal-extensions.dist
-- python311Packages.msal.dist
-- python311Packages.nameko
-- python311Packages.nameko.dist
-- python311Packages.opencensus-ext-azure
-- python311Packages.opencensus-ext-azure.dist
-- python311Packages.papermill
-- python311Packages.papermill.dist
-- python311Packages.pins
-- python311Packages.pins.dist
-- python311Packages.securesystemslib
-- python311Packages.securesystemslib.dist
-- python311Packages.sigstore
-- python311Packages.sigstore.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.tuf
-- python311Packages.tuf.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.azure-datalake-store
-- python312Packages.azure-datalake-store.dist
-- python312Packages.azure-identity
-- python312Packages.azure-identity.dist
-- python312Packages.msal
-- python312Packages.msal-extensions
-- python312Packages.msal-extensions.dist
-- python312Packages.msal.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
+Why, as a NixOS user, do I have to worry about `podman run --device=nvidia.com/gpu=all ollama/ollama` giving me an obscure error to learn that I need to tweak the `LD_LIBRARY_PATH` pointing to some `/nix/store` that changes over time? In my opinion that sounds miserable as a user experience.

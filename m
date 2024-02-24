@@ -1,25 +1,27 @@
-From: "AdoPi" <AdoPi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] add withMailUtils option for Emacs
-Date: Sat, 24 Feb 2024 17:27:43 +0000
-Message-ID: <291017.c1962429519@nixpkgs.nixlore.dev>
-In-Reply-To: <291017@nixpkgs.nixlore.dev>
-References: <291017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.uproot: 5.2.2 -> 5.3.1
+Date: Sat, 24 Feb 2024 17:31:39 +0000
+Message-ID: <291028.c1962430628@nixpkgs.nixlore.dev>
+In-Reply-To: <291028@nixpkgs.nixlore.dev>
+References: <291028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291017#issuecomment-1962429519
-X-GitHub-Login: AdoPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291028#issuecomment-1962430628
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I wanted to explicit the option as I've found a bug when it is not set by default event if mailutils is installed on the system, see here: https://lists.gnu.org/archive/html/bug-gnu-emacs/2023-08/msg00645.html. 
+Result of `nixpkgs-review pr 291028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I will try to work on 
+  2 packages failed to build:
 
-```
-    Reword the commit message according to the contributing guidelines.
-    Rebase the PR over staging (convert to draft before).
-```
-as @AndersonTorres said. 
+- python311Packages.coffea
+- python311Packages.coffea.dist
 
-Sorry this is my first PR on nix.
+  4 packages built:
+
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist

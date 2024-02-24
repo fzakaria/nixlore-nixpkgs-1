@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.iagl: 3.0.6 -> 3.0.9
+Subject: [PATCH 1/1] kodiPackages.svtplay: 5.1.12 -> 5.1.21
 Date: Sat, 24 Feb 2024 06:16:00 +0000
-Message-ID: <291064.patch.a1b3b4827801@nixpkgs.nixlore.dev>
-In-Reply-To: <291064@nixpkgs.nixlore.dev>
-References: <291064@nixpkgs.nixlore.dev>
+Message-ID: <291065.patch.9692775b5479@nixpkgs.nixlore.dev>
+In-Reply-To: <291065@nixpkgs.nixlore.dev>
+References: <291065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291064/commits/a1b3b4827801fdc801afcf2fefae1c7a89e0ce31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291065/commits/9692775b5479f0ae0d590e066253a00b1ebb36e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/addons/iagl/default.nix | 4 ++--
+ pkgs/applications/video/kodi/addons/svtplay/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/iagl/default.nix b/pkgs/applications/video/kodi/addons/iagl/default.nix
-index 92a877fe8400..1665a613bc08 100644
---- a/pkgs/applications/video/kodi/addons/iagl/default.nix
-+++ b/pkgs/applications/video/kodi/addons/iagl/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/video/kodi/addons/svtplay/default.nix b/pkgs/applications/video/kodi/addons/svtplay/default.nix
+index db4fbb642c05..7cc94bc435a5 100644
+--- a/pkgs/applications/video/kodi/addons/svtplay/default.nix
++++ b/pkgs/applications/video/kodi/addons/svtplay/default.nix
+@@ -2,13 +2,13 @@
  buildKodiAddon rec {
-   pname = "iagl";
-   namespace = "plugin.program.iagl";
--  version = "3.0.6";
-+  version = "3.0.9";
+   pname = "svtplay";
+   namespace = "plugin.video.svtplay";
+-  version = "5.1.12";
++  version = "5.1.21";
  
    src = fetchFromGitHub {
-     owner = "zach-morris";
-     repo = "plugin.program.iagl";
-     rev = version;
--    sha256 = "sha256-fwPrNDsEGoysHbl9k9cRYKlr3MxDRiUmJhSsWVT2HHQ=";
-+    sha256 = "sha256-b8nO3D/xTnj/5UDshGlIJdiHd75VhIlkrGUi0vkZqG4=";
+     owner = "nilzen";
+     repo = "xbmc-" + pname;
+     rev = "v${version}";
+-    sha256 = "04j1nhm7mh9chs995lz6bv1vsq5xzk7a7c0lmk4bnfv8jrfpj0w6";
++    sha256 = "sha256-CZtBUqFaKtMmKcpfBQp0Mb8sVvpCTkqcpfdYe41YSJs=";
    };
  
-   propagatedBuildInputs = [
+   meta = with lib; {

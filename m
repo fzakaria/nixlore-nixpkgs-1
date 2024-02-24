@@ -1,47 +1,52 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fend: 1.4.0 -> 1.4.3
-Date: Sat, 24 Feb 2024 05:22:29 +0000
-Message-ID: <291056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fend: 1.4.0 -> 1.4.3
+Date: Sat, 24 Feb 2024 05:22:30 +0000
+Message-ID: <291056.patch.9eef6418f630@nixpkgs.nixlore.dev>
+In-Reply-To: <291056@nixpkgs.nixlore.dev>
+References: <291056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291056/commits/9eef6418f630172b94f50285779c034bc52f90bd
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/fend/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291056
-base-commit: 6c4b3a42b7d78fe274fa2a905f68e1f95707bced
+diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
+index a3e46fa4f18d..7e65fe68dfd5 100644
+--- a/pkgs/tools/misc/fend/default.nix
++++ b/pkgs/tools/misc/fend/default.nix
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fend";
+-  version = "1.4.0";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "printfn";
+-    repo = pname;
++    repo = "fend";
+     rev = "v${version}";
+-    sha256 = "sha256-s6b15FhVfEwsHtVt4bhd6LDxl/WW1PXlUrH2XFOTT5E=";
++    hash = "sha256-X96r5wN5eq1PZD/JGqnG/0kg6PYEdnj5h9zc+GXQjQM=";
+   };
+ 
+-  cargoHash = "sha256-Ilsv0mo7/4eEdRH3jWZXdF4LSYYdWr6gCvnMMAZn5j0=";
++  cargoHash = "sha256-UIZs45OQ1j57VEb6g4P0AwjmEsjMt0am5FUXXDODaWI=";
+ 
+   nativeBuildInputs = [ pandoc installShellFiles copyDesktopItems ];
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postInstall = ''
+-    install -D -m 444 $src/icon/fend-icon-256.png $out/share/icons/hicolor/256x256/apps/fend.png
++    install -D -m 444 $src/icon/icon.svg $out/share/icons/hicolor/scalable/apps/fend.svg
+   '';
+ 
+   desktopItems = [

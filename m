@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.xknx: use pytest-asyncio_0_21
-Date: Sat, 24 Feb 2024 02:49:48 +0000
-Message-ID: <291043.patch.5bee21fb753f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.pydiscovergy: relax pytz constraint
+Date: Sat, 24 Feb 2024 02:49:49 +0000
+Message-ID: <291043.patch.c0f2fc1eb8ee@nixpkgs.nixlore.dev>
 In-Reply-To: <291043@nixpkgs.nixlore.dev>
 References: <291043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291043/commits/5bee21fb753ff25faca985dac1d9cf7fede4560c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291043/commits/c0f2fc1eb8eea76489f9bc781313c74a46c17f02
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydiscovergy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 91721fdd169a..99feb4a0cb51 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -4,7 +4,7 @@
- , fetchFromGitHub
- , cryptography
- , ifaddr
--, pytest-asyncio
-+, pytest-asyncio_0_21
+diff --git a/pkgs/development/python-modules/pydiscovergy/default.nix b/pkgs/development/python-modules/pydiscovergy/default.nix
+index 3c87b6b6f3a1..dd51f1b964dc 100644
+--- a/pkgs/development/python-modules/pydiscovergy/default.nix
++++ b/pkgs/development/python-modules/pydiscovergy/default.nix
+@@ -9,6 +9,7 @@
+ , poetry-core
  , pytestCheckHook
  , pythonOlder
- , setuptools
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
++, pythonRelaxDepsHook
+ , pytz
+ , respx
+ }:
+@@ -29,6 +30,11 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "pytz"
    ];
  
-   nativeCheckInputs = [
--    pytest-asyncio
-+    pytest-asyncio_0_21
-     pytestCheckHook
-   ];
- 
+   propagatedBuildInputs = [

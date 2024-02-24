@@ -1,37 +1,51 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
-Date: Sat, 24 Feb 2024 19:38:53 +0000
-Message-ID: <291208.rc1501687408@nixpkgs.nixlore.dev>
-In-Reply-To: <291208.rc1501684583@nixpkgs.nixlore.dev>
-References: <291208@nixpkgs.nixlore.dev> <291208.rc1501684583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] urlwatch: cherry-pick lxml 5 compatibility fix
+Date: Sat, 24 Feb 2024 19:39:55 +0000
+Message-ID: <291219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#discussion_r1501687408
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291219
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-> @@ -9,8 +9,23 @@
-> [...]
-> +    hash = "sha256-s0Doh4j6CH66fZoQKMt4yc7aLStNFGMVoDp5dvs7+pk=";
-> +  };
->  
-> +  installLocalIcons = ''
-> +    mkdir -p $out/share/homepage/public/icons
-> +    cp ${dashboardIcons}/png/* $out/share/homepage/public/icons
-> +    cp ${dashboardIcons}/svg/* $out/share/homepage/public/icons
-> +    cp ${dashboardIcons}/LICENSE $out/share/homepage/public/icons/
+## Description of changes
 
-Related, do you have any thoughts on how to add custom icons/images (also for offlline use)?
+Otherwise fails with `AttributeError: 'CSSSelector' object has no attribute 'evaluate'`.
 
-It seems upstream wants users to bind mount the images/icons over the home-dashboard publlic/icons (or images?) directory. I guess an option for that could be added to the NixOS module, but if it can be done at the derivation/package level I think that's better.
+Upstream commit direct link: https://github.com/thp/urlwatch/commit/123de66d019aef7fc18fab6d56cc2a54d81fea3f
 
-Some ideas I have for package parameters:
-* `extraAssets ? []` -- list of derivations that contain `$out/share/homepage/public/{icons,images}` that get symlinked into homepage-dashboard $out?
-* `extraIcons ? {}, extraImages ? {}` -- attrset of (basename_of_asset, path_to_asset)
+## Things done
 
-Or maybe we don't need anything on nixpkgs side and users can `homepage-dashboard.overrideAttrs (old: { postInstall = (old.postInstall or "") + "...copy_extra_files..."; })`?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-However, al of the above options require re-building homepage-dashboard. For injecting custom icons/images, a two-derivation configuration would be nice.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291219
+base-commit: d6cc5bb41d95eafce820fe82035838312efeb0df

@@ -1,48 +1,89 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "Bu Kun" <65808665+pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpsoffice{-cn}: 11.1.0.11711 -> 11.1.0.11719
-Date: Sat, 24 Feb 2024 08:11:08 +0000
-Message-ID: <291081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpsoffice{-cn}: 11.1.0.11711 -> 11.1.0.11719
+Date: Sat, 24 Feb 2024 08:11:09 +0000
+Message-ID: <291081.patch.6d5db91a7f63@nixpkgs.nixlore.dev>
+In-Reply-To: <291081@nixpkgs.nixlore.dev>
+References: <291081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291081/commits/6d5db91a7f633661e454c50ec40cfb76acf90b10
 X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Update wpsoffice{-cn} to `11.1.0.11719`
-- Use new logic to download binary
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/office/wpsoffice/default.nix | 49 +++++++++++++++----
+ 1 file changed, 39 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291081
-base-commit: cff84a2086451a31a552a672da95f132bd7c10af
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+index d336b9cd5ba5..78b559b8ff3f 100644
+--- a/pkgs/applications/office/wpsoffice/default.nix
++++ b/pkgs/applications/office/wpsoffice/default.nix
+@@ -16,20 +16,49 @@
+ , xorg
+ , cups
+ , pango
++, runCommandLocal
++, curl
++, coreutils
++, cacert
+ , useChineseVersion ? false
+ }:
+-
++let
++  pkgVersion = "11.1.0.11719";
++  url =
++    if useChineseVersion then
++      "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2019/${lib.last (lib.splitVersion pkgVersion)}/wps-office_${pkgVersion}_amd64.deb"
++    else
++      "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/${lib.last (lib.splitVersion pkgVersion)}/wps-office_${pkgVersion}.XA_amd64.deb";
++  hash =
++    if useChineseVersion then
++      "sha256-LgE5du2ZnMsAqgoQkY63HWyWYA5TLS5I8ArRYrpxffs="
++    else
++      "sha256-6fXzHSMzZDGuBubOXsHA0YEUGKcy5QIPg3noyxUbdjA=";
++  uri = builtins.replaceStrings [ "https://wps-linux-personal.wpscdn.cn" ] [ "" ] url;
++  securityKey = "7f8faaaa468174dc1c9cd62e5f218a5b";
++in
+ stdenv.mkDerivation rec {
+   pname = "wpsoffice";
+-  version = "11.1.0.11711";
++  version = pkgVersion;
+ 
+-  src = if useChineseVersion then fetchurl {
+-    url = "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2019/${lib.last (lib.splitVersion version)}/wps-office_${version}_amd64.deb";
+-    hash = "sha256-JHSTZZnOZoTpj8zF4C5PmjTkftEdxbeaqweY3ITiJto=";
+-  } else fetchurl {
+-    url = "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/${lib.last (lib.splitVersion version)}/wps-office_${version}.XA_amd64.deb";
+-    hash = "sha256-2apkSE/8Wm6/OQ4x5n1PE1emhovqOgD0NVTY5QZZTYA=";
+-  };
++  src = runCommandLocal (if useChineseVersion then "wps-office_${version}_amd64.deb" else "wps-office_${version}.XA_amd64.deb")
++    {
++      outputHashMode = "recursive";
++      outputHashAlgo = "sha256";
++      outputHash = hash;
++
++      nativeBuildInputs = [ curl coreutils ];
++
++      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++    } ''
++    timestamp10=$(date '+%s')
++    md5hash=($(echo -n "${securityKey}${uri}$timestamp10" | md5sum))
++
++    curl \
++    --retry 3 --retry-delay 3 \
++    "${url}?t=$timestamp10&k=$md5hash" \
++    > $out
++  '';
+ 
+   unpackCmd = "dpkg -x $src .";
+   sourceRoot = ".";
+@@ -102,6 +131,6 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     hydraPlatforms = [ ];
+     license = licenses.unfreeRedistributable;
+-    maintainers = with maintainers; [ mlatus th0rgal rewine ];
++    maintainers = with maintainers; [ mlatus th0rgal rewine pokon548 ];
+   };
+ }

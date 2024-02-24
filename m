@@ -1,17 +1,21 @@
-From: "budimanjojo" <budimanjojo@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: don't login if image exists locally
-Date: Sat, 24 Feb 2024 05:42:39 +0000
-Message-ID: <288215.c1962265527@nixpkgs.nixlore.dev>
-In-Reply-To: <288215@nixpkgs.nixlore.dev>
-References: <288215@nixpkgs.nixlore.dev>
+Subject: Re: pointing nix-build to a symlink to nixpkgs to build an isoImage fails
+Date: Sat, 24 Feb 2024 07:32:08 +0000
+Message-ID: <288170.c1962286398@nixpkgs.nixlore.dev>
+In-Reply-To: <288170@nixpkgs.nixlore.dev>
+References: <288170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288215#issuecomment-1962265527
-X-GitHub-Login: budimanjojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288170#issuecomment-1962286398
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi @h7x4 @SuperSandro2000 @pbsds 
+i was pointed [here](https://github.com/NixOS/nixpkgs/blob/b98a4e1746acceb92c509bc496ef3d0e5ad8d4aa/nixos/modules/misc/nixpkgs.nix#L89-L92) as the source of this particular example's error
 
-Is everything okay now?
+with the explanation that for some parts of this build it looks for `pkgs` in the parent directory relative to the given `nixpkgs` with `..`, which loses the link to the current directory
+while presumably something still refers to the path given in the command's argument
+
+i suspect this could be resolved by always sanitizing inputs with the equivalent of `realpath`
+and am of course oblivious to any unintended consequences that would have :)

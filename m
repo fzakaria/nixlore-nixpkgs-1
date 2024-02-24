@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldberg-emu: fix `gcc-13` build failure
-Date: Sat, 24 Feb 2024 22:53:36 +0000
-Message-ID: <289859.merged.1708815216@nixpkgs.nixlore.dev>
-In-Reply-To: <289859@nixpkgs.nixlore.dev>
-References: <289859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ubuntu-sans{,-mono}: rename from ubuntu_font_family, 0.83 -> 1.004
+Date: Sat, 24 Feb 2024 22:55:50 +0000
+Message-ID: <290014.r1899577932@nixpkgs.nixlore.dev>
+In-Reply-To: <290014@nixpkgs.nixlore.dev>
+References: <290014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289859
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290014#pullrequestreview-1899577932
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03c8e7935edd063bd8e35274561a63231b4e0d1e.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

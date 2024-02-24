@@ -1,20 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-deny: 0.14.11 -> 0.14.12
-Date: Sat, 24 Feb 2024 15:27:24 +0000
-Message-ID: <291071.c1962401316@nixpkgs.nixlore.dev>
-In-Reply-To: <291071@nixpkgs.nixlore.dev>
-References: <291071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.done: 1.19.1 -> 1.19.2
+Date: Sat, 24 Feb 2024 15:28:20 +0000
+Message-ID: <291057.merged.1708788500@nixpkgs.nixlore.dev>
+In-Reply-To: <291057@nixpkgs.nixlore.dev>
+References: <291057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291071#issuecomment-1962401316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291057
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       > error: package `clap_builder v4.5.1` cannot be built because it requires rustc 1.74 or newer, while the currently active rustc version is 1.73.0
-       > Either upgrade to rustc 1.74 or newer, or use
-       > cargo update -p clap_builder@4.5.1 --precise ver
-       > where `ver` is the latest version of `clap_builder` supporting rustc 1.73.0
-```
+Merged into master as 1a1f521e923cbc019a3d2bd7ce993d1767e3a470.

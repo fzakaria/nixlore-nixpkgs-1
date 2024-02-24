@@ -1,27 +1,26 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Sat, 24 Feb 2024 04:55:45 +0000
-Message-ID: <288992.rc1501344709@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.patch.29a5680fda42@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.patch.29a5680fda42@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 04:55:58 +0000
+Message-ID: <288992.r1899216102@nixpkgs.nixlore.dev>
+In-Reply-To: <288992@nixpkgs.nixlore.dev>
+References: <288992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1501344709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#pullrequestreview-1899216102
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
-> +    mkdir -p $out/share/icons/hicolor/48x48/apps
-> +    cp stereo-tool-icon.png $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-
-mainProgram should be set
+```
+error: builder for '/nix/store/rkp7bihdqixzvxk8gb1ssahbzzv35ygi-stereo-tool-icon.png.drv' failed with exit code 1;
+       last 7 log lines:
+       >
+       > trying https://download.thimeo.com/stereo_tool_logo_1021.png
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0   196    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download stereo-tool-icon.png from any mirror
+       For full logs, run 'nix log /nix/store/rkp7bihdqixzvxk8gb1ssahbzzv35ygi-stereo-tool-icon.png.drv'.
+```

@@ -1,75 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ton: 2023.10 -> 2024.01
-Date: Sat, 24 Feb 2024 21:58:39 +0000
-Message-ID: <291241.patch.8f4e78e85df4@nixpkgs.nixlore.dev>
-In-Reply-To: <291241@nixpkgs.nixlore.dev>
-References: <291241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jwcrypto: 1.5.1 -> 1.5.4
+Date: Sat, 24 Feb 2024 22:00:57 +0000
+Message-ID: <291151.r1899573115@nixpkgs.nixlore.dev>
+In-Reply-To: <291151@nixpkgs.nixlore.dev>
+References: <291151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291241/commits/8f4e78e85df4d6520edbae8edcf7fd876be10a63
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291151#pullrequestreview-1899573115
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` as
-https://hydra.nixos.org/build/249007752:
+Approved.
 
-    In file included from /build/source/third-party/rocksdb/table/block_based/data_block_hash_index.cc:9:
-    /build/source/third-party/rocksdb/table/block_based/data_block_hash_index.h:65:7: error: 'uint8_t' does not name a type
-       65 | const uint8_t kNoEntry = 255;
-          |       ^~~~~~~
----
- pkgs/applications/blockchains/ton/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+nixpkgs-review happy on Linux x86_64.
 
-diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
-index a65a1428df0e..0d4d3826b7e7 100644
---- a/pkgs/applications/blockchains/ton/default.nix
-+++ b/pkgs/applications/blockchains/ton/default.nix
-@@ -6,21 +6,23 @@
- , pkg-config
- , gperf
- , libmicrohttpd
-+, libsodium
- , openssl
- , readline
-+, secp256k1
- , zlib
- , nix-update-script
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ton";
--  version = "2023.10";
-+  version = "2024.01";
- 
-   src = fetchFromGitHub {
-     owner = "ton-blockchain";
-     repo = "ton";
-     rev = "v${version}";
--    sha256 = "sha256-K1RhhW7EvwYV7/ng3NPjSGdHEQvJZ7K97YXd7s5wghc=";
-+    hash = "sha256-nZ7yel+lTNO5zFzN711tLwAvqpf5qaYOxERwApnMVOs=";
-     fetchSubmodules = true;
-   };
- 
-@@ -35,14 +37,19 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gperf
-     libmicrohttpd
-+    libsodium
-     openssl
-     readline
-+    secp256k1
-     zlib
-   ];
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-+    # The build fails on darwin as:
-+    #   error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
-+    broken = stdenv.isDarwin;
-     description = "A fully decentralized layer-1 blockchain designed by Telegram";
-     homepage = "https://ton.org/";
-     changelog = "https://github.com/ton-blockchain/ton/blob/v${version}/Changelog.md";
+Looking at the changes between 1.5.1 and 1.5.4 I do not think this is security related.
+
+https://github.com/latchset/jwcrypto/compare/v1.5.1...v1.5.4
+
+It looks like CVE-2023-6681 was fixed in [1.5.1](https://github.com/latchset/jwcrypto/releases/tag/v1.5.1).
+We should backport #277232 to stable.
+
+Result of `nixpkgs-review pr 291151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- netbox_3_6
+
+  20 packages built:
+
+- authentik
+- baserow
+- baserow.dist
+- netbox (netbox_3_7)
+- novnc
+- peering-manager
+- posteid-seed-extractor
+- python311Packages.django-oauth-toolkit
+- python311Packages.django-oauth-toolkit.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular.dist
+- python311Packages.jwcrypto
+- python311Packages.jwcrypto.dist
+- python311Packages.websockify
+- python311Packages.websockify.dist
+- python312Packages.jwcrypto
+- python312Packages.jwcrypto.dist
+- python312Packages.websockify
+- python312Packages.websockify.dist
+- tandoor-recipes
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

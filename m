@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.s3transfer: 0.8.2 -> 0.10.0
-Date: Sat, 24 Feb 2024 12:07:35 +0000
-Message-ID: <283852.closed.1708776455@nixpkgs.nixlore.dev>
-In-Reply-To: <283852@nixpkgs.nixlore.dev>
-References: <283852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lubelogger: init at 1.2.1
+Date: Sat, 24 Feb 2024 13:35:04 +0000
+Message-ID: <283610.r1899436635@nixpkgs.nixlore.dev>
+In-Reply-To: <283610@nixpkgs.nixlore.dev>
+References: <283610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283852
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283610#pullrequestreview-1899436635
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Result of `nixpkgs-review pr 283610` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lubelogger
+
+---
+
+Sorry for the delay. LGTM!
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

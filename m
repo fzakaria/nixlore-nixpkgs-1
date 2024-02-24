@@ -1,38 +1,36 @@
-From: "Andrew Bruce" <me@andrewbruce.net>
+From: "RoccoRakete" <RoccoRakete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3proxy: skip tests on Darwin
-Date: Sat, 24 Feb 2024 11:36:08 +0000
-Message-ID: <291117.patch.2646521247d5@nixpkgs.nixlore.dev>
-In-Reply-To: <291117@nixpkgs.nixlore.dev>
-References: <291117@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mesa_23.3.5_=E2=86=92_24.0.1?=
+Date: Sat, 24 Feb 2024 11:39:46 +0000
+Message-ID: <291118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291117/commits/2646521247d56a94fa16b4bdaa633945f04d8be8
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291118
+X-GitHub-Login: RoccoRakete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests block forever on Darwin, but otherwise the package builds fine.
----
- pkgs/by-name/s3/s3proxy/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- Package name: mesa
+- Latest released version: 24.0.1
+- Current version on the unstable channel: 23.3.5
+- Current version on the stable/release channel: 23.1.9
 
-diff --git a/pkgs/by-name/s3/s3proxy/package.nix b/pkgs/by-name/s3/s3proxy/package.nix
-index 91f39747774b..86221921cadf 100644
---- a/pkgs/by-name/s3/s3proxy/package.nix
-+++ b/pkgs/by-name/s3/s3proxy/package.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , jre
- , makeWrapper
-@@ -20,6 +21,8 @@ maven.buildMavenPackage {
-     hash = "sha256-GhZPvo8wlXInHwg8rSmpwMMkZVw5SMpnZyKqFUYLbrE=";
-   };
- 
-+  mvnParameters = lib.optionalString stdenv.isDarwin "-DskipTests";
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-   installPhase = ''
+- [x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+@primeos
+@vcunat
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291118

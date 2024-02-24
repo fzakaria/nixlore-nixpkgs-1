@@ -1,49 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ueberzugpp: 2.9.2 -> 2.9.4
-Date: Sat, 24 Feb 2024 22:50:43 +0000
-Message-ID: <291254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ueberzugpp: 2.9.2 -> 2.9.3
+Date: Sat, 24 Feb 2024 22:50:44 +0000
+Message-ID: <291254.patch.7b1a32ed15e0@nixpkgs.nixlore.dev>
+In-Reply-To: <291254@nixpkgs.nixlore.dev>
+References: <291254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291254/commits/7b1a32ed15e0f28b0648f00d8aad1c27cc3160d5
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/jstkdng/ueberzugpp/releases/tag/v2.9.4
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/ueberzugpp/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291254
-base-commit: dbcd96446423f9dea6ea2849c25de03cba6e9790
+diff --git a/pkgs/tools/graphics/ueberzugpp/default.nix b/pkgs/tools/graphics/ueberzugpp/default.nix
+index 815983126451..af9d00b861c3 100644
+--- a/pkgs/tools/graphics/ueberzugpp/default.nix
++++ b/pkgs/tools/graphics/ueberzugpp/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , cmake
+ , pkg-config
+-, cli11
+ , openssl
+ , zeromq
+ , cppzmq
+@@ -16,6 +15,9 @@
+ , libsixel
+ , microsoft-gsl
+ , chafa
++, cli11
++, libexif
++, range-v3
+ , enableOpencv ? stdenv.isLinux
+ , opencv
+ , enableWayland ? stdenv.isLinux
+@@ -28,13 +30,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ueberzugpp";
+-  version = "2.9.2";
++  version = "2.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jstkdng";
+     repo = "ueberzugpp";
+     rev = "v${version}";
+-    hash = "sha256-yIohpJRytmwt+6DLCWpmBiuCm9GcCHsGmpTI64/3d8U=";
++    hash = "sha256-jNiDQy9el9fUK03Dt55wPb4LFB1iDiytUxg8zM4Bj6E=";
+   };
+ 
+   strictDeps = true;
+@@ -58,6 +60,8 @@ stdenv.mkDerivation rec {
+     microsoft-gsl
+     chafa
+     cli11
++    libexif
++    range-v3
+   ] ++ lib.optionals enableOpencv [
+     opencv
+   ] ++ lib.optionals enableWayland [

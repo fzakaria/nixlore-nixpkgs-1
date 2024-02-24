@@ -1,27 +1,27 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "ElleNajt" <ElleNajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exe2hex: init at 1.5.2-unstable-2020-04-27
-Date: Sat, 24 Feb 2024 11:59:56 +0000
-Message-ID: <288126.rc1501419517@nixpkgs.nixlore.dev>
-In-Reply-To: <288126.rc1501405819@nixpkgs.nixlore.dev>
-References: <288126@nixpkgs.nixlore.dev> <288126.rc1501405819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.ibis-framework: 7.1.0 -> 8.0.0
+Date: Sat, 24 Feb 2024 15:47:19 +0000
+Message-ID: <288207.rc1501597244@nixpkgs.nixlore.dev>
+In-Reply-To: <288207.patch.14980426d44d@nixpkgs.nixlore.dev>
+References: <288207@nixpkgs.nixlore.dev> <288207.patch.14980426d44d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288126#discussion_r1501419517
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288207#discussion_r1501597244
+X-GitHub-Login: ElleNajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exe2hex/package.nix b/pkgs/by-name/ex/exe2hex/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+> @@ -126,43 +127,35 @@ buildPythonPackage rec {
 > [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share/exe2hex}
-> +    cp exe2hex.py $out/share/exe2hex/
-> +    makeWrapper ${python3}/bin/python $out/bin/exe2hex \
-> +      --add-flags "$out/share/exe2hex/exe2hex.py" \
-> +      --prefix PYTHONPATH : ${python3Packages.makePythonPath propagatedBuildInputs}
+> -    "--deselect=ibis/backends/tests/test_aggregation.py::test_aggregate_grouped"
+> +    "test_vectorized_udf"
+> +    "test_s3_403_fallback"
+> +    "test_map_merge_udf"
+> +    "test_udf"
+> +    "test_map_udf"
+> +    # DataFusion error
+> +    "datafusion"
 
-About `certutil`, should it provided by `nss` package I guess. `powershell` by `powershell` package even if the binary is `pwsh` instead of `powershell`. `winexe` comes from https://sourceforge.net/projects/winexe
+I think we don't need to disable datafusion tests if we update the version: https://github.com/NixOS/nixpkgs/pull/289323

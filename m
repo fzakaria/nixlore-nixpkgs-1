@@ -1,49 +1,56 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth: 1.16.9 -> 1.16.11
-Date: Sat, 24 Feb 2024 12:31:52 +0000
-Message-ID: <291128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: 1.16.9 -> 1.16.11
+Date: Sat, 24 Feb 2024 12:31:53 +0000
+Message-ID: <291128.patch.7a83442851a0@nixpkgs.nixlore.dev>
+In-Reply-To: <291128@nixpkgs.nixlore.dev>
+References: <291128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291128/commits/7a83442851a0c09a07851f4f9cc88fe4d8f73ea5
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Wesnoth update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/wesnoth/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291128
-base-commit: f4b5fad94956c279f66c98f26277a245c66a9e53
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index df5b393ccded..9afbdf1913b0 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch
++{ lib, stdenv, fetchFromGitHub
+ , cmake, pkg-config, SDL2, SDL2_image, SDL2_mixer, SDL2_net, SDL2_ttf
+ , pango, gettext, boost, libvorbis, fribidi, dbus, libpng, pcre, openssl, icu
+ , Cocoa, Foundation
+@@ -6,25 +6,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.16.9";
++  version = "1.16.11";
+ 
+   src = fetchFromGitHub {
+     rev = version;
+     owner = "wesnoth";
+     repo = "wesnoth";
+-    hash = "sha256-KtAPc2nsqSoHNsLTLom/yaUECn+IWBdBFpiMclrUHxM=";
++    hash = "sha256-nnAMMc1pPYOziaHGUfh8LevECBb/lzCkaPyzFWs4zTY=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix https://github.com/wesnoth/wesnoth/pull/6726
+-    # for gcc-13 support.
+-    (fetchpatch {
+-      name = "gcc-134.patch";
+-      url = "https://github.com/wesnoth/wesnoth/commit/f073493ebc279cefa391d364c48265058795e1d2.patch";
+-      hash = "sha256-uTB65DEBZwHFRgDwNx/yVjzmnW3jRoiibadXhNcwMkI=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf pango gettext boost

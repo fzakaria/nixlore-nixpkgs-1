@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jerrita" <jerrita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.r8168: 8.048.03 -> 8.052.01
-Date: Sat, 24 Feb 2024 09:47:38 +0000
-Message-ID: <290379.rc1501381120@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 10:13:12 +0000
+Message-ID: <290379.rc1501388170@nixpkgs.nixlore.dev>
 In-Reply-To: <290379.rc1497941702@nixpkgs.nixlore.dev>
 References: <290379@nixpkgs.nixlore.dev> <290379.rc1497941702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290379#discussion_r1501381120
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290379#discussion_r1501388170
+X-GitHub-Login: jerrita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # I've verified manually (`diff -r`) that the source code for version 8.046.00
 > -  # is the same as the one available on the realtek website.
 
-Thanks! Please restore the comment in that case.
+Restored.

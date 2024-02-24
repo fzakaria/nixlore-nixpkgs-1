@@ -1,15 +1,17 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "qoh" <qoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages/rpi-gpio2: incompatible with gpiod
-Date: Sat, 24 Feb 2024 15:56:24 +0000
-Message-ID: <263759.c1962408183@nixpkgs.nixlore.dev>
-In-Reply-To: <263759@nixpkgs.nixlore.dev>
-References: <263759@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian does not work with Electron 25 with `NIXOS_OZONE_WL`
+Date: Sat, 24 Feb 2024 19:14:30 +0000
+Message-ID: <263764.c1962581930@nixpkgs.nixlore.dev>
+In-Reply-To: <263764@nixpkgs.nixlore.dev>
+References: <263764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263759#issuecomment-1962408183
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1962581930
+X-GitHub-Login: qoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But I guess I could attempt the trivial fix to change out `libgpiod` to `libgpiod_1` in the package definition. That should be the correct fix right?
+> With #290892 merged, obsidian now depends on electron v28. Does that solve this issue?
+
+It does for me. Obsidian from master just starts with NIXOS_OZONE_WL set (also checked DISPLAY unset).

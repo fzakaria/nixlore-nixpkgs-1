@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pkulak" <pkulak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pylutron-caseta: 0.19.0 -> 0.20.0
-Date: Sat, 24 Feb 2024 22:13:30 +0000
-Message-ID: <291188.merged.1708812810@nixpkgs.nixlore.dev>
-In-Reply-To: <291188@nixpkgs.nixlore.dev>
-References: <291188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.48.0 -> 6.48.1
+Date: Sat, 24 Feb 2024 22:15:27 +0000
+Message-ID: <291242.r1899574496@nixpkgs.nixlore.dev>
+In-Reply-To: <291242@nixpkgs.nixlore.dev>
+References: <291242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291188
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291242#pullrequestreview-1899574496
+X-GitHub-Login: pkulak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b4a7815ef252909f88b24ba884f75cc65781e72.
+Approved.
+
+Reviewed-by: pkulak <pkulak@users.noreply.github.com>

@@ -1,15 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: fix permissions of file copied from store
-Date: Sat, 24 Feb 2024 21:41:55 +0000
-Message-ID: <289575.r1899571286@nixpkgs.nixlore.dev>
-In-Reply-To: <289575@nixpkgs.nixlore.dev>
-References: <289575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
+Date: Sat, 24 Feb 2024 22:05:04 +0000
+Message-ID: <289598.rc1501704702@nixpkgs.nixlore.dev>
+In-Reply-To: <289598.rc1493811455@nixpkgs.nixlore.dev>
+References: <289598@nixpkgs.nixlore.dev> <289598.rc1493811455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289575#pullrequestreview-1899571286
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#discussion_r1501704702
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+> @@ -29,22 +32,25 @@ in
+> [...]
+>      runHook postInstall
+>    '';
+> +
+>    meta = with lib; {
+>      description = "A note-taking application focused on learning and productivity";
+>      homepage = "https://remnote.com/";
+> -    maintainers = with maintainers; [ max-niederman chewblacka ];
+> +    maintainers = with maintainers; [ chewblacka ];
+
+Please split out this change into a separate PR.
+There should be at least a distinct maintainer timeout on a removal, that isn't bound to a package update (defering the package update needlesly).

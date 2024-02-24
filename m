@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exe2hex: init at 1.5.2-unstable-2020-04-27
-Date: Sat, 24 Feb 2024 11:30:19 +0000
-Message-ID: <288126.rc1501410761@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 11:44:20 +0000
+Message-ID: <288126.rc1501414831@nixpkgs.nixlore.dev>
 In-Reply-To: <288126.rc1501405819@nixpkgs.nixlore.dev>
 References: <288126@nixpkgs.nixlore.dev> <288126.rc1501405819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288126#discussion_r1501410761
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288126#discussion_r1501414831
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --add-flags "$out/share/exe2hex/exe2hex.py" \
 > +      --prefix PYTHONPATH : ${python3Packages.makePythonPath propagatedBuildInputs}
 
-can remove installPhase and just do.
-```nix
-  postInstall = ''
-    install -Dm 555 exe2hex.py $out/bin/exe2hex
-  '';
-```
-
-and there are some hardcoded paths in the script which aren't going to work ~and the script is almost 10 years old....~ [edit] 4 years old.
+It expects to have certutil, powershell, winexe... it is better to leave it for now...

@@ -1,29 +1,22 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: 1.29.1 -> 1.29.2
-Date: Sat, 24 Feb 2024 08:04:13 +0000
-Message-ID: <290783.rc1501367136@nixpkgs.nixlore.dev>
-In-Reply-To: <290783.rc1501202022@nixpkgs.nixlore.dev>
-References: <290783@nixpkgs.nixlore.dev> <290783.rc1501202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWowPackages.minimal: fix build (missing `--without-x`)
+Date: Sat, 24 Feb 2024 08:08:10 +0000
+Message-ID: <291011.c1962293518@nixpkgs.nixlore.dev>
+In-Reply-To: <291011@nixpkgs.nixlore.dev>
+References: <291011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290783#discussion_r1501367136
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291011#issuecomment-1962293518
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-> @@ -15,13 +15,13 @@
-> [...]
-> +  version = "1.29.2";
->  
->    src = fetchFromGitHub {
->      owner = "cri-o";
->      repo = "cri-o";
->      rev = "v${version}";
-> -    sha256 = "sha256-RL4JkEJMVduG06udIVlVdr+bj9wIGbun3rpeTCUehhk=";
-> +    sha256 = "sha256-il28u2+Jv2gh6XqRV4y6u0FDZ4flmcp+bOj9aibL+ro=";
+Result of `nixpkgs-review pr 291011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For my own understanding is `sha256` a legacy way, now superseeded by `hash`?
+  4 packages built:
 
-Thanks
+- wine64Packages.minimal
+- winePackages.minimal
+- wineWow64Packages.minimal
+- wineWowPackages.minimal

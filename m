@@ -1,62 +1,21 @@
-From: "t4ccer" <t4ccer@gmail.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] opshin: init at 0.20.0
-Date: Sat, 24 Feb 2024 22:05:24 +0000
-Message-ID: <291245.patch.b4015067b28b@nixpkgs.nixlore.dev>
-In-Reply-To: <291245@nixpkgs.nixlore.dev>
-References: <291245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix40: remove vestiges in package-config.nix
+Date: Sat, 24 Feb 2024 22:10:02 +0000
+Message-ID: <291197.c1962743579@nixpkgs.nixlore.dev>
+In-Reply-To: <291197@nixpkgs.nixlore.dev>
+References: <291197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/b4015067b28bf72e8ad7e7a27a335272ab015c99
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291197#issuecomment-1962743579
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opshin/package.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/op/opshin/package.nix
+> Oh boy, sorry I missed this one 😦
 
-diff --git a/pkgs/by-name/op/opshin/package.nix b/pkgs/by-name/op/opshin/package.nix
-new file mode 100644
-index 000000000000..12fd3671cfee
---- /dev/null
-+++ b/pkgs/by-name/op/opshin/package.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "opshin";
-+  version = "0.20.0";
-+
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpShin";
-+    repo = "opshin";
-+    rev = version;
-+    hash = "sha256-fJlPeVAuEf80FVxdXnaKASLmjMEgz6ysXenUY72+sos=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    setuptools
-+    poetry-core
-+    uplc
-+    pluthon
-+    pycardano
-+    frozenlist2
-+    astunparse
-+    ordered-set
-+  ];
-+
-+  meta = with lib; {
-+    description = "A simple pythonic programming language for Smart Contracts on Cardano";
-+    homepage = "https://opshin.dev";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ t4ccer ];
-+    mainProgram = "opshin";
-+  };
-+}
+As merger of the PR, sorry I missed it too!
+
+The check in ["Steps to remove a package from Nixpkgs"](https://github.com/NixOS/nixpkgs/blob/f53e2f09073b500247e66cdf09fcefa0c79181e3/pkgs/README.md#deprecatingremoving-packages) passes, and so doesn't catch these issues.
+
+Is there an additional check we can add to the package deprecation checklist to catch this error?

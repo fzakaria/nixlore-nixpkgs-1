@@ -1,55 +1,33 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatd: init at 1.1.0
-Date: Sat, 24 Feb 2024 22:41:58 +0000
-Message-ID: <291039.rc1501708901@nixpkgs.nixlore.dev>
-In-Reply-To: <291039.patch.b0e43542f673@nixpkgs.nixlore.dev>
-References: <291039@nixpkgs.nixlore.dev> <291039.patch.b0e43542f673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outils: 0.10 -> 0.13
+Date: Sat, 24 Feb 2024 22:43:39 +0000
+Message-ID: <290945.rc1501709066@nixpkgs.nixlore.dev>
+In-Reply-To: <290945.patch.9a2784c65292@nixpkgs.nixlore.dev>
+References: <290945@nixpkgs.nixlore.dev> <290945.patch.9a2784c65292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291039#discussion_r1501708901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290945#discussion_r1501709066
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/tools/misc/outils/default.nix b/pkgs/tools/misc/outils/default.nix
+> @@ -2,13 +2,13 @@
 > [...]
-> +
-> +  buildPhase = ''
-> +  runHook preBuild
-> +
-> +  runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
+> +  version = "0.13";
+>  
+>    src = fetchFromGitHub {
+>      owner = "leahneukirchen";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-xYjILa0Km57q/xNP+M34r29WLGC15tzUNoUgPzQTtIs=";
+> +    sha256 = "sha256-FokJytwQsbGsryBzyglpb1Hg3wti/CPQTOfIGIz9ThA=";
 
-If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
+Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
 
-It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
+Since there could be different hashing algorithms in use, this make sense.
 
-Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
+More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
 
-## Examples
-
-### Before
-
-```nix
-  installPhase = ''
-    your commands
-  '';
-```
-
-### After
-
-```nix
-  installPhase = ''
-    runHook preInstall
-
-    your commands
-
-    runHook postInstall
-  '';
-```
-
-Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+> Nixpkgs contributors are currently recommended to use hash.

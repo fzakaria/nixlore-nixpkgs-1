@@ -1,16 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "0xMRTT" <0xMRTT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix empty ppdOptions
-Date: Sat, 24 Feb 2024 20:49:38 +0000
-Message-ID: <290240.c1962728429@nixpkgs.nixlore.dev>
-In-Reply-To: <290240@nixpkgs.nixlore.dev>
-References: <290240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bavarder: init at 1.0.0-unstable-2024-03-23
+Date: Sat, 24 Feb 2024 20:57:33 +0000
+Message-ID: <290501.c1962729920@nixpkgs.nixlore.dev>
+In-Reply-To: <290501@nixpkgs.nixlore.dev>
+References: <290501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290240#issuecomment-1962728429
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290501#issuecomment-1962729920
+X-GitHub-Login: 0xMRTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks fine but for some reason `nixosTests.printing-service` is failing after your change.
-I compared the previous and current ensure-printers.service file and the only reason I can think of is that the arguments of `lpadmin` are in a different order. This normally shouldn't matter, though.
+Bavarder maintainer here, I've fixed some issues upstream and I'm planning on releasing a new version of Bavarder soon with this fixes.
+
+I'll remove the need of the two last patch. Ping me if you have any questions.
+
+PS: btw I made the old PR

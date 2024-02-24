@@ -1,43 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python312Packages.thriftpy2: 0.4.16 -> 0.4.19
-Date: Sat, 24 Feb 2024 11:05:15 +0000
-Message-ID: <291110.patch.2a7ab29d4d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python312Packages.aws-encryption-sdk: disable failing tests on Python 3.12
+Date: Sat, 24 Feb 2024 11:05:16 +0000
+Message-ID: <291110.patch.41de4c60a41a@nixpkgs.nixlore.dev>
 In-Reply-To: <291110@nixpkgs.nixlore.dev>
 References: <291110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/2a7ab29d4d2efaaa95f2143320b4627786baf12e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/41de4c60a41a2a2093aa1172d163ef90a1238fcc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Thriftpy/thriftpy2/compare/refs/tags/v0.4.16...v0.4.19
-
-Changelog: https://github.com/Thriftpy/thriftpy2/blob/v0.4.19/CHANGES.rst
 ---
- pkgs/development/python-modules/thriftpy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../aws-encryption-sdk/default.nix            | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thriftpy2/default.nix b/pkgs/development/python-modules/thriftpy2/default.nix
-index 6d8c9c9f83d2..092a3d03b602 100644
---- a/pkgs/development/python-modules/thriftpy2/default.nix
-+++ b/pkgs/development/python-modules/thriftpy2/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/aws-encryption-sdk/default.nix b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
+index b9186ab1779c..7cdcc917c8a8 100644
+--- a/pkgs/development/python-modules/aws-encryption-sdk/default.nix
++++ b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
+@@ -1,54 +1,62 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+ , attrs
+ , boto3
++, buildPythonPackage
+ , cryptography
+-, setuptools
+-, wrapt
++, fetchPypi
+ , mock
+-, pytest
+ , pytest-mock
+ , pytestCheckHook
++, pythonAtLeast
++, pythonOlder
++, setuptools
++, wrapt
+ }:
  
  buildPythonPackage rec {
-   pname = "thriftpy2";
--  version = "0.4.16";
-+  version = "0.4.19";
-   format = "setuptools";
+   pname = "aws-encryption-sdk";
+   version = "3.1.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Thriftpy";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o+h38NREnh14M23gyF2X2UdW7/spmHFo0rqvkKnmSRQ=";
-+    hash = "sha256-u5k9dP6llfTjM745fRHvKC2vM7jd9D8lvPUsDcYx0EI=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-jV+/AY/GjWscrL5N0Df9gFKWx3Nqn+RX62hNBT9/lWM=";
    };
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     attrs
+     boto3
+     cryptography
+-    setuptools
+     wrapt
+   ];
+ 
+-  doCheck = true;
+-
+   nativeCheckInputs = [
+     mock
+-    pytest
+     pytest-mock
+     pytestCheckHook
+   ];
+ 
+   disabledTestPaths = [
+-    # requires networking
++    # Tests require networking
+     "examples"
+     "test/integration"
+   ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++    # AssertionError: Regex pattern did not match, https://github.com/aws/aws-encryption-sdk-python/issues/644
++    "test_abstracts"
++  ];
++
+   meta = with lib; {
++    description = "Python implementation of the AWS Encryption SDK";
+     homepage = "https://aws-encryption-sdk-python.readthedocs.io/";
+     changelog = "https://github.com/aws/aws-encryption-sdk-python/blob/v${version}/CHANGELOG.rst";
+-    description = "Fully compliant, native Python implementation of the AWS Encryption SDK.";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ anthonyroussel ];
+   };

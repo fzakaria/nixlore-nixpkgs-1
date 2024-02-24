@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.phx-class-registry: 4.0.6 -> 4.1.0
-Date: Sat, 24 Feb 2024 14:12:23 +0000
-Message-ID: <291153.patch.080716f284ed@nixpkgs.nixlore.dev>
-In-Reply-To: <291153@nixpkgs.nixlore.dev>
-References: <291153@nixpkgs.nixlore.dev>
+Subject: `audible-cli` missing setup tools dependency
+Date: Sat, 24 Feb 2024 14:15:10 +0000
+Message-ID: <291154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291153/commits/080716f284ed28ac8be36bb4cf676bea035f3b87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291154
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/phx-class-registry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The `audible` command crashes complaining about a missing module
 
-diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
-index 0e14d34151a0..465197a15618 100644
---- a/pkgs/development/python-modules/phx-class-registry/default.nix
-+++ b/pkgs/development/python-modules/phx-class-registry/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "class-registry";
--  version = "4.0.6";
-+  version = "4.1.0";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchFromGitHub {
-     owner = "todofixthis";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-kSEHgzBgnAq5rMv2HbmGl+9CUzsmzUzPQWr+5q8mcsA=";
-+    hash = "sha256-kJbyUzyklVSvW6bBxTTTrY+WhfcV0GUf/+Pzyv+7sEA=";
-   };
- 
-   nativeCheckInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. $ nix shell nixpkgs#audible-cli
+2. $ audible
+
+the ouutput I get is
+```nix
+Traceback (most recent call last):
+  File "/nix/store/4j9pb0bvqanw2i9bmg5n3f4myilisxh3-audible-cli-0.2.6/bin/.audible-wrapped", line 6, in <module>
+    from audible_cli import main
+  File "/nix/store/4j9pb0bvqanw2i9bmg5n3f4myilisxh3-audible-cli-0.2.6/lib/python3.11/site-packages/audible_cli/__init__.py", line 5, in <module>
+    from .cli import main, quickstart
+  File "/nix/store/4j9pb0bvqanw2i9bmg5n3f4myilisxh3-audible-cli-0.2.6/lib/python3.11/site-packages/audible_cli/cli.py", line 3, in <module>
+    from pkg_resources import iter_entry_points
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+### Notify maintainers
+
+@jvanbruegge
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.78, NixOS, 23.11 (Tapir), 23.11.4621.3cb4ae6689d2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(beffa): `""`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291154

@@ -1,67 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python311Packages.boto3: refactor
-Date: Sat, 24 Feb 2024 11:05:09 +0000
-Message-ID: <291110.patch.98111032e374@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python311Packages.botocore: refactor
+Date: Sat, 24 Feb 2024 11:05:10 +0000
+Message-ID: <291110.patch.4e83f670c755@nixpkgs.nixlore.dev>
 In-Reply-To: <291110@nixpkgs.nixlore.dev>
 References: <291110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/98111032e3744bbcf94c27b3ab6b32b6c034423f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/4e83f670c7555b7f644b03a0eecd622721217f93
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/botocore/default.nix       | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 3a48019b2e99..e0e17a8f3de0 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index bc1454b70ff1..b178f5606aaa 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
 @@ -1,13 +1,14 @@
  { lib
-+, botocore
++, awscrt
  , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
--, botocore
+-, pythonOlder
+ , fetchPypi
+-, python-dateutil
  , jmespath
-+, pytestCheckHook
-+, pythonOlder
- , s3transfer
- , pythonRelaxDepsHook
- , setuptools
+-, urllib3
 -, pytestCheckHook
+ , jsonschema
+-, awscrt
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++, setuptools
++, urllib3
  }:
  
  buildPythonPackage rec {
-@@ -19,7 +20,7 @@ buildPythonPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "boto";
--    repo = pname;
-+    repo = "boto3";
-     rev = "refs/tags/${version}";
-     hash = "sha256-oOrUVBh1sbaOibU8A+bGZ4z7IEiE4gjHwZ+8889Hv60=";
+@@ -22,15 +23,19 @@ buildPythonPackage rec {
+     hash = "sha256-IZg7sEc6GRMBksUOxpdNVfDEqkinCUvPQPeILItpuPE=";
    };
-@@ -54,14 +55,16 @@ buildPythonPackage rec {
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+-    python-dateutil
+     jmespath
++    python-dateutil
+     urllib3
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     jsonschema
++    pytestCheckHook
+   ];
+ 
+   disabledTestPaths = [
+@@ -46,14 +51,16 @@ buildPythonPackage rec {
    ];
  
    passthru.optional-dependencies = {
--    crt = [ botocore.optional-dependencies.crt ];
+-    crt = [ awscrt ];
 +    crt = [
-+      botocore.optional-dependencies.crt
++      awscrt
 +    ];
    };
  
    meta = with lib; {
-+    description = "AWS SDK for Python";
-     homepage = "https://github.com/boto/boto3";
-     changelog = "https://github.com/boto/boto3/blob/${version}/CHANGELOG.rst";
++    description = "A low-level interface to a growing number of Amazon Web Services";
+     homepage = "https://github.com/boto/botocore";
+     changelog = "https://github.com/boto/botocore/blob/${version}/CHANGELOG.rst";
      license = licenses.asl20;
--    description = "AWS SDK for Python";
-     longDescription = ''
-       Boto3 is the Amazon Web Services (AWS) Software Development Kit (SDK) for
-       Python, which allows Python developers to write software that makes use of
+-    description = "A low-level interface to a growing number of Amazon Web Services";
+     maintainers = with maintainers; [ anthonyroussel ];
+   };
+ }

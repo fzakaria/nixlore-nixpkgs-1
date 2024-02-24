@@ -1,15 +1,15 @@
-From: "plustik" <plustik@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Etebase-server fails with PydanticUserError
-Date: Sat, 24 Feb 2024 23:25:15 +0000
-Message-ID: <291257.c1962756045@nixpkgs.nixlore.dev>
-In-Reply-To: <291257@nixpkgs.nixlore.dev>
-References: <291257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.69 -> 0.0.71
+Date: Sat, 24 Feb 2024 23:25:40 +0000
+Message-ID: <291228.merged.1708817140@nixpkgs.nixlore.dev>
+In-Reply-To: <291228@nixpkgs.nixlore.dev>
+References: <291228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291257#issuecomment-1962756045
-X-GitHub-Login: plustik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291228
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to fix the problem in this branch: https://github.com/plustik/nixpkgs/tree/fix/EtebaseServerWrongFastapi, but the tests of fastapi keep failing, probably because other python-modules, that fastapi depends on, were updated since fastapi v0.103.1 was in nixpkgs and are now also incompatible with fastapi v0.103.1.
+Merged into master as 7794d8a78570335f10b0f97ae72b14b33c6addc2.

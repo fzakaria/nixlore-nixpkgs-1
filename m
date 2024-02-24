@@ -1,55 +1,47 @@
-From: "RatCornu" <balthazar.patiachvili@crans.org>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/suwayomi-server: add option `settings.server.extensionRepos` This option is now a key feature of Suwayomi-Server, so it is interesting to have it directly available in a quick search.
-Date: Sat, 24 Feb 2024 18:46:33 +0000
-Message-ID: <291214.patch.2f460b3f5386@nixpkgs.nixlore.dev>
-In-Reply-To: <291214@nixpkgs.nixlore.dev>
-References: <291214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papermc: 1.20.2.234 -> 1.20.4.435
+Date: Sat, 24 Feb 2024 18:48:23 +0000
+Message-ID: <291215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291214/commits/2f460b3f53867d1a4949cae7417203b1a457ea48
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291215
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/suwayomi-server.md  |  3 +++
- nixos/modules/services/web-apps/suwayomi-server.nix | 11 +++++++++++
- 2 files changed, 14 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/services/web-apps/suwayomi-server.md b/nixos/modules/services/web-apps/suwayomi-server.md
-index ff1e06c8a53a..18e7a631443f 100644
---- a/nixos/modules/services/web-apps/suwayomi-server.md
-+++ b/nixos/modules/services/web-apps/suwayomi-server.md
-@@ -101,6 +101,9 @@ Not all the configuration options are available directly in this module, but you
-         port = 4567;
-         autoDownloadNewChapters = false;
-         maxSourcesInParallel" = 6;
-+        extensionRepos = [
-+          "https://raw.githubusercontent.com/MY_ACCOUNT/MY_REPO/repo/index.min.json"
-+        ];
-       };
-     };
-   };
-diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
-index 94dbe6f99356..99c6ea2a36e6 100644
---- a/nixos/modules/services/web-apps/suwayomi-server.nix
-+++ b/nixos/modules/services/web-apps/suwayomi-server.nix
-@@ -102,6 +102,17 @@ in
-                 '';
-               };
- 
-+              extensionRepos = mkOption {
-+                type = types.listOf types.str;
-+                default = [];
-+                example = [
-+                  "https://raw.githubusercontent.com/MY_ACCOUNT/MY_REPO/repo/index.min.json"
-+                ];
-+                description = mdDoc ''
-+                  URL of repositories from which the extensions can be installed.
-+                '';
-+              };
-+
-               localSourcePath = mkOption {
-                 type = types.path;
-                 default = cfg.dataDir;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291215
+base-commit: 05ad58c178f4b35fdf7d412a67572e43d27c5128

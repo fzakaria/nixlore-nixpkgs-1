@@ -1,47 +1,80 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: 4.5.0 -> 4.5.3
-Date: Sat, 24 Feb 2024 14:10:11 +0000
-Message-ID: <291152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 4.5.0 -> 4.5.3
+Date: Sat, 24 Feb 2024 14:10:12 +0000
+Message-ID: <291152.patch.dec3b9ac113d@nixpkgs.nixlore.dev>
+In-Reply-To: <291152@nixpkgs.nixlore.dev>
+References: <291152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291152/commits/dec3b9ac113df5e6d912f13dd08229b2545766ba
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electrum/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291152
-base-commit: d1454dff5d087355b10a283af2d55a3084573024
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 91820ce964dd..986681d5a819 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -12,7 +12,7 @@
+ }:
+ 
+ let
+-  version = "4.5.0";
++  version = "4.5.3";
+ 
+   libsecp256k1_name =
+     if stdenv.isLinux then "libsecp256k1.so.{v}"
+@@ -29,11 +29,11 @@ let
+     owner = "spesmilo";
+     repo = "electrum";
+     rev = version;
+-    sha256 = "sha256-IEKuHUlH+dg+8w+n7XV7hdDOPOFZ/lpUsIlYldwR44Y=";
++    sha256 = "sha256-Lr6ynHAbyaiaxYAWU5j5Wh5acxO5HkP1/jpnFrL4j68=";
+ 
+     postFetch = ''
+       mv $out ./all
+-      mv ./all/electrum/tests $out
++      mv ./all/tests $out
+     '';
+   };
+ 
+@@ -45,12 +45,12 @@ python3.pkgs.buildPythonApplication {
+ 
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "sha256-s4FH8FtPg4wepU/5XI062dAN9fCYR1xJGwrxftCSKzw=";
++    sha256 = "sha256-kej0msc7SB+51ad5xZrT8MMEY5rfYOGqum6RO1gBH5s=";
+   };
+ 
+   postUnpack = ''
+     # can't symlink, tests get confused
+-    cp -ar ${tests} $sourceRoot/electrum/tests
++    cp -ar ${tests} $sourceRoot/tests
+   '';
+ 
+   nativeBuildInputs = lib.optionals enableQt [ wrapQtAppsHook ];
+@@ -85,6 +85,10 @@ python3.pkgs.buildPythonApplication {
+     qdarkstyle
+   ];
+ 
++  checkInputs = with python3.pkgs; lib.optionals enableQt [
++    pyqt6
++  ];
++
+   postPatch = ''
+     # make compatible with protobuf4 by easing dependencies ...
+     substituteInPlace ./contrib/requirements/requirements.txt \
+@@ -115,7 +119,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   nativeCheckInputs = with python3.pkgs; [ pytestCheckHook pyaes pycryptodomex ];
+ 
+-  pytestFlagsArray = [ "electrum/tests" ];
++  pytestFlagsArray = [ "tests" ];
+ 
+   postCheck = ''
+     $out/bin/electrum help >/dev/null

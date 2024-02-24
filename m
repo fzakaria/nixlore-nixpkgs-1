@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blinry" <blinry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.lua-ml: 0.9.1 -> 0.9.2
-Date: Sat, 24 Feb 2024 13:33:14 +0000
-Message-ID: <291142.patch.fbf3520fe74b@nixpkgs.nixlore.dev>
-In-Reply-To: <291142@nixpkgs.nixlore.dev>
-References: <291142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tic-80: init at 1.1.2837
+Date: Sat, 24 Feb 2024 13:33:56 +0000
+Message-ID: <291129.c1962365408@nixpkgs.nixlore.dev>
+In-Reply-To: <291129@nixpkgs.nixlore.dev>
+References: <291129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291142/commits/fbf3520fe74b527263ad6fca3f3dcdafa0fb614f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#issuecomment-1962365408
+X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lua-ml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@pinkcreeper100 Thanks for testing! Ah dang! That might be #8567 at work…
 
-diff --git a/pkgs/development/ocaml-modules/lua-ml/default.nix b/pkgs/development/ocaml-modules/lua-ml/default.nix
-index 523e453b7d48..5c48b763fc51 100644
---- a/pkgs/development/ocaml-modules/lua-ml/default.nix
-+++ b/pkgs/development/ocaml-modules/lua-ml/default.nix
-@@ -7,13 +7,13 @@ else
- stdenv.mkDerivation rec {
-   pname = "lua-ml";
-   name = "ocaml${ocaml.version}-${pname}-${version}";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "lindig";
-     repo = pname;
-     rev = version;
--    sha256 = "04lv98nxmzanvyn4c0k6k0ax29f5xfdl8qzpf5hwadslq213a044";
-+    sha256 = "sha256-xkjsjKD89W7Y5XK8kfL/ZErYKS14z0u0QCARN0DbTC8=";
-   };
- 
-   nativeBuildInputs = [ opaline ocaml findlib ocamlbuild ];
+Could you check whether `/nix/store/bsrazmw8j1yd4h0vnqkx3a7pbcfr2i7x-source` (the output path of the unhappy source derivation) is still created, and if so, make a zip file of it, and upload it somewhere? That way, I could compare it to my copy, and check what goes wrong.
+
+Alternatively, we could fall back to @winny-'s original solution to just hardcode the revision number in the CMake build process...

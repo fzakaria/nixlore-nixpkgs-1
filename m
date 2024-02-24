@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] idb-companion: init at 1.1.8
-Date: Sat, 24 Feb 2024 22:30:16 +0000
-Message-ID: <290932.rc1501707504@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 22:30:26 +0000
+Message-ID: <290932.rc1501707513@nixpkgs.nixlore.dev>
 In-Reply-To: <290932.patch.94e2f842c512@nixpkgs.nixlore.dev>
 References: <290932@nixpkgs.nixlore.dev> <290932.patch.94e2f842c512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290932#discussion_r1501707504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290932#discussion_r1501707513
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/id/idb-companion/package.nix b/pkgs/by-name/id/idb-companion/package.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +  version = "1.1.8";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/facebook/idb/releases/download/v${version}/idb-companion.universal.tar.gz";
 > +    hash = "sha256-O3LMappbGiKhiCBahAkNOilDR6hGGA79dVzxo8hI4+c=";
 > +  };
 > +
 > +  unpackPhase = ''
+> +    tar -xzf $src
+> +  '';
+> +
+> +  installPhase = ''
 
 If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
 

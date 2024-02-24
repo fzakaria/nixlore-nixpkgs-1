@@ -1,40 +1,16 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zabbix60: 6.0.21 -> 6.0.26
-Date: Sat, 24 Feb 2024 13:59:35 +0000
-Message-ID: <291148.patch.01134358a0b3@nixpkgs.nixlore.dev>
-In-Reply-To: <291148@nixpkgs.nixlore.dev>
-References: <291148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kicad: 7.0.10 -> 8.0.1
+Date: Sat, 24 Feb 2024 14:01:13 +0000
+Message-ID: <291134.c1962378478@nixpkgs.nixlore.dev>
+In-Reply-To: <291134@nixpkgs.nixlore.dev>
+References: <291134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291148/commits/01134358a0b3fe2792204bb61098a6b592fc6348
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291134#issuecomment-1962378478
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-22119 / https://support.zabbix.com/browse/ZBX-24070
-
-Changes:
-https://www.zabbix.com/rn/rn6.0.26
-https://www.zabbix.com/rn/rn6.0.25
-https://www.zabbix.com/rn/rn6.0.24
-https://www.zabbix.com/rn/rn6.0.23
-https://www.zabbix.com/rn/rn6.0.22
----
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index a106edbf9056..6fe89a17c357 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -1,7 +1,7 @@
- generic: {
-   v60 = generic {
--    version = "6.0.21";
--    hash = "sha256-hdKPI5UEQvF/URH2eLWW32az3LMEse3UXIELOsfvwzk=";
-+    version = "6.0.26";
-+    hash = "sha256-MIOKe5hqfDecB1oWZKzbFmJCsQLuAGtp21l2WxxVG+g=";
-     vendorHash = null;
-   };
- 
+oh and on sway (wayland) with mixed DPI monitors this may have trouble getting an appropriate area
+this may be a wxwidgets issue and may be resolved on their master branch, i haven't looked into it for a while...

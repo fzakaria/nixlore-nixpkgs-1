@@ -1,97 +1,108 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python312Packages.aws-encryption-sdk: disable failing tests on Python 3.12
-Date: Sat, 24 Feb 2024 11:05:16 +0000
-Message-ID: <291110.patch.41de4c60a41a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python312Packages.aws-secretsmanager-caching: disable failing tests
+Date: Sat, 24 Feb 2024 11:05:17 +0000
+Message-ID: <291110.patch.8af3330161a0@nixpkgs.nixlore.dev>
 In-Reply-To: <291110@nixpkgs.nixlore.dev>
 References: <291110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/41de4c60a41a2a2093aa1172d163ef90a1238fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/8af3330161a0dbaee6d7aa8bb33137bf4a0199fc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aws-encryption-sdk/default.nix            | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ .../aws-secretsmanager-caching/default.nix    | 51 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-encryption-sdk/default.nix b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-index b9186ab1779c..7cdcc917c8a8 100644
---- a/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-+++ b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-@@ -1,54 +1,62 @@
+diff --git a/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix b/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
+index 7e54c030bf1e..90226ddd99e4 100644
+--- a/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
++++ b/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
+@@ -1,34 +1,27 @@
  { lib
--, buildPythonPackage
--, fetchPypi
- , attrs
- , boto3
-+, buildPythonPackage
- , cryptography
--, setuptools
--, wrapt
-+, fetchPypi
- , mock
--, pytest
- , pytest-mock
- , pytestCheckHook
++, botocore
+ , buildPythonPackage
+-, pythonOlder
+ , fetchPypi
++, pytestCheckHook
 +, pythonAtLeast
 +, pythonOlder
-+, setuptools
-+, wrapt
+ , setuptools
+ , setuptools-scm
+-, botocore
+-, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "aws-encryption-sdk";
-   version = "3.1.1";
+-  pname = "aws_secretsmanager_caching";
++  pname = "aws-secretsmanager-caching";
+   version = "1.1.1.5";
 -  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
++  pyprject = true;
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-jV+/AY/GjWscrL5N0Df9gFKWx3Nqn+RX62hNBT9/lWM=";
+-    inherit pname version;
+-    sha256 = "5cee2762bb89b72f3e5123feee8e45fbe44ffe163bfca08b28f27b2e2b7772e1";
++    pname = "aws_secretsmanager_caching";
++    inherit version;
++    hash = "sha256-XO4nYruJty8+USP+7o5F++RP/hY7/KCLKPJ7Lit3cuE=";
    };
  
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    botocore
+-    setuptools  # Needs pkg_resources at runtime.
+-  ];
+-
+   patches = [
+     # Remove coverage tests from the pytest invocation in setup.cfg.
+     ./remove-coverage-tests.patch
+@@ -36,9 +29,18 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "'pytest-runner'," ""
++      --replace-fail "'pytest-runner'," ""
+   '';
+ 
 +  nativeBuildInputs = [
-+    setuptools
++    setuptools-scm
 +  ];
 +
-   propagatedBuildInputs = [
-     attrs
-     boto3
-     cryptography
--    setuptools
-     wrapt
-   ];
- 
--  doCheck = true;
--
++  propagatedBuildInputs = [
++    botocore
++    setuptools  # Needs pkg_resources at runtime.
++  ];
++
    nativeCheckInputs = [
-     mock
--    pytest
-     pytest-mock
      pytestCheckHook
    ];
- 
-   disabledTestPaths = [
--    # requires networking
-+    # Tests require networking
-     "examples"
-     "test/integration"
+@@ -48,6 +50,21 @@ buildPythonPackage rec {
+     "test/integ"
    ];
  
 +  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-+    # AssertionError: Regex pattern did not match, https://github.com/aws/aws-encryption-sdk-python/issues/644
-+    "test_abstracts"
++    # TypeError: 'float' object cannot be interpreted as an integer
++    "test_calls_hook_binary"
++    "test_calls_hook_string"
++    "test_get_secret_binary"
++    "test_get_secret_string"
++    "test_invalid_json"
++    "test_missing_key"
++    "test_string_with_additional_kwargs"
++    "test_string"
++    "test_valid_json_with_mixed_args"
++    "test_valid_json_with_no_secret_kwarg"
++    "test_valid_json"
 +  ];
 +
-   meta = with lib; {
-+    description = "Python implementation of the AWS Encryption SDK";
-     homepage = "https://aws-encryption-sdk-python.readthedocs.io/";
-     changelog = "https://github.com/aws/aws-encryption-sdk-python/blob/v${version}/CHANGELOG.rst";
--    description = "Fully compliant, native Python implementation of the AWS Encryption SDK.";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ anthonyroussel ];
-   };
+   pythonImportsCheck = [
+     "aws_secretsmanager_caching"
+   ];

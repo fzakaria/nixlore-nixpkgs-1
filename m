@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimoji: 0.7.3 -> 0.7.6
-Date: Sat, 24 Feb 2024 19:42:18 +0000
-Message-ID: <291220.patch.45c58a9b9228@nixpkgs.nixlore.dev>
-In-Reply-To: <291220@nixpkgs.nixlore.dev>
-References: <291220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
+Date: Sat, 24 Feb 2024 19:42:35 +0000
+Message-ID: <291208.rc1501687885@nixpkgs.nixlore.dev>
+In-Reply-To: <291208.rc1501684583@nixpkgs.nixlore.dev>
+References: <291208@nixpkgs.nixlore.dev> <291208.rc1501684583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291220/commits/45c58a9b9228963e8159b9cabf1e37c00c04e009
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#discussion_r1501687885
+X-GitHub-Login: A1ca7raz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gimoji/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+> @@ -9,8 +9,23 @@
+> [...]
+> +    hash = "sha256-s0Doh4j6CH66fZoQKMt4yc7aLStNFGMVoDp5dvs7+pk=";
+> +  };
+>  
+> +  installLocalIcons = ''
+> +    mkdir -p $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/png/* $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/svg/* $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/LICENSE $out/share/homepage/public/icons/
 
-diff --git a/pkgs/applications/misc/gimoji/default.nix b/pkgs/applications/misc/gimoji/default.nix
-index e16d7312f5df..13d9a94b9873 100644
---- a/pkgs/applications/misc/gimoji/default.nix
-+++ b/pkgs/applications/misc/gimoji/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gimoji";
--  version = "0.7.3";
-+  version = "0.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "zeenix";
-     repo = "gimoji";
-     rev = version;
--    hash = "sha256-xQ02jmPuu1IHkQCCJn2FVPcJRbwN+k8FhsZyDX0oHaw=";
-+    hash = "sha256-ipsEFZGC3JYOeNVI4AUb2c/9tt+TTIbeXuJ15ShEH6U=";
-   };
- 
--  cargoHash = "sha256-DSLIH6swVQXHrqKBxlrhNTG5maRmUi6Ndmuuv0Vo3Ak=";
-+  cargoHash = "sha256-786OPEaIHQtgUHlkjLprKfJ7VoeSW+IzHto3XXZ6Fu8=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.AppKit
+No, '/icons/' needs to be added to the icon path. Since it is hard to add local icons after installation, maybe we can integrate icons into the package.

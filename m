@@ -1,47 +1,88 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.uproot: 5.2.2 -> 5.3.1
-Date: Sat, 24 Feb 2024 00:44:40 +0000
-Message-ID: <291028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.uproot: 5.2.2 -> 5.3.1
+Date: Sat, 24 Feb 2024 00:44:41 +0000
+Message-ID: <291028.patch.47b7773fb739@nixpkgs.nixlore.dev>
+In-Reply-To: <291028@nixpkgs.nixlore.dev>
+References: <291028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291028/commits/47b7773fb739f238c2c41f650e366e631a46d263
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/uproot/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291028
-base-commit: 31c53f104be7c9b598149f3eaaadeee36caf9e6f
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index 288758dfb34a..9e8436bd662c 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , awkward
++, cramjam
+ , hatch-vcs
+ , hatchling
+ , numpy
+@@ -10,17 +11,15 @@
+ , packaging
+ , pandas
+ , pytestCheckHook
+-, lz4
+ , pytest-timeout
+ , rangehttpserver
+ , scikit-hep-testdata
+ , xxhash
+-, zstandard
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "uproot";
+-  version = "5.2.2";
++  version = "5.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -29,7 +28,7 @@ buildPythonPackage rec {
+     owner = "scikit-hep";
+     repo = "uproot5";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7X8oIMvOSC1JXQrZTPXLiqsUnfSc2Rx3KCvxKbhvPzM=";
++    hash = "sha256-cZVdsemaA3ni6xFfrkyLJA+12B7vyURj9OYVuOhqTXU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -39,6 +38,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     awkward
++    cramjam
+     numpy
+     fsspec
+     packaging
+@@ -47,12 +47,10 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pandas
+     pytestCheckHook
+-    lz4
+     pytest-timeout
+     rangehttpserver
+     scikit-hep-testdata
+     xxhash
+-    zstandard
+   ];
+ 
+   preCheck = ''
+@@ -79,6 +77,8 @@ buildPythonPackage rec {
+     "test_open_fsspec_http"
+     "test_open_fsspec_github"
+     "test_pickle_roundtrip_http"
++    # Cyclic dependency with dask-awkward
++    "test_decompression_executor_for_dask"
+   ];
+ 
+   disabledTestPaths = [

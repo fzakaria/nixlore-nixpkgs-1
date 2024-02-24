@@ -1,50 +1,102 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] itch: 26.1.2 -> 26.1.3
-Date: Sat, 24 Feb 2024 16:35:11 +0000
-Message-ID: <291193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] itch: 26.1.2 -> 26.1.3
+Date: Sat, 24 Feb 2024 16:35:12 +0000
+Message-ID: <291193.patch.039ee782b072@nixpkgs.nixlore.dev>
+In-Reply-To: <291193@nixpkgs.nixlore.dev>
+References: <291193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291193/commits/039ee782b072514a789db39866a0f81daefbb5c1
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/itchio/itch/releases/tag/v26.1.3-canary
-(26.1.5 isn't offered from https://broth.itch.zone/kitch/linux-amd64 yet)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/itch/default.nix | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291193
-base-commit: 54a23161787628f67d41fea7c4e486f81d3d4ace
+diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
+index 897d8f3941c4..3ba0c6cb4350 100644
+--- a/pkgs/games/itch/default.nix
++++ b/pkgs/games/itch/default.nix
+@@ -11,27 +11,27 @@
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "itch";
+-  version = "26.1.2";
++  version = "26.1.3";
+ 
+   # TODO: Using kitch instead of itch, revert when possible
+   src = fetchzip {
+-    url = "https://broth.itch.ovh/k${pname}/linux-amd64/${version}/archive/default#.zip";
++    url = "https://broth.itch.ovh/kitch/linux-amd64/${version}/archive/default#.zip";
+     stripRoot = false;
+-    sha256 = "sha256-thXe+glpltSiKNGIRgvOZQZPJWfDHWo3dLdziyp2BM4=";
++    hash = "sha256-FHwbzLPMzIpyg6KyYTq6/rSNRH76dytwb9D5f9vNKkU=";
+   };
+ 
+   itch-setup = fetchzip {
+     url = "https://broth.itch.ovh/itch-setup/linux-amd64/1.26.0/itch-setup.zip";
+     stripRoot = false;
+-    sha256 = "sha256-5MP6X33Jfu97o5R1n6Og64Bv4ZMxVM0A8lXeQug+bNA=";
++    hash = "sha256-5MP6X33Jfu97o5R1n6Og64Bv4ZMxVM0A8lXeQug+bNA=";
+   };
+ 
+   icons = let sparseCheckout = "/release/images/itch-icons"; in
+     fetchFromGitHub {
+         owner = "itchio";
+-        repo = pname;
++        repo = "itch";
+         rev = "v${version}-canary";
+-        sha256 = "sha256-veZiKs9qHge+gCEpJ119bAT56ssXJAH3HBcYkEHqBFg=";
++        hash = "sha256-0AMyDZ5oI7/pSvudoEqXnMZJtpcKVlUSR6YVm+s4xv0=";
+         sparseCheckout = [ sparseCheckout ];
+       } + sparseCheckout;
+ 
+@@ -39,11 +39,11 @@ stdenvNoCC.mkDerivation rec {
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = pname;
++      name = "itch";
+       exec = "itch %U";
+-      tryExec = pname;
+-      icon = pname;
+-      desktopName = pname;
++      tryExec = "itch";
++      icon = "itch";
++      desktopName = "itch";
+       mimeTypes = [ "x-scheme-handler/itchio" "x-scheme-handler/itch" ];
+       comment = "Install and play itch.io games easily";
+       categories = [ "Game" ];
+@@ -58,8 +58,8 @@ stdenvNoCC.mkDerivation rec {
+     substituteInPlace ./resources/app/package.json \
+       --replace "kitch" "itch"
+ 
+-    mkdir -p $out/bin $out/share/${pname}/resources/app
+-    cp -r resources/app "$out/share/${pname}/resources/"
++    mkdir -p $out/bin $out/share/itch/resources/app
++    cp -r resources/app "$out/share/itch/resources/"
+ 
+     install -Dm644 LICENSE -t "$out/share/licenses/$pkgname/"
+     install -Dm644 LICENSES.chromium.html -t "$out/share/licenses/$pkgname/"
+@@ -76,9 +76,9 @@ stdenvNoCC.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${steam-run}/bin/steam-run $out/bin/${pname} \
++    makeWrapper ${steam-run}/bin/steam-run $out/bin/itch \
+       --add-flags ${electron}/bin/electron \
+-      --add-flags $out/share/${pname}/resources/app \
++      --add-flags $out/share/itch/resources/app \
+       --set BROTH_USE_LOCAL butler,itch-setup \
+       --prefix PATH : ${butler}/bin/:${itch-setup}
+   '';
+@@ -90,5 +90,6 @@ stdenvNoCC.mkDerivation rec {
+     platforms = platforms.linux;
+     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+     maintainers = with maintainers; [ pasqui23 ];
++    mainProgram = "itch";
+   };
+ }

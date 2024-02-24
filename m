@@ -1,27 +1,27 @@
-From: "RudiOnTheAir" <RudiOnTheAir@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stereotool: init at 10.21
-Date: Sat, 24 Feb 2024 14:01:43 +0000
-Message-ID: <288992.rc1501538142@nixpkgs.nixlore.dev>
-In-Reply-To: <288992.rc1501344709@nixpkgs.nixlore.dev>
-References: <288992@nixpkgs.nixlore.dev> <288992.rc1501344709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
+Date: Sat, 24 Feb 2024 15:18:46 +0000
+Message-ID: <288841.rc1501583076@nixpkgs.nixlore.dev>
+In-Reply-To: <288841.rc1501437135@nixpkgs.nixlore.dev>
+References: <288841@nixpkgs.nixlore.dev> <288841.rc1501437135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288992#discussion_r1501538142
-X-GitHub-Login: RudiOnTheAir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#discussion_r1501583076
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-> @@ -0,0 +1,170 @@
+> diff --git a/pkgs/build-support/dlang/builddubpackage/default.nix b/pkgs/build-support/dlang/builddubpackage/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +    wrapProgram $out/bin/stereo_tool_gui_jack --prefix PATH : ${lib.makeBinPath [ libsForQt5.kdialog ]}
-> +    install -Dm755 cmd $out/bin/stereo_tool_cmd
-> +    mkdir -p $out/share/icons/hicolor/48x48/apps
-> +    cp stereo-tool-icon.png $out/share/icons/hicolor/48x48/apps/stereo-tool-icon.png
-> +    runHook postInstall
-> +  '';
+> +    compiler
+> +    removeReferencesTo
+> +  ];
 > +
-> +  meta = with lib; {
+> +  postUnpack = ''
+> +    # the dependencies need to be placed into a deterministic location, because
+> +    # the source file paths are included in the final binaries
+> +    export DUB_DEPS="$NIX_BUILD_TOP/.dub-deps"
 
-OK, later. Now I had to make my Radioshow ready for transmission an 1800 today. Running Rivendell and stereotool... Rivendell. The next big thing on nix?...:o)
+Can it be set to something other than `/build`? (without changing the drv hash)

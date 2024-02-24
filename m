@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Revert "disable documentation on risc-v"
-Date: Sat, 24 Feb 2024 15:36:39 +0000
-Message-ID: <289967.merged.1708788999@nixpkgs.nixlore.dev>
-In-Reply-To: <289967@nixpkgs.nixlore.dev>
-References: <289967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improve mingw support sdl2
+Date: Sat, 24 Feb 2024 19:04:04 +0000
+Message-ID: <289993.c1962558726@nixpkgs.nixlore.dev>
+In-Reply-To: <289993@nixpkgs.nixlore.dev>
+References: <289993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289967
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289993#issuecomment-1962558726
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 047d6e0a2f795cbf4157bd9b6f1cfedfeccbfe76.
+Is there a dependee PR that makes the commit message part `ffmpeg will fail to compile without this change` actually true? (Because `nix-build -A pkgsCross.mingw32.ffmpeg` throws eval errors before and after this PR.)

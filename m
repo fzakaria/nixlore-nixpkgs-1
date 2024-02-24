@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intune-portal: 1.2312.35-jammy -> 1.2401.21-jammy
-Date: Sat, 24 Feb 2024 08:20:10 +0000
-Message-ID: <287545.c1962295875@nixpkgs.nixlore.dev>
-In-Reply-To: <287545@nixpkgs.nixlore.dev>
-References: <287545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
+Date: Sat, 24 Feb 2024 14:10:16 +0000
+Message-ID: <287497.r1899504952@nixpkgs.nixlore.dev>
+In-Reply-To: <287497@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287545#issuecomment-1962295875
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#pullrequestreview-1899504952
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah the bot is waiting for ofborg to finish and will then merge if the checks did not fail
+Approved.
+
+Result of `nixpkgs-review pr 287497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- one-click-backup
+
+---
+
+GUI lauches, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

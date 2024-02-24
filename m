@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: pass proxy variables to podman API
-Date: Sat, 24 Feb 2024 17:49:31 +0000
-Message-ID: <290449.c1962435992@nixpkgs.nixlore.dev>
-In-Reply-To: <290449@nixpkgs.nixlore.dev>
-References: <290449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.6.2 -> 6.6.3
+Date: Sat, 24 Feb 2024 20:43:54 +0000
+Message-ID: <290493.c1962727124@nixpkgs.nixlore.dev>
+In-Reply-To: <290493@nixpkgs.nixlore.dev>
+References: <290493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290449#issuecomment-1962435992
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290493#issuecomment-1962727124
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Unsure why test-bookmarks-corner-case.t fails on aarch64-linux.
+Might be a flaky one; let's try again.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1472
+@ofborg build mercurial.passthru.tests

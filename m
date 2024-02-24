@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] geogebra: linked icon to archive.org
-Date: Sat, 24 Feb 2024 14:47:09 +0000
-Message-ID: <291156.merged.1708786029@nixpkgs.nixlore.dev>
-In-Reply-To: <291156@nixpkgs.nixlore.dev>
-References: <291156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_6.kvdo: 8.2.1.6 -> 8.2.3.3
+Date: Sat, 24 Feb 2024 14:49:24 +0000
+Message-ID: <291068.c1962392667@nixpkgs.nixlore.dev>
+In-Reply-To: <291068@nixpkgs.nixlore.dev>
+References: <291068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291156
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291068#issuecomment-1962392667
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5628fa91fc61d78c55ac63a674509124ee881147.
+duplicate of https://github.com/NixOS/nixpkgs/pull/291070 + needs a vdo update

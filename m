@@ -1,90 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.pytest-services: add patch to relace distutils
-Date: Sat, 24 Feb 2024 15:26:06 +0000
-Message-ID: <291170.patch.e16e8bbfe940@nixpkgs.nixlore.dev>
-In-Reply-To: <291170@nixpkgs.nixlore.dev>
-References: <291170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.orbax-checkpoint: init at 0.5.3
+Date: Sat, 24 Feb 2024 15:27:12 +0000
+Message-ID: <291171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291170/commits/e16e8bbfe9403d6ddbe210023b1fc253341bae33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291171
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cherrypy/default.nix        | 18 ++++--------------
- .../python-modules/pytest-services/default.nix | 10 ++++++++++
- 2 files changed, 14 insertions(+), 14 deletions(-)
+Orbax provides common utility libraries for JAX users
 
-diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-index c34195f6c685..903be65bf068 100644
---- a/pkgs/development/python-modules/cherrypy/default.nix
-+++ b/pkgs/development/python-modules/cherrypy/default.nix
-@@ -18,7 +18,6 @@
- , pythonOlder
- , requests-toolbelt
- , routes
--, setuptools
- , setuptools-scm
- , simplejson
- , zc-lockfile
-@@ -58,7 +57,6 @@ buildPythonPackage rec {
-   '';
- 
-   nativeBuildInputs = [
--    setuptools
-     setuptools-scm
-   ];
- 
-@@ -129,18 +127,10 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
--    json = [
--      simplejson
--    ];
--    memcached_session = [
--      python-memcached
--    ];
--    routes_dispatcher = [
--      routes
--    ];
--    ssl = [
--      pyopenssl
--    ];
-+    json = [ simplejson ];
-+    memcached_session = [ python-memcached ];
-+    routes_dispatcher = [ routes ];
-+    ssl = [ pyopenssl ];
-     # not packaged yet
-     xcgi = [ /* flup */ ];
-   };
-diff --git a/pkgs/development/python-modules/pytest-services/default.nix b/pkgs/development/python-modules/pytest-services/default.nix
-index 10913f94924c..0b6a8f8f87b5 100644
---- a/pkgs/development/python-modules/pytest-services/default.nix
-+++ b/pkgs/development/python-modules/pytest-services/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , psutil
- , pylibmc
- , pytest
-@@ -28,6 +29,15 @@ buildPythonPackage rec {
-     hash = "sha256-E/VcKcAb1ekypm5jP4lsSz1LYJTcTSed6i5OY5ihP30=";
-   };
- 
-+  patches = [
-+    # Replace distutils.spawn.find_executable with shutil.which, https://github.com/pytest-dev/pytest-services/pull/46
-+    (fetchpatch {
-+      name = "replace-distutils.patch";
-+      url = "https://github.com/pytest-dev/pytest-services/commit/e0e2a85434a2dcbcc0584299c5b2b751efe0b6db.patch";
-+      hash = "sha256-hvr7EedfjfonHDn6v2slwUBqz1xQoF7Ez/kqAhZRXEc=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     setuptools-scm
-     toml
+https://github.com/google/orbax/tree/main/checkpoint
+
+## Description of changes
+Will be needed to fix `flax`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291171
+base-commit: e89afe05e0371018e7832da87f728a4e6543c5b5

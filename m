@@ -1,17 +1,33 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages: add dschrempf as maintainer
-Date: Sat, 24 Feb 2024 13:34:24 +0000
-Message-ID: <289568.c1962365483@nixpkgs.nixlore.dev>
-In-Reply-To: <289568@nixpkgs.nixlore.dev>
-References: <289568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.mediathekview: init at 1.0.9
+Date: Sat, 24 Feb 2024 13:42:49 +0000
+Message-ID: <289562.rc1501470741@nixpkgs.nixlore.dev>
+In-Reply-To: <289562.patch.2e13364360a9@nixpkgs.nixlore.dev>
+References: <289562@nixpkgs.nixlore.dev> <289562.patch.2e13364360a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289568#issuecomment-1962365483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289562#discussion_r1501470741
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-did you check the bots logs on why it didn't update this package? you should do that if you haven't
+> diff --git a/pkgs/applications/video/kodi/addons/mediathekview/default.nix b/pkgs/applications/video/kodi/addons/mediathekview/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    hash = "sha256-XYyocXFTiYO7Ar0TtxjpCAy2Ywtnwb8BTxdKxwDWm4Y=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    myconnpy
+> +  ];
+> +
+> +  passthru.updateScript = addonUpdateScript {
 
-and thanks for offering to join the team! we could use more interested people! purely out of curiosity: do you have any specific plans, or just want to help out when you can?
+this slipped by me... your other PR reminded me this isn't necessary
+
+see https://github.com/NixOS/nixpkgs/pull/291065 as an example - `fetchFromGitHub` is enough to make the bot update the package
+
+if you don't mind can you please remove this whenever you get a chance - it serves no purpose and can lead people down the wrong path
+
+thank you and sorry for missing! 🙇‍♂️

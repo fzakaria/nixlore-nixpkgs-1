@@ -1,15 +1,27 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "jerrita" <jerrita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ollama: 0.1.24 -> 0.1.26
-Date: Sat, 24 Feb 2024 02:05:11 +0000
-Message-ID: <290363.c1962215010@nixpkgs.nixlore.dev>
-In-Reply-To: <290363@nixpkgs.nixlore.dev>
-References: <290363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.r8168: 8.048.03 -> 8.052.01
+Date: Sat, 24 Feb 2024 02:05:12 +0000
+Message-ID: <290379.rc1501318288@nixpkgs.nixlore.dev>
+In-Reply-To: <290379.rc1497941702@nixpkgs.nixlore.dev>
+References: <290379@nixpkgs.nixlore.dev> <290379.rc1497941702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290363#issuecomment-1962215010
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290379#discussion_r1501318288
+X-GitHub-Login: jerrita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ollama [0.1.26](https://github.com/ollama/ollama/releases/tag/v0.1.26) also supports gemma. It appears that [0.1.27](https://github.com/ollama/ollama/releases/tag/v0.1.27) integrates a [new version of llama.cpp](https://github.com/ggerganov/llama.cpp/releases/tag/b2248) that improves performance with gemma.
+> diff --git a/pkgs/os-specific/linux/r8168/default.nix b/pkgs/os-specific/linux/r8168/default.nix
+> @@ -6,18 +6,16 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
+> [...]
+> -  version = "8.048.03";
+> +  version = "8.052.01";
+>  
+>    # This is a mirror. The original website[1] doesn't allow non-interactive
+>    # downloads, instead emailing you a download link.
+>    # [1] https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
+> -  # I've verified manually (`diff -r`) that the source code for version 8.046.00
+> -  # is the same as the one available on the realtek website.
+
+Verified, no diff.

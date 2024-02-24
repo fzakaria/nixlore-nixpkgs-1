@@ -1,27 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
-Date: Sat, 24 Feb 2024 12:17:59 +0000
-Message-ID: <288841.rc1501437135@nixpkgs.nixlore.dev>
-In-Reply-To: <288841@nixpkgs.nixlore.dev>
-References: <288841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainbowcrack: init at 1.8
+Date: Sat, 24 Feb 2024 13:07:45 +0000
+Message-ID: <288895.r1899433581@nixpkgs.nixlore.dev>
+In-Reply-To: <288895@nixpkgs.nixlore.dev>
+References: <288895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#discussion_r1501437135
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288895#pullrequestreview-1899433581
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dlang/builddubpackage/default.nix b/pkgs/build-support/dlang/builddubpackage/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    compiler
-> +    removeReferencesTo
-> +  ];
-> +
-> +  postUnpack = ''
-> +    # the dependencies need to be placed into a deterministic location, because
-> +    # the source file paths are included in the final binaries
-> +    export DUB_DEPS="$NIX_BUILD_TOP/.dub-deps"
+Approved.
 
-I don't think NIX_BUILD_TOP is deterministic. Doing it this way is still better than nothing though.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

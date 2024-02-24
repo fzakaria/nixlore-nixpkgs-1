@@ -1,50 +1,94 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.pycardano: relax bound on typeguard
-Date: Sat, 24 Feb 2024 22:05:21 +0000
-Message-ID: <291245.patch.9f359348e15f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.uplc: init at 0.6.9
+Date: Sat, 24 Feb 2024 22:05:22 +0000
+Message-ID: <291245.patch.b7f2456a072c@nixpkgs.nixlore.dev>
 In-Reply-To: <291245@nixpkgs.nixlore.dev>
 References: <291245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/9f359348e15f0b59e44f5b52cde03b83550b6c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/b7f2456a072cb77c1b7158f7bf853210949dd32b
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycardano/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/uplc/default.nix           | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uplc/default.nix
 
-diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
-index 118e4ed66b5e..75bef6723d5d 100644
---- a/pkgs/development/python-modules/pycardano/default.nix
-+++ b/pkgs/development/python-modules/pycardano/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
+new file mode 100644
+index 000000000000..a3aa8d10e7ad
+--- /dev/null
++++ b/pkgs/development/python-modules/uplc/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
 +, pythonRelaxDepsHook
- # Python deps
- , blockfrost-python
- , cachetools
-@@ -41,6 +42,10 @@ in buildPythonPackage rec {
-     hash = "sha256-LP/W8IC2del476fGFq10VMWwMrbAoCCcZOngA8unBM0=";
-   };
- 
++# Python deps
++, frozenlist2
++, python-secp256k1-cardano
++, setuptools
++, poetry-core
++, frozendict
++, cbor2
++, rply
++, pycardano
++}:
++
++buildPythonPackage rec {
++  pname = "uplc";
++  version = "0.6.9";
++
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "OpShin";
++    repo = "uplc";
++    rev = version;
++    hash = "sha256-djJMNXijMVzMVzw8NZSe3YFRGyAPqdvr0P374Za5XkU=";
++  };
++
 +  nativeBuildInputs = [
 +    pythonRelaxDepsHook
 +  ];
 +
-   propagatedBuildInputs = [
-     blockfrost-python
-     cachetools
-@@ -58,6 +63,8 @@ in buildPythonPackage rec {
-     websocket-client
-   ];
- 
-+  pythonRelaxDeps = [ "typeguard" ];
++  propagatedBuildInputs = [
++    setuptools
++    poetry-core
++    frozendict
++    cbor2
++    frozenlist2
++    rply
++    pycardano
++    python-secp256k1-cardano
++  ];
 +
-   pythonImportsCheck = [ "pycardano" ];
++  pythonRelaxDeps = [ "pycardano" "rply" ];
++
++  pythonImportsCheck = [ "uplc" ];
++
++  meta = with lib; {
++    description = "Python implementation of untyped plutus language core";
++    homepage = "https://opshin.dev";
++    license = licenses.mit;
++    maintainers = with maintainers; [ t4ccer ];
++    mainProgram = "opshin";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e41e4f4cff56..3669754fcbf9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15958,6 +15958,8 @@ self: super: with self; {
  
-   meta = with lib; {
+   update-dotdee = callPackage ../development/python-modules/update-dotdee { };
+ 
++  uplc = callPackage ../development/python-modules/uplc { };
++
+   upnpy = callPackage ../development/python-modules/upnpy { };
+ 
+   uproot = callPackage ../development/python-modules/uproot { };

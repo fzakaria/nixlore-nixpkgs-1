@@ -1,47 +1,193 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpt4all: rename `gpt4all-chat` in `gpt4all`
-Date: Sat, 24 Feb 2024 12:39:47 +0000
-Message-ID: <291132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpt4all: rename `gpt4all-chat` in `gpt4all`
+Date: Sat, 24 Feb 2024 12:39:48 +0000
+Message-ID: <291132.patch.3cdf5be0dcdc@nixpkgs.nixlore.dev>
+In-Reply-To: <291132@nixpkgs.nixlore.dev>
+References: <291132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291132/commits/3cdf5be0dcdc7c829de77c6e7dd519e3d72f591f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gp/gpt4all-chat/package.nix | 72 -----------------------
+ pkgs/by-name/gp/gpt4all/package.nix      | 73 ++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix               |  3 +
+ 3 files changed, 76 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/by-name/gp/gpt4all-chat/package.nix
+ create mode 100644 pkgs/by-name/gp/gpt4all/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291132
-base-commit: f9477e3a752d1b4b129b3adcb4fc2fa430627c11
+diff --git a/pkgs/by-name/gp/gpt4all-chat/package.nix b/pkgs/by-name/gp/gpt4all-chat/package.nix
+deleted file mode 100644
+index 8337ad938391..000000000000
+--- a/pkgs/by-name/gp/gpt4all-chat/package.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, qt6
+-, fmt
+-, shaderc
+-, vulkan-headers
+-, wayland
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gpt4all-chat";
+-  version = "2.7.1";
+-
+-  src = fetchFromGitHub {
+-    fetchSubmodules = true;
+-    hash = "sha256-PXOnhSU8YaV0fcLAptSVjsUP2Za23GFUxyOkL0T6z0o=";
+-    owner = "nomic-ai";
+-    repo = "gpt4all";
+-    rev = "v${finalAttrs.version}";
+-  };
+-
+-  sourceRoot = "${finalAttrs.src.name}/gpt4all-chat";
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'set(CMAKE_INSTALL_PREFIX ''${CMAKE_BINARY_DIR}/install)' ""
+-  '';
+-
+-  nativeBuildInputs = [
+-    cmake
+-    qt6.wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    fmt
+-    qt6.qtwayland
+-    qt6.qtquicktimeline
+-    qt6.qtsvg
+-    qt6.qthttpserver
+-    qt6.qtwebengine
+-    qt6.qt5compat
+-    shaderc
+-    vulkan-headers
+-    wayland
+-  ];
+-
+-  cmakeFlags = [
+-    "-DKOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER=OFF"
+-    "-DKOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK=ON"
+-    "-DKOMPUTE_OPT_USE_BUILT_IN_FMT=OFF"
+-  ];
+-
+-  postInstall = ''
+-    rm -rf $out/include
+-    rm -rf $out/lib/*.a
+-    mv $out/bin/chat $out/bin/${finalAttrs.meta.mainProgram}
+-    install -m 444 -D $src/gpt4all-chat/flatpak-manifest/io.gpt4all.gpt4all.desktop $out/share/applications/io.gpt4all.gpt4all.desktop
+-    install -m 444 -D $src/gpt4all-chat/icons/logo.svg $out/share/icons/hicolor/scalable/apps/io.gpt4all.gpt4all.svg
+-    substituteInPlace $out/share/applications/io.gpt4all.gpt4all.desktop \
+-      --replace 'Exec=chat' 'Exec=${finalAttrs.meta.mainProgram}'
+-  '';
+-
+-  meta = {
+-    description = "A free-to-use, locally running, privacy-aware chatbot. No GPU or internet required";
+-    homepage = "https://github.com/nomic-ai/gpt4all-chat";
+-    license = lib.licenses.mit;
+-    mainProgram = "gpt4all-chat";
+-    maintainers = with lib.maintainers; [ drupol polygon ];
+-  };
+-})
+diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+new file mode 100644
+index 000000000000..e6119fc9212e
+--- /dev/null
++++ b/pkgs/by-name/gp/gpt4all/package.nix
+@@ -0,0 +1,73 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, qt6
++, fmt
++, shaderc
++, vulkan-headers
++, wayland
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gpt4all";
++  version = "2.7.1";
++
++  src = fetchFromGitHub {
++    fetchSubmodules = true;
++    hash = "sha256-PXOnhSU8YaV0fcLAptSVjsUP2Za23GFUxyOkL0T6z0o=";
++    owner = "nomic-ai";
++    repo = "gpt4all";
++    rev = "v${finalAttrs.version}";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/gpt4all-chat";
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(CMAKE_INSTALL_PREFIX ''${CMAKE_BINARY_DIR}/install)' ""
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    fmt
++    qt6.qtwayland
++    qt6.qtquicktimeline
++    qt6.qtsvg
++    qt6.qthttpserver
++    qt6.qtwebengine
++    qt6.qt5compat
++    shaderc
++    vulkan-headers
++    wayland
++  ];
++
++  cmakeFlags = [
++    "-DKOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER=OFF"
++    "-DKOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK=ON"
++    "-DKOMPUTE_OPT_USE_BUILT_IN_FMT=OFF"
++  ];
++
++  postInstall = ''
++    rm -rf $out/include
++    rm -rf $out/lib/*.a
++    mv $out/bin/chat $out/bin/${finalAttrs.meta.mainProgram}
++    install -m 444 -D $src/gpt4all-chat/flatpak-manifest/io.gpt4all.gpt4all.desktop $out/share/applications/io.gpt4all.gpt4all.desktop
++    install -m 444 -D $src/gpt4all-chat/icons/logo.svg $out/share/icons/hicolor/scalable/apps/io.gpt4all.gpt4all.svg
++    substituteInPlace $out/share/applications/io.gpt4all.gpt4all.desktop \
++      --replace 'Exec=chat' 'Exec=${finalAttrs.meta.mainProgram}'
++  '';
++
++  meta = {
++    changelog = "https://github.com/nomic-ai/gpt4all/releases/tag/v${finalAttrs.version}";
++    description = "A free-to-use, locally running, privacy-aware chatbot. No GPU or internet required";
++    homepage = "https://github.com/nomic-ai/gpt4all";
++    license = lib.licenses.mit;
++    mainProgram = "gpt4all";
++    maintainers = with lib.maintainers; [ drupol polygon ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5d0ef64bf9a6..6398109f67de 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -411,6 +411,9 @@ mapAliases ({
+   govendor = throw "'govendor' has been removed as it is no longer maintained upstream, please use Go modules instead"; # Added 2023-12-26
+   gometer = throw "gometer has been removed from nixpkgs because goLance stopped offering Linux support"; # Added 2023-02-10
+   gprbuild-boot = gnatPackages.gprbuild-boot; # Added 2024-02-25;
++
++  gpt4all-chat = throw "gpt4all-chat has been renamed to gpt4all"; # Added 2024-02-27
++
+   graalvm11-ce = throw "graalvm11-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm17-ce = throw "graalvm17-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm19-ce = throw "graalvm19-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26

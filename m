@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.14.11 -> 0.14.12
-Date: Sat, 24 Feb 2024 02:35:07 +0000
-Message-ID: <290985.merged.1708742107@nixpkgs.nixlore.dev>
-In-Reply-To: <290985@nixpkgs.nixlore.dev>
-References: <290985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] samdump2: init at 3.0.0
+Date: Sat, 24 Feb 2024 02:36:05 +0000
+Message-ID: <291042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290985
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291042
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53f519cddb0f1a4e78e4450933d1989103dc95ed.
+Bot-based backport to `release-23.11`, triggered by a label in #290251.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291042
+base-commit: b3a11caa7eb976a944678681aac7f43a36af3c56

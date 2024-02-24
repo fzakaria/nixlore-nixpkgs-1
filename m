@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] gitea: apply XSS fixes from 1.21.6
-Date: Sat, 24 Feb 2024 13:42:17 +0000
-Message-ID: <291005.c1962367149@nixpkgs.nixlore.dev>
-In-Reply-To: <291005@nixpkgs.nixlore.dev>
-References: <291005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWowPackages.minimal: fix build (missing `--without-x`)
+Date: Sat, 24 Feb 2024 13:55:06 +0000
+Message-ID: <291011.c1962370132@nixpkgs.nixlore.dev>
+In-Reply-To: <291011@nixpkgs.nixlore.dev>
+References: <291011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291005#issuecomment-1962367149
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291011#issuecomment-1962370132
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot! I planned to do it on my own last night, but apparently you were faster :sweat_smile: 
-Maybe @techknowlogick wants to take a look as well?
+Result of `nixpkgs-review pr 291011` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)

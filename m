@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nioxs/systemd-repart: fix tests
-Date: Sat, 24 Feb 2024 21:31:14 +0000
-Message-ID: <291226.c1962735970@nixpkgs.nixlore.dev>
-In-Reply-To: <291226@nixpkgs.nixlore.dev>
-References: <291226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itch: 26.1.2 -> 26.1.3
+Date: Sat, 24 Feb 2024 21:31:30 +0000
+Message-ID: <291193.r1899570222@nixpkgs.nixlore.dev>
+In-Reply-To: <291193@nixpkgs.nixlore.dev>
+References: <291193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291226#issuecomment-1962735970
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291193#pullrequestreview-1899570222
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mhmm this didn't seem to reproducibly fix this.
+Changes requested.
+
+Could you please add `meta.mainProgram` ?

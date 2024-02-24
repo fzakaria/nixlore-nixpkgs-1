@@ -1,27 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: disable automatic updates
-Date: Fri, 23 Feb 2024 22:40:17 +0000
-Message-ID: <289214.rc1501242022@nixpkgs.nixlore.dev>
-In-Reply-To: <289214.rc1501225752@nixpkgs.nixlore.dev>
-References: <289214@nixpkgs.nixlore.dev> <289214.rc1501225752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ollama: 0.1.17 -> 0.1.24
+Date: Sat, 24 Feb 2024 01:33:33 +0000
+Message-ID: <289108.c1962203954@nixpkgs.nixlore.dev>
+In-Reply-To: <289108@nixpkgs.nixlore.dev>
+References: <289108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289214#discussion_r1501242022
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1962203954
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-> @@ -87,8 +87,11 @@ let
-> [...]
->  
-> -    # The feature disable is needed for VAAPI to work correctly: https://github.com/brave/brave-browser/issues/20935
-> -  disableFeatures = optional enableVideoAcceleration "UseChromeOSDirectVideoDecoder";
-> +  disableFeatures = [
-> +    "OutdatedBuildDetector" # disable automatic updates
-> +  ]
-> +  # The feature disable is needed for VAAPI to work correctly: https://github.com/brave/brave-browser/issues/20935
-> +  ++ optional enableVideoAcceleration "UseChromeOSDirectVideoDecoder";
-
-I just left it the way it was before but I'm happy to change it if you insist.
+My [pull request](https://github.com/NixOS/nixpkgs/pull/290363) updating ollama to 0.1.26 is ready for review, as far as I can tell.
+It still needs to be tested for correct functionality on darwin and with cuda enabled, so anyone who can do that, please do.

@@ -1,52 +1,55 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "illode" <illode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage has excessive dependency rebuilds in `checkPhase` for unclear reasons
-Date: Sat, 24 Feb 2024 19:44:53 +0000
-Message-ID: <291222@nixpkgs.nixlore.dev>
+Subject: ZFS SSH decryption with boot.zfs.extraPools is worse with systemd initrd than with scripted intird
+Date: Sat, 24 Feb 2024 19:45:19 +0000
+Message-ID: <291223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291222
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291223
+X-GitHub-Login: illode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem description
+### Describe the bug
+Using the scripted initrd, one can run `zpool import -a; zfs load-key -a && killall zfs` over SSH to decrypt _all_ pools (not just root) and make the boot process to continue ([wiki](https://nixos.wiki/wiki/ZFS#Remote_unlock)).
 
-[Jujutsu](https://github.com/martinvonz/jj) is a Rust project that has a Nix flake in its repository. The flake is meant to provide a convenient `nix profile install` path, and is built using [this Nix expression](https://github.com/martinvonz/jj/blob/a67aa089959068db22aa6dea46864e5bd662e62b/flake.nix#L65-L110) at its core. This is not a complicated expression; it runs both `cargo build` and `cargo test`, as `buildRustPackage` is meant to do.
+When using the systemd initrd, this doesn't work, and there is no clean replacement that I could find / think of. Non-root pools have to be decrypted using `zfs-load key`, then `systemd-tty-ask-passsword-agent` needs to be run for the root pools.
 
-At the moment, our CI system just runs `nix build .` on every commit, because the build naturally runs the tests, too, which is ideal. However, at the moment, it effectively rebuilds the whole project *twice*, once for test, and once for the release binaries, even with the same profile. The build log is included below. The manual reference says:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add additional pools to `boot.zfs.extraPools`
+2. Use the systemd initrd
+3. Attempt to decrypt over SSH
 
-> When using `buildRustPackage`, the `checkPhase` is enabled by default and runs `cargo test` on the package to build. To make sure that we don't compile the sources twice and to actually test the artifacts that will be used at runtime, the tests will be ran in the release mode by default.
-> &mdash; https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#running-package-tests-running-package-tests
+### Expected behavior
+All available pools can be painlessly imported & decrypted at boot time over SSH.
 
-This seems like a strange regression or edge case, of some kind. Or maybe I just don't understand how `buildRustPackage` works; that's also quite possible.
+### Additional context
+Running `systemd-tty-ask-password-agent` will allow the boot to continue, but the SSH server shuts down before the prompt for the remaining pools appears, so the boot process gets stuck waiting for decryption credentials for the `extraPools`.
 
-In short, this pretty much bloats our `nix build` time by 2x more than necessary. You can see in the full build log that the `cargo build --release` phase took 2m51s, the `cargo test` build took `3m7s` (because it compiled everything again + a little extra for the tests), and the test suite itself took only a minute or so.
+Using the old command will:
+1. Complain that the `killall`  command can't be found. Easy fix, but adding it still doesn't fix anything.
+2. Leave the `systemd-tty-ask-passsword-agent` prompt waiting, so`systemd-tty-ask-password-agent` has to be run after unlocking everything anyways.
+3. Cause the boot to fail. Since everything was already decrypted, `zfs load-key` will complain `Key load error: Key already loaded for <poolname>`, which makes `systemd-tty-ask-password-agent` error, which makes the decryption systemd unit fail, which stops the boot process.
 
-This is a pretty severe impediment to our CI times and it makes Nix our slowest CI build by far. To stem the immediate bleeding, I [created a PR](https://github.com/martinvonz/jj/pull/3118) that will:
+Running `zpool import -a && zfs load-key -L prompt <extrapool1> <extrapool2>` then `systemd-tty-ask-password-agent` works, but is really clunky + makes it so the command varies per machine.
 
-- Separate out a new Flake check, used by CI, which is
-- An `.override` of the main expression, setting build `buildPhase = "true";` and also,
-- Setting the build profile to `test` to cut down on build times, on top of all that.
+My (hopefully) temporary workaround is this cumbersome script which loads the keys for all encryption roots _except_ the one `systemd-ask-password` is trying to decrypt. It also only works if there's a single root pool, and needs grep.
+```bash
+set -eu
+zpool import -a || true
+PRIMARY_POOL="$(systemd-tty-ask-password-agent --list | cut -f 4 -d " " | cut -f 1 -d ':')"
+ENCROOT_LIST="$(zfs list -H -t filesystem -o encroot | grep -v "$PRIMARY_POOL" | sort | uniq)"
+[[ -n $ENCROOT_LIST ]] && zfs load-key -L prompt $(echo "$ENCROOT_LIST" | tr "\n" " ")
+systemd-tty-ask-password-agent --query
+```
+### Notify maintainers
+@ElvishJerricco
 
-These changes halve the amount of time our _Continuous Integration_ takes, bringing it very close to normal Linux builds. Honestly, just setting the `test` profile is valuable enough for our CI times that keeping a `nix flake check` separate from the build is probably worth it.
+Add a :+1: [reaction] to [issues you find important].
 
-However, while this patches up the CI build, which now uses `flake check`, the ordinary `nix build` still suffers from this flaw in our setup, so users who `nix profile install` (like me!) will still need to wait an extra 3+ minutes to upgrade their build.
-
-## Leading theory
-
-When I was debugging this for 5 minutes this week, I think a part of the problem is that, for some reason, the `cargo build` step has several environment variable set like `HOST_CC` and `HOST_CXX` when the command is run, while these aren't applied to the `cargo test` command. When I looked at the debugging output, it seemed like Cargo is probably rebuilding stuff for reasons like that, because it has an impact on any foreign libraries with `build.rs` scripts that might need to interrogate the host compiler (and we have several crates that use C libraries and compile them on the fly, it's super common obviously.)
-
-I haven't investigated this any further, but this is basically my leading theory, right now.
-
-## Ideal behavior
-
-I would like our normal `jujutsu` expression to not rebuild everything twice when `nix build` is run.
-
-## Notes
-
-- Full build log: https://gist.github.com/thoughtpolice/f7d2e2280af294b0909b1969246f85a9
-- GHA build (will be GC'd at some point): https://github.com/martinvonz/jj/actions/runs/8028926504/job/21934651219
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/291222
+GitHub: https://github.com/NixOS/nixpkgs/issues/291223

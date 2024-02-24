@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.osc-sdk-python: init at 0.27.0
-Date: Fri, 23 Feb 2024 23:54:17 +0000
-Message-ID: <290714.merged.1708732457@nixpkgs.nixlore.dev>
-In-Reply-To: <290714@nixpkgs.nixlore.dev>
-References: <290714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.12.37 -> 2.12.38
+Date: Sat, 24 Feb 2024 00:12:31 +0000
+Message-ID: <291009.merged.1708733551@nixpkgs.nixlore.dev>
+In-Reply-To: <291009@nixpkgs.nixlore.dev>
+References: <291009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291009
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb09dc98ae3ac83e243ff8c2c8db82aefa7431d8.
+Merged into master as 30e5d9474f2b77eea3aa34b9539097ba56455faa.

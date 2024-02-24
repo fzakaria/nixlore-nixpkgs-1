@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: unstable-2024-01-29 -> 0.20.1-unstable-2024-02-18, cleanup
-Date: Sat, 24 Feb 2024 04:52:07 +0000
-Message-ID: <289943.c1962253564@nixpkgs.nixlore.dev>
-In-Reply-To: <289943@nixpkgs.nixlore.dev>
-References: <289943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
+Date: Sat, 24 Feb 2024 06:32:24 +0000
+Message-ID: <289999.r1899227422@nixpkgs.nixlore.dev>
+In-Reply-To: <289999@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289943#issuecomment-1962253564
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#pullrequestreview-1899227422
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@999eagle thank you !
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>

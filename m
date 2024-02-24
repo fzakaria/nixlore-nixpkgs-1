@@ -1,15 +1,16 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.0 -> 2.2.1
-Date: Sat, 24 Feb 2024 12:53:26 +0000
-Message-ID: <290815.merged.1708779206@nixpkgs.nixlore.dev>
-In-Reply-To: <290815@nixpkgs.nixlore.dev>
-References: <290815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 7.0.10 -> 7.0.11
+Date: Sat, 24 Feb 2024 12:57:00 +0000
+Message-ID: <290596.c1962357586@nixpkgs.nixlore.dev>
+In-Reply-To: <290596@nixpkgs.nixlore.dev>
+References: <290596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290815
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290596#issuecomment-1962357586
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d51b0b289f7dddfa5bf24ec10e970060249f6e0.
+#291134 opened, includes this PR's changes
+will backport this change to 23.11 manually later on

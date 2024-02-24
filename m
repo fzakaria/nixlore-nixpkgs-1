@@ -1,24 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] add withMailUtils option for Emacs
-Date: Sat, 24 Feb 2024 10:38:14 +0000
-Message-ID: <291017.rc1501395629@nixpkgs.nixlore.dev>
-In-Reply-To: <291017@nixpkgs.nixlore.dev>
-References: <291017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
+Date: Sat, 24 Feb 2024 10:40:03 +0000
+Message-ID: <290979.c1962324364@nixpkgs.nixlore.dev>
+In-Reply-To: <290979@nixpkgs.nixlore.dev>
+References: <290979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291017#discussion_r1501395629
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#issuecomment-1962324364
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -74,6 +75,7 @@
->  , withGlibNetworking ? withPgtk || withGTK3 || (withX && withXwidgets)
->  , withGpm ? stdenv.isLinux
->  , withImageMagick ? lib.versionOlder version "27" && (withX || withNS)
-> +, withMailUtils ? false
+> For the context of this PR, it doesn't matter whether it's LD_LIBRARY_PATH or ld.so.conf.d. Side note: I think the applications depending on CUDA tend to do a dlopen, that is affected by LD_LIBRARY_PATH. I am not so sure that it should not matter at all, I tend to think otherwise.
 
-```suggestion
-, withMailUtils ? true
-```
+The `dlopen` should work out of the box regardless of `LD_LIBRARY_PATH`, because our CDI hook already takes care of this.
+
+Does your example (ollama) actually fail without these extra mounts?

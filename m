@@ -1,12 +1,12 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] rPackages.igraph: fix build
-Date: Sat, 24 Feb 2024 20:57:21 +0000
-Message-ID: <291230.patch.c06318fb151b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] rPackages.Rsamtools: fix build
+Date: Sat, 24 Feb 2024 20:57:22 +0000
+Message-ID: <291230.patch.6bd9d579ea4e@nixpkgs.nixlore.dev>
 In-Reply-To: <291230@nixpkgs.nixlore.dev>
 References: <291230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291230/commits/c06318fb151b4055d3054316e32a8d227c90cf9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291230/commits/6bd9d579ea4eff7a426adb51e8e22c13b01e75f3
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 80faec70b36b..af4fb622acca 100644
+index af4fb622acca..7bfe4630b1d0 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -359,7 +359,6 @@ let
-     HiCseg = [ pkgs.gsl ];
-     imager = [ pkgs.xorg.libX11.dev ];
-     iBMQ = [ pkgs.gsl ];
--    igraph = with pkgs; [ gmp libxml2.dev ];
-     JavaGD = [ pkgs.jdk ];
-     jpeg = [ pkgs.libjpeg.dev ];
-     jqr = [ pkgs.jq.dev ];
-@@ -565,6 +564,7 @@ let
-     SuperGauss = [ pkgs.pkg-config pkgs.fftw.dev];
-     jqr = [ pkgs.jq.lib ];
-     kza = [ pkgs.pkg-config ];
-+    igraph = with pkgs; [ gmp libxml2.dev glpk ];
-     lwgeom = with pkgs; [ pkg-config proj.dev sqlite.dev ];
-     magick = [ pkgs.pkg-config ];
-     mwaved = [ pkgs.pkg-config ];
+@@ -478,7 +478,7 @@ let
+     gmapR = [ pkgs.zlib.dev ];
+     Rsubread = [ pkgs.zlib.dev ];
+     XVector = [ pkgs.zlib.dev ];
+-    Rsamtools = with pkgs; [ zlib.dev curl.dev ];
++    Rsamtools = with pkgs; [ zlib.dev curl.dev bzip2 xz ];
+     rtracklayer = [ pkgs.zlib.dev ];
+     affyio = [ pkgs.zlib.dev ];
+     VariantAnnotation = with pkgs; [ zlib.dev curl.dev ];

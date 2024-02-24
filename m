@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wagtail-modeladmin: init at 2.0.0
-Date: Mon, 19 Feb 2024 14:09:11 +0000
-Message-ID: <267816.merged.1708351751@nixpkgs.nixlore.dev>
-In-Reply-To: <267816@nixpkgs.nixlore.dev>
-References: <267816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-workstation: 17.0.2 -> 17.5.1
+Date: Sat, 24 Feb 2024 06:58:05 +0000
+Message-ID: <267890.rc1501359612@nixpkgs.nixlore.dev>
+In-Reply-To: <267890.patch.3d1f0b5af0a5@nixpkgs.nixlore.dev>
+References: <267890@nixpkgs.nixlore.dev> <267890.patch.3d1f0b5af0a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267890#discussion_r1501359612
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2864ce964d561d5876e6da0ab10fe891d47ba421.
+> diff --git a/pkgs/applications/virtualization/vmware-workstation/default.nix b/pkgs/applications/virtualization/vmware-workstation/default.nix
+> @@ -256,17 +256,15 @@ stdenv.mkDerivation rec {
+>      cp -r $unpacked/lib $out/lib/vmware/
+>  
+>      ## VMware Tools + Virtual Printer
+
+Just cosmetics, but maybe remove the ` + Virtual Printer` from the comment, since all install code related to printing has been removed?

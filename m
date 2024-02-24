@@ -1,38 +1,56 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ueberzugpp: 2.9.3 -> 2.9.4
-Date: Sat, 24 Feb 2024 22:50:46 +0000
-Message-ID: <291254.patch.026674af7623@nixpkgs.nixlore.dev>
-In-Reply-To: <291254@nixpkgs.nixlore.dev>
-References: <291254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] {chromedriver,chromium}: 122.0.6261.57 -> 122.0.6261.69, ungoogled-chromium: 121.0.6167.184-1 -> 122.0.6261.69-1
+Date: Sat, 24 Feb 2024 22:52:13 +0000
+Message-ID: <291181.r1899577597@nixpkgs.nixlore.dev>
+In-Reply-To: <291181@nixpkgs.nixlore.dev>
+References: <291181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291254/commits/026674af7623435b9a2a6ffee67fe02a3b3f364f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291181#pullrequestreview-1899577597
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ue/ueberzugpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ue/ueberzugpp/package.nix b/pkgs/by-name/ue/ueberzugpp/package.nix
-index af9d00b861c3..a06923904d2f 100644
---- a/pkgs/by-name/ue/ueberzugpp/package.nix
-+++ b/pkgs/by-name/ue/ueberzugpp/package.nix
-@@ -30,13 +30,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ueberzugpp";
--  version = "2.9.3";
-+  version = "2.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "jstkdng";
-     repo = "ueberzugpp";
-     rev = "v${version}";
--    hash = "sha256-jNiDQy9el9fUK03Dt55wPb4LFB1iDiytUxg8zM4Bj6E=";
-+    hash = "sha256-D+7a+3Vxrt+XUq7c2F2eqi8ZGQ2eZd37aTqighWEKPs=";
-   };
- 
-   strictDeps = true;
+Result of `nixpkgs-review pr 291181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- sitespeed-io
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+
+~~~bash
+# git describe --abbrev=40
+23.11-3781-g8ac3c864c3508c5fd8841db1d71addb613d28a39
+# nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/8cfkc06c54zil0mwqs1fhwl31gqjdac7-vm-test-run-chromium-ungoogled
+/nix/store/m5132wzssbqsx07b3xda7iyx4vj9nfba-vm-test-run-chromium-stable
+~~~
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

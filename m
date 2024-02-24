@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_osm2pgsql:_1.10.0_=E2=86=92_1.11.0?=
-Date: Sat, 24 Feb 2024 22:04:08 +0000
-Message-ID: <289548.merged.1708812248@nixpkgs.nixlore.dev>
-In-Reply-To: <289548@nixpkgs.nixlore.dev>
-References: <289548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgui: 1.90.2 -> 1.90.3
+Date: Sat, 24 Feb 2024 23:01:17 +0000
+Message-ID: <289551.merged.1708815677@nixpkgs.nixlore.dev>
+In-Reply-To: <289551@nixpkgs.nixlore.dev>
+References: <289551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289548
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289551
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf9209e72eb7331860c778ff9d82c66cb6d57be8.
+Merged into master as 5177455b53423584bb5793805ecb2fe7bf1e816b.

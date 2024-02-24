@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] add withMailUtils option for Emacs
-Date: Sat, 24 Feb 2024 12:06:52 +0000
-Message-ID: <291017.c1962341292@nixpkgs.nixlore.dev>
-In-Reply-To: <291017@nixpkgs.nixlore.dev>
-References: <291017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-httpx: 0.27.0 -> 0.30.0
+Date: Sat, 24 Feb 2024 12:10:36 +0000
+Message-ID: <290797.c1962344487@nixpkgs.nixlore.dev>
+In-Reply-To: <290797@nixpkgs.nixlore.dev>
+References: <290797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291017#issuecomment-1962341292
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290797#issuecomment-1962344487
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So we may not need the `--with-mailutils` line as that would be the default if `mailutils` is found.
-
-It's better to do this explicitly. It also means the reverse; mailutils is explicitly *disabled* when this is turned off, even if it's found.
+`sunpy` is marked as broken and `odoo`depends on `qtwebkit`which is marked as insecure.

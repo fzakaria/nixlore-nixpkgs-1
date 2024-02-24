@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: documentation: fix outdated reference to /etc/nix.conf
-Date: Sat, 24 Feb 2024 10:29:39 +0000
-Message-ID: <289899.merged.1708770579@nixpkgs.nixlore.dev>
-In-Reply-To: <289899@nixpkgs.nixlore.dev>
-References: <289899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo,rustc: 1.75.0 -> 1.76.0
+Date: Sat, 24 Feb 2024 11:27:33 +0000
+Message-ID: <289940.c1962333420@nixpkgs.nixlore.dev>
+In-Reply-To: <289940@nixpkgs.nixlore.dev>
+References: <289940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289899
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289940#issuecomment-1962333420
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a65967a12c9e09d23ff50b25785f861ee6af0539.
+Build fd on x86_64-darwin.

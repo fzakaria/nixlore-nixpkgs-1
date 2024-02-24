@@ -1,19 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
-Date: Sat, 24 Feb 2024 19:48:26 +0000
-Message-ID: <291208.c1962648937@nixpkgs.nixlore.dev>
-In-Reply-To: <291208@nixpkgs.nixlore.dev>
-References: <291208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osc-diagram: init at unstable-2023-08-07
+Date: Sat, 24 Feb 2024 19:50:55 +0000
+Message-ID: <291089.rc1501688873@nixpkgs.nixlore.dev>
+In-Reply-To: <291089.rc1501590155@nixpkgs.nixlore.dev>
+References: <291089@nixpkgs.nixlore.dev> <291089.rc1501590155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#issuecomment-1962648937
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291089#discussion_r1501688873
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/osc-diagram/default.nix b/pkgs/development/python-modules/osc-diagram/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "osc_diagram" ];
+> +
+> +  meta = with lib; {
+> +    description = "Build Outscale cloud diagrams";
+> +    homepage = "https://github.com/outscale-mgo/osc-diagram";
+> +    maintainers = with maintainers; [ nicolas-goudry ];
 
-  1 package built:
-
-- homepage-dashboard
+Ok I went with the `licenses.free`. Let me know if this is wrong.

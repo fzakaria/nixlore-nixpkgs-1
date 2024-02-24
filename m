@@ -1,17 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cockpit-machines
-Date: Sat, 24 Feb 2024 11:40:42 +0000
-Message-ID: <287644.c1962336071@nixpkgs.nixlore.dev>
-In-Reply-To: <287644@nixpkgs.nixlore.dev>
-References: <287644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 5.0-20347 -> 5.0-21088
+Date: Sat, 24 Feb 2024 12:06:20 +0000
+Message-ID: <287848.c1962341144@nixpkgs.nixlore.dev>
+In-Reply-To: <287848@nixpkgs.nixlore.dev>
+References: <287848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287644#issuecomment-1962336071
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287848#issuecomment-1962341144
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lucasew did you try get this working when you worked on cockpit?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I didn't try to package any plugins, but I had to use a trick for cockpit to recognize the core plugin. Plugins should work out of the box but the problem is that these plugins have paths hardcoded so they require patching or upstream collaboration.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1470

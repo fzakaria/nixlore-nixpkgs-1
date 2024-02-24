@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
-Date: Sat, 24 Feb 2024 09:42:17 +0000
-Message-ID: <290979.rc1501379779@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 09:42:26 +0000
+Message-ID: <290979.rc1501379824@nixpkgs.nixlore.dev>
 In-Reply-To: <290979.rc1501377020@nixpkgs.nixlore.dev>
 References: <290979@nixpkgs.nixlore.dev> <290979.rc1501377020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#discussion_r1501379779
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#discussion_r1501379824
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    { hostPath = "${config.hardware.nvidia.package}/lib";
 > +      containerPath = "/usr/local/nvidia/lib64"; }
 
-If upstream produces a broken image, the preference is to contact upstream and unbreak the image. This diff makes me suspect they might be building broken images (unless they do populate the path themselves in that `yum install`). Also it's extremely fishy that _you_ would need that `LD_LIBRARY_PATH` to work because it does not expose absolutely anything that you haven't exposed via `ld.so.cache` already.
+> Can we find a reference for the runtime wrapper actually populating these paths? Are we sure these paths aren't populated by the yum install from their Dockerfile?
 
-TLDR: I'd like to understand what's going on a bit better
+https://github.com/NVIDIA/nvidia-docker/blob/3422bca272d64600ca15874d96e4e511b669c7c4/src/nvidia/volumes.go#L104-L173

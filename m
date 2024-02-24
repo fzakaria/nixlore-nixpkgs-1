@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cavalier: 2023.01.29 -> 2024.1.0, refactor
-Date: Fri, 23 Feb 2024 23:25:32 +0000
-Message-ID: <285967.merged.1708730732@nixpkgs.nixlore.dev>
-In-Reply-To: <285967@nixpkgs.nixlore.dev>
-References: <285967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: add localNetworkGameTransfers.openFirewall option
+Date: Sat, 24 Feb 2024 01:24:40 +0000
+Message-ID: <285627.merged.1708737880@nixpkgs.nixlore.dev>
+In-Reply-To: <285627@nixpkgs.nixlore.dev>
+References: <285627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285967
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285627
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfffadfc63b886cdc0d42cac3a18fa6aa30fa417.
+Merged into master as 84a19992c3dda55ab9491c59db7524a5ea7faca6.

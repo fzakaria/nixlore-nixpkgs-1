@@ -1,39 +1,64 @@
-From: "kilianar" <mail@kilianar.de>
+From: "sceptri" <sceptri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 1.123.2 -> 1.123.3
-Date: Sat, 24 Feb 2024 10:23:15 +0000
-Message-ID: <291102.patch.bf289c837953@nixpkgs.nixlore.dev>
-In-Reply-To: <291102@nixpkgs.nixlore.dev>
-References: <291102@nixpkgs.nixlore.dev>
+Subject: julia.withPackages fails to build with Knockout.jl
+Date: Sat, 24 Feb 2024 10:24:14 +0000
+Message-ID: <291103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291102/commits/bf289c83795349bbe455d76ee3c0a5efa3b5c039
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291103
+X-GitHub-Login: sceptri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gohugoio/hugo/releases/tag/v0.123.3
----
- pkgs/by-name/hu/hugo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When using `julia.withPackages` with package `Knockout.jl` as it tries to download [https://knockoutjs.com/downloads/knockout-3.4.2.js](https://knockoutjs.com/downloads/knockout-3.4.2.js).
 
-diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-index de250582a95b..28646b969027 100644
---- a/pkgs/by-name/hu/hugo/package.nix
-+++ b/pkgs/by-name/hu/hugo/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.123.2";
-+  version = "0.123.3";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = "hugo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/FtRPRVmSRA/QcvQtzFm3PF9vDrt2uJPfAai3Q39/bA=";
-+    hash = "sha256-agFXyxjqtnL2JsOfIhp+o46kzw/F/Ggq1ALPPgZy+Gg=";
-   };
- 
-   vendorHash = "sha256-1cd0w9eIPSlhznOQaIiaPoIBnQ4DycVUbZwLOlJ+t8o=";
+### Steps To Reproduce
+Using the following `shell.nix` it can be reproduced
+```nix
+let
+  pkgs = import <nixpkgs> {};
+  unstablePkgs = import <nixos-unstable> {};
+  lib = import <lib> {};
+  config = import <config> {};
+in
+  pkgs.mkShell {
+    buildInputs = with pkgs;
+      [(unstablePkgs.julia.withPackages
+          [
+            "Knockout"
+          ]
+      )];
+  }
+```
+### Expected behavior
+It creates a working environment with `Knockout.jl` available.
+
+### Additional context
+It also causes problems when building Julia env with `Observables`, `WebIO` or `Interact`
+
+### Notify maintainers
+@thomasjm @NickCao
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[sceptri@workstation:~/Downloads]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.4, NixOS, 23.11 (Tapir), 23.11.4117.6832d0d99649`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291103

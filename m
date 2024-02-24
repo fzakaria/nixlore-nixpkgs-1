@@ -1,49 +1,48 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@polskalemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentoonz: 1.5.0 -> 1.7.1
-Date: Sat, 24 Feb 2024 15:36:14 +0000
-Message-ID: <291177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentoonz: 1.5.0 -> 1.7.1
+Date: Sat, 24 Feb 2024 15:36:15 +0000
+Message-ID: <291177.patch.f96aa0d22f12@nixpkgs.nixlore.dev>
+In-Reply-To: <291177@nixpkgs.nixlore.dev>
+References: <291177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291177/commits/f96aa0d22f1259dd82afe94ede5ed7fa370c8fa7
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update opentoonz to 1.7.1. Also move libtiff and opencv modifications into the `default.nix` as opposed to `all-packages.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/opentoonz/default.nix | 1 +
+ pkgs/applications/graphics/opentoonz/source.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291177
-base-commit: 455e307452c730809aa8bcd145480f24d18cea11
+diff --git a/pkgs/applications/graphics/opentoonz/default.nix b/pkgs/applications/graphics/opentoonz/default.nix
+index 1214d868d5c8..fd1366811d57 100644
+--- a/pkgs/applications/graphics/opentoonz/default.nix
++++ b/pkgs/applications/graphics/opentoonz/default.nix
+@@ -39,6 +39,7 @@ in stdenv.mkDerivation rec {
+     "-DCMAKE_SKIP_BUILD_RPATH=ON"
+     "-DTIFF_INCLUDE_DIR=${libtiff.dev}/include"
+     "-DTIFF_LIBRARY=${libtiff.out}/lib/libtiff.so"
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+   ];
+ 
+   postInstall = ''
+diff --git a/pkgs/applications/graphics/opentoonz/source.nix b/pkgs/applications/graphics/opentoonz/source.nix
+index 2864dcf36088..9225412821b1 100644
+--- a/pkgs/applications/graphics/opentoonz/source.nix
++++ b/pkgs/applications/graphics/opentoonz/source.nix
+@@ -1,10 +1,10 @@
+ # opentoonz's source archive contains both opentoonz's source and a modified
+ # version of libtiff that opentoonz requires.
+ 
+-{ fetchFromGitHub, }: rec {
++{ fetchFromGitHub }: rec {
+   versions = {
+     opentoonz = "1.7.1";
+-    libtiff = "4.0.3";  # The version in thirdparty/tiff-*
++    libtiff = "4.0.3"; # The version in thirdparty/tiff-*
+   };
+ 
+   src = fetchFromGitHub {

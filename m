@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AsPulse" <AsPulse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.autobahn: fix tests
-Date: Sat, 24 Feb 2024 00:52:37 +0000
-Message-ID: <290981.merged.1708735957@nixpkgs.nixlore.dev>
-In-Reply-To: <290981@nixpkgs.nixlore.dev>
-References: <290981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-poi: init at 0.9.8
+Date: Sat, 24 Feb 2024 01:01:42 +0000
+Message-ID: <290766.rc1501300206@nixpkgs.nixlore.dev>
+In-Reply-To: <290766.rc1501195640@nixpkgs.nixlore.dev>
+References: <290766@nixpkgs.nixlore.dev> <290766.rc1501195640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290981
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290766#discussion_r1501300206
+X-GitHub-Login: AsPulse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 5faa932cc9c346d42c14c7fb9e08db2108409c5e.
+> diff --git a/pkgs/by-name/gh/gh-poi/package.nix b/pkgs/by-name/gh/gh-poi/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    changelog = "https://github.com/seachicken/gh-poi/releases/tag/${src.rev}";
+> +    description = "GitHub CLI extension to safely clean up your local branches";
+> +    homepage = "https://github.com/seachicken/gh-poi";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.aspulse ];
+
+Thanks, I fixed it!

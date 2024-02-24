@@ -1,64 +1,65 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "rina" <k@rina.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] patch2pr: init at 0.22.0
-Date: Sat, 24 Feb 2024 10:25:59 +0000
-Message-ID: <291104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patch2pr: init at 0.21.0
+Date: Sat, 24 Feb 2024 10:26:00 +0000
+Message-ID: <291104.patch.7897fc4abbf1@nixpkgs.nixlore.dev>
+In-Reply-To: <291104@nixpkgs.nixlore.dev>
+References: <291104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291104/commits/7897fc4abbf1084012709537ed31a1ec84d88557
 X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/bluekeyes/patch2pr
-
-_patch2pr_ creates pull requests from patch files. it uses the Github API to create PRs without needing a repo checkout.
-
-the package is a fairly simple go package.
-
-testing functionality will need a GITHUB_TOKEN. assuming you have a nixpkgs fork and a token with write permissions on this fork, you can test this with:
-```
-wget -O test.patch https://github.com/NixOS/nixpkgs/pull/291104.patch
-GITHUB_TOKEN=github_pat_...   patch2pr -repository NixOS/nixpkgs -fork -patch-base 2ea79083c54ea7a665562c1c41b0e18d9a9ff72e -json -no-pull-request ./test.patch
-```
-this should make a branch called "patch2pr" in your fork with this pull request applied. with more permissions, you can test without -no-pull-request.
-
-there is also a simple testVersion:
-```
-nix build .#patch2pr.tests.patch2pr-version
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/patch2pr/package.nix | 40 ++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/pa/patch2pr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291104
-base-commit: c8208f98aba6824fadcac393245eebb77dcfd7a0
+diff --git a/pkgs/by-name/pa/patch2pr/package.nix b/pkgs/by-name/pa/patch2pr/package.nix
+new file mode 100644
+index 000000000000..2bc4b0b5a933
+--- /dev/null
++++ b/pkgs/by-name/pa/patch2pr/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, patch2pr
++}:
++
++buildGoModule rec {
++  pname = "patch2pr";
++  version = "0.21.0";
++
++  src = fetchFromGitHub {
++    owner = "bluekeyes";
++    repo = "patch2pr";
++    rev = "v${version}";
++    hash = "sha256-NG6I7tsgmKV5dzBX/f/FxSpfi1pZ5EWMmkIW2l3u6Is=";
++  };
++
++  vendorHash = "sha256-mJ6Gprsh74wCzkqp2zy6F60i7rQusZK8FXLP6Z9XA3Q=";
++
++  ldflags = [
++    "-X main.version=${version}"
++    "-X main.commit=${src.rev}"
++  ];
++
++  passthru.tests.patch2pr-version = testers.testVersion {
++    package = patch2pr;
++    command = "${patch2pr.meta.mainProgram} --version";
++    version = version;
++  };
++
++  meta = with lib; {
++    description = "Create pull requests from patches without cloning the repository";
++    homepage = "https://github.com/bluekeyes/patch2pr";
++    changelog = "https://github.com/bluekeyes/patch2pr/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ katrinafyi ];
++    mainProgram = "patch2pr";
++  };
++}

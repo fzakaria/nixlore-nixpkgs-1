@@ -1,15 +1,15 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evolution: on Sway, adding a mail account fails with a strange error
-Date: Sat, 24 Feb 2024 21:32:12 +0000
-Message-ID: <290600.c1962736153@nixpkgs.nixlore.dev>
-In-Reply-To: <290600@nixpkgs.nixlore.dev>
-References: <290600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: 1.13.1 -> 1.14.4
+Date: Sat, 24 Feb 2024 21:32:14 +0000
+Message-ID: <290742.merged.1708810334@nixpkgs.nixlore.dev>
+In-Reply-To: <290742@nixpkgs.nixlore.dev>
+References: <290742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290600#issuecomment-1962736153
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290742
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, that solves this particular issue. I haven't found any docs about it though :/
+Merged into master as 628f05da04fc19ff1986a6bcbdbc1ffc38c751ed.

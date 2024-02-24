@@ -1,47 +1,53 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "AsPulse" <AsPulse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-absorb: 0.6.11 -> 0.6.12
-Date: Sat, 24 Feb 2024 01:45:06 +0000
-Message-ID: <291032.patch.67c17a70367a@nixpkgs.nixlore.dev>
-In-Reply-To: <291032@nixpkgs.nixlore.dev>
-References: <291032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: support gtk4
+Date: Sat, 24 Feb 2024 01:47:27 +0000
+Message-ID: <291033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291032/commits/67c17a70367a0c5fcb9fa907a0604a76e841b376
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291033
+X-GitHub-Login: AsPulse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tummychow/git-absorb/compare/refs/tags/0.6.11...0.6.12
----
- pkgs/applications/version-management/git-absorb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+Vivaldi cannot works on gtk4 even if give it to `--gtk-version=4` because it cannot find `gtk4`.
+Since some input method such as `fcitx5` require `text-input-v3`, we need to run browsers on gtk4.
 
-diff --git a/pkgs/applications/version-management/git-absorb/default.nix b/pkgs/applications/version-management/git-absorb/default.nix
-index b45df5d9a0f6..13dcac9fde6d 100644
---- a/pkgs/applications/version-management/git-absorb/default.nix
-+++ b/pkgs/applications/version-management/git-absorb/default.nix
-@@ -2,20 +2,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-absorb";
--  version = "0.6.11";
-+  version = "0.6.12";
- 
-   src = fetchFromGitHub {
-     owner = "tummychow";
-     repo = "git-absorb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-SYBJKnzv2oktWubgm/j6wEeoLSBjGqQVXQf9LOaq+NU=";
-+    hash = "sha256-yHCO1v1d0MUakae16fFVvtKG3rVxU/Cii/G6IKzyebA=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoHash = "sha256-i2ntM7NTi+hiB7DxEEV+3SXV8sVVWcNanif/wUZ9XvI=";
-+  cargoHash = "sha256-Bx7gH7jSLizG95JyBtziPBby9mF1Nj3CQexIg6gaiM0=";
- 
-   postInstall = ''
-     installManPage Documentation/git-absorb.1
+comparable:
+- #217144
+- #277391
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291033
+base-commit: a438c431ba249e81f2bdb3dedd6b79492d2b7238

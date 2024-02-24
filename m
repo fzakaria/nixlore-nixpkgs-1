@@ -1,33 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Sat, 24 Feb 2024 21:37:27 +0000
-Message-ID: <289593.rc1501701403@nixpkgs.nixlore.dev>
-In-Reply-To: <289593.rc1500189510@nixpkgs.nixlore.dev>
-References: <289593@nixpkgs.nixlore.dev> <289593.rc1500189510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfdump: 1.7.3 -> 1.7.4
+Date: Sat, 24 Feb 2024 21:40:53 +0000
+Message-ID: <289599.merged.1708810853@nixpkgs.nixlore.dev>
+In-Reply-To: <289599@nixpkgs.nixlore.dev>
+References: <289599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1501701403
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289599
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
-> @@ -80,6 +86,77 @@ import ./make-test-python.nix {
-> [...]
-> +          /run
-> +          /run/systemd
-> +          /run/systemd/incoming
-> +          /sys
-> +          /tmp
-> +          /usr
-> +          /var
-> +          /var/tmp
-
-Okay, thought (and rubberduckied) about this some more:
-
-Maybe we should keep the assertion about `DynamicUser`, but instead of directing people to create a dedicated user account, we instead point towards a new `confinement.dynamicUser` option, which should be used.
-
-The assertion as well as the option should then explicitly state that whenever one is using `confinement.dynamicUser`, the behaviour is different from what is documented by systemd in that `PrivateTmp` defaults to `false` (internally via the `InaccessiblePaths` workaround mentioned earlier) and needs to be explicitly set to `true`.
-
-What do you think?
+Merged into master as f53e2f09073b500247e66cdf09fcefa0c79181e3.

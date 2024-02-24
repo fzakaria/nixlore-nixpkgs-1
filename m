@@ -1,15 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intune-portal: 1.2312.35-jammy -> 1.2401.21-jammy
-Date: Sat, 24 Feb 2024 07:47:40 +0000
-Message-ID: <287545.c1962289370@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 07:47:48 +0000
+Message-ID: <287545.c1962289391@nixpkgs.nixlore.dev>
 In-Reply-To: <287545@nixpkgs.nixlore.dev>
 References: <287545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287545#issuecomment-1962289370
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287545#issuecomment-1962289391
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@rhysmdnz merge not permitted:

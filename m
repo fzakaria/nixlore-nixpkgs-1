@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ton: 2023.10 -> 2024.01
-Date: Sat, 24 Feb 2024 21:58:38 +0000
-Message-ID: <291241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ton: 2023.10 -> 2024.01
+Date: Sat, 24 Feb 2024 21:58:39 +0000
+Message-ID: <291241.patch.8f4e78e85df4@nixpkgs.nixlore.dev>
+In-Reply-To: <291241@nixpkgs.nixlore.dev>
+References: <291241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291241/commits/8f4e78e85df4d6520edbae8edcf7fd876be10a63
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,39 +19,57 @@ https://hydra.nixos.org/build/249007752:
     /build/source/third-party/rocksdb/table/block_based/data_block_hash_index.h:65:7: error: 'uint8_t' does not name a type
        65 | const uint8_t kNoEntry = 255;
           |       ^~~~~~~
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/blockchains/ton/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291241
-base-commit: 2c7457481f105b8c28fcd1f962db9a874b289cca
+diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
+index a65a1428df0e..0d4d3826b7e7 100644
+--- a/pkgs/applications/blockchains/ton/default.nix
++++ b/pkgs/applications/blockchains/ton/default.nix
+@@ -6,21 +6,23 @@
+ , pkg-config
+ , gperf
+ , libmicrohttpd
++, libsodium
+ , openssl
+ , readline
++, secp256k1
+ , zlib
+ , nix-update-script
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ton";
+-  version = "2023.10";
++  version = "2024.01";
+ 
+   src = fetchFromGitHub {
+     owner = "ton-blockchain";
+     repo = "ton";
+     rev = "v${version}";
+-    sha256 = "sha256-K1RhhW7EvwYV7/ng3NPjSGdHEQvJZ7K97YXd7s5wghc=";
++    hash = "sha256-nZ7yel+lTNO5zFzN711tLwAvqpf5qaYOxERwApnMVOs=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -35,14 +37,19 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gperf
+     libmicrohttpd
++    libsodium
+     openssl
+     readline
++    secp256k1
+     zlib
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
++    # The build fails on darwin as:
++    #   error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
++    broken = stdenv.isDarwin;
+     description = "A fully decentralized layer-1 blockchain designed by Telegram";
+     homepage = "https://ton.org/";
+     changelog = "https://github.com/ton-blockchain/ton/blob/v${version}/Changelog.md";

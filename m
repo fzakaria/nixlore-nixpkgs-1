@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyrainbird: 4.0.1 -> 4.0.2
-Date: Sat, 24 Feb 2024 09:50:07 +0000
-Message-ID: <289704.merged.1708768207@nixpkgs.nixlore.dev>
-In-Reply-To: <289704@nixpkgs.nixlore.dev>
-References: <289704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet-sdk_8: 8.0.101 -> 8.0.201, dotnet-sdk_7: 7.0.405 -> 7.0.406, dotnet-sdk: 6.0.418 -> 6.0.419
+Date: Sat, 24 Feb 2024 10:35:24 +0000
+Message-ID: <289808.c1962323391@nixpkgs.nixlore.dev>
+In-Reply-To: <289808@nixpkgs.nixlore.dev>
+References: <289808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289704
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289808#issuecomment-1962323391
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7b359865febdd421cf3c58a4c486a39abc003ba.
+Can you rebase and resolve the conflicts so we can merge this? Thanks :+1:

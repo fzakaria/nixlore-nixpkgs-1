@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srtp: 2.5.0 -> 2.6.0
-Date: Sat, 24 Feb 2024 14:59:33 +0000
-Message-ID: <291157.patch.101fce31943b@nixpkgs.nixlore.dev>
-In-Reply-To: <291157@nixpkgs.nixlore.dev>
-References: <291157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] postgresql_jdbc: 42.6.0 -> 42.6.1
+Date: Sat, 24 Feb 2024 15:00:35 +0000
+Message-ID: <291158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291157/commits/101fce31943bc1aff4c9fab0a608a1609a881f9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291158
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/srtp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #291012.
 
-diff --git a/pkgs/development/libraries/srtp/default.nix b/pkgs/development/libraries/srtp/default.nix
-index 8bcd854f3681..a124a3d600ca 100644
---- a/pkgs/development/libraries/srtp/default.nix
-+++ b/pkgs/development/libraries/srtp/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsrtp";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "libsrtp";
-     rev = "v${version}";
--    sha256 = "sha256-OvCw7oF1OuamP3qO2BsimeBSHq1rcXFLfK8KnbbgkMU=";
-+    sha256 = "sha256-vWL5bksKT5NUoNkIRiJ2FeGODQthD8SgXjCaA7SeTe4=";
-   };
- 
-   outputs = [ "out" "dev" ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291158
+base-commit: 5628fa91fc61d78c55ac63a674509124ee881147

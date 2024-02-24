@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 5.0-20347 -> 5.0-21088
-Date: Sat, 24 Feb 2024 15:32:07 +0000
-Message-ID: <287848.merged.1708788727@nixpkgs.nixlore.dev>
-In-Reply-To: <287848@nixpkgs.nixlore.dev>
-References: <287848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
+Date: Sat, 24 Feb 2024 18:15:45 +0000
+Message-ID: <287908.c1962453130@nixpkgs.nixlore.dev>
+In-Reply-To: <287908@nixpkgs.nixlore.dev>
+References: <287908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287848
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-1962453130
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 545920b353ac52d43de39229854259a1d4af246d.
+> is this still being worked on?
+> 
+
+Hello, even though I am getting some errors, I made it almost work, I will give the full work soon

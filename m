@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memorymappingHook,memstreamHook: fix for derivations that call gcc/clang as assembler
-Date: Fri, 23 Feb 2024 23:15:29 +0000
-Message-ID: <290527.closed.1708730129@nixpkgs.nixlore.dev>
-In-Reply-To: <290527@nixpkgs.nixlore.dev>
-References: <290527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] byobu: 5.133 -> 6.12
+Date: Sat, 24 Feb 2024 00:01:09 +0000
+Message-ID: <290328.r1899113549@nixpkgs.nixlore.dev>
+In-Reply-To: <290328@nixpkgs.nixlore.dev>
+References: <290328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290527
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290328#pullrequestreview-1899113549
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

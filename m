@@ -1,19 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] byobu: 5.133 -> 6.12
-Date: Sat, 24 Feb 2024 22:31:56 +0000
-Message-ID: <290328.r1899575777@nixpkgs.nixlore.dev>
-In-Reply-To: <290328@nixpkgs.nixlore.dev>
-References: <290328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.konsole: add missing meta.mainProgram
+Date: Sat, 24 Feb 2024 22:53:23 +0000
+Message-ID: <290188.merged.1708815203@nixpkgs.nixlore.dev>
+In-Reply-To: <290188@nixpkgs.nixlore.dev>
+References: <290188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290328#pullrequestreview-1899575777
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290188
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on aarch64-darwin, x86_64-darwin, and x86_64-linux
-
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+Merged into master as c9841a4127e60f976ad11198fcaa77b0dc49b7be.

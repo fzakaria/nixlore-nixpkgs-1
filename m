@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11]: git-absorb 0.6.10 -> 0.6.12
-Date: Sat, 24 Feb 2024 15:23:31 +0000
-Message-ID: <291113.merged.1708788211@nixpkgs.nixlore.dev>
-In-Reply-To: <291113@nixpkgs.nixlore.dev>
-References: <291113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] mastodon: 4.2.7 -> 4.2.8
+Date: Sat, 24 Feb 2024 15:25:08 +0000
+Message-ID: <291169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291113
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291169
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 238e0f15257ecea0733aba93da2620262de9fd7b.
+Bot-based backport to `release-23.11`, triggered by a label in #291003.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291169
+base-commit: 238e0f15257ecea0733aba93da2620262de9fd7b

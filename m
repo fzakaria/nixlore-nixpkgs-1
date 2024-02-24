@@ -1,56 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python311Packages.boto3: 1.33.6 -> 1.34.49
-Date: Sat, 24 Feb 2024 11:05:13 +0000
-Message-ID: <291110.patch.e7dc1e1d91ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] checkov: 3.2.8 -> 3.2.24
+Date: Sat, 24 Feb 2024 11:05:14 +0000
+Message-ID: <291110.patch.f32d37b93852@nixpkgs.nixlore.dev>
 In-Reply-To: <291110@nixpkgs.nixlore.dev>
 References: <291110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/e7dc1e1d91ea5fab5a313e45be8e75b57100b1d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/f32d37b938529ec6eb265640e223d8ad6c57852c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/boto/boto3/blob/1.34.49/CHANGELOG.rst
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.24
 ---
- pkgs/development/python-modules/boto3/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/tools/analysis/checkov/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index e0e17a8f3de0..f1ab0c4f28e3 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -1,20 +1,19 @@
- { lib
- , botocore
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
- , jmespath
- , pytestCheckHook
- , pythonOlder
--, s3transfer
- , pythonRelaxDepsHook
-+, s3transfer
- , setuptools
- }:
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index a60ef454284d..b2c5f8477e81 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -5,14 +5,14 @@
  
- buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.34.21"; # N.B: if you change this, change botocore and awscli to a matching version
--  format = "pyproject";
-+  version = "1.34.49"; # N.B: if you change this, change botocore and awscli to a matching version
-+  pyproject = true;
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.8";
++  version = "3.2.24";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -22,7 +21,7 @@ buildPythonPackage rec {
-     owner = "boto";
-     repo = "boto3";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
      rev = "refs/tags/${version}";
--    hash = "sha256-oOrUVBh1sbaOibU8A+bGZ4z7IEiE4gjHwZ+8889Hv60=";
-+    hash = "sha256-/pgbLSL5RJ5RrKUAfQ1QNJykBdICrpqnuziHOVHt1JI=";
+-    hash = "sha256-Hd1YOzIH6v8N/oP2cJRUv6OkgOv9aSe7nkvzpsCN3rc=";
++    hash = "sha256-1v6Mft+FVEGXNQDiulpOvRy3KAD1JPkstjrURlL5r4o=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   pythonRelaxDeps = [
++    "boto3"
++    "botocore"
+     "bc-detect-secrets"
+     "bc-python-hcl2"
+     "dpath"

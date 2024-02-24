@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-homewizard-energy: 4.3.0 -> 4.3.1
-Date: Sat, 24 Feb 2024 19:14:45 +0000
-Message-ID: <291218.patch.bb5a6755de92@nixpkgs.nixlore.dev>
-In-Reply-To: <291218@nixpkgs.nixlore.dev>
-References: <291218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
+Date: Sat, 24 Feb 2024 19:15:56 +0000
+Message-ID: <291208.rc1501684583@nixpkgs.nixlore.dev>
+In-Reply-To: <291208.patch.309e8bc547ff@nixpkgs.nixlore.dev>
+References: <291208@nixpkgs.nixlore.dev> <291208.patch.309e8bc547ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291218/commits/bb5a6755de92b06495da4e6eb5a4d9760ba5082d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#discussion_r1501684583
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+> @@ -9,8 +9,23 @@
+> [...]
+> +    hash = "sha256-s0Doh4j6CH66fZoQKMt4yc7aLStNFGMVoDp5dvs7+pk=";
+> +  };
+>  
+> +  installLocalIcons = ''
+> +    mkdir -p $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/png/* $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/svg/* $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/LICENSE $out/share/homepage/public/icons/
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 66d97a4b33b9..20bd7409f6cd 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "4.3.0";
-+  version = "4.3.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5e2PzH+kDOopH4LYOq49SlHsfBbZZk60U1BSN8OnrKI=";
-+    hash = "sha256-LpxXTzUb+N15lGno3pAhRSEJCb4NmwBcGQ/PshI9gYA=";
-   };
- 
-   postPatch = ''
+So home-dashboard checks these local paths before generating URLs to the dashboard-icons repo on github (which requires internet access)? No other config needed?

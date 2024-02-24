@@ -1,42 +1,30 @@
 From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Sat, 24 Feb 2024 03:14:47 +0000
-Message-ID: <289593.rc1501328533@nixpkgs.nixlore.dev>
-In-Reply-To: <289593.rc1500189510@nixpkgs.nixlore.dev>
-References: <289593@nixpkgs.nixlore.dev> <289593.rc1500189510@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 03:33:10 +0000
+Message-ID: <289593.rc1501331003@nixpkgs.nixlore.dev>
+In-Reply-To: <289593.rc1494541671@nixpkgs.nixlore.dev>
+References: <289593@nixpkgs.nixlore.dev> <289593.rc1494541671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1501328533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1501331003
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
-> @@ -80,6 +86,77 @@ import ./make-test-python.nix {
-> [...]
-> +          /run
-> +          /run/systemd
-> +          /run/systemd/incoming
-> +          /sys
-> +          /tmp
-> +          /usr
-> +          /var
-> +          /var/tmp
+> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+> @@ -98,8 +98,9 @@ in {
+>          wantsAPIVFS = lib.mkDefault (config.confinement.mode == "full-apivfs");
+>        in lib.mkIf config.confinement.enable {
+>          serviceConfig = {
+> -          RootDirectory = "/var/empty";
+> -          TemporaryFileSystem = "/";
+> +          RuntimeDirectory = [ "confinement/${mkPathSafeName name}" ];
+> +          RootDirectory = lib.mkForce "/run/confinement/${mkPathSafeName name}";
+> +          InaccessiblePaths = [ "-+/run/confinement/${mkPathSafeName name}" ];
 
-Hmm, I'm also of the opinion that chroot-only shouldn't have any writable directory by default.
+Hmm, I had a look at tor and I'm not sure it's going to work so well with confinement anyway? They're adding /etc and /nix/store as BindReadOnlyPaths in their own RootDirectory, so whatever we're binding more precisely won't make the rest of the store go away (didn't try to confine the service but we're not resting existing values as far as I can see)
 
-OTOH, adding tmp paths to InaccessiblePaths without a way to unset it is a bit annoying -- that can be overridden with mkForce on the service's InaccessiblePaths but it's not practical to just remove a single element... Which leaves the hard part of "how".
+(They're also setting PrivateTmp so they have a writable tmp directory in there, I'd be surprised if tor actually needs it.. It used to be conditioned to its controlSocket, but that is created in the run dir so woulld probably work without?)
 
-Thinking out loud:
- - plain new option; I don't really like that as it increases the confinement API which is hard to grasp enough as it is
- - adding new modes e.g. chroot-only/apivfs/tmp; I'm not sure about that either (would it base off apivfs or chroot-only? and it's not really logical)
- - we could look if the user explicitly set ServiceConfig.PrivateTmp and add /tmp+/var/tmp to inaccesiblepaths if and only if PrivateTmp isn't true:
-    - That basically overrides the default that DynamicUser implies PrivateTmp, but the rationale in the man page is that it doesn't want the service to leave files behind, which is still respected
-    - A user that wants either tmp directory can explicitly request privatetmp and eventually mask the other path if they want to
-    - Downside is that it's not as obvious/discoverable as a brand new option
- - Open an issue @ systemd upstream to make PrivateTmp not create the directories if they don't exist
-   - That's probably the cleanest way forward: A user can somehow create the directories if they want them
-   - OTOH I think it'll be a tough sell to systemd devs, and will take time to be available for us.
-
-I'm honestly not sure what's best here... Kludging over ServiceConfig.PrivateTmp is probably a good compromise even if it's a bit ugly?
+So with that in mind I'd say such services are probably a lost battle, but I also agree it doesn't matter if we use our confinement rootdirectory or the one they set, so `mkDefault` sounds good to me.

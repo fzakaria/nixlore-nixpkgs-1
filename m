@@ -1,49 +1,75 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mu: 1.10.8 -> 1.12.0
-Date: Sat, 24 Feb 2024 15:28:37 +0000
-Message-ID: <291173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cld2: init at unstable-2015-08-21
+Date: Sat, 24 Feb 2024 15:28:38 +0000
+Message-ID: <291173.patch.cde7a8acb2ea@nixpkgs.nixlore.dev>
+In-Reply-To: <291173@nixpkgs.nixlore.dev>
+References: <291173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291173/commits/cde7a8acb2ea022912ab1e0bfed931591e1655bc
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/djcb/mu/blob/v1.12.0/NEWS.org
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/cld2/package.nix | 50 ++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/cl/cld2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291173
-base-commit: 82ffe0f160063568e46607ff458f2c60372f6959
+diff --git a/pkgs/by-name/cl/cld2/package.nix b/pkgs/by-name/cl/cld2/package.nix
+new file mode 100644
+index 000000000000..bf28b160f2ba
+--- /dev/null
++++ b/pkgs/by-name/cl/cld2/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, fetchpatch
++}:
++
++stdenv.mkDerivation {
++  pname = "cld2";
++  version = "unstable-2015-08-21";
++
++  src = fetchFromGitHub {
++    owner = "CLD2Owners";
++    repo = "cld2";
++    rev = "b56fa78a2fe44ac2851bae5bf4f4693a0644da7b";
++    hash = "sha256-YhXs45IbriKWKULguZM4DgfV/Fzr73VHxA1pFTXCyv8=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "add-cmakelists.txt";
++      url = "https://github.com/CLD2Owners/cld2/pull/65/commits/9cfac02c2ac7802ab7079560b38a474473c45f51.patch";
++      hash = "sha256-uOjmUk8kMFl+wED44ErXoLRyblhgDwFx9K1Wj65Omh8=";
++    })
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    homepage = "https://github.com/CLD2Owners/cld2";
++    description = "Compact Language Detector 2";
++    longDescription = ''
++      CLD2 probabilistically detects over 80 languages in Unicode UTF-8 text,
++      either plain text or HTML/XML. Legacy encodings must be converted to valid
++      UTF-8 by the caller. For mixed-language input, CLD2 returns the top three
++      languages found and their approximate percentages of the total text bytes
++      (e.g. 80% English and 20% French out of 1000 bytes of text means about 800
++      bytes of English and 200 bytes of French). Optionally, it also returns a
++      vector of text spans with the language of each identified. This may be
++      useful for applying different spelling-correction dictionaries or
++      different machine translation requests to each span. The design target is
++      web pages of at least 200 characters (about two sentences); CLD2 is not
++      designed to do well on very short text, lists of proper names, part
++      numbers, etc.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ chvp ];
++    platforms = platforms.all;
++  };
++}

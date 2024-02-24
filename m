@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove superfluous pname - round I
-Date: Sat, 24 Feb 2024 14:13:15 +0000
-Message-ID: <278611.r1899505305@nixpkgs.nixlore.dev>
-In-Reply-To: <278611@nixpkgs.nixlore.dev>
-References: <278611@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
+Date: Sat, 24 Feb 2024 17:20:45 +0000
+Message-ID: <278925.c1962427703@nixpkgs.nixlore.dev>
+In-Reply-To: <278925@nixpkgs.nixlore.dev>
+References: <278925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278611#pullrequestreview-1899505305
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1962427703
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Thanks for your work on this, y'all! 🙌

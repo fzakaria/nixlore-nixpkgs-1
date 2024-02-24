@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sbd: init at 1.37
-Date: Sat, 24 Feb 2024 02:42:54 +0000
-Message-ID: <290280.rc1501324350@nixpkgs.nixlore.dev>
-In-Reply-To: <290280.patch.8cdaf9cd1492@nixpkgs.nixlore.dev>
-References: <290280@nixpkgs.nixlore.dev> <290280.patch.8cdaf9cd1492@nixpkgs.nixlore.dev>
+Date: Sat, 24 Feb 2024 02:45:36 +0000
+Message-ID: <290280.rc1501324636@nixpkgs.nixlore.dev>
+In-Reply-To: <290280.rc1501324350@nixpkgs.nixlore.dev>
+References: <290280@nixpkgs.nixlore.dev> <290280.rc1501324350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290280#discussion_r1501324350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290280#discussion_r1501324636
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ d3vil0p3r ];
 > +    platforms = platforms.unix;
 
-```suggestion
-    platforms = platforms.unix;
-```
-this needs to get changed or `buildFlags` needs to get changed. have you tried to build for win32?
-I tried to build `pkgsCross.mingwW64.sbd ` and `pkgsCross.mingw32.sbd` and both fail to build.
+the home page should be `https://web.archive.org/web/20220626230420/http://www.tigerteam.se/dl/sbd/`

@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ic4-y" <ic4-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: disable automatic updates
-Date: Sat, 24 Feb 2024 18:26:22 +0000
-Message-ID: <289214.rc1501678206@nixpkgs.nixlore.dev>
-In-Reply-To: <289214.rc1501225752@nixpkgs.nixlore.dev>
-References: <289214@nixpkgs.nixlore.dev> <289214.rc1501225752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.continue.continue: init at 0.8.12
+Date: Sat, 24 Feb 2024 21:18:32 +0000
+Message-ID: <289289.c1962733564@nixpkgs.nixlore.dev>
+In-Reply-To: <289289@nixpkgs.nixlore.dev>
+References: <289289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289214#discussion_r1501678206
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289289#issuecomment-1962733564
+X-GitHub-Login: ic4-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-> @@ -87,8 +87,11 @@ let
-> [...]
->  
-> -    # The feature disable is needed for VAAPI to work correctly: https://github.com/brave/brave-browser/issues/20935
-> -  disableFeatures = optional enableVideoAcceleration "UseChromeOSDirectVideoDecoder";
-> +  disableFeatures = [
-> +    "OutdatedBuildDetector" # disable automatic updates
-> +  ]
-> +  # The feature disable is needed for VAAPI to work correctly: https://github.com/brave/brave-browser/issues/20935
-> +  ++ optional enableVideoAcceleration "UseChromeOSDirectVideoDecoder";
-
-This is the reason why I've just commented here and not set it as required changes.
+I'd say it basically works now as far as I can tell, at least on x86-Linux.

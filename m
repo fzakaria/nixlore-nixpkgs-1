@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] home-assistant: 2024.4.2 -> 2024.4.3
-Date: Sat, 24 Feb 2024 02:49:44 +0000
-Message-ID: <291043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.roombapy: 1.6.10 -> 1.6.13
+Date: Sat, 24 Feb 2024 02:49:45 +0000
+Message-ID: <291043.patch.2dc8bd63e5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <291043@nixpkgs.nixlore.dev>
+References: <291043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291043/commits/2dc8bd63e5b32fa3f404bf6f26015fb4584b70bb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,65 @@ Content-Transfer-Encoding: 8bit
 https://github.com/pschmitt/roombapy/releases/tag/1.6.11
 https://github.com/pschmitt/roombapy/releases/tag/1.6.12
 https://github.com/pschmitt/roombapy/releases/tag/1.6.13
-https://github.com/home-assistant/core/releases/tag/2024.2.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/roombapy/default.nix       | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291043
-base-commit: 2320fa9487251bd0b248c6a27960699b5774b3aa
+diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
+index 02fdef0c54b0..bef8114aa3cf 100644
+--- a/pkgs/development/python-modules/roombapy/default.nix
++++ b/pkgs/development/python-modules/roombapy/default.nix
+@@ -5,41 +5,40 @@
+ , orjson
+ , paho-mqtt
+ , poetry-core
++, pydantic
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "roombapy";
+-  version = "1.6.10";
+-  format = "pyproject";
++  version = "1.6.13";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "pschmitt";
+     repo = "roombapy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-aGNSySSKCx/8GYUdDWMSAhMBex738UACqnqj/Qx1m38=";
++    hash = "sha256-5TFuOk3fj4kg5MyWz7HQ/zWdvceFa3mWnFx+Yuq2III=";
+   };
+ 
+-  postPatch = ''
+-    # hbmqtt was replaced by amqtt
+-    substituteInPlace tests/test_roomba_integration.py \
+-      --replace "from hbmqtt.broker import Broker" "from amqtt.broker import Broker"
+-
+-    substituteInPlace pyproject.toml \
+-      --replace 'orjson = ">=3.8.7"' 'orjson = "*"'
+-  '';
+-
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "orjson"
+   ];
+ 
+   propagatedBuildInputs = [
+     orjson
+     paho-mqtt
++    pydantic
+   ];
+ 
+   nativeCheckInputs = [

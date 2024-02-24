@@ -1,43 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python311Packages.aiobotocore: 2.9.1 -> 2.11.2
-Date: Sat, 24 Feb 2024 11:05:19 +0000
-Message-ID: <291110.patch.b3d33e184fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] python311Packages.aioboto3: 12.1.0 -> 12.3.0
+Date: Sat, 24 Feb 2024 11:05:20 +0000
+Message-ID: <291110.patch.5e7bc34a9bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <291110@nixpkgs.nixlore.dev>
 References: <291110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/b3d33e184fb7849be86abeb2459fdf8a5692ba71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110/commits/5e7bc34a9bbfeebca2a6b5f123f18cb133f02c19
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiobotocore/compare/refs/tags/2.9.1...2.11.2
+Diff: https://github.com/terrycain/aioboto3/compare/refs/tags/v12.1.0...v12.3.0
 
-Changelog: https://github.com/aio-libs/aiobotocore/releases/tag/2.11.2
+Changelog: https://github.com/terrycain/aioboto3/blob/refs/tags/v12.3.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/aiobotocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioboto3/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
-index a4fc2ce3973b..15eeb18989cc 100644
---- a/pkgs/development/python-modules/aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/aiobotocore/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/aioboto3/default.nix b/pkgs/development/python-modules/aioboto3/default.nix
+index 231e4bbbe8b2..6b0f79655717 100644
+--- a/pkgs/development/python-modules/aioboto3/default.nix
++++ b/pkgs/development/python-modules/aioboto3/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "aiobotocore";
--  version = "2.9.1";
-+  version = "2.11.2";
+   pname = "aioboto3";
+-  version = "12.1.0";
++  version = "12.3.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiobotocore";
-     rev = "refs/tags/${version}";
--    hash = "sha256-cODdmP/O24fNIugzl4AYdf3g4Gzwx3JseYKbZKgEPbc=";
-+    hash = "sha256-H9nsLPxjv3H5y6+5piBt6Pb+Wks4vwOitM+WQtyViPs=";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "terrycain";
+     repo = "aioboto3";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-CVRDQhymQRi5dyVBLJYTnF3RI4jPBB966dVMT4lOd8g=";
++    hash = "sha256-GDuxy/V+j0LRJ2lbcRHMEAga+pdCbYIWhEt3ItrHMB4=";
    };
  
-   # Relax version constraints: aiobotocore works with newer botocore versions
+   nativeBuildInputs = [
+@@ -37,8 +37,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     aiobotocore
+-    boto3
+-  ];
++  ] ++ aiobotocore.optional-dependencies.boto3;
+ 
+   passthru.optional-dependencies = {
+     chalice = [

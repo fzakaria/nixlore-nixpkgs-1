@@ -1,140 +1,49 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lastversion, python3Packages.lastversion: init at 3.5.0
-Date: Sat, 24 Feb 2024 15:35:37 +0000
-Message-ID: <291176.patch.a457d05aaa87@nixpkgs.nixlore.dev>
-In-Reply-To: <291176@nixpkgs.nixlore.dev>
-References: <291176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opentoonz: 1.5.0 -> 1.7.1
+Date: Sat, 24 Feb 2024 15:36:14 +0000
+Message-ID: <291177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176/commits/a457d05aaa8785a100a1678716ebf20ff5f0aa5d
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291177
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/la/lastversion/package.nix       |  4 +
- .../python-modules/lastversion/default.nix    | 86 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/la/lastversion/package.nix
- create mode 100644 pkgs/development/python-modules/lastversion/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/la/lastversion/package.nix b/pkgs/by-name/la/lastversion/package.nix
-new file mode 100644
-index 000000000000..a9d3aef43c5d
---- /dev/null
-+++ b/pkgs/by-name/la/lastversion/package.nix
-@@ -0,0 +1,4 @@
-+{ python3Packages }:
-+
-+with python3Packages;
-+toPythonApplication lastversion
-diff --git a/pkgs/development/python-modules/lastversion/default.nix b/pkgs/development/python-modules/lastversion/default.nix
-new file mode 100644
-index 000000000000..8e5e2d28d876
---- /dev/null
-+++ b/pkgs/development/python-modules/lastversion/default.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  # nativeBuildInputs
-+  setuptools,
-+  # nativeCheckInputs
-+  pytestCheckHook,
-+  # install_requires
-+  appdirs,
-+  beautifulsoup4,
-+  cachecontrol,
-+  distro,
-+  feedparser,
-+  packaging,
-+  python-dateutil,
-+  pyyaml,
-+  requests,
-+  tqdm,
-+  urllib3,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "lastversion";
-+  version = "3.5.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "dvershinin";
-+    repo = "lastversion";
-+    rev = "v${version}";
-+    hash = "sha256-SeDLpMP8cF6CC3qJ6V8dLErl6ihpnl4lHeBkp7jtQgI=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    appdirs
-+    beautifulsoup4
-+    cachecontrol
-+    distro
-+    feedparser
-+    packaging
-+    python-dateutil
-+    pyyaml
-+    requests
-+    tqdm
-+    urllib3
-+  ] ++ cachecontrol.optional-dependencies.filecache;
-+
-+  pythonRelaxDeps = [
-+    "cachecontrol" # Use newer cachecontrol that uses filelock instead of lockfile
-+    "urllib3" # The cachecontrol and requests incompatibility issue is closed
-+  ];
-+
-+  pythonRemoveDeps = [
-+    "lockfile" # "cachecontrol" now uses filelock
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pytestFlags = [
-+    "tests/test_cli.py"
-+    "-k"
-+    "test_cli_format"
-+  ];
-+
-+  # CLI tests expect the output bin/ in PATH
-+  preCheck = ''
-+    PATH="$out/bin:$PATH"
-+  '';
-+
-+  pythonImportsCheck = [ "lastversion" ];
-+
-+  meta = {
-+    description = "Find the latest release version of an arbitrary project";
-+    homepage = "https://github.com/dvershinin/lastversion";
-+    changelog = "https://github.com/dvershinin/lastversion/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    mainProgram = "lastversion";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 628f6135a4bd..2ccd4e0c526e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7235,6 +7235,8 @@ self: super: with self; {
- 
-   laspy = callPackage ../development/python-modules/laspy { };
- 
-+  lastversion = callPackage ../development/python-modules/lastversion { };
-+
-   laszip = callPackage ../development/python-modules/laszip {
-     inherit (pkgs) cmake ninja;
-     inherit (pkgs.__splicedPackages) laszip;
+Update opentoonz to 1.7.1. Also move libtiff and opencv modifications into the `default.nix` as opposed to `all-packages.nix`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291177
+base-commit: 455e307452c730809aa8bcd145480f24d18cea11

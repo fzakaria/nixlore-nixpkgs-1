@@ -1,71 +1,79 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages:frozenlist2: init at 1.0.0
-Date: Sat, 24 Feb 2024 22:05:18 +0000
-Message-ID: <291245.patch.3851be87bcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.graphlib-backport: init at 1.1.0
+Date: Sat, 24 Feb 2024 22:05:19 +0000
+Message-ID: <291245.patch.5e1d995fdc13@nixpkgs.nixlore.dev>
 In-Reply-To: <291245@nixpkgs.nixlore.dev>
 References: <291245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/3851be87bcc486af2796ad42dc070eb20cb7cd7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/5e1d995fdc139cbbb5ae59d0f197036d2794fd7a
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/frozenlist2/default.nix    | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/frozenlist2/default.nix
+ .../graphlib-backport/default.nix             | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/graphlib-backport/default.nix
 
-diff --git a/pkgs/development/python-modules/frozenlist2/default.nix b/pkgs/development/python-modules/frozenlist2/default.nix
+diff --git a/pkgs/development/python-modules/graphlib-backport/default.nix b/pkgs/development/python-modules/graphlib-backport/default.nix
 new file mode 100644
-index 000000000000..2cbac731c577
+index 000000000000..54d166a88ba2
 --- /dev/null
-+++ b/pkgs/development/python-modules/frozenlist2/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/graphlib-backport/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
 +, setuptools
++, poetry-core
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "frozenlist2";
-+  version = "1.0.0";
++  pname = "graphlib-backport";
++  version = "1.1.0";
 +
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "rohanpm";
-+    repo = "frozenlist2";
-+    rev = "v${version}";
-+    hash = "sha256-fF0oFZ2q1wRH7IKBlCjm3Za4xtEMSHyEaGL09rHgtTY=";
++    owner = "mariushelf";
++    repo = "graphlib_backport";
++    rev = version;
++    hash = "sha256-ssJLtBQH8sSnccgcAKLKfYpPyw5U0RIm1F66/Er81lo=";
 +  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml        \
++      --replace 'poetry>=1.0' 'poetry-core' \
++      --replace 'poetry.masonry.api' 'poetry.core.masonry.api'
++  '';
 +
 +  propagatedBuildInputs = [
 +    setuptools
++    poetry-core
 +  ];
 +
-+  pythonImportsCheck = [ "frozenlist2" ];
++  pythonImportsCheck = [ "graphlib" ];
 +
 +  meta = with lib; {
-+    description = "An immutable list for Python";
-+    homepage = "https://github.com/rohanpm/frozenlist2";
-+    license = licenses.gpl3Plus;
++    description = "Backport of the Python 3.9 graphlib module for Python 3.6+";
++    homepage = "https://github.com/mariushelf/graphlib_backport";
++    license = licenses.psfl;
 +    maintainers = with maintainers; [ t4ccer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c12bae10319f..fee2e7d83a2f 100644
+index fee2e7d83a2f..6ae9d7667642 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4402,6 +4402,8 @@ self: super: with self; {
+@@ -4949,6 +4949,8 @@ self: super: with self; {
  
-   frozenlist = callPackage ../development/python-modules/frozenlist { };
+   graphene-django = callPackage ../development/python-modules/graphene-django { };
  
-+  frozenlist2 = callPackage ../development/python-modules/frozenlist2 { };
++  graphlib-backport = callPackage ../development/python-modules/graphlib-backport { };
 +
-   fs = callPackage ../development/python-modules/fs { };
+   graphqlclient= callPackage ../development/python-modules/graphqlclient { };
  
-   fs-s3fs = callPackage ../development/python-modules/fs-s3fs { };
+   graphql-core = callPackage ../development/python-modules/graphql-core { };

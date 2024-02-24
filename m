@@ -1,94 +1,78 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.uplc: init at 0.6.9
-Date: Sat, 24 Feb 2024 22:05:22 +0000
-Message-ID: <291245.patch.b7f2456a072c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.pluthon: init at 0.4.6
+Date: Sat, 24 Feb 2024 22:05:23 +0000
+Message-ID: <291245.patch.f6d41f4b2305@nixpkgs.nixlore.dev>
 In-Reply-To: <291245@nixpkgs.nixlore.dev>
 References: <291245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/b7f2456a072cb77c1b7158f7bf853210949dd32b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245/commits/f6d41f4b2305ab0e5d3b48b14147de41ad322e09
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uplc/default.nix           | 55 +++++++++++++++++++
+ .../python-modules/pluthon/default.nix        | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/uplc/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pluthon/default.nix
 
-diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
+diff --git a/pkgs/development/python-modules/pluthon/default.nix b/pkgs/development/python-modules/pluthon/default.nix
 new file mode 100644
-index 000000000000..a3aa8d10e7ad
+index 000000000000..51f73a7381c6
 --- /dev/null
-+++ b/pkgs/development/python-modules/uplc/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/pluthon/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
-+, pythonRelaxDepsHook
-+# Python deps
-+, frozenlist2
-+, python-secp256k1-cardano
 +, setuptools
-+, poetry-core
-+, frozendict
-+, cbor2
-+, rply
-+, pycardano
++, pythonOlder
++# Python deps
++, uplc
++, graphlib-backport
++, ordered-set
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "uplc";
-+  version = "0.6.9";
++  pname = "pluthon";
++  version = "0.4.6";
 +
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "OpShin";
-+    repo = "uplc";
++    repo = "pluthon";
 +    rev = version;
-+    hash = "sha256-djJMNXijMVzMVzw8NZSe3YFRGyAPqdvr0P374Za5XkU=";
++    hash = "sha256-ZmBkbglSbBfVhA4yP0tJdwpJiFpJ7vX0A321ldQF0lA=";
 +  };
-+
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
 +
 +  propagatedBuildInputs = [
 +    setuptools
-+    poetry-core
-+    frozendict
-+    cbor2
-+    frozenlist2
-+    rply
-+    pycardano
-+    python-secp256k1-cardano
-+  ];
++    uplc
++    ordered-set
++  ] ++ lib.optionals (pythonOlder "3.9") graphlib-backport;
 +
-+  pythonRelaxDeps = [ "pycardano" "rply" ];
-+
-+  pythonImportsCheck = [ "uplc" ];
++  pythonImportsCheck = [ "pluthon" ];
 +
 +  meta = with lib; {
-+    description = "Python implementation of untyped plutus language core";
-+    homepage = "https://opshin.dev";
++    description = "Pluto-like programming language for Cardano Smart Contracts in Python";
++    homepage = "https://github.com/OpShin/pluthon";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ t4ccer ];
-+    mainProgram = "opshin";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e41e4f4cff56..3669754fcbf9 100644
+index 3669754fcbf9..90ccfd4deeb5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15958,6 +15958,8 @@ self: super: with self; {
+@@ -9816,6 +9816,8 @@ self: super: with self; {
  
-   update-dotdee = callPackage ../development/python-modules/update-dotdee { };
+   plumbum = callPackage ../development/python-modules/plumbum { };
  
-+  uplc = callPackage ../development/python-modules/uplc { };
++  pluthon = callPackage ../development/python-modules/pluthon { };
 +
-   upnpy = callPackage ../development/python-modules/upnpy { };
+   plux = callPackage ../development/python-modules/plux { };
  
-   uproot = callPackage ../development/python-modules/uproot { };
+   ply = callPackage ../development/python-modules/ply { };

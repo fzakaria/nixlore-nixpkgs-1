@@ -1,18 +1,16 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.6.2 -> 6.6.3
-Date: Sat, 24 Feb 2024 20:43:54 +0000
-Message-ID: <290493.c1962727124@nixpkgs.nixlore.dev>
-In-Reply-To: <290493@nixpkgs.nixlore.dev>
-References: <290493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix empty ppdOptions
+Date: Sat, 24 Feb 2024 20:49:38 +0000
+Message-ID: <290240.c1962728429@nixpkgs.nixlore.dev>
+In-Reply-To: <290240@nixpkgs.nixlore.dev>
+References: <290240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290493#issuecomment-1962727124
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290240#issuecomment-1962728429
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure why test-bookmarks-corner-case.t fails on aarch64-linux.
-Might be a flaky one; let's try again.
-
-@ofborg build mercurial.passthru.tests
+It looks fine but for some reason `nixosTests.printing-service` is failing after your change.
+I compared the previous and current ensure-printers.service file and the only reason I can think of is that the arguments of `lpadmin` are in a different order. This normally shouldn't matter, though.

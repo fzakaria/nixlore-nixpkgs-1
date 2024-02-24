@@ -1,19 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atuin: small fixes
-Date: Sat, 24 Feb 2024 21:52:13 +0000
-Message-ID: <290719.r1899572227@nixpkgs.nixlore.dev>
-In-Reply-To: <290719@nixpkgs.nixlore.dev>
-References: <290719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gitea: apply XSS fixes from 1.21.6
+Date: Sat, 24 Feb 2024 21:53:56 +0000
+Message-ID: <291005.merged.1708811636@nixpkgs.nixlore.dev>
+In-Reply-To: <291005@nixpkgs.nixlore.dev>
+References: <291005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290719#pullrequestreview-1899572227
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291005
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+Merged into release-23.11 as 8791088e7a1949690de3637e2cafc71ee873e661.

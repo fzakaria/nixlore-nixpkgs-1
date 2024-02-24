@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311: 3.11.7 -> 3.11.8; python312: 3.12.1 -> 3.12.2
-Date: Fri, 23 Feb 2024 21:15:41 +0000
-Message-ID: <287090.c1961999050@nixpkgs.nixlore.dev>
-In-Reply-To: <287090@nixpkgs.nixlore.dev>
-References: <287090@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linux-tkg
+Date: Sat, 24 Feb 2024 18:16:54 +0000
+Message-ID: <287189.c1962455725@nixpkgs.nixlore.dev>
+In-Reply-To: <287189@nixpkgs.nixlore.dev>
+References: <287189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287090#issuecomment-1961999050
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189#issuecomment-1962455725
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right: https://github.com/NixOS/nixpkgs/pull/290981
+> I don't know if you can add multiple builds, personally, I would see an eevdf and an eevdf-bore with the default options, plus their Waydroid variants.
+> 
+> It might be a good idea to have kernels compiled in V3 to gain a bit of performance.
+> 
+
+Hello, I never worked with kernels anywhere so I am not sure if I can do that, but if someone wants to do it I will try to help

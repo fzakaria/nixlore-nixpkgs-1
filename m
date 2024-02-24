@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Nullreff" <Nullreff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Fri, 23 Feb 2024 12:29:30 +0000
-Message-ID: <284874.c1961242644@nixpkgs.nixlore.dev>
-In-Reply-To: <284874@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev>
+Subject: Re: Clash between awscli2 and ansible
+Date: Sat, 24 Feb 2024 00:42:36 +0000
+Message-ID: <284753.c1962180768@nixpkgs.nixlore.dev>
+In-Reply-To: <284753@nixpkgs.nixlore.dev>
+References: <284753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1961242644
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284753#issuecomment-1962180768
+X-GitHub-Login: Nullreff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no known issues on my end.
+Also ran into this while trying to install `checkov`

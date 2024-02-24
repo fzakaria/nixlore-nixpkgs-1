@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.macaddr: 5.4.0 -> 5.5.0
-Date: Sat, 24 Feb 2024 13:13:52 +0000
-Message-ID: <291138.patch.efc0a80b20a4@nixpkgs.nixlore.dev>
-In-Reply-To: <291138@nixpkgs.nixlore.dev>
-References: <291138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kicad: 7.0.10 -> 8.0.1
+Date: Sat, 24 Feb 2024 13:18:04 +0000
+Message-ID: <291134.rc1501461385@nixpkgs.nixlore.dev>
+In-Reply-To: <291134.patch.9d285ecd8356@nixpkgs.nixlore.dev>
+References: <291134@nixpkgs.nixlore.dev> <291134.patch.9d285ecd8356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291138/commits/efc0a80b20a495b8f1d2c79bb5802085118b072f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291134#discussion_r1501461385
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/macaddr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -92,11 +96,8 @@ stdenv.mkDerivation rec {
+> [...]
+>      "-DOCC_INCLUDE_DIR=${opencascade-occt}/include/opencascade"
+> -  ]
+> -  ++ optionals (stable) [
+> -    # https://gitlab.com/kicad/code/kicad/-/issues/12491
+> -    # should be resolved in the next major? release
+> -    "-DCMAKE_CTEST_ARGUMENTS='--exclude-regex;qa_eeschema'"
+> +    # 2 failures
+> +    "-DCMAKE_CTEST_ARGUMENTS='--exclude-regex;qa_spice'"
 
-diff --git a/pkgs/development/ocaml-modules/macaddr/default.nix b/pkgs/development/ocaml-modules/macaddr/default.nix
-index aac62b549d8d..28269ab6dfc9 100644
---- a/pkgs/development/ocaml-modules/macaddr/default.nix
-+++ b/pkgs/development/ocaml-modules/macaddr/default.nix
-@@ -4,13 +4,13 @@
- 
- buildDunePackage rec {
-   pname = "macaddr";
--  version = "5.4.0";
-+  version = "5.5.0";
- 
-   minimalOCamlVersion = "4.04";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-ipaddr/releases/download/v${version}/ipaddr-${version}.tbz";
--    hash = "sha256-WmYpG/cQtF9+lVDs1WIievUZ1f7+iZ2hufsdD1HHNeo=";
-+    hash = "sha256-YokLMW4DV5KtKa8a2XFFbRDe/VJbdLU9sbZ/pCN1wXg=";
-   };
- 
-   checkInputs = [ ppx_sexp_conv ounit2 ];
+Should we not preserve the ticket reference or is these distinct failures? Is there an upstream ticket, if so?

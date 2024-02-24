@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: unstable-2024-02-16 -> unstable-2024-02-23
-Date: Sat, 24 Feb 2024 09:56:13 +0000
-Message-ID: <291022.merged.1708768573@nixpkgs.nixlore.dev>
-In-Reply-To: <291022@nixpkgs.nixlore.dev>
-References: <291022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: 0.9.0 -> 0.10.0
+Date: Sat, 24 Feb 2024 10:12:57 +0000
+Message-ID: <290918.c1962318936@nixpkgs.nixlore.dev>
+In-Reply-To: <290918@nixpkgs.nixlore.dev>
+References: <290918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291022
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290918#issuecomment-1962318936
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 126adb68d729005aac8fd5c67ad3bca56aa00c28.
+Result of `nixpkgs-review pr 290918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- satty

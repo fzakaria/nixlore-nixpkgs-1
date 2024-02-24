@@ -1,96 +1,52 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samdump2: init at 3.0.0
-Date: Sat, 24 Feb 2024 02:36:06 +0000
-Message-ID: <291042.patch.61ef74fc0d14@nixpkgs.nixlore.dev>
-In-Reply-To: <291042@nixpkgs.nixlore.dev>
-References: <291042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] home-assistant: 2024.4.2 -> 2024.4.3
+Date: Sat, 24 Feb 2024 02:49:44 +0000
+Message-ID: <291043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291042/commits/61ef74fc0d144d3e9d57738fa519b96f5df6ce68
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291043
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1eb929a3b60c75d01982816c031b45ccf9f46bc)
----
- pkgs/by-name/sa/samdump2/package.nix | 70 ++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/sa/samdump2/package.nix
+https://github.com/pschmitt/roombapy/releases/tag/1.6.11
+https://github.com/pschmitt/roombapy/releases/tag/1.6.12
+https://github.com/pschmitt/roombapy/releases/tag/1.6.13
+https://github.com/home-assistant/core/releases/tag/2024.2.3
 
-diff --git a/pkgs/by-name/sa/samdump2/package.nix b/pkgs/by-name/sa/samdump2/package.nix
-new file mode 100644
-index 000000000000..a1a045af7664
---- /dev/null
-+++ b/pkgs/by-name/sa/samdump2/package.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, openssl
-+, pkg-config
-+, which
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "samdump2";
-+  version = "3.0.0";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/ophcrack/samdump2/${finalAttrs.version}/samdump2-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-YCZZrzDFZXUPoBZQ4KIj0mNVtd+Y8vvDDjpsWT7U5SY=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config which ];
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  patches = [
-+    (fetchpatch {
-+      # fixes a FTBFS linker bug
-+      url = "https://salsa.debian.org/pkg-security-team/samdump2/-/raw/b4c9f14f5a1925106e7c62c9967d430c1104df0c/debian/patches/10_ftbfs_link.patch";
-+      hash = "sha256-TGzxi44dDAispG+rK/kYYMzKjt10p+ZyfVDWKG+Gw/s=";
-+    })
-+    (fetchpatch {
-+      # the makefile overrides flags so you can't set them via d/rules or the environment
-+      url = "https://salsa.debian.org/pkg-security-team/samdump2/-/raw/b4c9f14f5a1925106e7c62c9967d430c1104df0c/debian/patches/20_compiler_flags.patch";
-+      hash = "sha256-VdDiNAQhlauAB4Ws/pvWMJY2rMKr3qhyVGX2GoxaagI=";
-+    })
-+    (fetchpatch {
-+      # the makefile has a infos dep, but no target
-+      url = "https://salsa.debian.org/pkg-security-team/samdump2/-/raw/b4c9f14f5a1925106e7c62c9967d430c1104df0c/debian/patches/30_install_infos.patch";
-+      hash = "sha256-Y7kdU+ywUYFm2VySGFa0QE1OvzoTa0eFSWp0VFmY5iM=";
-+    })
-+    (fetchpatch {
-+      # change the formatting in the manpage to make it more readable
-+      url = "https://salsa.debian.org/pkg-security-team/samdump2/-/raw/b4c9f14f5a1925106e7c62c9967d430c1104df0c/debian/patches/40_manpage_formatting.patch";
-+      hash = "sha256-L4BjtiGk91nTKZdr0SXbaxkD2mzmkU3UJlc4TZfXS4Y=";
-+    })
-+    (fetchpatch {
-+      # fix a FTBFS with OpenSSL 1.1.0. (Closes: #828537)
-+      url = "https://salsa.debian.org/pkg-security-team/samdump2/-/raw/b4c9f14f5a1925106e7c62c9967d430c1104df0c/debian/patches/50_openssl.patch";
-+      hash = "sha256-pdLOSt7kX9uPg4wDVstxh3NC/DboQCP+5/wCjuJmruY=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace " -o root -g root" ""
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "CC=cc"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Dump password hashes from a Windows NT/2k/XP installation";
-+    mainProgram = "samdump2";
-+    homepage = "https://sourceforge.net/projects/ophcrack/files/samdump2";
-+    license =  licenses.gpl2Plus;
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+  };
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291043
+base-commit: 2320fa9487251bd0b248c6a27960699b5774b3aa

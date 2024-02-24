@@ -1,42 +1,29 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: retire myself from maintainers
-Date: Sat, 24 Feb 2024 12:32:48 +0000
-Message-ID: <291130.patch.678380336ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <291130@nixpkgs.nixlore.dev>
-References: <291130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.autoit-ripper: remove stale postPatch section
+Date: Sat, 24 Feb 2024 12:33:28 +0000
+Message-ID: <291125.c1962349021@nixpkgs.nixlore.dev>
+In-Reply-To: <291125@nixpkgs.nixlore.dev>
+References: <291125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291130/commits/678380336ff5b4b8d94dfe6b82429e95e968e497
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291125#issuecomment-1962349021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself because I integrated Macport support but I don't really feel qualified to maintain the rest of emacs.
+Result of `nixpkgs-review pr 291125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The Macport integration has also been working without major issues ever since it was introduced.
+  2 packages failed to build:
 
-I still left bread crumbs in case there's an issue with macport specifically but
-I don't want to be pinged on generic Emacs issues/PRs.
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
 
-(cherry picked from commit 740f6fb7d80e1b10ec930e2e6d88dca4a4689fa1)
----
- pkgs/applications/editors/emacs/sources.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  6 packages built:
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index aa73fa29b0d1..8cd257302cd6 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -53,10 +53,10 @@ let
-       maintainers = with lib.maintainers; [
-         AndersonTorres
-         adisbladis
--        atemu
-         jwiegley
-         lovek323
-         matthewbauer
-+        # atemu for issues relating to Macport
-       ];
-       platforms = {
-         "mainline" = lib.platforms.all;
+- python311Packages.autoit-ripper
+- python311Packages.autoit-ripper.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python312Packages.autoit-ripper
+- python312Packages.autoit-ripper.dist

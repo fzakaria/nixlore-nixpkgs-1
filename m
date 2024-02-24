@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "blinry" <blinry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.motionblinds: 0.6.21 -> 0.6.23
-Date: Sat, 24 Feb 2024 16:15:30 +0000
-Message-ID: <291189.patch.ee280e8b45d4@nixpkgs.nixlore.dev>
-In-Reply-To: <291189@nixpkgs.nixlore.dev>
-References: <291189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tic-80: init at 1.1.2837
+Date: Sat, 24 Feb 2024 16:15:39 +0000
+Message-ID: <291129.rc1501611170@nixpkgs.nixlore.dev>
+In-Reply-To: <291129.rc1501559756@nixpkgs.nixlore.dev>
+References: <291129@nixpkgs.nixlore.dev> <291129.rc1501559756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291189/commits/ee280e8b45d44327070dff4bdb3a10e776c2f1a8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#discussion_r1501611170
+X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/motion-blinds/compare/refs/tags/0.6.21...0.6.23
+> diff --git a/pkgs/by-name/ti/tic-80/package.nix b/pkgs/by-name/ti/tic-80/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +
+> +  # Taken from pkgs/development/compilers/mruby; necessary so it uses `gcc` instead of `ld` for linking.
+> +  # https://github.com/mruby/mruby/blob/e502fd88b988b0a8d9f31b928eb322eae269c45a/tasks/toolchains/gcc.rake#L30
+> +  preBuild = "unset LD";
+> +
+> +  cmakeFlags = [ "-DBUILD_PRO=On" "-DBUILD_SDLGPU=On" ];
+> +  enableParallelBuilding = true;
+> +  dontStrip = true;
 
-Changelog: https://github.com/starkillerOG/motion-blinds/releases/tag/0.6.23
----
- pkgs/development/python-modules/motionblinds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/motionblinds/default.nix b/pkgs/development/python-modules/motionblinds/default.nix
-index f6b2fc5fb241..7d8aa5a78400 100644
---- a/pkgs/development/python-modules/motionblinds/default.nix
-+++ b/pkgs/development/python-modules/motionblinds/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "motionblinds";
--  version = "0.6.21";
-+  version = "0.6.23";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "motion-blinds";
-     rev = "refs/tags/${version}";
--    hash = "sha256-zWEVgBEjxc0mg9KhlU1UvAd7HzQ2Rvsnsa2Q+/KxrHw=";
-+    hash = "sha256-f5R58p6tMVqmXAjybae8qjeNI3vxtGJ7qxZOl9H5iKw=";
-   };
- 
-   nativeBuildInputs = [
+My thought was that it'd be required for the rpath patching. But I tried without it, and it didn't seem to make a difference? So I guess we can remove it until we find it's required.

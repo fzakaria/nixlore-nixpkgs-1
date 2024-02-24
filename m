@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240220 -> 20240221
-Date: Sat, 24 Feb 2024 23:00:40 +0000
-Message-ID: <289689.merged.1708815640@nixpkgs.nixlore.dev>
-In-Reply-To: <289689@nixpkgs.nixlore.dev>
-References: <289689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.278 -> 0.0.282
+Date: Sat, 24 Feb 2024 23:23:31 +0000
+Message-ID: <289646.closed.1708817011@nixpkgs.nixlore.dev>
+In-Reply-To: <289646@nixpkgs.nixlore.dev>
+References: <289646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289689
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289646
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cfa8f33e697947e0fa85c98c43dab189cf9d7da.
+Closed without merging.

@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatd: init at 1.1.0
-Date: Sat, 24 Feb 2024 15:31:31 +0000
-Message-ID: <291039.rc1501589765@nixpkgs.nixlore.dev>
-In-Reply-To: <291039.patch.b0e43542f673@nixpkgs.nixlore.dev>
-References: <291039@nixpkgs.nixlore.dev> <291039.patch.b0e43542f673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openusd: Initial support for x86_64 darwin
+Date: Sat, 24 Feb 2024 15:35:59 +0000
+Message-ID: <290746.merged.1708788959@nixpkgs.nixlore.dev>
+In-Reply-To: <290746@nixpkgs.nixlore.dev>
+References: <290746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291039#discussion_r1501589765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290746
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  dontNpmBuild = true;
-> +
-> +  npmFlags = [ "--ignore-scripts" ];
-> +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    electron
-
-```suggestion
-```
-that is probably just unused in PATH
+Merged into master as a1f6bb2b24f3c84290785237fb674f69fd36b459.

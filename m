@@ -1,27 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furmark: init at 2.3.0.0
-Date: Sat, 24 Feb 2024 21:25:41 +0000
-Message-ID: <290458.rc1501700204@nixpkgs.nixlore.dev>
-In-Reply-To: <290458.rc1498292885@nixpkgs.nixlore.dev>
-References: <290458@nixpkgs.nixlore.dev> <290458.rc1498292885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] functionalplus: 0.2.22 -> 0.2.23
+Date: Sat, 24 Feb 2024 21:34:23 +0000
+Message-ID: <290422.merged.1708810463@nixpkgs.nixlore.dev>
+In-Reply-To: <290422@nixpkgs.nixlore.dev>
+References: <290422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290458#discussion_r1501700204
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290422
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    libGLU
-> +    makeWrapper
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/opt/furmark
-
-will do, thanks!
+Merged into master as 75097b0910004953fc982c393e5c26656b1bfe7b.

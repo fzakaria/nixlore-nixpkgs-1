@@ -1,19 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fm-go: init at 0.16.0
-Date: Sat, 24 Feb 2024 21:29:59 +0000
-Message-ID: <291216.r1899570102@nixpkgs.nixlore.dev>
-In-Reply-To: <291216@nixpkgs.nixlore.dev>
-References: <291216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nioxs/systemd-repart: fix tests
+Date: Sat, 24 Feb 2024 21:31:14 +0000
+Message-ID: <291226.c1962735970@nixpkgs.nixlore.dev>
+In-Reply-To: <291226@nixpkgs.nixlore.dev>
+References: <291226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291216#pullrequestreview-1899570102
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291226#issuecomment-1962735970
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on aarch64-darwin, x86_64-darwin, and x86_64-linux
-
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+Mhmm this didn't seem to reproducibly fix this.

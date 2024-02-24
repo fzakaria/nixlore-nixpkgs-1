@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yajl: unstable-2022-04-20 -> 2.1.0-unstable-2024-02-01
+Subject: Re: [PATCH 0/1] electron_*-bin: fix libGL
 Date: Sat, 24 Feb 2024 17:49:30 +0000
-Message-ID: <285585.c1962435986@nixpkgs.nixlore.dev>
-In-Reply-To: <285585@nixpkgs.nixlore.dev>
-References: <285585@nixpkgs.nixlore.dev>
+Message-ID: <285883.c1962435989@nixpkgs.nixlore.dev>
+In-Reply-To: <285883@nixpkgs.nixlore.dev>
+References: <285883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285585#issuecomment-1962435986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285883#issuecomment-1962435989
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

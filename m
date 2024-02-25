@@ -1,45 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_epiphany:_45.3_=E2=86=92_46.0?=
-Date: Sun, 25 Feb 2024 11:19:50 +0000
-Message-ID: <291339.patch.a461a0f72206@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_017/100]_evolution:_3.50.4_=E2=86=92_3.52.0?=
+Date: Sun, 25 Feb 2024 11:19:51 +0000
+Message-ID: <291339.patch.0e49a859e740@nixpkgs.nixlore.dev>
 In-Reply-To: <291339@nixpkgs.nixlore.dev>
 References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339/commits/a461a0f72206c262112dfd0bd202e4395fc2bc69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339/commits/0e49a859e7401a774eb00add91edb6c205a010c7
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/epiphany/-/compare/45.3...46.0
-
-Remove Safe Browsing support
-https://github.com/GNOME/epiphany/commit/4cfb37b4a6690503cf4f2264ed602a582b73668a
-
-Add PKCS11 (smartcard) support
-https://github.com/GNOME/epiphany/commit/d1f428e9bdedea625903e4a83ca039d976a96d99
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+https://gitlab.gnome.org/GNOME/evolution/-/compare/3.50.4...3.52.0
 ---
- pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
+ .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
-index efac41be7ce5..22dedcafe5a8 100644
---- a/pkgs/desktops/gnome/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome/core/epiphany/default.nix
-@@ -36,11 +36,11 @@
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index 252bfb08e93f..aa5b88084efc 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -44,11 +44,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "45.3";
-+  version = "46.0";
+   pname = "evolution";
+-  version = "3.50.4";
++  version = "3.52.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "bDAum91mKQyw4m9ihDzUxDWklVq9u08VHwfcgEldZzA=";
-+    hash = "sha256-9DSPLPUcB8DBBtEwFy1NI/LNQGh3Hh3gB7dYyireVmA=";
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-4PlVyhTfsbLhaC/PoYFqA8EUuBYZmPls+daBpqOEJpg=";
++    hash = "sha256-XvcI18DkBYLicbMOKgdiW2SMMsY0DLVIjfRBd8fJRqk=";
    };
  
    nativeBuildInputs = [

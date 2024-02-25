@@ -1,50 +1,69 @@
-From: "BCNelson" <BCNelson@users.noreply.github.com>
+From: "Bradley Nelson" <bradely@nel.family>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mdns-reflector: init at unstable-2023-09-15
-Date: Sun, 25 Feb 2024 07:08:12 +0000
-Message-ID: <291303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mdns-reflector: init at unstable-2023-09-15
+Date: Sun, 25 Feb 2024 07:08:13 +0000
+Message-ID: <291303.patch.48de65183086@nixpkgs.nixlore.dev>
+In-Reply-To: <291303@nixpkgs.nixlore.dev>
+References: <291303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291303/commits/48de6518308639c0494225692c0a28c2a7652bcf
 X-GitHub-Login: BCNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add [mdns-reflector](https://github.com/vfreex/mdns-reflector)
-add [me](https://github.com/BCNelson) as a maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix            |  7 ++++++
+ pkgs/by-name/md/mdns-reflector/package.nix | 25 ++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdns-reflector/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291303
-base-commit: 50165f1814e51c5a40ab3a236b0d9502e82aeff8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 116fc5dbab22..b7d0008718cc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2281,6 +2281,13 @@
+     githubId = 164148;
+     name = "Ben Darwin";
+   };
++  bcnelson = {
++    email = "bradely@nel.family";
++    github = "bcnelson";
++    githubId = 5659892;
++    matrix = "@bcnelson:matrix.org";
++    name = "Bradley Nelson";
++  };
+   bdd = {
+     email = "bdd@mindcast.org";
+     github = "bdd";
+diff --git a/pkgs/by-name/md/mdns-reflector/package.nix b/pkgs/by-name/md/mdns-reflector/package.nix
+new file mode 100644
+index 000000000000..b0454ac268bd
+--- /dev/null
++++ b/pkgs/by-name/md/mdns-reflector/package.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, unstableGitUpdater, cmake, lib }: stdenv.mkDerivation rec {
++  pname = "mdns-reflector";
++  version = "unstable-2023-09-15";
++  src = fetchFromGitHub {
++    owner = "vfreex";
++    repo = "mdns-reflector";
++    rev = "4b4cd3b196f09b507d9a32c7488491bbd5071ba6";
++    sha256 = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
++  };
++
++  buildInputs = [ cmake ];
++
++  passthru.updateScript = unstableGitUpdater {
++    url = "https://github.com/vfreex/mdns-reflector.git";
++  };
++
++  meta = with lib; {
++    description = "A lightweight and performant multicast DNS (mDNS) reflector";
++    homepage = "https://github.com/vfreex/mdns-reflector";
++    license = licenses.gpl3Only;
++    meta.platforms = platforms.linux;
++    maintainers = with maintainers; [ bcnelson ];
++    mainProgram = "mdns-reflector";
++  };
++}

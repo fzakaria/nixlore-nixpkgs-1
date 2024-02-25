@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.sanic-testing: 23.6.0 -> 23.12.0
-Date: Sun, 25 Feb 2024 10:48:33 +0000
-Message-ID: <291336.patch.e8d9e0ee877d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.sanic-testing: fix tests
+Date: Sun, 25 Feb 2024 10:48:34 +0000
+Message-ID: <291336.patch.73e91300fb71@nixpkgs.nixlore.dev>
 In-Reply-To: <291336@nixpkgs.nixlore.dev>
 References: <291336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291336/commits/e8d9e0ee877dfeb84f7472cf51d79cca4f43b907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291336/commits/73e91300fb710782b2c8ed955c8177c0d45e9f91
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sanic-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sanic-testing/tests.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sanic-testing/default.nix b/pkgs/development/python-modules/sanic-testing/default.nix
-index 8ebdeef2c86f..e29ad8eb3c4f 100644
---- a/pkgs/development/python-modules/sanic-testing/default.nix
-+++ b/pkgs/development/python-modules/sanic-testing/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/sanic-testing/tests.nix b/pkgs/development/python-modules/sanic-testing/tests.nix
+index 7c2b94d9590c..167a74217463 100644
+--- a/pkgs/development/python-modules/sanic-testing/tests.nix
++++ b/pkgs/development/python-modules/sanic-testing/tests.nix
+@@ -1,7 +1,8 @@
+ { buildPythonPackage
+-, sanic-testing
+ , pytest-asyncio
+ , pytestCheckHook
++, sanic-testing
++, setuptools
+ }:
  
- buildPythonPackage rec {
-   pname = "sanic-testing";
--  version = "23.6.0";
-+  version = "23.12.0";
-   format = "setuptools";
+ buildPythonPackage {
+@@ -18,6 +19,7 @@ buildPythonPackage {
+     pytest-asyncio
+     pytestCheckHook
+     sanic-testing
++    setuptools
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sanic-org";
-     repo = "sanic-testing";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WDiEuve9P9fLHxpK0UjxhbZUmWXtP+DV7e6OT19TASs=";
-+    hash = "sha256-pFsGB0QDeO/iliHOitHqBIQtDlwRgFg8nhgMLsopoec=";
-   };
- 
-   outputs = [
+   pythonImportsCheck = [

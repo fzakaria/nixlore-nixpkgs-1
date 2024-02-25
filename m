@@ -1,49 +1,91 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alienarena: 7.71.2 -> 7.71.6
-Date: Sun, 25 Feb 2024 09:16:07 +0000
-Message-ID: <291314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alienarena: 7.71.2 -> 7.71.6
+Date: Sun, 25 Feb 2024 09:16:08 +0000
+Message-ID: <291314.patch.1fe4d18a662a@nixpkgs.nixlore.dev>
+In-Reply-To: <291314@nixpkgs.nixlore.dev>
+References: <291314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291314/commits/1fe4d18a662ad0c73b1e3942e9bd531b3c7b7951
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Noticed that the homepage url was broken, so figured I might as well update it and give it a little cleanup. Played the game a bit and it works fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/alienarena/default.nix | 44 ++++++++++++++++++++++++-------
+ 1 file changed, 34 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291314
-base-commit: 2a34566b67bef34c551f204063faeecc444ae9da
+diff --git a/pkgs/games/alienarena/default.nix b/pkgs/games/alienarena/default.nix
+index 39b232b267c3..2aff5c86151e 100644
+--- a/pkgs/games/alienarena/default.nix
++++ b/pkgs/games/alienarena/default.nix
+@@ -1,19 +1,42 @@
+-{ lib, stdenv, fetchsvn, pkg-config, libjpeg, libX11, libXxf86vm, curl, libogg
+-, libvorbis, freetype, openal, libGL }:
++{ curl
++, fetchFromGitHub
++, freetype
++, lib
++, libGL
++, libjpeg
++, libogg
++, libvorbis
++, libX11
++, libXxf86vm
++, openal
++, pkg-config
++, stdenv
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "alienarena";
+-  version = "7.71.2";
++  version = "7.71.6";
+ 
+-  src = fetchsvn {
+-    url = "svn://svn.icculus.org/alienarena/trunk";
+-    rev = "5673";
+-    sha256 = "1qfrgrp7nznk5n1jqvjba6l1w8y2ixzyx9swkpvd02rdwlwrp9kw";
++  src = fetchFromGitHub {
++    owner = "alienarena";
++    repo = "alienarena";
++    rev = version;
++    hash = "sha256-Dml0VY5VQiWLq8LjItBSzNwJB9L4biJ/nJWmEGtG2ZY=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libjpeg libX11 curl libogg libvorbis
+-                  freetype openal libGL libXxf86vm ];
++
++  buildInputs = [
++    curl
++    freetype
++    libGL
++    libjpeg
++    libogg
++    libvorbis
++    libX11
++    libXxf86vm
++    openal
++  ];
+ 
+   patchPhase = ''
+     substituteInPlace ./configure \
+@@ -22,6 +45,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
++    changelog = "https://github.com/alienarena/alienarena/releases/tag/${version}";
+     description = "A free, stand-alone first-person shooter computer game";
+     longDescription = ''
+       Do you like old school deathmatch with modern features? How
+@@ -32,7 +56,7 @@ stdenv.mkDerivation rec {
+       with a retro alien theme, while adding tons of original ideas to
+       make the game quite unique.
+     '';
+-    homepage = "http://red.planetarena.org";
++    homepage = "https://alienarena.org";
+     # Engine is under GPLv2, everything else is under
+     license = licenses.unfreeRedistributable;
+     maintainers = with maintainers; [ astsmtl ];

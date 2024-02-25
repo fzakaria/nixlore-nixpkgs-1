@@ -1,11 +1,11 @@
-From: "matj1" <matj1@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: musescore
-Date: Sun, 25 Feb 2024 18:10:31 +0000
-Message-ID: <291397@nixpkgs.nixlore.dev>
+Subject: Build failure: nixosTests.activation-etc-overlay-{im,}mutable on aarch64-linux
+Date: Sun, 25 Feb 2024 18:11:34 +0000
+Message-ID: <291398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291397
-X-GitHub-Login: matj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291398
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -13,50 +13,54 @@ Content-Transfer-Encoding: 8bit
 ### Steps To Reproduce
 
 Steps to reproduce the behavior:
-1. build musescore
+1. build `nixosTests.activation-etc-overlay-mutable` on `aarch64-linux`
+
+It appears to be the same as #287261, but as of the build 16 hours ago it still happens.
 
 ### Build log
 
-The full log from my system rebuild is [here (gist)](https://gist.github.com/matj1/6023e63832f0cb111f063ba633ced432). The following is just the ending where the errors are mentioned.
+https://hydra.nixos.org/build/250797229
+```console
+machine # activating the configuration...
+machine # [   10.183756] loop1: detected capacity change from 0 to 72
+machine # [   10.184647] erofs: (device loop1): mounted with root inode @ nid 36.
+machine # [   10.207432] overlayfs: upperdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+machine # [   10.208224] overlayfs: workdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+machine # Moving mount
+machine # Mounting beneath top mount
+machine # Invalid argument | move-mount.c: 546: main: mount_setattr
+machine # [   10.217786] systemd[1]: etc.mount: Deactivated successfully.
+machine # /nix/store/svgs5g4pblxdsmnvy0ypl14g5pmd5avp-nixos-system-machine-24.05pre-git/activate: line 106: /etc/shadow: No such file or directory
+machine # [   10.475052] systemd[1]: Reloading requested from client PID 990 ('systemctl') (unit backdoor.service)...
+machine # [   10.475780] systemd[1]: Reloading...
+machine # [   10.621310] systemd[1]: Assertion 'close_nointr(fd) != -EBADF' failed at src/basic/fd-util.c:75, function safe_close(). Aborting.
+machine # [   10.622649] systemd[1]: Caught <ABRT>, from our own process.
 ```
--- Configuring done (10.9s)
--- Generating done (0.5s)
-CMake Warning:
-  Manually-specified variables were not used by the project:
+### Additional context
 
-    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-    CMAKE_POLICY_DEFAULT_CMP0025
-
-
--- Build files have been written to: /build/source/build
-cmake: enabled parallel building
-cmake: enabled parallel installing
-Running phase: buildPhase
-build flags: -j4
-[0/2] Re-checking globbed directories...
-ninja: error: 'src/framework/global/CMakeFiles/global.dir/cmake_pch.hxx.gch', needed by 'src/framework/global/CMakeFiles/global.dir/Unity/unity_4_cxx.cxx.o', missing and no known rule to make it
-error: builder for '/nix/store/3nzcj45lzndfssf08dnhi8fv8x010xvj-musescore-4.2.1.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/s922clghx99v7aqigq8rx2w0dhw7mwky-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/fa92y24mnr1k2vzldgn9kqppyrgclwx1-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/z06ggyry75qpjyk0czvas4q047nw4y2z-nixos-system-watson-24.05pre588267.73de017ef2d1.drv' failed to build
+On `x86_64-linux` there are no messages about mount manipulation:
+https://hydra.nixos.org/build/250859251/log
+```console
+machine # activating the configuration...
+machine # [   10.189783] loop1: detected capacity change from 0 to 72
+machine # [   10.191137] erofs: (device loop1): mounted with root inode @ nid 36.
+machine # Moving mount
+machine # Mounting beneath top mount
+machine # [   10.281312] systemd[1]: Reloading requested from client PID 972 ('systemctl') (unit backdoor.service)...
+machine # [   10.282739] systemd[1]: Reloading...
+machine # [   10.596393] systemd[1]: Reloading finished in 312 ms.
 ```
 ### Notify maintainers
 
-@vandenoever
-@doronbehar
+@nikstur
 
 ### Metadata
 
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.1.78, NixOS, 24.05 (Uakari), 24.05pre587158.cbc4211f0aff`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.18.1`
-- channels(root): `"nixos"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -65,4 +69,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/291397
+GitHub: https://github.com/NixOS/nixpkgs/issues/291398

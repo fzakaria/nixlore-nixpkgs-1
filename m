@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-crispy-bootstrap5: 2023.10 -> 2024.2
-Date: Sun, 25 Feb 2024 18:20:28 +0000
-Message-ID: <291401.patch.c26c72864f13@nixpkgs.nixlore.dev>
-In-Reply-To: <291401@nixpkgs.nixlore.dev>
-References: <291401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.stanza: 1.7.0 -> 1.8.1
+Date: Sun, 25 Feb 2024 18:21:41 +0000
+Message-ID: <291323.c1963020378@nixpkgs.nixlore.dev>
+In-Reply-To: <291323@nixpkgs.nixlore.dev>
+References: <291323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291401/commits/c26c72864f1342f1e5b5bf921bc98e8c46c9db33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291323#issuecomment-1963020378
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-crispy-bootstrap5/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 291323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django-crispy-bootstrap5/default.nix b/pkgs/development/python-modules/django-crispy-bootstrap5/default.nix
-index 16609c82d34a..4d14ce5129a7 100644
---- a/pkgs/development/python-modules/django-crispy-bootstrap5/default.nix
-+++ b/pkgs/development/python-modules/django-crispy-bootstrap5/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-crispy-bootstrap5";
--  version = "2023.10";
-+  version = "2024.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "django-crispy-forms";
-     repo = "crispy-bootstrap5";
-     rev = "refs/tags/${version}";
--    hash = "sha256-AUMlLj3GmI+0vYw56Dw2+iF5s1l6GF+zV7PRD889ldg=";
-+    hash = "sha256-ehcDwy53pZCqouvUm6qJG2FJzlFZaygTZxNYPOqH1q0=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages marked as broken and skipped:
+
+- python312Packages.stanza
+- python312Packages.stanza.dist
+
+  2 packages failed to build:
+
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+
+  8 packages built:
+
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist

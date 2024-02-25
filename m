@@ -1,35 +1,55 @@
 From: "Gepardgame" <thomas.degg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] maintainers: add gepardgame
-Date: Sun, 25 Feb 2024 14:57:54 +0000
-Message-ID: <291370.patch.911e10ad3ba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] liboprf: init at 0.2.0
+Date: Sun, 25 Feb 2024 14:57:55 +0000
+Message-ID: <291370.patch.ec6b375816b4@nixpkgs.nixlore.dev>
 In-Reply-To: <291370@nixpkgs.nixlore.dev>
 References: <291370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291370/commits/911e10ad3ba11168f2c13dd9426581e08954f32d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291370/commits/ec6b375816b4db744456ad23ecd62ad05f2ff134
 X-GitHub-Login: Gepardgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../development/libraries/liboprf/default.nix | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/liboprf/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e920193f271e..359f40036d17 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6959,6 +6959,12 @@
-       fingerprint = "D0CF 440A A703 E0F9 73CB  A078 82BB 70D5 41AE 2DB4";
-     }];
-   };
-+  gepardgame = {
-+    name = "Thomas Schauer-Koeckeis";
-+    email = "thomas.degg@gmail.com";
-+    github = "Gepardgame";
-+    githubId = 75749982;
+diff --git a/pkgs/development/libraries/liboprf/default.nix b/pkgs/development/libraries/liboprf/default.nix
+new file mode 100644
+index 000000000000..3f17c8941cb2
+--- /dev/null
++++ b/pkgs/development/libraries/liboprf/default.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchFromGitHub, stdenv, makeWrapper, libsodium }:
++
++stdenv.mkDerivation rec {
++  pname = "liboprf";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "stef";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "sha256-EHUz86JyKDdAJT+taqnjPfdqaGRNPHS7xqU6YA6jXS4="; 
 +  };
-   gepbird = {
-     email = "gutyina.gergo.2@gmail.com";
-     github = "gepbird";
++
++  nativeBuildInputs = [ libsodium makeWrapper ];
++  dontConfigure = true;
++
++  buildPhase = ''
++    cd src
++    make'';
++
++  installPhase = ''
++    make install DESTDIR=$out
++  '';
++
++  meta = with lib; {
++    description = "liboprf - library providing OPRF and Threshold OPRF based on libsodium";
++    homepage = "https://github.com/stef/liboprf";
++    license = licenses.lgpl3;
++  };
++}

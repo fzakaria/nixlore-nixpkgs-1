@@ -1,71 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/28] python311Packages.llama-index-question-gen-openai: init at 0.10.12
-Date: Sun, 25 Feb 2024 20:30:20 +0000
-Message-ID: <291429.patch.77562929b109@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/28] python311Packages.llama-index: init at 0.10.12
+Date: Sun, 25 Feb 2024 20:30:21 +0000
+Message-ID: <291429.patch.82f4c29ae727@nixpkgs.nixlore.dev>
 In-Reply-To: <291429@nixpkgs.nixlore.dev>
 References: <291429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291429/commits/77562929b1094037fdab1433bb44d25f9b0cf069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291429/commits/82f4c29ae7271b7ec12c2813a8a9a04306da7515
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/llama-index-question-gen-openai/default.nix
+ .../python-modules/llama-index/default.nix    | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index/default.nix
 
-diff --git a/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix b/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix
+diff --git a/pkgs/development/python-modules/llama-index/default.nix b/pkgs/development/python-modules/llama-index/default.nix
 new file mode 100644
-index 000000000000..a1dadcd941f8
+index 000000000000..4e269039722f
 --- /dev/null
-+++ b/pkgs/development/python-modules/llama-index-question-gen-openai/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/llama-index/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, llama-index-agent-openai
++, llama-index-cli
 +, llama-index-core
++, llama-index-embeddings-openai
++, llama-index-indices-managed-llama-cloud
++, llama-index-legacy
 +, llama-index-llms-openai
++, llama-index-multi-modal-llms-openai
 +, llama-index-program-openai
++, llama-index-question-gen-openai
++, llama-index-readers-file
++, llama-index-readers-llama-parse
 +, poetry-core
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llama-index-question-gen-openai";
++  pname = "llama-index";
 +
 +  inherit (llama-index-core) version src meta;
 +
 +  pyproject = true;
-+
-+  sourceRoot = "${src.name}/llama-index-integrations/question_gen/${pname}";
 +
 +  nativeBuildInputs = [
 +    poetry-core
 +  ];
 +
 +  propagatedBuildInputs = [
++    llama-index-agent-openai
++    llama-index-cli
 +    llama-index-core
++    llama-index-embeddings-openai
++    llama-index-indices-managed-llama-cloud
++    llama-index-legacy
 +    llama-index-llms-openai
++    llama-index-multi-modal-llms-openai
 +    llama-index-program-openai
++    llama-index-question-gen-openai
++    llama-index-readers-file
++    llama-index-readers-llama-parse
 +  ];
 +
 +  pythonImportsCheck = [
-+    "llama_index.question_gen.openai"
++    "llama_index"
 +  ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b97362b1ce5..577f0e191dd4 100644
+index 577f0e191dd4..895f9f116de5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6692,6 +6692,8 @@ self: super: with self; {
+@@ -6674,6 +6674,8 @@ self: super: with self; {
  
-   llama-index-program-openai = callPackage ../development/python-modules/llama-index-program-openai { };
+   lizard = callPackage ../development/python-modules/lizard { };
  
-+  llama-index-question-gen-openai = callPackage ../development/python-modules/llama-index-question-gen-openai { };
++  llama-index = callPackage ../development/python-modules/llama-index { };
 +
-   llama-index-readers-file = callPackage ../development/python-modules/llama-index-readers-file { };
+   llama-index-agent-openai = callPackage ../development/python-modules/llama-index-agent-openai { };
  
-   llama-index-readers-llama-parse = callPackage ../development/python-modules/llama-index-readers-llama-parse { };
+   llama-index-cli = callPackage ../development/python-modules/llama-index-cli { };

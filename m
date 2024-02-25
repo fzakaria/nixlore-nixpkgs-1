@@ -1,58 +1,58 @@
-From: "doolphin" <doolphin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cisco Packet Tracer 8 install broken
-Date: Sun, 25 Feb 2024 22:30:36 +0000
-Message-ID: <291445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice{-cn}: 11.1.0.11711 -> 11.1.0.11719
+Date: Sun, 25 Feb 2024 22:31:20 +0000
+Message-ID: <291081.r1899765106@nixpkgs.nixlore.dev>
+In-Reply-To: <291081@nixpkgs.nixlore.dev>
+References: <291081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291445
-X-GitHub-Login: doolphin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291081#pullrequestreview-1899765106
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I install packet tracer 8.2.1 and run it, it launches, but gives a pop up error Titled, "Cisco Packet Tracer - Missing Script Module" with a description, "Required Script Modules do not appear to be running. Please reinstall Cisco Packet Tracer."
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Download CiscoPacketTracer_821_Ubuntu_64bit.deb from cisco netacad and verify its checksum.
-2. Add it to your nix cache with $nix-prefetch-url --type sha256 file:///path/to/CiscoPacketTracer_821_Ubuntu_64bit.deb
-3. In /etc/configuration.nix
-4. Add pkgs.ciscoPacketTracer8 to package list
-5. nixos-rebuild switch
-6. Launch packet tracer 8
+Result of `nixpkgs-review pr 291081` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Expected behavior
-Ideally, packet tracer should launch with no issues, and the scripts (including pre-installed and necessary scripts) would work.
+  2 packages built:
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/10409356/7e1c4357-2894-409e-9acf-c5b275d0bb87)
-![image](https://github.com/NixOS/nixpkgs/assets/10409356/52ab7e86-badd-46bd-9d0e-638f258141cf)
+- wpsoffice
+- wpsoffice-cn
 
-### Additional context
-Add any other context about the problem here.
-Not only is it unable to load the scripts, but it cannot see them. I have verified that the .pts files exist in the correct location on install, but trying to add them yields no results.
-
-### Notify maintainers
-@lucasew
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.3, NixOS, 23.11 (Tapir), 23.11.20240201.25e3d4c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+FYI, there seems to be some missing patching
 ```
----
+$ fd --no-ignore --hidden -L . result*/ --type x -x bash -c "env -i ldd '{}' | grep 'not found' && echo '{}'" |& grep -v 'not a dynamic executable'
+	libkappessframework.so => not found
+results/wpsoffice/opt/kingsoft/wps-office/office6/addons/pdfbatchcompression/libpdfbatchcompressionapp.so
+	libQtCore.so.4 => not found
+	libQtNetwork.so.4 => not found
+	libQtXml.so.4 => not found
+results/wpsoffice/opt/kingsoft/wps-office/office6/librpcwppapi.so
+	libQtCore.so.4 => not found
+	libQtNetwork.so.4 => not found
+	libQtXml.so.4 => not found
+results/wpsoffice/opt/kingsoft/wps-office/office6/librpcetapi.so
+	libQtCore.so.4 => not found
+	libQtNetwork.so.4 => not found
+	libQtXml.so.4 => not found
+results/wpsoffice-cn/opt/kingsoft/wps-office/office6/librpcetapi.so
+	libkappessframework.so => not found
+results/wpsoffice-cn/opt/kingsoft/wps-office/office6/addons/pdfbatchcompression/libpdfbatchcompressionapp.so
+	libQtCore.so.4 => not found
+	libQtNetwork.so.4 => not found
+	libQtXml.so.4 => not found
+results/wpsoffice-cn/opt/kingsoft/wps-office/office6/librpcwppapi.so
+	libQtCore.so.4 => not found
+	libQtNetwork.so.4 => not found
+	libQtXml.so.4 => not found
+results/wpsoffice-cn/opt/kingsoft/wps-office/office6/librpcwpsapi.so
+	libQtCore.so.4 => not found
+	libQtNetwork.so.4 => not found
+	libQtXml.so.4 => not found
+results/wpsoffice/opt/kingsoft/wps-office/office6/librpcwpsapi.so
+```
+This is not blocking the bump (unless a maintainer thinks it should!), but i'd love for a follow-up PR to look into this
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/291445
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

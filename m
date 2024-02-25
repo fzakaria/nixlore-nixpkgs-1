@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/92] mdbook: 0.4.36 -> 0.4.37
-Date: Sun, 25 Feb 2024 10:16:36 +0000
-Message-ID: <291328.patch.24b1f5da47e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/92] python311: 3.11.7 -> 3.11.8
+Date: Sun, 25 Feb 2024 10:16:37 +0000
+Message-ID: <291328.patch.0bba8061b04b@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/24b1f5da47e64542c5e76918ab490c606d2789d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/0bba8061b04be7b5ff99584fec38705966d3e894
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49b3d040c5405a23f81e18b2d12730a0d2ba5eb8)
+https://docs.python.org/release/3.11.8/whatsnew/changelog.html
+(cherry picked from commit 8751812a3bc87bd5240245ef5b1dc22a97eece4f)
 ---
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index aacdf243f997..2a875f23287f 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.36";
-+  version = "0.4.37";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "mdBook";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-QQSGnOWRx5KK9eJP759E1V9zFVzvRol5bdJfD9mDr5g=";
-+    sha256 = "sha256-A8ZSqIG+rGKwggs9ogvbMIi9gClFKe8gS6D5W426ebc=";
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index a791dbd41459..3fa37fc31efe 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -30,10 +30,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "11";
+-        patch = "7";
++        patch = "8";
+         suffix = "";
+       };
+-      hash = "sha256-GOGqfmb/OlhCPVntIoFaaVTlM0ISLEXfIMlod8Biubc=";
++      hash = "sha256-ngYAjIkBkkOVvB2jA+rFZ6cprgErqhgqs5Jp9lA4O7M=";
+     };
    };
- 
--  cargoHash = "sha256-IlD4YI7jsWZw0Dn1PoljmhuIOqejva8HMhU4ULy32yE=";
-+  cargoHash = "sha256-8GQM4pHiFbyoRkOx3SXuIV118ndzL+O+eA+Gd2jbsdI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
  

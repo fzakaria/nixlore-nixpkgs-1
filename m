@@ -1,39 +1,33 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfsUnstable: 2.2.3-unstable-2024-02-12 -> 2.2.3
-Date: Sun, 25 Feb 2024 18:28:04 +0000
-Message-ID: <291402.patch.12df2df3fb58@nixpkgs.nixlore.dev>
-In-Reply-To: <291402@nixpkgs.nixlore.dev>
-References: <291402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] live555: 2023.11.30 -> 2024.02.23
+Date: Sun, 25 Feb 2024 18:30:14 +0000
+Message-ID: <291395.r1899728265@nixpkgs.nixlore.dev>
+In-Reply-To: <291395@nixpkgs.nixlore.dev>
+References: <291395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291402/commits/12df2df3fb58a24bb98b4e7ae7a8cdf07218a05f
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291395#pullrequestreview-1899728265
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index b98203a86701..4db94a66440c 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -22,13 +22,13 @@ callPackage ./generic.nix args {
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.2.3-unstable-2024-02-12";
--  rev = "4635453d9f06771678b2125d5b45852b4d2eb04f";
-+  version = "2.2.3";
-+  # rev = "";
- 
-   isUnstable = true;
-   tests = [
-     nixosTests.zfs.unstable
-   ];
- 
--  hash = "sha256-ch1/R61cn1BtWkkH2IViWjVp22XFz4/WbByquN+vybs=";
-+  hash = "sha256-Bzkow15OitUUQ+mTYhCXgTrQl+ao/B4feleHY/rSSjg=";
- }
+This review has been done with [warden](https://github.com/iogamaster/warden), please report any issues!
+
+Packages built
+
+✅ live555
+
+✅ live555
+
+### `nix-info -m`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 24.05 (Uakari), 24.05.20240216.5863c27`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.19.3`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
+Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>

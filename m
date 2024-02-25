@@ -1,33 +1,45 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vscode-extensions.uiua-lang.uiua-vscode: 0.0.27 -> 0.0.39
-Date: Sun, 25 Feb 2024 22:34:10 +0000
-Message-ID: <291447.patch.c669777f45c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uiua: add meta.updateScript
+Date: Sun, 25 Feb 2024 22:34:11 +0000
+Message-ID: <291447.patch.b04dc42ba8da@nixpkgs.nixlore.dev>
 In-Reply-To: <291447@nixpkgs.nixlore.dev>
 References: <291447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447/commits/c669777f45c259472e20986ed61ef2dc38dce295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447/commits/b04dc42ba8daee4651d5bdd4c8e0d1d91b5b435e
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ui/uiua/package.nix | 1 +
+ pkgs/by-name/ui/uiua/update.sh   | 7 +++++++
+ 2 files changed, 8 insertions(+)
+ create mode 100755 pkgs/by-name/ui/uiua/update.sh
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 796e8a1efc62..3e9876af1ac8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3861,8 +3861,8 @@ let
-         mktplcRef = {
-           name = "uiua-vscode";
-           publisher = "uiua-lang";
--          version = "0.0.27";
--          sha256 = "sha256-wEY1FZjgiQJ7VrJGZX0SgZqz/14v//jxgrqdafLjIfM=";
-+          version = "0.0.39";
-+          sha256 = "sha256-B+p5bIwVhzWAdKQPCGPlImQihYCeTtYFTlkZIkgWayk=";
-         };
-         meta = {
-           description = "VSCode language extension for Uiua";
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index 7a6eee2ae9aa..52d364fb7fbd 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -41,6 +41,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = lib.optional audioSupport "audio";
+ 
++  passthru.updateScript = ./update.sh;
+   passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
+     uiua init
+     diff -U3 --color=auto <(uiua run main.ua) <(echo '"Hello, World!"')
+diff --git a/pkgs/by-name/ui/uiua/update.sh b/pkgs/by-name/ui/uiua/update.sh
+new file mode 100755
+index 000000000000..389ba4867198
+--- /dev/null
++++ b/pkgs/by-name/ui/uiua/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix-update common-updater-scripts
++
++nix-update uiua
++
++EXT_VER=$(curl https://raw.githubusercontent.com/uiua-lang/uiua-vscode/main/package.json | jq -r .version)
++update-source-version vscode-extensions.uiua-lang.uiua-vscode $EXT_VER

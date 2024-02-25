@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix empty ppdOptions
-Date: Sun, 25 Feb 2024 22:33:44 +0000
-Message-ID: <290240.c1963084670@nixpkgs.nixlore.dev>
-In-Reply-To: <290240@nixpkgs.nixlore.dev>
-References: <290240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 4.2.0 -> 4.2.1
+Date: Sun, 25 Feb 2024 22:41:21 +0000
+Message-ID: <290217.c1963086757@nixpkgs.nixlore.dev>
+In-Reply-To: <290217@nixpkgs.nixlore.dev>
+References: <290217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290240#issuecomment-1963084670
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290217#issuecomment-1963086757
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcOfBorg test printing-service
+@NixOS/nixpkgs-merge-bot merge

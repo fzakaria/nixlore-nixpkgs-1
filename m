@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_*-bin: fix libGL
-Date: Sun, 25 Feb 2024 18:33:24 +0000
-Message-ID: <285883.merged.1708886004@nixpkgs.nixlore.dev>
-In-Reply-To: <285883@nixpkgs.nixlore.dev>
-References: <285883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] build-support/php: set `COMPOSER_ROOT_VERSION` environment variable
+Date: Sun, 25 Feb 2024 20:46:43 +0000
+Message-ID: <285828.c1963056433@nixpkgs.nixlore.dev>
+In-Reply-To: <285828@nixpkgs.nixlore.dev>
+References: <285828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285883
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828#issuecomment-1963056433
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 576d7037ba59b7c719595b0ad8c5eaf31879f7b0.
+@ofborg build phpPackages.psalm phpPackages.php-parallel-lint phpPackages.php-codesniffer phpPackages.phpcs phpPackages.phpcbf phpPackages.deployer phpPackages.phan phpPackages.phing phpPackages.phive phpPackages.php-cs-fixer phpPackages.phpmd phpPackages.n98-magerun phpPackages.n98-magerun2

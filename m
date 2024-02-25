@@ -1,102 +1,79 @@
-From: "liam-murphy14" <liam.murphy137@gmail.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] electron-chromedriver: init at 29.0.1
-Date: Sun, 25 Feb 2024 19:21:51 +0000
-Message-ID: <291414.patch.e97de3c0ef66@nixpkgs.nixlore.dev>
-In-Reply-To: <291414@nixpkgs.nixlore.dev>
-References: <291414@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.influxdb
+Date: Sun, 25 Feb 2024 19:22:03 +0000
+Message-ID: <291415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291414/commits/e97de3c0ef66fdd4f95528e32e55d95ce06a98aa
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291415
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../el/electron-chromedriver/package.nix      | 77 +++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/el/electron-chromedriver/package.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/el/electron-chromedriver/package.nix b/pkgs/by-name/el/electron-chromedriver/package.nix
-new file mode 100644
-index 000000000000..93ad085cb81a
---- /dev/null
-+++ b/pkgs/by-name/el/electron-chromedriver/package.nix
-@@ -0,0 +1,77 @@
-+{ pkgs, lib, stdenv, fetchzip, autoPatchelfHook, libxcb }:
-+let
-+  allSpecs = {
-+    x86_64-linux = {
-+      system = "linux-x64";
-+      hash = "sha256-6FsvmU97Rdr6wRxgp14YsrTN2O6IZOWvZy6mvzoPzkc=";
-+    };
-+
-+    aarch64-linux = {
-+      system = "linux-arm64";
-+      hash = "sha256-YuOEZ0EK4qWIUeUZsQWdvCAoERtdsN43kmQyb9j3GVA=";
-+    };
-+
-+    x86_64-darwin = {
-+      system = "darwin-x64";
-+      hash = "sha256-IHO9jTnekgVLFWoGZUyjQVZkQWm+ZeVIxYTkTuON9wE=";
-+    };
-+
-+    aarch64-darwin = {
-+      system = "darwin-arm64";
-+      hash = "sha256-jVifLkWTilmU+AlcDuEsoDkobGk56wLsnl9nTraaNSQ=";
-+    };
-+  };
-+
-+  spec = allSpecs.${stdenv.hostPlatform.system}
-+    or (throw "missing electron chromedriver binary for ${stdenv.hostPlatform.system}");
-+  # corresponds to chromedriver 122.0.6261.57
-+  version = "29.0.1";
-+  # darwin distributions come with libffmpeg dependecy + icudtl.dat file
-+  darwinInstallLines = ''
-+    cp $src/libffmpeg.dylib $out/bin/libffmpeg.dylib
-+    cp $src/icudtl.dat $out/bin/icudtl.dat
-+  '';
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "electron-chromedriver";
-+  version = version;
-+
-+  src = fetchzip {
-+    url = "https://github.com/electron/electron/releases/download/v${version}/chromedriver-v${version}-${spec.system}.zip";
-+    hash = spec.hash;
-+    stripRoot = false; # this .zip is a flat list of files, not a zipped directory
-+  };
-+
-+  nativeBuildInputs = lib.lists.optional (!stdenv.isDarwin) autoPatchelfHook;
-+
-+  buildInputs = with pkgs; [
-+    stdenv.cc.cc.lib glib libxcb nspr nss
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -m777 -D $src/chromedriver $out/bin/chromedriver
-+  '' + (lib.optionalString stdenv.isDarwin darwinInstallLines) + ''
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.electronjs.org/";
-+    description = "A WebDriver server for running Selenium tests on Chrome";
-+    longDescription = ''
-+      WebDriver is an open source tool for automated testing of webapps across
-+      many browsers. It provides capabilities for navigating to web pages, user
-+      input, JavaScript execution, and more. ChromeDriver is a standalone
-+      server that implements the W3C WebDriver standard. This is
-+      an unofficial build of ChromeDriver compiled by the Electronjs
-+      project.
-+    '';
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ liammurphy14 ];
-+    platforms = attrNames allSpecs;
-+    mainProgram = "chromedriver";
-+  };
-+
-+}
+Steps to reproduce the behavior:
+1. build ``python3Packages.influxdb`` on ``73de017ef2d18a04ac4bfd0c02650007ccb31c2a``
+
+### Build log
+```
+error: builder for '/nix/store/jnjh0w0lzg3h5wrmycz2jimmi90lqihr-python3.11-influxdb-5.3.1.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > influxdb/tests/influxdb08/client_test.py::TestInfluxDBClient::test_write_points_bad_precision
+       >   /build/influxdb-5.3.1/influxdb/tests/influxdb08/client_test.py:307: DeprecationWarning: Please use assertRaisesRegex instead.
+       >     with self.assertRaisesRegexp(
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > =========================== short test summary info ============================
+       > FAILED influxdb/tests/dataframe_client_test.py::TestDataFrameClient::test_write_points_from_dataframe_with_tag_escaped - FutureWarning: 'H' is deprecated and will be removed in a future version, p...
+       > ===== 1 failed, 221 passed, 2 skipped, 7 deselected, 17 warnings in 1.32s ======
+       > /nix/store/3qnm3nwjajgqa771dmi2dnwxrw0kzq5m-stdenv-linux/setup: line 1578: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/jnjh0w0lzg3h5wrmycz2jimmi90lqihr-python3.11-influxdb-5.3.1.drv'.
+```
+### Additional context
+
+affects at least ceph
+```
+❯ nix build .#ceph
+error: builder for '/nix/store/lbm92fdmqyzys8iri8ddh8fa6qqa92nr-python3.10-influxdb-5.3.1.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > influxdb/tests/influxdb08/client_test.py::TestInfluxDBClient::test_write_points_bad_precision
+       >   /build/influxdb-5.3.1/influxdb/tests/influxdb08/client_test.py:307: DeprecationWarning: Please use assertRaisesRegex instead.
+       >     with self.assertRaisesRegexp(
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > =========================== short test summary info ============================
+       > FAILED influxdb/tests/dataframe_client_test.py::TestDataFrameClient::test_write_points_from_dataframe_with_tag_escaped - FutureWarning: 'H' is deprecated and will be removed in a future version, p...
+       > ===== 1 failed, 221 passed, 2 skipped, 7 deselected, 17 warnings in 1.27s ======
+       > /nix/store/3qnm3nwjajgqa771dmi2dnwxrw0kzq5m-stdenv-linux/setup: line 1578: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/lbm92fdmqyzys8iri8ddh8fa6qqa92nr-python3.10-influxdb-5.3.1.drv'.
+error: 1 dependencies of derivation '/nix/store/bs73pcfd03r1jcjravs74q4sxf3zbaa1-python3-3.10.13-env.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/rxawkb07jzvafy4921rxyyvdbi2jffr8-ceph-18.2.1.drv' failed to build
+```
+### Notify maintainers
+
+@fabaff
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.17, NixOS, 24.05 (Uakari), 24.05.20240224.1699da6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291415

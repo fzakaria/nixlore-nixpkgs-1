@@ -1,43 +1,46 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Qusic" <qusicx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/92] python311Packages.pytest-mock: disable failing test
-Date: Sun, 25 Feb 2024 10:16:30 +0000
-Message-ID: <291328.patch.5d378cd8d0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/92] nodejs_21: 21.3.0 -> 21.4.0
+Date: Sun, 25 Feb 2024 10:16:31 +0000
+Message-ID: <291328.patch.37b0c1812026@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/5d378cd8d0befb93a730bc03aaa78c06f0d04305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/37b0c18120269e8dbc5e4391fecb0fe594628f4c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7649aa56b9624f355174a5879221bd5740ecd712)
+(cherry picked from commit 42b0713b5f1b719d968cfaa48e2dbf28a44f7094)
 ---
- pkgs/development/python-modules/pytest-mock/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/web/nodejs/update.nix | 2 +-
+ pkgs/development/web/nodejs/v21.nix    | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-index 260c71ac71ff..47dcb3c7209b 100644
---- a/pkgs/development/python-modules/pytest-mock/default.nix
-+++ b/pkgs/development/python-modules/pytest-mock/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, pythonAtLeast
- , pythonOlder
- , fetchPypi
- , fetchpatch
-@@ -33,6 +34,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+diff --git a/pkgs/development/web/nodejs/update.nix b/pkgs/development/web/nodejs/update.nix
+index 47e1abc9b217..ebe6a74c2696 100644
+--- a/pkgs/development/web/nodejs/update.nix
++++ b/pkgs/development/web/nodejs/update.nix
+@@ -25,5 +25,5 @@ writeScript "update-nodejs" ''
+   hash_hex=`gpgv --keyring=$HOME/.gnupg/pubring.kbx --output - $HOME/SHASUMS256.txt.asc | grep -oP "^([0-9a-f]{64})(?=\s+node-v''${version}.tar.xz$)"`
+   hash=`nix-hash --type sha256 --to-base32 ''${hash_hex}`
  
-+  disabledTests = lib.optionals (pythonAtLeast "3.11") [
-+    # Regression in 3.11.7 and 3.12.1; https://github.com/pytest-dev/pytest-mock/issues/401
-+    "test_failure_message_with_name"
-+    "test_failure_message_with_no_name"
-+  ];
-+
-   pythonImportsCheck = [ "pytest_mock" ];
- 
-   meta = with lib; {
+-  update-source-version nodejs-${majorVersion}_x "''${version}" "''${hash}"
++  update-source-version nodejs_${majorVersion} "''${version}" "''${hash}"
+ ''
+diff --git a/pkgs/development/web/nodejs/v21.nix b/pkgs/development/web/nodejs/v21.nix
+index ddcbc75cd24f..75c1d3fd6229 100644
+--- a/pkgs/development/web/nodejs/v21.nix
++++ b/pkgs/development/web/nodejs/v21.nix
+@@ -8,8 +8,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "21.3.0";
+-  sha256 = "sha256-q0Fy7IJ/dwxsO0tvMIJBBBN+2kdISOhNVe1Vs0HmdyU=";
++  version = "21.4.0";
++  sha256 = "17274m7w6wxhfwwshc0nj34682pqqkpjxgn5b1rjsq2lfr9gd03s";
+   patches = [
+     ./revert-arm64-pointer-auth.patch
+     ./disable-darwin-v8-system-instrumentation-node19.patch

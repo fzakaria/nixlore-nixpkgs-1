@@ -1,19 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: add systemd files
-Date: Sun, 25 Feb 2024 20:39:52 +0000
-Message-ID: <291353.c1963054800@nixpkgs.nixlore.dev>
-In-Reply-To: <291353@nixpkgs.nixlore.dev>
-References: <291353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ltris: 1.2.7 -> 1.2.8
+Date: Sun, 25 Feb 2024 20:41:37 +0000
+Message-ID: <291413.rc1501893601@nixpkgs.nixlore.dev>
+In-Reply-To: <291413.rc1501881207@nixpkgs.nixlore.dev>
+References: <291413@nixpkgs.nixlore.dev> <291413.rc1501881207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291353#issuecomment-1963054800
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291413#discussion_r1501893601
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright I've pushed a copy of the restic module and will test tonight.
-In the meanwhile Let me know if you have comments.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37132,7 +37132,7 @@ with pkgs;
+>  
+>    lpairs2 = callPackage ../games/lgames/lpairs2 { };
+>  
+> -  ltris = callPackage ../games/lgames/ltris { };
+> +  ltris = lgames-ltris;
 
-@NobbZ I think I understand your point. If we do it with a patch though, we might have to recreate the patch when the systemd file gets updated. I'm not sure how do it with substituteInPlace, were you thinking of just removing that line from the original file ?
-What you don't like from the [ "" approach is that it's a little obscure what is happening ?
+The PR LGTM, but I'm totally unsure about this... maybe asking in Matrix? I don't really know what to do in here. I made a PR lately where I had to deal with aliases... see it by yourself, maybe it might give ideas? Here: https://github.com/NixOS/nixpkgs/pull/285828#issuecomment-1962887792

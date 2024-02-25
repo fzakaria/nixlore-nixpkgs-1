@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Sat, 24 Feb 2024 17:20:45 +0000
-Message-ID: <278925.c1962427703@nixpkgs.nixlore.dev>
-In-Reply-To: <278925@nixpkgs.nixlore.dev>
-References: <278925@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Scrutiny
+Date: Sun, 25 Feb 2024 13:59:34 +0000
+Message-ID: <278588.c1962950375@nixpkgs.nixlore.dev>
+In-Reply-To: <278588@nixpkgs.nixlore.dev>
+References: <278588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1962427703
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278588#issuecomment-1962950375
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your work on this, y'all! 🙌
+packaged in #289934

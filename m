@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: fix electron not being able to find libGL
-Date: Sun, 25 Feb 2024 18:33:26 +0000
-Message-ID: <282595.closed.1708886006@nixpkgs.nixlore.dev>
-In-Reply-To: <282595@nixpkgs.nixlore.dev>
-References: <282595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geekbench: 6.2.0 -> 6.3.0
+Date: Sun, 25 Feb 2024 21:39:53 +0000
+Message-ID: <282939.c1963070074@nixpkgs.nixlore.dev>
+In-Reply-To: <282939@nixpkgs.nixlore.dev>
+References: <282939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282595
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282939#issuecomment-1963070074
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@michalrus Would you mind giving this a review? Happy to help maintain.

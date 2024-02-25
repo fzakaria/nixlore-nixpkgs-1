@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitoring-plugins: fix path to ping in check_ping
-Date: Sat, 24 Feb 2024 10:14:24 +0000
-Message-ID: <269777.c1962319184@nixpkgs.nixlore.dev>
-In-Reply-To: <269777@nixpkgs.nixlore.dev>
-References: <269777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extest: init at 1.0.2
+Date: Sun, 25 Feb 2024 22:16:45 +0000
+Message-ID: <269881.c1963080199@nixpkgs.nixlore.dev>
+In-Reply-To: <269881@nixpkgs.nixlore.dev>
+References: <269881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269777#issuecomment-1962319184
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269881#issuecomment-1963080199
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #291099
+Updated this PR to use the new conventions and with a more recent release.

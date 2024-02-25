@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.equinusocio.vsc-material-theme: 33.8.0 -> 34.3.1
-Date: Sun, 25 Feb 2024 16:36:59 +0000
-Message-ID: <291021.r1899712359@nixpkgs.nixlore.dev>
-In-Reply-To: <291021@nixpkgs.nixlore.dev>
-References: <291021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: enable (install)check phase
+Date: Sun, 25 Feb 2024 16:38:45 +0000
+Message-ID: <290943.merged.1708879125@nixpkgs.nixlore.dev>
+In-Reply-To: <290943@nixpkgs.nixlore.dev>
+References: <290943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291021#pullrequestreview-1899712359
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290943
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks like there's a hash mismatch now...
+Merged into master as 178b53e11885ae98617faef543379446f7726adc.

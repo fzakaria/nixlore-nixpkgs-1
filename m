@@ -1,159 +1,211 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/28] python311Packages.pulsar-client: init at 3.4.0
-Date: Sun, 25 Feb 2024 20:30:14 +0000
-Message-ID: <291429.patch.bfd8bf584628@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/28] python311Packages.chromadb: init at 0.4.23
+Date: Sun, 25 Feb 2024 20:30:15 +0000
+Message-ID: <291429.patch.a2a7cdd1cc86@nixpkgs.nixlore.dev>
 In-Reply-To: <291429@nixpkgs.nixlore.dev>
 References: <291429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291429/commits/bfd8bf584628e46a07a04e301001b54034ecc251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291429/commits/a2a7cdd1cc86dbbc468f91a1e4fb1cef74305a3a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pypi.org/project/pulsar-client/
----
- .../python-modules/pulsar-client/default.nix  | 119 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 121 insertions(+)
- create mode 100644 pkgs/development/python-modules/pulsar-client/default.nix
+The AI-native open-source embedding database
 
-diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
+https://github.com/chroma-core/chroma
+---
+ .../python-modules/chromadb/default.nix       | 160 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   4 +-
+ 2 files changed, 162 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/chromadb/default.nix
+
+diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
 new file mode 100644
-index 000000000000..65ce904eed4b
+index 000000000000..0cc5484332df
 --- /dev/null
-+++ b/pkgs/development/python-modules/pulsar-client/default.nix
-@@ -0,0 +1,119 @@
++++ b/pkgs/development/python-modules/chromadb/default.nix
+@@ -0,0 +1,160 @@
 +{ lib
 +, stdenv
++, bcrypt
++, build
 +, buildPythonPackage
-+, fetchPypi
-+, python
++, cargo
++, chroma-hnswlib
++, darwin
++, fastapi
++, fetchFromGitHub
++, grpcio
++, hypothesis
++, importlib-resources
++, kubernetes
++, mmh3
++, numpy
++, onnxruntime
++, openssl
++, opentelemetry-api
++, opentelemetry-exporter-otlp-proto-grpc
++, opentelemetry-instrumentation-fastapi
++, opentelemetry-sdk
++, orjson
++, overrides
++, pkg-config
++, posthog
++, protobuf
++, pulsar-client
++, pydantic
++, pypika
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, pythonRelaxDepsHook
++, pyyaml
++, requests
++, rustc
++, rustPlatform
++, setuptools
++, setuptools-scm
++, tenacity
++, tokenizers
++, tqdm
++, typer
++, typing-extensions
++, uvicorn
++, zstd
 +}:
-+let
-+  version = "3.4.0";
 +
-+  inherit (python) pythonVersion;
++buildPythonPackage rec {
++  pname = "chromadb";
++  version = "0.4.23";
++  pyproject = true;
 +
-+  Srcs =
-+    let
-+      getSrcFromPypi = { platform, dist, hash }: fetchPypi {
-+        inherit version platform dist hash;
-+        pname = "pulsar_client";
-+        format = "wheel";
-+        python = dist;
-+        abi = dist;
-+      };
-+    in
-+    {
-+      "3.9-x86_64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-+        dist = "cp39";
-+        hash = "sha256-1P5ArMoLZiUkHUoQ/mJccbNj5/7el/op+Qo6cGQ33xE=";
-+      };
-+      "3.9-aarch64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
-+        dist = "cp39";
-+        hash = "sha256-11JQZRwMLtt7sK/JlCBqqRyfTVIAVJFN2sL+nAkQgvU=";
-+      };
-+      "3.9-aarch64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp39";
-+        hash = "sha256-dwTGZKosgBr0wtOljp2P+u7xLOig9xcS6Rh/mpbahW8=";
-+      };
-+      "3.9-x86_64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp39";
-+        hash = "sha256-dwTGZKosgBr0wtOljp2P+u7xLOig9xcS6Rh/mpbahW8=";
-+      };
-+      "3.10-x86_64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-+        dist = "cp310";
-+        hash = "sha256-swp1kuQsdgNOmo1k1C3VurNhQl+GneVi6cytaY4ZzYg=";
-+      };
-+      "3.10-aarch64-linux" = getSrcFromPypi {
-+        platform = "musllinux_1_1_aarch64";
-+        dist = "cp310";
-+        hash = "sha256-1ZYwkKeKVkS6JfQdo6bUnqPwDJcrCVuv82WRbcJGQmo=";
-+      };
-+      "3.10-aarch64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp310";
-+        hash = "sha256-6/mdtSRP9pR5KDslYhsHBJKsxLtkPRYthrkDh8tv2yo=";
-+      };
-+      "3.10-x86_64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp310";
-+        hash = "sha256-6/mdtSRP9pR5KDslYhsHBJKsxLtkPRYthrkDh8tv2yo=";
-+      };
-+      "3.11-x86_64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-+        dist = "cp311";
-+        hash = "sha256-M1cd6ZzYmDSfF5eLpi4rg56gJ1+3Bn8xv19uv+rgmH0=";
-+      };
-+      "3.11-aarch64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
-+        dist = "cp311";
-+        hash = "sha256-+HQ8MgqpZ5jSDK+pjql6aMQpX8SHLCOs1eAS/TbLBro=";
-+      };
-+      "3.11-aarch64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp311";
-+        hash = "sha256-EZUvsCLuct6/U7Fp9EgvncXIkL4BSa6Yd5hks6IfG9M=";
-+      };
-+      "3.11-x86_64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp311";
-+        hash = "sha256-EZUvsCLuct6/U7Fp9EgvncXIkL4BSa6Yd5hks6IfG9M=";
-+      };
-+      "3.12-x86_64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-+        dist = "cp312";
-+        hash = "sha256-xgbATzVzQQQvpsdUd959IgT3rlCqKcL3SyTlTIX0f5Y=";
-+      };
-+      "3.12-aarch64-linux" = getSrcFromPypi {
-+        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
-+        dist = "cp312";
-+        hash = "sha256-8gK4Th9oPWRnLdGXERRgCuLlw3NVhyhv+b+0MThfCOg=";
-+      };
-+      "3.12-aarch64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp312";
-+        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
-+      };
-+      "3.12-x86_64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_15_universal2";
-+        dist = "cp312";
-+        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
-+      };
-+    };
++  disabled = pythonOlder "3.9";
 +
-+in buildPythonPackage {
-+  pname = "pulsar-client";
-+  inherit version;
++  src = fetchFromGitHub {
++    owner = "chroma-core";
++    repo = "chroma";
++    rev = "refs/tags/${version}";
++    hash = "sha256-5gI+FE2jx4G/qahATLcYsONfPZZkk1RFFYK5nrpE0Ug=";
++  };
 +
-+  format = "wheel";
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-glItbT8gg5SAySnfx3A9TaPyFmd1R46JpAB1JnjBE5M=";
++  };
 +
-+  src = Srcs."${pythonVersion}-${stdenv.hostPlatform.system}";
++  pythonRelaxDeps = [
++    "orjson"
++  ];
++
++  nativeBuildInputs = [
++    cargo
++    pkg-config
++    protobuf
++    pythonRelaxDepsHook
++    rustc
++    rustPlatform.cargoSetupHook
++    setuptools
++    setuptools-scm
++  ];
++
++  buildInputs = [
++    openssl
++    zstd
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  propagatedBuildInputs = [
++    bcrypt
++    build
++    chroma-hnswlib
++    fastapi
++    grpcio
++    importlib-resources
++    kubernetes
++    mmh3
++    numpy
++    onnxruntime
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-grpc
++    opentelemetry-instrumentation-fastapi
++    opentelemetry-sdk
++    orjson
++    overrides
++    posthog
++    pulsar-client
++    pydantic
++    pypika
++    pyyaml
++    requests
++    tenacity
++    tokenizers
++    tqdm
++    typer
++    typing-extensions
++    uvicorn
++  ];
++
++  nativeCheckInputs = [
++    hypothesis
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "chromadb"
++  ];
++
++  env = {
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
++  pytestFlagsArray = [ "-x" ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTestPaths = [
++    # Tests require network access
++    "chromadb/test/property/test_cross_version_persist.py"
++    "chromadb/test/auth/test_simple_rbac_authz.py"
++    "chromadb/test/ef/test_default_ef.py"
++    "chromadb/test/test_api.py"
++    "chromadb/test/property/"
++    "chromadb/test/stress/"
++  ];
 +
 +  meta = with lib; {
-+    description = "Client for pulsar";
-+    homepage = "https://pypi.org/project/pulsar-client/";
++    description = "The AI-native open-source embedding database";
++    homepage = "https://github.com/chroma-core/chroma";
++    changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c81a96e1a10..6ee8d5e0e508 100644
+index 6ee8d5e0e508..3ba4a1c23803 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10113,6 +10113,8 @@ self: super: with self; {
+@@ -2061,6 +2061,8 @@ self: super: with self; {
  
-   pulp = callPackage ../development/python-modules/pulp { };
+   chroma-hnswlib = callPackage ../development/python-modules/chroma-hnswlib { };
  
-+  pulsar-client = callPackage ../development/python-modules/pulsar-client { };
++  chromadb = callPackage ../development/python-modules/chromadb { };
 +
-   pulsectl-asyncio = callPackage ../development/python-modules/pulsectl-asyncio { };
+   chromaprint = callPackage ../development/python-modules/chromaprint { };
  
-   pulsectl = callPackage ../development/python-modules/pulsectl { };
+   ci-info = callPackage ../development/python-modules/ci-info { };
+@@ -6688,8 +6690,6 @@ self: super: with self; {
+ 
+   llama-index-readers-llama-parse = callPackage ../development/python-modules/llama-index-readers-llama-parse { };
+ 
+-  llama-index-vector-stores-chroma = callPackage ../development/python-modules/llama-index-vector-stores-chroma { };
+-
+   llama-parse = callPackage ../development/python-modules/llama-parse { };
+ 
+   llamaindex-py-client = callPackage ../development/python-modules/llamaindex-py-client { };

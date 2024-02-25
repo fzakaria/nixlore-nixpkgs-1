@@ -1,15 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Antiarchitect" <Antiarchitect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mattermost-desktop 5.5.0 -> 5.6.0
-Date: Sun, 25 Feb 2024 18:49:52 +0000
-Message-ID: <275836.merged.1708886992@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2024 19:45:56 +0000
+Message-ID: <275836.c1963041546@nixpkgs.nixlore.dev>
 In-Reply-To: <275836@nixpkgs.nixlore.dev>
 References: <275836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275836
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275836#issuecomment-1963041546
+X-GitHub-Login: Antiarchitect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff78857306fe68b5be764b4e678c350cc13b240f.
+@jokogr Hi! Should this MR be backported to 23.11 by me or you or at all?

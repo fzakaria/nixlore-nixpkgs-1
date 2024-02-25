@@ -1,42 +1,33 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] uiua: 0.8.0 -> 0.9.5
-Date: Sun, 25 Feb 2024 22:34:09 +0000
-Message-ID: <291447.patch.240d588cb33d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-extensions.uiua-lang.uiua-vscode: 0.0.27 -> 0.0.39
+Date: Sun, 25 Feb 2024 22:34:10 +0000
+Message-ID: <291447.patch.c669777f45c2@nixpkgs.nixlore.dev>
 In-Reply-To: <291447@nixpkgs.nixlore.dev>
 References: <291447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447/commits/240d588cb33d05b8f01cd1e012b85be0d284ca96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447/commits/c669777f45c259472e20986ed61ef2dc38dce295
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ui/uiua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-index 8b11104cb9a0..7a6eee2ae9aa 100644
---- a/pkgs/by-name/ui/uiua/package.nix
-+++ b/pkgs/by-name/ui/uiua/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uiua";
--  version = "0.8.0";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "uiua-lang";
-     repo = "uiua";
-     rev = version;
--    hash = "sha256-JilYPIeJbVf9wgGpLTy8pbMwFRrW7Od+8y0tWwAXU84=";
-+    hash = "sha256-629hJLSGf0LJ+P1j1b87RV6XGgsDaWif1a6+Eo3NmMw=";
-   };
- 
--  cargoHash = "sha256-oXO2TBdKmVIpZD0jLI1CK9b48r3SwdeygcJoUG6HGXo=";
-+  cargoHash = "sha256-ZRiDlsSZ5jjTrOrB/bg2xOcOTsCNFdP0jY0SwZ1zwGU=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isDarwin [
-     rustPlatform.bindgenHook
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 796e8a1efc62..3e9876af1ac8 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3861,8 +3861,8 @@ let
+         mktplcRef = {
+           name = "uiua-vscode";
+           publisher = "uiua-lang";
+-          version = "0.0.27";
+-          sha256 = "sha256-wEY1FZjgiQJ7VrJGZX0SgZqz/14v//jxgrqdafLjIfM=";
++          version = "0.0.39";
++          sha256 = "sha256-B+p5bIwVhzWAdKQPCGPlImQihYCeTtYFTlkZIkgWayk=";
+         };
+         meta = {
+           description = "VSCode language extension for Uiua";

@@ -1,25 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.influxdb3-python: init at 0.3.6
-Date: Sun, 25 Feb 2024 20:56:26 +0000
-Message-ID: <291431.c1963058764@nixpkgs.nixlore.dev>
-In-Reply-To: <291431@nixpkgs.nixlore.dev>
-References: <291431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.17.3-beta -> 0.17.4-beta
+Date: Sun, 25 Feb 2024 20:57:46 +0000
+Message-ID: <291141.c1963059062@nixpkgs.nixlore.dev>
+In-Reply-To: <291141@nixpkgs.nixlore.dev>
+References: <291141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291431#issuecomment-1963058764
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291141#issuecomment-1963059062
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291431` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python312Packages.influxdb3-python
-- python312Packages.influxdb3-python.dist
-
-  2 packages built:
-
-- python311Packages.influxdb3-python
-- python311Packages.influxdb3-python.dist
+Sorry, I erroneously believed `nixos-23.11` was already on `0.17.3`.
+It's still on `0.17.0`, so this can't be backported.

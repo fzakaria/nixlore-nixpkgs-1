@@ -1,35 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/92] nodejs_21: 21.6.1 -> 21.6.2
-Date: Sun, 25 Feb 2024 10:16:52 +0000
-Message-ID: <291328.patch.64706140670f@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/92] haskellPackages.pandoc-cli: install man pages
+Date: Sun, 25 Feb 2024 10:16:53 +0000
+Message-ID: <291328.patch.9138508275cc@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/64706140670f6732f17960fc71e125340b6626b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/9138508275cc7962e195282155887ff8c2f864c0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v21.6.2
-(cherry picked from commit e02399bdd84c9bc2f2414f33e574ba1a8124704f)
 ---
- pkgs/development/web/nodejs/v21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/web/nodejs/v21.nix b/pkgs/development/web/nodejs/v21.nix
-index 1a34a5c9cc75..6a0aa535d41a 100644
---- a/pkgs/development/web/nodejs/v21.nix
-+++ b/pkgs/development/web/nodejs/v21.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "21.6.1";
--  sha256 = "sha256-eoLzVtHcul12bw4dTHUOLhjWKQtxC30ZqHJSQeevH2A=";
-+  version = "21.6.2";
-+  sha256 = "sha256-GRKU1EXR5oADWazIF0UpseGOECFH3F9ZYDDT3OlpMeU=";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index eb286419a37d..6cc22008ab8b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1889,7 +1889,11 @@ self: super: {
+       skylighting-core = self.skylighting-core_0_14;
+     };
+   in {
+-    pandoc-cli = super.pandoc-cli.overrideScope pandoc-cli-overlay;
++    pandoc-cli = overrideCabal (old: {
++      postInstall = ''
++        install -Dm 555 '${self.pandoc}'/share/man/man1/* -t "$out"/share/man/man1/
++      '' + (old.postInstall or "");
++    }) (super.pandoc-cli.overrideScope pandoc-cli-overlay);
+     pandoc_3_1_9 = doDistribute (super.pandoc_3_1_9.overrideScope pandoc-cli-overlay);
+     pandoc-lua-engine = super.pandoc-lua-engine.overrideScope pandoc-cli-overlay;
+   })

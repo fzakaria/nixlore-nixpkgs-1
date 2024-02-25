@@ -1,93 +1,159 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] python311Packages.opentelemetry-instrumentation-fastapi: init at 0.43b0
-Date: Sun, 25 Feb 2024 20:30:13 +0000
-Message-ID: <291429.patch.681d70b6da06@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] python311Packages.pulsar-client: init at 3.4.0
+Date: Sun, 25 Feb 2024 20:30:14 +0000
+Message-ID: <291429.patch.bfd8bf584628@nixpkgs.nixlore.dev>
 In-Reply-To: <291429@nixpkgs.nixlore.dev>
 References: <291429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291429/commits/681d70b6da06dec8ff2f7c85357e01a242a16807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291429/commits/bfd8bf584628e46a07a04e301001b54034ecc251
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://pypi.org/project/pulsar-client/
 ---
- .../default.nix                               | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
+ .../python-modules/pulsar-client/default.nix  | 119 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 121 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pulsar-client/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
+diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
 new file mode 100644
-index 000000000000..41de5bb8b60f
+index 000000000000..65ce904eed4b
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/pulsar-client/default.nix
+@@ -0,0 +1,119 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
-+, fastapi
-+, hatchling
-+, httpx
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-instrumentation-asgi
-+, opentelemetry-semantic-conventions
-+, opentelemetry-test-utils
-+, opentelemetry-util-http
-+, pytestCheckHook
-+, pythonOlder
-+, requests
++, fetchPypi
++, python
 +}:
++let
++  version = "3.4.0";
 +
-+buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-fastapi";
-+  pyproject = true;
++  inherit (python) pythonVersion;
 +
-+  disabled = pythonOlder "3.7";
++  Srcs =
++    let
++      getSrcFromPypi = { platform, dist, hash }: fetchPypi {
++        inherit version platform dist hash;
++        pname = "pulsar_client";
++        format = "wheel";
++        python = dist;
++        abi = dist;
++      };
++    in
++    {
++      "3.9-x86_64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++        dist = "cp39";
++        hash = "sha256-1P5ArMoLZiUkHUoQ/mJccbNj5/7el/op+Qo6cGQ33xE=";
++      };
++      "3.9-aarch64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
++        dist = "cp39";
++        hash = "sha256-11JQZRwMLtt7sK/JlCBqqRyfTVIAVJFN2sL+nAkQgvU=";
++      };
++      "3.9-aarch64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp39";
++        hash = "sha256-dwTGZKosgBr0wtOljp2P+u7xLOig9xcS6Rh/mpbahW8=";
++      };
++      "3.9-x86_64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp39";
++        hash = "sha256-dwTGZKosgBr0wtOljp2P+u7xLOig9xcS6Rh/mpbahW8=";
++      };
++      "3.10-x86_64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++        dist = "cp310";
++        hash = "sha256-swp1kuQsdgNOmo1k1C3VurNhQl+GneVi6cytaY4ZzYg=";
++      };
++      "3.10-aarch64-linux" = getSrcFromPypi {
++        platform = "musllinux_1_1_aarch64";
++        dist = "cp310";
++        hash = "sha256-1ZYwkKeKVkS6JfQdo6bUnqPwDJcrCVuv82WRbcJGQmo=";
++      };
++      "3.10-aarch64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp310";
++        hash = "sha256-6/mdtSRP9pR5KDslYhsHBJKsxLtkPRYthrkDh8tv2yo=";
++      };
++      "3.10-x86_64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp310";
++        hash = "sha256-6/mdtSRP9pR5KDslYhsHBJKsxLtkPRYthrkDh8tv2yo=";
++      };
++      "3.11-x86_64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++        dist = "cp311";
++        hash = "sha256-M1cd6ZzYmDSfF5eLpi4rg56gJ1+3Bn8xv19uv+rgmH0=";
++      };
++      "3.11-aarch64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
++        dist = "cp311";
++        hash = "sha256-+HQ8MgqpZ5jSDK+pjql6aMQpX8SHLCOs1eAS/TbLBro=";
++      };
++      "3.11-aarch64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp311";
++        hash = "sha256-EZUvsCLuct6/U7Fp9EgvncXIkL4BSa6Yd5hks6IfG9M=";
++      };
++      "3.11-x86_64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp311";
++        hash = "sha256-EZUvsCLuct6/U7Fp9EgvncXIkL4BSa6Yd5hks6IfG9M=";
++      };
++      "3.12-x86_64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++        dist = "cp312";
++        hash = "sha256-xgbATzVzQQQvpsdUd959IgT3rlCqKcL3SyTlTIX0f5Y=";
++      };
++      "3.12-aarch64-linux" = getSrcFromPypi {
++        platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
++        dist = "cp312";
++        hash = "sha256-8gK4Th9oPWRnLdGXERRgCuLlw3NVhyhv+b+0MThfCOg=";
++      };
++      "3.12-aarch64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp312";
++        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
++      };
++      "3.12-x86_64-darwin" = getSrcFromPypi {
++        platform = "macosx_10_15_universal2";
++        dist = "cp312";
++        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
++      };
++    };
 +
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-fastapi";
++in buildPythonPackage {
++  pname = "pulsar-client";
++  inherit version;
 +
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
++  format = "wheel";
 +
-+  propagatedBuildInputs = [
-+    fastapi
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-instrumentation-asgi
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
-+  ];
++  src = Srcs."${pythonVersion}-${stdenv.hostPlatform.system}";
 +
-+  nativeCheckInputs = [
-+    httpx
-+    opentelemetry-test-utils
-+    pytestCheckHook
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "opentelemetry.instrumentation.fastapi"
-+  ];
-+
-+  meta = opentelemetry-instrumentation.meta // {
-+    description = "OpenTelemetry Instrumentation for fastapi";
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-fastapi";
++  meta = with lib; {
++    description = "Client for pulsar";
++    homepage = "https://pypi.org/project/pulsar-client/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54664f0f2c97..1c81a96e1a10 100644
+index 1c81a96e1a10..6ee8d5e0e508 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8911,6 +8911,8 @@ self: super: with self; {
+@@ -10113,6 +10113,8 @@ self: super: with self; {
  
-   opentelemetry-instrumentation-django = callPackage ../development/python-modules/opentelemetry-instrumentation-django { };
+   pulp = callPackage ../development/python-modules/pulp { };
  
-+  opentelemetry-instrumentation-fastapi = callPackage ../development/python-modules/opentelemetry-instrumentation-fastapi { };
++  pulsar-client = callPackage ../development/python-modules/pulsar-client { };
 +
-   opentelemetry-instrumentation-flask = callPackage ../development/python-modules/opentelemetry-instrumentation-flask { };
+   pulsectl-asyncio = callPackage ../development/python-modules/pulsectl-asyncio { };
  
-   opentelemetry-instrumentation-grpc = callPackage ../development/python-modules/opentelemetry-instrumentation-grpc { };
+   pulsectl = callPackage ../development/python-modules/pulsectl { };

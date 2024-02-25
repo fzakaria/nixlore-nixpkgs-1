@@ -1,22 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dask-awkward: adjust inputs
+Subject: =?utf-8?q?[PATCH_011/100]_gvfs:_1.52.2_=E2=86=92_1.54.0?=
 Date: Sun, 25 Feb 2024 11:19:45 +0000
-Message-ID: <291337.c1962899615@nixpkgs.nixlore.dev>
-In-Reply-To: <291337@nixpkgs.nixlore.dev>
-References: <291337@nixpkgs.nixlore.dev>
+Message-ID: <291339.patch.5456fd206121@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291337#issuecomment-1962899615
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339/commits/5456fd206121c0b20e9a6dfcc8e6ed1f41c048ee
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.52.2...1.54.0
 
-  4 packages built:
+Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+---
+ pkgs/development/libraries/gvfs/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index 20278435cedf..48ffb0398f61 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -29,7 +29,7 @@
+ , libmtp
+ , gnomeSupport ? false
+ , gnome
+-, gcr
++, gcr_4
+ , glib-networking
+ , gnome-online-accounts
+ , wrapGAppsHook
+@@ -40,17 +40,19 @@
+ , openssh
+ , libsecret
+ , libgdata
++, libmsgraph
+ , python3
++, python3Packages
+ , gsettings-desktop-schemas
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gvfs";
+-  version = "1.52.2";
++  version = "1.54.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor version}/gvfs-${version}.tar.xz";
+-    hash = "sha256-pkOs6qBTyqwNjv+aAV9jbkvRuwnP4nhk40fbZ0YOe5E=";
++    hash = "sha256-9T2B34bC6GzdJRgsLYpmmiI3HoNiPe0bnVQW3Pxt42Y=";
+   };
+ 
+   patches = [
+@@ -100,11 +102,12 @@ stdenv.mkDerivation rec {
+     polkit
+     libcdio-paranoia
+   ] ++ lib.optionals gnomeSupport [
+-    gcr
++    gcr_4
+     glib-networking # TLS support
+     gnome-online-accounts
+     libsecret
+     libgdata
++    libmsgraph
+   ];
+ 
+   mesonFlags = [
+@@ -126,6 +129,7 @@ stdenv.mkDerivation rec {
+     "-Dgoa=false"
+     "-Dkeyring=false"
+     "-Dgoogle=false"
++    "-Donedrive=false"
+   ] ++ lib.optionals (avahi == null) [
+     "-Ddnssd=false"
+   ] ++ lib.optionals (samba == null) [

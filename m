@@ -1,21 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix empty ppdOptions
-Date: Sun, 25 Feb 2024 18:07:05 +0000
-Message-ID: <290240.c1963016604@nixpkgs.nixlore.dev>
-In-Reply-To: <290240@nixpkgs.nixlore.dev>
-References: <290240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ollama: 0.1.24 -> 0.1.26
+Date: Sun, 25 Feb 2024 19:00:24 +0000
+Message-ID: <290363.c1963029943@nixpkgs.nixlore.dev>
+In-Reply-To: <290363@nixpkgs.nixlore.dev>
+References: <290363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290240#issuecomment-1963016604
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290363#issuecomment-1963029943
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > -E   When specified before the -d, -p, or -x options, forces the use of TLS
-> > encryption on the connection to the scheduler. Otherwise, enables the
-> > destination and accepts jobs; this is the same as running the cupsaccept(8)
-> > and cupsenable(8) programs on the destination.
-> > The double meaning of the -E option is an unfortunate historical oddity.
+Yes, I believe it's ready to merge.
 
-Nice find, thank you for the help.
+I'm not sure if cuda works, but since everything else works right, I think it's safe to assume cuda is probably fine too.

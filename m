@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ris58h" <ris58h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix empty ppdOptions
-Date: Sun, 25 Feb 2024 10:50:13 +0000
-Message-ID: <290240.r1899650579@nixpkgs.nixlore.dev>
-In-Reply-To: <290240@nixpkgs.nixlore.dev>
-References: <290240@nixpkgs.nixlore.dev>
+Subject: Re: Package request: exkeymo-web
+Date: Sun, 25 Feb 2024 14:02:40 +0000
+Message-ID: <290553.c1962951180@nixpkgs.nixlore.dev>
+In-Reply-To: <290553@nixpkgs.nixlore.dev>
+References: <290553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290240#pullrequestreview-1899650579
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290553#issuecomment-1962951180
+X-GitHub-Login: ris58h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@imadnyc which Maven version is needed? 
+
+@Freed-Wu PR is welcome

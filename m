@@ -1,40 +1,22 @@
-From: "imlonghao" <imlonghao@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgmatic: added test
-Date: Sun, 25 Feb 2024 12:28:36 +0000
-Message-ID: <290913.rc1501810964@nixpkgs.nixlore.dev>
-In-Reply-To: <290913.rc1501341848@nixpkgs.nixlore.dev>
-References: <290913@nixpkgs.nixlore.dev> <290913.rc1501341848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rPackages.hdf5r: fix compile error
+Date: Sun, 25 Feb 2024 12:38:07 +0000
+Message-ID: <291004.c1962925113@nixpkgs.nixlore.dev>
+In-Reply-To: <291004@nixpkgs.nixlore.dev>
+References: <291004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290913#discussion_r1501810964
-X-GitHub-Login: imlonghao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291004#issuecomment-1962925113
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
-> @@ -100,5 +100,10 @@ in
->  
->      # Workaround: https://github.com/NixOS/nixpkgs/issues/81138
->      systemd.timers.borgmatic.wantedBy = [ "timers.target" ];
-> +
-> +    system.checks = singleton (pkgs.runCommandCC "config validation" { } ''
-> +        ${pkgs.borgmatic}/bin/borgmatic -c ${cfgfile} config validate
-
-> I'm not sure if a missing encryption_passphrase would fail the check though.
-
-It will fail with exit 1
+Everything seems to be working (tested on linux-aarch64):
 
 ```
-# head -2 /etc/borgmatic.d/filebrowser.yaml
-compression: zstd
-encryption_passphrase: ${FILEBROWSER_BORG_PASSPHRASE}
+> hdf5r::h5version()
+hdf5r version 1.3.8 with C-library HDF5 Version  1.14.3 
+[1] "1.14.3"
 
-# borgmatic config validate
-/etc/borgmatic.d/filebrowser.yaml: Error parsing configuration file
-Cannot find variable FILEBROWSER_BORG_PASSPHRASE in environment
 ```
-
-> Do you think it'd make sense to add an option to disable the check like with varnish?
-
-Sounds good

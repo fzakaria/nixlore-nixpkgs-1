@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ollama: 0.1.24 -> 0.1.26
-Date: Sun, 25 Feb 2024 07:39:29 +0000
-Message-ID: <290363.c1962844768@nixpkgs.nixlore.dev>
-In-Reply-To: <290363@nixpkgs.nixlore.dev>
-References: <290363@nixpkgs.nixlore.dev>
+Subject: Re: Package request: exkeymo-web
+Date: Sun, 25 Feb 2024 09:30:49 +0000
+Message-ID: <290553.c1962870960@nixpkgs.nixlore.dev>
+In-Reply-To: <290553@nixpkgs.nixlore.dev>
+References: <290553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290363#issuecomment-1962844768
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290553#issuecomment-1962870960
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it ready to merge?
+I tried packaging it, but it seems like the maven version that it uses uses https which has been disabled since. I think the only way forward is for upstream to update Maven version.

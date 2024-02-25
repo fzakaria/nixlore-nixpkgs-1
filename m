@@ -1,70 +1,74 @@
 From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/92] unbound: 1.18.0 -> 1.19.0
-Date: Sun, 25 Feb 2024 10:16:55 +0000
-Message-ID: <291328.patch.9bd155e6d93c@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/92] nixos/unbound: Fix deprecation warnings
+Date: Sun, 25 Feb 2024 10:16:56 +0000
+Message-ID: <291328.patch.59fe37e50607@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/9bd155e6d93c64a5950ac65a11ab00a4c9a4497f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/59fe37e50607e86bef1fa0b2e08e8c4ebb4bde3c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- switch to finalAttrs
-- remove the patch from upstream
-
-(cherry picked from commit ebb42ada24c4641d6a2efc8d8fd7aa5baf96710a)
+(cherry picked from commit 61f957f87617d6a7c14a815346fc2a91b4ed0ce6)
 ---
- pkgs/tools/networking/unbound/default.nix | 21 ++++++---------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ nixos/tests/unbound.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index a1a908340003..9d5c73286b6f 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -47,24 +47,15 @@
- , gnutls
- }:
+diff --git a/nixos/tests/unbound.nix b/nixos/tests/unbound.nix
+index f6732390b434..39a01259edeb 100644
+--- a/nixos/tests/unbound.nix
++++ b/nixos/tests/unbound.nix
+@@ -106,8 +106,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+               {
+                 name = ".";
+                 forward-addr = [
+-                  (lib.head nodes.authoritative.config.networking.interfaces.eth1.ipv6.addresses).address
+-                  (lib.head nodes.authoritative.config.networking.interfaces.eth1.ipv4.addresses).address
++                  (lib.head nodes.authoritative.networking.interfaces.eth1.ipv6.addresses).address
++                  (lib.head nodes.authoritative.networking.interfaces.eth1.ipv4.addresses).address
+                 ];
+               }
+             ];
+@@ -168,8 +168,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+           "unbound-extra1.conf".text = ''
+             forward-zone:
+             name: "example.local."
+-            forward-addr: ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address}
+-            forward-addr: ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}
++            forward-addr: ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}
++            forward-addr: ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}
+           '';
+           "unbound-extra2.conf".text = ''
+             auth-zone:
+@@ -187,8 +187,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+       client = { lib, nodes, ... }: {
+         imports = [ common ];
+         networking.nameservers = [
+-          (lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address
+-          (lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address
++          (lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address
++          (lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address
+         ];
+         networking.interfaces.eth1.ipv4.addresses = [
+           { address = "192.168.0.10"; prefixLength = 24; }
+@@ -276,7 +276,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+       resolver.wait_for_unit("multi-user.target")
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.18.0";
-+  version = "1.19.0";
+       with subtest("client should be able to query the resolver"):
+-          test(client, ["${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
++          test(client, ["${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
  
-   src = fetchurl {
--    url = "https://nlnetlabs.nl/downloads/unbound/unbound-${version}.tar.gz";
--    hash = "sha256-PalUkKhc/2Qg8m+uC4Skn1ES3xvxt/w0+HJPAggstxI=";
-+    url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-qXUyRohUxhwt5IykFw3oVP07yVyAQ7sM+w/iZgWWZiQ=";
-   };
+       # discard the client we do not need anymore
+       client.shutdown()
+@@ -298,7 +298,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+           ).strip()
  
--  patches = [
--    # Backport: fix libunbound with nettle.
--    (fetchpatch {
--      url = "https://github.com/NLnetLabs/unbound/commit/654a7eab62cbd1844d483cc4a0f2cf2fbcbaf00a.patch";
--      excludes = [ "doc/Changelog" ];
--      hash = "sha256-n3FCeZESFrrn6Wcf28Hb8WZs1eMHWjbsf2WCFOXU3lI=";
--    })
--  ];
--
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+           # Thank you black! Can't really break this line into a readable version.
+-          expected = "example.local. IN forward ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address} ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}"
++          expected = "example.local. IN forward ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address} ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"
+           assert out == expected, f"Expected `{expected}` but got `{out}` instead."
+           local_resolver.fail("sudo -u unauthorizeduser -- unbound-control list_forwards")
  
-   nativeBuildInputs = [ makeWrapper pkg-config ]
-@@ -157,7 +148,7 @@ stdenv.mkDerivation rec {
-   + ''substituteInPlace "$lib/lib/libunbound.la" ''
-   + lib.concatMapStrings
-     (pkg: lib.optionalString (pkg ? dev) " --replace '-L${pkg.dev}/lib' '-L${pkg.out}/lib' --replace '-R${pkg.dev}/lib' '-R${pkg.out}/lib'")
--    (builtins.filter (p: p != null) buildInputs);
-+    (builtins.filter (p: p != null) finalAttrs.buildInputs);
- 
-   passthru.tests = {
-     inherit gnutls;
-@@ -172,4 +163,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ ajs124 ];
-     platforms = platforms.unix;
-   };
--}
-+})

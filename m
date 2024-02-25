@@ -1,35 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/92] nodejs_21: 21.2.0 -> 21.3.0
-Date: Sun, 25 Feb 2024 10:16:28 +0000
-Message-ID: <291328.patch.4d8a876e94a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/92] python311: 3.11.6 -> 3.11.7
+Date: Sun, 25 Feb 2024 10:16:29 +0000
+Message-ID: <291328.patch.2bfa889e92ad@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/4d8a876e94a2f32056f1c2f3ef6a4e9309aeba1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/2bfa889e92ad412a81bd26ed2f3a55bda6ca2781
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v21.3.0
-(cherry picked from commit a0681500a99609124631d2a7576faba6fc5fc865)
+https://docs.python.org/release/3.11.7/whatsnew/changelog.html
+(cherry picked from commit 6f35469b1ebf1c026818112bab66129ecaa29208)
 ---
- pkgs/development/web/nodejs/v21.nix | 4 ++--
+ pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v21.nix b/pkgs/development/web/nodejs/v21.nix
-index af3af652fb71..ddcbc75cd24f 100644
---- a/pkgs/development/web/nodejs/v21.nix
-+++ b/pkgs/development/web/nodejs/v21.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "21.2.0";
--  sha256 = "sha256-1Xyc6jlHZPodmvUeUsdEn3EZPp1ExKgfvt7GU+yCdwc=";
-+  version = "21.3.0";
-+  sha256 = "sha256-q0Fy7IJ/dwxsO0tvMIJBBBN+2kdISOhNVe1Vs0HmdyU=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index e4556d95f0fd..a791dbd41459 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -30,10 +30,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "11";
+-        patch = "6";
++        patch = "7";
+         suffix = "";
+       };
+-      hash = "sha256-D6t4+n8TP084IQxiYNkNfA1ccZhEZBnOBX7HrC5vXzg=";
++      hash = "sha256-GOGqfmb/OlhCPVntIoFaaVTlM0ISLEXfIMlod8Biubc=";
+     };
+   };
+ 

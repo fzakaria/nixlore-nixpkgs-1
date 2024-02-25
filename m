@@ -1,29 +1,28 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lomiri.lomiri-system-settings{,-unwrapped,-security-privacy}: init at 1.0.2
-Date: Sun, 25 Feb 2024 12:30:18 +0000
-Message-ID: <278374.rc1501811222@nixpkgs.nixlore.dev>
-In-Reply-To: <278374.rc1501808739@nixpkgs.nixlore.dev>
-References: <278374@nixpkgs.nixlore.dev> <278374.rc1501808739@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2024 12:52:02 +0000
+Message-ID: <278374.rc1501815020@nixpkgs.nixlore.dev>
+In-Reply-To: <278374.rc1501804974@nixpkgs.nixlore.dev>
+References: <278374@nixpkgs.nixlore.dev> <278374.rc1501804974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278374#discussion_r1501811222
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278374#discussion_r1501815020
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-> @@ -0,0 +1,253 @@
+> diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/wrapper.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/wrapper.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +    qtbase
-> +    qtdeclarative
-> +    ubports-click
-> +    upower
-> +  ];
+> +    )
+> +  '';
 > +
-> +  # QML components and schemas the wrapper needs
-> +  propagatedBuildInputs = [
+> +  passthru.tests.standalone = nixosTests.lomiri-system-settings;
+> +
+> +  meta = {
+> +    description = "${lomiri-system-settings-unwrapped.meta.description} (wrapped)";
+> +    inherit (lomiri-system-settings-unwrapped.meta) homepage changelog license mainProgram maintainers platforms;
 
-For the external plugins like security-privacy, whose schema & QML dependencies are only relevant when their settings pages are included in the wrapping, I figured that propagating them and having the wrapper collect everything in its `buildInputs` for the final wrapping made sense. I started this for the included plugins from the unwrapped main package as well, but forgot to remove the stuff from the wrapper that I had already copy-pasted over.
-
-Do you think this approach makes sense, even extended to the included plugins? Then I'd be in favour of throwing duplicated stuff out of the wrapper instead.
+1.  The possible impact is that the `Source` provided by https://search.nixos.org/packages will point to unwrapped files since they share `meta.position`.  this is the case with `mate.mate-settings-daemon` and `wayfire`
+2.  copy-pasting is for the convenience of reading. You can know the description at a glance without looking at another file.

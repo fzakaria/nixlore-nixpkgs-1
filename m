@@ -1,41 +1,15 @@
-From: "Isidor Zeuner" <nix@quidecco.pl>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/92] stdenv: disregard xz exit status in order to fix subtle decompression issues
-Date: Sun, 25 Feb 2024 10:16:47 +0000
-Message-ID: <291328.patch.ea7f363dfee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/92] Merge pull request #288225 from NixOS/backport-288208-to-staging-23.11
+Date: Sun, 25 Feb 2024 10:16:48 +0000
+Message-ID: <291328.patch.515db9270a71@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/ea7f363dfee18a1bbc98d98e5b46eaf08811d508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/515db9270a71a7b1c10d7937d1b96f3e0487c69d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a subtle bug with unpacking `tar.xz` archives which seems to happen only on some setups, and sometimes not in a reproducible manner (https://github.com/NixOS/nixpkgs/issues/278130, https://github.com/NixOS/nixpkgs/issues/20950). On the last occurrence, it could be tracked down to `xz` failing from a `SIGPIPE`, which can happen when it's connected to `tar` through a pipe and `tar` exits earlier (see e.g. https://www.linuxquestions.org/questions/slackware-14/%5Bpatch%5D-tar-issuing-a-sigpipe-in-installpkg-4175637923/ or https://bugs.gentoo.org/573642#c5).
-
-Since `tar` should be able by itself to detect whether the archive is complete, I suggest to disregard the exit code from the `xz` invocation, done in this PR.
-
-Fixes  https://github.com/NixOS/nixpkgs/issues/278130 (script tested here: https://github.com/NixOS/nixpkgs/pull/286579)
-Probably also fixes https://github.com/NixOS/nixpkgs/issues/20950 (issue not reproduced here, feedback therefore welcome)
----
- pkgs/stdenv/generic/setup.sh | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 780ef709683b..b671d82b1597 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1044,7 +1044,11 @@ _defaultUnpack() {
-         case "$fn" in
-             *.tar.xz | *.tar.lzma | *.txz)
-                 # Don't rely on tar knowing about .xz.
--                xz -d < "$fn" | tar xf - --warning=no-timestamp
-+                # Since tar does not control the decompression, we need to
-+                # disregard the error code from the xz invocation. Otherwise,
-+                # it can happen that tar exits earlier, causing xz to fail
-+                # from a SIGPIPE.
-+                (xz -d < "$fn"; true) | tar xf - --warning=no-timestamp
-                 ;;
-             *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
-                 # GNU tar can automatically select the decompression method
+[nixlore: commit 515db9270a71a7b1c10d7937d1b96f3e0487c69d is a merge and has no patch of its own.]

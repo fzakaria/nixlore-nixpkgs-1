@@ -1,22 +1,32 @@
-From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
-Date: Sun, 25 Feb 2024 17:25:58 +0000
-Message-ID: <291208.rc1501863293@nixpkgs.nixlore.dev>
-In-Reply-To: <291208.rc1501785954@nixpkgs.nixlore.dev>
-References: <291208@nixpkgs.nixlore.dev> <291208.rc1501785954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddsmt: init at 2.0.3
+Date: Sun, 25 Feb 2024 17:26:41 +0000
+Message-ID: <291341.rc1501863429@nixpkgs.nixlore.dev>
+In-Reply-To: <291341.patch.42ac57986eb3@nixpkgs.nixlore.dev>
+References: <291341@nixpkgs.nixlore.dev> <291341.patch.42ac57986eb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#discussion_r1501863293
-X-GitHub-Login: A1ca7raz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291341#discussion_r1501863429
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-> @@ -9,8 +9,23 @@
->  , fetchpatch
->  , makeBinaryWrapper
->  , nixosTests
-> +, enableLocalIcons ? true
+> diff --git a/pkgs/by-name/dd/ddsmt/package.nix b/pkgs/by-name/dd/ddsmt/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +let
+> +  version = "2.0.3";
+> +in
+> +python3Packages.buildPythonApplication {
+> +  inherit version;
+> +
+> +  pname = "ddsmt";
 
-The iconpak includes both png and svg versions of icons, so the size may double.
+That being said,
+
+```suggestion
+  pname = "ddsmt";
+  inherit version;
+```

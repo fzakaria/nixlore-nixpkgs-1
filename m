@@ -1,40 +1,47 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightdm-gtk-greeter: 2.0.8 -> 2.0.9
-Date: Sun, 25 Feb 2024 10:39:02 +0000
-Message-ID: <291332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightdm-gtk-greeter: 2.0.8 -> 2.0.9
+Date: Sun, 25 Feb 2024 10:39:03 +0000
+Message-ID: <291332.patch.ba9add0e57a2@nixpkgs.nixlore.dev>
+In-Reply-To: <291332@nixpkgs.nixlore.dev>
+References: <291332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291332/commits/ba9add0e57a2b8e512b1f8a9196e1702638cf727
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Xubuntu/lightdm-gtk-greeter/compare/lightdm-gtk-greeter-2.0.8...lightdm-gtk-greeter-2.0.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/291332
-base-commit: e9f22fb5cbc9d90d9cf58c7f8d2e9d7664fe1b1d
+ pkgs/applications/display-managers/lightdm/gtk-greeter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+index 1a949c4dc0a3..4ceeeb9f6b5d 100644
+--- a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
++++ b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+@@ -16,12 +16,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lightdm-gtk-greeter";
+-  version = "2.0.8";
++  version = "2.0.9";
+ 
+   src = fetchurl {
+     # Release tarball differs from source tarball.
+     url = "https://github.com/Xubuntu/lightdm-gtk-greeter/releases/download/lightdm-gtk-greeter-${version}/lightdm-gtk-greeter-${version}.tar.gz";
+-    sha256 = "vvuzAMezT/IYZf28iBIB9zD8fFYOngHRfomelHcVBhM=";
++    hash = "sha256-yP3xmKqaP50NrQtI3+I8Ine3kQfo/PxillKQ8QgfZF0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     substituteInPlace "$out/share/xgreeters/lightdm-gtk-greeter.desktop" \
+-      --replace "Exec=lightdm-gtk-greeter" "Exec=$out/bin/lightdm-gtk-greeter"
++      --replace-fail "Exec=lightdm-gtk-greeter" "Exec=$out/bin/lightdm-gtk-greeter"
+   '';
+ 
+   passthru.xgreeters = linkFarm "lightdm-gtk-greeter-xgreeters" [{

@@ -1,27 +1,27 @@
 From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
-Date: Sun, 25 Feb 2024 17:41:19 +0000
-Message-ID: <287565.rc1501865695@nixpkgs.nixlore.dev>
-In-Reply-To: <287565.patch.924437f5de26@nixpkgs.nixlore.dev>
-References: <287565@nixpkgs.nixlore.dev> <287565.patch.924437f5de26@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2024 17:47:06 +0000
+Message-ID: <287565.rc1501866599@nixpkgs.nixlore.dev>
+In-Reply-To: <287565.patch.712a04c693f2@nixpkgs.nixlore.dev>
+References: <287565@nixpkgs.nixlore.dev> <287565.patch.712a04c693f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#discussion_r1501865695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#discussion_r1501866599
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
-> @@ -0,0 +1,208 @@
+> diff --git a/pkgs/servers/pingvin-share/backend.nix b/pkgs/servers/pingvin-share/backend.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +      wants = [ "network-online.target" "pingvin-share-backend.service" ];
-> +      after = [ "network-online.target" "pingvin-share-backend.service" ];
+> +buildNpmPackage {
+> +  pname = "pingvin-share-backend";
+> +  inherit version;
 > +
-> +      environment = {
-> +        PORT = toString cfg.frontend.port;
-> +        API_URL = "${if cfg.settings.https then "https" else "http"}://${cfg.settings.hostname}";
-> +      };
-> +      path = with pkgs; [ cfg.frontend.package ];
+> +  src = "${src}/backend";
+> +
+> +  postPatch = ''
+> +    cp ${./backend-package-lock.json} package-lock.json
 
-Unnecessary `with pkgs`.
+Why is this necessary? I've been running my own package of pingvin-share successfully without a custom lock file. It's preferred to avoid checking in lock files because they bloat nixpkgs.

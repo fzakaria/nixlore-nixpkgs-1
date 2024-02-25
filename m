@@ -1,29 +1,17 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neatvnc: 0.7.2 -> 0.8.0
-Date: Sun, 25 Feb 2024 13:01:37 +0000
-Message-ID: <291354.rc1501816785@nixpkgs.nixlore.dev>
-In-Reply-To: <291354.patch.f22e87469615@nixpkgs.nixlore.dev>
-References: <291354@nixpkgs.nixlore.dev> <291354.patch.f22e87469615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-oauth: 0.11.0 -> 0.11.1
+Date: Sun, 25 Feb 2024 13:05:36 +0000
+Message-ID: <291349.r1899674314@nixpkgs.nixlore.dev>
+In-Reply-To: <291349@nixpkgs.nixlore.dev>
+References: <291349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291354#discussion_r1501816785
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291349#pullrequestreview-1899674314
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/neatvnc/default.nix b/pkgs/development/libraries/neatvnc/default.nix
-> @@ -15,13 +15,13 @@
-> [...]
-> +  version = "0.8.0";
->  
->    src = fetchFromGitHub {
->      owner = "any1";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-S2LMD15MYd/t/Z8B1OQ0hVrZQLR6Gf4LB45mhmDwblg=";
-> +    sha256 = "sha256-BArEaQa+CNGzIoENsZSj9seFx9qdCLWiejh6EvpTch8=";
+Approved.
 
-```suggestion
-    hash = "sha256-BArEaQa+CNGzIoENsZSj9seFx9qdCLWiejh6EvpTch8=";
-```
+Reviewed-by: shyim <shyim@users.noreply.github.com>

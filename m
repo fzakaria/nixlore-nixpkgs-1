@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.278 -> 0.0.282
-Date: Sun, 25 Feb 2024 10:43:05 +0000
-Message-ID: <291334.patch.730f3c482e65@nixpkgs.nixlore.dev>
-In-Reply-To: <291334@nixpkgs.nixlore.dev>
-References: <291334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] himalaya: 1.0.0-beta.2 -> 1.0.0-beta.3
+Date: Sun, 25 Feb 2024 10:44:31 +0000
+Message-ID: <291335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291334/commits/730f3c482e65c8b73bbe7a80685acb44e9047208
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291335
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 721d976e8f4e..e95b9eb99905 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -4,7 +4,7 @@ let
-     if stdenv.isLinux then {
-       stable = "0.0.43";
-       ptb = "0.0.71";
--      canary = "0.0.278";
-+      canary = "0.0.282";
-       development = "0.0.13";
-     } else {
-       stable = "0.0.294";
-@@ -25,7 +25,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-ypnw/CDY02jD8xLpJvS4Y7GjahgvUhcmV7zSDaVkNpk=";
-+        hash = "sha256-+Ijl/yPa7DVzVKOWTxCu6FxIsschIqYa+tYBnnKdCBA=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+https://github.com/soywod/himalaya/releases/tag/v1.0.0-beta.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291335
+base-commit: e9f22fb5cbc9d90d9cf58c7f8d2e9d7664fe1b1d

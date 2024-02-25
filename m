@@ -1,17 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: add systemd files
-Date: Sun, 25 Feb 2024 14:24:46 +0000
-Message-ID: <291353.c1962957321@nixpkgs.nixlore.dev>
-In-Reply-To: <291353@nixpkgs.nixlore.dev>
-References: <291353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemoji: 0.3.0 -> 0.4.0
+Date: Sun, 25 Feb 2024 14:26:39 +0000
+Message-ID: <291163.r1899689848@nixpkgs.nixlore.dev>
+In-Reply-To: <291163@nixpkgs.nixlore.dev>
+References: <291163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291353#issuecomment-1962957321
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291163#pullrequestreview-1899689848
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As said, my prefered way was to path the `ExecStart`, either providing appropriate patch files or using `substituteInPlace`.
+Approved.
 
-I am fine though with merging as is, and iterating over it.
+Reviewed-by: Laurent2916 <Laurent2916@users.noreply.github.com>

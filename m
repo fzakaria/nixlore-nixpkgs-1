@@ -1,35 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/92] haskellPackages.pandoc-cli: install man pages
-Date: Sun, 25 Feb 2024 10:16:53 +0000
-Message-ID: <291328.patch.9138508275cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/92] dnsmasq: 2.89 -> 2.90
+Date: Sun, 25 Feb 2024 10:16:54 +0000
+Message-ID: <291328.patch.45612b402fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/9138508275cc7962e195282155887ff8c2f864c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/45612b402fc9f2699204589ce74705c8aa658bcc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Fixes CVE-2023-50387 and CVE-2023-50868.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index eb286419a37d..6cc22008ab8b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1889,7 +1889,11 @@ self: super: {
-       skylighting-core = self.skylighting-core_0_14;
-     };
-   in {
--    pandoc-cli = super.pandoc-cli.overrideScope pandoc-cli-overlay;
-+    pandoc-cli = overrideCabal (old: {
-+      postInstall = ''
-+        install -Dm 555 '${self.pandoc}'/share/man/man1/* -t "$out"/share/man/man1/
-+      '' + (old.postInstall or "");
-+    }) (super.pandoc-cli.overrideScope pandoc-cli-overlay);
-     pandoc_3_1_9 = doDistribute (super.pandoc_3_1_9.overrideScope pandoc-cli-overlay);
-     pandoc-lua-engine = super.pandoc-lua-engine.overrideScope pandoc-cli-overlay;
-   })
+Announcement:
+https://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/2024q1/017430.html
+(cherry picked from commit ca5d04d64e82f05a29d5fbada7f8794b6e8b4214)
+---
+ pkgs/tools/networking/dnsmasq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+index 43d2124d682b..c63c2fa4fbbc 100644
+--- a/pkgs/tools/networking/dnsmasq/default.nix
++++ b/pkgs/tools/networking/dnsmasq/default.nix
+@@ -18,11 +18,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "dnsmasq";
+-  version = "2.89";
++  version = "2.90";
+ 
+   src = fetchurl {
+     url = "https://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-Ar0jA0bPC51ZCfXhUd8WiycHEDeF62FrVmhYVa3rtgk=";
++    hash = "sha256-jlAwm9g3v+yWSagS4GbAm2mItz10m30pPAbFfUahCeQ=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

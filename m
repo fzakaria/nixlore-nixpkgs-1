@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix empty ppdOptions
-Date: Sun, 25 Feb 2024 23:08:00 +0000
-Message-ID: <290240.merged.1708902480@nixpkgs.nixlore.dev>
-In-Reply-To: <290240@nixpkgs.nixlore.dev>
-References: <290240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubioath-flutter: 6.3.1 -> 6.4.0
+Date: Sun, 25 Feb 2024 23:24:09 +0000
+Message-ID: <290185.merged.1708903449@nixpkgs.nixlore.dev>
+In-Reply-To: <290185@nixpkgs.nixlore.dev>
+References: <290185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290240
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290185
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fcbb05a2c0effc15f9dc2522112293b5007fc95.
+Merged into master as 47dabda9be453ae62c0920992b62f08c825c6440.

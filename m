@@ -1,33 +1,39 @@
-From: "ajs124" <git@ajs124.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/92] nss_esr: 3.90.1 -> 3.90.2
-Date: Sun, 25 Feb 2024 10:17:00 +0000
-Message-ID: <291328.patch.c847b386e700@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/92] openexr_3: 3.2.1 -> 3.2.2
+Date: Sun, 25 Feb 2024 10:17:01 +0000
+Message-ID: <291328.patch.3dcd05823af3@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/c847b386e70040f22ab0a692a02fbaf6fa17b167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/3dcd05823af38c4dc588beaae76e6002d30e1ed4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/0mGqYctJ0EQ
-Fixes CVE-2023-5388
-
-(cherry picked from commit 2e06e4d3dfdb75ac95e85d501b1c4368d0fdc298)
+(cherry picked from commit 2f765c46213ecfee94597ec7cd341d977c9213a0)
 ---
- pkgs/development/libraries/nss/esr.nix | 4 ++--
+ pkgs/development/libraries/openexr/3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index 63308f385036..95c9aa0e1997 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "3.90.1";
--  hash = "sha256-5Fx0p2WP/LbGIqfhm6+zEab71UZPWBubCUGBEKQIsX8=";
-+  version = "3.90.2";
-+  hash = "sha256-4r/LhKilkSeEhw/rl2IRAn5xMJ74W5ACg7fX0e4GQxA=";
- }
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 826c7b2c854f..a59c9795b223 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    hash = "sha256-ycn2RbHM/vIDUGGGnfNZ0Zm0qjjKRRNhkMD11PkpGF0=";
++    hash = "sha256-7KBjZpImSaW4GiK0ZCpMcjBPQ9aMmN5LW+/m6lkGK68=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];

@@ -1,17 +1,24 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/traefik: use formats.toml to generate config
-Date: Sun, 25 Feb 2024 21:20:15 +0000
-Message-ID: <291432.r1899752400@nixpkgs.nixlore.dev>
-In-Reply-To: <291432@nixpkgs.nixlore.dev>
-References: <291432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpy-cli: init at 1.1.0
+Date: Sun, 25 Feb 2024 21:20:32 +0000
+Message-ID: <291422.rc1501899812@nixpkgs.nixlore.dev>
+In-Reply-To: <291422.r1899752432@nixpkgs.nixlore.dev>
+References: <291422@nixpkgs.nixlore.dev> <291422.r1899752432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291432#pullrequestreview-1899752400
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291422#discussion_r1501899812
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32172,6 +32172,8 @@ with pkgs;
+>  
+>    hpmyroom = libsForQt5.callPackage ../applications/networking/hpmyroom { };
+>  
+> +  httpy-cli = callPackage ../applications/networking/httpy-cli { };
+> +
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+```suggestion
+```

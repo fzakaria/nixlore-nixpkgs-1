@@ -1,74 +1,15 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/92] nixos/unbound: Fix deprecation warnings
-Date: Sun, 25 Feb 2024 10:16:56 +0000
-Message-ID: <291328.patch.59fe37e50607@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/92] Merge staging-next-23.11 into staging-23.11
+Date: Sun, 25 Feb 2024 10:16:57 +0000
+Message-ID: <291328.patch.7d82592a8380@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/59fe37e50607e86bef1fa0b2e08e8c4ebb4bde3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/7d82592a838096305b45cae09b18d1ea23035ee5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61f957f87617d6a7c14a815346fc2a91b4ed0ce6)
----
- nixos/tests/unbound.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/tests/unbound.nix b/nixos/tests/unbound.nix
-index f6732390b434..39a01259edeb 100644
---- a/nixos/tests/unbound.nix
-+++ b/nixos/tests/unbound.nix
-@@ -106,8 +106,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-               {
-                 name = ".";
-                 forward-addr = [
--                  (lib.head nodes.authoritative.config.networking.interfaces.eth1.ipv6.addresses).address
--                  (lib.head nodes.authoritative.config.networking.interfaces.eth1.ipv4.addresses).address
-+                  (lib.head nodes.authoritative.networking.interfaces.eth1.ipv6.addresses).address
-+                  (lib.head nodes.authoritative.networking.interfaces.eth1.ipv4.addresses).address
-                 ];
-               }
-             ];
-@@ -168,8 +168,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-           "unbound-extra1.conf".text = ''
-             forward-zone:
-             name: "example.local."
--            forward-addr: ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address}
--            forward-addr: ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}
-+            forward-addr: ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}
-+            forward-addr: ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}
-           '';
-           "unbound-extra2.conf".text = ''
-             auth-zone:
-@@ -187,8 +187,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-       client = { lib, nodes, ... }: {
-         imports = [ common ];
-         networking.nameservers = [
--          (lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address
--          (lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address
-+          (lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address
-+          (lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address
-         ];
-         networking.interfaces.eth1.ipv4.addresses = [
-           { address = "192.168.0.10"; prefixLength = 24; }
-@@ -276,7 +276,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-       resolver.wait_for_unit("multi-user.target")
- 
-       with subtest("client should be able to query the resolver"):
--          test(client, ["${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
-+          test(client, ["${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
- 
-       # discard the client we do not need anymore
-       client.shutdown()
-@@ -298,7 +298,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-           ).strip()
- 
-           # Thank you black! Can't really break this line into a readable version.
--          expected = "example.local. IN forward ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address} ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}"
-+          expected = "example.local. IN forward ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address} ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"
-           assert out == expected, f"Expected `{expected}` but got `{out}` instead."
-           local_resolver.fail("sudo -u unauthorizeduser -- unbound-control list_forwards")
- 
+[nixlore: commit 7d82592a838096305b45cae09b18d1ea23035ee5 is a merge and has no patch of its own.]

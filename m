@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arcticons-sans: init at 0.580
-Date: Sun, 25 Feb 2024 19:00:31 +0000
-Message-ID: <278709.merged.1708887631@nixpkgs.nixlore.dev>
-In-Reply-To: <278709@nixpkgs.nixlore.dev>
-References: <278709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Sun, 25 Feb 2024 22:06:18 +0000
+Message-ID: <278984.r1899759821@nixpkgs.nixlore.dev>
+In-Reply-To: <278984@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278709
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#pullrequestreview-1899759821
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e474340ed0592ca21c1398d88dd89bf7100e881.
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>

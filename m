@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spox: init at 0.10.2
-Date: Sun, 25 Feb 2024 21:32:21 +0000
-Message-ID: <289864.c1963068084@nixpkgs.nixlore.dev>
-In-Reply-To: <289864@nixpkgs.nixlore.dev>
-References: <289864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv4: 4.7.0 -> 4.9.0
+Date: Sun, 25 Feb 2024 22:15:04 +0000
+Message-ID: <289994.rc1501908478@nixpkgs.nixlore.dev>
+In-Reply-To: <289994.rc1501881919@nixpkgs.nixlore.dev>
+References: <289994@nixpkgs.nixlore.dev> <289994.rc1501881919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289864#issuecomment-1963068084
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289994#discussion_r1501908478
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICR, if this is a Python library then it should be put on python-packages.nix.
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -315,11 +307,12 @@ effectiveStdenv.mkDerivation {
+> [...]
+>        [ VideoDecodeAcceleration bzip2 ]
+> -    ++ lib.optionals enableGStreamer (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good ])
+> +    ++ lib.optionals (enableGStreamer && effectiveStdenv.isLinux) (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good elfutils orc libunwind zstd ])
+>      ++ lib.optional enableOvis ogre
+>      ++ lib.optional enableGPhoto2 libgphoto2
+>      ++ lib.optional enableDC1394 libdc1394
+>      ++ lib.optional enableEigen eigen
+> +    ++ lib.optional enableVA libva
+
+I did a thing.

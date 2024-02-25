@@ -1,28 +1,23 @@
 From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vimPlugins.autolist-nvim: init at 2023-07-07
-Date: Sun, 25 Feb 2024 06:07:04 +0000
-Message-ID: <291299.c1962826323@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2024 06:07:24 +0000
+Message-ID: <291299.c1962826385@nixpkgs.nixlore.dev>
 In-Reply-To: <291299@nixpkgs.nixlore.dev>
 References: <291299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291299#issuecomment-1962826323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291299#issuecomment-1962826385
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  208 packages built:
 
-- vimPlugins.YouCompleteMe
-
-  207 packages built:
-
+- astroid
 - spacevim
-- vim-darwin
-- vim-darwin.xxd
 - vim-full
 - vim-full.xxd
 - vimPlugins.ChatGPT-nvim
@@ -30,6 +25,7 @@ Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nix
 - vimPlugins.LazyVim
 - vimPlugins.SchemaStore-nvim
 - vimPlugins.SpaceVim
+- vimPlugins.YouCompleteMe
 - vimPlugins.ale
 - vimPlugins.alpha-nvim
 - vimPlugins.astrotheme
@@ -227,7 +223,4 @@ Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nix
 - vimPlugins.vimux
 - vimPlugins.vista-vim
 - vimPlugins.vscode-nvim
-
-----
-
-The package that failed to build also fails to build prior to this PR (same failure can be seen in OfBorg running against last PR that merged for the `ycmd` package which is a dependency of the `vimPlugins.YouCompleteMe` package). The failure occurs when running tests, so I am not sure if that qualifies the package for being marked broken for Darwin systems or not.
+- vimacs

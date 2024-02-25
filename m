@@ -1,31 +1,233 @@
-From: "Mathew Polzin" <matt.polzin@gmail.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.nvim-spectre: update vendored rust dependency's hash
-Date: Sun, 25 Feb 2024 06:04:28 +0000
-Message-ID: <291299.patch.7d10a86bebda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.autolist-nvim: init at 2023-07-07
+Date: Sun, 25 Feb 2024 06:07:04 +0000
+Message-ID: <291299.c1962826323@nixpkgs.nixlore.dev>
 In-Reply-To: <291299@nixpkgs.nixlore.dev>
 References: <291299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291299/commits/7d10a86bebda2dd005354b65c1a13a4d152d8a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291299#issuecomment-1962826323
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 68ce88387fa9..da1b4b6bea20 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -998,7 +998,7 @@
-         inherit (old) version src;
-         sourceRoot = "source/spectre_oxi";
- 
--        cargoHash = "sha256-822+3s6FJVqBRYJAL/89bJfGv8fNhSN3nQelB29mXvQ=";
-+        cargoHash = "sha256-gCGuD5kipgfR0Le8npNmyBxNsUq0PavXvKkxkiPx13E=";
- 
- 
-         preCheck = ''
+  1 package failed to build:
+
+- vimPlugins.YouCompleteMe
+
+  207 packages built:
+
+- spacevim
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LazyVim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.ale
+- vimPlugins.alpha-nvim
+- vimPlugins.astrotheme
+- vimPlugins.asyncrun-vim
+- vimPlugins.autoclose-nvim
+- vimPlugins.autolist-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bluloco-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.chadtree
+- vimPlugins.citruszest-nvim
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-snippy
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-vim
+- vimPlugins.coq-artifacts
+- vimPlugins.coq_nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.doom-one-nvim
+- vimPlugins.dracula-vim
+- vimPlugins.dropbar-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.gbprod-nord
+- vimPlugins.gleam-vim
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.image-nvim
+- vimPlugins.knap
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lh-vim-lib
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.midnight-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-go
+- vimPlugins.neotest-jest
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-vitest
+- vimPlugins.netman-nvim
+- vimPlugins.nfnl
+- vimPlugins.no-clown-fiesta-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-dap-go
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-highlight-colors
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-snippy
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.bass
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.chatito
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.d
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.faust
+- vimPlugins.nvim-treesitter-parsers.fennel
+- vimPlugins.nvim-treesitter-parsers.fidl
+- vimPlugins.nvim-treesitter-parsers.gdscript
+- vimPlugins.nvim-treesitter-parsers.gitattributes
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.hlsplaylist
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.meson
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.muttrc
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.pem
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.poe_filter
+- vimPlugins.nvim-treesitter-parsers.printf
+- vimPlugins.nvim-treesitter-parsers.properties
+- vimPlugins.nvim-treesitter-parsers.puppet
+- vimPlugins.nvim-treesitter-parsers.readline
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.sourcepawn
+- vimPlugins.nvim-treesitter-parsers.svelte
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.tmux
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.vim
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wgsl_bevy
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.xcompose
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.zathurarc
+- vimPlugins.nvim-web-devicons
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.package-info-nvim
+- vimPlugins.phha-zenburn
+- vimPlugins.plantuml-syntax
+- vimPlugins.playground
+- vimPlugins.quarto-nvim
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.splitjoin-vim
+- vimPlugins.sqlite-lua
+- vimPlugins.srcery-vim
+- vimPlugins.ssr
+- vimPlugins.statuscol-nvim
+- vimPlugins.tabout-nvim
+- vimPlugins.telekasten-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.text-case-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.ultimate-autopair-nvim
+- vimPlugins.unison
+- vimPlugins.vim-airline
+- vimPlugins.vim-dirvish
+- vimPlugins.vim-dispatch
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-gh-line
+- vimPlugins.vim-matchup
+- vimPlugins.vim-nix
+- vimPlugins.vim-plug
+- vimPlugins.vim-pluto
+- vimPlugins.vim-sneak
+- vimPlugins.vim-snippets
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-wakatime
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.vimux
+- vimPlugins.vista-vim
+- vimPlugins.vscode-nvim
+
+----
+
+The package that failed to build also fails to build prior to this PR (same failure can be seen in OfBorg running against last PR that merged for the `ycmd` package which is a dependency of the `vimPlugins.YouCompleteMe` package). The failure occurs when running tests, so I am not sure if that qualifies the package for being marked broken for Darwin systems or not.

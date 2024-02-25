@@ -1,25 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: unstable-2023-10-31 -> 0-unstable-2024-02-24
-Date: Sun, 25 Feb 2024 03:05:23 +0000
-Message-ID: <290962.rc1501733659@nixpkgs.nixlore.dev>
-In-Reply-To: <290962.rc1501146822@nixpkgs.nixlore.dev>
-References: <290962@nixpkgs.nixlore.dev> <290962.rc1501146822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: fix dotnet executables in darwin sandbox
+Date: Sun, 25 Feb 2024 03:42:41 +0000
+Message-ID: <290684.c1962802055@nixpkgs.nixlore.dev>
+In-Reply-To: <290684@nixpkgs.nixlore.dev>
+References: <290684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290962#discussion_r1501733659
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684#issuecomment-1962802055
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-> @@ -5,13 +5,13 @@
->  
->  python3.pkgs.toPythonModule (python3.pkgs.buildPythonApplication rec {
->    pname = "searxng";
-> -  version = "unstable-2023-10-31";
-> +  version = "unstable-2024-02-23";
+The CSSM message happens during this call:
 
-```suggestion
-  version = "0-unstable-2024-02-23";
+https://github.com/dotnet/runtime/blob/79dd9bae9bb881eb716b608577c4cedc6c9cba72/src/native/libs/System.Security.Cryptography.Native.Apple/pal_x509_macos.c#L165
+
+when importing `trustedroots/codesignctl.pem` from the dotnet sdk (or in various other places, presumably).
+
+This is enough to stop it from happening:
 ```
+  propagatedSandboxProfile = ''
+    (allow file-read* (subpath "/private/var/db/mds/system"))
+    (allow mach-lookup (global-name "com.apple.SecurityServer")
+                       (global-name "com.apple.system.opendirectoryd.membership"))
+  '';
+```
+However, adding `(global-name "com.apple.system.opendirectoryd.membership")` actually breaks swift compilation in the sandbox:
+```
+      <unknown>:0: error: unable to open output file '/var/folders/gv/h8ywq8n17qbbz2580q_xvxrh00009d/C/clang/ModuleCache/1RS2WDL635IPR/SwiftShims-3QEU35XW0SRF7.pcm': 'Operation not permitted'
+      <unknown>:0: error: could not build Objective-C module 'SwiftShims'
+```
+Without it, it puts the module cache in `~/.cache/`.  With it, it uses `/var/folders`.

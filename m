@@ -1,40 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sagemaker: 2.208.0 -> 2.210.0
-Date: Sun, 25 Feb 2024 18:56:24 +0000
-Message-ID: <291407.patch.0a2214b15f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <291407@nixpkgs.nixlore.dev>
-References: <291407@nixpkgs.nixlore.dev>
+Subject: llvmPackage_17.mlir: cmake files are broken
+Date: Sun, 25 Feb 2024 18:57:02 +0000
+Message-ID: <291408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291407/commits/0a2214b15f9f37392cbe985cfc568794d7c0938f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291408
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index e1423c9270e7..1fc9889da7a6 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.208.0";
-+  version = "2.210.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "sagemaker-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9YcYRwwa5P31jZpDrsewBY+r2kjRmoGM8CkXqAMilvE=";
-+    hash = "sha256-LRBN8jChycHZKKO2SeYHbYwBKGE6qh9qUdGdvmMXdSQ=";
-   };
- 
-   nativeBuildInputs = [
+Steps to reproduce the behavior:
+1. Build a package that depends on mlir via cmake and get the following error:
+```console
+CMake Error at /nix/store/zjjkxmbpwxh6w8f3gg145k9zg1wvl432-mlir-17.0.6-dev/lib/cmake/mlir/MLIRTargets.cmake:2017 (message):
+  The imported target "MLIRPresburger" references the file
+
+     "/nix/store/zjjkxmbpwxh6w8f3gg145k9zg1wvl432-mlir-17.0.6-dev/lib/libMLIRPresburger.a"
+
+  but this file does not exist.  Possible reasons include:
+
+  * The file was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and contained
+
+     "/nix/store/zjjkxmbpwxh6w8f3gg145k9zg1wvl432-mlir-17.0.6-dev/lib/cmake/mlir/MLIRTargets.cmake"
+
+  but not all the files it references.
+
+Call Stack (most recent call first):
+  /nix/store/zjjkxmbpwxh6w8f3gg145k9zg1wvl432-mlir-17.0.6-dev/lib/cmake/mlir/MLIRConfig.cmake:36 (include)
+```
+Now it wasn't quite obvious to me at first, but I have a theory what is happening here:
+The the package has an `out` and `dev` output, thus the static libraries end up in the `out` output, while the cmake files end up in the `dev` output. I don't really know how output splitting works, but I guess that nix simply replaces all references to the `$out` path, for each output pretending there's only a single such out path, therefore creating a path where the static libraries don't actually exists.
+
+This is further confirmed looking at the store paths of the out output:
+- which mlir-tblgen
+/nix/store/8qd7dxd0skkf6hqmfhqb5k9r3hgh61mp-mlir-17.0.6/bin/mlir-tblgen
+- ls /nix/store/8qd7dxd0skkf6hqmfhqb5k9r3hgh61mp-mlir-17.0.6/lib/libMLIRPresburger.a
+/nix/store/8qd7dxd0skkf6hqmfhqb5k9r3hgh61mp-mlir-17.0.6/lib/libMLIRPresburger.a
+(out output store path + path from the cmake output above)
+- ls /nix/store/8qd7dxd0skkf6hqmfhqb5k9r3hgh61mp-mlir-17.0.6/lib/cmake
+ls: cannot access '/nix/store/8qd7dxd0skkf6hqmfhqb5k9r3hgh61mp-mlir-17.0.6/lib/cmake': No such file or directory
+(no cmake in the out output store path)
+- ls /nix/store/zjjkxmbpwxh6w8f3gg145k9zg1wvl432-mlir-17.0.6-dev/lib/
+cmake
+(the dev output contains only cmake in the lib directory)
+
+### Additional context
+
+I've built mlir locally with `outputs = ["out"]`, and the error is gone.
+
+### Notify maintainers
+
+@lxsameer @dtzWill @Ericson2314 @lovek323 @alyssais @RaitoBezarius @rrbutani @sternenseemann
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291408

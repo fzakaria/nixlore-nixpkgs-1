@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.7.1 -> 2.8.0
-Date: Sun, 25 Feb 2024 12:25:39 +0000
-Message-ID: <287800.c1962920888@nixpkgs.nixlore.dev>
-In-Reply-To: <287800@nixpkgs.nixlore.dev>
-References: <287800@nixpkgs.nixlore.dev>
+Subject: Re: `virtualisation.oci-containers.containers.<name>.login` fails when the registry is down or you're offline
+Date: Sun, 25 Feb 2024 13:32:33 +0000
+Message-ID: <287673.closed.1708867953@nixpkgs.nixlore.dev>
+In-Reply-To: <287673@nixpkgs.nixlore.dev>
+References: <287673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287800#issuecomment-1962920888
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287673
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/pr-stuck-with-incomplete-ofborg-test-that-should-have-been-skipped/40276/1
+Closed.

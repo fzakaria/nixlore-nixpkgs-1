@@ -1,94 +1,429 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] bitwarden: remove unused patch
-Date: Sun, 25 Feb 2024 19:14:43 +0000
-Message-ID: <291410.patch.e4999e399377@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bitwarden: move to pkgs/by-name
+Date: Sun, 25 Feb 2024 19:14:44 +0000
+Message-ID: <291410.patch.eec60b7f3cdc@nixpkgs.nixlore.dev>
 In-Reply-To: <291410@nixpkgs.nixlore.dev>
 References: <291410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291410/commits/e4999e399377a32686a80cac56f65bf798237529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291410/commits/eec60b7f3cdcbdd41baf90e9b7e3a9247709eae0
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../security/bitwarden/electron-27.patch      | 69 -------------------
- 1 file changed, 69 deletions(-)
- delete mode 100644 pkgs/tools/security/bitwarden/electron-27.patch
+ pkgs/by-name/bi/bitwarden/package.nix     | 191 ++++++++++++++++++++++
+ pkgs/tools/security/bitwarden/default.nix | 191 ----------------------
+ pkgs/top-level/all-packages.nix           |   2 -
+ 3 files changed, 191 insertions(+), 193 deletions(-)
+ create mode 100644 pkgs/by-name/bi/bitwarden/package.nix
+ delete mode 100644 pkgs/tools/security/bitwarden/default.nix
 
-diff --git a/pkgs/tools/security/bitwarden/electron-27.patch b/pkgs/tools/security/bitwarden/electron-27.patch
+diff --git a/pkgs/by-name/bi/bitwarden/package.nix b/pkgs/by-name/bi/bitwarden/package.nix
+new file mode 100644
+index 000000000000..5ed43dc6b3b6
+--- /dev/null
++++ b/pkgs/by-name/bi/bitwarden/package.nix
+@@ -0,0 +1,191 @@
++{ lib
++, buildNpmPackage
++, cargo
++, copyDesktopItems
++, dbus
++, electron_28
++, fetchFromGitHub
++, fetchpatch2
++, glib
++, gnome
++, gtk3
++, jq
++, libsecret
++, makeDesktopItem
++, makeWrapper
++, moreutils
++, napi-rs-cli
++, nodejs_18
++, patchutils_0_4_2
++, pkg-config
++, python3
++, runCommand
++, rustc
++, rustPlatform
++}:
++
++let
++  description = "A secure and free password manager for all of your devices";
++  icon = "bitwarden";
++  electron = electron_28;
++in buildNpmPackage rec {
++  pname = "bitwarden";
++  version = "2024.2.0";
++
++  src = fetchFromGitHub {
++    owner = "bitwarden";
++    repo = "clients";
++    rev = "desktop-v${version}";
++    hash = "sha256-nCjcwe+7Riml/J0hAVv/t6/oHIDPhwFD5A3iQ/LNR5Y=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/bitwarden/clients/pull/7508
++      url = "https://github.com/amarshall/bitwarden-clients/commit/e85fa4ef610d9dd05bd22a9b93d54b0c7901776d.patch";
++      hash = "sha256-P9MTsiNbAb2kKo/PasIm9kGm0lQjuVUxAJ3Fh1DfpzY=";
++    })
++  ];
++
++  nodejs = nodejs_18;
++
++  makeCacheWritable = true;
++  npmFlags = [ "--legacy-peer-deps" ];
++  npmWorkspace = "apps/desktop";
++  npmDepsHash = "sha256-GJl9pVwFWEg9yku9IXLcu2XMJZz+ZoQOxCf1TrW715Y=";
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    name = "${pname}-${version}";
++    inherit src;
++    patches = map
++      (patch: runCommand
++        (builtins.baseNameOf patch)
++        { nativeBuildInputs = [ patchutils_0_4_2 ]; }
++        ''
++          < ${patch} filterdiff -p1 --include=${lib.escapeShellArg cargoRoot}'/*' > $out
++        ''
++      )
++      patches;
++    patchFlags = [ "-p4" ];
++    sourceRoot = "${src.name}/${cargoRoot}";
++    hash = "sha256-KJUz5hvdsurnohUWRZedXvuWMnLtR0dcdTeHtJGrZBs=";
++  };
++  cargoRoot = "apps/desktop/desktop_native";
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  nativeBuildInputs = [
++    cargo
++    copyDesktopItems
++    jq
++    makeWrapper
++    moreutils
++    napi-rs-cli
++    pkg-config
++    python3
++    rustc
++    rustPlatform.cargoCheckHook
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    libsecret
++  ];
++
++  preBuild = ''
++    if [[ $(jq --raw-output '.devDependencies.electron' < package.json | grep -E --only-matching '^[0-9]+') != ${lib.escapeShellArg (lib.versions.major electron.version)} ]]; then
++      echo 'ERROR: electron version mismatch'
++      exit 1
++    fi
++  '';
++
++  postBuild = ''
++    pushd apps/desktop
++
++    # desktop_native/index.js loads a file of that name regarldess of the libc being used
++    mv desktop_native/desktop_native.* desktop_native/desktop_native.linux-x64-musl.node
++
++    npm exec electron-builder -- \
++      --dir \
++      -c.electronDist=${electron}/libexec/electron \
++      -c.electronVersion=${electron.version}
++
++    popd
++  '';
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    dbus
++    (gnome.gnome-keyring.override { useWrappedDaemon = false; })
++  ];
++
++  checkFlags = [
++    "--skip=password::password::tests::test"
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd ${cargoRoot}
++    export HOME=$(mktemp -d)
++    export -f cargoCheckHook runHook _eval _callImplicitHook
++    export cargoCheckType=release
++    dbus-run-session \
++      --config-file=${dbus}/share/dbus-1/session.conf \
++      -- bash -e -c cargoCheckHook
++    popd
++
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++
++    pushd apps/desktop/dist/linux-unpacked
++    mkdir -p $out/opt/Bitwarden
++    cp -r locales resources{,.pak} $out/opt/Bitwarden
++    popd
++
++    makeWrapper '${electron}/bin/electron' "$out/bin/bitwarden" \
++      --add-flags $out/opt/Bitwarden/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --set-default ELECTRON_IS_DEV 0 \
++      --inherit-argv0
++
++    pushd apps/desktop/resources/icons
++    for icon in *.png; do
++      dir=$out/share/icons/hicolor/"''${icon%.png}"/apps
++      mkdir -p "$dir"
++      cp "$icon" "$dir"/${icon}.png
++    done
++    popd
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "bitwarden";
++      exec = "bitwarden %U";
++      inherit icon;
++      comment = description;
++      desktopName = "Bitwarden";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  meta = {
++    changelog = "https://github.com/bitwarden/clients/releases/tag/${src.rev}";
++    inherit description;
++    homepage = "https://bitwarden.com";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ amarshall kiwi ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "bitwarden";
++  };
++}
+diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
 deleted file mode 100644
-index 5b2af2ce30f4..000000000000
---- a/pkgs/tools/security/bitwarden/electron-27.patch
+index 5ed43dc6b3b6..000000000000
+--- a/pkgs/tools/security/bitwarden/default.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
--From e2c15e826fe9d4d2d12868ef5409e423e3191b58 Mon Sep 17 00:00:00 2001
--From: Daniel James Smith <2670567+djsmith85@users.noreply.github.com>
--Date: Fri, 8 Dec 2023 13:07:46 +0100
--Subject: [PATCH] Bump electron to v27.1.3 (#7134)
+@@ -1,191 +0,0 @@
+-{ lib
+-, buildNpmPackage
+-, cargo
+-, copyDesktopItems
+-, dbus
+-, electron_28
+-, fetchFromGitHub
+-, fetchpatch2
+-, glib
+-, gnome
+-, gtk3
+-, jq
+-, libsecret
+-, makeDesktopItem
+-, makeWrapper
+-, moreutils
+-, napi-rs-cli
+-, nodejs_18
+-, patchutils_0_4_2
+-, pkg-config
+-, python3
+-, runCommand
+-, rustc
+-, rustPlatform
+-}:
 -
--Co-authored-by: Daniel James Smith <djsmith85@users.noreply.github.com>
+-let
+-  description = "A secure and free password manager for all of your devices";
+-  icon = "bitwarden";
+-  electron = electron_28;
+-in buildNpmPackage rec {
+-  pname = "bitwarden";
+-  version = "2024.2.0";
 -
--(cherry picked from commit d76602343f36d8e17a9b0204e0290488456c96d5)
-----
-- apps/desktop/electron-builder.json | 2 +-
-- package-lock.json                  | 8 ++++----
-- package.json                       | 2 +-
-- 3 files changed, 6 insertions(+), 6 deletions(-)
+-  src = fetchFromGitHub {
+-    owner = "bitwarden";
+-    repo = "clients";
+-    rev = "desktop-v${version}";
+-    hash = "sha256-nCjcwe+7Riml/J0hAVv/t6/oHIDPhwFD5A3iQ/LNR5Y=";
+-  };
 -
--diff --git a/apps/desktop/electron-builder.json b/apps/desktop/electron-builder.json
--index 69d1c0074f..a12870bd96 100644
----- a/apps/desktop/electron-builder.json
--+++ b/apps/desktop/electron-builder.json
--@@ -19,7 +19,7 @@
--     "**/node_modules/@bitwarden/desktop-native/index.js",
--     "**/node_modules/@bitwarden/desktop-native/desktop_native.${platform}-${arch}*.node"
--   ],
---  "electronVersion": "25.9.1",
--+  "electronVersion": "27.1.3",
--   "generateUpdatesFilesForAllChannels": true,
--   "publish": {
--     "provider": "generic",
--diff --git a/package-lock.json b/package-lock.json
--index 3f0afde95b..9b7b2dbcd9 100644
----- a/package-lock.json
--+++ b/package-lock.json
--@@ -125,7 +125,7 @@
--         "cross-env": "7.0.3",
--         "css-loader": "6.8.1",
--         "del": "6.1.1",
---        "electron": "25.9.1",
--+        "electron": "27.1.3",
--         "electron-builder": "23.6.0",
--         "electron-log": "5.0.0",
--         "electron-reload": "2.0.0-alpha.1",
--@@ -20173,9 +20173,9 @@
--       }
--     },
--     "node_modules/electron": {
---      "version": "25.9.1",
---      "resolved": "https://registry.npmjs.org/electron/-/electron-25.9.1.tgz",
---      "integrity": "sha512-Uo/Fh7igjoUXA/f90iTATZJesQEArVL1uLA672JefNWTLymdKSZkJKiCciu/Xnd0TS6qvdIOUGuJFSTQnKskXQ==",
--+      "version": "27.1.3",
--+      "resolved": "https://registry.npmjs.org/electron/-/electron-27.1.3.tgz",
--+      "integrity": "sha512-7eD8VMhhlL5J531OOawn00eMthUkX1e3qN5Nqd7eMK8bg5HxQBrn8bdPlvUEnCano9KhrVwaDnGeuzWoDOGpjQ==",
--       "dev": true,
--       "hasInstallScript": true,
--       "dependencies": {
--diff --git a/package.json b/package.json
--index 9ee884b31d..4a5c3513fd 100644
----- a/package.json
--+++ b/package.json
--@@ -88,7 +88,7 @@
--     "cross-env": "7.0.3",
--     "css-loader": "6.8.1",
--     "del": "6.1.1",
---    "electron": "25.9.1",
--+    "electron": "27.1.3",
--     "electron-builder": "23.6.0",
--     "electron-log": "5.0.0",
--     "electron-reload": "2.0.0-alpha.1",
---- 
--2.42.0
+-  patches = [
+-    (fetchpatch2 {
+-      # https://github.com/bitwarden/clients/pull/7508
+-      url = "https://github.com/amarshall/bitwarden-clients/commit/e85fa4ef610d9dd05bd22a9b93d54b0c7901776d.patch";
+-      hash = "sha256-P9MTsiNbAb2kKo/PasIm9kGm0lQjuVUxAJ3Fh1DfpzY=";
+-    })
+-  ];
 -
+-  nodejs = nodejs_18;
+-
+-  makeCacheWritable = true;
+-  npmFlags = [ "--legacy-peer-deps" ];
+-  npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-GJl9pVwFWEg9yku9IXLcu2XMJZz+ZoQOxCf1TrW715Y=";
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    name = "${pname}-${version}";
+-    inherit src;
+-    patches = map
+-      (patch: runCommand
+-        (builtins.baseNameOf patch)
+-        { nativeBuildInputs = [ patchutils_0_4_2 ]; }
+-        ''
+-          < ${patch} filterdiff -p1 --include=${lib.escapeShellArg cargoRoot}'/*' > $out
+-        ''
+-      )
+-      patches;
+-    patchFlags = [ "-p4" ];
+-    sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-KJUz5hvdsurnohUWRZedXvuWMnLtR0dcdTeHtJGrZBs=";
+-  };
+-  cargoRoot = "apps/desktop/desktop_native";
+-
+-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-
+-  nativeBuildInputs = [
+-    cargo
+-    copyDesktopItems
+-    jq
+-    makeWrapper
+-    moreutils
+-    napi-rs-cli
+-    pkg-config
+-    python3
+-    rustc
+-    rustPlatform.cargoCheckHook
+-    rustPlatform.cargoSetupHook
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk3
+-    libsecret
+-  ];
+-
+-  preBuild = ''
+-    if [[ $(jq --raw-output '.devDependencies.electron' < package.json | grep -E --only-matching '^[0-9]+') != ${lib.escapeShellArg (lib.versions.major electron.version)} ]]; then
+-      echo 'ERROR: electron version mismatch'
+-      exit 1
+-    fi
+-  '';
+-
+-  postBuild = ''
+-    pushd apps/desktop
+-
+-    # desktop_native/index.js loads a file of that name regarldess of the libc being used
+-    mv desktop_native/desktop_native.* desktop_native/desktop_native.linux-x64-musl.node
+-
+-    npm exec electron-builder -- \
+-      --dir \
+-      -c.electronDist=${electron}/libexec/electron \
+-      -c.electronVersion=${electron.version}
+-
+-    popd
+-  '';
+-
+-  doCheck = true;
+-
+-  nativeCheckInputs = [
+-    dbus
+-    (gnome.gnome-keyring.override { useWrappedDaemon = false; })
+-  ];
+-
+-  checkFlags = [
+-    "--skip=password::password::tests::test"
+-  ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    pushd ${cargoRoot}
+-    export HOME=$(mktemp -d)
+-    export -f cargoCheckHook runHook _eval _callImplicitHook
+-    export cargoCheckType=release
+-    dbus-run-session \
+-      --config-file=${dbus}/share/dbus-1/session.conf \
+-      -- bash -e -c cargoCheckHook
+-    popd
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir $out
+-
+-    pushd apps/desktop/dist/linux-unpacked
+-    mkdir -p $out/opt/Bitwarden
+-    cp -r locales resources{,.pak} $out/opt/Bitwarden
+-    popd
+-
+-    makeWrapper '${electron}/bin/electron' "$out/bin/bitwarden" \
+-      --add-flags $out/opt/Bitwarden/resources/app.asar \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+-      --set-default ELECTRON_IS_DEV 0 \
+-      --inherit-argv0
+-
+-    pushd apps/desktop/resources/icons
+-    for icon in *.png; do
+-      dir=$out/share/icons/hicolor/"''${icon%.png}"/apps
+-      mkdir -p "$dir"
+-      cp "$icon" "$dir"/${icon}.png
+-    done
+-    popd
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "bitwarden";
+-      exec = "bitwarden %U";
+-      inherit icon;
+-      comment = description;
+-      desktopName = "Bitwarden";
+-      categories = [ "Utility" ];
+-    })
+-  ];
+-
+-  meta = {
+-    changelog = "https://github.com/bitwarden/clients/releases/tag/${src.rev}";
+-    inherit description;
+-    homepage = "https://bitwarden.com";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ amarshall kiwi ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "bitwarden";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e351d8e7fb5..5cdd353de596 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3552,8 +3552,6 @@ with pkgs;
+ 
+   biscuit-cli = callPackage ../tools/security/biscuit-cli { };
+ 
+-  bitwarden = callPackage ../tools/security/bitwarden { };
+-
+   bitwarden-cli = callPackage ../tools/security/bitwarden/cli.nix { };
+ 
+   inherit (callPackages ../tools/security/bitwarden-directory-connector { }) bitwarden-directory-connector-cli bitwarden-directory-connector;

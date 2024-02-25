@@ -1,35 +1,102 @@
 From: "liam-murphy14" <liam.murphy137@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add liammurphy14
-Date: Sun, 25 Feb 2024 19:21:50 +0000
-Message-ID: <291414.patch.5db3e0691911@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] electron-chromedriver: init at 29.0.1
+Date: Sun, 25 Feb 2024 19:21:51 +0000
+Message-ID: <291414.patch.e97de3c0ef66@nixpkgs.nixlore.dev>
 In-Reply-To: <291414@nixpkgs.nixlore.dev>
 References: <291414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291414/commits/5db3e06919112738b104ab3d5cfd43388c8c9fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291414/commits/e97de3c0ef66fdd4f95528e32e55d95ce06a98aa
 X-GitHub-Login: liam-murphy14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../el/electron-chromedriver/package.nix      | 77 +++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/el/electron-chromedriver/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e89b81ec0e96..9c56d674b6e3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10881,6 +10881,12 @@
-     githubId = 1769386;
-     name = "Liam Diprose";
-   };
-+  liammurphy14 = {
-+    email = "liam.murphy137@gmail.com";
-+    github = "liam-murphy14";
-+    githubId = 54590679;
-+    name = "Liam Murphy";
+diff --git a/pkgs/by-name/el/electron-chromedriver/package.nix b/pkgs/by-name/el/electron-chromedriver/package.nix
+new file mode 100644
+index 000000000000..93ad085cb81a
+--- /dev/null
++++ b/pkgs/by-name/el/electron-chromedriver/package.nix
+@@ -0,0 +1,77 @@
++{ pkgs, lib, stdenv, fetchzip, autoPatchelfHook, libxcb }:
++let
++  allSpecs = {
++    x86_64-linux = {
++      system = "linux-x64";
++      hash = "sha256-6FsvmU97Rdr6wRxgp14YsrTN2O6IZOWvZy6mvzoPzkc=";
++    };
++
++    aarch64-linux = {
++      system = "linux-arm64";
++      hash = "sha256-YuOEZ0EK4qWIUeUZsQWdvCAoERtdsN43kmQyb9j3GVA=";
++    };
++
++    x86_64-darwin = {
++      system = "darwin-x64";
++      hash = "sha256-IHO9jTnekgVLFWoGZUyjQVZkQWm+ZeVIxYTkTuON9wE=";
++    };
++
++    aarch64-darwin = {
++      system = "darwin-arm64";
++      hash = "sha256-jVifLkWTilmU+AlcDuEsoDkobGk56wLsnl9nTraaNSQ=";
++    };
 +  };
-   liassica = {
-     email = "git-commit.jingle869@aleeas.com";
-     github = "Liassica";
++
++  spec = allSpecs.${stdenv.hostPlatform.system}
++    or (throw "missing electron chromedriver binary for ${stdenv.hostPlatform.system}");
++  # corresponds to chromedriver 122.0.6261.57
++  version = "29.0.1";
++  # darwin distributions come with libffmpeg dependecy + icudtl.dat file
++  darwinInstallLines = ''
++    cp $src/libffmpeg.dylib $out/bin/libffmpeg.dylib
++    cp $src/icudtl.dat $out/bin/icudtl.dat
++  '';
++in
++
++stdenv.mkDerivation {
++  pname = "electron-chromedriver";
++  version = version;
++
++  src = fetchzip {
++    url = "https://github.com/electron/electron/releases/download/v${version}/chromedriver-v${version}-${spec.system}.zip";
++    hash = spec.hash;
++    stripRoot = false; # this .zip is a flat list of files, not a zipped directory
++  };
++
++  nativeBuildInputs = lib.lists.optional (!stdenv.isDarwin) autoPatchelfHook;
++
++  buildInputs = with pkgs; [
++    stdenv.cc.cc.lib glib libxcb nspr nss
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -m777 -D $src/chromedriver $out/bin/chromedriver
++  '' + (lib.optionalString stdenv.isDarwin darwinInstallLines) + ''
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.electronjs.org/";
++    description = "A WebDriver server for running Selenium tests on Chrome";
++    longDescription = ''
++      WebDriver is an open source tool for automated testing of webapps across
++      many browsers. It provides capabilities for navigating to web pages, user
++      input, JavaScript execution, and more. ChromeDriver is a standalone
++      server that implements the W3C WebDriver standard. This is
++      an unofficial build of ChromeDriver compiled by the Electronjs
++      project.
++    '';
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ liammurphy14 ];
++    platforms = attrNames allSpecs;
++    mainProgram = "chromedriver";
++  };
++
++}

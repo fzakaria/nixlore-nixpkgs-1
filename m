@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor-utils: fix aa-remove-unknown read check
-Date: Sun, 25 Feb 2024 11:46:39 +0000
-Message-ID: <285915.c1962906822@nixpkgs.nixlore.dev>
-In-Reply-To: <285915@nixpkgs.nixlore.dev>
-References: <285915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] build-support/php: set `COMPOSER_ROOT_VERSION` environment variable
+Date: Sun, 25 Feb 2024 12:24:47 +0000
+Message-ID: <285828.rc1501810253@nixpkgs.nixlore.dev>
+In-Reply-To: <285828.patch.8d0197fe1e40@nixpkgs.nixlore.dev>
+References: <285828@nixpkgs.nixlore.dev> <285828.patch.8d0197fe1e40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285915#issuecomment-1962906822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828#discussion_r1501810253
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/php-packages/phpcs/default.nix b/pkgs/development/php-packages/phpcs/default.nix
+> @@ -1,35 +1,27 @@
+> -{ mkDerivation, fetchurl, makeWrapper, lib, php }:
+> +{ stdenv
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1474
+File can be removed, it is now dead code.

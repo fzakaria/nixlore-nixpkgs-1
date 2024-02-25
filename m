@@ -1,40 +1,54 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] processing: help wrapper find libgl
-Date: Sun, 25 Feb 2024 05:48:08 +0000
-Message-ID: <291298.patch.7095b0a3953f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] processing: preserve pre/post phase hooks
+Date: Sun, 25 Feb 2024 05:48:09 +0000
+Message-ID: <291298.patch.ba7c7a0969db@nixpkgs.nixlore.dev>
 In-Reply-To: <291298@nixpkgs.nixlore.dev>
 References: <291298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291298/commits/7095b0a3953fcddb9602098cd63424f632fa3083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291298/commits/ba7c7a0969db20db48920be0e5393d7f5b812b5b
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/processing/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/processing/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
-index 65cd2bea4770..c58e5de5619f 100644
+index c58e5de5619f..3df5013cc078 100644
 --- a/pkgs/applications/graphics/processing/default.nix
 +++ b/pkgs/applications/graphics/processing/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, jogl, rsync, ffmpeg, batik, wrapGAppsHook }:
-+{ lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, jogl, rsync, ffmpeg, batik, wrapGAppsHook, libGL }:
- let
-   buildNumber = "1293";
-   vaqua = fetchurl {
-@@ -89,9 +89,11 @@ stdenv.mkDerivation rec {
-     ln -s ${jdk} $out/share/${pname}/java
-     makeWrapper $out/share/${pname}/processing $out/bin/processing \
-       ''${gappsWrapperArgs[@]} \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
-       --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd
-     makeWrapper $out/share/${pname}/processing-java $out/bin/processing-java \
-       ''${gappsWrapperArgs[@]} \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
-       --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd
+@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
+   dontWrapGApps = true;
+ 
+   buildPhase = ''
++    runHook preBuild
++
+     echo "tarring jdk"
+     tar --checkpoint=10000 -czf build/linux/jdk-17.0.8-${arch}.tgz ${jdk}
+     cp ${ant}/lib/ant/lib/{ant.jar,ant-launcher.jar} app/lib/
+@@ -78,9 +80,13 @@ stdenv.mkDerivation rec {
+     cd build
+     ant build
+     cd ..
++
++    runHook postBuild
    '';
  
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/share/
+     mkdir -p $out/share/applications/
+     cp -dp build/linux/${pname}.desktop $out/share/applications/
+@@ -95,6 +101,8 @@ stdenv.mkDerivation rec {
+       ''${gappsWrapperArgs[@]} \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
+       --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {

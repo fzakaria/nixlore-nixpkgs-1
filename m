@@ -1,47 +1,94 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] bitwarden-desktop: rename from bitwarden; misc cleanup
-Date: Sun, 25 Feb 2024 19:14:42 +0000
-Message-ID: <291410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] bitwarden: remove unused patch
+Date: Sun, 25 Feb 2024 19:14:43 +0000
+Message-ID: <291410.patch.e4999e399377@nixpkgs.nixlore.dev>
+In-Reply-To: <291410@nixpkgs.nixlore.dev>
+References: <291410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291410/commits/e4999e399377a32686a80cac56f65bf798237529
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../security/bitwarden/electron-27.patch      | 69 -------------------
+ 1 file changed, 69 deletions(-)
+ delete mode 100644 pkgs/tools/security/bitwarden/electron-27.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291410
-base-commit: cff84a2086451a31a552a672da95f132bd7c10af
+diff --git a/pkgs/tools/security/bitwarden/electron-27.patch b/pkgs/tools/security/bitwarden/electron-27.patch
+deleted file mode 100644
+index 5b2af2ce30f4..000000000000
+--- a/pkgs/tools/security/bitwarden/electron-27.patch
++++ /dev/null
+@@ -1,69 +0,0 @@
+-From e2c15e826fe9d4d2d12868ef5409e423e3191b58 Mon Sep 17 00:00:00 2001
+-From: Daniel James Smith <2670567+djsmith85@users.noreply.github.com>
+-Date: Fri, 8 Dec 2023 13:07:46 +0100
+-Subject: [PATCH] Bump electron to v27.1.3 (#7134)
+-
+-Co-authored-by: Daniel James Smith <djsmith85@users.noreply.github.com>
+-
+-(cherry picked from commit d76602343f36d8e17a9b0204e0290488456c96d5)
+----
+- apps/desktop/electron-builder.json | 2 +-
+- package-lock.json                  | 8 ++++----
+- package.json                       | 2 +-
+- 3 files changed, 6 insertions(+), 6 deletions(-)
+-
+-diff --git a/apps/desktop/electron-builder.json b/apps/desktop/electron-builder.json
+-index 69d1c0074f..a12870bd96 100644
+---- a/apps/desktop/electron-builder.json
+-+++ b/apps/desktop/electron-builder.json
+-@@ -19,7 +19,7 @@
+-     "**/node_modules/@bitwarden/desktop-native/index.js",
+-     "**/node_modules/@bitwarden/desktop-native/desktop_native.${platform}-${arch}*.node"
+-   ],
+--  "electronVersion": "25.9.1",
+-+  "electronVersion": "27.1.3",
+-   "generateUpdatesFilesForAllChannels": true,
+-   "publish": {
+-     "provider": "generic",
+-diff --git a/package-lock.json b/package-lock.json
+-index 3f0afde95b..9b7b2dbcd9 100644
+---- a/package-lock.json
+-+++ b/package-lock.json
+-@@ -125,7 +125,7 @@
+-         "cross-env": "7.0.3",
+-         "css-loader": "6.8.1",
+-         "del": "6.1.1",
+--        "electron": "25.9.1",
+-+        "electron": "27.1.3",
+-         "electron-builder": "23.6.0",
+-         "electron-log": "5.0.0",
+-         "electron-reload": "2.0.0-alpha.1",
+-@@ -20173,9 +20173,9 @@
+-       }
+-     },
+-     "node_modules/electron": {
+--      "version": "25.9.1",
+--      "resolved": "https://registry.npmjs.org/electron/-/electron-25.9.1.tgz",
+--      "integrity": "sha512-Uo/Fh7igjoUXA/f90iTATZJesQEArVL1uLA672JefNWTLymdKSZkJKiCciu/Xnd0TS6qvdIOUGuJFSTQnKskXQ==",
+-+      "version": "27.1.3",
+-+      "resolved": "https://registry.npmjs.org/electron/-/electron-27.1.3.tgz",
+-+      "integrity": "sha512-7eD8VMhhlL5J531OOawn00eMthUkX1e3qN5Nqd7eMK8bg5HxQBrn8bdPlvUEnCano9KhrVwaDnGeuzWoDOGpjQ==",
+-       "dev": true,
+-       "hasInstallScript": true,
+-       "dependencies": {
+-diff --git a/package.json b/package.json
+-index 9ee884b31d..4a5c3513fd 100644
+---- a/package.json
+-+++ b/package.json
+-@@ -88,7 +88,7 @@
+-     "cross-env": "7.0.3",
+-     "css-loader": "6.8.1",
+-     "del": "6.1.1",
+--    "electron": "25.9.1",
+-+    "electron": "27.1.3",
+-     "electron-builder": "23.6.0",
+-     "electron-log": "5.0.0",
+-     "electron-reload": "2.0.0-alpha.1",
+--- 
+-2.42.0
+-

@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcachegrind: fix graphviz missing at runtime
-Date: Sun, 25 Feb 2024 11:06:03 +0000
-Message-ID: <286546.merged.1708859163@nixpkgs.nixlore.dev>
-In-Reply-To: <286546@nixpkgs.nixlore.dev>
-References: <286546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/getty: add option to autologin once per boot
+Date: Sun, 25 Feb 2024 11:33:02 +0000
+Message-ID: <286310.c1962903117@nixpkgs.nixlore.dev>
+In-Reply-To: <286310@nixpkgs.nixlore.dev>
+References: <286310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286546
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286310#issuecomment-1962903117
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf7b3d10e736f8a2bf864b20a663d40e7767b4f.
+@GrahamcOfBorg test simple gnupg

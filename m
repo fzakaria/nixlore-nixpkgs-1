@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/92] nodejs_20: 20.11.0 -> 20.11.1
-Date: Sun, 25 Feb 2024 10:16:51 +0000
-Message-ID: <291328.patch.28f8ab2ebb1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/92] nodejs_21: 21.6.1 -> 21.6.2
+Date: Sun, 25 Feb 2024 10:16:52 +0000
+Message-ID: <291328.patch.64706140670f@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/28f8ab2ebb1ef2591cd6334c331ea3bf86257500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/64706140670f6732f17960fc71e125340b6626b8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.11.1
-(cherry picked from commit 60bbd39dd746fbda929814e917b71e9c0378d5ef)
+Changelog: https://github.com/nodejs/node/releases/tag/v21.6.2
+(cherry picked from commit e02399bdd84c9bc2f2414f33e574ba1a8124704f)
 ---
- pkgs/development/web/nodejs/v20.nix | 4 ++--
+ pkgs/development/web/nodejs/v21.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index d1a75dcdf7e5..5b75793e8f69 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
+diff --git a/pkgs/development/web/nodejs/v21.nix b/pkgs/development/web/nodejs/v21.nix
+index 1a34a5c9cc75..6a0aa535d41a 100644
+--- a/pkgs/development/web/nodejs/v21.nix
++++ b/pkgs/development/web/nodejs/v21.nix
 @@ -8,8 +8,8 @@ let
  in
  buildNodejs {
    inherit enableNpm;
--  version = "20.11.0";
--  sha256 = "sha256-MYB+vu6wScU/F2XkqVrtaUdqS2lt0QDLU5q2aNeVC0A=";
-+  version = "20.11.1";
-+  sha256 = "sha256-d4E+2/P38W0tNdM1NEPe5OYdXuhNnjE4x1OKPAylIJ4=";
+-  version = "21.6.1";
+-  sha256 = "sha256-eoLzVtHcul12bw4dTHUOLhjWKQtxC30ZqHJSQeevH2A=";
++  version = "21.6.2";
++  sha256 = "sha256-GRKU1EXR5oADWazIF0UpseGOECFH3F9ZYDDT3OlpMeU=";
    patches = [
-     ./revert-arm64-pointer-auth.patch
      ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch

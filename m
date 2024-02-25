@@ -1,26 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/92] staging-next-23.11 iteration 5 - 2024-02-25
-Date: Sun, 25 Feb 2024 10:16:25 +0000
-Message-ID: <291328@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/92] nodejs_20: 20.9.0 -> 20.10.0
+Date: Sun, 25 Feb 2024 10:16:26 +0000
+Message-ID: <291328.patch.7931afe021a6@nixpkgs.nixlore.dev>
+In-Reply-To: <291328@nixpkgs.nixlore.dev>
+References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/7931afe021a61bab2a1add9bdfb30183dac7918e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.11/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-23.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-23.11 PR: https://github.com/NixOS/nixpkgs/pull/287448
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-
+Changelog: https://github.com/nodejs/node/releases/tag/v20.10.0
+(cherry picked from commit 120a67bbfa93d9fd830310344cae0291068318bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/291328
-base-commit: 1f50575dc92e39cdec74ab832987f41a57de7f68
+ pkgs/development/web/nodejs/v20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index a66db24b0e0f..5868c5d9a990 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -8,8 +8,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "20.9.0";
+-  sha256 = "sha256-oj2WgQq/BFVCazSdR85TEPMwlbe8BXG5zFEPSBw6RRk=";
++  version = "20.10.0";
++  sha256 = "sha256-MuslbuvYys1VdOZjHlS0K+fsjr4lrUeoymhUA7rRVTU=";
+   patches = [
+     ./revert-arm64-pointer-auth.patch
+     ./disable-darwin-v8-system-instrumentation-node19.patch

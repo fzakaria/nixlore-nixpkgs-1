@@ -1,35 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/92] nodejs_21: 21.6.0 -> 21.6.1
-Date: Sun, 25 Feb 2024 10:16:35 +0000
-Message-ID: <291328.patch.d0f21b222647@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/92] mdbook: 0.4.36 -> 0.4.37
+Date: Sun, 25 Feb 2024 10:16:36 +0000
+Message-ID: <291328.patch.24b1f5da47e6@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/d0f21b222647661bd42cc975e77f9579d41b5573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/24b1f5da47e64542c5e76918ab490c606d2789d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v21.6.1
-(cherry picked from commit 77f691c8bb9b19a4f28149a65f9db98d18fc461e)
+(cherry picked from commit 49b3d040c5405a23f81e18b2d12730a0d2ba5eb8)
 ---
- pkgs/development/web/nodejs/v21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/mdbook/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v21.nix b/pkgs/development/web/nodejs/v21.nix
-index 5747ad87b6b3..1a34a5c9cc75 100644
---- a/pkgs/development/web/nodejs/v21.nix
-+++ b/pkgs/development/web/nodejs/v21.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "21.6.0";
--  sha256 = "sha256-ICZb/PpzyLRrMjeGQdOLAJ38mA6ygZLD1at/aYb9seM=";
-+  version = "21.6.1";
-+  sha256 = "sha256-eoLzVtHcul12bw4dTHUOLhjWKQtxC30ZqHJSQeevH2A=";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index aacdf243f997..2a875f23287f 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook";
+-  version = "0.4.36";
++  version = "0.4.37";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "mdBook";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-QQSGnOWRx5KK9eJP759E1V9zFVzvRol5bdJfD9mDr5g=";
++    sha256 = "sha256-A8ZSqIG+rGKwggs9ogvbMIi9gClFKe8gS6D5W426ebc=";
+   };
+ 
+-  cargoHash = "sha256-IlD4YI7jsWZw0Dn1PoljmhuIOqejva8HMhU4ULy32yE=";
++  cargoHash = "sha256-8GQM4pHiFbyoRkOx3SXuIV118ndzL+O+eA+Gd2jbsdI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

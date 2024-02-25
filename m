@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.13.0 -> 0.14.0
-Date: Sat, 24 Feb 2024 22:58:55 +0000
-Message-ID: <289845.c1962751600@nixpkgs.nixlore.dev>
-In-Reply-To: <289845@nixpkgs.nixlore.dev>
-References: <289845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.28.2 -> 3.28.3
+Date: Sun, 25 Feb 2024 10:15:42 +0000
+Message-ID: <290037.r1899645688@nixpkgs.nixlore.dev>
+In-Reply-To: <290037@nixpkgs.nixlore.dev>
+References: <290037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289845#issuecomment-1962751600
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290037#pullrequestreview-1899645688
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI is failing on `aarch64-linux` and `x86_64-darwin`...
+Approved.
+
+This should fix building MuseScore: https://github.com/musescore/MuseScore/issues/21360
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>

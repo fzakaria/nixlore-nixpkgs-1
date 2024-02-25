@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove deprecated grub.version references
-Date: Sun, 25 Feb 2024 11:52:21 +0000
-Message-ID: <289166.c1962908782@nixpkgs.nixlore.dev>
-In-Reply-To: <289166@nixpkgs.nixlore.dev>
-References: <289166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vinegar: added segregrevert, mouselock patch for wine 9.2; vinegar 1.6.1 -> 1.7.3
+Date: Sun, 25 Feb 2024 12:03:23 +0000
+Message-ID: <289265.c1962912467@nixpkgs.nixlore.dev>
+In-Reply-To: <289265@nixpkgs.nixlore.dev>
+References: <289265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289166#issuecomment-1962908782
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289265#issuecomment-1962912467
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1475
+1.7.4 is out.

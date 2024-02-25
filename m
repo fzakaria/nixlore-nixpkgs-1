@@ -1,31 +1,23 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ton: 2023.10 -> 2024.01
-Date: Sun, 25 Feb 2024 09:20:04 +0000
-Message-ID: <291241.rc1501779252@nixpkgs.nixlore.dev>
-In-Reply-To: <291241.patch.8f4e78e85df4@nixpkgs.nixlore.dev>
-References: <291241@nixpkgs.nixlore.dev> <291241.patch.8f4e78e85df4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sortmerna: fix `gcc-13` build
+Date: Sun, 25 Feb 2024 09:27:56 +0000
+Message-ID: <291307.r1899637396@nixpkgs.nixlore.dev>
+In-Reply-To: <291307@nixpkgs.nixlore.dev>
+References: <291307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291241#discussion_r1501779252
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291307#pullrequestreview-1899637396
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
-> @@ -35,8 +37,10 @@ stdenv.mkDerivation rec {
-> [...]
->      gperf
->      libmicrohttpd
-> +    libsodium
->      openssl
->      readline
-> +    secp256k1
->      zlib
->    ];
+Approved.
 
-Seems broken on darwin
-```
-error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
-```
-Adding `broken = stdenv.isDarwin;` should be good enough for now
+Result of `nixpkgs-review pr 291307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sortmerna
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

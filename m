@@ -1,15 +1,15 @@
-From: "Arroquw" <Arroquw@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty does not start: [glfw error 65542]: EGL: Failed to get EGL display: Success
-Date: Sun, 25 Feb 2024 22:00:05 +0000
-Message-ID: <290847.c1963075029@nixpkgs.nixlore.dev>
-In-Reply-To: <290847@nixpkgs.nixlore.dev>
-References: <290847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf-headless: 1.23.6 -> 1.23.10
+Date: Sun, 25 Feb 2024 22:39:36 +0000
+Message-ID: <290651.c1963086267@nixpkgs.nixlore.dev>
+In-Reply-To: <290651@nixpkgs.nixlore.dev>
+References: <290651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290847#issuecomment-1963075029
-X-GitHub-Login: Arroquw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290651#issuecomment-1963086267
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also happens on NixOS. Both kitty and alacritty break if I update my flake.
+@ofborg build mupdf-headless

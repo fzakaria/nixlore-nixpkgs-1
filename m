@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 2023.9.0+463 -> 2023.12.1+402
-Date: Sun, 25 Feb 2024 15:57:32 +0000
-Message-ID: <289393.c1962982772@nixpkgs.nixlore.dev>
-In-Reply-To: <289393@nixpkgs.nixlore.dev>
-References: <289393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kool: 3.0.0 -> 3.1.0
+Date: Sun, 25 Feb 2024 16:26:26 +0000
+Message-ID: <289188.merged.1708878386@nixpkgs.nixlore.dev>
+In-Reply-To: <289188@nixpkgs.nixlore.dev>
+References: <289188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289393#issuecomment-1962982772
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone please merge this if it's good to go? If we don't hurry up, we'll have a new version soon :)
+Merged into master as 98bba6a4d152732ce72bbee8f87101607fe4e4a6.

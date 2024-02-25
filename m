@@ -1,41 +1,15 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome.evince:_45.0_=E2=86=92_46.0?=
-Date: Sun, 25 Feb 2024 11:21:14 +0000
-Message-ID: <291339.patch.06109fe76711@nixpkgs.nixlore.dev>
-In-Reply-To: <291339@nixpkgs.nixlore.dev>
-References: <291339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioautomower: 2024.2.7 -> 2024.2.8
+Date: Sun, 25 Feb 2024 11:21:27 +0000
+Message-ID: <291256.c1962900097@nixpkgs.nixlore.dev>
+In-Reply-To: <291256@nixpkgs.nixlore.dev>
+References: <291256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339/commits/06109fe767119fcf5026633035f816b45ada8871
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291256#issuecomment-1962900097
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evince/-/compare/45.0...46.0
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
----
- pkgs/desktops/gnome/core/evince/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
-index f02f2e323e25..01f2d9d49062 100644
---- a/pkgs/desktops/gnome/core/evince/default.nix
-+++ b/pkgs/desktops/gnome/core/evince/default.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evince";
--  version = "45.0";
-+  version = "46.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0YZH1Cdcvd8NMoF7HQTjBzQqhb6RTsTa0tgIKq+KpKg=";
-+    hash = "sha256-r/avaTksBJVr+tl23sXRWDtB1aM06TeZX3w8oHQN4iE=";
-   };
- 
-   depsBuildBuild = [
+Superseded by #291319

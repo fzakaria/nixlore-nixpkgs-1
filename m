@@ -1,34 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] river-filtile: init at 1.2.1
-Date: Sun, 25 Feb 2024 19:06:52 +0000
-Message-ID: <291392.c1963031650@nixpkgs.nixlore.dev>
-In-Reply-To: <291392@nixpkgs.nixlore.dev>
-References: <291392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
+Date: Sun, 25 Feb 2024 19:07:23 +0000
+Message-ID: <291208.rc1501878795@nixpkgs.nixlore.dev>
+In-Reply-To: <291208.rc1501684583@nixpkgs.nixlore.dev>
+References: <291208@nixpkgs.nixlore.dev> <291208.rc1501684583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291392#issuecomment-1963031650
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#discussion_r1501878795
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typically we test a package by running
-```shell
-[~/Desktop]$ nix build --show-trace --print-build-logs <nixpkgs local root>#<package name>
-```
-where
+> diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+> @@ -9,8 +9,23 @@
+> [...]
+> +    hash = "sha256-s0Doh4j6CH66fZoQKMt4yc7aLStNFGMVoDp5dvs7+pk=";
+> +  };
+>  
+> +  installLocalIcons = ''
+> +    mkdir -p $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/png/* $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/svg/* $out/share/homepage/public/icons
+> +    cp ${dashboardIcons}/LICENSE $out/share/homepage/public/icons/
 
-- `<nixpkgs local root>`  is the full path of the directory of your local Nixpkgs clone (where you will find `flake.nix`) **without** the ending slash `/`;
-- `<package name>` is the name you gave to the package.
-  - Usually it is the same name you put on `<nixpkgs local root>/pkgs/top-level/all-packages.nix`, like:
-     ```nix
-        river-filtile = callPackage ../applications/misc/river-filtile/default.nix { };
-     ```
-    or the most  typical alternative
+Can we make symlinks instead of copying?
 
-     ```nix
-        river-filtile = callPackage ../applications/misc/river-filtile { };
-     ```
-Since RFC 140, this is largely simplified: instead of using `pkgs/applications/misc/river-filtile/default.nix`, you throw this same file into `pkgs/by-name/ri/river-filtile/package.nix` (and **do not touch** all-packages.nix).
-
-**Warning**: always `git add .` before running the building command above.
+I was thinking of adding extra icons, but each time I'd make a change there would be a new ~100 MiB store path. At least with symlinking, each path would be "only" 55 MiB (homepage-dashboard itself, without the local icons).

@@ -1,47 +1,147 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gam: fix broken build
-Date: Sun, 25 Feb 2024 16:36:30 +0000
-Message-ID: <291387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gam: fix broken build
+Date: Sun, 25 Feb 2024 16:36:31 +0000
+Message-ID: <291387.patch.56d024e7af1a@nixpkgs.nixlore.dev>
+In-Reply-To: <291387@nixpkgs.nixlore.dev>
+References: <291387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291387/commits/56d024e7af1a29fefc4903c49b1741ef4bbc7dd0
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Introduced in #293471
 ---
+ pkgs/tools/admin/gam/default.nix              | 25 +++++++++++++------
+ .../admin/gam/signal_files_as_env_vars.patch  | 15 +++++------
+ 2 files changed, 25 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+diff --git a/pkgs/tools/admin/gam/default.nix b/pkgs/tools/admin/gam/default.nix
+index 5847bcf00d51..730be37909dc 100644
+--- a/pkgs/tools/admin/gam/default.nix
++++ b/pkgs/tools/admin/gam/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , fetchFromGitHub
+ , python3
++, cacert
++, nix-update-script
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -10,15 +12,19 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   src = fetchFromGitHub {
+     owner = "GAM-team";
+-    repo = "GAM";
+-    rev = "refs/tags/v${version}";
++    repo = "gam";
++    rev = "v${version}";
+     sha256 = "sha256-AIaPzYavbBlJyi9arZN8HTmUXM7Tef0SIfE07PmV9Oo=";
+   };
+ 
+-  sourceRoot = "${src.name}/src";
++  sourceRoot = "source/src";
++
++  patches = [
++    # Also disables update check
++    ./signal_files_as_env_vars.patch
++  ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+-    chardet
+     cryptography
+     distro
+     filelock
+@@ -26,7 +32,6 @@ python3.pkgs.buildPythonApplication rec {
+     google-auth
+     google-auth-oauthlib
+     httplib2
+-    lxml
+     passlib
+     pathvalidate
+     python-dateutil
+@@ -40,7 +45,8 @@ python3.pkgs.buildPythonApplication rec {
+   # at build time and then single quotes the vars in the wrapper, thus they
+   # wouldn't get expanded. But using --run allows setting default vars that are
+   # evaluated on run and not during build time.
+-   makeWrapperArgs = [
++  makeWrapperArgs = [
++    ''--set-default GAM_CA_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt"''
+     ''--run 'export GAMUSERCONFIGDIR="''${XDG_CONFIG_HOME:-$HOME/.config}/gam"' ''
+     ''--run 'export GAMSITECONFIGDIR="''${XDG_CONFIG_HOME:-$HOME/.config}/gam"' ''
+     ''--run 'export GAMCACHEDIR="''${XDG_CACHE_HOME:-$HOME/.cache}/gam"' ''
+@@ -51,8 +57,8 @@ python3.pkgs.buildPythonApplication rec {
+     runHook preInstall
+     mkdir -p $out/bin
+     cp gam.py $out/bin/gam
+-    mkdir -p $out/${python3.sitePackages}
+-    cp -r gam $out/${python3.sitePackages}
++    mkdir -p $out/lib/${python3.libPrefix}/site-packages
++    cp -r gam $out/lib/${python3.libPrefix}/site-packages
+     runHook postInstall
+   '';
+ 
+@@ -62,12 +68,15 @@ python3.pkgs.buildPythonApplication rec {
+     runHook postCheck
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Command line management for Google Workspace";
+     homepage = "https://github.com/GAM-team/GAM/wiki";
+     changelog = "https://github.com/GAM-team/GAM/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ thanegill ];
++    mainProgram = "gam";
+   };
+ 
+ }
+diff --git a/pkgs/tools/admin/gam/signal_files_as_env_vars.patch b/pkgs/tools/admin/gam/signal_files_as_env_vars.patch
+index 640a416d8a3a..d402868d046e 100644
+--- a/pkgs/tools/admin/gam/signal_files_as_env_vars.patch
++++ b/pkgs/tools/admin/gam/signal_files_as_env_vars.patch
+@@ -1,8 +1,8 @@
+ diff --git a/gam/__init__.py b/gam/__init__.py
+-index 1c187ce..b2de793 100755
++index 8a306116..7badab5f 100755
+ --- a/gam/__init__.py
+ +++ b/gam/__init__.py
+-@@ -549,22 +549,16 @@ def SetGlobalVariables():
++@@ -551,25 +551,20 @@ def SetGlobalVariables():
+      _getOldEnvVar(GC_TLS_MIN_VERSION, 'GAM_TLS_MIN_VERSION')
+      _getOldEnvVar(GC_TLS_MAX_VERSION, 'GAM_TLS_MAX_VERSION')
+      _getOldEnvVar(GC_CA_FILE, 'GAM_CA_FILE')
+@@ -10,13 +10,16 @@ index 1c187ce..b2de793 100755
+ -                      'debug.gam',
+ -                      filePresentValue=4,
+ -                      fileAbsentValue=0)
++-    _getOldSignalFile(GC_LOW_MEMORY, 'lowmemory.txt')
+ -    _getOldSignalFile(GC_NO_BROWSER, 'nobrowser.txt')
+ -    _getOldSignalFile(GC_NO_TDEMAIL, 'notdemail.txt')
+--    _getOldSignalFile(GC_OAUTH_BROWSER, 'oauthbrowser.txt')
+ +    _getOldEnvVar(GC_DEBUG_LEVEL, 'GAM_DEBUG')
+++    _getOldEnvVar(GC_LOW_MEMORY, 'GAM_LOW_MEMORT')
+ +    _getOldEnvVar(GC_NO_BROWSER, 'GAM_NO_BROWSER')
+ +    _getOldEnvVar(GC_NO_TDEMAIL, 'GAM_NO_TDEMAIL')
+-+    _getOldEnvVar(GC_OAUTH_BROWSER, 'GAM_OAUTH_BROWSER')
++     # oauthbrowser.txt is deprecated as we now always
++     # use the localhost flow.
++     #_getOldSignalFile(GC_OAUTH_BROWSER, 'oauthbrowser.txt')
+      #  _getOldSignalFile(GC_NO_CACHE, u'nocache.txt')
+      #  _getOldSignalFile(GC_CACHE_DISCOVERY_ONLY, u'allcache.txt', filePresentValue=False, fileAbsentValue=True)
+ -    _getOldSignalFile(GC_NO_CACHE,
+@@ -30,9 +33,7 @@ index 1c187ce..b2de793 100755
+ +    _getOldEnvVar(GC_NO_SHORT_URLS, 'GAM_NO_SHORT_URLS')
+ +    GC_Defaults[GC_NO_UPDATE_CHECK] = True
+ +    _getOldEnvVar(GC_ENABLE_DASA, FN_ENABLEDASA_TXT)
+++
+      # Assign directories first
+      for itemName in GC_VAR_INFO:
+          if GC_VAR_INFO[itemName][GC_VAR_TYPE] == GC_TYPE_DIRECTORY:
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/291387
-base-commit: 91a2fbbce26077b62169ed72f3e59921d095103a
+-2.36.0
+-

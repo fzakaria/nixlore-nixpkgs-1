@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "purrpurrn" <purrpurrn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpvScripts.memo: init at 0-unstable-2023-10-31
-Date: Sun, 25 Feb 2024 02:18:27 +0000
-Message-ID: <288105.rc1501729358@nixpkgs.nixlore.dev>
-In-Reply-To: <288105.patch.b76dcf4604fa@nixpkgs.nixlore.dev>
-References: <288105@nixpkgs.nixlore.dev> <288105.patch.b76dcf4604fa@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2024 03:59:54 +0000
+Message-ID: <288105.rc1501738496@nixpkgs.nixlore.dev>
+In-Reply-To: <288105.rc1501729358@nixpkgs.nixlore.dev>
+References: <288105@nixpkgs.nixlore.dev> <288105.rc1501729358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105#discussion_r1501729358
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105#discussion_r1501738496
+X-GitHub-Login: purrpurrn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/mpv/scripts
 > +    cp -r memo.lua $out/share/mpv/scripts
 
-Please use `install -Dt`.
+it seems like `installPhase` and `passthru.scriptName` is completely redundant.
+```suggestion
+  passthru.scriptName = "memo.lua";
+
+  installPhase = ''
+    runHook preInstall
+
+    install -Dt memo.lua $out/share/mpv/scripts
+
+    runHook postInstall
+  '';
+```

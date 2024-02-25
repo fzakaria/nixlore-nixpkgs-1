@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.youtube: 7.0.2.2 -> 7.0.3
-Date: Sun, 25 Feb 2024 12:38:36 +0000
-Message-ID: <291351.patch.201096554c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <291351@nixpkgs.nixlore.dev>
-References: <291351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] changedetection-io: 0.45.9 -> 0.45.14
+Date: Sun, 25 Feb 2024 12:43:29 +0000
+Message-ID: <291352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291351/commits/201096554c8a73e5b9fef0be7f167ef6319c9a7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291352
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/youtube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #279212.
 
-diff --git a/pkgs/applications/video/kodi/addons/youtube/default.nix b/pkgs/applications/video/kodi/addons/youtube/default.nix
-index 3d3683ed8776..d6bc80d0189e 100644
---- a/pkgs/applications/video/kodi/addons/youtube/default.nix
-+++ b/pkgs/applications/video/kodi/addons/youtube/default.nix
-@@ -3,13 +3,13 @@
- buildKodiAddon rec {
-   pname = "youtube";
-   namespace = "plugin.video.youtube";
--  version = "7.0.2.2";
-+  version = "7.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "anxdpanic";
-     repo = "plugin.video.youtube";
-     rev = "v${version}";
--    hash = "sha256-BUeE/8oQYBiq4XgIp4nv0hjEQz3nnkDWCnAf4kpptwk=";
-+    hash = "sha256-dD9jl/W8RDfYHv13TBniOeRyc4cocj8160BHWz3MKlE=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291352
+base-commit: 5bf1cadb72ab4e77cb0b700dab76bcdaf88f706b

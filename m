@@ -1,29 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: support local icons
-Date: Sun, 25 Feb 2024 19:07:23 +0000
-Message-ID: <291208.rc1501878795@nixpkgs.nixlore.dev>
-In-Reply-To: <291208.rc1501684583@nixpkgs.nixlore.dev>
-References: <291208@nixpkgs.nixlore.dev> <291208.rc1501684583@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mattermost_8.1.10_=E2=86=92_9.5.1?=
+Date: Sun, 25 Feb 2024 19:09:35 +0000
+Message-ID: <291409.c1963032421@nixpkgs.nixlore.dev>
+In-Reply-To: <291409@nixpkgs.nixlore.dev>
+References: <291409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291208#discussion_r1501878795
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291409#issuecomment-1963032421
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-> @@ -9,8 +9,23 @@
-> [...]
-> +    hash = "sha256-s0Doh4j6CH66fZoQKMt4yc7aLStNFGMVoDp5dvs7+pk=";
-> +  };
->  
-> +  installLocalIcons = ''
-> +    mkdir -p $out/share/homepage/public/icons
-> +    cp ${dashboardIcons}/png/* $out/share/homepage/public/icons
-> +    cp ${dashboardIcons}/svg/* $out/share/homepage/public/icons
-> +    cp ${dashboardIcons}/LICENSE $out/share/homepage/public/icons/
+oh, one more question: adding `"cmd/mmctl"` to the `subPackages` attribute of this package builds a working version of the `mmctl` cli admin tool, which is currently [packaged separately in nixpkgs](https://github.com/NixOS/nixpkgs/blob/46f83cdd85f4624dc632b21c101beb9b5e8225d4/pkgs/tools/misc/mmctl/default.nix) although it lives in the same upstream git repository as mattermost itself.
 
-Can we make symlinks instead of copying?
+Is there any benefit to having it separate, or would it make sense to merge these two packages & add an alias for the `mmctl` package onto `mattermost`?
 
-I was thinking of adding extra icons, but each time I'd make a change there would be a new ~100 MiB store path. At least with symlinking, each path would be "only" 55 MiB (homepage-dashboard itself, without the local icons).
+(cc @mgdelacroix @ppom0 since you are maintainers of the `mmctl` package)

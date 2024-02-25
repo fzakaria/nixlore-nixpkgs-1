@@ -1,42 +1,28 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-statsd-exporter: add build info
-Date: Sun, 25 Feb 2024 14:36:46 +0000
-Message-ID: <291368.patch.26ecd1d48ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <291368@nixpkgs.nixlore.dev>
-References: <291368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
+Date: Sun, 25 Feb 2024 14:40:52 +0000
+Message-ID: <291346.rc1501835058@nixpkgs.nixlore.dev>
+In-Reply-To: <291346.rc1501816017@nixpkgs.nixlore.dev>
+References: <291346@nixpkgs.nixlore.dev> <291346.rc1501816017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291368/commits/26ecd1d48ec6c9a5b91dad8604cd5f5476bb0b80
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#discussion_r1501835058
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as in 48a0dd84e8493807b7e858c8d556a25623a8af42.
----
- .../monitoring/prometheus/statsd-exporter.nix        | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/by-name/si/silverbullet/package.nix b/pkgs/by-name/si/silverbullet/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  buildInputs = [ ];
+> +
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,lib}
+> +    cp $src $out/lib/silverbullet.js
+> +    printf '#!/usr/bin/env sh\nexec %s run -A --unstable-kv --unstable-worker-options %s "$@"\n' "${deno}/bin/deno" "$out/lib/silverbullet.js" > $out/bin/silverbullet
 
-diff --git a/pkgs/servers/monitoring/prometheus/statsd-exporter.nix b/pkgs/servers/monitoring/prometheus/statsd-exporter.nix
-index ca650c53475d..201ec3a32e36 100644
---- a/pkgs/servers/monitoring/prometheus/statsd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/statsd-exporter.nix
-@@ -14,6 +14,18 @@ buildGoModule rec {
-     hash = "sha256-C7+4v40T667KJHEQ3ebLDg2wJNrxD/nossfT6rMlER8=";
-   };
- 
-+  ldflags =
-+    let
-+      t = "github.com/prometheus/common/version";
-+    in
-+    [ "-s" "-w"
-+      "-X ${t}.Version=${version}"
-+      "-X ${t}.Revision=unknown"
-+      "-X ${t}.Branch=unknown"
-+      "-X ${t}.BuildUser=nix@nixpkgs"
-+      "-X ${t}.BuildDate=unknown"
-+    ];
-+
-   vendorHash = "sha256-scBpRZeECgAtpu9lnkIk1I2c8UmAkEL8LYNPUeUNYto=";
- 
-   meta = with lib; {
+Thank you for the review.
+I've externalized the script as suggested, though I'm not sure if the way I did it is what you had in mind.

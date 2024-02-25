@@ -1,30 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/traefik: add myself as maintainer
-Date: Sun, 25 Feb 2024 21:08:44 +0000
-Message-ID: <291432.patch.bef86f07bcc5@nixpkgs.nixlore.dev>
-In-Reply-To: <291432@nixpkgs.nixlore.dev>
-References: <291432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: 1.108.0 -> 1.110.0
+Date: Sun, 25 Feb 2024 21:10:35 +0000
+Message-ID: <291340.merged.1708895435@nixpkgs.nixlore.dev>
+In-Reply-To: <291340@nixpkgs.nixlore.dev>
+References: <291340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291432/commits/bef86f07bcc57e186c01c9f3dd8a2fe26ba8f347
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291340
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- nixos/modules/services/web-servers/traefik.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-index 9a441469fd11..a2bbc8405756 100644
---- a/nixos/modules/services/web-servers/traefik.nix
-+++ b/nixos/modules/services/web-servers/traefik.nix
-@@ -149,4 +149,6 @@ in {
- 
-     users.groups.traefik = { };
-   };
-+
-+  meta.maintainers = with lib.maintainers; [ Scrumplex ];
- }
+Merged into master as 8d695df3a4d72ecae9bcce53b08412a3ea8d3d10.

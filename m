@@ -1,46 +1,63 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] lbreakouthd: refactor
-Date: Sun, 25 Feb 2024 03:33:10 +0000
-Message-ID: <291286.patch.29b043ba4688@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] barrage: refactor
+Date: Sun, 25 Feb 2024 03:33:11 +0000
+Message-ID: <291286.patch.222a1cc130f6@nixpkgs.nixlore.dev>
 In-Reply-To: <291286@nixpkgs.nixlore.dev>
 References: <291286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291286/commits/29b043ba468885b86d751376b025d9ae7eadc096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291286/commits/222a1cc130f6cf9723cd6858f8bff8b5a9e514cb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- finalAttrs design pattern
 - meta.mainProgram
 ---
- pkgs/by-name/lb/lbreakouthd/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/games/lgames/barrage/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/lb/lbreakouthd/package.nix b/pkgs/by-name/lb/lbreakouthd/package.nix
-index 64be757c35ad..0160d7e2033b 100644
---- a/pkgs/by-name/lb/lbreakouthd/package.nix
-+++ b/pkgs/by-name/lb/lbreakouthd/package.nix
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/games/lgames/barrage/default.nix b/pkgs/games/lgames/barrage/default.nix
+index 822ec04f1d45..a606d4f3dfdf 100644
+--- a/pkgs/games/lgames/barrage/default.nix
++++ b/pkgs/games/lgames/barrage/default.nix
+@@ -1,16 +1,16 @@
  { lib
 -, stdenv
 -, fetchurl
--, directoryListingUpdater
- , SDL2
- , SDL2_image
- , SDL2_mixer
- , SDL2_ttf
-+, directoryListingUpdater
+ , SDL
+ , SDL_mixer
 +, fetchurl
 +, stdenv
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://lgames.sourceforge.io/LBreakoutHD/";
-     description = "A widescreen Breakout clone";
-     license = lib.licenses.gpl2Plus;
-+    mainProgram = "lbreakouthd";
-     maintainers = with lib.maintainers; [ AndersonTorres ];
-     inherit (SDL2.meta) platforms;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "barrage";
+   version = "1.0.7";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/lgames/${pname}-${version}.tar.gz";
++    url = "mirror://sourceforge/lgames/barrage-${finalAttrs.version}.tar.gz";
+     hash = "sha256-cGYrG7A4Ffh51KyR+UpeWu7A40eqxI8g4LefBIs18kg=";
+   };
+ 
+@@ -21,12 +21,13 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://lgames.sourceforge.io/Barrage/";
+     description = "A destructive action game";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    license = with lib.licenses; [ gpl2Plus ];
++    mainProgram = "barrage";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
+     inherit (SDL.meta) platforms;
      broken = stdenv.isDarwin;
+   };
+-}
++})

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AshleyYakeley" <AshleyYakeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composefs: 1.0.2 -> 1.0.3
-Date: Sat, 24 Feb 2024 17:50:59 +0000
-Message-ID: <284793.c1962436398@nixpkgs.nixlore.dev>
-In-Reply-To: <284793@nixpkgs.nixlore.dev>
-References: <284793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Sun, 25 Feb 2024 07:51:30 +0000
+Message-ID: <284874.c1962846910@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284793#issuecomment-1962436398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1962846910
+X-GitHub-Login: AshleyYakeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3508
+Well, if no-one has any objections...

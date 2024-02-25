@@ -1,19 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: 4.2.0 -> 4.2.1
-Date: Sun, 25 Feb 2024 02:24:26 +0000
-Message-ID: <290217.c1962790495@nixpkgs.nixlore.dev>
-In-Reply-To: <290217@nixpkgs.nixlore.dev>
-References: <290217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ollama: 0.1.24 -> 0.1.26
+Date: Sun, 25 Feb 2024 02:32:14 +0000
+Message-ID: <290363.c1962791677@nixpkgs.nixlore.dev>
+In-Reply-To: <290363@nixpkgs.nixlore.dev>
+References: <290363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290217#issuecomment-1962790495
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290363#issuecomment-1962791677
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will do this after merge.
-> 
-> @NixOS/nixpkgs-merge-bot merge
-
-THe comment hast to start with the bot mention, otherwise we won't react
+I can confirm that it builds and runs on macOS.

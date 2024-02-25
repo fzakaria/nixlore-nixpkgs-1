@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 1.4.0 -> 2.0.4
-Date: Sun, 25 Feb 2024 15:35:49 +0000
-Message-ID: <290950.merged.1708875349@nixpkgs.nixlore.dev>
-In-Reply-To: <290950@nixpkgs.nixlore.dev>
-References: <290950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: added initial linux support
+Date: Sun, 25 Feb 2024 15:54:51 +0000
+Message-ID: <290731.c1962982104@nixpkgs.nixlore.dev>
+In-Reply-To: <290731@nixpkgs.nixlore.dev>
+References: <290731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290950
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290731#issuecomment-1962982104
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42bb2cf47df1bba1f51e352a11d980b00a67df8e.
+@imadnyc there is no `x86_64-linux` platform in `lib.platforms`

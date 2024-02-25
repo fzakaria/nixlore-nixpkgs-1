@@ -1,37 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/92] alsa-ucm-conf: 1.2.10 -> 1.2.11
-Date: Sun, 25 Feb 2024 10:16:46 +0000
-Message-ID: <291328.patch.b31be2b52b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/92] stdenv: disregard xz exit status in order to fix subtle decompression issues
+Date: Sun, 25 Feb 2024 10:16:47 +0000
+Message-ID: <291328.patch.ea7f363dfee1@nixpkgs.nixlore.dev>
 In-Reply-To: <291328@nixpkgs.nixlore.dev>
 References: <291328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/b31be2b52b09d44ceae5332bde6428d755658ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328/commits/ea7f363dfee18a1bbc98d98e5b46eaf08811d508
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1733c6d51ab08775262c42c20dcc0b18a203377a)
----
- pkgs/by-name/al/alsa-ucm-conf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There is a subtle bug with unpacking `tar.xz` archives which seems to happen only on some setups, and sometimes not in a reproducible manner (https://github.com/NixOS/nixpkgs/issues/278130, https://github.com/NixOS/nixpkgs/issues/20950). On the last occurrence, it could be tracked down to `xz` failing from a `SIGPIPE`, which can happen when it's connected to `tar` through a pipe and `tar` exits earlier (see e.g. https://www.linuxquestions.org/questions/slackware-14/%5Bpatch%5D-tar-issuing-a-sigpipe-in-installpkg-4175637923/ or https://bugs.gentoo.org/573642#c5).
 
-diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-index cb3bf00a0038..786528054067 100644
---- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
-+++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alsa-ucm-conf";
--  version = "1.2.10";
-+  version = "1.2.11";
- 
-   src = fetchurl {
-     url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
--    hash = "sha256-nCHj8B/wC6p1jfF+hnzTbiTrtBpr7ElzfpkQXhbyrpc=";
-+    hash = "sha256-OHwBzzDioWdte49ysmgc8hmrynDdHsKp4zrdW/P+roE=";
-   };
- 
-   patches = [
+Since `tar` should be able by itself to detect whether the archive is complete, I suggest to disregard the exit code from the `xz` invocation, done in this PR.
+
+Fixes  https://github.com/NixOS/nixpkgs/issues/278130 (script tested here: https://github.com/NixOS/nixpkgs/pull/286579)
+Probably also fixes https://github.com/NixOS/nixpkgs/issues/20950 (issue not reproduced here, feedback therefore welcome)
+---
+ pkgs/stdenv/generic/setup.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 780ef709683b..b671d82b1597 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1044,7 +1044,11 @@ _defaultUnpack() {
+         case "$fn" in
+             *.tar.xz | *.tar.lzma | *.txz)
+                 # Don't rely on tar knowing about .xz.
+-                xz -d < "$fn" | tar xf - --warning=no-timestamp
++                # Since tar does not control the decompression, we need to
++                # disregard the error code from the xz invocation. Otherwise,
++                # it can happen that tar exits earlier, causing xz to fail
++                # from a SIGPIPE.
++                (xz -d < "$fn"; true) | tar xf - --warning=no-timestamp
+                 ;;
+             *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
+                 # GNU tar can automatically select the decompression method

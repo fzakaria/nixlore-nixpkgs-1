@@ -1,23 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchZip: add repack option
-Date: Sun, 25 Feb 2024 03:17:10 +0000
-Message-ID: <291178.rc1501734555@nixpkgs.nixlore.dev>
-In-Reply-To: <291178.rc1501695237@nixpkgs.nixlore.dev>
-References: <291178@nixpkgs.nixlore.dev> <291178.rc1501695237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] discord-ptb: 0.0.69 -> 0.0.71
+Date: Sun, 25 Feb 2024 03:21:47 +0000
+Message-ID: <291261.merged.1708831307@nixpkgs.nixlore.dev>
+In-Reply-To: <291261@nixpkgs.nixlore.dev>
+References: <291261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291178#discussion_r1501734555
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291261
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-> @@ -70,8 +77,17 @@ fetchurl ({
->      '') + ''
->        ${postFetch}
->        ${extraPostFetch}
-> +    '' + (if (repack == true) then ''
-
-doh, right
-thanks!
+Merged into release-23.11 as 5bf1cadb72ab4e77cb0b700dab76bcdaf88f706b.

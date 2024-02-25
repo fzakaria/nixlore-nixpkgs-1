@@ -1,43 +1,39 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_073/100]_python3Packages.pygobject3:_3.46.0_=E2=86=92_3.?= =?utf-8?q?48.1?=
-Date: Sun, 25 Feb 2024 11:20:47 +0000
-Message-ID: <291339.patch.29c2170a6983@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_074/100]_gsettings-desktop-schemas:_45.0_=E2=86=92_46.0?=
+Date: Sun, 25 Feb 2024 11:20:48 +0000
+Message-ID: <291339.patch.eec01c5eb75e@nixpkgs.nixlore.dev>
 In-Reply-To: <291339@nixpkgs.nixlore.dev>
 References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339/commits/29c2170a698384bd54a2490d2faa7c6f8c525585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339/commits/eec01c5eb75e2c9485fb57ce70d2c3a6d409c32f
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.46.0...3.48.1
+https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/45.0...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/python-modules/pygobject/3.nix | 4 ++--
+ .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index cc2d41147bca..97dd108470f3 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+index f898f3d3bcd8..c33011f4b01d 100644
+--- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
++++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+@@ -13,11 +13,11 @@
  
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.46.0";
-+  version = "3.48.1";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "gsettings-desktop-schemas";
+-  version = "45.0";
++  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "QmAIstrVSMmvHHsDtZ3wRA/eXDPzj7VAaxA6Q9ZTyvw=";
-+    hash = "sha256-OgosDA8lkxtYQGScVINLnlimMUjTf6n2MIiHtwJ+FcI=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "NlyNBNr3mzjIs9yWJjSaAk+eS+/dMf7edLQvep++CuI=";
++    hash = "sha256-STpGoRYbY4jVeqcvYyp5zpbELV/70dCwD0luxYdvhXU=";
    };
  
-   depsBuildBuild = [
+   strictDeps = true;

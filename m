@@ -1,15 +1,19 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_linuxKernel.kernels.linux=5Fzen_6.7.5-zen1_?= =?utf-8?q?=E2=86=92_6.7.6-zen1?=
-Date: Mon, 26 Feb 2024 21:20:05 +0000
-Message-ID: <291651.c1965310326@nixpkgs.nixlore.dev>
-In-Reply-To: <291651@nixpkgs.nixlore.dev>
-References: <291651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: 3.2.1 -> 3.3.0
+Date: Mon, 26 Feb 2024 21:25:41 +0000
+Message-ID: <291628.r1902054536@nixpkgs.nixlore.dev>
+In-Reply-To: <291628@nixpkgs.nixlore.dev>
+References: <291628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291651#issuecomment-1965310326
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291628#pullrequestreview-1902054536
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, forgot to do it. Currently not at home. Will see how late it is when I get back. PR will be up tomorrow at the very latest.
+Approved.
+
+Thanks for the update. [Changelog](https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v3.3.0) and diff look harmless. I tested the new version with my application and the generated IDL files didn't even change.
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

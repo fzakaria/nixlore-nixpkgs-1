@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyadiia" <nyadiia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.273 -> 0.6.276
-Date: Mon, 26 Feb 2024 06:23:49 +0000
-Message-ID: <291503.patch.6bfbeaf6aa46@nixpkgs.nixlore.dev>
-In-Reply-To: <291503@nixpkgs.nixlore.dev>
-References: <291503@nixpkgs.nixlore.dev>
+Subject: Package request: MPLab X IDE
+Date: Mon, 26 Feb 2024 06:26:17 +0000
+Message-ID: <291504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291503/commits/6bfbeaf6aa460428a8d49c77c581886e41b57eaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291504
+X-GitHub-Login: nyadiia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/brev-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/misc/brev-cli/default.nix b/pkgs/development/misc/brev-cli/default.nix
-index 40a5d0860801..cd2b854d7955 100644
---- a/pkgs/development/misc/brev-cli/default.nix
-+++ b/pkgs/development/misc/brev-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.273";
-+  version = "0.6.276";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bZaSRRFlQ67q09BkeZBqOJalnkhwir/moC10m3ugFEc=";
-+    sha256 = "sha256-IAzsoKPFmhyBgd3jD6qEBav5ynQYrn8/cl6epsjrVKg=";
-   };
- 
-   vendorHash = "sha256-IR/tgqh8rS4uN5jSOcopCutbHCKHSU9icUfRhOgu4t8=";
+MPLab X IDE is an IDE used for embedded systems and microcontrollers
+
+**Metadata**
+
+* homepage URL: https://www.microchip.com/en-us/tools-resources/develop/mplab-x-ide
+* source URL: none that I can find
+* license: proprietary
+* platforms: linux, darwin
+
+This may also need the XC compilers to be packaged too but they have [source archives](https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem#Source%20Archives)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291504

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.32.3 -> 0.33.0
-Date: Mon, 26 Feb 2024 15:34:31 +0000
-Message-ID: <290025.merged.1708961671@nixpkgs.nixlore.dev>
-In-Reply-To: <290025@nixpkgs.nixlore.dev>
-References: <290025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-unseal: init at 0.5.1
+Date: Mon, 26 Feb 2024 15:50:19 +0000
+Message-ID: <289855.c1964470446@nixpkgs.nixlore.dev>
+In-Reply-To: <289855@nixpkgs.nixlore.dev>
+References: <289855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290025
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289855#issuecomment-1964470446
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9370b3380a7b11e4625c4c1828fef1193de4d748.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3521

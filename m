@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchman: 2024.01.22.00 -> 2024.03.11.00
-Date: Mon, 26 Feb 2024 09:54:23 +0000
-Message-ID: <291537.patch.c5609aac377c@nixpkgs.nixlore.dev>
-In-Reply-To: <291537@nixpkgs.nixlore.dev>
-References: <291537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dotenv: 1.0.0 -> 1.0.1
+Date: Mon, 26 Feb 2024 09:55:02 +0000
+Message-ID: <291461.c1963721922@nixpkgs.nixlore.dev>
+In-Reply-To: <291461@nixpkgs.nixlore.dev>
+References: <291461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291537/commits/c5609aac377c760a64788881ac1141360a2c4f6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291461#issuecomment-1963721922
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/watchman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+greetings !
+this should target staging branch
 
-diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
-index dc5d1f87fdb3..213aa3f8798e 100644
---- a/pkgs/development/tools/watchman/default.nix
-+++ b/pkgs/development/tools/watchman/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "watchman";
--  version = "2024.01.22.00";
-+  version = "2024.03.11.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "watchman";
-     rev = "v${version}";
--    hash = "sha256-+qlcdekBcRwmgrtQ8HcLHphURf0c4oRCs6nbjAzT26c=";
-+    hash = "sha256-cD8mIYCc+8Z2p3rwKVRFcW9sOBbpb5KHU5VpbXHMpeg=";
-   };
- 
-   cmakeFlags = [
+there is a common gotcha that is documented here https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging

@@ -1,31 +1,49 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] decent-sampler: 1.9.4 -> 1.10.0
-Date: Mon, 26 Feb 2024 09:19:16 +0000
-Message-ID: <291377.rc1502273781@nixpkgs.nixlore.dev>
-In-Reply-To: <291377.rc1501968833@nixpkgs.nixlore.dev>
-References: <291377@nixpkgs.nixlore.dev> <291377.rc1501968833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.21.6 -> 1.21.7
+Date: Mon, 26 Feb 2024 09:22:46 +0000
+Message-ID: <291530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291377#discussion_r1502273781
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291530
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
-> @@ -10,22 +12,40 @@
-> [...]
-> -
->        url = "https://archive.org/download/decent-sampler-linux-static-download-mirror/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz";
-> -      hash = "sha256-lTp/mukCwLNyeTcBT68eqa7aD0o11Bylbd93A5VCILU=";
-> +      hash = "sha256-KYCf/F2/ziuXDHim4FPZQBARiSywvQDJBzKbHua+3SM=";
-> +    };
-> +
-> +    icon = fetchurl {
-> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/decent-sampler.png?h=decent-sampler-bin";
 
-Thanks have incorporated all your suggestions. Also changed `categories` to `[ "Audio" "AudioVideo" ]` in the desktopitem as it was giving a warning otherwise. 
+## Description of changes
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.21.7
 
-Not sure what to do about the icon. The icon is basically a small black "d s" which is admittedly very difficult to see due to both size & colour. I don't think it's a huge deal coming from the AUR (there seem to be a lot of AUR links in nixpkgs), and the internet archive dropbox-mirror was set up by the AUR maintainer. So this whole package is somewhat dependent on AUR. Having said that, aesthetically I agree, the visibility of the icon is terrible. I found one or two other much better light coloured "d s" icons, but either from the apple app store, or facebook, or some third party website. I could possibly grab an icon from one of those places, but then would have to host it somewhere. Let me know what you think.
+## Things done
 
-Many thanks for the feedback. Much appreciated!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291530
+base-commit: 43a361cf1673404de34a9d60352e07bf9b66e6ef

@@ -1,22 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: Add LERC support
-Date: Mon, 26 Feb 2024 11:08:23 +0000
-Message-ID: <290556.rc1502432036@nixpkgs.nixlore.dev>
-In-Reply-To: <290556.patch.ad60aa50e224@nixpkgs.nixlore.dev>
-References: <290556@nixpkgs.nixlore.dev> <290556.patch.ad60aa50e224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.2.2 -> 2.2.3
+Date: Mon, 26 Feb 2024 11:16:43 +0000
+Message-ID: <290768.rc1502442094@nixpkgs.nixlore.dev>
+In-Reply-To: <290768.rc1502400948@nixpkgs.nixlore.dev>
+References: <290768@nixpkgs.nixlore.dev> <290768.rc1502400948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290556#discussion_r1502432036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290768#discussion_r1502442094
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-> @@ -63,6 +64,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+> @@ -17,20 +17,20 @@ callPackage ./generic.nix args {
+> [...]
+> -    then kernel.kernelOlder "6.7"
+> +    then kernel.kernelOlder "6.8"
+>      else kernel.kernelOlder "6.2";
 >  
->    # TODO: opengl support (bogus configure detection)
->    propagatedBuildInputs = [
-> +    lerc
+>    latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
+> -    then linuxKernel.packages.linux_6_6
+> +    then linuxKernel.packages.linux_6_7
+>      else linuxKernel.packages.linux_6_1;
 
-Why does it need to be propagated?
+https://github.com/NixOS/nixpkgs/pull/291547

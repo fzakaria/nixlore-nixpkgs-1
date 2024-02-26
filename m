@@ -1,15 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.273 -> 0.6.276
-Date: Mon, 26 Feb 2024 10:27:36 +0000
-Message-ID: <291503.merged.1708943256@nixpkgs.nixlore.dev>
-In-Reply-To: <291503@nixpkgs.nixlore.dev>
-References: <291503@nixpkgs.nixlore.dev>
+Subject: opencv4.passthru.tests: dynamic loader failures on aarch64-darwin
+Date: Mon, 26 Feb 2024 10:33:20 +0000
+Message-ID: <291543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291503
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291543
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcea2b6260dd566c28c894b4207a5f2b56c2cba3.
+## Issue description
+
+```
+
+       >   Reason: tried: '/usr/local/lib/libopencv_calib3d.409.dylib' (no such file), '/usr/lib/libopencv_calib3d.409.dylib' (no such file, not in dyld cache)
+
+```
+
+https://github.com/NixOS/nixpkgs/pull/289994#discussion_r1501916379
+
+(unless the action times out, we'll see the full log later at https://logs.ofborg.org/?key=nixos/nixpkgs.289994)
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291543

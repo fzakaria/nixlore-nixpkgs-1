@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.litellm: 1.26.8 -> 1.27.4
-Date: Mon, 26 Feb 2024 12:14:21 +0000
-Message-ID: <291557.patch.7e1aec7ad2b0@nixpkgs.nixlore.dev>
-In-Reply-To: <291557@nixpkgs.nixlore.dev>
-References: <291557@nixpkgs.nixlore.dev>
+Subject: Package request: portablemc
+Date: Mon, 26 Feb 2024 12:15:10 +0000
+Message-ID: <291558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291557/commits/7e1aec7ad2b09ddd65e4e4d3ae27b000e81de18f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291558
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/litellm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index 4f7349ea30f5..7758d9c330a5 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "litellm";
--  version = "1.26.8";
-+  version = "1.27.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "BerriAI";
-     repo = "litellm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-w2d33mYNgQ+S+000ZswyqXE8RxOUQaH89R7M6PHe020=";
-+    hash = "sha256-mgBbU5vbSKjJysPQHu2FH7VzB7aCW4XJThNkpMnu1+c=";
-   };
- 
-   postPatch = ''
+A fast, reliable and cross-platform command-line Minecraft launcher
+
+**Metadata**
+
+* homepage URL: https://github.com/mindstorm38/portablemc
+* source URL: https://github.com/mindstorm38/portablemc
+* license: GPL-3.0
+* platforms: linux, windows (I can't test darwin)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291558

@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/79] python311Packages.litellm: 1.26.8 -> 1.27.4
-Date: Mon, 26 Feb 2024 22:53:04 +0000
-Message-ID: <291690.patch.7e1aec7ad2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/79] lib: export attrsets.mergeAttrsList
+Date: Mon, 26 Feb 2024 22:53:05 +0000
+Message-ID: <291690.patch.e426a8f09740@nixpkgs.nixlore.dev>
 In-Reply-To: <291690@nixpkgs.nixlore.dev>
 References: <291690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/7e1aec7ad2b09ddd65e4e4d3ae27b000e81de18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/e426a8f09740106e2944be4c583894edcb04830c
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/litellm/default.nix | 4 ++--
+ lib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index 4f7349ea30f5..7758d9c330a5 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "litellm";
--  version = "1.26.8";
-+  version = "1.27.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "BerriAI";
-     repo = "litellm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-w2d33mYNgQ+S+000ZswyqXE8RxOUQaH89R7M6PHe020=";
-+    hash = "sha256-mgBbU5vbSKjJysPQHu2FH7VzB7aCW4XJThNkpMnu1+c=";
-   };
- 
-   postPatch = ''
+diff --git a/lib/default.nix b/lib/default.nix
+index a17307be6e07..668c29640f9f 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -84,8 +84,8 @@ let
+       mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
+       mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
+-      recursiveUpdate matchAttrs overrideExisting showAttrPath getOutput getBin
+-      getLib getDev getMan chooseDevOutputs zipWithNames zip
++      recursiveUpdate matchAttrs mergeAttrsList overrideExisting showAttrPath getOutput
++      getBin getLib getDev getMan chooseDevOutputs zipWithNames zip
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProductOfSets
+       updateManyAttrsByPath;
+     inherit (self.lists) singleton forEach foldr fold foldl foldl' imap0 imap1

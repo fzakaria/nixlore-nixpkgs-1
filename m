@@ -1,56 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pygobject-stubs: Make libraries configurable
-Date: Mon, 26 Feb 2024 00:57:29 +0000
-Message-ID: <291458.patch.67e48bea655e@nixpkgs.nixlore.dev>
-In-Reply-To: <291458@nixpkgs.nixlore.dev>
-References: <291458@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mattermost_8.1.10_=E2=86=92_9.5.1?=
+Date: Mon, 26 Feb 2024 00:57:52 +0000
+Message-ID: <291409.c1963142077@nixpkgs.nixlore.dev>
+In-Reply-To: <291409@nixpkgs.nixlore.dev>
+References: <291409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291458/commits/67e48bea655e2233d217318a81721592bcccd062
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291409#issuecomment-1963142077
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the latest versions are selected.
-Let’s allow using older versions for apps that have not upgraded yet.
----
- .../python-modules/pygobject-stubs/default.nix   | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pygobject-stubs/default.nix b/pkgs/development/python-modules/pygobject-stubs/default.nix
-index 9dde5d012225..94cf8e4573e2 100644
---- a/pkgs/development/python-modules/pygobject-stubs/default.nix
-+++ b/pkgs/development/python-modules/pygobject-stubs/default.nix
-@@ -4,8 +4,19 @@
- , pygobject3
- , pythonOlder
- , setuptools
-+, useGtk3 ? false
-+, useLibsoup2 ? false
- }:
- 
-+let
-+  config = lib.optionals useGtk3 [
-+    "Gtk3"
-+    "Gdk3"
-+    "GtkSource4"
-+  ] ++ lib.optionals useLibsoup2 [
-+    "Soup2"
-+  ];
-+in
- buildPythonPackage rec {
-   pname = "pygobject-stubs";
-   version = "2.10.0";
-@@ -27,6 +38,11 @@ buildPythonPackage rec {
-   # This package does not include any tests.
-   doCheck = false;
- 
-+  env = lib.optionalAttrs (config != []) {
-+    # Choose which version of libraries to use since only one version can be exported under the name.
-+    PYGOBJECT_STUB_CONFIG = lib.concatStringsSep "," config;
-+  };
-+
-   meta = with lib; {
-     description = "PEP 561 Typing Stubs for PyGObject";
-     homepage = "https://github.com/pygobject/pygobject-stubs";
+hi @stuebinm, when I added `mmctl` to nixpkgs, [it was in its own repo](https://github.com/NixOS/nixpkgs/pull/151779/files#diff-20ccc82410b9c2553358d9496641280375eaca2cf61149dc939f1362f27086a8R7-R8), so it's a historical reason. however, I see a disk space benefit in keeping it separated: `mmctl` is genereally used on the admin's desktop, not on the instance server, so the `mattermost` binary would be useless there. what do you think?

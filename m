@@ -1,17 +1,30 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve mingw support sdl2
-Date: Mon, 26 Feb 2024 19:03:03 +0000
-Message-ID: <289993.c1964958150@nixpkgs.nixlore.dev>
-In-Reply-To: <289993@nixpkgs.nixlore.dev>
-References: <289993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-unseal: init at 0.5.1
+Date: Mon, 26 Feb 2024 19:15:58 +0000
+Message-ID: <289855.rc1503170180@nixpkgs.nixlore.dev>
+In-Reply-To: <289855.patch.dce1f4888be5@nixpkgs.nixlore.dev>
+References: <289855@nixpkgs.nixlore.dev> <289855.patch.dce1f4888be5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289993#issuecomment-1964958150
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289855#discussion_r1503170180
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a dependee PR that makes the commit message part `ffmpeg will fail to compile without this change` actually true? (Because `nix-build -A pkgsCross.mingw32.ffmpeg` throws eval errors before and after this PR.)
+> diff --git a/pkgs/by-name/va/vault-unseal/package.nix b/pkgs/by-name/va/vault-unseal/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-vjU4080uCId/73F7CJKDtk9b1siCPIZOaSczKMNf0LE=";
+> +  };
+> +
+> +  vendorHash = "sha256-SEA74Tk0R3BHyLMZEgKatfLGbX7l8Zyn/JkQVfEckI4=";
+> +
+> +  meta = with lib; {
 
-Yes. This is one of many dependencies of ffmpeg that will cause the ffmpeg mingw32 build to fail. See https://github.com/seanybaggins/qt-package-overalys for the packages that I have been upstreaming. Note that I have not done a PR to make changes to ffmpeg. The build error that you are likely seeing is because ffmpeg has not been marked to have windows support.
+```suggestion
+  meta = with lib; {
+    changelog = "https://github.com/lrstanley/vault-unseal/releases/tag/v${version}";
+```

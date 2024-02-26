@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squirreldisk: init at 0.3.4
-Date: Mon, 26 Feb 2024 21:35:27 +0000
-Message-ID: <291002.c1965333648@nixpkgs.nixlore.dev>
-In-Reply-To: <291002@nixpkgs.nixlore.dev>
-References: <291002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 535.154.05 -> 550.54.14
+Date: Mon, 26 Feb 2024 23:58:44 +0000
+Message-ID: <290938.r1902264826@nixpkgs.nixlore.dev>
+In-Reply-To: <290938@nixpkgs.nixlore.dev>
+References: <290938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291002#issuecomment-1965333648
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290938#pullrequestreview-1902264826
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation has a meta.broken flag set for Darwin arch. Is it normal ? Because this PR is supposed to fix Darwin builds, no ?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,29 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: run wrappers as correct user
-Date: Mon, 26 Feb 2024 10:32:21 +0000
-Message-ID: <281187.closed.1708943541@nixpkgs.nixlore.dev>
-In-Reply-To: <281187@nixpkgs.nixlore.dev>
-References: <281187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
+Date: Mon, 26 Feb 2024 10:33:42 +0000
+Message-ID: <281192.rc1502382234@nixpkgs.nixlore.dev>
+In-Reply-To: <281192.rc1493770550@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev> <281192.rc1493770550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281187
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1502382234
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +}:
+> +
+> +let
+> +  # Upstream only works with clang 16, so we're pinning it here to
+> +  # avoid future incompatibility.
+> +  # See https://docs.pgvecto.rs/developers/development.html#environment, step 4
+> +  rustPlatform' = rustPlatform // {
+> +    inherit (callPackage ../../../../../build-support/rust/hooks {
+
+Great, it seems to work fine in the repl. I've tested it by overriding clang to 17 and having it fail the build.
+I'm just finishing building the package to make sure everything works fine, and then I'll push.
+This will likely trigger a lot of package rebuilds in the CI, but we'll see :upside_down_face:

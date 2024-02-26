@@ -1,15 +1,17 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell fails
-Date: Mon, 26 Feb 2024 13:10:03 +0000
-Message-ID: <290772.c1964111069@nixpkgs.nixlore.dev>
-In-Reply-To: <290772@nixpkgs.nixlore.dev>
-References: <290772@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_telescope:_0.8.1_=E2=86=92_0.9?=
+Date: Mon, 26 Feb 2024 13:11:12 +0000
+Message-ID: <290955.r1900839602@nixpkgs.nixlore.dev>
+In-Reply-To: <290955@nixpkgs.nixlore.dev>
+References: <290955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290772#issuecomment-1964111069
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290955#pullrequestreview-1900839602
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what is the exact command that causes this error ?
+Approved.
+
+Reviewed-by: heph2 <heph2@users.noreply.github.com>

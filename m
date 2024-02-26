@@ -1,27 +1,33 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] clash-{nyanpasu,verge-rev}: init
-Date: Mon, 26 Feb 2024 12:09:24 +0000
-Message-ID: <281360.rc1502514691@nixpkgs.nixlore.dev>
-In-Reply-To: <281360.rc1502508998@nixpkgs.nixlore.dev>
-References: <281360@nixpkgs.nixlore.dev> <281360.rc1502508998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
+Date: Mon, 26 Feb 2024 12:36:12 +0000
+Message-ID: <281192.rc1502547560@nixpkgs.nixlore.dev>
+In-Reply-To: <281192.rc1502420289@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev> <281192.rc1502420289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360#discussion_r1502514691
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1502547560
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-nyanpasu/package.nix b/pkgs/by-name/cl/clash-nyanpasu/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+> @@ -9,13 +9,17 @@
 > [...]
-> +  version = "1.4.5";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/keiko233/clash-nyanpasu/releases/download/v${version}/clash-nyanpasu_${version}_amd64.deb";
-> +    hash = "sha256-cxaq7Rndf0ytEaqc7CGQix5SOAdsTOoTj1Jlhjr5wEA=";
+>  let
+>    # Upstream only works with clang 16, so we're pinning it here to
+>    # avoid future incompatibility.
+>    # See https://docs.pgvecto.rs/developers/development.html#environment, step 4
+>    clang = clang_16;
+> +  rustPlatform' = rustPlatform // {
+> +    bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
 > +  };
-> +
-> +  # use builtin clash binaries, as clash-meta in nixpkgs is outdated
 
-Thanks, will update when I got home.
+Ah, `makeRustPlatform` doesn't take a `clang` arg but does accept arbitrary args, so it doesn't throw an error to do this.
+
+I don't see another option short of refactoring `makeRustPlatform` then.
+
+I really don't know how this all works together; doesn't rust internally depend on clang aswell? Shouldnt'y you need to override that aswell?
+
+I'd like input of the rust people on this. It appears they were pinged already.

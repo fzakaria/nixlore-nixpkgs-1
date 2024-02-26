@@ -1,27 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jaxlib-bin: cudatoolkit -> redist packages
-Date: Mon, 26 Feb 2024 14:08:21 +0000
-Message-ID: <288829.rc1502671926@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 14:09:27 +0000
+Message-ID: <288829.rc1502674031@nixpkgs.nixlore.dev>
 In-Reply-To: <288829.patch.2f4ac6f80307@nixpkgs.nixlore.dev>
 References: <288829@nixpkgs.nixlore.dev> <288829.patch.2f4ac6f80307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288829#discussion_r1502671926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288829#discussion_r1502674031
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-> @@ -189,18 +189,12 @@ buildPythonPackage {
+> @@ -211,12 +205,14 @@ buildPythonPackage {
 > [...]
->      shopt -s globstar
-> 
->      for file in $out/**/*.so; do
-> -      rpath=$(patchelf --print-rpath $file)
-> -      # For some reason `makeLibraryPath` on `cudatoolkit_11` maps to
-> -      # <cudatoolkit_11.lib>/lib which is different from <cudatoolkit_11>/lib.
-> -      patchelf --set-rpath "$rpath:${cudatoolkit}/lib:${lib.makeLibraryPath [ cudatoolkit.lib cudnn ]}" $file
-> +      patchelf --add-rpath "${cudaLibPath}" $file
+> +  # * https://github.com/NixOS/nixpkgs/pull/164176#discussion_r828801621
+> +  # * https://github.com/NixOS/nixpkgs/pull/288829#discussion_r1493852211
+> +  # for more info.
+>    postInstall = lib.optional cudaSupport ''
+> -    mkdir -p $out/bin
+> -    ln -s ${cudatoolkit}/bin/ptxas $out/bin/ptxas
+> +    mkdir -p $out/${python.sitePackages}/jaxlib/cuda/bin
+> +    ln -s ${lib.getBin cudaPackagesGoogle.cuda_nvcc}/bin/ptxas $out/${python.sitePackages}/jaxlib/cuda/bin/ptxas
 
-`"$file"` (space splitting)
+I keep posting cosmetic suggestions and that feels wrong, but `lib.getExe' cudaPackagesGoogle.cuda_nvcc "ptxas"` 😆

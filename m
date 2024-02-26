@@ -1,12 +1,12 @@
 From: "Litchi Pi" <litchi.pi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/79] nixos/mealie: init module
-Date: Mon, 26 Feb 2024 22:52:35 +0000
-Message-ID: <291690.patch.4ebf2b54b095@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/79] nixos/mealie: add to release notes 24.05
+Date: Mon, 26 Feb 2024 22:52:36 +0000
+Message-ID: <291690.patch.ba9431edf8c4@nixpkgs.nixlore.dev>
 In-Reply-To: <291690@nixpkgs.nixlore.dev>
 References: <291690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/4ebf2b54b09589e35eccb1a565bfb124cb7d09ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/ba9431edf8c436efebe139ebb7aa5182952078da
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,105 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Litchi Pi <litchi.pi@proton.me>
 ---
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/web-apps/mealie.nix | 79 ++++++++++++++++++++++
- 2 files changed, 80 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/mealie.nix
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 72b6d42591da..aa4b951aaaa9 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1320,6 +1320,7 @@
-   ./services/web-apps/mastodon.nix
-   ./services/web-apps/matomo.nix
-   ./services/web-apps/mattermost.nix
-+  ./services/web-apps/mealie.nix
-   ./services/web-apps/mediawiki.nix
-   ./services/web-apps/meme-bingo-web.nix
-   ./services/web-apps/microbin.nix
-diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
-new file mode 100644
-index 000000000000..8bb7542c6b56
---- /dev/null
-+++ b/nixos/modules/services/web-apps/mealie.nix
-@@ -0,0 +1,79 @@
-+{ config, lib, pkgs, ...}:
-+let
-+  cfg = config.services.mealie;
-+  pkg = cfg.package;
-+in
-+{
-+  options.services.mealie = {
-+    enable = lib.mkEnableOption "Mealie, a recipe manager and meal planner";
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 05c06ebcac1b..0ccdb3dbf594 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -81,6 +81,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [systemd-lock-handler](https://git.sr.ht/~whynothugo/systemd-lock-handler/), a bridge between logind D-Bus events and systemd targets. Available as [services.systemd-lock-handler.enable](#opt-services.systemd-lock-handler.enable).
+ 
++- [Mealie](https://nightly.mealie.io/), a self-hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in NuxtJS for a pleasant user experience for the whole family. Available as [services.mealie](#opt-services.mealie.enable)
 +
-+    package = lib.mkPackageOption pkgs "mealie" { };
-+
-+    listenAddress = lib.mkOption {
-+      type = lib.types.str;
-+      default = "0.0.0.0";
-+      description = "Address on which the service should listen.";
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 9000;
-+      description = "Port on which to serve the Mealie service.";
-+    };
-+
-+    settings = lib.mkOption {
-+      type = with lib.types; attrsOf anything;
-+      default = {};
-+      description = lib.mdDoc ''
-+        Configuration of the Mealie service.
-+
-+        See [the mealie documentation](https://nightly.mealie.io/documentation/getting-started/installation/backend-config/) for available options and default values.
-+
-+        In addition to the official documentation, you can set {env}`MEALIE_LOG_FILE`.
-+      '';
-+      example = {
-+        ALLOW_SIGNUP = "false";
-+      };
-+    };
-+
-+    credentialsFile = lib.mkOption {
-+      type = with lib.types; nullOr path;
-+      default = null;
-+      example = "/run/secrets/mealie-credentials.env";
-+      description = ''
-+        File containing credentials used in mealie such as {env}`POSTGRES_PASSWORD`
-+        or sensitive LDAP options.
-+
-+        Expects the format of an `EnvironmentFile=`, as described by {manpage}`systemd.exec(5)`.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.mealie = {
-+      description = "Mealie, a self hosted recipe manager and meal planner";
-+
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = {
-+        PRODUCTION = "true";
-+        ALEMBIC_CONFIG_FILE="${pkg}/config/alembic.ini";
-+        API_PORT = toString cfg.port;
-+        DATA_DIR = "/var/lib/mealie";
-+        CRF_MODEL_PATH = "/var/lib/mealie/model.crfmodel";
-+      } // (builtins.mapAttrs (_: val: toString val) cfg.settings);
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        User = "mealie";
-+        ExecStartPre = "${pkg}/libexec/init_db";
-+        ExecStart = "${lib.getExe pkg} -b ${cfg.listenAddress}:${builtins.toString cfg.port}";
-+        EnvironmentFile = lib.mkIf (cfg.credentialsFile != null) cfg.credentialsFile;
-+        StateDirectory = "mealie";
-+        StandardOutput="journal";
-+      };
-+    };
-+  };
-+}
+ ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

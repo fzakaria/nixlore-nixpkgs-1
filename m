@@ -1,17 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_irmin: 3.5.1 -> 3.9.0
-Date: Mon, 26 Feb 2024 06:40:58 +0000
-Message-ID: <291093.r1900050597@nixpkgs.nixlore.dev>
-In-Reply-To: <291093@nixpkgs.nixlore.dev>
-References: <291093@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gamescope
+Date: Mon, 26 Feb 2024 06:43:59 +0000
+Message-ID: <291505.c1963422057@nixpkgs.nixlore.dev>
+In-Reply-To: <291505@nixpkgs.nixlore.dev>
+References: <291505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291093#pullrequestreview-1900050597
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291505#issuecomment-1963422057
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+find out what happened. I'm using https://github.com/nix-community/nixpkgs-wayland , sorry for bothering. 
 
-This PR is SPAM.
+solved by 
+
+```
+programs.gamescope = {
+    enable = true;
+    package = pkgs.gamescope.override { wlroots = pkgs.wlroots_0_17; };
+  };
+```
+
+Is it good to replace https://github.com/NixOS/nixpkgs/blob/71b65d1bc48ff7ace2f31ab162370255bb393c6e/pkgs/applications/window-managers/gamescope/default.nix#L25 with `wlroots_0_17` ?

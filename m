@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foomatic-db: unstable-2023-09-02 -> unstable-2024-02-09
-Date: Sun, 25 Feb 2024 19:44:40 +0000
-Message-ID: <287465.merged.1708890280@nixpkgs.nixlore.dev>
-In-Reply-To: <287465@nixpkgs.nixlore.dev>
-References: <287465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intune-portal: 1.2312.35-jammy -> 1.2401.21-jammy
+Date: Mon, 26 Feb 2024 02:41:38 +0000
+Message-ID: <287545.c1963221078@nixpkgs.nixlore.dev>
+In-Reply-To: <287545@nixpkgs.nixlore.dev>
+References: <287545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287545#issuecomment-1963221078
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2e77255fda384c5dc29a8c35c99b93b1b1e5f96.
+> > Ah the bot is waiting for ofborg to finish and will then merge if the checks did not fail
+> 
+> That would be forever :( (aarch64-darwin).
+
+Maybe we want to ignore darwin generally?

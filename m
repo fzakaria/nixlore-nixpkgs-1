@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshade: 3.0.2 -> 3.0.3
-Date: Mon, 26 Feb 2024 14:57:01 +0000
-Message-ID: <291567.merged.1708959421@nixpkgs.nixlore.dev>
-In-Reply-To: <291567@nixpkgs.nixlore.dev>
-References: <291567@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvpl:_patch_to_search_`/run/opengl-drivers/li?= =?utf-8?q?b/`_for_runtime_implem=E2=80=A6?=
+Date: Mon, 26 Feb 2024 14:57:38 +0000
+Message-ID: <291559.rc1502750812@nixpkgs.nixlore.dev>
+In-Reply-To: <291559.rc1502628034@nixpkgs.nixlore.dev>
+References: <291559@nixpkgs.nixlore.dev> <291559.rc1502628034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291567
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291559#discussion_r1502750812
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b9eff2ae3a3471f80e051b39bc53abe65f9d59.
+> diff --git a/pkgs/by-name/li/libvpl/package.nix b/pkgs/by-name/li/libvpl/package.nix
+> @@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+>        "-DBUILD_TOOLS=OFF"
+>    ];
+>  
+> +  patches = [ ./opengl-driver-lib.patch ];
+
+(And then add a back link as a comment.)

@@ -1,16 +1,16 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xdg-utils: add perlPackages.FileMimeInfo to xdg-mime-prologue
-Date: Mon, 26 Feb 2024 22:56:14 +0000
-Message-ID: <291692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdg-utils: add perlPackages.FileMimeInfo to xdg-mime-prologue
+Date: Mon, 26 Feb 2024 22:56:15 +0000
+Message-ID: <291692.patch.792efd214a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <291692@nixpkgs.nixlore.dev>
+References: <291692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291692/commits/792efd214a2e6c0a89b08fda2fcc72285b6fdd6e
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 The addition of `perlPackages.FileMimeInfo` is needed to support
 custom/user only mimetypes as described in the spec mimetypes[0] for
@@ -19,37 +19,33 @@ by the mentioned perl package[1].
 
 [0]: https://specifications.freedesktop.org/shared-mime-info-spec/latest/ar01s02.html#s2_layout
 [1]: https://gitlab.freedesktop.org/xdg/xdg-utils/-/blob/54b6c1e4da163598c8e903978a29b543f97b0cda/scripts/xdg-mime.in#L131
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/xdg-utils/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291692
-base-commit: 544218faaaa9890a9822e9eb9435ca52ac148d27
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index 451ce3a81b56..2163c0660e18 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -29,7 +29,7 @@ let
+ 
+   # This is still required to work around the eval trickery some scripts do
+   commonPrologue = "${writeText "xdg-utils-prologue" ''
+-    export PATH=$PATH:${coreutils}/bin
++    export PATH=$PATH:${lib.makeBinPath [ coreutils ]}
+   ''}";
+ 
+   solutions = [
+@@ -120,7 +120,11 @@ let
+         "$KDE_SESSION_VERSION" = true;
+         "$KTRADER" = true;
+       };
+-      prologue = commonPrologue;
++      prologue = "${writeText "xdg-mime-prologue" ''
++        export PERL5LIB=${with perlPackages; makePerlPath [ FileMimeInfo ]}
++        export PATH=$PATH:${lib.makeBinPath [ coreutils perlPackages.FileMimeInfo ]}
++      ''}";
++
+     }
+ 
+     {

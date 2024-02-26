@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
-Date: Mon, 26 Feb 2024 03:07:08 +0000
-Message-ID: <289999.rc1501997586@nixpkgs.nixlore.dev>
-In-Reply-To: <289999.rc1501875779@nixpkgs.nixlore.dev>
-References: <289999@nixpkgs.nixlore.dev> <289999.rc1501875779@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 03:12:47 +0000
+Message-ID: <289999.rc1501999918@nixpkgs.nixlore.dev>
+In-Reply-To: <289999.patch.a5c2fa9641a0@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev> <289999.patch.a5c2fa9641a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1501997586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1501999918
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
 > @@ -1,149 +1,253 @@
 > [...]
-> +      lib/libexpat.dylib \
-> +      lib/libicudata.60.2.dylib \
-> +      lib/libicuuc.60.2.dylib \
-> +      lib/libxerces-c-3.2.dylib \
+> +    # Place the binary and those dirs in libexec.
+> +    install -m 755 -d "$out/libexec"
+> +    install -m 644 -t "$out/libexec" icudt44l.dat
+> +    install -m 755 -t "$out/libexec" "${ovftoolSystem.binName}"
 > +
-> +    # Install all remaining libs
-> +    install -m 755 -d "$out/lib"
-> +    install -m 644 -t "$out/lib" *.so *.so.* "lib/"*.dylib
+> +    # Rename to ovftool on install for all systems to ovftool
+> +    if [ ! -f "$out/libexec/ovftool" ]; then
+> +      mv "$out/libexec/${ovftoolSystem.binName}" "$out/libexec/ovftool"
 
-Yeah we had it like this before. It was something like 
+Instead of needing `binName`, why not just normalize the ovftool binary path at the beginning of installPhase [edit: better would be a postUnpack]
 
 ```
-    install -m 644 -t "$out/lib/${pname}" \
-      libgoogleurl.so.59 \
-      libssoclient.so \
-      libvim-types.so libvmacore.so libvmomi.so \
-      libcurl.so.4 libcrypto.so.1.0.2 libssl.so.1.0.2
+if [ -f ovftool.bin ] && [ ! -f ovftool ]; then
+    mv ovftool.bin ovftool
+fi
 ```
-
-So it may be better to just list them in an allowlist fashion since there are as many being installed as being deleted.

@@ -1,80 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python311Packages.rangeparser: init at 0.1.3
-Date: Mon, 26 Feb 2024 12:27:28 +0000
-Message-ID: <291560.patch.aca3814727ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] killerbee: init at 3.0.0-beta.2
+Date: Mon, 26 Feb 2024 12:27:29 +0000
+Message-ID: <291560.patch.fce3ec585931@nixpkgs.nixlore.dev>
 In-Reply-To: <291560@nixpkgs.nixlore.dev>
 References: <291560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/aca3814727baa99b516b54f21c21e6add130e74a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/fce3ec585931d0b8f652bd6ccae358861a564a4a
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0934aaf96f8dfb55b964008c00a2d035b7886adc)
----
- .../python-modules/rangeparser/default.nix    | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/rangeparser/default.nix
+IEEE 802.15.4/ZigBee Security Research Toolkit
 
-diff --git a/pkgs/development/python-modules/rangeparser/default.nix b/pkgs/development/python-modules/rangeparser/default.nix
+https://github.com/riverloopsec/killerbee
+(cherry picked from commit a8f65a171d83ff3f683bcd5ee99cb1e7c2228dae)
+---
+ pkgs/by-name/ki/killerbee/package.nix | 44 +++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ki/killerbee/package.nix
+
+diff --git a/pkgs/by-name/ki/killerbee/package.nix b/pkgs/by-name/ki/killerbee/package.nix
 new file mode 100644
-index 000000000000..8cc4833975c0
+index 000000000000..d483da652ff9
 --- /dev/null
-+++ b/pkgs/development/python-modules/rangeparser/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/ki/killerbee/package.nix
+@@ -0,0 +1,44 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
++, fetchFromGitHub
++, libgcrypt
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "rangeparser";
-+  version = "0.1.3";
++python3.pkgs.buildPythonApplication rec {
++  pname = "killerbee";
++  version = "3.0.0-beta.2";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    pname = "RangeParser";
-+    inherit version;
-+    hash = "sha256-gjA7Iytg802Lv7/rLfhGE0yjz4e6FfOXbEoWNPjhCOY=";
++  src = fetchFromGitHub {
++    owner = "riverloopsec";
++    repo = "killerbee";
++    rev = "refs/tags/${version}";
++    hash = "sha256-WM0Z6sd8S71F8FfhhoUq3MSD/2uvRTY/FsBP7VGGtb0=";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  buildInputs = with python3.pkgs; [
++    libgcrypt
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pyserial
++    pyusb
++    rangeparser
++    scapy
 +  ];
 +
 +  pythonImportsCheck = [
-+    "rangeparser"
++    "killerbee"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Parses ranges";
-+    homepage = "https://pypi.org/project/RangeParser/";
-+    license = licenses.bsd2;
++    description = "IEEE 802.15.4/ZigBee Security Research Toolkit";
++    homepage = "https://github.com/riverloopsec/killerbee";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e5ef62eb7553..c9f0fe36bc0d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12099,6 +12099,8 @@ self: super: with self; {
- 
-   rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
- 
-+  rangeparser = callPackage ../development/python-modules/rangeparser { };
-+
-   rank-bm25 = callPackage ../development/python-modules/rank-bm25 { };
- 
-   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };

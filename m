@@ -1,70 +1,87 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] nomad: fix licenses
-Date: Mon, 26 Feb 2024 12:27:01 +0000
-Message-ID: <291560.patch.90860e59ed65@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pasco: init at 20040505_1
+Date: Mon, 26 Feb 2024 12:27:02 +0000
+Message-ID: <291560.patch.bb0b6a1099d9@nixpkgs.nixlore.dev>
 In-Reply-To: <291560@nixpkgs.nixlore.dev>
 References: <291560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/90860e59ed650929e644669225845e83a964cbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/bb0b6a1099d9a3a639a1a5affb9ea6029b8f98a2
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.7 is bsl11
-https://github.com/hashicorp/nomad/commit/b3e30b1dfa185d9437a25830522da47b91f78816
-
-(cherry picked from commit b45547a0a2b0e8064c445a50aaedc7f3b27e8ff7)
+(cherry picked from commit cd3a9fc59a72a0ab177d671418ab2f60a3ed7b0b)
 ---
- pkgs/applications/networking/cluster/nomad/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/pa/pasco/include-string.h.patch | 10 +++++
+ pkgs/by-name/pa/pasco/package.nix            | 43 ++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pasco/include-string.h.patch
+ create mode 100644 pkgs/by-name/pa/pasco/package.nix
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 2455cee6bf58..fe6142fcea8d 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -9,8 +9,8 @@
- 
- let
-   generic =
--    { buildGoModule, version, sha256, vendorHash, ... }@attrs:
--    let attrs' = builtins.removeAttrs attrs [ "buildGoModule" "version" "sha256" "vendorHash" ];
-+    { buildGoModule, version, sha256, vendorHash, license, ... }@attrs:
-+    let attrs' = builtins.removeAttrs attrs [ "buildGoModule" "version" "sha256" "vendorHash" "license" ];
-     in
-     buildGoModule (rec {
-       pname = "nomad";
-@@ -40,7 +40,7 @@ let
-       meta = with lib; {
-         homepage = "https://www.nomadproject.io/";
-         description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
--        license = licenses.mpl20;
-+        inherit license;
-         maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes amaxine techknowlogick cottand ];
-       };
-     } // attrs');
-@@ -59,6 +59,7 @@ rec {
-     version = "1.4.12";
-     sha256 = "sha256-dO98FOaO5MB5pWzeF705s/aBDTaF0OyWnVxWGB91suI=";
-     vendorHash = "sha256-D5TcTZa64Jr47u4mrTXK4lUIC5gfBQNVgL6QKh1CaQM=";
-+    license = lib.licenses.mpl20;
-     passthru.tests.nomad = nixosTests.nomad;
-   };
- 
-@@ -67,6 +68,7 @@ rec {
-     version = "1.5.12";
-     sha256 = "sha256-BhKetWtwysWTYI0ruEp/Ixh4eoGxDX0Geup2PCXfsZY=";
-     vendorHash = "sha256-X4pBxKWr5QFRxh9tw5QDpytyuVNXQvV1LHm5IbPELY0=";
-+    license = lib.licenses.mpl20;
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
-       export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
-@@ -78,6 +80,7 @@ rec {
-     version = "1.6.5";
-     sha256 = "sha256-10s/yRWGoYTRbMytWShuTgYc1b388IID5doAvWXpyCU=";
-     vendorHash = "sha256-gd6a/CBJ+OOTNHEaRLoDky2f2cDCyW9wSZzD6K22voQ=";
-+    license = lib.licenses.mpl20;
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
-       export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
+diff --git a/pkgs/by-name/pa/pasco/include-string.h.patch b/pkgs/by-name/pa/pasco/include-string.h.patch
+new file mode 100644
+index 000000000000..b156a0537071
+--- /dev/null
++++ b/pkgs/by-name/pa/pasco/include-string.h.patch
+@@ -0,0 +1,10 @@
++--- a/src/pasco.c	2024-02-18 12:43:27.385857649 +0100
+++++ b/src/pasco.c	2024-02-18 12:44:00.286087384 +0100
++@@ -36,6 +36,7 @@
++ #include <stdio.h>
++ #include <time.h>
++ #include <math.h>
+++#include <string.h>
++ 
++ //
++ /* This is the default block size for an activity record */
+diff --git a/pkgs/by-name/pa/pasco/package.nix b/pkgs/by-name/pa/pasco/package.nix
+new file mode 100644
+index 000000000000..da9343db3930
+--- /dev/null
++++ b/pkgs/by-name/pa/pasco/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pasco";
++  version = "20040505_1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/fast/Pasco/Pasco%20v${finalAttrs.version}/pasco_${finalAttrs.version}.tar.gz";
++    hash = "sha256-o7jue+lgVxQQvFZOzJMGd1WihlD7Nb+1WaSutq9vaGg=";
++  };
++
++  patches = [
++    ./include-string.h.patch
++  ];
++
++  makeFlags = [
++    "-C src"
++  ];
++
++  postPatch = ''
++    substituteInPlace src/Makefile \
++      --replace gcc cc
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp bin/pasco $out/bin
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Examine the contents of Internet Explorer's cache files for forensic purposes";
++    mainProgram = "pasco";
++    homepage = "https://sourceforge.net/projects/fast/files/Pasco/";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = with licenses; [ bsd3 ];
++  };
++})

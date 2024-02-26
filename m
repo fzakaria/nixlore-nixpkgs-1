@@ -1,19 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: unstable-2024-01-05 -> unstable-2024-02-23
-Date: Mon, 26 Feb 2024 02:49:16 +0000
-Message-ID: <291272.r1899878018@nixpkgs.nixlore.dev>
-In-Reply-To: <291272@nixpkgs.nixlore.dev>
-References: <291272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlogout: 1.1.1 -> 1.2
+Date: Mon, 26 Feb 2024 02:49:39 +0000
+Message-ID: <291467.r1899878272@nixpkgs.nixlore.dev>
+In-Reply-To: <291467@nixpkgs.nixlore.dev>
+References: <291467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291272#pullrequestreview-1899878018
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291467#pullrequestreview-1899878272
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-manually tested, it runs and opens.
+Did some testing, LGTM.
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>

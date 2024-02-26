@@ -1,15 +1,24 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mattermost_8.1.10_=E2=86=92_9.5.1?=
-Date: Mon, 26 Feb 2024 14:19:48 +0000
-Message-ID: <291409.c1964257299@nixpkgs.nixlore.dev>
-In-Reply-To: <291409@nixpkgs.nixlore.dev>
-References: <291409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yalexs-ble: 2.4.1 -> 2.4.2
+Date: Mon, 26 Feb 2024 14:21:57 +0000
+Message-ID: <291187.c1964262043@nixpkgs.nixlore.dev>
+In-Reply-To: <291187@nixpkgs.nixlore.dev>
+References: <291187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291409#issuecomment-1964257299
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291187#issuecomment-1964262043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ppom0 hm, I see, that's indeed a reason. But perhaps it would be an option to define the `mmctl` package as an override / variant of the `mattermost` package, so there's no doubled effort in maintaining / updating them? (especially seeing how their versions are also currently out of sync)
+Result of `nixpkgs-review pr 291187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yalexs_ble
+- python311Packages.yalexs-ble
+- python311Packages.yalexs-ble.dist
+- python312Packages.yalexs-ble
+- python312Packages.yalexs-ble.dist

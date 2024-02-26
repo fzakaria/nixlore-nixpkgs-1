@@ -1,27 +1,20 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvpl:_patch_to_search_`/run/opengl-drivers/li?= =?utf-8?q?b/`_for_runtime_implem=E2=80=A6?=
-Date: Mon, 26 Feb 2024 14:53:42 +0000
-Message-ID: <291559.rc1502743940@nixpkgs.nixlore.dev>
-In-Reply-To: <291559.rc1502669683@nixpkgs.nixlore.dev>
-References: <291559@nixpkgs.nixlore.dev> <291559.rc1502669683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] probe-rs: 0.22.0 -> 0.23.0
+Date: Mon, 26 Feb 2024 14:56:05 +0000
+Message-ID: <291580.c1964341069@nixpkgs.nixlore.dev>
+In-Reply-To: <291580@nixpkgs.nixlore.dev>
+References: <291580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291559#discussion_r1502743940
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291580#issuecomment-1964341069
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvpl/opengl-driver-lib.patch b/pkgs/by-name/li/libvpl/opengl-driver-lib.patch
-> @@ -0,0 +1,19 @@
-> [...]
-> ++++ b/libvpl/src/mfx_dispatcher_vpl_loader.cpp
-> +@@ -548,6 +548,16 @@ mfxStatus LoaderCtxVPL::BuildListOfCandidateLibs() {
-> +         it++;
-> +     }
-> +
-> ++    // fourth priority: /run/opengl-driver/lib/
-> ++    searchDirList.clear();
-> ++    searchDirList.push_back("/run/opengl-driver/lib/");
-
-looks like it should be `@driverLink@/lib`?
+```
+       > error: package `clap_derive v4.5.0` cannot be built because it requires rustc 1.74 or newer, while the currently active rustc version is 1.73.0
+       > Either upgrade to rustc 1.74 or newer, or use
+       > cargo update -p clap_derive@4.5.0 --precise ver
+       > where `ver` is the latest version of `clap_derive` supporting rustc 1.73.0
+```

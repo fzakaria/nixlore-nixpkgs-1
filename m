@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Arroquw" <Arroquw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 24.2.3 -> 24.2.4
-Date: Mon, 26 Feb 2024 15:37:17 +0000
-Message-ID: <290664.merged.1708961837@nixpkgs.nixlore.dev>
-In-Reply-To: <290664@nixpkgs.nixlore.dev>
-References: <290664@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start: [glfw error 65542]: EGL: Failed to get EGL display: Success
+Date: Mon, 26 Feb 2024 15:58:06 +0000
+Message-ID: <290847.c1964493007@nixpkgs.nixlore.dev>
+In-Reply-To: <290847@nixpkgs.nixlore.dev>
+References: <290847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290664
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290847#issuecomment-1964493007
+X-GitHub-Login: Arroquw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be4cb18527faa461a446c41ba583715946c93452.
+Apparently this happens if you update your NixOS config without updating home manager. After updating both it is working fine for me.

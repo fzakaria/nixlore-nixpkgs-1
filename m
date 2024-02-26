@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjpeg: 2.5.0 -> 2.5.2
-Date: Mon, 26 Feb 2024 22:16:13 +0000
-Message-ID: <291683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjpeg: 2.5.0 -> 2.5.2
+Date: Mon, 26 Feb 2024 22:16:14 +0000
+Message-ID: <291683.patch.e29b451c538f@nixpkgs.nixlore.dev>
+In-Reply-To: <291683@nixpkgs.nixlore.dev>
+References: <291683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291683/commits/e29b451c538f28f9dcd037f72fb673096936a748
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,52 @@ Content-Transfer-Encoding: 8bit
 Changes:
 - https://github.com/uclouvain/openjpeg/blob/v2.5.1/NEWS.md
 - https://github.com/uclouvain/openjpeg/blob/v2.5.2/NEWS.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/openjpeg/default.nix            | 21 +++----------------
+ 1 file changed, 3 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291683
-base-commit: dd405cad30e7802451e989c00b15cbb8f5119208
+diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
+index d528e2fc0302..12b05df234d8 100644
+--- a/pkgs/development/libraries/openjpeg/default.nix
++++ b/pkgs/development/libraries/openjpeg/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
+ , libdeflate, libpng, libtiff, zlib, lcms2, jpylyzer
+ , jpipLibSupport ? false # JPIP library & executables
+ , jpipServerSupport ? false, curl, fcgi # JPIP Server
+@@ -12,32 +12,17 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "openjpeg";
+-  version = "2.5.0";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "uclouvain";
+     repo = "openjpeg";
+     rev = "v${version}";
+-    sha256 = "sha256-/0o3Fl6/jx5zu854TCqMyOz/8mnEyEC9lpZ6ij/tbHc=";
++    hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  patches = [
+-    # modernise cmake files, also fixes them for multiple outputs
+-    # https://github.com/uclouvain/openjpeg/pull/1424
+-    (fetchpatch {
+-      name = "uclouvain-openjpeg-pull-1424.patch";
+-      url = "https://github.com/uclouvain/openjpeg/compare/52927287402a9f7353de8854c88f931051211e2f...9d4f70cfe99626f82f9c8dcbf45f07709e3511b2.patch";
+-      sha256 = "sha256-CxVRt1u4HVOMUjWiZ2plmZC29t/zshCpSY+N4Wlrlvg=";
+-    })
+-    # fix cmake files cross compilation
+-    (fetchpatch {
+-      url = "https://github.com/uclouvain/openjpeg/commit/c6ceb84c221b5094f1e8a4c0c247dee3fb5074e8.patch";
+-      sha256 = "sha256-gBUtmO/7RwSWEl7rc8HGr8gNtvNFdhjEwm0Dd51p5O8=";
+-    })
+-  ];
+-
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_NAME_DIR=\${CMAKE_INSTALL_PREFIX}/lib"
+     "-DBUILD_SHARED_LIBS=ON"

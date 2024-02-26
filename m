@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appium-inspector: init at 2024.3.1
-Date: Mon, 26 Feb 2024 11:04:58 +0000
-Message-ID: <286487.c1963870489@nixpkgs.nixlore.dev>
-In-Reply-To: <286487@nixpkgs.nixlore.dev>
-References: <286487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mesa: reword expression
+Date: Mon, 26 Feb 2024 11:28:45 +0000
+Message-ID: <286071.rc1502456896@nixpkgs.nixlore.dev>
+In-Reply-To: <286071.rc1502080599@nixpkgs.nixlore.dev>
+References: <286071@nixpkgs.nixlore.dev> <286071.rc1502080599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286487#issuecomment-1963870489
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071#discussion_r1502456896
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -1,16 +1,48 @@
+> [...]
+> +, xorg
+> +, zstd
+> +
+>  , galliumDrivers ?
+>    if stdenv.isLinux then
+>      [
+>        "d3d12" # WSL emulated GPU (aka Dozen)
+> -      "kmsro" # special "render only" driver for GPUs without a display controller
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3519
+Fixed.

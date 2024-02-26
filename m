@@ -1,25 +1,27 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fractal "No apps available" when opening links.
-Date: Mon, 26 Feb 2024 21:55:13 +0000
-Message-ID: <290370.c1965366756@nixpkgs.nixlore.dev>
-In-Reply-To: <290370@nixpkgs.nixlore.dev>
-References: <290370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.e3-core: v22.3.1 -> v22.4.0
+Date: Mon, 26 Feb 2024 22:02:08 +0000
+Message-ID: <290238.rc1503363114@nixpkgs.nixlore.dev>
+In-Reply-To: <290238.patch.392d4e668acf@nixpkgs.nixlore.dev>
+References: <290238@nixpkgs.nixlore.dev> <290238.patch.392d4e668acf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290370#issuecomment-1965366756
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290238#discussion_r1503363114
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Oh, this was an issue with `xdg-desktop-portal-gtk`
-> 
-> @jh-devv if you have a moment, mind summarizing what the fix was? might help the next person who encounters this, especially given how murky the situation still is over at 189851
+> diff --git a/pkgs/development/python-modules/e3-core/default.nix b/pkgs/development/python-modules/e3-core/default.nix
+> @@ -24,26 +27,40 @@
+> [...]
+> -  version = "22.3.1";
+> +  version = "22.4.0";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "AdaCore";
+> -    repo = "e3-core";
+> +    repo = "${pname}";
 
-@uninsane 
-Oh, sorry! The issue was how the *xdg-deskpp-portal-gtk* uses its path variable, you have to add `exec-once = systemctl --user import-environment PATH` to your window manager e.g. Hyprland configuration!
-
-I would say, somehow incorporate this to home manager as an default? https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1238907955
-
-Hope it works,
-jh-devv
+We're not reusing these names, as they are technically something semantically different.

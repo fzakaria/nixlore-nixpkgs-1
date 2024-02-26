@@ -1,19 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `pkgs.substitute`: Deprecate `replacements`, introduce `substitutions` that can handle spaces
-Date: Mon, 26 Feb 2024 18:29:11 +0000
-Message-ID: <287364.r1901694950@nixpkgs.nixlore.dev>
-In-Reply-To: <287364@nixpkgs.nixlore.dev>
-References: <287364@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 19:25:07 +0000
+Message-ID: <287364.rc1503180161@nixpkgs.nixlore.dev>
+In-Reply-To: <287364.rc1503108875@nixpkgs.nixlore.dev>
+References: <287364@nixpkgs.nixlore.dev> <287364.rc1503108875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287364#pullrequestreview-1901694950
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287364#discussion_r1503180161
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/test/substitute/default.nix b/pkgs/test/substitute/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +  legacySingleReplace = testers.testEqualContents {
+> +    assertion = "substitute-single-replace";
+> +    actual = substituteSilent {
+> +      src = builtins.toFile "source" ''
+> +        Hello world!
+> +      '';
+> +      replacements = [
 
-Generally looks good, and tests are always appreciated! Left some nits but I don't consider them blocking.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Now flipped it around to the top :)

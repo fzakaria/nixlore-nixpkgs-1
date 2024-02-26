@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Better `pkgs/by-name` errors, minor fixes and improvements
-Date: Mon, 26 Feb 2024 17:35:37 +0000
-Message-ID: <290743.rc1503044233@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 17:41:53 +0000
+Message-ID: <290743.rc1503053633@nixpkgs.nixlore.dev>
 In-Reply-To: <290743.patch.5981aff2125b@nixpkgs.nixlore.dev>
 References: <290743@nixpkgs.nixlore.dev> <290743.patch.5981aff2125b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743#discussion_r1503044233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290743#discussion_r1503053633
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
 > @@ -276,51 +292,86 @@ fn by_name(
 > [...]
-> +                        // Parse the Nix file in the location
-> +                        let nix_file = nix_file_store.get(&location.file)?;
-> +
-> +                        // The relative path of the Nix file, for error messages
-> +                        let relative_file =
-> +                            location.relative_file(nixpkgs_path).with_context(|| {
-> +                                format!(
-> +                                    "Failed to resolve location file of attribute {attribute_name}"
+> +                                                file: relative_file,
+> +                                                line: location.line,
+> +                                                column: location.column,
+> +                                                definition,
+> +                                            })
+> +                                        } else {
+> +                                            Tight
+> +                                        })
 
-```suggestion
-                                    "Failed to resolve the file where attribute {attribute_name} is declared"
-```
+This case isn't clear to me (and the indentation is starting to get out of control 😬 )
 
-Not in love with "declared" (possibly: "defined"?) but this sentence doesn't read nicely to me with "location file".
+Might be helped by 
+1. Changing the sense of `path == relative_package_file` to `path != relative_package_file` and commenting the `Tight` bound as to why it's `Tight`.
+2. Putting the `if syntactic_call_package.empty_arg` check into the `else` case so it goes down an indentation level.
+3. Finally putting the remaining case into its own block and commenting as to why it's `Tight`.

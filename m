@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/79] python312Packages.pontos: 24.2.1 -> 24.2.2
-Date: Mon, 26 Feb 2024 22:53:13 +0000
-Message-ID: <291690.patch.c9cfe85c5104@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/79] Merge pull request #291612 from r-ryantm/auto-update/jan
+Date: Mon, 26 Feb 2024 22:53:14 +0000
+Message-ID: <291690.patch.7b9f4b6febde@nixpkgs.nixlore.dev>
 In-Reply-To: <291690@nixpkgs.nixlore.dev>
 References: <291690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/c9cfe85c5104825c5be48777da0220eab1dfa82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/7b9f4b6febde110cbe247ec71ec76da14b5c48ca
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index ddff63f6fa7e..b2890f908d90 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "24.2.1";
-+  version = "24.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = "pontos";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lvmi/aYDGDHbiioFWovDpTCcqgh9hu97Wk2Lcqfd6qk=";
-+    hash = "sha256-xg5/UDAnT6kvDfYnQn/LCHlAgpRrt19pDC8NB5RzCnc=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 7b9f4b6febde110cbe247ec71ec76da14b5c48ca is a merge and has no patch of its own.]

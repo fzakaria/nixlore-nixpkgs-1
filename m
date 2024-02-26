@@ -1,57 +1,44 @@
-From: "stackcoder" <stackcoder@users.noreply.github.com>
+From: "stackcoder" <stackcoder@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tailscale: add noCentralLog option
-Date: Mon, 26 Feb 2024 11:23:53 +0000
-Message-ID: <291548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: add noCentralLog option
+Date: Mon, 26 Feb 2024 11:23:54 +0000
+Message-ID: <291548.patch.3bcb2a61a58e@nixpkgs.nixlore.dev>
+In-Reply-To: <291548@nixpkgs.nixlore.dev>
+References: <291548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291548/commits/3bcb2a61a58e467fd6e05cf5f5ce4a6b590e7469
 X-GitHub-Login: stackcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add option to opt out from streaming client logs to Tailscale central log server. This option is described in the Tailscale Documentation: [Logging, auditing, and streaming](https://tailscale.com/kb/1011/log-mesh-traffic?tab=linux#opting-out-of-client-logging)
-
-Definitely also open to feedback about naming the option.
-
-### Current workaround
-```nix
-systemd.services.tailscaled.environment = {
-  TS_NO_LOGS_NO_SUPPORT = "true";
-};
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/tailscale.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291548
-base-commit: fcea2b6260dd566c28c894b4207a5f2b56c2cba3
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index f11fe57d6ce5..bb21d214f350 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -29,6 +29,12 @@ in {
+       description = lib.mdDoc "Username or user ID of the user allowed to to fetch Tailscale TLS certificates for the node.";
+     };
+ 
++    noCentralLog = mkOption {
++      default = false;
++      type = types.bool;
++      description = lib.mdDoc "Opt-out of centralized logging. If you block client logging, Tailscale may not be able to provide technical support.";
++    };
++
+     package = lib.mkPackageOption pkgs "tailscale" {};
+ 
+     openFirewall = mkOption {
+@@ -83,6 +89,8 @@ in {
+         ''"FLAGS=--tun ${lib.escapeShellArg cfg.interfaceName}"''
+       ] ++ (lib.optionals (cfg.permitCertUid != null) [
+         "TS_PERMIT_CERT_UID=${cfg.permitCertUid}"
++      ]) ++ (lib.optionals (cfg.noCentralLog == true) [
++        "TS_NO_LOGS_NO_SUPPORT=true"
+       ]);
+       # Restart tailscaled with a single `systemctl restart` at the
+       # end of activation, rather than a `stop` followed by a later

@@ -1,20 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: miniflux: Setting `CERT_DOMAIN` breaks stuff
-Date: Mon, 26 Feb 2024 12:35:56 +0000
-Message-ID: <291532.c1964048978@nixpkgs.nixlore.dev>
-In-Reply-To: <291532@nixpkgs.nixlore.dev>
-References: <291532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/tests: drop LegacyStartCommand
+Date: Mon, 26 Feb 2024 12:36:34 +0000
+Message-ID: <291544.c1964050189@nixpkgs.nixlore.dev>
+In-Reply-To: <291544@nixpkgs.nixlore.dev>
+References: <291544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291532#issuecomment-1964048978
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291544#issuecomment-1964050189
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### Expected behavior
-> 
-> Setting `CERT_DOMAIN` is not possible, or I get a warning that `CERT_DOMAIN` is unnecessary and might break things.
+Sorry about the churn, I missed the leading comma in https://github.com/NixOS/nixpkgs/pull/284874/commits/f6fc51dc9ffa06e8a6f939e7ab52392824cbd79b#diff-282053126a46a4b207a8b94587e595c7be8ded0fb79a5d8f42d4abe28bb66c13L160 🤦 
 
-Alternatively, would you be fine with it just working?
-Meaning it would successfully bind on port `443` (as unprivileged user)?
+I’ll review this, as I do agree that we should discourage `-bios` here anyway, but I’m also happy to just fix this patch if that’s preferred.

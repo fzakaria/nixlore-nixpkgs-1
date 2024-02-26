@@ -1,29 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Mon, 26 Feb 2024 10:33:42 +0000
-Message-ID: <281192.rc1502382234@nixpkgs.nixlore.dev>
-In-Reply-To: <281192.rc1493770550@nixpkgs.nixlore.dev>
-References: <281192@nixpkgs.nixlore.dev> <281192.rc1493770550@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 10:58:30 +0000
+Message-ID: <281192.rc1502420289@nixpkgs.nixlore.dev>
+In-Reply-To: <281192.patch.6b97ba66a467@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev> <281192.patch.6b97ba66a467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1502382234
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1502420289
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
-> @@ -0,0 +1,96 @@
+> @@ -9,13 +9,17 @@
 > [...]
-> +}:
-> +
-> +let
-> +  # Upstream only works with clang 16, so we're pinning it here to
-> +  # avoid future incompatibility.
-> +  # See https://docs.pgvecto.rs/developers/development.html#environment, step 4
+>  let
+>    # Upstream only works with clang 16, so we're pinning it here to
+>    # avoid future incompatibility.
+>    # See https://docs.pgvecto.rs/developers/development.html#environment, step 4
+>    clang = clang_16;
 > +  rustPlatform' = rustPlatform // {
-> +    inherit (callPackage ../../../../../build-support/rust/hooks {
+> +    bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
+> +  };
 
-Great, it seems to work fine in the repl. I've tested it by overriding clang to 17 and having it fail the build.
-I'm just finishing building the package to make sure everything works fine, and then I'll push.
-This will likely trigger a lot of package rebuilds in the CI, but we'll see :upside_down_face:
+I'd prefer a full `makeRustPlatform` call.

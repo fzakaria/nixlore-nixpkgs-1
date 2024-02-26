@@ -1,44 +1,46 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "Mihai Maruseac" <mihai.maruseac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-dotenv: 1.0.0 -> 1.0.1
-Date: Mon, 26 Feb 2024 01:19:14 +0000
-Message-ID: <291461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-dotenv: 1.0.0 -> 1.0.1
+Date: Mon, 26 Feb 2024 01:19:15 +0000
+Message-ID: <291461.patch.730a2ebebcb2@nixpkgs.nixlore.dev>
+In-Reply-To: <291461@nixpkgs.nixlore.dev>
+References: <291461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291461/commits/730a2ebebcb2250642967c133dd7a5b0aba8c2ef
 X-GitHub-Login: mihaimaruseac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating this package as the new version was released this January and a package I want to add to nixpkgs depends on the newer version. The new version also supports newer versions of Python.
+Updating this package as the new version was released this January and a
+package I want to add to nixpkgs depends on the newer version. The new version
+also supports newer versions of Python.
 
 Release notes: https://github.com/theskumar/python-dotenv/releases/tag/v1.0.1
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Mihai Maruseac <mihai.maruseac@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/291461
-base-commit: f268bc170f9b306b77e1ff5497e58388520150d8
+ pkgs/development/python-modules/python-dotenv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
+index b335a8a9831c..0854d354c2fe 100644
+--- a/pkgs/development/python-modules/python-dotenv/default.nix
++++ b/pkgs/development/python-modules/python-dotenv/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-dotenv";
+-  version = "1.0.0";
++  version = "1.0.1";
+   format = "setuptools";
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-qN+WA0qubS1QpOvoIWMmxhw+tkg2d2UE/MpBDlk3o7o=";
++    hash = "sha256-4yTukKAj2AjxlZxGvLwERGoQztJ3eD3G7gmYfDfsEMo=";
+   };
+ 
+   propagatedBuildInputs = [ click ];

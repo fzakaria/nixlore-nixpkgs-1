@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "bhavitsharma" <bhavitsharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
-Date: Sun, 25 Feb 2024 22:06:18 +0000
-Message-ID: <278984.r1899759821@nixpkgs.nixlore.dev>
-In-Reply-To: <278984@nixpkgs.nixlore.dev>
-References: <278984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_25: init at 25.0.3
+Date: Mon, 26 Feb 2024 11:35:54 +0000
+Message-ID: <278607.c1963937754@nixpkgs.nixlore.dev>
+In-Reply-To: <278607@nixpkgs.nixlore.dev>
+References: <278607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#pullrequestreview-1899759821
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278607#issuecomment-1963937754
+X-GitHub-Login: bhavitsharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+would love to see this PR merged! we're waiting on some new OCI compliant layer remote cache features.

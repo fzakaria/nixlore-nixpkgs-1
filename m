@@ -1,52 +1,73 @@
-From: "Matt Wittmann" <mcwitt@gmail.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cudaPackages.nsight_systems: fix crash
-Date: Mon, 26 Feb 2024 03:24:16 +0000
-Message-ID: <291471.patch.88b047562543@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Port Qt plugin logic to nsight-systems
+Date: Mon, 26 Feb 2024 03:24:17 +0000
+Message-ID: <291471.patch.24d39d22f6cc@nixpkgs.nixlore.dev>
 In-Reply-To: <291471@nixpkgs.nixlore.dev>
 References: <291471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291471/commits/88b047562543dad746c8fb3992193e859f99f7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291471/commits/24d39d22f6cc66f13162830d8071546b44c08726
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/cuda/overrides.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../cuda-modules/cuda/overrides.nix            | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index f43d649afbbf..1e72b3f1e5be 100644
+index 1e72b3f1e5be..d5c66bbddcc7 100644
 --- a/pkgs/development/cuda-modules/cuda/overrides.nix
 +++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -241,6 +241,8 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
-           for path in $rmPatterns ; do
-             rm -r "$path"
-           done
-+        '' + ''
-+          patchShebangs nsight-systems
-         '';
-       nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ qt.wrapQtAppsHook ];
-       buildInputs = prevAttrs.buildInputs ++ [
-@@ -266,6 +268,20 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+@@ -220,12 +220,13 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+         else
+           lib.getLib qt.qtwayland;
+       qtWaylandPlugins = "${qtwayland}/${qt.qtbase.qtPluginPrefix}";
++      qt6Packages = final.pkgs.qt6Packages;
+     in
+     {
+       # An ad hoc replacement for
+       # https://github.com/ConnorBaker/cuda-redist-find-features/issues/11
+       env.rmPatterns = toString [
+-        "nsight-systems/*/*/libQt*"
++        "nsight-systems/*/*/libQt6*"
+         "nsight-systems/*/*/libstdc*"
+         "nsight-systems/*/*/libboost*"
+         "nsight-systems/*/*/lib{ssl,ssh,crypto}*"
+@@ -233,7 +234,6 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+         "nsight-systems/*/*/Mesa"
+         "nsight-systems/*/*/python/bin/python"
+         "nsight-systems/*/*/libexec"
+-        "nsight-systems/*/*/Plugins"
+       ];
+       postPatch =
+         prevAttrs.postPatch or ""
+@@ -266,6 +266,10 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+         (qt.qtdeclarative or qt.full)
+         (qt.qtsvg or qt.full)
          qtWaylandPlugins
++        qt6Packages.qtpositioning
++        qt6Packages.qtscxml
++        qt6Packages.qttools
++        qt6Packages.qtwebengine
        ];
  
-+      postInstall =
-+        # 1. Move dependencies of nsys, nsys-ui binaries to bin output
-+        # 2. Fix paths in wrapper scripts
-+        let inherit (prev.nsight_systems) version;
-+          versionString = with lib.versions; "${majorMinor version}.${patch version}";
-+        in
-+        ''
-+          moveToOutput 'nsight-systems/${versionString}/host-linux-*' "''${!outputBin}"
-+          moveToOutput 'nsight-systems/${versionString}/target-linux-*' "''${!outputBin}"
+       postInstall =
+@@ -280,6 +284,16 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+ 
+           substituteInPlace $bin/bin/nsys $bin/bin/nsys-ui \
+             --replace-fail 'nsight-systems-#VERSION_RSPLIT#' nsight-systems/${versionString}
 +
-+          substituteInPlace $bin/bin/nsys $bin/bin/nsys-ui \
-+            --replace-fail 'nsight-systems-#VERSION_RSPLIT#' nsight-systems/${versionString}
-+        '';
-+
++          for qtlib in $bin/nsight-systems/${versionString}/host-linux-x64/Plugins/*/libq*.so; do
++            qtdir=$(basename $(dirname $qtlib))
++            filename=$(basename $qtlib)
++            for qtpkgdir in ${lib.concatMapStringsSep " " (x: qt6Packages.${x}) ["qtbase" "qtimageformats" "qtsvg" "qtwayland"]}; do
++              if [ -e $qtpkgdir/lib/qt-6/plugins/$qtdir/$filename ]; then
++                ln -snf $qtpkgdir/lib/qt-6/plugins/$qtdir/$filename $qtlib
++              fi
++            done
++          done
+         '';
+ 
        # Older releases require boost 1.70 deprecated in Nixpkgs
-       meta.broken = prevAttrs.meta.broken or false || lib.versionOlder final.cudaVersion "11.8";
-     }

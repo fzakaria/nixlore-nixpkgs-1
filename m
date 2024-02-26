@@ -1,32 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtgreet: init at 2.0.1
-Date: Mon, 26 Feb 2024 10:03:08 +0000
-Message-ID: <291531.rc1502337346@nixpkgs.nixlore.dev>
-In-Reply-To: <291531.patch.a14f14d4daff@nixpkgs.nixlore.dev>
-References: <291531@nixpkgs.nixlore.dev> <291531.patch.a14f14d4daff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-releaser: 0.1.2 -> 0.1.3
+Date: Mon, 26 Feb 2024 10:03:25 +0000
+Message-ID: <291522.c1963739284@nixpkgs.nixlore.dev>
+In-Reply-To: <291522@nixpkgs.nixlore.dev>
+References: <291522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531#discussion_r1502337346
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291522#issuecomment-1963739284
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/greetd/qtgreet.nix b/pkgs/applications/display-managers/greetd/qtgreet.nix
-> @@ -0,0 +1,62 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromGitLab
-> +, pkg-config
-> +, meson
-> +, ninja
-> +, qt6
-> +, qt6Packages
-
-```suggestion
-, qtbase
-, qttools
-...
-, dfl-utils
-```
-same for nativeBuildInputs/buildInputs
+@NixOS/nixpkgs-merge-bot merge

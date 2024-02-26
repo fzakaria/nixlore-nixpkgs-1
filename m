@@ -1,86 +1,52 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hydra: add option for starman workers
-Date: Mon, 26 Feb 2024 00:18:20 +0000
-Message-ID: <291455.patch.6cd7477733aa@nixpkgs.nixlore.dev>
-In-Reply-To: <291455@nixpkgs.nixlore.dev>
-References: <291455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: fix missing dependencies in __sandboxProfile and __impureHostDeps
+Date: Mon, 26 Feb 2024 00:24:07 +0000
+Message-ID: <291456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291455/commits/6cd7477733aa5eeb9742ac4ccea3c53c4b6f5020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291456
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for small deployments which do not need 5 spare starman
-workers taking 160 MB of RAM each.
----
- .../continuous-integration/hydra/default.nix  | 34 +++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
+Fixes: 7f3ca3e21a22 (stdenv: Fix handling of dependencies and hooks)
+Fixes: #237458
 
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index b1d44e67658b..10e1f0532c84 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -178,6 +178,24 @@ in
-         description = lib.mdDoc "Whether to run the server in debug mode.";
-       };
- 
-+      maxServers = mkOption {
-+        type = types.int;
-+        default = 25;
-+        description = lib.mdDoc "Maximum number of starman workers to spawn.";
-+      };
-+
-+      minSpareServers = mkOption {
-+        type = types.int;
-+        default = 4;
-+        description = lib.mdDoc "Minimum number of spare starman workers to keep.";
-+      };
-+
-+      maxSpareServers = mkOption {
-+        type = types.int;
-+        default = 5;
-+        description = lib.mdDoc "Maximum number of spare starman workers to keep.";
-+      };
-+
-       extraConfig = mkOption {
-         type = types.lines;
-         description = lib.mdDoc "Extra lines for the Hydra configuration.";
-@@ -224,6 +242,16 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.maxServers != 0 && cfg.maxSpareServers != 0 && cfg.minSpareServers != 0;
-+        message = "services.hydra.{minSpareServers,maxSpareServers,minSpareServers} cannot be 0";
-+      }
-+      {
-+        assertion = cfg.minSpareServers < cfg.maxSpareServers;
-+        message = "services.hydra.minSpareServers cannot be bigger than servives.hydra.maxSpareServers";
-+      }
-+    ];
- 
-     users.groups.hydra = {
-       gid = config.ids.gids.hydra;
-@@ -258,7 +286,7 @@ in
-         using_frontend_proxy = 1
-         base_uri = ${cfg.hydraURL}
-         notification_sender = ${cfg.notificationSender}
--        max_servers = 25
-+        max_servers = ${toString cfg.maxServers}
-         ${optionalString (cfg.logo != null) ''
-           hydra_logo = ${cfg.logo}
-         ''}
-@@ -359,8 +387,8 @@ in
-         serviceConfig =
-           { ExecStart =
-               "@${hydra-package}/bin/hydra-server hydra-server -f -h '${cfg.listenHost}' "
--              + "-p ${toString cfg.port} --max_spare_servers 5 --max_servers 25 "
--              + "--max_requests 100 ${optionalString cfg.debugServer "-d"}";
-+              + "-p ${toString cfg.port} --min_spare_servers ${toString cfg.minSpareServers} --max_spare_servers ${toString cfg.maxSpareServers} "
-+              + "--max_servers ${toString cfg.maxServers} --max_requests 100 ${optionalString cfg.debugServer "-d"}";
-             User = "hydra-www";
-             PermissionsStartOnly = true;
-             Restart = "always";
+## Description of changes
+
+These seem to have been broken ages ago.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291456
+base-commit: dd424ee92c1c5c76ffe3896d26cdf687e7fbb09a

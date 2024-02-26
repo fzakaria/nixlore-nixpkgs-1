@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uiua: 0.8.0 -> 0.9.5
-Date: Mon, 26 Feb 2024 12:38:03 +0000
-Message-ID: <291447.r1900775146@nixpkgs.nixlore.dev>
-In-Reply-To: <291447@nixpkgs.nixlore.dev>
-References: <291447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vlc-bin: init at 3.0.20
+Date: Mon, 26 Feb 2024 12:40:49 +0000
+Message-ID: <291405.c1964057844@nixpkgs.nixlore.dev>
+In-Reply-To: <291405@nixpkgs.nixlore.dev>
+References: <291405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447#pullrequestreview-1900775146
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291405#issuecomment-1964057844
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+@ofborg build vlc-bin-macos-arm64 vlc-bin-macos-intel64 vlc-bin-macos-universal

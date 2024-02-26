@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satellite: init at 0.4.2
-Date: Mon, 26 Feb 2024 15:51:45 +0000
-Message-ID: <289156.rc1502842878@nixpkgs.nixlore.dev>
-In-Reply-To: <289156.rc1501959281@nixpkgs.nixlore.dev>
-References: <289156@nixpkgs.nixlore.dev> <289156.rc1501959281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Mon, 26 Feb 2024 22:29:46 +0000
+Message-ID: <289513.rc1503394548@nixpkgs.nixlore.dev>
+In-Reply-To: <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev> <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289156#discussion_r1502842878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1503394548
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/satellite/package.nix b/pkgs/by-name/sa/satellite/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -15,124 +15,134 @@
 > [...]
-> +, gobject-introspection
-> +, gtk3
-> +, libhandy
-> +, modemmanager
-> +, wrapGAppsHook
-> +}:
+>    # It's necessary to consistently use backendStdenv when building with CUDA support,
+>    # otherwise we get libstdc++ errors downstream.
+>    # cuda imposes an upper bound on the gcc version, e.g. the latest gcc compatible with cudaPackages_11 is gcc11
+>    effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+> +  inherit (lib) cmakeBool cmakeFeature optionals;
 > +
-> +python3.pkgs.buildPythonApplication rec {
+> +   # apple_sdk is supposed to choose sane defaults, no need to handle isAarch64
+> +  # separately
 
-There are discussions to remove python3.pkgs maybe eventually but this will be done by a treewide change. Continue to use what you prefer for now.
+Can delete comment; this comment was composed with respect to an old version of flake.nix in the llama.cpp repository.

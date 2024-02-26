@@ -1,49 +1,84 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "imad.nyc" <me@imad.nyc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numworks-epsilon: 15.5.0 -> 22.2.0
-Date: Mon, 26 Feb 2024 00:01:33 +0000
-Message-ID: <291454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numworks-epsilon: 15.5.0 -> 22.2.0
+Date: Mon, 26 Feb 2024 00:01:34 +0000
+Message-ID: <291454.patch.07509a06adfc@nixpkgs.nixlore.dev>
+In-Reply-To: <291454@nixpkgs.nixlore.dev>
+References: <291454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454/commits/07509a06adfc66f871c15fd9a1060b5813fa6850
 X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated package
-## Things done
-Added python lz4. Tested new features since last release and it works.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+real
 ---
+ .../numworks-epsilon/0001-ion-linux-makerules.patch  | 12 ------------
+ .../science/math/numworks-epsilon/default.nix        | 12 ++++--------
+ 2 files changed, 4 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/numworks-epsilon/0001-ion-linux-makerules.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291454
-base-commit: 23f46d633af5955cfaaca4e74b1e44be1b66199c
+diff --git a/pkgs/applications/science/math/numworks-epsilon/0001-ion-linux-makerules.patch b/pkgs/applications/science/math/numworks-epsilon/0001-ion-linux-makerules.patch
+deleted file mode 100644
+index 0bc29b9aab5f..000000000000
+--- a/pkgs/applications/science/math/numworks-epsilon/0001-ion-linux-makerules.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/ion/src/simulator/linux/Makefile b/ion/src/simulator/linux/Makefile
+-index ca7da03fa..b05bba115 100644
+---- a/ion/src/simulator/linux/Makefile
+-+++ b/ion/src/simulator/linux/Makefile
+-@@ -28,7 +28,6 @@ ion_src += $(addprefix ion/src/simulator/shared/, \
+-   collect_registers.cpp \
+-   haptics.cpp \
+-   journal.cpp \
+--  platform_action_modifier_ctrl.cpp \
+-   state_file.cpp \
+- )
+- 
+diff --git a/pkgs/applications/science/math/numworks-epsilon/default.nix b/pkgs/applications/science/math/numworks-epsilon/default.nix
+index a90ebc67b65b..98d5d0d4560a 100644
+--- a/pkgs/applications/science/math/numworks-epsilon/default.nix
++++ b/pkgs/applications/science/math/numworks-epsilon/default.nix
+@@ -9,17 +9,18 @@
+ , imagemagick
+ , gcc-arm-embedded
+ , pkg-config
++, python3Packages
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "numworks-epsilon";
+-  version = "15.5.0";
++  version = "22.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "numworks";
+     repo = "epsilon";
+     rev = version;
+-    sha256 = "fPBO3FzZ4k5OxG+Ifc6R/au4Te974HNKAEdHz+aFdSg=";
++    hash = "sha256-E2WaXTn8+Ky9kdZxvQmEt63Ggo6Ns0fZ0Za+rQGIMSg=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -31,18 +32,13 @@ stdenv.mkDerivation rec {
+     python3
+     imagemagick
+     gcc-arm-embedded
++    python3Packages.lz4
+   ];
+ 
+   makeFlags = [
+     "PLATFORM=simulator"
+   ];
+ 
+-  patches = [
+-    # Remove make rule Introduced in cba596dde7
+-    # which causes it to not build with nix
+-    ./0001-ion-linux-makerules.patch
+-  ];
+-
+   installPhase = ''
+     runHook preInstall
+ 

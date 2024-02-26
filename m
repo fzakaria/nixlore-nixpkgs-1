@@ -1,15 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pipewire: add configPackages options
-Date: Mon, 26 Feb 2024 16:52:21 +0000
-Message-ID: <282377.c1964636203@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 16:54:10 +0000
+Message-ID: <282377.c1964639858@nixpkgs.nixlore.dev>
 In-Reply-To: <282377@nixpkgs.nixlore.dev>
 References: <282377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#issuecomment-1964636203
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#issuecomment-1964639858
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not looked carefully but is there a workaround? I'd like to still be able to use `environment.etc` to set up pipewire and such until this becomes the stable branch.
+You can keep doing that, we're not backporting this to stable.

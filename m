@@ -1,17 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: add native pipewire sound output
-Date: Mon, 26 Feb 2024 18:19:10 +0000
-Message-ID: <288843.c1964827433@nixpkgs.nixlore.dev>
-In-Reply-To: <288843@nixpkgs.nixlore.dev>
-References: <288843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.fileset.toList: init
+Date: Mon, 26 Feb 2024 19:21:40 +0000
+Message-ID: <288677.rc1503176480@nixpkgs.nixlore.dev>
+In-Reply-To: <288677.rc1503054885@nixpkgs.nixlore.dev>
+References: <288677@nixpkgs.nixlore.dev> <288677.rc1503054885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288843#issuecomment-1964827433
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288677#discussion_r1503176480
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kodi auto-detects different protocols. Roughly pipewire -> pulse -> alsa. If you use pipewire as sound server, kodi should use the native protocol. You can see that in parentheses behind the listed sinks in settings -> system -> audio. You can also force a specific backend with the KODI_AE_SINK env variable (generally auto-detect should be sufficient).
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -412,6 +417,38 @@ in {
+> [...]
+> +    Thus it is recommended to call `toList` on file sets created using the combinators,
+> +    instead of doing list processing on the result of `toList`.
+> +    :::
+> +
+> +    The resulting list of files can be turned back into a file set using [`lib.fileset.unions`](#function-library-lib.fileset.unions).
+> +
+> +    Type:
+> +      toList :: FileSet -> [ Path ]
 
-Edit: the priority in Kodi 20 is different, namely pulse > pipewire > ...
+Yeah I'd like to keep it consistent with the other signatures, which is without the prefix.

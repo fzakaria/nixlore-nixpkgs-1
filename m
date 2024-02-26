@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-unseal: init at 0.5.1
-Date: Mon, 26 Feb 2024 15:50:19 +0000
-Message-ID: <289855.c1964470446@nixpkgs.nixlore.dev>
-In-Reply-To: <289855@nixpkgs.nixlore.dev>
-References: <289855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-nut-exporter: use extraFlags, add nutVariables option
+Date: Mon, 26 Feb 2024 15:50:20 +0000
+Message-ID: <289863.c1964470478@nixpkgs.nixlore.dev>
+In-Reply-To: <289863@nixpkgs.nixlore.dev>
+References: <289863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289855#issuecomment-1964470446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289863#issuecomment-1964470478
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

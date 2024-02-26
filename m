@@ -1,31 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-sdk: drop redundant `disable-warnings-if-gcc13`
-Date: Mon, 26 Feb 2024 22:58:33 +0000
-Message-ID: <291693.patch.8c8ea7c9c3d9@nixpkgs.nixlore.dev>
-In-Reply-To: <291693@nixpkgs.nixlore.dev>
-References: <291693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: drop redundant `disable-warnings-if-gcc13`
+Date: Mon, 26 Feb 2024 22:59:23 +0000
+Message-ID: <291691.c1965481047@nixpkgs.nixlore.dev>
+In-Reply-To: <291691@nixpkgs.nixlore.dev>
+References: <291691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291693/commits/8c8ea7c9c3d9b9cfd2e355f1d905a34654a57206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291691#issuecomment-1965481047
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f19f1a5bccb..20d7a77d521b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9387,7 +9387,7 @@ with pkgs;
- 
-   inql = callPackage ../tools/security/inql { };
- 
--  intel-media-sdk = disable-warnings-if-gcc13 (callPackage ../development/libraries/intel-media-sdk { });
-+  intel-media-sdk = callPackage ../development/libraries/intel-media-sdk { };
- 
-   intermodal = callPackage ../tools/misc/intermodal { };
- 
+Result of `nixpkgs-review pr 291691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.5.20 -> 5.5.21
+Subject: [PATCH 0/1] [Backport release-23.11] whois: 5.5.20 -> 5.5.21
 Date: Mon, 26 Feb 2024 04:38:32 +0000
-Message-ID: <291449.c1963305148@nixpkgs.nixlore.dev>
-In-Reply-To: <291449@nixpkgs.nixlore.dev>
-References: <291449@nixpkgs.nixlore.dev>
+Message-ID: <291474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291449#issuecomment-1963305148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291474
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #291474
+Bot-based backport to `release-23.11`, triggered by a label in #291449.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291474
+base-commit: 227a4c47bef2390a7925693c51489e84169b1957

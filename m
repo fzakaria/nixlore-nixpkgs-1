@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-dataproc: 5.9.1 -> 5.9.2
-Date: Mon, 26 Feb 2024 15:32:58 +0000
-Message-ID: <291590.patch.e2db77a986a5@nixpkgs.nixlore.dev>
-In-Reply-To: <291590@nixpkgs.nixlore.dev>
-References: <291590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: update to fuse3
+Date: Mon, 26 Feb 2024 15:33:13 +0000
+Message-ID: <291585.rc1502814889@nixpkgs.nixlore.dev>
+In-Reply-To: <291585.patch.354c8401a456@nixpkgs.nixlore.dev>
+References: <291585@nixpkgs.nixlore.dev> <291585.patch.354c8401a456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291590/commits/e2db77a986a5da16e664cc630376a03d4fae99fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291585#discussion_r1502814889
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-dataproc/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, stdenv, buildGoModule, fetchFromGitHub, buildPackages, installShellFiles
+>  , makeWrapper
+> -, enableCmount ? true, fuse, macfuse-stubs
+> +, enableCmount ? true, fuse, fuse3, macfuse-stubs
 
-diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-index b481bff3f750..cacadba2180b 100644
---- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
--  version = "5.9.1";
-+  version = "5.9.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qDc6E6d6hIHgRBNDGUHaJ7ROP24xDUXK1rkXTX187g0=";
-+    hash = "sha256-E1LjzE4UbbHwn6QodVkkjIs9nAz+zqVsJcP09j1Y5Pg=";
-   };
- 
-   nativeBuildInputs = [
+Shall we also change it here?
+```suggestion
+, enableCmount ? true, fuse3, macfuse-stubs
+```

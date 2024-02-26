@@ -1,25 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellFull: 0.89.0 -> 0.90.1
-Date: Mon, 26 Feb 2024 10:21:52 +0000
-Message-ID: <286923.c1963775425@nixpkgs.nixlore.dev>
-In-Reply-To: <286923@nixpkgs.nixlore.dev>
-References: <286923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet: Fix build failures on Darwin
+Date: Mon, 26 Feb 2024 20:38:30 +0000
+Message-ID: <286572.c1965225672@nixpkgs.nixlore.dev>
+In-Reply-To: <286572@nixpkgs.nixlore.dev>
+References: <286572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286923#issuecomment-1963775425
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286572#issuecomment-1965225672
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thank you for the PR, in the description of the PR, it shows that this breaks 3 packages
+Alternatively we can update jekyll (#291645) or silence clang errors (#291645).
 
-nushellPlugins.formats
-
-nushellPlugins.gstat
-
-nushellPlugins.query
-
-
-
-Everytime the shell is updated, the three plugins hash need to be updated. Ill try to have a look tonight if no one beats me to it.
+Edit: FWIW, I think this still a useful to have in case you're building from source (e.g. cross-compilation) and don't want to compile the entire Ruby interpreter just to build this lightweight package. It just needs to be disabled by default.

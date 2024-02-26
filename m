@@ -1,48 +1,54 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python311Packages.equinox: skip failing tests
-Date: Mon, 26 Feb 2024 23:24:52 +0000
-Message-ID: <291705.patch.0790d174d2d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python311Packages.blackjax: 1.2.0 -> 1.2.1
+Date: Mon, 26 Feb 2024 23:24:53 +0000
+Message-ID: <291705.patch.24e02939e9d4@nixpkgs.nixlore.dev>
 In-Reply-To: <291705@nixpkgs.nixlore.dev>
 References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705/commits/0790d174d2d38ea1bde544ce8be48fb79c26f332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705/commits/24e02939e9d41ee2525ff6b971a591fac74aaf28
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures are tracked upstream at
-https://github.com/patrick-kidger/equinox/issues/716
----
- .../python-modules/equinox/default.nix          | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+Diff: blackjax-devs/blackjax@refs/tags/1.2.0...1.2.1
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index 976406b399b1..cd4f60e8bad4 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -48,8 +48,21 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "equinox" ];
+Changelog: https://github.com/blackjax-devs/blackjax/releases/tag/1.2.1
+---
+ pkgs/development/python-modules/blackjax/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+index 6f3403d3c143..4a0807cd7c49 100644
+--- a/pkgs/development/python-modules/blackjax/default.nix
++++ b/pkgs/development/python-modules/blackjax/default.nix
+@@ -16,7 +16,7 @@
  
+ buildPythonPackage rec {
+   pname = "blackjax";
+-  version = "1.2.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "blackjax-devs";
+     repo = "blackjax";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-vXyxK3xALKG61YGK7fmoqQNGfOiagHFrvnU02WKZThw=";
++    hash = "sha256-VoWBCjFMyE5LVJyf7du/pKlnvDHj22lguiP6ZUzH9ak=";
+   };
+ 
+   build-system = [
+@@ -56,6 +56,10 @@ buildPythonPackage rec {
    disabledTests = [
--    # Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
--    "test_tracetime"
-+    # For simplicity, JAX has removed its internal frames from the traceback of the following exception.
-+    # https://github.com/patrick-kidger/equinox/issues/716
-+    "test_abstract"
-+    "test_complicated"
-+    "test_grad"
-+    "test_jvp"
-+    "test_mlp"
-+    "test_num_traces"
-+    "test_pytree_in"
-+    "test_simple"
-+    "test_vmap"
-+
-+    # AssertionError: assert 'foo:\n   pri...pe=float32)\n' == 'foo:\n   pri...pe=float32)\n'
-+    # Also reported in patrick-kidger/equinox#716
-+    "test_backward_nan"
+     # too slow
+     "test_adaptive_tempered_smc"
++  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
++    # Numerical test (AssertionError)
++    # https://github.com/blackjax-devs/blackjax/issues/668
++    "test_chees_adaptation"
    ];
  
-   meta = with lib; {
+   pythonImportsCheck = [

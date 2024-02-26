@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-releaser: 0.1.2 -> 0.1.3
-Date: Mon, 26 Feb 2024 09:58:35 +0000
-Message-ID: <291522.c1963729051@nixpkgs.nixlore.dev>
-In-Reply-To: <291522@nixpkgs.nixlore.dev>
-References: <291522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scrutiny: 0.7.2 -> 0.7.3
+Date: Mon, 26 Feb 2024 09:58:41 +0000
+Message-ID: <291324.merged.1708941521@nixpkgs.nixlore.dev>
+In-Reply-To: <291324@nixpkgs.nixlore.dev>
+References: <291324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291522#issuecomment-1963729051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jakuzure Try this: https://discourse.nixos.org/t/nixpkgs-merge-bot-testing-and-plan/39824/12
+Merged into master as 15bb2003d1bbe178eb4ca9fc0be1663a9e1411a6.

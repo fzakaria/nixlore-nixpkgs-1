@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_docker_24.0.5_=E2=86=92_25.0.3?=
-Date: Mon, 26 Feb 2024 14:47:07 +0000
-Message-ID: <288018.closed.1708958827@nixpkgs.nixlore.dev>
-In-Reply-To: <288018@nixpkgs.nixlore.dev>
-References: <288018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: 2.7.1 -> 2.8.0
+Date: Mon, 26 Feb 2024 19:50:38 +0000
+Message-ID: <287800.c1965134447@nixpkgs.nixlore.dev>
+In-Reply-To: <287800@nixpkgs.nixlore.dev>
+References: <287800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288018
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287800#issuecomment-1965134447
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3525

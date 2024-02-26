@@ -1,57 +1,186 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: bundle treesitter parser for wrapper
-Date: Mon, 26 Feb 2024 21:55:22 +0000
-Message-ID: <291678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: bundle treesitter parser for wrapper
+Date: Mon, 26 Feb 2024 21:55:23 +0000
+Message-ID: <291678.patch.0a63151d8498@nixpkgs.nixlore.dev>
+In-Reply-To: <291678@nixpkgs.nixlore.dev>
+References: <291678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291678/commits/0a63151d8498bf753fed3889924347c07d54948b
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR fixes two issues with the bundled treesitter parsers (introduced in #227159):
-
-1. The parsers are outdated and fail with latest nvim-treesitter plugin. (e.g. release date of tree-sitter-c is August 2022)
-2. The parsers are already defined in vimPlugins.
-3. Changing the parsers causes a rebuild of neovim-unwrapped.
-4. Parsers are not needed to build neovim-unwrapped.
-5. In case of problems with bundled the parser, I did not expect, a parser was bundled with neovim-unwrapped
-
-This PR moves the parsers from `neovim-unwrapped` derivation to the `neovim` (wrapped) and reuses the parsers in `vimPlugins`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/default.nix  | 17 +------
+ .../editors/neovim/treesitter-parsers.nix     | 24 ----------
+ .../neovim/update-treesitter-parsers.py       | 46 -------------------
+ pkgs/applications/editors/neovim/wrapper.nix  | 13 ++++++
+ 4 files changed, 15 insertions(+), 85 deletions(-)
+ delete mode 100644 pkgs/applications/editors/neovim/treesitter-parsers.nix
+ delete mode 100755 pkgs/applications/editors/neovim/update-treesitter-parsers.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291678
-base-commit: 4082c12461150780df2bcd45c540215993b929af
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index aa5b007c4d1b..9cdb242743c1 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -3,9 +3,7 @@
+ , unibilium, gperf
+ , libvterm-neovim
+ , tree-sitter
+-, fetchurl
+ , buildPackages
+-, treesitter-parsers ? import ./treesitter-parsers.nix { inherit fetchurl; }
+ , CoreServices
+ , fixDarwinDylibNames
+ , glibcLocales ? null, procps ? null
+@@ -86,7 +84,7 @@ in {
+ 
+     dontFixCmake = true;
+ 
+-    inherit lua treesitter-parsers;
++    inherit lua;
+ 
+     buildInputs = [
+       gperf
+@@ -162,18 +160,7 @@ in {
+       )
+     '' + lib.optionalString stdenv.isDarwin ''
+       substituteInPlace src/nvim/CMakeLists.txt --replace "    util" ""
+-    '' + ''
+-      mkdir -p $out/lib/nvim/parser
+-    '' + lib.concatStrings (lib.mapAttrsToList
+-      (language: src: ''
+-        ln -s \
+-          ${tree-sitter.buildGrammar {
+-            inherit language src;
+-            version = "neovim-${finalAttrs.version}";
+-          }}/parser \
+-          $out/lib/nvim/parser/${language}.so
+-      '')
+-      finalAttrs.treesitter-parsers);
++    '';
+ 
+     shellHook=''
+       export VIMRUNTIME=$PWD/runtime
+diff --git a/pkgs/applications/editors/neovim/treesitter-parsers.nix b/pkgs/applications/editors/neovim/treesitter-parsers.nix
+deleted file mode 100644
+index d36f8bda8542..000000000000
+--- a/pkgs/applications/editors/neovim/treesitter-parsers.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ fetchurl }:
+-
+-{
+-  c = fetchurl {
+-    url = "https://github.com/tree-sitter/tree-sitter-c/archive/v0.20.2.tar.gz";
+-    hash = "sha256:af66fde03feb0df4faf03750102a0d265b007e5d957057b6b293c13116a70af2";
+-  };
+-  lua = fetchurl {
+-    url = "https://github.com/MunifTanjim/tree-sitter-lua/archive/v0.0.14.tar.gz";
+-    hash = "sha256:930d0370dc15b66389869355c8e14305b9ba7aafd36edbfdb468c8023395016d";
+-  };
+-  vim = fetchurl {
+-    url = "https://github.com/neovim/tree-sitter-vim/archive/v0.3.0.tar.gz";
+-    hash = "sha256:403acec3efb7cdb18ff3d68640fc823502a4ffcdfbb71cec3f98aa786c21cbe2";
+-  };
+-  vimdoc = fetchurl {
+-    url = "https://github.com/neovim/tree-sitter-vimdoc/archive/v2.0.0.tar.gz";
+-    hash = "sha256:1ff8f4afd3a9599dd4c3ce87c155660b078c1229704d1a254433e33794b8f274";
+-  };
+-  query = fetchurl {
+-    url = "https://github.com/nvim-treesitter/tree-sitter-query/archive/v0.1.0.tar.gz";
+-    hash = "sha256:e2b806f80e8bf1c4f4e5a96248393fe6622fc1fc6189d6896d269658f67f914c";
+-  };
+-}
+diff --git a/pkgs/applications/editors/neovim/update-treesitter-parsers.py b/pkgs/applications/editors/neovim/update-treesitter-parsers.py
+deleted file mode 100755
+index 27260ca64917..000000000000
+--- a/pkgs/applications/editors/neovim/update-treesitter-parsers.py
++++ /dev/null
+@@ -1,46 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i python3 -p python3
+-
+-import re
+-import subprocess
+-from pathlib import Path
+-
+-parsers = {}
+-dir = Path(__file__).parent
+-regex = re.compile(r"^set\(TREESITTER_([A-Z_]+)_(URL|SHA256)\s+([^ \)]+)\s*\)\s*$")
+-
+-src = subprocess.check_output(
+-    [
+-        "nix-build",
+-        dir.parent.parent.parent.parent,
+-        "-A",
+-        "neovim-unwrapped.src",
+-        "--no-out-link",
+-    ],
+-    text=True,
+-).strip()
+-
+-for line in open(f"{src}/cmake.deps/CMakeLists.txt"):
+-    m = regex.fullmatch(line)
+-    if m is None:
+-        continue
+-
+-    lang = m[1].lower()
+-    ty = m[2]
+-    val = m[3]
+-
+-    if not lang in parsers:
+-        parsers[lang] = {}
+-    parsers[lang][ty] = val
+-
+-with open(dir / "treesitter-parsers.nix", "w") as f:
+-    f.write("{ fetchurl }:\n\n{\n")
+-    for lang, src in parsers.items():
+-        f.write(
+-            f"""  {lang} = fetchurl {{
+-    url = "{src["URL"]}";
+-    hash = "sha256:{src["SHA256"]}";
+-  }};
+-"""
+-        )
+-    f.write("}\n")
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 3ff760b21885..12d457653a6e 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -8,6 +8,7 @@
+ , vimUtils
+ , perl
+ , lndir
++, vimPlugins
+ }:
+ 
+ neovim-unwrapped:
+@@ -38,6 +39,7 @@ let
+     , luaRcContent ? ""
+     # entry to load in packpath
+     , packpathDirs
++    , treesitterParsers ? [ ]
+     , ...
+   }:
+   assert withPython2 -> throw "Python2 support has been removed from the neovim wrapper, please remove withPython2 and python2Env.";
+@@ -153,6 +155,17 @@ let
+         fi
+         rm "${placeholder "out"}/bin/nvim-wrapper"
+       '')
++      + ''
++        mkdir -p $out/lib/nvim/parser
++      '' + (lib.concatMapStrings
++       (language: ''
++         ln -fs \
++           ${vimPlugins.nvim-treesitter-parsers.${language}}/parser/${language}.so \
++           $out/lib/nvim/parser/${language}.so
++       '')
++       (treesitterParsers
++       # https://github.com/NixOS/nixpkgs/pull/227159
++       ++ [ "c" "lua" "vim" "vimdoc" "query" ]))
+       + ''
+         rm $out/bin/nvim
+         touch $out/rplugin.vim

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.21.6 -> 1.21.7
-Date: Mon, 26 Feb 2024 15:54:13 +0000
-Message-ID: <291530.merged.1708962853@nixpkgs.nixlore.dev>
-In-Reply-To: <291530@nixpkgs.nixlore.dev>
-References: <291530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: unstable-2024-01-05 -> unstable-2024-02-23
+Date: Mon, 26 Feb 2024 15:54:39 +0000
+Message-ID: <291272.c1964482033@nixpkgs.nixlore.dev>
+In-Reply-To: <291272@nixpkgs.nixlore.dev>
+References: <291272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291272#issuecomment-1964482033
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c30c56a78a739b2c20fa8a83148e2e146142dc4.
+Could `ansel` be recompiled so that the jasper: split outputs #291591 branch is used? This way `ansel` can open HEIF files, which the current build does not do.

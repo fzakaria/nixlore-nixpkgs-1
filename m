@@ -1,49 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] linux-rt_5_15: 5.15.145-rt73 -> 5.15.148-rt74
-Date: Mon, 26 Feb 2024 12:27:21 +0000
-Message-ID: <291560.patch.9312b935a538@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] peering-manager: 1.8.2 -> 1.8.3
+Date: Mon, 26 Feb 2024 12:27:22 +0000
+Message-ID: <291560.patch.9fe7ae7b307b@nixpkgs.nixlore.dev>
 In-Reply-To: <291560@nixpkgs.nixlore.dev>
 References: <291560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/9312b935a538684049cb668885e60f15547d4c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/9fe7ae7b307b6e950c54e7f5f47b8a7e933e6cc8
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9d791e2dbbb21cb333b2f262d3c8311b5edd819)
+(cherry picked from commit 46716bdad7e8ed503748ac5bb3fcde893735b622)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 6 +++---
+ pkgs/servers/web-apps/peering-manager/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-index ba2d5562bac4..189a211c8e48 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
+diff --git a/pkgs/servers/web-apps/peering-manager/default.nix b/pkgs/servers/web-apps/peering-manager/default.nix
+index 320186855fe6..c564629b4fcb 100644
+--- a/pkgs/servers/web-apps/peering-manager/default.nix
++++ b/pkgs/servers/web-apps/peering-manager/default.nix
+@@ -9,13 +9,13 @@
  
- let
--  version = "5.15.145-rt73"; # updated by ./update-rt.sh
-+  version = "5.15.148-rt74"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
+ python3.pkgs.buildPythonApplication rec {
+   pname = "peering-manager";
+-  version = "1.8.2";
++  version = "1.8.3";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "086nssif66s86wkixz4yb7xilz1k49g32l0ib28r8fjzc23rv95j";
-+    sha256 = "1n75lrck581mppx84cds1a1l5vj05cdkp8ahpry7dx6rgz4pb1f4";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-He1AXfNsjVHYt2cBDjObz6sRcPbtsMotAsw+hvMrWyA=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-UV1zSX9C9y5faOBUQ7bfj2DT6ffhMW28MIT7SaYjMgw=";
    };
  
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0ddcbc1szgbb06wnp8bis7cg8idawj279867qa9kldqcws76l87p";
-+      sha256 = "0vbwqrkzigjfwmyxfbhq5n1g1qvyis949r97zqxhnmanq7c4njdk";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+   format = "other";

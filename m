@@ -1,17 +1,15 @@
-From: "eownerdead" <eownerdead@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: init at 16.2.0
-Date: Mon, 26 Feb 2024 10:27:30 +0000
-Message-ID: <285348.c1963786568@nixpkgs.nixlore.dev>
-In-Reply-To: <285348@nixpkgs.nixlore.dev>
-References: <285348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Add support for an XBOOTLDR partition
+Date: Mon, 26 Feb 2024 21:01:47 +0000
+Message-ID: <285401.c1965262925@nixpkgs.nixlore.dev>
+In-Reply-To: <285401@nixpkgs.nixlore.dev>
+References: <285401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285348#issuecomment-1963786568
-X-GitHub-Login: eownerdead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285401#issuecomment-1965262925
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird We can add additional dependency by passing list to `withExtensions`.
-So, probably `postcss-scss` can add like this.
-Sorry for the very late response.
+@ofborg test systemd-boot

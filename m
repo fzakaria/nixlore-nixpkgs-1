@@ -1,103 +1,50 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] scrounge-ntfs: init at 0.9
-Date: Mon, 26 Feb 2024 12:26:36 +0000
-Message-ID: <291560.patch.175cc2a63c08@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] microsoft-edge: 121.0.2277.113 -> 121.0.2277.128
+Date: Mon, 26 Feb 2024 12:26:37 +0000
+Message-ID: <291560.patch.7286af991dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <291560@nixpkgs.nixlore.dev>
 References: <291560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/175cc2a63c085e4e7458ff309030a542f2ea26ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291560/commits/7286af991dfd171bdedf0b02981aa2bbdeed8b2a
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96294a048d993610633732493d9d6092b2f5b157)
+(cherry picked from commit 21bb17ff23df8ba1823ef543a1f085a1786ca05c)
 ---
- pkgs/by-name/sc/scrounge-ntfs/darwin.diff | 42 +++++++++++++++++++++++
- pkgs/by-name/sc/scrounge-ntfs/package.nix | 27 +++++++++++++++
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/sc/scrounge-ntfs/darwin.diff
- create mode 100644 pkgs/by-name/sc/scrounge-ntfs/package.nix
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scrounge-ntfs/darwin.diff b/pkgs/by-name/sc/scrounge-ntfs/darwin.diff
-new file mode 100644
-index 000000000000..fb4620198d07
---- /dev/null
-+++ b/pkgs/by-name/sc/scrounge-ntfs/darwin.diff
-@@ -0,0 +1,42 @@
-+diff -ur a/src/compat.h b/src/compat.h
-+--- a/src/compat.h	2007-05-27 00:59:43.000000000 +0000
-++++ b/src/compat.h	2024-02-17 11:53:01.541895388 +0000
-+@@ -27,6 +27,7 @@
-+ #ifdef HAVE_CONFIG_H
-+ #include "config.h"
-+ #endif
-++#include <sys/stat.h>
-+ #endif
-+ 
-+ #include <sys/types.h>
-+@@ -186,6 +187,8 @@
-+ void vwarnc(int code, const char *fmt, va_list ap);
-+ void warnx(const char *fmt, ...);
-+ void vwarnx(const char *fmt, va_list ap);
-++#else
-++#include <err.h>
-+ #endif
-+ 
-+ #ifndef HAVE_REALLOCF
-+@@ -323,7 +326,8 @@
-+   #ifdef _WIN32
-+     #define lseek64 _lseeki64
-+   #else 
-+-    #if SIZEOF_OFF_T == 8 
-++    #if SIZEOF_OFF_T == 8 || defined(__APPLE__)
-++      _Static_assert(sizeof(off_t) == 8, "off_t must be 8 bytes");
-+       #define lseek64 lseek
-+     #else
-+       #error ERROR: Must have a working 64 bit seek function
-+diff -ur a/src/ntfs.c b/src/ntfs.c
-+--- a/src/ntfs.c	2007-05-27 01:00:08.000000000 +0000
-++++ b/src/ntfs.c	2024-02-17 11:48:19.402694507 +0000
-+@@ -20,7 +20,7 @@
-+ #include "usuals.h"
-+ #include "ntfs.h"
-+ 
-+-#include "malloc.h"
-++#include "stdlib.h"
-+ #include "string.h"
-+ 
-+ 
-diff --git a/pkgs/by-name/sc/scrounge-ntfs/package.nix b/pkgs/by-name/sc/scrounge-ntfs/package.nix
-new file mode 100644
-index 000000000000..51c0b1860750
---- /dev/null
-+++ b/pkgs/by-name/sc/scrounge-ntfs/package.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "scrounge-ntfs";
-+  version = "0.9";
-+
-+  src = fetchurl {
-+    url = "http://thewalter.net/stef/software/scrounge/scrounge-ntfs-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-HYrMIMTRPmgAac/vaZ1jaUFchyAl5B0quxgHH0DHJ84=";
-+  };
-+
-+  patches = [
-+    ./darwin.diff
-+  ];
-+
-+  meta = with lib; {
-+    description = "Data recovery program for NTFS file systems";
-+    mainProgram = "scrounge-ntfs";
-+    homepage = "http://thewalter.net/stef/software/scrounge/";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.bsd3;
-+  };
-+})
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 62222a80553b..62fb771cd3a7 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "121.0.2277.113";
++    version = "121.0.2277.128";
+     revision = "1";
+-    hash = "sha256-VbWM0xC9OlumTf3lBhjd5tdkIx2SGQPf3rhin+rrQvA=";
++    hash = "sha256-ooZzTDmddlYwWoDMqzFPfbUImT351/ptfdlxKEtI77s=";
+   };
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "122.0.2365.16";
++    version = "122.0.2365.38";
+     revision = "1";
+-    hash = "sha256-SeLX7UibXd1nOhxWwMuUTCKK4GkN2TmJPesWhLwCD6A=";
++    hash = "sha256-u0qk4T695LyhtfMw5929z4U8+jM2o/gbq8DFtD1PNTU=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "123.0.2380.1";
++    version = "123.0.2400.1";
+     revision = "1";
+-    hash = "sha256-SBlHXURiPoC5Q7wi67tgnuV2PUw4ffniGq6kmOZtIf0=";
++    hash = "sha256-I9PT320DJgqJYNwB0pvngyLlV+N2jaS5tOwVwwNHex0=";
+   };
+ }

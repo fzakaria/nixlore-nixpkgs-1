@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionshare: 2.6 -> 2.6.1
-Date: Mon, 26 Feb 2024 15:59:51 +0000
-Message-ID: <291236.c1964498489@nixpkgs.nixlore.dev>
-In-Reply-To: <291236@nixpkgs.nixlore.dev>
-References: <291236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 0.4.1 -> 0.4.2
+Date: Mon, 26 Feb 2024 16:06:43 +0000
+Message-ID: <291150.merged.1708963603@nixpkgs.nixlore.dev>
+In-Reply-To: <291150@nixpkgs.nixlore.dev>
+References: <291150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291236#issuecomment-1964498489
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291150
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed a change to ignore the failing test on darwin and sort all the listed packages.
+Merged into master as cd2ec848a90ffdbe716c8829e6c4f75406c5b1a3.

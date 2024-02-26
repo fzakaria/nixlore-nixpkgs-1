@@ -1,26 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: update latestCompatibleLinuxPackages
-Date: Mon, 26 Feb 2024 14:59:30 +0000
-Message-ID: <291547.rc1502753683@nixpkgs.nixlore.dev>
-In-Reply-To: <291547.patch.2b9f04382303@nixpkgs.nixlore.dev>
-References: <291547@nixpkgs.nixlore.dev> <291547.patch.2b9f04382303@nixpkgs.nixlore.dev>
+Subject: Re: rclone uses fuse3 since v1.62.0 (2023-03-14)
+Date: Mon, 26 Feb 2024 15:03:38 +0000
+Message-ID: <291268.c1964357731@nixpkgs.nixlore.dev>
+In-Reply-To: <291268@nixpkgs.nixlore.dev>
+References: <291268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291547#discussion_r1502753683
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291268#issuecomment-1964357731
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-> @@ -15,14 +14,9 @@ callPackage ./generic.nix args {
->    # this attribute is the correct one for this package.
->    kernelModuleAttribute = "zfsUnstable";
->    # check the release notes for compatible kernels
-> -  kernelCompatible =
-> -    if stdenv'.isx86_64 || removeLinuxDRM
-> -    then kernel.kernelOlder "6.9"
-> -    else kernel.kernelOlder "6.2";
-> +  kernelCompatible = kernel.kernelOlder "6.9";
-
-See also https://github.com/NixOS/nixpkgs/pull/291402
+Please test #291585

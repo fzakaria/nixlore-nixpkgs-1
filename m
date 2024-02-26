@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "evan-goode" <evan-goode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uiua: 0.8.0 -> 0.9.5
-Date: Mon, 26 Feb 2024 05:28:44 +0000
-Message-ID: <291447.c1963346542@nixpkgs.nixlore.dev>
-In-Reply-To: <291447@nixpkgs.nixlore.dev>
-References: <291447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] processing: fix wrapper and phases
+Date: Mon, 26 Feb 2024 05:29:37 +0000
+Message-ID: <291298.r1899980572@nixpkgs.nixlore.dev>
+In-Reply-To: <291298@nixpkgs.nixlore.dev>
+References: <291298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447#issuecomment-1963346542
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291298#pullrequestreview-1899980572
+X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1480
+Thanks, LGTM! I'm not sure when this broke, but I can confirm that the issue exists on my current NixOS unstable system and this patch resolves it. And thank you also for adding the pre/post hook calls.
+
+Reviewed-by: evan-goode <evan-goode@users.noreply.github.com>

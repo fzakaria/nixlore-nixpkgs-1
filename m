@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: warn if `-trimpath` or `-mod=` is used, remove explicit usage
-Date: Mon, 26 Feb 2024 09:42:54 +0000
-Message-ID: <278115.c1963697294@nixpkgs.nixlore.dev>
-In-Reply-To: <278115@nixpkgs.nixlore.dev>
-References: <278115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Mon, 26 Feb 2024 21:01:40 +0000
+Message-ID: <278454.c1965262645@nixpkgs.nixlore.dev>
+In-Reply-To: <278454@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278115#issuecomment-1963697294
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1965262645
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflict. Also removed newly added `-trimpath` from `gcs` and `jq-lsp`.
+I think we're now at the point where all major issues have been ironed out. Any further improvements can come in follow-up PRs.
+
+Thank you so much for sticking with us and pulling through @litchipi. Not everyone contributes such a high quality PR as their first contribution.

@@ -1,21 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
-Date: Mon, 26 Feb 2024 22:45:49 +0000
-Message-ID: <289513.rc1503406942@nixpkgs.nixlore.dev>
-In-Reply-To: <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
-References: <289513@nixpkgs.nixlore.dev> <289513.patch.03173009d5d5@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 22:46:47 +0000
+Message-ID: <289513.r1902170784@nixpkgs.nixlore.dev>
+In-Reply-To: <289513@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1503406942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#pullrequestreview-1902170784
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -146,7 +156,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      license = licenses.mit;
+Changes requested.
 
-The description also wants to be updated from the upstream: Inference of LLaMA model in pure C/C++
-
-I like the `pnameSuffix` and `descriptionSuffix` things that upstream does as well, which I note you chose not to port over.
+Requesting changes for the `meta.mainProgram` thing and the `meta.broken` and `meta.badPlatforms` keys; a bunch of super small other things are also noted.

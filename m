@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datafusion: 25.0.0 -> 35.0.0
-Date: Mon, 26 Feb 2024 12:13:50 +0000
-Message-ID: <289323.merged.1708949630@nixpkgs.nixlore.dev>
-In-Reply-To: <289323@nixpkgs.nixlore.dev>
-References: <289323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satellite: init at 0.4.2
+Date: Mon, 26 Feb 2024 13:27:11 +0000
+Message-ID: <289156.rc1502611051@nixpkgs.nixlore.dev>
+In-Reply-To: <289156.rc1501959281@nixpkgs.nixlore.dev>
+References: <289156@nixpkgs.nixlore.dev> <289156.rc1501959281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289323
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289156#discussion_r1502611051
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36a204129d4f145b1c599828b325cb07ce96aa8b.
+> diff --git a/pkgs/by-name/sa/satellite/package.nix b/pkgs/by-name/sa/satellite/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, gobject-introspection
+> +, gtk3
+> +, libhandy
+> +, modemmanager
+> +, wrapGAppsHook
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+
+@SuperSandro2000 why not?

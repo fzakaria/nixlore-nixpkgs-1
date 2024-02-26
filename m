@@ -1,17 +1,17 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-replicate: 3.2.8 -> 3.2.9
-Date: Mon, 26 Feb 2024 21:39:40 +0000
-Message-ID: <291648.r1902075711@nixpkgs.nixlore.dev>
-In-Reply-To: <291648@nixpkgs.nixlore.dev>
-References: <291648@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: add guide for packaging shell scripts with dependencies
+Date: Mon, 26 Feb 2024 21:44:24 +0000
+Message-ID: <291667.c1965349317@nixpkgs.nixlore.dev>
+In-Reply-To: <291667@nixpkgs.nixlore.dev>
+References: <291667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291648#pullrequestreview-1902075711
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291667#issuecomment-1965349317
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A good example of this already exists at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/bats/default.nix
 
-Reviewed-by: alunduil <alunduil@users.noreply.github.com>
+Through that, I found: https://github.com/nixos/nixpkgs/blob/master/pkgs/development/misc/resholve/README.md

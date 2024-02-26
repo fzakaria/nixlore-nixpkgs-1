@@ -1,59 +1,49 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undbx: init at 0.21-unstable-2019-02-11
-Date: Mon, 26 Feb 2024 20:41:13 +0000
-Message-ID: <291663.patch.bd84aa21a08e@nixpkgs.nixlore.dev>
-In-Reply-To: <291663@nixpkgs.nixlore.dev>
-References: <291663@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pythonPackages.nbxmpp:_4.5.3_=E2=86=92_4.5.4?=
+Date: Mon, 26 Feb 2024 20:44:48 +0000
+Message-ID: <291664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291663/commits/bd84aa21a08ef3dc2f699de2cbd8b7e64430a79e
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291664
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/undbx/package.nix | 34 +++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/un/undbx/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/un/undbx/package.nix b/pkgs/by-name/un/undbx/package.nix
-new file mode 100644
-index 000000000000..69db03479e99
---- /dev/null
-+++ b/pkgs/by-name/un/undbx/package.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, autoreconfHook
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "undbx";
-+  version = "0.22-unstable-2019-02-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "ZungBang";
-+    repo = "undbx";
-+    rev = "5e31c757e137a6409115cac0623d61d384019b7a";
-+    hash = "sha256-leregcv3dv/D3WvFkYyjQePdKi4BgE0aj5PY6JiSKl8=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile.am \
-+      --replace-fail "-Werror" "" \
-+      --replace-fail "bin_SCRIPTS" "#bin_SCRIPTS"
-+  '';
-+  meta = with lib; {
-+    description = "Extract e-mail messages from Outlook Express DBX files";
-+    homepage = "https://github.com/ZungBang/undbx";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.gpl3Plus;
-+    mainProgram = "undbx";
-+  };
-+})
+Bug fixes: https://dev.gajim.org/gajim/python-nbxmpp/-/raw/4.5.4/ChangeLog?ref_type=tags
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291664
+base-commit: d882852f8be8ad0f82c1e0c49e284a6f9dc942b3

@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.63.161 -> 1.63.162
-Date: Mon, 26 Feb 2024 19:58:17 +0000
-Message-ID: <291650.patch.c342dd586c09@nixpkgs.nixlore.dev>
-In-Reply-To: <291650@nixpkgs.nixlore.dev>
-References: <291650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_linuxKernel.kernels.linux=5Fzen_6.7.5-zen1_?= =?utf-8?q?=E2=86=92_6.7.6-zen1?=
+Date: Mon, 26 Feb 2024 19:58:45 +0000
+Message-ID: <291651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291650/commits/c342dd586c09290cc83c9261f79f7eebf12ced50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291651
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: linuxKernel.kernels.linux_zen
+- Latest released version: 6.7.6-zen1
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 4afa78c3539e..dc1929b9fd1c 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -93,11 +93,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.63.161";
-+  version = "1.63.162";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    hash = "sha256-FAoQ/b88HtrtTq+yEiUzlsZAnUbps9bb0V9Iy3IIMR0=";
-+    hash = "sha256-kRIYdSBAjBVX3EZQv0OWifD+XIpGAqAVTcrdxGAifEI=";
-   };
- 
-   dontConfigure = true;
+- Current version on the unstable channel: 6.7.5
+- Current version on the stable/release channel: 6.6.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@JerrySM64 @thiagokokada
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291651

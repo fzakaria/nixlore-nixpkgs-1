@@ -1,35 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packet-sd: fix chmod application order
-Date: Mon, 26 Feb 2024 13:33:40 +0000
-Message-ID: <291576.patch.6eec93f01a73@nixpkgs.nixlore.dev>
-In-Reply-To: <291576@nixpkgs.nixlore.dev>
-References: <291576@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvpl:_patch_to_search_`/run/opengl-drivers/li?= =?utf-8?q?b/`_for_runtime_implem=E2=80=A6?=
+Date: Mon, 26 Feb 2024 13:36:37 +0000
+Message-ID: <291559.rc1502628034@nixpkgs.nixlore.dev>
+In-Reply-To: <291559.patch.e320f9245df0@nixpkgs.nixlore.dev>
+References: <291559@nixpkgs.nixlore.dev> <291559.patch.e320f9245df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291576/commits/6eec93f01a73d972ec56a948ee5b55a26c500f07
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291559#discussion_r1502628034
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e721403ec713b20a3e7e4c17d7adeadb6f4cb95)
----
- pkgs/development/tools/packet-sd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/li/libvpl/package.nix b/pkgs/by-name/li/libvpl/package.nix
+> @@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+>        "-DBUILD_TOOLS=OFF"
+>    ];
+>  
+> +  patches = [ ./opengl-driver-lib.patch ];
 
-diff --git a/pkgs/development/tools/packet-sd/default.nix b/pkgs/development/tools/packet-sd/default.nix
-index a1418df2cc3a..5fcd486119fe 100644
---- a/pkgs/development/tools/packet-sd/default.nix
-+++ b/pkgs/development/tools/packet-sd/default.nix
-@@ -27,6 +27,11 @@ buildGoModule rec {
-       url = "https://github.com/packethost/prometheus-packet-sd/commit/a0afc2a4c3f49dc234d0d2c4901df25b4110b3ec.patch";
-       hash = "sha256-M5133+r77z21/Ulnbz+9sGbbuY5UpU1+22iY464UVAU=";
-     })
-+    (fetchpatch2 {
-+      # apply chmod to tmpfile, not the outfile, that does not exist at that point
-+      url = "https://github.com/packethost/prometheus-packet-sd/commit/41977f11b449677497a93456c499916c68e56334.patch";
-+      hash = "sha256-ffXxbwatKBw7G1fdmsZaT7WX4OmYFMJnueL/kEKc1VE=";
-+    })
-   ];
- 
-   vendorHash = null;
+Please bring this patch upstream. I would not expect them to want our NixOS specific path in there by default but this could be the starting point for adding a generic mechanism with configurable defaults that we'd then use.

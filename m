@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.2.2 -> 2.2.3
-Date: Mon, 26 Feb 2024 11:16:43 +0000
-Message-ID: <290768.rc1502442094@nixpkgs.nixlore.dev>
-In-Reply-To: <290768.rc1502400948@nixpkgs.nixlore.dev>
-References: <290768@nixpkgs.nixlore.dev> <290768.rc1502400948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: unstable-2023-10-31 -> 0-unstable-2024-02-24
+Date: Mon, 26 Feb 2024 11:27:51 +0000
+Message-ID: <290962.merged.1708946871@nixpkgs.nixlore.dev>
+In-Reply-To: <290962@nixpkgs.nixlore.dev>
+References: <290962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290768#discussion_r1502442094
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290962
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-> @@ -17,20 +17,20 @@ callPackage ./generic.nix args {
-> [...]
-> -    then kernel.kernelOlder "6.7"
-> +    then kernel.kernelOlder "6.8"
->      else kernel.kernelOlder "6.2";
->  
->    latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
-> -    then linuxKernel.packages.linux_6_6
-> +    then linuxKernel.packages.linux_6_7
->      else linuxKernel.packages.linux_6_1;
-
-https://github.com/NixOS/nixpkgs/pull/291547
+Merged into master as 94cf4ea2ee3516607ff46f94bccd9b5a39c53b7a.

@@ -1,12 +1,12 @@
 From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kodiPackages.mediathekview: init at 1.0.9
-Date: Mon, 26 Feb 2024 16:21:18 +0000
-Message-ID: <289562.rc1502938479@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 16:27:54 +0000
+Message-ID: <289562.rc1502948091@nixpkgs.nixlore.dev>
 In-Reply-To: <289562.rc1501470741@nixpkgs.nixlore.dev>
 References: <289562@nixpkgs.nixlore.dev> <289562.rc1501470741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289562#discussion_r1502938479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289562#discussion_r1502948091
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.updateScript = addonUpdateScript {
 
-Good to know, thank you! I will change that.
+Btw, there are quite a lot of addons with this directive. Should we remove them too?

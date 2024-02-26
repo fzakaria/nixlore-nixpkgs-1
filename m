@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_telescope:_0.8.1_=E2=86=92_0.9?=
-Date: Mon, 26 Feb 2024 17:10:41 +0000
-Message-ID: <290955.merged.1708967441@nixpkgs.nixlore.dev>
-In-Reply-To: <290955@nixpkgs.nixlore.dev>
-References: <290955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: unstable-2024-02-15 -> unstable-2024-02-25
+Date: Mon, 26 Feb 2024 17:14:58 +0000
+Message-ID: <290602.r1901537703@nixpkgs.nixlore.dev>
+In-Reply-To: <290602@nixpkgs.nixlore.dev>
+References: <290602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290602#pullrequestreview-1901537703
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dd3d6c1d002eace98401fd633aa6619ed9c0063.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

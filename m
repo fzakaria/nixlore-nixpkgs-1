@@ -1,17 +1,21 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost-desktop 5.5.0 -> 5.6.0
-Date: Mon, 26 Feb 2024 08:34:04 +0000
-Message-ID: <275836.c1963573266@nixpkgs.nixlore.dev>
-In-Reply-To: <275836@nixpkgs.nixlore.dev>
-References: <275836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
+Date: Mon, 26 Feb 2024 09:33:37 +0000
+Message-ID: <275701.c1963679026@nixpkgs.nixlore.dev>
+In-Reply-To: <275701@nixpkgs.nixlore.dev>
+References: <275701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275836#issuecomment-1963573266
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1963679026
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Antiarchitect Regarding backport question - I think Mattermost desktop update *might* fit within https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases 
+> I suppose we just need to decide on how to make prefix resolution work on Darwin.
+> 
+> I fleshed out the patch given above a little in this commit: [3541@c096716](https://github.com/3541/nixpkgs/commit/c096716234c7d83c006045ca1eb92456440d250c), which is one option.
+> 
+> Alternatively we could keep exploring the launcher-related behavior, although I am skeptical of that working.
 
-Not sure if electron update changes things.
+Can we document potential issues with this approach and give it a go?

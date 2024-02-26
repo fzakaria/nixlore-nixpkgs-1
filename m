@@ -1,50 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar-app-font: 2.0.4 -> 2.0.5
-Date: Mon, 26 Feb 2024 16:49:44 +0000
-Message-ID: <291605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar-app-font: 2.0.4 -> 2.0.5
+Date: Mon, 26 Feb 2024 16:49:45 +0000
+Message-ID: <291605.patch.e92e5ce3cc75@nixpkgs.nixlore.dev>
+In-Reply-To: <291605@nixpkgs.nixlore.dev>
+References: <291605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291605/commits/e92e5ce3cc75ff04aeb839d6e4b0775e6cc2418a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/kvndrsslr/sketchybar-app-font/releases/tag/v2.0.5
-License changed in release, as well..
-Supersedes https://github.com/NixOS/nixpkgs/pull/291515
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/sketchybar-app-font/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291605
-base-commit: cd2ec848a90ffdbe716c8829e6c4f75406c5b1a3
+diff --git a/pkgs/data/fonts/sketchybar-app-font/default.nix b/pkgs/data/fonts/sketchybar-app-font/default.nix
+index 57ab1ad0824f..a172f2da4b4b 100644
+--- a/pkgs/data/fonts/sketchybar-app-font/default.nix
++++ b/pkgs/data/fonts/sketchybar-app-font/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sketchybar-app-font";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${finalAttrs.version}/sketchybar-app-font.ttf";
+-    hash = "sha256-G3ceScZQT1rrjw+V9ALRo78lSVYsLymQLFfzSo/gA8U=";
++    hash = "sha256-nfJVICpaw1Q1jChc3feY39vjtS/fLJ3FKVGqOKhyzwA=";
+   };
+ 
+   dontUnpack = true;
+@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       A ligature-based symbol font and a mapping function for sketchybar, inspired by simple-bar's usage of community-contributed minimalistic app icons.
+     '';
+     homepage = "https://github.com/kvndrsslr/sketchybar-app-font";
+-    license = lib.licenses.unlicense;
++    license = lib.licenses.cc0;
+     maintainers = with lib.maintainers; [ khaneliman ];
+   };
+ })

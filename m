@@ -1,47 +1,40 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "linuxissuper" <m+nix@linuxistcool.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] duden: 0.18.0 -> 0.19.1
-Date: Mon, 26 Feb 2024 21:16:35 +0000
-Message-ID: <291670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] duden: 0.18.0 -> 0.19.1
+Date: Mon, 26 Feb 2024 21:16:36 +0000
+Message-ID: <291670.patch.caffb2a5a42c@nixpkgs.nixlore.dev>
+In-Reply-To: <291670@nixpkgs.nixlore.dev>
+References: <291670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291670/commits/caffb2a5a42c6031a934fcdab5da94976d4f629e
 X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/duden/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291670
-base-commit: b7535c47327d70e49f619c075570d4130def1874
+diff --git a/pkgs/applications/misc/duden/default.nix b/pkgs/applications/misc/duden/default.nix
+index 0d310e8c23dc..fe33ae3ebfb6 100644
+--- a/pkgs/applications/misc/duden/default.nix
++++ b/pkgs/applications/misc/duden/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonPackage rec {
+   pname = "duden";
+-  version = "0.18.0";
+-  format = "pyproject";
++  version = "0.19.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "radomirbosak";
+     repo = "duden";
+     rev = version;
+-    hash = "sha256-ZrarN09Znw4m6YiZxD7q7dTJ49WjmHDobLnOt8JCwvc=";
++    hash = "sha256-c6IItrjFVbsdYg3sDrExcxv7aRcKhd/M5hiZD+wBZ2Y=";
+   };
+ 
+   nativeBuildInputs = [

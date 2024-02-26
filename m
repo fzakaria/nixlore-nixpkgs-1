@@ -1,15 +1,41 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice{-cn}: 11.1.0.11711 -> 11.1.0.11719
-Date: Mon, 26 Feb 2024 02:04:47 +0000
-Message-ID: <291081.r1899849548@nixpkgs.nixlore.dev>
-In-Reply-To: <291081@nixpkgs.nixlore.dev>
-References: <291081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] decent-sampler: 1.9.4 -> 1.10.0
+Date: Mon, 26 Feb 2024 02:05:11 +0000
+Message-ID: <291377.rc1501969824@nixpkgs.nixlore.dev>
+In-Reply-To: <291377.patch.35f73ca4318b@nixpkgs.nixlore.dev>
+References: <291377@nixpkgs.nixlore.dev> <291377.patch.35f73ca4318b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291081#pullrequestreview-1899849548
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291377#discussion_r1501969824
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+> @@ -10,22 +12,40 @@
+> [...]
+> +      type = "Application";
+> +      name = "decent-sampler";
+> +      desktopName = "Decent Sampler";
+> +      comment = "DecentSampler player";
+> +      icon = "decent-sampler";
+> +      exec = "decent-sampler";
+> +      categories = [ "Audio" ];
+>      };
+
+```suggestion
+    nativeBuildInputs = [ copyDesktopItems ];
+
+    desktopItems = [
+      (makeDesktopItem {
+        type = "Application";
+        name = "decent-sampler";
+        desktopName = "Decent Sampler";
+        comment = "DecentSampler player";
+        icon = "decent-sampler";
+        exec = "decent-sampler";
+        categories = [ "Audio" ];
+      })
+    ];
+```

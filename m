@@ -1,27 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python311Packages.cherrypy: 18.8.0 -> 18.9.0
-Date: Mon, 26 Feb 2024 18:49:50 +0000
-Message-ID: <291170.rc1503137029@nixpkgs.nixlore.dev>
-In-Reply-To: <291170.patch.e16e8bbfe940@nixpkgs.nixlore.dev>
-References: <291170@nixpkgs.nixlore.dev> <291170.patch.e16e8bbfe940@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 18:51:42 +0000
+Message-ID: <291170.rc1503139048@nixpkgs.nixlore.dev>
+In-Reply-To: <291170.r1901730401@nixpkgs.nixlore.dev>
+References: <291170@nixpkgs.nixlore.dev> <291170.r1901730401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291170#discussion_r1503137029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291170#discussion_r1503139048
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-services/default.nix b/pkgs/development/python-modules/pytest-services/default.nix
-> @@ -1,46 +1,79 @@
+> diff --git a/pkgs/development/python-modules/pylxd/default.nix b/pkgs/development/python-modules/pylxd/default.nix
+> @@ -1,21 +1,27 @@
 > [...]
->      setuptools-scm
->      toml
->    ];
+>    version = "2.3.2";
+> -  format = "setuptools";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.8";
 >  
-> -  buildInputs = [ pytest ];
-> +  buildInputs = [
-> +    pytest
-> +  ];
+>    src = fetchFromGitHub {
+>      owner = "lxc";
 
-Same here
+```suggestion
+    owner = "canonical";
+```

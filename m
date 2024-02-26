@@ -1,205 +1,52 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gramps: 5.1.6 -> 5.2.0
-Date: Mon, 26 Feb 2024 19:43:56 +0000
-Message-ID: <291646.patch.0cbd598e0c92@nixpkgs.nixlore.dev>
-In-Reply-To: <291646@nixpkgs.nixlore.dev>
-References: <291646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] local-ai: init at 2.10.1
+Date: Mon, 26 Feb 2024 19:45:10 +0000
+Message-ID: <291647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291646/commits/0cbd598e0c92d4324f6cb52fa97a112e9134945a
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291647
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../check-locale-hasattr-textdomain.patch     | 19 +++++
- pkgs/applications/misc/gramps/default.nix     | 80 ++++++++-----------
- .../gramps/disable-gtk-warning-dialog.patch   | 14 ++++
- 3 files changed, 66 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
- create mode 100644 pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
+## Description of changes
 
-diff --git a/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch b/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
-new file mode 100644
-index 000000000000..e1573ba5de33
---- /dev/null
-+++ b/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
-@@ -0,0 +1,19 @@
-+diff --git a/gramps/gen/utils/grampslocale.py b/gramps/gen/utils/grampslocale.py
-+index f25030e..59c1c90 100644
-+--- a/gramps/gen/utils/grampslocale.py
-++++ b/gramps/gen/utils/grampslocale.py
-+@@ -370,8 +370,12 @@ class GrampsLocale:
-+                 )
-+             else:
-+                 # bug12278, _build_popup_ui() under linux and macOS
-+-                locale.textdomain(self.localedomain)
-+-                locale.bindtextdomain(self.localedomain, self.localedir)
-++                if hasattr(locale, 'textdomain'):
-++                    locale.textdomain(self.localedomain)
-++                    locale.bindtextdomain(self.localedomain, self.localedir)
-++                else:
-++                    gettext.textdomain(self.localedomain)
-++                    gettext.bindtextdomain(self.localedomain, self.localedir)
-+ 
-+         self.rtl_locale = False
-+         if self.language[0] in _RTL_LOCALES:
-diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-index bd0690b381a9..a24cff0942e1 100644
---- a/pkgs/applications/misc/gramps/default.nix
-+++ b/pkgs/applications/misc/gramps/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, fetchpatch
- , fetchFromGitHub
- , gtk3
- , pythonPackages
-@@ -10,8 +9,8 @@
- , gobject-introspection
- , wrapGAppsHook
- , gettext
--, # Optional packages:
--  enableOSM ? true
-+  # Optional packages:
-+, enableOSM ? true
- , osm-gps-map
- , glib-networking
- , enableGraphviz ? true
-@@ -21,13 +20,29 @@
- }:
- 
- let
--  inherit (pythonPackages) python buildPythonApplication;
-+  inherit (pythonPackages) buildPythonApplication pythonOlder;
- in
- buildPythonApplication rec {
--  version = "5.1.6";
-+  version = "5.2.0";
-   pname = "gramps";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "gramps-project";
-+    repo = "gramps";
-+    rev = "v${version}";
-+    hash = "sha256-8iQcaWLiBegVjcV16TfZbp8/4N/9f5pEl7mdV78CeEY=";
-+  };
-+
-+  patches = [
-+    # textdomain doesn't exist as a property on locale when running on Darwin
-+    ./check-locale-hasattr-textdomain.patch
-+    # disables the startup warning about bad GTK installation
-+    ./disable-gtk-warning-dialog.patch
-+  ];
-+
-   nativeBuildInputs = [
-     wrapGAppsHook
-     intltool
-@@ -38,6 +53,7 @@ buildPythonApplication rec {
- 
-   nativeCheckInputs = [
-     glibcLocales
-+    pythonPackages.unittestCheckHook
-     pythonPackages.jsonschema
-     pythonPackages.mock
-     pythonPackages.lxml
-@@ -52,55 +68,25 @@ buildPythonApplication rec {
-     ++ lib.optional enableGhostscript ghostscript
-   ;
- 
--  src = fetchFromGitHub {
--    owner = "gramps-project";
--    repo = "gramps";
--    rev = "v${version}";
--    hash = "sha256-BerkDXdFYfZ3rV5AeMo/uk53IN2U5z4GFs757Ar26v0=";
--  };
--
--  pythonPath = with pythonPackages; [
-+  propagatedBuildInputs = with pythonPackages; [
-     bsddb3
-     pyicu
-     pygobject3
-     pycairo
-   ];
- 
--  patches = [
--    # fix for running tests with a temporary home - remove next release
--    # https://gramps-project.org/bugs/view.php?id=12577
--    (fetchpatch {
--      url = "https://github.com/gramps-project/gramps/commit/1e95d8a6b5193d655d8caec1e6ab13628ad123db.patch";
--      hash = "sha256-2riWB13Yl+tk9+Tuo0YDLoxY2Rc0xrJKfb+ZU7Puzxk=";
--    })
--  ];
--
--  # Same installPhase as in buildPythonApplication but without --old-and-unmanageble
--  # install flag.
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p "$out/${python.sitePackages}"
--
--    export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
- 
--    ${python}/bin/${python.executable} setup.py install \
--      --install-lib=$out/${python.sitePackages} \
--      --prefix="$out"
--
--    eapth="$out/${python.sitePackages}/easy-install.pth"
--    if [ -e "$eapth" ]; then
--        # move colliding easy_install.pth to specifically named one
--        mv "$eapth" $(dirname "$eapth")/${pname}-${version}.pth
--    fi
--
--    rm -f "$out/${python.sitePackages}"/site.py*
--
--    runHook postInstall
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    mkdir .git # Make gramps think that it's not in an installed state
-   '';
- 
--  preCheck = ''
--    export HOME=$TMPDIR
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-+    )
-   '';
- 
-   # https://github.com/NixOS/nixpkgs/issues/149812
-@@ -111,8 +97,8 @@ buildPythonApplication rec {
-     description = "Genealogy software";
-     mainProgram = "gramps";
-     homepage = "https://gramps-project.org";
--    maintainers = with maintainers; [ jk pinpox ];
--    changelog = "https://github.com/gramps-project/gramps/blob/v${version}/ChangeLog";
-+    maintainers = with maintainers; [ jk pinpox tomasajt ];
-+    changelog = "https://github.com/gramps-project/gramps/blob/${src.rev}/ChangeLog";
-     longDescription = ''
-       Every person has their own story but they are also part of a collective
-       family history. Gramps gives you the ability to record the many details of
-diff --git a/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch b/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
-new file mode 100644
-index 000000000000..c97fe9dde9f4
---- /dev/null
-+++ b/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
-@@ -0,0 +1,14 @@
-+diff --git a/gramps/gui/grampsgui.py b/gramps/gui/grampsgui.py
-+index 0c0d4c3..522f65a 100644
-+--- a/gramps/gui/grampsgui.py
-++++ b/gramps/gui/grampsgui.py
-+@@ -573,9 +573,6 @@ class Gramps:
-+         dbstate = DbState()
-+         self._vm = ViewManager(app, dbstate, config.get("interface.view-categories"))
-+ 
-+-        if lin() and glocale.lang != "C" and not gettext.find(GTK_GETTEXT_DOMAIN):
-+-            _display_gtk_gettext_message(parent=self._vm.window)
-+-
-+         _display_translator_message(parent=self._vm.window)
-+ 
-+         self._vm.init_interface()
+Add local-ai to nixpkgs.
+
+I took #288269 over, to increase progress.
+Fixes #269582
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291647
+base-commit: f6959c2de3bd622377faa5b4184c1cbd6fe5a9cc

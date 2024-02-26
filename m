@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLinux: Fix result derivation overriding with `passthru` via `stdenv.mkDerivation` instead of `lib.extendDerivation`
-Date: Mon, 26 Feb 2024 22:34:15 +0000
-Message-ID: <288154.c1965445111@nixpkgs.nixlore.dev>
-In-Reply-To: <288154@nixpkgs.nixlore.dev>
-References: <288154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localai: init at 2.8.0
+Date: Mon, 26 Feb 2024 22:45:00 +0000
+Message-ID: <288269.c1965464593@nixpkgs.nixlore.dev>
+In-Reply-To: <288269@nixpkgs.nixlore.dev>
+References: <288269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288154#issuecomment-1965445111
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288269#issuecomment-1965464593
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @infinisil for testing and merging!
-
-The fix utilize `finalAttrs.finalPackage` provided by #119942, which makes things much easier than the previous take.
+Thank you @ck3d

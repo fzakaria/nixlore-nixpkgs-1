@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 3.96.30 -> 3.97.44
-Date: Mon, 26 Feb 2024 07:53:08 +0000
-Message-ID: <291520.patch.f5bed20627a7@nixpkgs.nixlore.dev>
-In-Reply-To: <291520@nixpkgs.nixlore.dev>
-References: <291520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.8.0 -> 0.9.5
+Date: Mon, 26 Feb 2024 07:53:09 +0000
+Message-ID: <291447.c1963507218@nixpkgs.nixlore.dev>
+In-Reply-To: <291447@nixpkgs.nixlore.dev>
+References: <291447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291520/commits/f5bed20627a7bae2170c5cee0a50e05dbccb653c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447#issuecomment-1963507218
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/beeper/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> We should probably create an update.sh script and an update-extension.sh script. update.sh would update the main package and then call update-extension.sh which would update the extension if needed.
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index e555aec38724..af02d0b72797 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -11,11 +11,11 @@
- }:
- let
-   pname = "beeper";
--  version = "3.96.30";
-+  version = "3.97.44";
-   name = "${pname}-${version}";
-   src = fetchurl {
--    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.96.30-build-240217e2y4xz3z3-x86_64.AppImage";
--    hash = "sha256-j/ACMLHircmt5yKhQIeZnVaJBDBcB2YYA+XOjcdMjxc=";
-+    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.97.44-build-2402237nrc018ws-x86_64.AppImage";
-+    hash = "sha256-z7SKs3ID8tnBwhhd6Z1khR+qjMQ7ivbkCAB49XYxnSs=";
-   };
-   appimage = appimageTools.wrapType2 {
-     inherit version pname src;
+Would be cool :+1:

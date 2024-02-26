@@ -1,256 +1,108 @@
 From: "Sreehari Sreedev" <me@ssree.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dfl libraries: init at 0.2.0
-Date: Mon, 26 Feb 2024 09:26:18 +0000
-Message-ID: <291531.patch.e760109b8ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qtgreet: init at 2.0.1
+Date: Mon, 26 Feb 2024 09:26:19 +0000
+Message-ID: <291531.patch.a14f14d4daff@nixpkgs.nixlore.dev>
 In-Reply-To: <291531@nixpkgs.nixlore.dev>
 References: <291531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531/commits/e760109b8ac7f0a1c61b90e5a37a702015432ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531/commits/a14f14d4daffb47a4580f0f212d8340f052fa488
 X-GitHub-Login: sreehax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/dfl/applications.nix            | 52 +++++++++++++++++++
- pkgs/development/libraries/dfl/ipc.nix        | 46 ++++++++++++++++
- pkgs/development/libraries/dfl/login1.nix     | 46 ++++++++++++++++
- pkgs/development/libraries/dfl/utils.nix      | 46 ++++++++++++++++
- pkgs/top-level/qt6-packages.nix               |  5 ++
- 5 files changed, 195 insertions(+)
- create mode 100644 pkgs/development/libraries/dfl/applications.nix
- create mode 100644 pkgs/development/libraries/dfl/ipc.nix
- create mode 100644 pkgs/development/libraries/dfl/login1.nix
- create mode 100644 pkgs/development/libraries/dfl/utils.nix
+ .../display-managers/greetd/qtgreet.nix       | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/applications/display-managers/greetd/qtgreet.nix
 
-diff --git a/pkgs/development/libraries/dfl/applications.nix b/pkgs/development/libraries/dfl/applications.nix
+diff --git a/pkgs/applications/display-managers/greetd/qtgreet.nix b/pkgs/applications/display-managers/greetd/qtgreet.nix
 new file mode 100644
-index 000000000000..b470cc72da82
+index 000000000000..f06e393be696
 --- /dev/null
-+++ b/pkgs/development/libraries/dfl/applications.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/applications/display-managers/greetd/qtgreet.nix
+@@ -0,0 +1,70 @@
 +{ stdenv
 +, lib
 +, fetchFromGitLab
++, pkg-config
 +, meson
 +, ninja
-+, pkg-config
-+, qttools
 +, qtbase
++, qttools
++, qtwayland
++, wrapQtAppsHook
++, dfl-applications
 +, dfl-ipc
++, dfl-login1
++, dfl-utils
++, wayqt
++, wayland
++, wlroots
 +, cmake
++, mpv
++, pixman
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "dfl-applications";
-+  version = "0.2.0";
++  pname = "qtgreet";
++  version = "2.0.1";
 +
 +  src = fetchFromGitLab {
-+    owner = "desktop-frameworks";
-+    repo = "applications";
++    owner = "marcusbritanicus";
++    repo = "QtGreet";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-I6W37tThshlL79lmMipJqynXsfjFRw6WzLPPw0dvqH4=";
++    hash = "sha256-Lm7OdB9/o7BltPusuxTIuPQ4w23rCIKugEsjGR5vgVg=";
 +  };
 +
 +  nativeBuildInputs = [
++    wrapQtAppsHook
++    pkg-config
 +    meson
 +    ninja
-+    pkg-config
 +    qttools
 +    cmake
 +  ];
 +
 +  buildInputs = [
++    qtbase
++    wlroots
++    wayqt
++    wayland
++    dfl-applications
 +    dfl-ipc
-+    qtbase
++    dfl-login1
++    dfl-utils
++    mpv
++    pixman
++    qtwayland
 +  ];
 +
 +  mesonFlags = [
 +    "-Duse_qt_version=qt6"
++    "-Dnodynpath=true"
 +  ];
 +
-+  dontWrapQtApps = true;
-+
-+  outputs = [ "out" "dev" ];
-+
-+  meta = {
-+    homepage = "https://gitlab.com/desktop-frameworks/applications";
-+    description = "This library provides a thin wrapper around QApplication, QGuiApplication and QCoreApplication, to provide
-+single-instance functionality.";
-+    maintainers = with lib.maintainers; [ sreehax ];
-+    license = lib.licenses.gpl3Only;
++  meta = with lib; {
++    description = "Qt based greeter for greetd, to be run under wayfire or similar wlr-based compositors.";
++    homepage = "https://gitlab.com/marcusbritanicus/QtGreet";
++    maintainers = with maintainers; [ sreehax ];
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    mainProgram = "qtgreet";
 +  };
 +})
-diff --git a/pkgs/development/libraries/dfl/ipc.nix b/pkgs/development/libraries/dfl/ipc.nix
-new file mode 100644
-index 000000000000..82a9ca9d73ab
---- /dev/null
-+++ b/pkgs/development/libraries/dfl/ipc.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
-+, qttools
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dfl-ipc";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "desktop-frameworks";
-+    repo = "ipc";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Dz9ilrA/w+LR7cG7JBykC6n32s00kPoUayQtXuTkdss=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    qttools
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+  ];
-+
-+  mesonFlags = [
-+    "-Duse_qt_version=qt6"
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  outputs = [ "out" "dev" ];
-+
-+  meta = {
-+    homepage = "https://gitlab.com/desktop-frameworks/ipc";
-+    description = "A very simple set of IPC classes for inter-process communication.";
-+    maintainers = with lib.maintainers; [ sreehax ];
-+    license = lib.licenses.gpl3Only;
-+  };
-+})
-diff --git a/pkgs/development/libraries/dfl/login1.nix b/pkgs/development/libraries/dfl/login1.nix
-new file mode 100644
-index 000000000000..12dee975afd9
---- /dev/null
-+++ b/pkgs/development/libraries/dfl/login1.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
-+, qttools
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dfl-login1";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "desktop-frameworks";
-+    repo = "login1";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-3BiYN8CdRTvopQuEfpemfAM3pQ7DAlCvZepBEf7IXiU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    qttools
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+  ];
-+
-+  mesonFlags = [
-+    "-Duse_qt_version=qt6"
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  outputs = [ "out" "dev" ];
-+
-+  meta = {
-+    homepage = "https://gitlab.com/desktop-frameworks/login1";
-+    description = "Implementation of systemd/elogind for DFL";
-+    maintainers = with lib.maintainers; [ sreehax ];
-+    license = lib.licenses.gpl3Only;
-+  };
-+})
-diff --git a/pkgs/development/libraries/dfl/utils.nix b/pkgs/development/libraries/dfl/utils.nix
-new file mode 100644
-index 000000000000..7220e673fc49
---- /dev/null
-+++ b/pkgs/development/libraries/dfl/utils.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
-+, qttools
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dfl-utils";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "desktop-frameworks";
-+    repo = "utils";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-IxWYxQP9y51XbZAR+VOex/GYZblAWs8KmoaoFvU0rCY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    qttools
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+  ];
-+
-+  mesonFlags = [
-+    "-Duse_qt_version=qt6"
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  outputs = [ "out" "dev" ];
-+
-+  meta = {
-+    homepage = "https://gitlab.com/desktop-frameworks/utils";
-+    description = "Some utilities for DFL";
-+    maintainers = with lib.maintainers; [ sreehax ];
-+    license = lib.licenses.gpl3Only;
-+  };
-+})
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 3732386d8688..b4414f960b3e 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -31,6 +31,11 @@ makeScopeWithSplicing' {
-   # LIBRARIES
-   appstream-qt = callPackage ../development/libraries/appstream/qt.nix { };
- 
-+  dfl-applications = callPackage ../development/libraries/dfl/applications.nix { };
-+  dfl-ipc = callPackage ../development/libraries/dfl/ipc.nix { };
-+  dfl-login1 = callPackage ../development/libraries/dfl/login1.nix { };
-+  dfl-utils = callPackage ../development/libraries/dfl/utils.nix { };
-+
-   kdsoap = callPackage ../development/libraries/kdsoap { };
- 
-   futuresql = callPackage ../development/libraries/futuresql { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 295b6a1a589d..bf5d91494fca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31493,6 +31493,7 @@ with pkgs;
+     dlm = callPackage ../applications/display-managers/greetd/dlm.nix { };
+     greetd = callPackage ../applications/display-managers/greetd { };
+     gtkgreet = callPackage ../applications/display-managers/greetd/gtkgreet.nix { };
++    qtgreet = qt6Packages.callPackage ../applications/display-managers/greetd/qtgreet.nix { };
+     regreet = callPackage ../applications/display-managers/greetd/regreet.nix { };
+     tuigreet = callPackage ../applications/display-managers/greetd/tuigreet.nix { };
+     wlgreet = callPackage ../applications/display-managers/greetd/wlgreet.nix { };

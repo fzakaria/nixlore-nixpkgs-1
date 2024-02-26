@@ -1,27 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.mediathekview: init at 1.0.9
-Date: Mon, 26 Feb 2024 16:27:54 +0000
-Message-ID: <289562.rc1502948091@nixpkgs.nixlore.dev>
-In-Reply-To: <289562.rc1501470741@nixpkgs.nixlore.dev>
-References: <289562@nixpkgs.nixlore.dev> <289562.rc1501470741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: unstable-2023-08-18 -> 0.5.0
+Date: Mon, 26 Feb 2024 20:20:03 +0000
+Message-ID: <289595.merged.1708978803@nixpkgs.nixlore.dev>
+In-Reply-To: <289595@nixpkgs.nixlore.dev>
+References: <289595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289562#discussion_r1502948091
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289595
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/mediathekview/default.nix b/pkgs/applications/video/kodi/addons/mediathekview/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    hash = "sha256-XYyocXFTiYO7Ar0TtxjpCAy2Ywtnwb8BTxdKxwDWm4Y=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    myconnpy
-> +  ];
-> +
-> +  passthru.updateScript = addonUpdateScript {
-
-Btw, there are quite a lot of addons with this directive. Should we remove them too?
+Merged into master as 6d7b0ddfe07f2061b5e0fd3253a54467f777ab9b.

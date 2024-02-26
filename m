@@ -1,41 +1,51 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/79] nixos/systemd-boot: fix cross for lint check
-Date: Mon, 26 Feb 2024 22:52:38 +0000
-Message-ID: <291690.patch.a786cc022728@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/79] pg_featureserv: install assets and configuration file
+Date: Mon, 26 Feb 2024 22:52:39 +0000
+Message-ID: <291690.patch.31d75ec2539f@nixpkgs.nixlore.dev>
 In-Reply-To: <291690@nixpkgs.nixlore.dev>
 References: <291690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/a786cc022728cb7a109d2806942941d53db48bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/31d75ec2539fd4652b9bebd6bac9f23a45eba5e9
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we are not in a `callPackage` context, dependencies in
-`nativeBuildInputs` don't get spliced to the buildPlatform, causing a
-cross-compiled nixos system to fail at this step when running mypy built
-for the hostPlatform.
 ---
- .../system/boot/loader/systemd-boot/systemd-boot.nix        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../geospatial/pg_featureserv/default.nix     | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index ea4553b8208f..bc11969f38a8 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -49,12 +49,10 @@ let
-     '';
-   };
+diff --git a/pkgs/servers/geospatial/pg_featureserv/default.nix b/pkgs/servers/geospatial/pg_featureserv/default.nix
+index b6e68eb946e2..04a226650ac5 100644
+--- a/pkgs/servers/geospatial/pg_featureserv/default.nix
++++ b/pkgs/servers/geospatial/pg_featureserv/default.nix
+@@ -13,8 +13,28 @@ buildGoModule rec {
  
--  checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" {
--    nativeBuildInputs = [ pkgs.mypy ];
--  } ''
-+  checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" { } ''
-     mkdir -p $out/bin
-     install -m755 ${systemdBootBuilder} $out/bin/systemd-boot-builder
--    mypy \
-+    ${lib.getExe pkgs.buildPackages.mypy} \
-       --no-implicit-optional \
-       --disallow-untyped-calls \
-       --disallow-untyped-defs \
+   vendorHash = "sha256-BHiEVyi3FXPovYy3iDP8q+y+LgfI4ElDPVZexd7nnuo=";
+ 
++  postPatch = ''
++    # fix default configuration file location
++    substituteInPlace \
++      internal/conf/config.go \
++      --replace-fail "viper.AddConfigPath(\"/etc\")" "viper.AddConfigPath(\"$out/share/config\")"
++
++    # fix assets location in configuration file
++    substituteInPlace \
++      config/pg_featureserv.toml.example \
++      --replace-fail "AssetsPath = \"./assets\"" "AssetsPath = \"$out/share/assets\""
++  '';
++
+   ldflags = [ "-s" "-w" "-X github.com/CrunchyData/pg_featureserv/conf.setVersion=${version}" ];
+ 
++  postInstall = ''
++    mkdir -p $out/share
++    cp -r assets $out/share
++
++    mkdir -p $out/share/config
++    cp config/pg_featureserv.toml.example $out/share/config/pg_featureserv.toml
++  '';
++
+   meta = with lib; {
+     description = "Lightweight RESTful Geospatial Feature Server for PostGIS in Go";
+     homepage = "https://github.com/CrunchyData/pg_featureserv";

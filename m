@@ -1,61 +1,57 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python311Packages.jaxlib-bin: switch from cudaPackagesGoogle to cudaPackages
-Date: Mon, 26 Feb 2024 23:24:47 +0000
-Message-ID: <291705.patch.1380cf0f0b65@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python311Packages.jax: 0.4.25 -> 0.4.28
+Date: Mon, 26 Feb 2024 23:24:48 +0000
+Message-ID: <291705.patch.cdf5d711535a@nixpkgs.nixlore.dev>
 In-Reply-To: <291705@nixpkgs.nixlore.dev>
 References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705/commits/1380cf0f0b6508557e7e3a2cd7cb474a5401d973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705/commits/cdf5d711535abfee236a398b16865c2ab7c95619
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+https://jax.readthedocs.io/en/latest/changelog.html#jax-0-4-28
 ---
- pkgs/development/python-modules/jaxlib/bin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/jax/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-index 8493f0feb188..d2bf3604a78d 100644
---- a/pkgs/development/python-modules/jaxlib/bin.nix
-+++ b/pkgs/development/python-modules/jaxlib/bin.nix
-@@ -20,17 +20,17 @@
- , stdenv
-   # Options:
- , cudaSupport ? config.cudaSupport
--, cudaPackagesGoogle
-+, cudaPackages
- }:
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index e160eec612cf..80b02765550f 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -29,7 +29,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "jax";
+-  version = "0.4.25";
++  version = "0.4.28";
+   pyproject = true;
  
- let
--  inherit (cudaPackagesGoogle) cudaVersion;
-+  inherit (cudaPackages) cudaVersion;
+   disabled = pythonOlder "3.9";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     repo = "jax";
+     # google/jax contains tags for jax and jaxlib. Only use jax tags!
+     rev = "refs/tags/jax-v${version}";
+-    hash = "sha256-poQQo2ZgEhPYzK3aCs+BjaHTNZbezJAECd+HOdY1Yok=";
++    hash = "sha256-qSHPwi3is6Ts7pz5s4KzQHBMbcjGp+vAOsejW3o36Ek=";
+   };
  
-   version = "0.4.28";
+   nativeBuildInputs = [
+@@ -81,6 +81,14 @@ buildPythonPackage rec {
+     "tests/"
+   ];
  
-   inherit (python) pythonVersion;
- 
--  cudaLibPath = lib.makeLibraryPath (with cudaPackagesGoogle; [
-+  cudaLibPath = lib.makeLibraryPath (with cudaPackages; [
-     cuda_cudart.lib # libcudart.so
-     cuda_cupti.lib # libcupti.so
-     cudnn.lib # libcudnn.so
-@@ -197,7 +197,7 @@ buildPythonPackage {
-   # for more info.
-   postInstall = lib.optional cudaSupport ''
-     mkdir -p $out/${python.sitePackages}/jaxlib/cuda/bin
--    ln -s ${lib.getExe' cudaPackagesGoogle.cuda_nvcc "ptxas"} $out/${python.sitePackages}/jaxlib/cuda/bin/ptxas
-+    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "ptxas"} $out/${python.sitePackages}/jaxlib/cuda/bin/ptxas
-   '';
- 
-   inherit (jaxlib-build) pythonImportsCheck;
-@@ -211,7 +211,7 @@ buildPythonPackage {
-     platforms = [ "aarch64-darwin" "x86_64-linux" "x86_64-darwin" ];
-     broken =
-       !(cudaSupport -> lib.versionAtLeast cudaVersion "11.1")
--      || !(cudaSupport -> lib.versionAtLeast cudaPackagesGoogle.cudnn.version "8.2")
-+      || !(cudaSupport -> lib.versionAtLeast cudaPackages.cudnn.version "8.2")
-       || !(cudaSupport -> stdenv.isLinux)
-       || !(cudaSupport -> (gpuSrcs ? "cuda${cudaVersion}-${pythonVersion}"))
-       # Fails at pythonImportsCheckPhase:
++  # Prevents `tests/export_back_compat_test.py::CompatTest::test_*` tests from failing on darwin with
++  # PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/test_*.py'
++  # See https://github.com/google/jax/blob/jaxlib-v0.4.27/jax/_src/internal_test_util/export_back_compat_test_util.py#L240-L241
++  # NOTE: this doesn't seem to be an issue on linux
++  preCheck = lib.optionalString stdenv.isDarwin ''
++    export TEST_UNDECLARED_OUTPUTS_DIR=$(mktemp -d)
++  '';
++
+   disabledTests = [
+     # Exceeds tolerance when the machine is busy
+     "test_custom_linear_solve_aux"

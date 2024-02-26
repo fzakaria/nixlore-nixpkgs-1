@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvpl:_patch_to_search_`/run/opengl-drivers/li?= =?utf-8?q?b/`_for_runtime_implem=E2=80=A6?=
-Date: Mon, 26 Feb 2024 13:37:28 +0000
-Message-ID: <291559.r1900902063@nixpkgs.nixlore.dev>
-In-Reply-To: <291559@nixpkgs.nixlore.dev>
-References: <291559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snagboot: 1.2 -> 1.3
+Date: Mon, 26 Feb 2024 13:38:45 +0000
+Message-ID: <291575.r1900906761@nixpkgs.nixlore.dev>
+In-Reply-To: <291575@nixpkgs.nixlore.dev>
+References: <291575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291559#pullrequestreview-1900902063
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291575#pullrequestreview-1900906761
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Reviewed-by: otavio <otavio@users.noreply.github.com>

@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyrsa: default EASYRSA_OPENSSL; add installCheckPhase
-Date: Mon, 26 Feb 2024 19:05:19 +0000
-Message-ID: <291470.rc1503155580@nixpkgs.nixlore.dev>
-In-Reply-To: <291470.rc1502996360@nixpkgs.nixlore.dev>
-References: <291470@nixpkgs.nixlore.dev> <291470.rc1502996360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/homepage-dashboard: support structured config
+Date: Mon, 26 Feb 2024 19:22:41 +0000
+Message-ID: <291554.c1965053041@nixpkgs.nixlore.dev>
+In-Reply-To: <291554@nixpkgs.nixlore.dev>
+References: <291554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291470#discussion_r1503155580
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291554#issuecomment-1965053041
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/easyrsa/default.nix b/pkgs/tools/networking/easyrsa/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "3.1.8";
->  
->    src = fetchFromGitHub {
->      owner = "OpenVPN";
->      repo = "easy-rsa";
->      rev = "v${version}";
-> -    sha256 = "sha256-zdVcT04nj7eE1a6M7WHeWpwG/TVTwyK+WgD70XwPXfY=";
-> +    sha256 = "zdVcT04nj7eE1a6M7WHeWpwG/TVTwyK+WgD70XwPXfY=";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-also since version changed. shouldnt hash be updated ?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3524

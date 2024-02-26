@@ -1,15 +1,17 @@
-From: "asininemonkey" <asininemonkey@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geekbench: 6.2.0 -> 6.3.0
-Date: Sun, 25 Feb 2024 21:39:53 +0000
-Message-ID: <282939.c1963070074@nixpkgs.nixlore.dev>
-In-Reply-To: <282939@nixpkgs.nixlore.dev>
-References: <282939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Allow streaming layered containers with non-root Nix store
+Date: Mon, 26 Feb 2024 10:43:51 +0000
+Message-ID: <282886.rc1502397150@nixpkgs.nixlore.dev>
+In-Reply-To: <282886.patch.4733b52c6ba4@nixpkgs.nixlore.dev>
+References: <282886@nixpkgs.nixlore.dev> <282886.patch.4733b52c6ba4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282939#issuecomment-1963070074
-X-GitHub-Login: asininemonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282886#discussion_r1502397150
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalrus Would you mind giving this a review? Happy to help maintain.
+> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+
+This looks kinda ok, but it seems that we still need a test and/or assertion that checks file ownership.

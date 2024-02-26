@@ -1,15 +1,16 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Mon, 26 Feb 2024 14:43:22 +0000
-Message-ID: <284010.c1964312184@nixpkgs.nixlore.dev>
-In-Reply-To: <284010@nixpkgs.nixlore.dev>
-References: <284010@nixpkgs.nixlore.dev>
+Subject: Re: `update-lingering` activation script is broken
+Date: Mon, 26 Feb 2024 14:52:10 +0000
+Message-ID: <283769.c1964331718@nixpkgs.nixlore.dev>
+In-Reply-To: <283769@nixpkgs.nixlore.dev>
+References: <283769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-1964312184
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283769#issuecomment-1964331718
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand in nixos, vulkan will be set on place automatically and, outside of nixos one have to use nixGL to inject the vulkan loader in the environment variables. That's how it works for other programs.
+Can we fix this with a three line change or not? Can we check if the user exists in users.users and then skip the disable?
+If the fix is not trivial, we should at least mark it properly.

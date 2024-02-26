@@ -1,31 +1,62 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/homepage-dashboard: add breaking change notice to release notes
-Date: Mon, 26 Feb 2024 12:01:45 +0000
-Message-ID: <291554.patch.183bc82cca1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.homepage-dashboard: test managed and unmanaged configs
+Date: Mon, 26 Feb 2024 12:01:46 +0000
+Message-ID: <291554.patch.0b39e86cbc50@nixpkgs.nixlore.dev>
 In-Reply-To: <291554@nixpkgs.nixlore.dev>
 References: <291554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291554/commits/183bc82cca1e3175cc3bfda91fb2525bb3b88c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291554/commits/0b39e86cbc509bbe7d6e0a5c10f4860e68483e53
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/homepage-dashboard.nix | 30 ++++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index b5973c19a2c4..08cba1790ca2 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -134,6 +134,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+diff --git a/nixos/tests/homepage-dashboard.nix b/nixos/tests/homepage-dashboard.nix
+index 56e077f5ff6d..dd36473e8ac0 100644
+--- a/nixos/tests/homepage-dashboard.nix
++++ b/nixos/tests/homepage-dashboard.nix
+@@ -2,13 +2,35 @@ import ./make-test-python.nix ({ lib, ... }: {
+   name = "homepage-dashboard";
+   meta.maintainers = with lib.maintainers; [ jnsgruk ];
  
- - `paperless`' `services.paperless.extraConfig` setting has been removed and converted to the freeform type and option named `services.paperless.settings`.
+-  nodes.machine = { pkgs, ... }: {
++  nodes.unmanaged_conf = { pkgs, ... }: {
+     services.homepage-dashboard.enable = true;
+   };
  
-+- `services.homepage-dashboard` now takes it's configuration using native Nix expressions, rather than dumping templated configurations into `/var/lib/homepage-dashboard` where they were previously managed manually. There are now new options which allow the configuration of bookmarks, services, widgets and custom CSS/JS natively in Nix.
++  nodes.managed_conf = { pkgs, ... }: {
++    services.homepage-dashboard = {
++      enable = true;
++      settings.title = "custom";
++    };
++  };
 +
- - The legacy and long deprecated systemd target `network-interfaces.target` has been removed. Use `network.target` instead.
- 
- - `services.frp.settings` now generates the frp configuration file in TOML format as [recommended by upstream](https://github.com/fatedier/frp#configuration-files), instead of the legacy INI format. This has also introduced other changes in the configuration file structure and options.
+   testScript = ''
+-    machine.wait_for_unit("homepage-dashboard.service")
+-    machine.wait_for_open_port(8082)
+-    machine.succeed("curl --fail http://localhost:8082/")
++    # Ensure the services are started on unmanaged machine
++    unmanaged_conf.wait_for_unit("homepage-dashboard.service")
++    unmanaged_conf.wait_for_open_port(8082)
++    unmanaged_conf.succeed("curl --fail http://localhost:8082/")
++
++    # Ensure that /etc/homepage-dashboard doesn't exist, and boilerplate
++    # configs are copied into place.
++    unmanaged_conf.fail("test -d /etc/homepage-dashboard")
++    unmanaged_conf.succeed("test -f /var/lib/private/homepage-dashboard/settings.yaml")
++
++    # Ensure the services are started on managed machine
++    managed_conf.wait_for_unit("homepage-dashboard.service")
++    managed_conf.wait_for_open_port(8082)
++    managed_conf.succeed("curl --fail http://localhost:8082/")
++
++    # Ensure /etc/homepage-dashboard is created and unmanaged conf location isn't.
++    managed_conf.succeed("test -d /etc/homepage-dashboard")
++    managed_conf.fail("test -f /var/lib/private/homepage-dashboard/settings.yaml")
+   '';
+ })

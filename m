@@ -1,15 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dougkeiller" <dougkeiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellDicts: extend cp1252 workaround to all platforms
-Date: Mon, 26 Feb 2024 05:03:04 +0000
-Message-ID: <291372.merged.1708923784@nixpkgs.nixlore.dev>
-In-Reply-To: <291372@nixpkgs.nixlore.dev>
-References: <291372@nixpkgs.nixlore.dev>
+Subject: Package WineGUI
+Date: Mon, 26 Feb 2024 05:11:48 +0000
+Message-ID: <291475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291372
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291475
+X-GitHub-Login: dougkeiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6d0d38f447f4e6562349847d000372aee65d87d.
+**Project description**
+
+GUI to manage Wine
+
+**Metadata**
+
+* homepage URL: https://github.com/winegui/WineGUI
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291475

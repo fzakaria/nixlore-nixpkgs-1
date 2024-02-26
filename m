@@ -1,15 +1,23 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 121.0.2277.128 -> 122.0.2365.52
-Date: Mon, 26 Feb 2024 09:34:30 +0000
-Message-ID: <291294.merged.1708940070@nixpkgs.nixlore.dev>
-In-Reply-To: <291294@nixpkgs.nixlore.dev>
-References: <291294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.gmailr: fix build
+Date: Mon, 26 Feb 2024 09:34:52 +0000
+Message-ID: <291430.rc1502295566@nixpkgs.nixlore.dev>
+In-Reply-To: <291430.rc1501900028@nixpkgs.nixlore.dev>
+References: <291430@nixpkgs.nixlore.dev> <291430.rc1501900028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291294
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291430#discussion_r1502295566
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58a25b6585874b45a87ce62a9fdb61f7cd52d61d.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1000,6 +1000,10 @@ let
+>        preConfigure = "patchShebangs configure";
+>      });
+>  
+> +    gmailr = old.gmailr.overrideAttrs (attrs: {
+> +      preConfigure = "patchShebangs configure";
+
+I don't really know, my understanding was that because the configure step was not working, that we'd want to patch the configure script before the configure phase. But your suggestion also works, so I must admit I'm confused, I didn't think there even was a Patch phase. I guess the postPatch phase takes place even before the preConfigure phase then?

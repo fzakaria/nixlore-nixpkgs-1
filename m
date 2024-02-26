@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Mon, 26 Feb 2024 10:58:30 +0000
-Message-ID: <281192.rc1502420289@nixpkgs.nixlore.dev>
-In-Reply-To: <281192.patch.6b97ba66a467@nixpkgs.nixlore.dev>
-References: <281192@nixpkgs.nixlore.dev> <281192.patch.6b97ba66a467@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 11:08:50 +0000
+Message-ID: <281192.rc1502432596@nixpkgs.nixlore.dev>
+In-Reply-To: <281192.rc1502420289@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev> <281192.rc1502420289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1502420289
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1502432596
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
 > +  };
 
-I'd prefer a full `makeRustPlatform` call.
+I tried that, but it seems to not be overriding as expected.
+```
+nix-repl> (pkgs.makeRustPlatform {rustc = pkgs.rustc; cargo = pkgs.cargo; clang = pkgs.clang_17;}).bindgenHook.clang
+«derivation /nix/store/j16048gsic45ijdpw82172pfxdz9nw2w-clang-wrapper-16.0.6.drv»
+```
+
+Am I doing it wrong?

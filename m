@@ -1,52 +1,336 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] local-ai: init at 2.10.1
-Date: Mon, 26 Feb 2024 19:45:10 +0000
-Message-ID: <291647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] local-ai: initial add 2.10.1
+Date: Mon, 26 Feb 2024 19:45:11 +0000
+Message-ID: <291647.patch.fe7b1a0628d4@nixpkgs.nixlore.dev>
+In-Reply-To: <291647@nixpkgs.nixlore.dev>
+References: <291647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291647/commits/fe7b1a0628d4c20fdf54c6f0f1fd97488dd2f63f
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add local-ai to nixpkgs.
-
-I took #288269 over, to increase progress.
-Fixes #269582
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/local-ai/package.nix | 311 +++++++++++++++++++++++++++
+ 1 file changed, 311 insertions(+)
+ create mode 100644 pkgs/by-name/lo/local-ai/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291647
-base-commit: f6959c2de3bd622377faa5b4184c1cbd6fe5a9cc
+diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
+new file mode 100644
+index 000000000000..a5b5b82b139b
+--- /dev/null
++++ b/pkgs/by-name/lo/local-ai/package.nix
+@@ -0,0 +1,311 @@
++{ stdenv
++, lib
++, fetchpatch
++, fetchFromGitHub
++, ncurses
++, protobuf
++, grpc
++, openssl
++  # needed for audio-to-text
++, ffmpeg
++, cmake
++, buildGoModule
++, makeWrapper
++, runCommand
++, testers
++
++  # apply feature parameter names according to
++  # https://github.com/NixOS/rfcs/pull/169
++
++, with_tinydream ? false
++
++, with_openblas ? false
++, openblas
++, pkg-config
++
++, with_cublas ? false
++, cudaPackages
++
++, with_clblas ? false
++, clblast
++, ocl-icd
++, opencl-headers
++
++, with_stablediffusion ? false
++, opencv
++
++, with_tts ? false
++, onnxruntime
++, sonic
++, spdlog
++, fmt
++}:
++let
++  go-llama-ggml = fetchFromGitHub {
++    owner = "go-skynet";
++    repo = "go-llama.cpp";
++    rev = "2b57a8ae43e4699d3dc5d1496a1ccd42922993be";
++    hash = "sha256-D6SEg5pPcswGyKAmF4QTJP6/Y1vjRr7m7REguag+too=";
++    fetchSubmodules = true;
++  };
++
++  # possible improvement: use Nix package llama-cpp
++  llama_cpp = fetchFromGitHub {
++    owner = "ggerganov";
++    repo = "llama.cpp";
++    rev = "d01b3c4c32357567f3531d4e6ceffc5d23e87583";
++    hash = "sha256-7eaQV+XTCXdrJlo7y21q5j/8ecVwuTMJScRTATcF6oM=";
++    fetchSubmodules = true;
++  };
++
++  llama_cpp' = runCommand "llama_cpp_src" { } ''
++    cp -r --no-preserve=mode,ownership ${llama_cpp} $out
++    sed -i $out/CMakeLists.txt \
++      -e 's;pkg_check_modules(DepBLAS REQUIRED openblas);pkg_check_modules(DepBLAS REQUIRED openblas64);'
++  '';
++
++  gpt4all = fetchFromGitHub {
++    owner = "nomic-ai";
++    repo = "gpt4all";
++    rev = "27a8b020c36b0df8f8b82a252d261cda47cf44b8";
++    hash = "sha256-djq1eK6ncvhkO3MNDgasDBUY/7WWcmZt/GJsHAulLdI=";
++    fetchSubmodules = true;
++  };
++
++  go-piper = fetchFromGitHub {
++    owner = "mudler";
++    repo = "go-piper";
++    rev = "9d0100873a7dbb0824dfea40e8cec70a1b110759";
++    hash = "sha256-Yv9LQkWwGpYdOS0FvtP0vZ0tRyBAx27sdmziBR4U4n8=";
++    fetchSubmodules = true;
++  };
++
++  go-rwkv = fetchFromGitHub {
++    owner = "donomii";
++    repo = "go-rwkv.cpp";
++    rev = "661e7ae26d442f5cfebd2a0881b44e8c55949ec6";
++    hash = "sha256-byTNZQSnt7qpBMng3ANJmpISh3GJiz+F15UqfXaz6nQ=";
++    fetchSubmodules = true;
++  };
++
++  whisper = fetchFromGitHub {
++    owner = "ggerganov";
++    repo = "whisper.cpp";
++    rev = "a56f435fd475afd7edf02bfbf9f8c77f527198c2";
++    hash = "sha256-ozTnxEuftAQQr5v/kwg5EKHuKF21d9ETIyvXcvr0Qos=";
++    fetchSubmodules = true;
++  };
++
++  go-bert = fetchFromGitHub {
++    owner = "go-skynet";
++    repo = "go-bert.cpp";
++    rev = "6abe312cded14042f6b7c3cd8edf082713334a4d";
++    hash = "sha256-lh9cvXc032Eq31kysxFOkRd0zPjsCznRl0tzg9P2ygo=";
++    fetchSubmodules = true;
++  };
++
++  go-stable-diffusion = stdenv.mkDerivation {
++    pname = "go_stable_diffusion";
++    version = "unstable";
++    src = fetchFromGitHub {
++      owner = "mudler";
++      repo = "go-stable-diffusion";
++      rev = "362df9da29f882dbf09ade61972d16a1f53c3485";
++      hash = "sha256-A5KvMZOviPsIpPHxM8cacT+qE2x1iFJAbPsRs4sLijY=";
++      fetchSubmodules = true;
++    };
++    buildFlags = [ "libstablediffusion.a" ];
++    dontUseCmakeConfigure = true;
++    nativeBuildInputs = [ cmake ];
++    buildInputs = [ opencv ];
++    env.NIX_CFLAGS_COMPILE = " -isystem ${opencv}/include/opencv4";
++    installPhase = ''
++      install -Dt $out libstablediffusion.a Makefile go.mod *.go stablediffusion.h
++    '';
++  };
++
++  go-tiny-dream = fetchFromGitHub {
++    owner = "M0Rf30";
++    repo = "go-tiny-dream";
++    rev = "772a9c0d9aaf768290e63cca3c904fe69faf677a";
++    hash = "sha256-r+wzFIjaI6cxAm/eXN3q8LRZZz+lE5EA4lCTk5+ZnIY=";
++    fetchSubmodules = true;
++  };
++
++  go-tiny-dream' = runCommand "go_tiny_dream_src" { } ''
++    cp -r --no-preserve=mode,ownership ${go-tiny-dream} $out
++    sed -i $out/Makefile \
++      -e 's;lib/libncnn;lib64/libncnn;g'
++  '';
++
++  GO_TAGS = lib.optional with_tinydream "tinydream"
++    ++ lib.optional with_tts "tts"
++    ++ lib.optional with_stablediffusion "stablediffusion";
++
++  buildEnv =
++    if with_cublas then
++    # It's necessary to consistently use backendStdenv when building with CUDA support,
++    # otherwise we get libstdc++ errors downstream.
++      buildGoModule.override { stdenv = cudaPackages.backendStdenv; }
++    else
++      buildGoModule;
++
++  self = buildEnv rec {
++    pname = "local-ai";
++    version = "2.10.1";
++
++    src = fetchFromGitHub {
++      owner = "go-skynet";
++      repo = "LocalAI";
++      rev = "v${version}";
++      hash = "sha256-135s1Gw8mfOIx4kXlw2pYrD3ewwajUtnz3sPY/CtoLw=";
++    };
++
++    vendorHash = "sha256-UCeG0TKS+VBW8D87VmxTHS2tCAf0ADEYTJayaSiua6s=";
++
++    # Workaround for
++    # `cc1plus: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]`
++    # when building jtreg
++    env.NIX_CFLAGS_COMPILE = "-Wformat";
++
++    postPatch =
++      let
++        cp = "cp -r --no-preserve=mode,ownership";
++      in
++      ''
++        sed -i Makefile \
++          -e 's;git clone.*go-llama-ggml$;${cp} ${go-llama-ggml} sources/go-llama-ggml;' \
++          -e 's;git clone.*gpt4all$;${cp} ${gpt4all} sources/gpt4all;' \
++          -e 's;git clone.*go-piper$;${cp} ${go-piper} sources/go-piper;' \
++          -e 's;git clone.*go-rwkv$;${cp} ${go-rwkv} sources/go-rwkv;' \
++          -e 's;git clone.*whisper\.cpp$;${cp} ${whisper} sources/whisper\.cpp;' \
++          -e 's;git clone.*go-bert$;${cp} ${go-bert} sources/go-bert;' \
++          -e 's;git clone.*diffusion$;${cp} ${if with_stablediffusion then go-stable-diffusion else go-stable-diffusion.src} sources/go-stable-diffusion;' \
++          -e 's;git clone.*go-tiny-dream$;${cp} ${go-tiny-dream'} sources/go-tiny-dream;' \
++          -e 's, && git checkout.*,,g' \
++          -e '/mod download/ d' \
++
++        sed -i backend/cpp/llama/Makefile \
++          -e 's;git clone.*llama\.cpp$;${cp} ${llama_cpp'} llama\.cpp;' \
++          -e 's, && git checkout.*,,g' \
++
++      ''
++    ;
++
++    modBuildPhase = ''
++      mkdir sources
++      make prepare-sources
++      go mod tidy -v
++    '';
++
++    proxyVendor = true;
++
++    buildPhase =
++      let
++        buildType =
++          assert (lib.count lib.id [ with_openblas with_cublas with_clblas ]) <= 1;
++          if with_openblas then "openblas"
++          else if with_cublas then "cublas"
++          else if with_clblas then "clblas"
++          else "";
++
++        buildFlags = [
++          "VERSION=v${version}"
++          "BUILD_TYPE=${buildType}"
++          "GO_TAGS=\"${builtins.concatStringsSep " " GO_TAGS}\""
++        ]
++        ++ lib.optional with_cublas "CUDA_LIBPATH=${cudaPackages.cuda_cudart}/lib";
++      in
++      ''
++        mkdir sources
++        make ${builtins.concatStringsSep " " buildFlags} build
++      '';
++
++    installPhase = ''
++      install -Dt $out/bin ${pname}
++    '';
++
++    buildInputs = [
++      protobuf # provides also abseil_cpp as propagated build input
++      grpc
++      openssl
++    ]
++    ++ lib.optionals with_stablediffusion
++      [ opencv ]
++    ++ lib.optionals with_tts
++      [ sonic spdlog fmt onnxruntime ]
++    ++ lib.optionals with_cublas
++      [ cudaPackages.cudatoolkit cudaPackages.cuda_cudart ]
++    ++ lib.optionals with_openblas
++      [ openblas.dev ]
++    ++ lib.optionals with_clblas
++      [ clblast ocl-icd opencl-headers ]
++    ;
++
++    # patching rpath with patchelf doens't work. The execuable
++    # raises an segmentation fault
++    postFixup = ''
++      wrapProgram $out/bin/${pname} \
++    '' + lib.optionalString with_cublas ''
++      --prefix LD_LIBRARY_PATH : "${cudaPackages.libcublas}/lib:${cudaPackages.cuda_cudart}/lib:/run/opengl-driver/lib" \
++    '' + lib.optionalString with_clblas ''
++      --prefix LD_LIBRARY_PATH : "${clblast}/lib:${ocl-icd}/lib" \
++    '' + lib.optionalString with_openblas ''
++      --prefix LD_LIBRARY_PATH : "${openblas}/lib" \
++    '' + ''
++      --prefix PATH : "${ffmpeg}/bin"
++    '';
++
++    nativeBuildInputs = [
++      ncurses
++      cmake
++      makeWrapper
++    ]
++    ++ lib.optional with_openblas pkg-config
++    ++ lib.optional with_cublas cudaPackages.cuda_nvcc
++    ;
++
++    passthru.features = {
++      inherit
++        with_cublas with_openblas with_tts with_stablediffusion
++        with_tinydream with_clblas;
++    };
++
++    passthru.tests = {
++      version = testers.testVersion {
++        package = self;
++        version = "v" + version;
++      };
++      health =
++        let
++          port = "8080";
++        in
++        testers.runNixOSTest {
++          name = pname + "-health";
++          nodes.machine = {
++            systemd.services.local-ai = {
++              wantedBy = [ "multi-user.target" ];
++              serviceConfig.ExecStart = "${self}/bin/local-ai --localai-config-dir . --address :${port}";
++            };
++          };
++          testScript = ''
++            machine.wait_for_open_port(${port})
++            machine.succeed("curl -f http://localhost:${port}/readyz")
++          '';
++        };
++    };
++
++    meta = with lib; {
++      description = "OpenAI alternative to run local LLMs, image and audio generation";
++      homepage = "https://localai.io";
++      license = licenses.mit;
++      maintainers = with maintainers; [ onny ck3d ];
++      platforms = platforms.linux;
++      broken =
++        # TODO: provide onnxruntime in the right way
++        with_tts
++        || (with_tinydream && (lib.lessThan self.stdenv.cc.version "13"));
++    };
++  };
++in
++self

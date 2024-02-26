@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `lib/` flake: fix `lib.version`
-Date: Mon, 26 Feb 2024 19:54:51 +0000
-Message-ID: <288812.c1965141011@nixpkgs.nixlore.dev>
-In-Reply-To: <288812@nixpkgs.nixlore.dev>
-References: <288812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.fileset.toList: init
+Date: Mon, 26 Feb 2024 19:55:21 +0000
+Message-ID: <288677.r1901879028@nixpkgs.nixlore.dev>
+In-Reply-To: <288677@nixpkgs.nixlore.dev>
+References: <288677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288812#issuecomment-1965141011
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288677#pullrequestreview-1901879028
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh there's a conflict due to https://github.com/NixOS/nixpkgs/pull/290831 now that needs to be fixed
+Approved.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

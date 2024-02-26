@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squirreldisk: init at 0.3.4
-Date: Mon, 26 Feb 2024 18:20:14 +0000
-Message-ID: <291002.c1964829211@nixpkgs.nixlore.dev>
-In-Reply-To: <291002@nixpkgs.nixlore.dev>
-References: <291002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] edk2: 202311 -> 202402
+Date: Mon, 26 Feb 2024 18:21:35 +0000
+Message-ID: <291054.merged.1708971695@nixpkgs.nixlore.dev>
+In-Reply-To: <291054@nixpkgs.nixlore.dev>
+References: <291054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291002#issuecomment-1964829211
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291054
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The broken flag should stay here ?
+Merged into release-23.11 as 4dd376f7943c64b522224a548d9cab5627b4d9d6.

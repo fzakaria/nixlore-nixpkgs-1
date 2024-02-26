@@ -1,31 +1,17 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
-Date: Mon, 26 Feb 2024 17:12:31 +0000
-Message-ID: <289999.rc1503010198@nixpkgs.nixlore.dev>
-In-Reply-To: <289999.rc1501875779@nixpkgs.nixlore.dev>
-References: <289999@nixpkgs.nixlore.dev> <289999.rc1501875779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improve mingw support sdl2
+Date: Mon, 26 Feb 2024 19:03:03 +0000
+Message-ID: <289993.c1964958150@nixpkgs.nixlore.dev>
+In-Reply-To: <289993@nixpkgs.nixlore.dev>
+References: <289993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#discussion_r1503010198
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289993#issuecomment-1964958150
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
-> @@ -1,149 +1,253 @@
-> [...]
-> +      lib/libexpat.dylib \
-> +      lib/libicudata.60.2.dylib \
-> +      lib/libicuuc.60.2.dylib \
-> +      lib/libxerces-c-3.2.dylib \
-> +
-> +    # Install all remaining libs
-> +    install -m 755 -d "$out/lib"
-> +    install -m 644 -t "$out/lib" *.so *.so.* "lib/"*.dylib
+> Is there a dependee PR that makes the commit message part `ffmpeg will fail to compile without this change` actually true? (Because `nix-build -A pkgsCross.mingw32.ffmpeg` throws eval errors before and after this PR.)
 
-> I think tracking the installed libraries is easier in the long run and we don#t miss deleting some.
-> 
-> Also if this is using openssl 1.0.2 we should mark the package as insecure.
-
-Probably. I'll mark it as insecure. But I do see it using the paid for extended support version of openssl-1.0.2zh. This has some security patches beyond what the open source 1.0.2 version has, though I would assume that they are not all patched.
+Yes. This is one of many dependencies of ffmpeg that will cause the ffmpeg mingw32 build to fail. See https://github.com/seanybaggins/qt-package-overalys for the packages that I have been upstreaming. Note that I have not done a PR to make changes to ffmpeg. The build error that you are likely seeing is because ffmpeg has not been marked to have windows support.

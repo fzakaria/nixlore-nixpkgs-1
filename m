@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dbt-semantic-interfaces: 0.4.3 -> 0.4.4
-Date: Mon, 26 Feb 2024 22:47:42 +0000
-Message-ID: <291688.patch.859fa723f9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <291688@nixpkgs.nixlore.dev>
-References: <291688@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gopls_0.14.2_=E2=86=92_0.15.0?=
+Date: Mon, 26 Feb 2024 22:50:55 +0000
+Message-ID: <291689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291688/commits/859fa723f9d0ec085befbe5aa46557a394705b92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291689
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbt-semantic-interfaces/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: [_gopls_](https://search.nixos.org/packages?channel=unstable&show=gopls)
+- Latest released version: [0.15.0](https://github.com/golang/tools/releases/tag/gopls%2Fv0.15.0)
+- Current version on the unstable channel: [0.14.2](https://github.com/golang/tools/releases/tag/gopls%2Fv0.14.2)
+- Current version on the stable/release channel: [0.14.2](https://github.com/golang/tools/releases/tag/gopls%2Fv0.14.2)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-index f569f24757a2..a51cb07f099c 100644
---- a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-+++ b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "dbt-semantic-interfaces";
--  version = "0.4.3";
-+  version = "0.4.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "dbt-labs";
-     repo = "dbt-semantic-interfaces";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mYAOAi0Qb89zp4o7vRdR7fw7vrlXt1TFVqGR09QcRSA=";
-+    hash = "sha256-uvwcnOKjwxEmA+/QRGSRofpoE4jZzmE02mGSDLINrJw=";
-   };
- 
-   nativeBuildInputs = [
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291689

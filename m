@@ -1,108 +1,49 @@
-From: "Sreehari Sreedev" <me@ssree.dev>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qtgreet: init at 2.0.1
-Date: Mon, 26 Feb 2024 09:26:19 +0000
-Message-ID: <291531.patch.a14f14d4daff@nixpkgs.nixlore.dev>
-In-Reply-To: <291531@nixpkgs.nixlore.dev>
-References: <291531@nixpkgs.nixlore.dev>
+Subject: miniflux: Setting `CERT_DOMAIN` breaks stuff
+Date: Mon, 26 Feb 2024 09:27:52 +0000
+Message-ID: <291532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531/commits/a14f14d4daffb47a4580f0f212d8340f052fa488
-X-GitHub-Login: sreehax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291532
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../display-managers/greetd/qtgreet.nix       | 70 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/applications/display-managers/greetd/qtgreet.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/display-managers/greetd/qtgreet.nix b/pkgs/applications/display-managers/greetd/qtgreet.nix
-new file mode 100644
-index 000000000000..f06e393be696
---- /dev/null
-+++ b/pkgs/applications/display-managers/greetd/qtgreet.nix
-@@ -0,0 +1,70 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, pkg-config
-+, meson
-+, ninja
-+, qtbase
-+, qttools
-+, qtwayland
-+, wrapQtAppsHook
-+, dfl-applications
-+, dfl-ipc
-+, dfl-login1
-+, dfl-utils
-+, wayqt
-+, wayland
-+, wlroots
-+, cmake
-+, mpv
-+, pixman
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qtgreet";
-+  version = "2.0.1";
-+
-+  src = fetchFromGitLab {
-+    owner = "marcusbritanicus";
-+    repo = "QtGreet";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Lm7OdB9/o7BltPusuxTIuPQ4w23rCIKugEsjGR5vgVg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    wrapQtAppsHook
-+    pkg-config
-+    meson
-+    ninja
-+    qttools
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    wlroots
-+    wayqt
-+    wayland
-+    dfl-applications
-+    dfl-ipc
-+    dfl-login1
-+    dfl-utils
-+    mpv
-+    pixman
-+    qtwayland
-+  ];
-+
-+  mesonFlags = [
-+    "-Duse_qt_version=qt6"
-+    "-Dnodynpath=true"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Qt based greeter for greetd, to be run under wayfire or similar wlr-based compositors.";
-+    homepage = "https://gitlab.com/marcusbritanicus/QtGreet";
-+    maintainers = with maintainers; [ sreehax ];
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    mainProgram = "qtgreet";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 295b6a1a589d..bf5d91494fca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31493,6 +31493,7 @@ with pkgs;
-     dlm = callPackage ../applications/display-managers/greetd/dlm.nix { };
-     greetd = callPackage ../applications/display-managers/greetd { };
-     gtkgreet = callPackage ../applications/display-managers/greetd/gtkgreet.nix { };
-+    qtgreet = qt6Packages.callPackage ../applications/display-managers/greetd/qtgreet.nix { };
-     regreet = callPackage ../applications/display-managers/greetd/regreet.nix { };
-     tuigreet = callPackage ../applications/display-managers/greetd/tuigreet.nix { };
-     wlgreet = callPackage ../applications/display-managers/greetd/wlgreet.nix { };
+When the `CERT_DOMAIN` setting is set to any value, starting the Miniflux systemd service results in the following error:
+```
+Server failed to start: listen tcp :443: bind: permission denied
+```
+Unsetting the option makes things work (with TLS).
+
+It appears that this setting should in fact not be used for automated deployments using Docker/Nix: <https://github.com/miniflux/v2/issues/834>
+
+### Expected behavior
+Setting `CERT_DOMAIN` is not possible, or I get a warning that `CERT_DOMAIN` is unnecessary and might break things.
+
+### Notify maintainers
+
+@rvolosatovs @benpye @emilylange
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.75, NixOS, 24.05 (Uakari), 24.05.20240129.97b17f3`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `not found`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291532

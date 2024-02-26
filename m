@@ -1,25 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composefs: 1.0.2 -> 1.0.3
-Date: Mon, 26 Feb 2024 17:19:15 +0000
-Message-ID: <284793.rc1503018954@nixpkgs.nixlore.dev>
-In-Reply-To: <284793.rc1502452434@nixpkgs.nixlore.dev>
-References: <284793@nixpkgs.nixlore.dev> <284793.rc1502452434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: clean up, drop old builder
+Date: Mon, 26 Feb 2024 19:15:36 +0000
+Message-ID: <284637.closed.1708974936@nixpkgs.nixlore.dev>
+In-Reply-To: <284637@nixpkgs.nixlore.dev>
+References: <284637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284793#discussion_r1503018954
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284637
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
-> @@ -69,7 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    passthru = {
->      updateScript = nix-update-script { };
-> -    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +    tests = {
-> +      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +    } // lib.optionalAttrs (stdenv.hostPlatform.system != "aarch64-linux") {
-
-reverted the change and added a note
+Closed without merging.

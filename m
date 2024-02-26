@@ -1,128 +1,49 @@
 From: "Loutr_" <l.ta-ma@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] feat(slskd): add `bindAddress` option and fix nginx behaviour
-Date: Mon, 26 Feb 2024 22:24:06 +0000
-Message-ID: <291684.patch.657af8760f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fix(slskd): make configuration writable at runtime
+Date: Mon, 26 Feb 2024 22:24:07 +0000
+Message-ID: <291684.patch.c539dee9815e@nixpkgs.nixlore.dev>
 In-Reply-To: <291684@nixpkgs.nixlore.dev>
 References: <291684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291684/commits/657af8760f7096f1c08171f62d5ac5a442ff358f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291684/commits/c539dee9815ee060f2ff3f379775cc1c05785b12
 X-GitHub-Login: ltmaujean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/slskd.nix | 77 +++++++++++++----------
- 1 file changed, 43 insertions(+), 34 deletions(-)
+ nixos/modules/services/web-apps/slskd.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
-index 15a5fd1177ad..c792876e6f69 100644
+index c792876e6f69..a3ebc3c9d1b3 100644
 --- a/nixos/modules/services/web-apps/slskd.nix
 +++ b/nixos/modules/services/web-apps/slskd.nix
-@@ -5,7 +5,7 @@ let
-   defaultUser = "slskd";
- in {
-   options.services.slskd = with lib; with types; {
--    enable = mkEnableOption "enable slskd";
-+    enable = mkEnableOption "slskd";
+@@ -266,9 +266,14 @@ in {
+   config = let
+     cfg = config.services.slskd;
  
-     package = mkPackageOptionMD pkgs "slskd" { };
+-    confWithoutNullValues = (lib.filterAttrsRecursive (key: value: (builtins.tryEval value).success && value != null) cfg.settings);
++    filteredSettings = lib.filterAttrsRecursive (_: value: (builtins.tryEval value).success && value != null) cfg.settings;
++    settingsFile = settingsFormat.generate "slskd.yml" filteredSettings;
  
-@@ -21,27 +21,39 @@ in {
-       description = "Group under which slskd runs.";
-     };
+-    configurationYaml = settingsFormat.generate "slskd.yml" confWithoutNullValues;
++    # Install configuration file (to make it editable at runtime)
++    slskd-prestart = pkgs.writeShellScript "slskd-prestart" ''
++      set -eu
++      install -D -m 600 -o ${cfg.user} -g ${cfg.group} ${settingsFile} /var/lib/slskd/slsksd.yml
++    '';
  
--    domain = mkOption {
--      type = types.nullOr types.str;
--      description = ''
--        If non-null, enables an nginx reverse proxy virtual host at this FQDN,
--        at the path configurated with `services.slskd.web.url_base`.
--      '';
--      example = "slskd.example.com";
--    };
--
-     nginx = mkOption {
--      type = types.submodule (import ../web-servers/nginx/vhost-options.nix { inherit config lib; });
--      default = {};
--      example = lib.literalExpression ''
--        {
--          enableACME = true;
--          forceHttps = true;
--        }
--      '';
--      description = ''
--        This option customizes the nginx virtual host set up for slskd.
--      '';
-+      description = mdDoc "options for nginx";
-+      example = {
-+        enable = true;
-+        domain = "example.com";
-+        contextPath = "/slskd";
-+      };
-+      type = submodule {
-+        options = {
-+          enable = mkEnableOption "nginx as a reverse proxy";
-+
-+          domainName = mkOption {
-+            type = str;
-+            description = "The domain to use";
-+          };
-+          contextPath = mkOption {
-+            type = path;
-+            default = "/";
-+            description = mdDoc ''
-+              The context path, i.e., the last part of the slskd
-+              URL. Typically '/' or '/slskd'. Default '/'
-+            '';
-+          };
-+          bindAddress = mkOption {
-+            type = str;
-+            default = "localhost";
-+            example = "10.0.0.1";
-+            description = mdDoc ''
-+              The address at which slskd serves its web interface.
-+            '';
-+          };
-+        };
-+      };
-     };
+   in lib.mkIf cfg.enable {
  
-     environmentFile = mkOption {
-@@ -274,6 +286,16 @@ in {
-       "${defaultUser}" = {};
-     };
- 
-+    # Reverse proxy configuration
-+    services.nginx = lib.mkIf cfg.nginx.enable {
-+      enable = true;
-+      virtualHosts.${cfg.nginx.domainName}.locations.${cfg.nginx.contextPath} = {
-+        proxyPass =
-+          "http://${toString cfg.nginx.bindAddress}:${toString cfg.settings.web.port}";
-+        proxyWebsockets = true;
-+      };
-+    };
-+
-     systemd.services.slskd = {
-       description = "A modern client-server application for the Soulseek file sharing network";
-       after = [ "network.target" ];
-@@ -312,19 +334,6 @@ in {
-     };
- 
-     networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.settings.soulseek.listen_port;
--
--    services.nginx = lib.mkIf (cfg.domain != null) {
--      enable = lib.mkDefault true;
--      virtualHosts."${cfg.domain}" = lib.mkMerge [
--        cfg.nginx
--        {
--          locations."${cfg.settings.web.url_base}" = {
--            proxyPass = "http://127.0.0.1:${toString cfg.settings.web.port}";
--            proxyWebsockets = true;
--          };
--        }
--      ];
--    };
-   };
- 
-   meta = {
+@@ -306,7 +311,8 @@ in {
+         Group = cfg.group;
+         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+         StateDirectory = "slskd";  # Creates /var/lib/slskd and manages permissions
+-        ExecStart = "${cfg.package}/bin/slskd --app-dir /var/lib/slskd --config ${configurationYaml}";
++        ExecStartPre = "+" + slskd-prestart;
++        ExecStart = "${cfg.package}/bin/slskd --app-dir /var/lib/slskd --config /var/lib/slskd/slskd.yml";
+         Restart = "on-failure";
+         ReadOnlyPaths = map (d: builtins.elemAt (builtins.split "[^/]*(/.+)" d) 1) cfg.settings.shares.directories;
+         ReadWritePaths =

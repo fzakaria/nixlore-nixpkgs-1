@@ -1,15 +1,19 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.105.0 -> 0.105.1
-Date: Mon, 26 Feb 2024 23:42:26 +0000
-Message-ID: <291704.c1965526322@nixpkgs.nixlore.dev>
-In-Reply-To: <291704@nixpkgs.nixlore.dev>
-References: <291704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.speechbrain: 0.5.16 -> 1.0.0
+Date: Mon, 26 Feb 2024 23:49:27 +0000
+Message-ID: <291706.r1902254682@nixpkgs.nixlore.dev>
+In-Reply-To: <291706@nixpkgs.nixlore.dev>
+References: <291706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291704#issuecomment-1965526322
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291706#pullrequestreview-1902254682
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol, this repo have everything, omg
+Approved.
+
+diff lgtm, happy to merge once nixpkgs-review comes back clean
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

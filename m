@@ -1,15 +1,19 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 2.0.1 -> 2.0.3
-Date: Mon, 26 Feb 2024 03:26:01 +0000
-Message-ID: <291469.c1963253151@nixpkgs.nixlore.dev>
-In-Reply-To: <291469@nixpkgs.nixlore.dev>
-References: <291469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mattermost_8.1.10_=E2=86=92_9.5.1?=
+Date: Mon, 26 Feb 2024 03:29:16 +0000
+Message-ID: <291409.c1963255529@nixpkgs.nixlore.dev>
+In-Reply-To: <291409@nixpkgs.nixlore.dev>
+References: <291409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291469#issuecomment-1963253151
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291409#issuecomment-1963255529
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xgboost
+Does the NixOS test for Mattermost still pass? :-)
+
+In other news I'd like to get this one done for 24.05, since that has an integration test for plugin support:
+
+https://github.com/NixOS/nixpkgs/pull/208181

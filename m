@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `update-lingering` activation script is broken
-Date: Mon, 26 Feb 2024 14:23:29 +0000
-Message-ID: <283769.c1964266115@nixpkgs.nixlore.dev>
-In-Reply-To: <283769@nixpkgs.nixlore.dev>
-References: <283769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Mon, 26 Feb 2024 14:43:22 +0000
+Message-ID: <284010.c1964312184@nixpkgs.nixlore.dev>
+In-Reply-To: <284010@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283769#issuecomment-1964266115
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-1964312184
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this is broken to a degree that it puts a system in a state where it cannot be updated if any user is removed and no one has addressed this in the two months since i brought it up i think it might be a good idea to simply revert the PR
-
-@SuperSandro2000 - any thoughts on that?
+As far as I understand in nixos, vulkan will be set on place automatically and, outside of nixos one have to use nixGL to inject the vulkan loader in the environment variables. That's how it works for other programs.

@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] build-support/php: set `COMPOSER_ROOT_VERSION` environment variable
-Date: Mon, 26 Feb 2024 19:38:02 +0000
-Message-ID: <285828.merged.1708976282@nixpkgs.nixlore.dev>
-In-Reply-To: <285828@nixpkgs.nixlore.dev>
-References: <285828@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openmotor
+Date: Mon, 26 Feb 2024 20:17:16 +0000
+Message-ID: <286029.c1965174535@nixpkgs.nixlore.dev>
+In-Reply-To: <286029@nixpkgs.nixlore.dev>
+References: <286029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286029#issuecomment-1965174535
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a19a727c8df98da4e0494bf2a1db50412df6a01.
+this package depends on a 7 year old python library that isn't available in nixpkgs and I didn't get too motivated to package it :)
+
+said dependency: https://github.com/ColinDuquesnoy/pyqt_distutils
+
+I can put a draft PR if that can help, lmk

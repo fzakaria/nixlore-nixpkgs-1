@@ -1,66 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ltmaujean" <ltmaujean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjpeg: 2.5.0 -> 2.5.2
-Date: Mon, 26 Feb 2024 22:16:14 +0000
-Message-ID: <291683.patch.e29b451c538f@nixpkgs.nixlore.dev>
-In-Reply-To: <291683@nixpkgs.nixlore.dev>
-References: <291683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] slskd: fix nginx options and make slskd.yml writable
+Date: Mon, 26 Feb 2024 22:24:05 +0000
+Message-ID: <291684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291683/commits/e29b451c538f28f9dcd037f72fb673096936a748
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291684
+X-GitHub-Login: ltmaujean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/uclouvain/openjpeg/blob/v2.5.1/NEWS.md
-- https://github.com/uclouvain/openjpeg/blob/v2.5.2/NEWS.md
----
- .../libraries/openjpeg/default.nix            | 21 +++----------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
-index d528e2fc0302..12b05df234d8 100644
---- a/pkgs/development/libraries/openjpeg/default.nix
-+++ b/pkgs/development/libraries/openjpeg/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
- , libdeflate, libpng, libtiff, zlib, lcms2, jpylyzer
- , jpipLibSupport ? false # JPIP library & executables
- , jpipServerSupport ? false, curl, fcgi # JPIP Server
-@@ -12,32 +12,17 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "openjpeg";
--  version = "2.5.0";
-+  version = "2.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "uclouvain";
-     repo = "openjpeg";
-     rev = "v${version}";
--    sha256 = "sha256-/0o3Fl6/jx5zu854TCqMyOz/8mnEyEC9lpZ6ij/tbHc=";
-+    hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
-   };
- 
-   outputs = [ "out" "dev" ];
- 
--  patches = [
--    # modernise cmake files, also fixes them for multiple outputs
--    # https://github.com/uclouvain/openjpeg/pull/1424
--    (fetchpatch {
--      name = "uclouvain-openjpeg-pull-1424.patch";
--      url = "https://github.com/uclouvain/openjpeg/compare/52927287402a9f7353de8854c88f931051211e2f...9d4f70cfe99626f82f9c8dcbf45f07709e3511b2.patch";
--      sha256 = "sha256-CxVRt1u4HVOMUjWiZ2plmZC29t/zshCpSY+N4Wlrlvg=";
--    })
--    # fix cmake files cross compilation
--    (fetchpatch {
--      url = "https://github.com/uclouvain/openjpeg/commit/c6ceb84c221b5094f1e8a4c0c247dee3fb5074e8.patch";
--      sha256 = "sha256-gBUtmO/7RwSWEl7rc8HGr8gNtvNFdhjEwm0Dd51p5O8=";
--    })
--  ];
--
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_NAME_DIR=\${CMAKE_INSTALL_PREFIX}/lib"
-     "-DBUILD_SHARED_LIBS=ON"
+This PR modifies the following aspects of the `slskd` module:
+- it fixes the behaviour of the nginx configuration in order to actually take the `enable` option into account, as it was not the case before;
+- it removes the `enableACME` option of the nginx configuration, as this is not the responsibility of this module to enable it (users could want to set up the proxy host with e.g. the `useACMEHost` option; see other web-related modules like `nextcloud`);
+- it adds a `bindAddress` option for the nginx proxy, which tells nginx which address to use to contact slskd. Indeed, this is necessary in some scenarios, as slskd might be reachable from a specific interface, and not `lo`;
+- it generates the config at service startup, which makes it writable. This allows for later modifications at runtime, which is necessary in order to update e.g. the listening port if it is obtained dynamically. This is also the approach taken by the `transmission` module for instance. Password is now provided through a `passwordFile` for consistency with this new approach (again, following what is done in the transmission module)
+
+I am aware that this last change breaks the behaviour of the existing module, as it replaces the existing `environmentFile`. Feel free to tell me how to modify my request in order to either combine both behaviours or deprecate the previous method, etc., as this is my first pull request here :)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291684
+base-commit: ccaadda9dda7fb816c4e514967ae447b04a422e0

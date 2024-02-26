@@ -1,87 +1,41 @@
-From: "Litchi Pi" <litchi.pi@proton.me>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/79] nixos/mealie: init tests
-Date: Mon, 26 Feb 2024 22:52:37 +0000
-Message-ID: <291690.patch.aeb79caaf67e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/79] nixos/systemd-boot: fix cross for lint check
+Date: Mon, 26 Feb 2024 22:52:38 +0000
+Message-ID: <291690.patch.a786cc022728@nixpkgs.nixlore.dev>
 In-Reply-To: <291690@nixpkgs.nixlore.dev>
 References: <291690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/aeb79caaf67e8aa73ac7b4b0a477f38b4d0cab09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/a786cc022728cb7a109d2806942941d53db48bce
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Litchi Pi <litchi.pi@proton.me>
+Since we are not in a `callPackage` context, dependencies in
+`nativeBuildInputs` don't get spliced to the buildPlatform, causing a
+cross-compiled nixos system to fail at this step when running mypy built
+for the hostPlatform.
 ---
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/mealie.nix             | 24 ++++++++++++++++++++++++
- pkgs/by-name/me/mealie/package.nix |  5 +++++
- 3 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/mealie.nix
+ .../system/boot/loader/systemd-boot/systemd-boot.nix        | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 31af6ec64214..61af62163470 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -516,6 +516,7 @@ in {
-   matrix-synapse = handleTest ./matrix/synapse.nix {};
-   matrix-synapse-workers = handleTest ./matrix/synapse-workers.nix {};
-   mattermost = handleTest ./mattermost.nix {};
-+  mealie = handleTest ./mealie.nix {};
-   mediamtx = handleTest ./mediamtx.nix {};
-   mediatomb = handleTest ./mediatomb.nix {};
-   mediawiki = handleTest ./mediawiki.nix {};
-diff --git a/nixos/tests/mealie.nix b/nixos/tests/mealie.nix
-new file mode 100644
-index 000000000000..88f749c71294
---- /dev/null
-+++ b/nixos/tests/mealie.nix
-@@ -0,0 +1,24 @@
-+import ./make-test-python.nix ({ pkgs, ...} :
-+
-+{
-+  name = "mealie";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ litchipi ];
-+  };
-+
-+  nodes = {
-+    server = {
-+      services.mealie = {
-+        enable = true;
-+        port = 9001;
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    server.wait_for_unit("mealie.service")
-+    server.wait_for_open_port(9001)
-+    server.succeed("curl --fail http://localhost:9001")
-+  '';
-+})
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index 67fed674a13a..2d1512f67ebc 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , fetchpatch
- , makeWrapper
-+, nixosTests
- , python3Packages
- , stdenv
- , writeShellScript
-@@ -144,6 +145,10 @@ in pythonpkgs.buildPythonPackage rec {
-     pytestCheckHook
-   ];
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index ea4553b8208f..bc11969f38a8 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -49,12 +49,10 @@ let
+     '';
+   };
  
-+  passthru.tests = {
-+    inherit (nixosTests) mealie;
-+  };
-+
-   meta = with lib; {
-     description = "A self hosted recipe manager and meal planner";
-     longDescription = ''
+-  checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" {
+-    nativeBuildInputs = [ pkgs.mypy ];
+-  } ''
++  checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" { } ''
+     mkdir -p $out/bin
+     install -m755 ${systemdBootBuilder} $out/bin/systemd-boot-builder
+-    mypy \
++    ${lib.getExe pkgs.buildPackages.mypy} \
+       --no-implicit-optional \
+       --disallow-untyped-calls \
+       --disallow-untyped-defs \

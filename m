@@ -1,12 +1,12 @@
 From: "Litchi Pi" <litchi.pi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/79] nixos/mealie: add to release notes 24.05
-Date: Mon, 26 Feb 2024 22:52:36 +0000
-Message-ID: <291690.patch.ba9431edf8c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/79] nixos/mealie: init tests
+Date: Mon, 26 Feb 2024 22:52:37 +0000
+Message-ID: <291690.patch.aeb79caaf67e@nixpkgs.nixlore.dev>
 In-Reply-To: <291690@nixpkgs.nixlore.dev>
 References: <291690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/ba9431edf8c436efebe139ebb7aa5182952078da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291690/commits/aeb79caaf67e8aa73ac7b4b0a477f38b4d0cab09
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Litchi Pi <litchi.pi@proton.me>
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/mealie.nix             | 24 ++++++++++++++++++++++++
+ pkgs/by-name/me/mealie/package.nix |  5 +++++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 nixos/tests/mealie.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 05c06ebcac1b..0ccdb3dbf594 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -81,6 +81,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - [systemd-lock-handler](https://git.sr.ht/~whynothugo/systemd-lock-handler/), a bridge between logind D-Bus events and systemd targets. Available as [services.systemd-lock-handler.enable](#opt-services.systemd-lock-handler.enable).
- 
-+- [Mealie](https://nightly.mealie.io/), a self-hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in NuxtJS for a pleasant user experience for the whole family. Available as [services.mealie](#opt-services.mealie.enable)
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 31af6ec64214..61af62163470 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -516,6 +516,7 @@ in {
+   matrix-synapse = handleTest ./matrix/synapse.nix {};
+   matrix-synapse-workers = handleTest ./matrix/synapse-workers.nix {};
+   mattermost = handleTest ./mattermost.nix {};
++  mealie = handleTest ./mealie.nix {};
+   mediamtx = handleTest ./mediamtx.nix {};
+   mediatomb = handleTest ./mediatomb.nix {};
+   mediawiki = handleTest ./mediawiki.nix {};
+diff --git a/nixos/tests/mealie.nix b/nixos/tests/mealie.nix
+new file mode 100644
+index 000000000000..88f749c71294
+--- /dev/null
++++ b/nixos/tests/mealie.nix
+@@ -0,0 +1,24 @@
++import ./make-test-python.nix ({ pkgs, ...} :
 +
- ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
++{
++  name = "mealie";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ litchipi ];
++  };
++
++  nodes = {
++    server = {
++      services.mealie = {
++        enable = true;
++        port = 9001;
++      };
++    };
++  };
++
++  testScript = ''
++    start_all()
++    server.wait_for_unit("mealie.service")
++    server.wait_for_open_port(9001)
++    server.succeed("curl --fail http://localhost:9001")
++  '';
++})
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index 67fed674a13a..2d1512f67ebc 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , makeWrapper
++, nixosTests
+ , python3Packages
+ , stdenv
+ , writeShellScript
+@@ -144,6 +145,10 @@ in pythonpkgs.buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++  passthru.tests = {
++    inherit (nixosTests) mealie;
++  };
++
+   meta = with lib; {
+     description = "A self hosted recipe manager and meal planner";
+     longDescription = ''

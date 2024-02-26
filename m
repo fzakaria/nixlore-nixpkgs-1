@@ -1,49 +1,66 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easyrsa: default EASYRSA_OPENSSL; add installCheckPhase
-Date: Mon, 26 Feb 2024 03:17:24 +0000
-Message-ID: <291470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyrsa: default EASYRSA_OPENSSL, add installCheckPhase
+Date: Mon, 26 Feb 2024 03:17:25 +0000
+Message-ID: <291470.patch.c9b61a32059f@nixpkgs.nixlore.dev>
+In-Reply-To: <291470@nixpkgs.nixlore.dev>
+References: <291470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291470/commits/c9b61a32059f8c3bb73fb012823f4856e810501e
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Default EASYRSA_OPENSSL so it can be overridden and add an installCheckPhase.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/easyrsa/default.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291470
-base-commit: 311a4be96d940a0c673e88bd5bc83ea4f005cc02
+diff --git a/pkgs/tools/networking/easyrsa/default.nix b/pkgs/tools/networking/easyrsa/default.nix
+index 740a9935ca35..1591bff41c8f 100644
+--- a/pkgs/tools/networking/easyrsa/default.nix
++++ b/pkgs/tools/networking/easyrsa/default.nix
+@@ -8,10 +8,11 @@ stdenv.mkDerivation rec {
+     owner = "OpenVPN";
+     repo = "easy-rsa";
+     rev = "v${version}";
+-    sha256 = "sha256-zdVcT04nj7eE1a6M7WHeWpwG/TVTwyK+WgD70XwPXfY=";
++    hash = "sha256-zdVcT04nj7eE1a6M7WHeWpwG/TVTwyK+WgD70XwPXfY=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
++  nativeInstallCheckInputs = [ openssl.bin ];
+ 
+   installPhase = ''
+     mkdir -p $out/share/easy-rsa
+@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+     # Wrap it with the correct OpenSSL binary.
+     wrapProgram $out/bin/easyrsa \
+-      --set EASYRSA_OPENSSL ${openssl.bin}/bin/openssl
++      --set-default EASYRSA_OPENSSL ${openssl.bin}/bin/openssl
+ 
+     # Helper utility
+     cat > $out/bin/easyrsa-init <<EOF
+@@ -36,6 +37,21 @@ stdenv.mkDerivation rec {
+     chmod +x $out/bin/easyrsa-init
+   '';
+ 
++  doInstallCheck = true;
++  postInstallCheck = ''
++    set -euo pipefail
++    export EASYRSA_BATCH=1
++    export EASYRSA_PASSIN=pass:nixpkgs
++    export EASYRSA_PASSOUT="$EASYRSA_PASSIN"
++    export EASYRSA_REQ_CN='nixpkgs test CA'
++    export EASYRSA_KEY_SIZE=3072
++    export EASYRSA_ALGO=rsa
++    export EASYRSA_DIGEST=sha512
++    $out/bin/easyrsa init-pki
++    $out/bin/easyrsa build-ca
++    openssl x509 -in pki/ca.crt -noout -subject | tee /dev/stderr | grep -zq "$EASYRSA_REQ_CN"
++  '';
++
+   meta = with lib; {
+     description = "Simple shell based CA utility";
+     homepage = "https://openvpn.net/";

@@ -1,41 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-28 -> 7.1.1-29
-Date: Mon, 26 Feb 2024 01:13:57 +0000
-Message-ID: <291459.patch.00be2993bb1f@nixpkgs.nixlore.dev>
-In-Reply-To: <291459@nixpkgs.nixlore.dev>
-References: <291459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bitwarden-desktop: rename from bitwarden; misc cleanup
+Date: Mon, 26 Feb 2024 01:14:26 +0000
+Message-ID: <291410.c1963153200@nixpkgs.nixlore.dev>
+In-Reply-To: <291410@nixpkgs.nixlore.dev>
+References: <291410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291459/commits/00be2993bb1ffd06ddb6da94beacdabf37bd1f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291410#issuecomment-1963153200
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-28...7.1.1-29
+> Are you okay with moving bitwarden-cli as well?
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 261df37e9aa9..8fe391173d66 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-28";
-+  version = "7.1.1-29";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-WT058DZzMrNKn9E56dH476iCgeOi7QQ3jNBxKAqT6h4=";
-+    hash = "sha256-W9WbHzmTa0dA9+mOxXu88qmN1mO9ORaH0Nj6r2s1Q+E=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Sure.

@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustfmt: wrap cargo-fmt with cargo
-Date: Mon, 26 Feb 2024 13:39:19 +0000
-Message-ID: <291578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustfmt: wrap cargo-fmt with cargo
+Date: Mon, 26 Feb 2024 13:39:20 +0000
+Message-ID: <291578.patch.b969657bf960@nixpkgs.nixlore.dev>
+In-Reply-To: <291578@nixpkgs.nixlore.dev>
+References: <291578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291578/commits/b969657bf9609e5ee5a90b1181e542359f998fd5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,52 @@ Before it failed with this error:
 failed to start `cargo metadata`: No such file or directory (os error 2)
 
 Suffixing it to PATH to make sure any other cargo is used before this.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/rust/rustfmt.nix | 23 ++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291578
-base-commit: 5b130e5ecbd77314506313c7a65a7369dc5b5c82
+diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
+index 9cc8df5a9e90..2a5f722a5b93 100644
+--- a/pkgs/development/compilers/rust/rustfmt.nix
++++ b/pkgs/development/compilers/rust/rustfmt.nix
+@@ -1,6 +1,14 @@
+-{ lib, stdenv, rustPlatform, rustc, Security, asNightly ? false }:
+-
+-rustPlatform.buildRustPackage rec {
++{ lib
++, stdenv
++, cargo
++, makeWrapper
++, rustPlatform
++, rustc
++, Security
++, asNightly ? false
++}:
++
++rustPlatform.buildRustPackage {
+   pname = "rustfmt" + lib.optionalString asNightly "-nightly";
+   inherit (rustc) version src;
+ 
+@@ -11,6 +19,10 @@ rustPlatform.buildRustPackage rec {
+   # changes hash of vendor directory otherwise
+   dontUpdateAutotoolsGnuConfigScripts = true;
+ 
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
+   buildInputs = [
+     rustc.llvm
+   ] ++ lib.optional stdenv.isDarwin Security;
+@@ -34,6 +46,11 @@ rustPlatform.buildRustPackage rec {
+   CFG_RELEASE = rustc.version;
+   CFG_RELEASE_CHANNEL = if asNightly then "nightly" else "stable";
+ 
++  postInstall = ''
++    wrapProgram $out/bin/cargo-fmt \
++      --suffix PATH : ${lib.makeBinPath [ cargo ]}
++  '';
++
+   meta = with lib; {
+     description = "A tool for formatting Rust code according to style guidelines";
+     homepage = "https://github.com/rust-lang-nursery/rustfmt";

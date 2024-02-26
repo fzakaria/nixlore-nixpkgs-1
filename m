@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-releaser: 0.1.2 -> 0.1.3
-Date: Mon, 26 Feb 2024 08:05:12 +0000
-Message-ID: <291522.patch.1d277ef74125@nixpkgs.nixlore.dev>
-In-Reply-To: <291522@nixpkgs.nixlore.dev>
-References: <291522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-search: init at 0.3.1
+Date: Mon, 26 Feb 2024 08:08:49 +0000
+Message-ID: <291391.rc1502184621@nixpkgs.nixlore.dev>
+In-Reply-To: <291391.rc1501864250@nixpkgs.nixlore.dev>
+References: <291391@nixpkgs.nixlore.dev> <291391.rc1501864250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291522/commits/1d277ef74125800f68abf2ae829e1e6693472346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291391#discussion_r1502184621
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-releaser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/js/json-search/package.nix b/pkgs/by-name/js/json-search/package.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  lib
+> +  , stdenv
+> +  , fetchFromGitHub
+> +  , json_c
+> +  , pkg-config
+> +}:
 
-diff --git a/pkgs/by-name/gi/git-releaser/package.nix b/pkgs/by-name/gi/git-releaser/package.nix
-index f5be82cec293..8e88862bf02e 100644
---- a/pkgs/by-name/gi/git-releaser/package.nix
-+++ b/pkgs/by-name/gi/git-releaser/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "git-releaser";
--  version = "0.1.2";
-+  version = "0.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "git-releaser";
-     repo = "git-releaser";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rgnOXon68QMfVbyYhERy5z2pUlLCBwum7a/U9kdp5M0=";
-+    hash = "sha256-27xUsqFuAu02jYLi3LiTnVjifqZIr39lPwMfJea7a4A=";
-   };
- 
--  vendorHash = "sha256-O6Rqdf6yZvW8aix51oIziip+WcVIiyDZZ2VOQfwP8Fs=";
-+  vendorHash = "sha256-uKS7MwCak/CjnMjzFKqYypBVZFl+3hD1xVaOPvQV9E0=";
- 
-   ldflags = [ "-X main.version=${version}" ];
- 
+I format args like this on all the packages I create, it’s more readable. And quite honestly, It’s your proposal that I find ugly… But since this is not the point and it seems important to you, I’ll change it.

@@ -1,40 +1,43 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] akkoma-frontends.admin-fe: 2023-02-11 -> 2024-02-25
-Date: Mon, 26 Feb 2024 11:55:02 +0000
-Message-ID: <291553.patch.1e1efaadebbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/akkoma: Adapt to latest toot release
+Date: Mon, 26 Feb 2024 11:55:03 +0000
+Message-ID: <291553.patch.10875d91fbeb@nixpkgs.nixlore.dev>
 In-Reply-To: <291553@nixpkgs.nixlore.dev>
 References: <291553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291553/commits/1e1efaadebbc14980ea064d0b620bff39a2de8d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291553/commits/10875d91fbeb8275a385d252bc5d678d02e13e01
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/akkoma/admin-fe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/akkoma.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/akkoma/admin-fe/default.nix b/pkgs/servers/akkoma/admin-fe/default.nix
-index f1a874b348bb..08da604bfbae 100644
---- a/pkgs/servers/akkoma/admin-fe/default.nix
-+++ b/pkgs/servers/akkoma/admin-fe/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/nixos/tests/akkoma.nix b/nixos/tests/akkoma.nix
+index 287e2d485999..2907017ee3d5 100644
+--- a/nixos/tests/akkoma.nix
++++ b/nixos/tests/akkoma.nix
+@@ -31,16 +31,12 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "admin-fe";
--  version = "unstable-2023-02-11";
-+  version = "unstable-2024-02-25";
+     export REQUESTS_CA_BUNDLE="/etc/ssl/certs/ca-certificates.crt"
  
-   src = fetchFromGitea {
-     domain = "akkoma.dev";
-     owner = "AkkomaGang";
-     repo = "admin-fe";
--    rev = "130c17808bc50269f8444612f4ab378a08cd5e43";
--    hash = "sha256-+ZU8J4rOyRMSZP+CUyLeOhRI2fKiw2s31coTYAoReWM=";
-+    rev = "2a1e175f7c2b02e66d728f808cb7e9449231a288";
-+    hash = "sha256-PLSJ+doZUZ2n4hWUahY299VoCvNq76Tm8qpdvOIHD9c=";
-   };
+-    echo '${userPassword}' | ${pkgs.toot}/bin/toot login_cli -i "akkoma.nixos.test" -e "jamy@nixos.test"
+-    echo "y" | ${pkgs.toot}/bin/toot post "hello world Jamy here"
+-
+-    # Retrieving timeline with toot currently broken due to incompatible timestamp format
+-    # cf. <https://akkoma.dev/AkkomaGang/akkoma/issues/637> and <https://github.com/ihabunek/toot/issues/399>
+-    #echo "y" | ${pkgs.toot}/bin/toot timeline | grep -F -q "hello world Jamy here"
++    ${pkgs.toot}/bin/toot login_cli -i "akkoma.nixos.test" -e "jamy@nixos.test" -p '${userPassword}'
++    ${pkgs.toot}/bin/toot post "hello world Jamy here"
++    ${pkgs.toot}/bin/toot timeline -1 | grep -F -q "hello world Jamy here"
  
-   patches = [ ./deps.patch ];
+     # Test file upload
+-    echo "y" | ${pkgs.toot}/bin/toot upload <(dd if=/dev/zero bs=1024 count=1024 status=none) \
+-      | grep -F -q "https://akkoma.nixos.test/media"
++    ${pkgs.toot}/bin/toot upload <(dd if=/dev/zero bs=1024 count=1024 status=none)
+   '';
+ 
+   checkFe = pkgs.writers.writeBashBin "checkFe" ''

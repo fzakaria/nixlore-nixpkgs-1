@@ -1,27 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sobornostea" <sobornostea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunwind: 1.8.0 -> 1.8.1
-Date: Tue, 27 Feb 2024 00:25:04 +0000
-Message-ID: <291682.rc1503476271@nixpkgs.nixlore.dev>
-In-Reply-To: <291682.patch.f854ac4b41ba@nixpkgs.nixlore.dev>
-References: <291682@nixpkgs.nixlore.dev> <291682.patch.f854ac4b41ba@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-qt doesn't start
+Date: Tue, 27 Feb 2024 00:29:43 +0000
+Message-ID: <291571.c1965576512@nixpkgs.nixlore.dev>
+In-Reply-To: <291571@nixpkgs.nixlore.dev>
+References: <291571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291682#discussion_r1503476271
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291571#issuecomment-1965576512
+X-GitHub-Login: sobornostea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-> @@ -21,9 +21,15 @@ stdenv.mkDerivation rec {
-> [...]
-> +  configureFlags = [
-> +    # Starting from 1.8.1 libunwind installs testsuite by default.
-> +    # As we don't run the tests we disable it (this also fixes circular
-> +    # reference install failure).
-> +    "--disable-tests"
-> +    # Without latex2man, no man pages are installed despite being
-> +    # prebuilt in the source tarball.
-> +    "LATEX2MAN=${buildPackages.coreutils}/bin/true"
+Oh, it seems to work with a new user
 
-Very lame.
+However removing `.config/libreoffice` on my user doesn't seem to fix it
+
+But yeah, it seems more like an issue with my side of things than a packaging issue

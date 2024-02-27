@@ -1,36 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thoughts on `isInOldestRelease`
-Date: Tue, 27 Feb 2024 23:22:34 +0000
-Message-ID: <291939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paho-mqtt-c(pp): pass static/shared build to cmake
+Date: Tue, 27 Feb 2024 23:23:42 +0000
+Message-ID: <291807.rc1505136243@nixpkgs.nixlore.dev>
+In-Reply-To: <291807.patch.4d23d9f188ef@nixpkgs.nixlore.dev>
+References: <291807@nixpkgs.nixlore.dev> <291807.patch.4d23d9f188ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291939
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291807#discussion_r1505136243
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This `isInOldestRelease` function is super confusing, but I'm pretty sure it's meant to be used when you introduce a new feature (`substitutions` here) to deprecate a feature (`replacements` here).
+> diff --git a/pkgs/development/libraries/paho-mqtt-c/default.nix b/pkgs/development/libraries/paho-mqtt-c/default.nix
+> @@ -21,7 +21,11 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ openssl ];
+>  
+> -  cmakeFlags = [ "-DPAHO_WITH_SSL=TRUE" ];
+> +  cmakeFlags = [
+> +    (lib.strings.cmakeBool "PAHO_WITH_SSL" true)
+> +    (lib.strings.cmakeBool "PAHO_BUILD_STATIC" enableStatic)
+> +    (lib.strings.cmakeBool "PAHO_BUILD_SHARED" enableShared)
 
-So the "is in oldest release" terminology refers to the new feature being in the oldest supported release.
-
-If the warning was unconditional, the problem is that third-party projects that aim to support all stable NixOS releases will struggle during the 1 month period in which there's two stable releases, because:
-- The new feature isn't usable because the previous release didn't support it
-- The old feature would always give a warning and users would complain about this
-
-So the third-party project could either:
-- Ignore the user complaints about the warning until the previous release isn't supported anymore anyways
-- Implement some logic to use the new feature conditionally on the new release. But this seems barely worth it for that 1 month period.
-
-By using `isInOldestRelease` here, there's no warning for the old feature during the 1 month period where both releases are stable. Therefore no users will be upset.
-
-Though this does push the problem around a bit, because as soon as the previous release isn't supported anymore, the warning will start appearing. So in order to actually avoid warnings for users, the third-party project has to synchronise releases to NixOS, which doesn't seem ideal.
-
-It might be better to have a version of `isInOldestRelease` that is delayed by one more release, such that third-party projects have an entire release cycle to start using the new feature.
-
-_Originally posted by @infinisil in https://github.com/NixOS/nixpkgs/pull/287364#discussion_r1505134740_
-
-Ping @roberth
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/291939
+```suggestion
+    (lib.cmakeBool "PAHO_WITH_SSL" true)
+    (lib.cmakeBool "PAHO_BUILD_STATIC" enableStatic)
+    (lib.cmakeBool "PAHO_BUILD_SHARED" enableShared)
+```
+See https://github.com/NixOS/nixpkgs/blob/f35896eab21738816b9e374703209d74ca215836/lib/default.nix#L109

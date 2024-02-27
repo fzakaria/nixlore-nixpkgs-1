@@ -1,12 +1,12 @@
 From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python311Packages.pandantic: init at 0.3.0
-Date: Tue, 27 Feb 2024 09:34:24 +0000
-Message-ID: <289147.rc1503924842@nixpkgs.nixlore.dev>
-In-Reply-To: <289147.rc1492246792@nixpkgs.nixlore.dev>
-References: <289147@nixpkgs.nixlore.dev> <289147.rc1492246792@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 09:34:45 +0000
+Message-ID: <289147.rc1503925325@nixpkgs.nixlore.dev>
+In-Reply-To: <289147.rc1492242002@nixpkgs.nixlore.dev>
+References: <289147@nixpkgs.nixlore.dev> <289147.rc1492242002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289147#discussion_r1503924842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289147#discussion_r1503925325
 X-GitHub-Login: YanniPapandreou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pandantic/default.nix b/pkgs/development/python-modules/pandantic/default.nix
 > @@ -0,0 +1,56 @@
 > [...]
-> +  ];
+> +  pyproject = true;
 > +
-> +  pythonImportsCheck = [
-> +    "pandantic"
-> +  ];
+> +  disabled = pythonOlder "3.10";
 > +
-> +  disabledTests  = [
-> +    "test_read_with_lxml_dtype_backend"
+> +  src = fetchFromGitHub {
+> +    owner = "wesselhuising";
+> +    repo = "pandantic";
+> +    rev = "f0d749459876a17bd5db53a69ffdfe3bbfc197f5";
 
-I actually think this isn't needed anymore, removed it, thanks!
+thanks, I've switched it to use tags :)

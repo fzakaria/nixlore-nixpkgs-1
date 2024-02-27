@@ -1,40 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python311Packages.nbconvert: 7.16.0 -> 7.16.1
-Date: Tue, 27 Feb 2024 09:58:26 +0000
-Message-ID: <291769.patch.46e592c8609d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python311Packages.notebook-shim: 0.2.3 -> 0.2.4
+Date: Tue, 27 Feb 2024 09:58:27 +0000
+Message-ID: <291769.patch.bfa7b8103636@nixpkgs.nixlore.dev>
 In-Reply-To: <291769@nixpkgs.nixlore.dev>
 References: <291769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291769/commits/46e592c8609da84461a7e4debc4dcd6ed27a7fed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291769/commits/bfa7b8103636b5e0d4eed1f983bf6e7e97a5754d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter/nbconvert/blob/v7.16.1/CHANGELOG.md
+Diff: https://github.com/jupyter/notebook_shim/compare/refs/tags/v0.2.3...v0.2.4
 ---
- pkgs/development/python-modules/nbconvert/default.nix | 4 ++--
+ pkgs/development/python-modules/notebook-shim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-index 27d977173e3e..8897d75a893f 100644
---- a/pkgs/development/python-modules/nbconvert/default.nix
-+++ b/pkgs/development/python-modules/nbconvert/default.nix
-@@ -33,14 +33,14 @@ let
+diff --git a/pkgs/development/python-modules/notebook-shim/default.nix b/pkgs/development/python-modules/notebook-shim/default.nix
+index 3bdb11416863..c352bd00083c 100644
+--- a/pkgs/development/python-modules/notebook-shim/default.nix
++++ b/pkgs/development/python-modules/notebook-shim/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "notebook-shim";
+-  version = "0.2.3";
++  version = "0.2.4";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "jupyter";
+     repo = "notebook_shim";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-eAYZuNYqOMKC6joDbbKk4Q4nrfdbO7b+yZeSvMdWWrI=";
++    hash = "sha256-CWnXOKE1xvr+a/qWNY6XCTB5+G/fg2O/glgeLzYD+Zc=";
    };
- in buildPythonPackage rec {
-   pname = "nbconvert";
--  version = "7.16.0";
-+  version = "7.16.1";
-   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gT5lU3ljYkia5XLjm6G/+XhTYZL7UY4QgmsOjK3wPsg=";
-+    hash = "sha256-555qB09Juj7SlCjthkh79RUJ2aq2E72FIqwI9tKP1/0=";
-   };
- 
-   # Add $out/share/jupyter to the list of paths that are used to search for
+   nativeBuildInputs = [ hatchling ];

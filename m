@@ -1,29 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftop: init at 0.2.1
-Date: Tue, 27 Feb 2024 10:13:53 +0000
-Message-ID: <291722.rc1503980622@nixpkgs.nixlore.dev>
-In-Reply-To: <291722.patch.4060be5bf0ff@nixpkgs.nixlore.dev>
-References: <291722@nixpkgs.nixlore.dev> <291722.patch.4060be5bf0ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.123.3 -> 0.123.4
+Date: Tue, 27 Feb 2024 10:14:06 +0000
+Message-ID: <291738.r1903089999@nixpkgs.nixlore.dev>
+In-Reply-To: <291738@nixpkgs.nixlore.dev>
+References: <291738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291722#discussion_r1503980622
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291738#pullrequestreview-1903089999
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bp/bpftop/package.nix b/pkgs/by-name/bp/bpftop/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  meta = {
-> +    description = "Bpftop provides a dynamic real-time view of running eBPF programs";
+Approved.
 
-```suggestion
-    description = "A dynamic real-time view of running eBPF programs";
-```
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

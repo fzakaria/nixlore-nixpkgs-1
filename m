@@ -1,17 +1,17 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.63.161 -> 1.63.162
-Date: Tue, 27 Feb 2024 16:39:11 +0000
-Message-ID: <291650.r1904110464@nixpkgs.nixlore.dev>
-In-Reply-To: <291650@nixpkgs.nixlore.dev>
-References: <291650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_atuin_18.0.1_=E2=86=92_18.0.2?=
+Date: Tue, 27 Feb 2024 16:43:22 +0000
+Message-ID: <291632.c1967059282@nixpkgs.nixlore.dev>
+In-Reply-To: <291632@nixpkgs.nixlore.dev>
+References: <291632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291650#pullrequestreview-1904110464
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291632#issuecomment-1967059282
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If you are planning to open a PR anyway, you don't need to open an issue.
 
-Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
+Cool, thanks. I was unsure of the policy around that

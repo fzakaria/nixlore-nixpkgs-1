@@ -1,23 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] corretto: fix Darwin build
-Date: Tue, 27 Feb 2024 08:22:41 +0000
-Message-ID: <290808.c1966014287@nixpkgs.nixlore.dev>
-In-Reply-To: <290808@nixpkgs.nixlore.dev>
-References: <290808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.google-cloud-artifact-registry: 1.11.1 -> 1.11.2
+Date: Tue, 27 Feb 2024 08:38:00 +0000
+Message-ID: <290961.c1966038571@nixpkgs.nixlore.dev>
+In-Reply-To: <290961@nixpkgs.nixlore.dev>
+References: <290961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1966014287
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290961#issuecomment-1966038571
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR was motivated by issue #290341 ("Corretto build fails on macos"). Corretto was originally added (by me) in PR #263736 ( follow-up was #272226, [Corretto is Amazon's Java distribution](https://aws.amazon.com/corretto/)). It seems that that the original PR never went through ofBorg's testing of the compilation on Darwin (at least I can't see anything in the PR Conversation).
+Result of `nixpkgs-review pr 290961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As indicated, #263736 also failed to build on darwin: https://github.com/NixOS/nixpkgs/runs/18953283987
+  10 packages failed to build:
 
-I guess the reviewers just ignored the neutral checks...
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- tts
+- tts.dist
 
-> Currently, Corretto can't build on Darwin. I do not have access to a Mac so I can't work in this. I suspect the `buildPhase` might be okay (now) but `installPhase` not.
+  16 packages built:
 
-The build phase is not OK: https://github.com/NixOS/nixpkgs/pull/290808/checks?check_run_id=22019011776
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.google-cloud-artifact-registry
+- python311Packages.google-cloud-artifact-registry.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist

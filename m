@@ -1,651 +1,804 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/display-managers: extract generic display-manager bits
-Date: Tue, 27 Feb 2024 20:16:57 +0000
-Message-ID: <291913.patch.6be2bfcc32d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/sddm: move option from services.xserver.displayManager.sddm to services.displayManager.sddm
+Date: Tue, 27 Feb 2024 20:16:58 +0000
+Message-ID: <291913.patch.0d3ab0d4ece5@nixpkgs.nixlore.dev>
 In-Reply-To: <291913@nixpkgs.nixlore.dev>
 References: <291913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913/commits/6be2bfcc32d5ee203acf3b85354f5028c8bb50eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913/commits/0d3ab0d4ece5941c4a2e5a7db4d6897375b0c27f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some settings which where before inside the xserver module, are generic
-and also required for SDDM under wayland. To make them easily re-usable
-lets extract them.
+Because it is not just X anymore
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/display-managers/default.nix     | 257 ++++++++++++++++++
- .../services/x11/display-managers/default.nix | 213 +--------------
- .../services/x11/display-managers/sddm.nix    |  18 +-
- nixos/modules/services/x11/xserver.nix        |  10 +-
- 5 files changed, 274 insertions(+), 225 deletions(-)
- create mode 100644 nixos/modules/services/display-managers/default.nix
+ nixos/modules/module-list.nix                 |   2 +-
+ .../services/display-managers/sddm.nix        | 382 ++++++++++++++++++
+ .../services/x11/display-managers/sddm.nix    | 367 -----------------
+ 3 files changed, 383 insertions(+), 368 deletions(-)
+ create mode 100644 nixos/modules/services/display-managers/sddm.nix
+ delete mode 100644 nixos/modules/services/x11/display-managers/sddm.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b361e9ee5e41..e6f3153d3b7e 100644
+index e6f3153d3b7e..49948fce6f3f 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -508,6 +508,7 @@
-   ./services/development/nixseparatedebuginfod.nix
-   ./services/development/rstudio-server/default.nix
+@@ -510,6 +510,7 @@
    ./services/development/zammad.nix
-+  ./services/display-managers/default.nix
+   ./services/display-managers/default.nix
    ./services/display-managers/greetd.nix
++  ./services/display-managers/sddm.nix
    ./services/editors/emacs.nix
    ./services/editors/haste.nix
-diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+   ./services/editors/infinoted.nix
+@@ -1445,7 +1446,6 @@
+   ./services/x11/display-managers/default.nix
+   ./services/x11/display-managers/gdm.nix
+   ./services/x11/display-managers/lightdm.nix
+-  ./services/x11/display-managers/sddm.nix
+   ./services/x11/display-managers/slim.nix
+   ./services/x11/display-managers/startx.nix
+   ./services/x11/display-managers/sx.nix
+diff --git a/nixos/modules/services/display-managers/sddm.nix b/nixos/modules/services/display-managers/sddm.nix
 new file mode 100644
-index 000000000000..93c4e481e530
+index 000000000000..cf8892a816bd
 --- /dev/null
-+++ b/nixos/modules/services/display-managers/default.nix
-@@ -0,0 +1,257 @@
++++ b/nixos/modules/services/display-managers/sddm.nix
+@@ -0,0 +1,382 @@
 +{ config, lib, pkgs, ... }:
 +
 +let
-+  cfg = config.services.displayManager;
++  xcfg = config.services.xserver;
++  dmcfg = xcfg.displayManager;
++  cfg = config.services.displayManager.sddm;
++  xEnv = config.systemd.services.display-manager.environment;
 +
-+  installedSessions = pkgs.runCommand "desktops"
-+    { # trivial derivation
-+      preferLocalBuild = true;
-+      allowSubstitutes = false;
-+    }
-+    ''
-+      mkdir -p "$out/share/"{xsessions,wayland-sessions}
++  sddm = cfg.package.override (old: {
++    withWayland = cfg.wayland.enable;
++    extraPackages = old.extraPackages or [ ] ++ cfg.extraPackages;
++  });
 +
-+      ${lib.concatMapStrings (pkg: ''
-+        for n in ${lib.concatStringsSep " " pkg.providedSessions}; do
-+          if ! test -f ${pkg}/share/wayland-sessions/$n.desktop -o \
-+                    -f ${pkg}/share/xsessions/$n.desktop; then
-+            echo "Couldn't find provided session name, $n.desktop, in session package ${pkg.name}:"
-+            echo "  ${pkg}"
-+            return 1
-+          fi
-+        done
++  iniFmt = pkgs.formats.ini { };
 +
-+        if test -d ${pkg}/share/xsessions; then
-+          ${pkgs.buildPackages.xorg.lndir}/bin/lndir ${pkg}/share/xsessions $out/share/xsessions
-+        fi
-+        if test -d ${pkg}/share/wayland-sessions; then
-+          ${pkgs.buildPackages.xorg.lndir}/bin/lndir ${pkg}/share/wayland-sessions $out/share/wayland-sessions
-+        fi
-+      '') cfg.sessionPackages}
-+    '';
++  inherit (lib)
++    concatMapStrings concatStringsSep getExe
++    attrNames getAttr optionalAttrs optionalString
++    mkRemovedOptionModule mkRenamedOptionModule mkIf mkEnableOption mkOption mkPackageOption types
++    ;
 +
-+  dmDefault = config.services.xserver.desktopManager.default;
-+  # fallback default for cases when only default wm is set
-+  dmFallbackDefault = if dmDefault != null then dmDefault else "none";
-+  wmDefault = config.services.xserver.windowManager.default;
-+  defaultSessionFromLegacyOptions = dmFallbackDefault + lib.optionalString (wmDefault != null && wmDefault != "none") "+${wmDefault}";
++  xserverWrapper = pkgs.writeShellScript "xserver-wrapper" ''
++    ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
++    exec systemd-cat -t xserver-wrapper ${dmcfg.xserverBin} ${toString dmcfg.xserverArgs} "$@"
++  '';
++
++  Xsetup = pkgs.writeShellScript "Xsetup" ''
++    ${cfg.setupScript}
++    ${dmcfg.setupCommands}
++  '';
++
++  Xstop = pkgs.writeShellScript "Xstop" ''
++    ${cfg.stopScript}
++  '';
++
++  defaultConfig = {
++    General = {
++      HaltCommand = "/run/current-system/systemd/bin/systemctl poweroff";
++      RebootCommand = "/run/current-system/systemd/bin/systemctl reboot";
++      Numlock = if cfg.autoNumlock then "on" else "none"; # on, off none
++
++      # Implementation is done via pkgs/applications/display-managers/sddm/sddm-default-session.patch
++      DefaultSession = optionalString (dmcfg.defaultSession != null) "${dmcfg.defaultSession}.desktop";
++
++      DisplayServer = if cfg.wayland.enable then "wayland" else "x11";
++    } // optionalAttrs (cfg.wayland.compositor == "kwin") {
++      GreeterEnvironment = concatStringsSep " " [
++        "LANG=C.UTF-8"
++        "QT_WAYLAND_SHELL_INTEGRATION=layer-shell"
++      ];
++      InputMethod = ""; # needed if we are using --inputmethod with kwin
++    };
++
++    Theme = {
++      Current = cfg.theme;
++      ThemeDir = "/run/current-system/sw/share/sddm/themes";
++      FacesDir = "/run/current-system/sw/share/sddm/faces";
++    } // optionalAttrs (cfg.theme == "breeze") {
++      CursorTheme = "breeze_cursors";
++      CursorSize = 24;
++    };
++
++    Users = {
++      MaximumUid = config.ids.uids.nixbld;
++      HideUsers = concatStringsSep "," dmcfg.hiddenUsers;
++      HideShells = "/run/current-system/sw/bin/nologin";
++    };
++
++    X11 = {
++      MinimumVT = if xcfg.tty != null then xcfg.tty else 7;
++      ServerPath = toString xserverWrapper;
++      XephyrPath = "${pkgs.xorg.xorgserver.out}/bin/Xephyr";
++      SessionCommand = toString dmcfg.sessionData.wrapper;
++      SessionDir = "${dmcfg.sessionData.desktops}/share/xsessions";
++      XauthPath = "${pkgs.xorg.xauth}/bin/xauth";
++      DisplayCommand = toString Xsetup;
++      DisplayStopCommand = toString Xstop;
++      EnableHiDPI = cfg.enableHidpi;
++    };
++
++    Wayland = {
++      EnableHiDPI = cfg.enableHidpi;
++      SessionDir = "${dmcfg.sessionData.desktops}/share/wayland-sessions";
++      CompositorCommand = lib.optionalString cfg.wayland.enable cfg.wayland.compositorCommand;
++    };
++  } // optionalAttrs dmcfg.autoLogin.enable {
++    Autologin = {
++      User = dmcfg.autoLogin.user;
++      Session = autoLoginSessionName;
++      Relogin = cfg.autoLogin.relogin;
++    };
++  };
++
++  cfgFile =
++    iniFmt.generate "sddm.conf" (lib.recursiveUpdate defaultConfig cfg.settings);
++
++  autoLoginSessionName =
++    "${dmcfg.sessionData.autologinSession}.desktop";
++
++  compositorCmds = {
++    kwin = concatStringsSep " " [
++      "${lib.getBin pkgs.kdePackages.kwin}/bin/kwin_wayland"
++      "--no-global-shortcuts"
++      "--no-kactivities"
++      "--no-lockscreen"
++      "--locale1"
++    ];
++    # This is basically the upstream default, but with Weston referenced by full path
++    # and the configuration generated from NixOS options.
++    weston =
++      let
++        westonIni = (pkgs.formats.ini { }).generate "weston.ini" {
++          libinput = {
++            enable-tap = xcfg.libinput.mouse.tapping;
++            left-handed = xcfg.libinput.mouse.leftHanded;
++          };
++          keyboard = {
++            keymap_model = xcfg.xkb.model;
++            keymap_layout = xcfg.xkb.layout;
++            keymap_variant = xcfg.xkb.variant;
++            keymap_options = xcfg.xkb.options;
++          };
++        };
++      in
++      "${getExe pkgs.weston} --shell=kiosk -c ${westonIni}";
++  };
++
 +in
 +{
++  imports = [
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "autoLogin" "minimumUid" ] [ "services" "displayManager" "sddm" "autoLogin" "minimumUid" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "autoLogin" "relogin" ] [ "services" "displayManager" "sddm" "autoLogin" "relogin" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "autoNumlock" ] [ "services" "displayManager" "sddm" "autoNumlock" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "enable" ]      [ "services" "displayManager" "sddm" "enable" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "enableHidpi" ] [ "services" "displayManager" "sddm" "enableHidpi" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "extraPackages" ] [ "services" "displayManager" "sddm" "extraPackages" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "package" ]     [ "services" "displayManager" "sddm" "package" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "settings" ]    [ "services" "displayManager" "sddm" "settings" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "setupScript" ] [ "services" "displayManager" "sddm" "setupScript" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "stopScript" ]  [ "services" "displayManager" "sddm" "stopScript" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "theme" ]       [ "services" "displayManager" "sddm" "theme" ])
++    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "sddm" "wayland" "enable" ] [ "services" "displayManager" "sddm" "wayland" "enable" ])
++
++    (mkRemovedOptionModule
++      [ "services" "displayManager" "sddm" "themes" ]
++      "Set the option `services.displayManager.sddm.package' instead.")
++    (mkRenamedOptionModule
++      [ "services" "displayManager" "sddm" "autoLogin" "enable" ]
++      [ "services" "displayManager" "autoLogin" "enable" ])
++    (mkRenamedOptionModule
++      [ "services" "displayManager" "sddm" "autoLogin" "user" ]
++      [ "services" "displayManager" "autoLogin" "user" ])
++    (mkRemovedOptionModule
++      [ "services" "displayManager" "sddm" "extraConfig" ]
++      "Set the option `services.displayManager.sddm.settings' instead.")
++  ];
++
 +  options = {
-+    services.displayManager = {
-+      enable = lib.mkEnableOption "systemd's display-manager service";
 +
-+      preStart = lib.mkOption {
-+        type = lib.types.lines;
-+        default = "";
-+        example = "rm -f /var/log/my-display-manager.log";
-+        description = lib.mdDoc "Script executed before the display manager is started.";
-+      };
-+
-+      execCmd = lib.mkOption {
-+        type = lib.types.str;
-+        example = lib.literalExpression ''"''${pkgs.lightdm}/bin/lightdm"'';
-+        description = lib.mdDoc "Command to start the display manager.";
-+      };
-+
-+      environment = lib.mkOption {
-+        type = with lib.types; attrsOf unspecified;
-+        default = {};
-+        description = lib.mdDoc "Additional environment variables needed by the display manager.";
-+      };
-+
-+      hiddenUsers = lib.mkOption {
-+        type = with lib.types; listOf str;
-+        default = [ "nobody" ];
-+        description = lib.mdDoc ''
-+          A list of users which will not be shown in the display manager.
-+        '';
-+      };
-+
-+      logToFile = lib.mkOption {
-+        type = lib.types.bool;
++    services.displayManager.sddm = {
++      enable = mkOption {
++        type = types.bool;
 +        default = false;
 +        description = lib.mdDoc ''
-+          Whether the display manager redirects the output of the
-+          session script to {file}`~/.xsession-errors`.
++          Whether to enable sddm as the display manager.
 +        '';
 +      };
 +
-+      logToJournal = lib.mkOption {
-+        type = lib.types.bool;
++      package = mkPackageOption pkgs [ "plasma5Packages" "sddm" ] { };
++
++      enableHidpi = mkOption {
++        type = types.bool;
 +        default = true;
 +        description = lib.mdDoc ''
-+          Whether the display manager redirects the output of the
-+          session script to the systemd journal.
++          Whether to enable automatic HiDPI mode.
 +        '';
 +      };
 +
-+      # Configuration for automatic login. Common for all DM.
-+      autoLogin = lib.mkOption {
-+        type = lib.types.submodule ({ config, options, ... }: {
-+          options = {
-+            enable = lib.mkOption {
-+              type = lib.types.bool;
-+              default = config.user != null;
-+              defaultText = lib.literalExpression "config.${options.user} != null";
-+              description = lib.mdDoc ''
-+                Automatically log in as {option}`autoLogin.user`.
-+              '';
-+            };
-+
-+            user = lib.mkOption {
-+              type = with lib.types; nullOr str;
-+              default = null;
-+              description = lib.mdDoc ''
-+                User to be used for the automatic login.
-+              '';
-+            };
++      settings = mkOption {
++        type = iniFmt.type;
++        default = { };
++        example = {
++          Autologin = {
++            User = "john";
++            Session = "plasma.desktop";
 +          };
-+        });
-+
-+        default = {};
-+        description = lib.mdDoc ''
-+          Auto login configuration attrset.
-+        '';
-+      };
-+
-+      defaultSession = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str // {
-+          description = "session name";
-+          check = d:
-+            lib.assertMsg (d != null -> (lib.types.str.check d && lib.elem d config.services.displayManager.sessionData.sessionNames)) ''
-+                Default graphical session, '${d}', not found.
-+                Valid names for 'services.xserver.displayManager.defaultSession' are:
-+                  ${lib.concatStringsSep "\n  " cfg.displayManager.sessionData.sessionNames}
-+              '';
 +        };
-+        default =
-+          if dmDefault != null || wmDefault != null then
-+            defaultSessionFromLegacyOptions
-+          else
-+            null;
-+        defaultText = lib.literalMD ''
-+          Taken from display manager settings or window manager settings, if either is set.
-+        '';
-+        example = "gnome";
 +        description = lib.mdDoc ''
-+          Graphical session to pre-select in the session chooser (only effective for GDM, LightDM and SDDM).
-+
-+          On GDM, LightDM and SDDM, it will also be used as a session for auto-login.
++          Extra settings merged in and overwriting defaults in sddm.conf.
 +        '';
 +      };
 +
-+      sessionData = lib.mkOption {
-+        description = lib.mdDoc "Data exported for display managers’ convenience";
-+        internal = true;
-+        default = {};
++      theme = mkOption {
++        type = types.str;
++        default = "";
++        description = lib.mdDoc ''
++          Greeter theme to use.
++        '';
 +      };
 +
-+      sessionPackages = lib.mkOption {
-+        type = lib.types.listOf (lib.types.package // {
-+          description = "package with provided sessions";
-+          check = p: lib.assertMsg
-+            (lib.types.package.check p && p ? providedSessions
-+            && p.providedSessions != [] && lib.all lib.isString p.providedSessions)
-+            ''
-+              Package, '${p.name}', did not specify any session names, as strings, in
-+              'passthru.providedSessions'. This is required when used as a session package.
-+
-+              The session names can be looked up in:
-+                ${p}/share/xsessions
-+                ${p}/share/wayland-sessions
-+           '';
-+        });
-+        default = [];
++      extraPackages = mkOption {
++        type = types.listOf types.package;
++        default = [ ];
++        defaultText = "[]";
 +        description = lib.mdDoc ''
-+          A list of packages containing x11 or wayland session files to be passed to the display manager.
++          Extra Qt plugins / QML libraries to add to the environment.
 +        '';
++      };
++
++      autoNumlock = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Enable numlock at login.
++        '';
++      };
++
++      setupScript = mkOption {
++        type = types.str;
++        default = "";
++        example = ''
++          # workaround for using NVIDIA Optimus without Bumblebee
++          xrandr --setprovideroutputsource modesetting NVIDIA-0
++          xrandr --auto
++        '';
++        description = lib.mdDoc ''
++          A script to execute when starting the display server. DEPRECATED, please
++          use {option}`services.xserver.displayManager.setupCommands`.
++        '';
++      };
++
++      stopScript = mkOption {
++        type = types.str;
++        default = "";
++        description = lib.mdDoc ''
++          A script to execute when stopping the display server.
++        '';
++      };
++
++      # Configuration for automatic login specific to SDDM
++      autoLogin = {
++        relogin = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            If true automatic login will kick in again on session exit (logout), otherwise it
++            will only log in automatically when the display-manager is started.
++          '';
++        };
++
++        minimumUid = mkOption {
++          type = types.ints.u16;
++          default = 1000;
++          description = lib.mdDoc ''
++            Minimum user ID for auto-login user.
++          '';
++        };
++      };
++
++      # Experimental Wayland support
++      wayland = {
++        enable = mkEnableOption "experimental Wayland support";
++
++        compositor = mkOption {
++          description = lib.mdDoc "The compositor to use: ${lib.concatStringsSep ", " (builtins.attrNames compositorCmds)}";
++          type = types.enum (builtins.attrNames compositorCmds);
++          default = "weston";
++        };
++
++        compositorCommand = mkOption {
++          type = types.str;
++          internal = true;
++          default = compositorCmds.${cfg.wayland.compositor};
++          description = lib.mdDoc "Command used to start the selected compositor";
++        };
 +      };
 +    };
 +  };
 +
-+  imports = [
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "autoLogin" ] [ "services" "displayManager" "autoLogin" ])
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "defaultSession" ] [ "services" "displayManager" "defaultSession" ])
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "environment" ] [ "services" "displayManager" "environment" ])
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "execCmd" ] [ "services" "displayManager" "execCmd" ])
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "logToFile" ] [ "services" "displayManager" "logToFile" ])
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "logToJournal" ] [ "services" "displayManager" "logToJournal" ])
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "preStart" ] [ "services" "displayManager" "preStart" ])
-+  ];
++  config = mkIf cfg.enable {
 +
-+  config = lib.mkIf cfg.enable {
 +    assertions = [
-+      { assertion = cfg.autoLogin.enable -> cfg.autoLogin.user != null;
++      {
++        assertion = xcfg.enable;
 +        message = ''
-+          services.displayManager.autoLogin.enable requires services.displayManager.autoLogin.user to be set
++          SDDM requires services.xserver.enable to be true
++        '';
++      }
++      {
++        assertion = dmcfg.autoLogin.enable -> autoLoginSessionName != null;
++        message = ''
++          SDDM auto-login requires that services.xserver.displayManager.defaultSession is set.
 +        '';
 +      }
 +    ];
 +
-+    warnings =
-+      lib.mkIf (dmDefault != null || wmDefault != null) [
-+        ''
-+          The following options are deprecated:
-+            ${lib.concatStringsSep "\n  " (map ({c, t}: t) (lib.filter ({c, t}: c != null) [
-+            { c = dmDefault; t = "- services.xserver.desktopManager.default"; }
-+            { c = wmDefault; t = "- services.xserver.windowManager.default"; }
-+            ]))}
-+          Please use
-+            services.displayManager.defaultSession = "${defaultSessionFromLegacyOptions}";
-+          instead.
-+        ''
-+      ];
-+
-+    # Make xsessions and wayland sessions available in XDG_DATA_DIRS
-+    # as some programs have behavior that depends on them being present
-+    environment.sessionVariables.XDG_DATA_DIRS = lib.mkIf (cfg.sessionPackages != [ ]) [
-+      "${cfg.sessionData.desktops}/share"
-+    ];
-+
-+    services.displayManager.sessionData = {
-+      desktops = installedSessions;
-+      sessionNames = lib.concatMap (p: p.providedSessions) config.services.displayManager.sessionPackages;
-+      # We do not want to force users to set defaultSession when they have only single DE.
-+      autologinSession =
-+        if cfg.defaultSession != null then
-+          cfg.defaultSession
-+        else if cfg.sessionData.sessionNames != [] then
-+          lib.head cfg.sessionData.sessionNames
-+        else
-+          null;
++    services.displayManager = {
++      enable = true;
++      execCmd = "exec /run/current-system/sw/bin/sddm";
 +    };
 +
-+    # so that the service won't be enabled when only startx is used
-+    systemd.services.display-manager.enable =
-+      let dmConf = config.services.xserver.displayManager;
-+          noDmUsed = !(dmConf.gdm.enable
-+                    || dmConf.sddm.enable
-+                    || dmConf.xpra.enable
-+                    || dmConf.lightdm.enable);
-+      in lib.mkIf noDmUsed (lib.mkDefault false);
++    security.pam.services = {
++      sddm.text = ''
++        auth      substack      login
++        account   include       login
++        password  substack      login
++        session   include       login
++      '';
 +
-+    systemd.services.display-manager = {
-+      description = "Display Manager";
-+      after = [ "acpid.service" "systemd-logind.service" "systemd-user-sessions.service" ];
-+      restartIfChanged = false;
++      sddm-greeter.text = ''
++        auth     required       pam_succeed_if.so audit quiet_success user = sddm
++        auth     optional       pam_permit.so
 +
-+      environment = lib.optionalAttrs config.hardware.opengl.setLdLibraryPath {
-+        LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.addOpenGLRunpath.driverLink ];
-+      } // cfg.environment;
++        account  required       pam_succeed_if.so audit quiet_success user = sddm
++        account  sufficient     pam_unix.so
 +
-+      preStart = cfg.preStart;
-+      script = lib.mkIf (config.systemd.services.display-manager.enable == true) cfg.execCmd;
++        password required       pam_deny.so
 +
-+      # Stop restarting if the display manager stops (crashes) 2 times
-+      # in one minute. Starting X typically takes 3-4s.
-+      startLimitIntervalSec = 30;
-+      startLimitBurst = 3;
-+      serviceConfig = {
-+        Restart = "always";
-+        RestartSec = "200ms";
-+        SyslogIdentifier = "display-manager";
++        session  required       pam_succeed_if.so audit quiet_success user = sddm
++        session  required       pam_env.so conffile=/etc/pam/environment readenv=0
++        session  optional       ${config.systemd.package}/lib/security/pam_systemd.so
++        session  optional       pam_keyinit.so force revoke
++        session  optional       pam_permit.so
++      '';
++
++      sddm-autologin.text = ''
++        auth     requisite pam_nologin.so
++        auth     required  pam_succeed_if.so uid >= ${toString cfg.autoLogin.minimumUid} quiet
++        auth     required  pam_permit.so
++
++        account  include   sddm
++
++        password include   sddm
++
++        session  include   sddm
++      '';
++    };
++
++    users.users.sddm = {
++      createHome = true;
++      home = "/var/lib/sddm";
++      group = "sddm";
++      uid = config.ids.uids.sddm;
++    };
++
++    environment = {
++      etc."sddm.conf".source = cfgFile;
++      pathsToLink = [
++        "/share/sddm"
++      ];
++      systemPackages = [ sddm ];
++    };
++
++    users.groups.sddm.gid = config.ids.gids.sddm;
++
++    services = {
++      dbus.packages = [ sddm ];
++      xserver = {
++        # To enable user switching, allow sddm to allocate TTYs/displays dynamically.
++        tty = null;
++        display = null;
++      };
++    };
++
++    systemd = {
++      tmpfiles.packages = [ sddm ];
++
++      # We're not using the upstream unit, so copy these: https://github.com/sddm/sddm/blob/develop/services/sddm.service.in
++      services.display-manager = {
++        after = [
++          "systemd-user-sessions.service"
++          "getty@tty7.service"
++          "plymouth-quit.service"
++          "systemd-logind.service"
++        ];
++        conflicts = [
++          "getty@tty7.service"
++        ];
 +      };
 +    };
 +  };
 +}
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index c22048c6692e..5e2d1bf39abf 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -14,7 +14,6 @@ with lib;
- let
- 
-   cfg = config.services.xserver;
--  opt = options.services.xserver;
-   xorg = pkgs.xorg;
- 
-   fontconfig = config.fonts.fontconfig;
-@@ -130,41 +129,6 @@ let
-           exit 1
-       fi
-     '';
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+deleted file mode 100644
+index 97351c5fd9fb..000000000000
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ /dev/null
+@@ -1,367 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
--  installedSessions = pkgs.runCommand "desktops"
--    { # trivial derivation
--      preferLocalBuild = true;
--      allowSubstitutes = false;
--    }
--    ''
--      mkdir -p "$out/share/"{xsessions,wayland-sessions}
+-let
+-  xcfg = config.services.xserver;
+-  dmcfg = xcfg.displayManager;
+-  cfg = dmcfg.sddm;
+-  xEnv = config.systemd.services.display-manager.environment;
 -
--      ${concatMapStrings (pkg: ''
--        for n in ${concatStringsSep " " pkg.providedSessions}; do
--          if ! test -f ${pkg}/share/wayland-sessions/$n.desktop -o \
--                    -f ${pkg}/share/xsessions/$n.desktop; then
--            echo "Couldn't find provided session name, $n.desktop, in session package ${pkg.name}:"
--            echo "  ${pkg}"
--            return 1
--          fi
--        done
+-  sddm = cfg.package.override (old: {
+-    withWayland = cfg.wayland.enable;
+-    extraPackages = old.extraPackages or [ ] ++ cfg.extraPackages;
+-  });
 -
--        if test -d ${pkg}/share/xsessions; then
--          ${pkgs.buildPackages.xorg.lndir}/bin/lndir ${pkg}/share/xsessions $out/share/xsessions
--        fi
--        if test -d ${pkg}/share/wayland-sessions; then
--          ${pkgs.buildPackages.xorg.lndir}/bin/lndir ${pkg}/share/wayland-sessions $out/share/wayland-sessions
--        fi
--      '') cfg.displayManager.sessionPackages}
--    '';
+-  iniFmt = pkgs.formats.ini { };
 -
--  dmDefault = cfg.desktopManager.default;
--  # fallback default for cases when only default wm is set
--  dmFallbackDefault = if dmDefault != null then dmDefault else "none";
--  wmDefault = cfg.windowManager.default;
+-  inherit (lib)
+-    concatMapStrings concatStringsSep getExe
+-    attrNames getAttr optionalAttrs optionalString
+-    mkRemovedOptionModule mkRenamedOptionModule mkIf mkEnableOption mkOption mkPackageOption types
+-    ;
 -
--  defaultSessionFromLegacyOptions = dmFallbackDefault + optionalString (wmDefault != null && wmDefault != "none") "+${wmDefault}";
+-  xserverWrapper = pkgs.writeShellScript "xserver-wrapper" ''
+-    ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
+-    exec systemd-cat -t xserver-wrapper ${dmcfg.xserverBin} ${toString dmcfg.xserverArgs} "$@"
+-  '';
 -
- in
- 
- {
-@@ -215,35 +179,6 @@ in
-         '';
-       };
- 
--      hiddenUsers = mkOption {
--        type = types.listOf types.str;
--        default = [ "nobody" ];
+-  Xsetup = pkgs.writeShellScript "Xsetup" ''
+-    ${cfg.setupScript}
+-    ${dmcfg.setupCommands}
+-  '';
+-
+-  Xstop = pkgs.writeShellScript "Xstop" ''
+-    ${cfg.stopScript}
+-  '';
+-
+-  defaultConfig = {
+-    General = {
+-      HaltCommand = "/run/current-system/systemd/bin/systemctl poweroff";
+-      RebootCommand = "/run/current-system/systemd/bin/systemctl reboot";
+-      Numlock = if cfg.autoNumlock then "on" else "none"; # on, off none
+-
+-      # Implementation is done via pkgs/applications/display-managers/sddm/sddm-default-session.patch
+-      DefaultSession = optionalString (dmcfg.defaultSession != null) "${dmcfg.defaultSession}.desktop";
+-
+-      DisplayServer = if cfg.wayland.enable then "wayland" else "x11";
+-    } // optionalAttrs (cfg.wayland.compositor == "kwin") {
+-      GreeterEnvironment = concatStringsSep " " [
+-        "LANG=C.UTF-8"
+-        "QT_WAYLAND_SHELL_INTEGRATION=layer-shell"
+-      ];
+-      InputMethod = ""; # needed if we are using --inputmethod with kwin
+-    };
+-
+-    Theme = {
+-      Current = cfg.theme;
+-      ThemeDir = "/run/current-system/sw/share/sddm/themes";
+-      FacesDir = "/run/current-system/sw/share/sddm/faces";
+-    } // optionalAttrs (cfg.theme == "breeze") {
+-      CursorTheme = "breeze_cursors";
+-      CursorSize = 24;
+-    };
+-
+-    Users = {
+-      MaximumUid = config.ids.uids.nixbld;
+-      HideUsers = concatStringsSep "," dmcfg.hiddenUsers;
+-      HideShells = "/run/current-system/sw/bin/nologin";
+-    };
+-
+-    X11 = {
+-      MinimumVT = if xcfg.tty != null then xcfg.tty else 7;
+-      ServerPath = toString xserverWrapper;
+-      XephyrPath = "${pkgs.xorg.xorgserver.out}/bin/Xephyr";
+-      SessionCommand = toString dmcfg.sessionData.wrapper;
+-      SessionDir = "${dmcfg.sessionData.desktops}/share/xsessions";
+-      XauthPath = "${pkgs.xorg.xauth}/bin/xauth";
+-      DisplayCommand = toString Xsetup;
+-      DisplayStopCommand = toString Xstop;
+-      EnableHiDPI = cfg.enableHidpi;
+-    };
+-
+-    Wayland = {
+-      EnableHiDPI = cfg.enableHidpi;
+-      SessionDir = "${dmcfg.sessionData.desktops}/share/wayland-sessions";
+-      CompositorCommand = lib.optionalString cfg.wayland.enable cfg.wayland.compositorCommand;
+-    };
+-  } // optionalAttrs dmcfg.autoLogin.enable {
+-    Autologin = {
+-      User = dmcfg.autoLogin.user;
+-      Session = autoLoginSessionName;
+-      Relogin = cfg.autoLogin.relogin;
+-    };
+-  };
+-
+-  cfgFile =
+-    iniFmt.generate "sddm.conf" (lib.recursiveUpdate defaultConfig cfg.settings);
+-
+-  autoLoginSessionName =
+-    "${dmcfg.sessionData.autologinSession}.desktop";
+-
+-  compositorCmds = {
+-    kwin = concatStringsSep " " [
+-      "${lib.getBin pkgs.kdePackages.kwin}/bin/kwin_wayland"
+-      "--no-global-shortcuts"
+-      "--no-kactivities"
+-      "--no-lockscreen"
+-      "--locale1"
+-    ];
+-    # This is basically the upstream default, but with Weston referenced by full path
+-    # and the configuration generated from NixOS options.
+-    weston =
+-      let
+-        westonIni = (pkgs.formats.ini { }).generate "weston.ini" {
+-          libinput = {
+-            enable-tap = xcfg.libinput.mouse.tapping;
+-            left-handed = xcfg.libinput.mouse.leftHanded;
+-          };
+-          keyboard = {
+-            keymap_model = xcfg.xkb.model;
+-            keymap_layout = xcfg.xkb.layout;
+-            keymap_variant = xcfg.xkb.variant;
+-            keymap_options = xcfg.xkb.options;
+-          };
+-        };
+-      in
+-      "${getExe pkgs.weston} --shell=kiosk -c ${westonIni}";
+-  };
+-
+-in
+-{
+-  imports = [
+-    (mkRemovedOptionModule
+-      [ "services" "displayManager" "sddm" "themes" ]
+-      "Set the option `services.displayManager.sddm.package' instead.")
+-    (mkRenamedOptionModule
+-      [ "services" "displayManager" "sddm" "autoLogin" "enable" ]
+-      [ "services" "displayManager" "autoLogin" "enable" ])
+-    (mkRenamedOptionModule
+-      [ "services" "displayManager" "sddm" "autoLogin" "user" ]
+-      [ "services" "displayManager" "autoLogin" "user" ])
+-    (mkRemovedOptionModule
+-      [ "services" "displayManager" "sddm" "extraConfig" ]
+-      "Set the option `services.displayManager.sddm.settings' instead.")
+-  ];
+-
+-  options = {
+-
+-    services.xserver.displayManager.sddm = {
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
 -        description = lib.mdDoc ''
--          A list of users which will not be shown in the display manager.
+-          Whether to enable sddm as the display manager.
 -        '';
 -      };
 -
--      sessionPackages = mkOption {
--        type = with types; listOf (package // {
--          description = "package with provided sessions";
--          check = p: assertMsg
--            (package.check p && p ? providedSessions
--            && p.providedSessions != [] && all isString p.providedSessions)
--            ''
--              Package, '${p.name}', did not specify any session names, as strings, in
--              'passthru.providedSessions'. This is required when used as a session package.
+-      package = mkPackageOption pkgs [ "plasma5Packages" "sddm" ] { };
 -
--              The session names can be looked up in:
--                ${p}/share/xsessions
--                ${p}/share/wayland-sessions
--           '';
--        });
--        default = [];
+-      enableHidpi = mkOption {
+-        type = types.bool;
+-        default = true;
 -        description = lib.mdDoc ''
--          A list of packages containing x11 or wayland session files to be passed to the display manager.
+-          Whether to enable automatic HiDPI mode.
 -        '';
 -      };
 -
-       session = mkOption {
-         default = [];
-         type = types.listOf types.attrs;
-@@ -274,51 +209,6 @@ in
-         '';
-       };
- 
--      sessionData = mkOption {
--        description = lib.mdDoc "Data exported for display managers’ convenience";
--        internal = true;
--        default = {};
--        apply = val: {
--          wrapper = xsessionWrapper;
--          desktops = installedSessions;
--          sessionNames = concatMap (p: p.providedSessions) cfg.displayManager.sessionPackages;
--          # We do not want to force users to set defaultSession when they have only single DE.
--          autologinSession =
--            if cfg.displayManager.defaultSession != null then
--              cfg.displayManager.defaultSession
--            else if cfg.displayManager.sessionData.sessionNames != [] then
--              head cfg.displayManager.sessionData.sessionNames
--            else
--              null;
+-      settings = mkOption {
+-        type = iniFmt.type;
+-        default = { };
+-        example = {
+-          Autologin = {
+-            User = "john";
+-            Session = "plasma.desktop";
+-          };
 -        };
--      };
--
--      defaultSession = mkOption {
--        type = with types; nullOr str // {
--          description = "session name";
--          check = d:
--            assertMsg (d != null -> (str.check d && elem d cfg.displayManager.sessionData.sessionNames)) ''
--                Default graphical session, '${d}', not found.
--                Valid names for 'services.xserver.displayManager.defaultSession' are:
--                  ${concatStringsSep "\n  " cfg.displayManager.sessionData.sessionNames}
--              '';
--        };
--        default =
--          if dmDefault != null || wmDefault != null then
--            defaultSessionFromLegacyOptions
--          else
--            null;
--        defaultText = literalMD ''
--          Taken from display manager settings or window manager settings, if either is set.
--        '';
--        example = "gnome";
 -        description = lib.mdDoc ''
--          Graphical session to pre-select in the session chooser (only effective for GDM, LightDM and SDDM).
--
--          On GDM, LightDM and SDDM, it will also be used as a session for auto-login.
+-          Extra settings merged in and overwriting defaults in sddm.conf.
 -        '';
 -      };
 -
-       importedVariables = mkOption {
-         type = types.listOf (types.strMatching "[a-zA-Z_][a-zA-Z0-9_]*");
-         visible = false;
-@@ -327,106 +217,19 @@ in
-         '';
-       };
- 
--      job = {
+-      theme = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = lib.mdDoc ''
+-          Greeter theme to use.
+-        '';
+-      };
 -
--        preStart = mkOption {
--          type = types.lines;
--          default = "";
--          example = "rm -f /var/log/my-display-manager.log";
--          description = lib.mdDoc "Script executed before the display manager is started.";
--        };
+-      extraPackages = mkOption {
+-        type = types.listOf types.package;
+-        default = [ ];
+-        defaultText = "[]";
+-        description = lib.mdDoc ''
+-          Extra Qt plugins / QML libraries to add to the environment.
+-        '';
+-      };
 -
--        execCmd = mkOption {
--          type = types.str;
--          example = literalExpression ''"''${pkgs.lightdm}/bin/lightdm"'';
--          description = lib.mdDoc "Command to start the display manager.";
--        };
+-      autoNumlock = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Enable numlock at login.
+-        '';
+-      };
 -
--        environment = mkOption {
--          type = types.attrsOf types.unspecified;
--          default = {};
--          description = lib.mdDoc "Additional environment variables needed by the display manager.";
--        };
+-      setupScript = mkOption {
+-        type = types.str;
+-        default = "";
+-        example = ''
+-          # workaround for using NVIDIA Optimus without Bumblebee
+-          xrandr --setprovideroutputsource modesetting NVIDIA-0
+-          xrandr --auto
+-        '';
+-        description = lib.mdDoc ''
+-          A script to execute when starting the display server. DEPRECATED, please
+-          use {option}`services.xserver.displayManager.setupCommands`.
+-        '';
+-      };
 -
--        logToFile = mkOption {
+-      stopScript = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = lib.mdDoc ''
+-          A script to execute when stopping the display server.
+-        '';
+-      };
+-
+-      # Configuration for automatic login specific to SDDM
+-      autoLogin = {
+-        relogin = mkOption {
 -          type = types.bool;
 -          default = false;
 -          description = lib.mdDoc ''
--            Whether the display manager redirects the output of the
--            session script to {file}`~/.xsession-errors`.
+-            If true automatic login will kick in again on session exit (logout), otherwise it
+-            will only log in automatically when the display-manager is started.
 -          '';
 -        };
 -
--        logToJournal = mkOption {
--          type = types.bool;
--          default = true;
+-        minimumUid = mkOption {
+-          type = types.ints.u16;
+-          default = 1000;
 -          description = lib.mdDoc ''
--            Whether the display manager redirects the output of the
--            session script to the systemd journal.
+-            Minimum user ID for auto-login user.
 -          '';
 -        };
--
 -      };
 -
--      # Configuration for automatic login. Common for all DM.
--      autoLogin = mkOption {
--        type = types.submodule ({ config, options, ... }: {
--          options = {
--            enable = mkOption {
--              type = types.bool;
--              default = config.user != null;
--              defaultText = literalExpression "config.${options.user} != null";
--              description = lib.mdDoc ''
--                Automatically log in as {option}`autoLogin.user`.
--              '';
--            };
+-      # Experimental Wayland support
+-      wayland = {
+-        enable = mkEnableOption "experimental Wayland support";
 -
--            user = mkOption {
--              type = types.nullOr types.str;
--              default = null;
--              description = lib.mdDoc ''
--                User to be used for the automatic login.
--              '';
--            };
--          };
--        });
+-        compositor = mkOption {
+-          description = lib.mdDoc "The compositor to use: ${lib.concatStringsSep ", " (builtins.attrNames compositorCmds)}";
+-          type = types.enum (builtins.attrNames compositorCmds);
+-          default = "weston";
+-        };
 -
--        default = {};
--        description = lib.mdDoc ''
--          Auto login configuration attrset.
--        '';
+-        compositorCommand = mkOption {
+-          type = types.str;
+-          internal = true;
+-          default = compositorCmds.${cfg.wayland.compositor};
+-          description = lib.mdDoc "Command used to start the selected compositor";
+-        };
 -      };
+-    };
+-  };
 -
-     };
- 
-   };
- 
-   config = {
-     assertions = [
--      { assertion = cfg.displayManager.autoLogin.enable -> cfg.displayManager.autoLogin.user != null;
+-  config = mkIf cfg.enable {
+-
+-    assertions = [
+-      {
+-        assertion = xcfg.enable;
 -        message = ''
--          services.xserver.displayManager.autoLogin.enable requires services.xserver.displayManager.autoLogin.user to be set
+-          SDDM requires services.xserver.enable to be true
 -        '';
 -      }
-       {
-         assertion = cfg.desktopManager.default != null || cfg.windowManager.default != null -> cfg.displayManager.defaultSession == defaultSessionFromLegacyOptions;
-         message = "You cannot use both services.xserver.displayManager.defaultSession option and legacy options (services.xserver.desktopManager.default and services.xserver.windowManager.default).";
-       }
-     ];
- 
--    warnings =
--      mkIf (dmDefault != null || wmDefault != null) [
--        ''
--          The following options are deprecated:
--            ${concatStringsSep "\n  " (map ({c, t}: t) (filter ({c, t}: c != null) [
--            { c = dmDefault; t = "- services.xserver.desktopManager.default"; }
--            { c = wmDefault; t = "- services.xserver.windowManager.default"; }
--            ]))}
--          Please use
--            services.xserver.displayManager.defaultSession = "${defaultSessionFromLegacyOptions}";
--          instead.
--        ''
--      ];
-+    services.displayManager.sessionData.wrapper = xsessionWrapper;
- 
-     services.xserver.displayManager.xserverBin = "${xorg.xorgserver.out}/bin/X";
- 
-@@ -449,7 +252,7 @@ in
- 
-     # Create desktop files and scripts for starting sessions for WMs/DMs
-     # that do not have upstream session files (those defined using services.{display,desktop,window}Manager.session options).
--    services.xserver.displayManager.sessionPackages =
-+    services.displayManager.sessionPackages =
-       let
-         dms = filter (s: s.manage == "desktop") cfg.displayManager.session;
-         wms = filter (s: s.manage == "window") cfg.displayManager.session;
-@@ -511,20 +314,14 @@ in
-             )
-             (cartesianProductOfSets { dm = dms; wm = wms; })
-           );
--
--    # Make xsessions and wayland sessions available in XDG_DATA_DIRS
--    # as some programs have behavior that depends on them being present
--    environment.sessionVariables.XDG_DATA_DIRS = lib.mkIf (cfg.displayManager.sessionPackages != [ ]) [
--      "${cfg.displayManager.sessionData.desktops}/share"
+-      {
+-        assertion = dmcfg.autoLogin.enable -> autoLoginSessionName != null;
+-        message = ''
+-          SDDM auto-login requires that services.xserver.displayManager.defaultSession is set.
+-        '';
+-      }
 -    ];
-   };
- 
-   imports = [
-     (mkRemovedOptionModule [ "services" "xserver" "displayManager" "desktopManagerHandlesLidAndPower" ]
-      "The option is no longer necessary because all display managers have already delegated lid management to systemd.")
--    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "logsXsession" ] [ "services" "xserver" "displayManager" "job" "logToFile" ])
--    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "logToJournal" ] [ "services" "xserver" "displayManager" "job" "logToJournal" ])
--    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "extraSessionFilesPackages" ] [ "services" "xserver" "displayManager" "sessionPackages" ])
-+    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "job" "logsXsession" ] [ "services" "displayManager" "logToFile" ])
-+    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "logToJournal" ] [ "services" "displayManager" "logToJournal" ])
-+    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "extraSessionFilesPackages" ] [ "services" "displayManager" "sessionPackages" ])
-   ];
- 
- }
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index a315a3ebf322..97351c5fd9fb 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -129,17 +129,17 @@ in
- {
-   imports = [
-     (mkRemovedOptionModule
--      [ "services" "xserver" "displayManager" "sddm" "themes" ]
--      "Set the option `services.xserver.displayManager.sddm.package' instead.")
-+      [ "services" "displayManager" "sddm" "themes" ]
-+      "Set the option `services.displayManager.sddm.package' instead.")
-     (mkRenamedOptionModule
--      [ "services" "xserver" "displayManager" "sddm" "autoLogin" "enable" ]
--      [ "services" "xserver" "displayManager" "autoLogin" "enable" ])
-+      [ "services" "displayManager" "sddm" "autoLogin" "enable" ]
-+      [ "services" "displayManager" "autoLogin" "enable" ])
-     (mkRenamedOptionModule
--      [ "services" "xserver" "displayManager" "sddm" "autoLogin" "user" ]
--      [ "services" "xserver" "displayManager" "autoLogin" "user" ])
-+      [ "services" "displayManager" "sddm" "autoLogin" "user" ]
-+      [ "services" "displayManager" "autoLogin" "user" ])
-     (mkRemovedOptionModule
--      [ "services" "xserver" "displayManager" "sddm" "extraConfig" ]
--      "Set the option `services.xserver.displayManager.sddm.settings' instead.")
-+      [ "services" "displayManager" "sddm" "extraConfig" ]
-+      "Set the option `services.displayManager.sddm.settings' instead.")
-   ];
- 
-   options = {
-@@ -281,6 +281,8 @@ in
-       }
-     ];
- 
-+    services.displayManager.execCmd = "exec /run/current-system/sw/bin/sddm";
-+
-     security.pam.services = {
-       sddm.text = ''
-         auth      substack      login
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index c5b168e608a4..c513bc64724f 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -639,6 +639,7 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable {
-+    services.displayManager.enable = true;
- 
-     services.xserver.displayManager.lightdm.enable =
-       let dmConf = cfg.displayManager;
-@@ -650,15 +651,6 @@ in
-                     || config.services.greetd.enable);
-       in mkIf (default) (mkDefault true);
- 
--    # so that the service won't be enabled when only startx is used
--    systemd.services.display-manager.enable  =
--      let dmConf = cfg.displayManager;
--          noDmUsed = !(dmConf.gdm.enable
--                    || dmConf.sddm.enable
--                    || dmConf.xpra.enable
--                    || dmConf.lightdm.enable);
--      in mkIf (noDmUsed) (mkDefault false);
 -
-     hardware.opengl.enable = mkDefault true;
- 
-     services.xserver.videoDrivers = mkIf (cfg.videoDriver != null) [ cfg.videoDriver ];
+-    services.displayManager.execCmd = "exec /run/current-system/sw/bin/sddm";
+-
+-    security.pam.services = {
+-      sddm.text = ''
+-        auth      substack      login
+-        account   include       login
+-        password  substack      login
+-        session   include       login
+-      '';
+-
+-      sddm-greeter.text = ''
+-        auth     required       pam_succeed_if.so audit quiet_success user = sddm
+-        auth     optional       pam_permit.so
+-
+-        account  required       pam_succeed_if.so audit quiet_success user = sddm
+-        account  sufficient     pam_unix.so
+-
+-        password required       pam_deny.so
+-
+-        session  required       pam_succeed_if.so audit quiet_success user = sddm
+-        session  required       pam_env.so conffile=/etc/pam/environment readenv=0
+-        session  optional       ${config.systemd.package}/lib/security/pam_systemd.so
+-        session  optional       pam_keyinit.so force revoke
+-        session  optional       pam_permit.so
+-      '';
+-
+-      sddm-autologin.text = ''
+-        auth     requisite pam_nologin.so
+-        auth     required  pam_succeed_if.so uid >= ${toString cfg.autoLogin.minimumUid} quiet
+-        auth     required  pam_permit.so
+-
+-        account  include   sddm
+-
+-        password include   sddm
+-
+-        session  include   sddm
+-      '';
+-    };
+-
+-    users.users.sddm = {
+-      createHome = true;
+-      home = "/var/lib/sddm";
+-      group = "sddm";
+-      uid = config.ids.uids.sddm;
+-    };
+-
+-    environment = {
+-      etc."sddm.conf".source = cfgFile;
+-      pathsToLink = [
+-        "/share/sddm"
+-      ];
+-      systemPackages = [ sddm ];
+-    };
+-
+-    users.groups.sddm.gid = config.ids.gids.sddm;
+-
+-    services = {
+-      dbus.packages = [ sddm ];
+-      xserver = {
+-        displayManager.job.execCmd = "exec /run/current-system/sw/bin/sddm";
+-        # To enable user switching, allow sddm to allocate TTYs/displays dynamically.
+-        tty = null;
+-        display = null;
+-      };
+-    };
+-
+-    systemd = {
+-      tmpfiles.packages = [ sddm ];
+-
+-      # We're not using the upstream unit, so copy these: https://github.com/sddm/sddm/blob/develop/services/sddm.service.in
+-      services.display-manager = {
+-        after = [
+-          "systemd-user-sessions.service"
+-          "getty@tty7.service"
+-          "plymouth-quit.service"
+-          "systemd-logind.service"
+-        ];
+-        conflicts = [
+-          "getty@tty7.service"
+-        ];
+-      };
+-    };
+-  };
+-}

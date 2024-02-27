@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_1.23.0_=E2=86=92_1.24.0?=
-Date: Tue, 27 Feb 2024 13:54:41 +0000
-Message-ID: <290872.merged.1709042081@nixpkgs.nixlore.dev>
-In-Reply-To: <290872@nixpkgs.nixlore.dev>
-References: <290872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.6.4 -> 1.6.5
+Date: Tue, 27 Feb 2024 13:55:47 +0000
+Message-ID: <290660.merged.1709042147@nixpkgs.nixlore.dev>
+In-Reply-To: <290660@nixpkgs.nixlore.dev>
+References: <290660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290872
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290660
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0be46e1ce3c416361f76252d197ea910914a8af.
+Merged into master as 9ae3907a091f1fdfba2df4d354d0ddad11cefa68.

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Yuzu updates for 2024-02-27
-Date: Tue, 27 Feb 2024 19:37:40 +0000
-Message-ID: <291878.merged.1709062660@nixpkgs.nixlore.dev>
-In-Reply-To: <291878@nixpkgs.nixlore.dev>
-References: <291878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jekyll: 4.3.1 -> 4.3.3
+Date: Tue, 27 Feb 2024 19:38:31 +0000
+Message-ID: <291659.r1904654325@nixpkgs.nixlore.dev>
+In-Reply-To: <291659@nixpkgs.nixlore.dev>
+References: <291659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291878
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291659#pullrequestreview-1904654325
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5c956262d950cd2accccbe6a1e7fe768d5efaad.
+Approved.
+
+Reviewed-by: benley <benley@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytraccar: 2.0.0 -> 2.1.0
-Date: Tue, 27 Feb 2024 20:29:05 +0000
-Message-ID: <288155.merged.1709065745@nixpkgs.nixlore.dev>
-In-Reply-To: <288155@nixpkgs.nixlore.dev>
-References: <288155@nixpkgs.nixlore.dev>
+Subject: Re: AWS CLI v2: urllib3 Dependency Version Issue
+Date: Tue, 27 Feb 2024 22:30:36 +0000
+Message-ID: <288382.c1967772031@nixpkgs.nixlore.dev>
+In-Reply-To: <288382@nixpkgs.nixlore.dev>
+References: <288382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288155
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288382#issuecomment-1967772031
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27eebe52bd255a1a7d5f612cc3fa754abfb13233.
+I just hit this due to #108516 and had success with this workaround:
+
+```console
+$ env --unset PYTHONPATH aws --version
+aws-cli/2.13.33 Python/3.11.6 Linux/6.1.79 source/x86_64.nixos.23 prompt/off
+```

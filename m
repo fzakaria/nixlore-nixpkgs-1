@@ -1,37 +1,15 @@
-From: "computerscience-person" <computerscience-person@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_cargo-shuttle_0.34.1_=E2=86=92_0.39.0?=
-Date: Tue, 27 Feb 2024 07:27:38 +0000
-Message-ID: <291752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.eigenpy: 3.3.0 -> 3.4.0
+Date: Tue, 27 Feb 2024 07:33:36 +0000
+Message-ID: <291699.c1965945773@nixpkgs.nixlore.dev>
+In-Reply-To: <291699@nixpkgs.nixlore.dev>
+References: <291699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291752
-X-GitHub-Login: computerscience-person
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291699#issuecomment-1965945773
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: cargo-shuttle
-- Latest released version: 0.39.0
-
-- Current version on the unstable channel: 0.34.1
-- Current version on the stable/release channel: 0.33.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@figsoda
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/291752
+Already open in https://github.com/NixOS/nixpkgs/pull/291596

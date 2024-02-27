@@ -1,30 +1,52 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
-Date: Tue, 27 Feb 2024 14:15:30 +0000
-Message-ID: <289044.rc1504307905@nixpkgs.nixlore.dev>
-In-Reply-To: <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
-References: <289044@nixpkgs.nixlore.dev> <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycelium: init at 0.4.2
+Date: Tue, 27 Feb 2024 15:13:25 +0000
+Message-ID: <288956.rc1504412910@nixpkgs.nixlore.dev>
+In-Reply-To: <288956.rc1504189244@nixpkgs.nixlore.dev>
+References: <288956@nixpkgs.nixlore.dev> <288956.rc1504189244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#discussion_r1504307905
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288956#discussion_r1504412910
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-idzip/default.nix b/pkgs/development/python-modules/python-idzip/default.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/by-name/my/mycelium/package.nix b/pkgs/by-name/my/mycelium/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
 > +
 > +  meta = with lib; {
-> +    description = "Seekable, gzip compatible, compression format";
-> +    homepage = "https://github.com/bauman/python-idzip";
-> +    changelog = "https://github.com/bauman/python-idzip/releases/tag/${version}";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ vizid ];
-> +    platforms = platforms.all;
+> +    description = "";
+> +    homepage = "https://github.com/threefoldtech/mycelium";
+> +    changelog = "https://github.com/threefoldtech/mycelium/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ matthewcroughan ];
+> +    mainProgram = "mycelium";
 
-```suggestion
+@flokli only on x86_64-linux, on aarch64-linux I get the following:
+
 ```
-Since we use `buildPythonPackage`, we don't need to set meta.platforms.
-https://github.com/NixOS/nixpkgs/blob/e0ab24c8ebb54145afa24b578cd5642d665ff27b/pkgs/development/interpreters/python/mk-python-derivation.nix#L321-L323
+mycelium>    Compiling futures-channel v0.3.30
+mycelium> error: linker `aarch64-linux-gnu-gcc` not found
+mycelium>   |
+mycelium>   = note: No such file or directory (os error 2)
+mycelium> error: could not compile `proc-macro2` (build script) due to previous error
+mycelium> warning: build failed, waiting for other jobs to finish...
+mycelium> error: could not compile `serde` (build script) due to previous error
+mycelium> error: could not compile `thiserror` (build script) due to previous error
+mycelium> error: could not compile `libc` (build script) due to previous error
+mycelium> error: could not compile `libc` (build script) due to previous error
+mycelium> error: could not compile `network-interface` (build s
+cript) due to previous error
+mycelium> error: could not compile `anyhow` (build script) due to previous error
+mycelium> error: could not compile `serde_json` (build script) due to previous error
+mycelium> error: could not compile `async-trait` (build script) due to previous error
+mycelium> error: could not compile `rustls` (build script) due to previous error
+mycelium> error: could not compile `semver` (build script) due to previous error
+mycelium> error: could not compile `rustix` (build script) due to previous error
+mycelium> error: could not compile `httparse` (build script) due to previous error
+mycelium> error: could not compile `rustversion` (build script) due to previous error
+mycelium> error: could not compile `typenum` (build script) due to previous error
+mycelium> error: could not compile `paste` (build script) due to previous error
+```

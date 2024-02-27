@@ -1,15 +1,19 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: whois on nixpkgs-23.11-darwin
-Date: Tue, 27 Feb 2024 15:39:11 +0000
-Message-ID: <290701.c1966842451@nixpkgs.nixlore.dev>
-In-Reply-To: <290701@nixpkgs.nixlore.dev>
-References: <290701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: add missing UseGateway key in the DHCPv4 section
+Date: Tue, 27 Feb 2024 15:57:12 +0000
+Message-ID: <290925.r1903969870@nixpkgs.nixlore.dev>
+In-Reply-To: <290925@nixpkgs.nixlore.dev>
+References: <290925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290701#issuecomment-1966842451
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290925#pullrequestreview-1903969870
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the unstable channel, new whois version builds on Darwin, so I think this build failure probably ought to be of low priority.
+Approved.
+
+The [other UseGateway](https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#UseGateway=1) was added in https://github.com/NixOS/nixpkgs/commit/4f442dde0ec8412d7eeb024dcb568620787901b3.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

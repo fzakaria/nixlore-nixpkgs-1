@@ -1,13 +1,13 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vault-unseal: init at 0.5.1
-Date: Tue, 27 Feb 2024 13:53:00 +0000
-Message-ID: <289855.rc1504270959@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 14:02:38 +0000
+Message-ID: <289855.rc1504285411@nixpkgs.nixlore.dev>
 In-Reply-To: <289855.rc1504053594@nixpkgs.nixlore.dev>
 References: <289855@nixpkgs.nixlore.dev> <289855.rc1504053594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289855#discussion_r1504270959
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289855#discussion_r1504285411
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-vjU4080uCId/73F7CJKDtk9b1siCPIZOaSczKMNf0LE=";
 > +  };
 
-I guess so but we will still need an `inherit version;` in the `buildGoModule`, as it still needs to be there.
+Yep, right you are

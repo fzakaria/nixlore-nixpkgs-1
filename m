@@ -1,17 +1,31 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: v2.2.0 -> v2.3.0
-Date: Tue, 27 Feb 2024 03:42:37 +0000
-Message-ID: <291582.r1902458606@nixpkgs.nixlore.dev>
-In-Reply-To: <291582@nixpkgs.nixlore.dev>
-References: <291582@nixpkgs.nixlore.dev>
+Subject: Package request: out-of-your-element
+Date: Tue, 27 Feb 2024 03:45:19 +0000
+Message-ID: <291727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291582#pullrequestreview-1902458606
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291727
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Matrix-Discord bridge with modern features.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://gitdab.com/cadence/out-of-your-element
+* source URL: https://gitdab.com/cadence/out-of-your-element
+* license: gpl3
+* platforms: all
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291727

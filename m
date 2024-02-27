@@ -1,20 +1,17 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.14.2 -> 0.15.0
-Date: Tue, 27 Feb 2024 15:07:16 +0000
-Message-ID: <291850.r1903790646@nixpkgs.nixlore.dev>
-In-Reply-To: <291850@nixpkgs.nixlore.dev>
-References: <291850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 5.1.6 -> 5.2.0, drop legacy builder
+Date: Tue, 27 Feb 2024 15:10:48 +0000
+Message-ID: <291646.c1966774075@nixpkgs.nixlore.dev>
+In-Reply-To: <291646@nixpkgs.nixlore.dev>
+References: <291646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291850#pullrequestreview-1903790646
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291646#issuecomment-1966774075
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks. Do you want to join the maintainers list?
 
-`A major theme for this release is stability: we have fixed a large number of crash bugs.`
-nice
-
-Reviewed-by: rski <rski@users.noreply.github.com>
+Yeah, I could help maintain this package

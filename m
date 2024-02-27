@@ -1,21 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dc3dd: remove darwin support
-Date: Tue, 27 Feb 2024 21:21:51 +0000
-Message-ID: <289780.c1967612352@nixpkgs.nixlore.dev>
-In-Reply-To: <289780@nixpkgs.nixlore.dev>
-References: <289780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spacy: 3.7.3 -> 3.7.4
+Date: Tue, 27 Feb 2024 23:54:08 +0000
+Message-ID: <289693.r1905032303@nixpkgs.nixlore.dev>
+In-Reply-To: <289693@nixpkgs.nixlore.dev>
+References: <289693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289780#issuecomment-1967612352
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289693#pullrequestreview-1905032303
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this patch patches the autotools but `autoreconfHook` is not used to rebuild the configure scripts so it seems to effectively do nothing.
-> 
-> the configure flags should be deleted.
-> 
-> darwin doesn't build.
-
-I will put platforms only to Linux
+`textacy` build solved by filing #290984

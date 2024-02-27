@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcbor: 0.10.2 -> 0.11.0
-Date: Tue, 27 Feb 2024 03:16:15 +0000
-Message-ID: <289711.merged.1709003775@nixpkgs.nixlore.dev>
-In-Reply-To: <289711@nixpkgs.nixlore.dev>
-References: <289711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
+Date: Tue, 27 Feb 2024 07:34:48 +0000
+Message-ID: <289598.r1902724939@nixpkgs.nixlore.dev>
+In-Reply-To: <289598@nixpkgs.nixlore.dev>
+References: <289598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289711
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#pullrequestreview-1902724939
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7dcecd7387ec772de3aea48455264adffd10d2c9.
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

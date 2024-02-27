@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.habluetooth: 2.4.0 -> 2.4.1
-Date: Tue, 27 Feb 2024 20:20:37 +0000
-Message-ID: <291194.c1967525998@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 20:24:26 +0000
+Message-ID: <291194.c1967531147@nixpkgs.nixlore.dev>
 In-Reply-To: <291194@nixpkgs.nixlore.dev>
 References: <291194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291194#issuecomment-1967525998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291194#issuecomment-1967531147
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

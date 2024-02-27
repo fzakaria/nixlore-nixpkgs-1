@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedb-cli: 0.42.0 -> 0.42.1
-Date: Tue, 27 Feb 2024 13:53:27 +0000
-Message-ID: <291792.merged.1709042007@nixpkgs.nixlore.dev>
-In-Reply-To: <291792@nixpkgs.nixlore.dev>
-References: <291792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] squirreldisk: init at 0.3.4
+Date: Tue, 27 Feb 2024 13:54:02 +0000
+Message-ID: <291785.c1966601364@nixpkgs.nixlore.dev>
+In-Reply-To: <291785@nixpkgs.nixlore.dev>
+References: <291785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291785#issuecomment-1966601364
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c471fdc8326fd78fe1dfdabb3dec3a3b0eb28ccf.
+```
+       > substituteStream(): ERROR: Invalid command line argument: --replace-fail
+```

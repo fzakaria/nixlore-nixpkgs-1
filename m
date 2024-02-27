@@ -1,22 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vorporeal" <vorporeal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC wrapper makes specifying some -march values for MIPS impossible
-Date: Tue, 27 Feb 2024 19:54:23 +0000
-Message-ID: <290621.c1967487759@nixpkgs.nixlore.dev>
-In-Reply-To: <290621@nixpkgs.nixlore.dev>
-References: <290621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: added initial linux support
+Date: Tue, 27 Feb 2024 20:18:08 +0000
+Message-ID: <290731.c1967522803@nixpkgs.nixlore.dev>
+In-Reply-To: <290731@nixpkgs.nixlore.dev>
+References: <290731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290621#issuecomment-1967487759
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290731#issuecomment-1967522803
+X-GitHub-Login: vorporeal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The MIPS platform examples seem to be specific to single GCC architectures.   I'm not sure why that is.  But you don't have to use them — the sets in pkgsCross are only supposed to be examples, and the underlying mechanism is much more flexible.
+Hey there, Warp dev here!
 
-This works fine:
-
-```ShellSession
-$ nix-shell --arg crossSystem '{config = "mips64-unknown-linux-gnuabi64";}' -p
-$ mips64-unknown-linux-gnuabi64-gcc -march=r4300 test.c
-```
+As people have said above, might be better to use either the .deb or the pacman (.pkg.tar.zst) package, as they include some amount of information about package dependencies.  The AppImage was our pre-release packaging format, and we're keeping it around, but the other packages might be a better source format.

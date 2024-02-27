@@ -1,52 +1,85 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudlogoffline: 1.1.4 -> 1.1.5
-Date: Tue, 27 Feb 2024 11:29:47 +0000
-Message-ID: <291793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudlogoffline: 1.1.4 -> 1.1.5
+Date: Tue, 27 Feb 2024 11:29:48 +0000
+Message-ID: <291793.patch.40095d718424@nixpkgs.nixlore.dev>
+In-Reply-To: <291793@nixpkgs.nixlore.dev>
+References: <291793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291793/commits/40095d71842402eaa90cbc4597b7079e0757bf18
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release: https://github.com/myzinsky/cloudLogOffline/releases/tag/1.1.5
-Changes: https://github.com/myzinsky/cloudLogOffline/compare/1.1.4...1.1.5
-
-Now uses Qt 6.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/cloudlogoffline/package.nix | 31 +++++++++++++--------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291793
-base-commit: 7d3c9aeca783e2af811a6dd5e97e88ce55babd9c
+diff --git a/pkgs/by-name/cl/cloudlogoffline/package.nix b/pkgs/by-name/cl/cloudlogoffline/package.nix
+index cc945302bf06..04e6f0ed2c32 100644
+--- a/pkgs/by-name/cl/cloudlogoffline/package.nix
++++ b/pkgs/by-name/cl/cloudlogoffline/package.nix
+@@ -1,15 +1,15 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, qt5
++, qt6
+ , makeDesktopItem
+ , copyDesktopItems
+ }:
+ stdenv.mkDerivation (self: {
+   pname = "cloudlogoffline";
+-  version = "1.1.4";
+-  rev = "185f294ec36d7ebe40e37d70148b15f58d60bf0d";
+-  hash = "sha256-UEi7q3NbTgkg4tSjiksEO05YE4yjRul4qB9hFPswnK0=";
++  version = "1.1.5";
++  rev = self.version;
++  hash = "sha256-CF56yk7hsM4M43le+CLy93oLyZ9kaqaRTFWtjJuF6Vo=";
+ 
+   src = fetchFromGitHub {
+     inherit (self) rev hash;
+@@ -18,20 +18,18 @@ stdenv.mkDerivation (self: {
+   };
+ 
+   nativeBuildInputs = [
+-    qt5.qmake
+-    qt5.wrapQtAppsHook
++    qt6.qmake
++    qt6.wrapQtAppsHook
+   ]
+   ++ lib.optionals (!stdenv.isDarwin) [
+     copyDesktopItems
+   ];
+ 
+   buildInputs = [
+-    qt5.qtbase
+-    qt5.qtgraphicaleffects
+-    qt5.qtlocation
+-    qt5.qtpositioning
+-    qt5.qtquickcontrols2
+-    qt5.qtsvg
++    qt6.qtbase
++    qt6.qtlocation
++    qt6.qtpositioning
++    qt6.qtsvg
+   ];
+ 
+   postPatch = let
+@@ -44,6 +42,15 @@ stdenv.mkDerivation (self: {
+   postInstall = lib.optionalString (!stdenv.isDarwin) ''
+     install -d $out/share/pixmaps
+     install -m644 images/logo_circle.svg $out/share/pixmaps/cloudlogoffline.svg
++  '' + lib.optionalString stdenv.isDarwin ''
++    # FIXME: For some reason, the Info.plist isn't copied correctly to
++    # the application bundle when building normally, instead creating an
++    # empty file. This doesn't happen when building in a dev shell with
++    # genericBuild.
++    # So, just copy the file manually.
++    plistPath="$out/Applications/CloudLogOffline.app/Contents/Info.plist"
++    [[ -s "$plistPath" ]] && { echo "expected Info.plist to be empty; workaround no longer needed?"; exit 1; }
++    install -m644 macos/Info.plist $out/Applications/CloudLogOffline.app/Contents/Info.plist
+   '';
+ 
+   desktopItems = lib.optionals (!stdenv.isDarwin) [

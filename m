@@ -1,46 +1,22 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/go: fix eval of `vendorSha256` accesses
-Date: Tue, 27 Feb 2024 10:30:58 +0000
-Message-ID: <291778.patch.daab39063fb0@nixpkgs.nixlore.dev>
-In-Reply-To: <291778@nixpkgs.nixlore.dev>
-References: <291778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cachier: 2.3.0 -> 3.0.0
+Date: Tue, 27 Feb 2024 10:33:05 +0000
+Message-ID: <291687.c1966250375@nixpkgs.nixlore.dev>
+In-Reply-To: <291687@nixpkgs.nixlore.dev>
+References: <291687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291778/commits/daab39063fb0057b356834f3bfc41b2275ca7786
-X-GitHub-Login: Korny666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291687#issuecomment-1966250375
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the change there was no way to poll for presence of
-`vendorSha256` attribute:
+Result of `nixpkgs-review pr 291687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; _3mux.vendorSha256 or "no hash"'
-       error: attribute 'vendorSha256' missing
-          292|     passthru = passthru // { inherit go goModules vendorHash; } // { inherit (args') vendorSha256; };
-             |                                                                     ^
+  4 packages built:
 
-After the change the poll happens as expected:
-
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; _3mux.vendorSha256 or "no hash"'
-    "no hash"
-
-(cherry picked from commit a1422a7f8f12b68e307b92b7daa254f412e9ff96)
----
- pkgs/build-support/go/module.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index d0fd8928c91a..2fb59c634829 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -289,7 +289,8 @@ let
- 
-     disallowedReferences = lib.optional (!allowGoReference) go;
- 
--    passthru = passthru // { inherit go goModules vendorHash; } // { inherit (args') vendorSha256; };
-+    passthru = passthru // { inherit go goModules vendorHash; }
-+                        // lib.optionalAttrs (args' ? vendorSha256 ) { inherit (args') vendorSha256; };
- 
-     meta = {
-       # Add default meta information
+- python311Packages.cachier
+- python311Packages.cachier.dist
+- python312Packages.cachier
+- python312Packages.cachier.dist

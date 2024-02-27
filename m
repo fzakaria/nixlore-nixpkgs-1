@@ -1,58 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ophcrack-cli: init at 3.8.0
-Date: Mon, 26 Feb 2024 18:29:17 +0000
-Message-ID: <290113.rc1503112999@nixpkgs.nixlore.dev>
-In-Reply-To: <290113.patch.0fee8b9f9f6f@nixpkgs.nixlore.dev>
-References: <290113@nixpkgs.nixlore.dev> <290113.patch.0fee8b9f9f6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: log build hooks as they run
+Date: Tue, 27 Feb 2024 01:01:35 +0000
+Message-ID: <290081.rc1503503065@nixpkgs.nixlore.dev>
+In-Reply-To: <290081.patch.ff372db9b4e4@nixpkgs.nixlore.dev>
+References: <290081@nixpkgs.nixlore.dev> <290081.patch.ff372db9b4e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290113#discussion_r1503112999
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290081#discussion_r1503503065
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/ophcrack-cli/package.nix b/pkgs/by-name/op/ophcrack-cli/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +  nativeBuildInputs = [ autoreconfHook libtool libsForQt5.wrapQtAppsHook ];
-> +  buildInputs = [ pkg-config zlib openssl freetype fontconfig libsForQt5.qtcharts gcc expat ];
-> +  dontWrapQtApps = true;
-> +  configureFlags = [ "CFLAGS=-I/usr/include/libxml2/libxml, --disable-gui" ];
-> +  buildPhase = ''
-> +    make
-> +  '';
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -50,6 +50,42 @@ getAllOutputNames() {
+>  ######################################################################
+>  # Hook handling.
+>  
+> +# Log a hook, to be run before the hook is actually called.
+> +# logging for "implicit" hooks -- the ones specified directly
+> +# in derivation's arguments -- is done in _callImplicitHook instead.
 
 ```suggestion
-
-  nativeBuildInputs = [ 
-    autoreconfHook 
-    libtool 
-    libsForQt5.wrapQtAppsHook 
-  ];
-
-  buildInputs = [ 
-    pkg-config 
-    zlib 
-    openssl 
-    freetype 
-    fontconfig 
-    libsForQt5.qtcharts 
-    gcc 
-    expat 
-  ];
-
-  dontWrapQtApps = true;
-  
-  configureFlags = [ 
-    "--disable-gui" 
-  ];
-
-  env.CFLAGS = toString [ 
-    "-I/usr/include/libxml2/libxml" 
-  ];
-
+# This only logs explicit hooks; "implicit" hooks, those specified directly
+# in a derivation's arguments, are logged in `_callImplicitHook` instead.
 ```
-
-P.S.: why GCC and  pkg-config?

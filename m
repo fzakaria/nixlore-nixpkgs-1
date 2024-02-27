@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squirreldisk: init at 0.3.4
-Date: Tue, 27 Feb 2024 10:53:24 +0000
-Message-ID: <291002.c1966285938@nixpkgs.nixlore.dev>
-In-Reply-To: <291002@nixpkgs.nixlore.dev>
-References: <291002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: unstable-2024-02-15 -> unstable-2024-02-25
+Date: Tue, 27 Feb 2024 11:11:39 +0000
+Message-ID: <290602.c1966316354@nixpkgs.nixlore.dev>
+In-Reply-To: <290602@nixpkgs.nixlore.dev>
+References: <290602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291002#issuecomment-1966285938
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290602#issuecomment-1966316354
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #291785
+We are debugging why this wasn't merged, probably something in the "merge if check suite completes" code is not working. you can try retriggering the bot

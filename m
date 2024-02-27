@@ -1,15 +1,17 @@
-From: "sreehax" <sreehax@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtgreet: init at 2.0.1
-Date: Tue, 27 Feb 2024 18:30:22 +0000
-Message-ID: <291531.c1967356420@nixpkgs.nixlore.dev>
-In-Reply-To: <291531@nixpkgs.nixlore.dev>
-References: <291531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymatgen: 2022.3.29 -> 2024.2.23, enable tests
+Date: Tue, 27 Feb 2024 19:28:29 +0000
+Message-ID: <291386.c1967449670@nixpkgs.nixlore.dev>
+In-Reply-To: <291386@nixpkgs.nixlore.dev>
+References: <291386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531#issuecomment-1967356420
-X-GitHub-Login: sreehax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291386#issuecomment-1967449670
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I feel like a NixOS module would be for the best no matter what because the package tries to create /var/lib/qtgreet during build which is obviously not gonna work so I suppress it, and we need something to automatically create that directory (systemd.tmpfiles.rules). I took a look at the flake you linked in the qtgreet issue and it has almost everything I want (personally I use sway instead of greetwl so that I can configure a keyboard layout). Regardless, it's a good starting point.
+That's.. bad. Assume it's a fault in the c extension.
+
+The temptation would be to disable the tests on aarch64-darwin, but really, what worse test failure can you get than a crash? Perhaps we should just disable it on aarch64-darwin entirely until someone can track it down.

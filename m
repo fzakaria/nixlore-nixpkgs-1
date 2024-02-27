@@ -1,19 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Tue, 27 Feb 2024 14:57:18 +0000
-Message-ID: <286522.r1903759039@nixpkgs.nixlore.dev>
-In-Reply-To: <286522@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appium-inspector: init at 2024.3.1
+Date: Tue, 27 Feb 2024 15:15:12 +0000
+Message-ID: <286487.rc1504417168@nixpkgs.nixlore.dev>
+In-Reply-To: <286487.patch.11a38e6cc597@nixpkgs.nixlore.dev>
+References: <286487@nixpkgs.nixlore.dev> <286487.patch.11a38e6cc597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#pullrequestreview-1903759039
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286487#discussion_r1504417168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, makeWrapper
+> +, electron_13
+> +, makeDesktopItem
+> +, stdenv
+> +, lib
+> +}:
+> +let
+> +  electron = electron_13;
 
-Been using this since kde2nix and recently switched to nixpkgs master with this applied on top. No notable issues.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+This is very old, can't we use something newer?

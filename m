@@ -1,32 +1,46 @@
-From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kyverno-chainsaw
-Date: Tue, 27 Feb 2024 17:34:04 +0000
-Message-ID: <291891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rope: 1.9.0 -> 1.12.0
+Date: Tue, 27 Feb 2024 17:34:08 +0000
+Message-ID: <291884.c1967265373@nixpkgs.nixlore.dev>
+In-Reply-To: <291884@nixpkgs.nixlore.dev>
+References: <291884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291891
-X-GitHub-Login: Sanskarzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291884#issuecomment-1967265373
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 291884` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Chainsaw is a tool developed to run end to end tests in Kubernetes clusters.
+  28 packages built:
 
-**Metadata**
-
-* homepage URL: https://kyverno.github.io/chainsaw/latest/
-* source URL: https://github.com/kyverno/chainsaw
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/291891
+- nixpkgs-pytools (python311Packages.nixpkgs-pytools)
+- nixpkgs-pytools.dist (python311Packages.nixpkgs-pytools.dist)
+- python311Packages.pyls-flake8
+- python311Packages.pyls-flake8.dist
+- python311Packages.pyls-isort
+- python311Packages.pyls-isort.dist
+- python311Packages.pyls-memestra
+- python311Packages.pyls-memestra.dist
+- python311Packages.pyls-spyder
+- python311Packages.pyls-spyder.dist
+- python311Packages.pylsp-mypy
+- python311Packages.pylsp-mypy.dist
+- python311Packages.pylsp-rope
+- python311Packages.pylsp-rope.dist
+- python311Packages.python-lsp-black
+- python311Packages.python-lsp-black.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.python-lsp-server
+- python311Packages.python-lsp-server.dist
+- python311Packages.rope
+- python311Packages.rope.dist
+- spyder (python311Packages.spyder)
+- spyder.dist (python311Packages.spyder.dist)
+- python312Packages.nixpkgs-pytools
+- python312Packages.nixpkgs-pytools.dist
+- python312Packages.rope
+- python312Packages.rope.dist

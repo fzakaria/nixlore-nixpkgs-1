@@ -1,32 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slack-cli.meta.maintainers: drop myself
-Date: Tue, 27 Feb 2024 13:04:48 +0000
-Message-ID: <291831.patch.4c09f5c9b986@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-remote-hg.meta.maintainers: drop myself
+Date: Tue, 27 Feb 2024 13:04:49 +0000
+Message-ID: <291831.patch.f8ccf0d7f683@nixpkgs.nixlore.dev>
 In-Reply-To: <291831@nixpkgs.nixlore.dev>
 References: <291831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291831/commits/4c09f5c9b98625244bd9cf2f55e7ef3a8c74b518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291831/commits/f8ccf0d7f68370d037b732d44bc2d029e198dbc1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3162ba9f28814574068a7175ac1eb8358906b54d)
+I use git-cinnabar now.
+
+(cherry picked from commit 873a4ad363df2dca599cec5838e35c01c0419b8c)
 ---
- pkgs/tools/networking/slack-cli/default.nix | 2 +-
+ pkgs/applications/version-management/git-remote-hg/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-index ed6a817058cd..56248107115e 100644
---- a/pkgs/tools/networking/slack-cli/default.nix
-+++ b/pkgs/tools/networking/slack-cli/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.qyliss ];
-+    maintainers = [ ];
-     mainProgram = "slack";
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/applications/version-management/git-remote-hg/default.nix b/pkgs/applications/version-management/git-remote-hg/default.nix
+index b76f7515eba6..57741a076385 100644
+--- a/pkgs/applications/version-management/git-remote-hg/default.nix
++++ b/pkgs/applications/version-management/git-remote-hg/default.nix
+@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://github.com/mnauw/git-remote-hg";
+     description = "Semi-official Mercurial bridge from Git project";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ qyliss ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
    };
+ }

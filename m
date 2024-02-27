@@ -1,15 +1,17 @@
-From: "haakemon" <haakemon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Plasticity
-Date: Tue, 27 Feb 2024 21:04:18 +0000
-Message-ID: <290204.c1967585542@nixpkgs.nixlore.dev>
-In-Reply-To: <290204@nixpkgs.nixlore.dev>
-References: <290204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/podman: pass proxy variables to podman API
+Date: Tue, 27 Feb 2024 21:51:10 +0000
+Message-ID: <290449.r1904881935@nixpkgs.nixlore.dev>
+In-Reply-To: <290449@nixpkgs.nixlore.dev>
+References: <290449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290204#issuecomment-1967585542
-X-GitHub-Login: haakemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290449#pullrequestreview-1904881935
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works a lot better with `--use-gl=desktop`, but max fps now seems capped to 60. But the app is now usable 😁
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

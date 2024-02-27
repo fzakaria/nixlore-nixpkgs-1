@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thomaslepoix" <thomaslepoix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `update-lingering` activation script is broken
-Date: Mon, 26 Feb 2024 22:33:00 +0000
-Message-ID: <283769.c1965440855@nixpkgs.nixlore.dev>
-In-Reply-To: <283769@nixpkgs.nixlore.dev>
-References: <283769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix a bug in applyPatches trivial builder
+Date: Tue, 27 Feb 2024 00:15:26 +0000
+Message-ID: <283887.c1965562796@nixpkgs.nixlore.dev>
+In-Reply-To: <283887@nixpkgs.nixlore.dev>
+References: <283887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283769#issuecomment-1965440855
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283887#issuecomment-1965562796
+X-GitHub-Login: thomaslepoix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great
-
-so is someone able to take this on? @ToxicFrog
+@infinisil Maybe you are the right person to ping for this?

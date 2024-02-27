@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyipp: 0.14.4 -> 0.14.5
-Date: Tue, 27 Feb 2024 14:14:34 +0000
-Message-ID: <291819.merged.1709043274@nixpkgs.nixlore.dev>
-In-Reply-To: <291819@nixpkgs.nixlore.dev>
-References: <291819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlock: remove unneeded dependencies from build
+Date: Tue, 27 Feb 2024 14:15:35 +0000
+Message-ID: <291842.c1966648817@nixpkgs.nixlore.dev>
+In-Reply-To: <291842@nixpkgs.nixlore.dev>
+References: <291842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291819
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291842#issuecomment-1966648817
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4188f7c211871179677971d557ccaac9d16a37b.
+They weren't "added by mistake", they were intentional. If they're incorrect, I'd like to know why. The build logs explicitly state that the dependencies were needed.

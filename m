@@ -1,23 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.haskell-language-server: Correct dependency versions
-Date: Tue, 27 Feb 2024 23:39:51 +0000
-Message-ID: <290606.c1967917166@nixpkgs.nixlore.dev>
-In-Reply-To: <290606@nixpkgs.nixlore.dev>
-References: <290606@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gegl:_0.4.46_=E2=86=92_0.4.48?=
+Date: Tue, 27 Feb 2024 23:40:33 +0000
+Message-ID: <290698.merged.1709077233@nixpkgs.nixlore.dev>
+In-Reply-To: <290698@nixpkgs.nixlore.dev>
+References: <290698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290606#issuecomment-1967917166
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290698
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. In my opinion you don’t need to @ the person who opened the current haskell-updates PR every time you open a Haskell PR.
-
-OK, fair enough. :+1:
-
-> 2. I suggest replacing the extra-packages entries by a default-package-overrides entry. That will also make the Nix changes obsolete.
-
-Ahh I get it now. Fixed and pushed.
-
-Thanks @maralorn.
+Merged into master as 5d1b96ebf291b4d0695613d914914d163e99638d.

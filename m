@@ -1,15 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2023-10-13 -> 2024-02-26
-Date: Tue, 27 Feb 2024 11:02:41 +0000
-Message-ID: <291593.merged.1709031761@nixpkgs.nixlore.dev>
-In-Reply-To: <291593@nixpkgs.nixlore.dev>
-References: <291593@nixpkgs.nixlore.dev>
+Subject: Package request: SpeechRecognition
+Date: Tue, 27 Feb 2024 11:04:24 +0000
+Message-ID: <291788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291593
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291788
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c3c153f4ebd47dd4661398e6090e39a10ab38b6.
+**Project description**
+Library for performing speech recognition, with support for several engines and APIs, online and offline.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/SpeechRecognition/
+* source URL: https://github.com/Uberi/speech_recognition
+* license: bsd
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291788

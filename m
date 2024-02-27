@@ -1,17 +1,26 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-dotenv: 1.0.0 -> 1.0.1
-Date: Tue, 27 Feb 2024 15:26:55 +0000
-Message-ID: <291461.c1966813905@nixpkgs.nixlore.dev>
-In-Reply-To: <291461@nixpkgs.nixlore.dev>
-References: <291461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add electron-chromedriver
+Date: Tue, 27 Feb 2024 15:49:23 +0000
+Message-ID: <291414.c1966865803@nixpkgs.nixlore.dev>
+In-Reply-To: <291414@nixpkgs.nixlore.dev>
+References: <291414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291461#issuecomment-1966813905
-X-GitHub-Login: mihaimaruseac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291414#issuecomment-1966865803
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the reviewers added by Github when I switched the base branch :( I should have moved the PR to draft before doing the switch and move back to ready state after it was done. Do you want me to close this and reopen?
+Hi and welcome to nixpkgs :)
+Your PR looks good to me at first glance.
+Thank you for following our maze of contributing guidelines and whatnot :p
 
-Regarding commit message, thank you, I've updated it
+One question came to mind my mind (as `chromium` maintainer) before I look any further into this though:
+
+The "original" `chromedriver` (for `chromium`) needs to be kept in sync with each major version (which is why `chromedriver` part of our `chromium` version bumps).
+
+I would assume this is also the case with `electron-chromedriver` and `electron`.
+Can you comment on this?
+We maintain multiple major versions of `electron` in nixpkgs at each time.
+Do we need multiple `electron-chromedriver` version due to this as well? :eyes:

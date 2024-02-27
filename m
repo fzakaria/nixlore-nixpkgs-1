@@ -1,19 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.8.5 -> 2.8.6
-Date: Tue, 27 Feb 2024 22:15:37 +0000
-Message-ID: <291876.r1904920417@nixpkgs.nixlore.dev>
-In-Reply-To: <291876@nixpkgs.nixlore.dev>
-References: <291876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.5.3 -> 2.5.4
+Date: Tue, 27 Feb 2024 22:20:07 +0000
+Message-ID: <291904.c1967742065@nixpkgs.nixlore.dev>
+In-Reply-To: <291904@nixpkgs.nixlore.dev>
+References: <291904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291876#pullrequestreview-1904920417
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291904#issuecomment-1967742065
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+ofborg fails because of #285554

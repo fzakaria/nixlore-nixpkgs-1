@@ -1,44 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rope: 1.9.0 -> 1.12.0
-Date: Tue, 27 Feb 2024 17:56:45 +0000
-Message-ID: <291884.c1967302003@nixpkgs.nixlore.dev>
-In-Reply-To: <291884@nixpkgs.nixlore.dev>
-References: <291884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-02-22 -> 2024-02-27
+Date: Tue, 27 Feb 2024 17:57:43 +0000
+Message-ID: <291894.r1904385647@nixpkgs.nixlore.dev>
+In-Reply-To: <291894@nixpkgs.nixlore.dev>
+References: <291894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291884#issuecomment-1967302003
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291894#pullrequestreview-1904385647
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291884` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  26 packages built:
-
-- nixpkgs-pytools (python311Packages.nixpkgs-pytools)
-- nixpkgs-pytools.dist (python311Packages.nixpkgs-pytools.dist)
-- python311Packages.pyls-flake8
-- python311Packages.pyls-flake8.dist
-- python311Packages.pyls-isort
-- python311Packages.pyls-isort.dist
-- python311Packages.pyls-memestra
-- python311Packages.pyls-memestra.dist
-- python311Packages.pyls-spyder
-- python311Packages.pyls-spyder.dist
-- python311Packages.pylsp-mypy
-- python311Packages.pylsp-mypy.dist
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python311Packages.python-lsp-black
-- python311Packages.python-lsp-black.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.python-lsp-server
-- python311Packages.python-lsp-server.dist
-- python311Packages.rope
-- python311Packages.rope.dist
-- python312Packages.nixpkgs-pytools
-- python312Packages.nixpkgs-pytools.dist
-- python312Packages.rope
-- python312Packages.rope.dist
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

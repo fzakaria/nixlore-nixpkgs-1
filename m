@@ -1,42 +1,19 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-unseal: init at 0.5.1
-Date: Tue, 27 Feb 2024 11:08:05 +0000
-Message-ID: <289855.rc1504053594@nixpkgs.nixlore.dev>
-In-Reply-To: <289855.patch.dce1f4888be5@nixpkgs.nixlore.dev>
-References: <289855@nixpkgs.nixlore.dev> <289855.patch.dce1f4888be5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-nut-exporter: use extraFlags, add nutVariables option
+Date: Tue, 27 Feb 2024 11:11:03 +0000
+Message-ID: <289863.r1903213508@nixpkgs.nixlore.dev>
+In-Reply-To: <289863@nixpkgs.nixlore.dev>
+References: <289863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289855#discussion_r1504053594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289863#pullrequestreview-1903213508
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vault-unseal/package.nix b/pkgs/by-name/va/vault-unseal/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  version = "0.5.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "lrstanley";
-> +    repo = "vault-unseal";
-> +    rev = "v${version}";
-> +    hash = "sha256-vjU4080uCId/73F7CJKDtk9b1siCPIZOaSczKMNf0LE=";
-> +  };
+Approved.
 
-```suggestion
-let
-	version = "0.5.1";
-in
-buildGoModule {
-  pname = "vault-unseal";
+LGTM, thanks!
 
-  src = fetchFromGitHub {
-    owner = "lrstanley";
-    repo = "vault-unseal";
-    rev = "v${version}";
-    hash = "sha256-vjU4080uCId/73F7CJKDtk9b1siCPIZOaSczKMNf0LE=";
-  };
-```
-
-Can we drop the `rec`?
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

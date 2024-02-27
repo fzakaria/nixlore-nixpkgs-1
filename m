@@ -1,44 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.14.2 -> 0.15.0
-Date: Tue, 27 Feb 2024 14:08:05 +0000
-Message-ID: <291850.patch.5358ec0de17f@nixpkgs.nixlore.dev>
-In-Reply-To: <291850@nixpkgs.nixlore.dev>
-References: <291850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lomiri.suru-icon-theme: 20.05.1 -> 2024.02.1
+Date: Tue, 27 Feb 2024 14:08:41 +0000
+Message-ID: <291791.r1903613912@nixpkgs.nixlore.dev>
+In-Reply-To: <291791@nixpkgs.nixlore.dev>
+References: <291791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291850/commits/5358ec0de17f3e2a7e0d966bc3ea04549d09d9fd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291791#pullrequestreview-1903613912
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/golang/tools/compare/gopls/v0.14.2...gopls/v0.15.0
----
- pkgs/development/tools/language-servers/gopls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
-index c7bf7da64d24..b1a2fa72d445 100644
---- a/pkgs/development/tools/language-servers/gopls/default.nix
-+++ b/pkgs/development/tools/language-servers/gopls/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gopls";
--  version = "0.14.2";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     rev = "gopls/v${version}";
--    hash = "sha256-hcicI5ka6m0W2Sj8IaxNsLfIc97eR8SKKp81mJvM2GM=";
-+    hash = "sha256-Ii3c7zqMC/CeSv6X7wSgUdCkVbP+bxDuUcqPKIeE3Is=";
-   };
- 
-   modRoot = "gopls";
--  vendorHash = "sha256-jjUTRLRySRy3sfUDfg7cXRiDHk1GWHijgEA5XjS+9Xo=";
-+  vendorHash = "sha256-i6Pa2cMxf97LKVy6ZVyPvjAVbQHaF84RAO0dM/dgk/Y=";
- 
-   doCheck = false;
- 
+Result of `nixpkgs-review pr 291791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  25 packages built:
+
+- ayatana-indicator-datetime
+- ayatana-indicator-session
+- libayatana-common
+- lomiri.content-hub
+- lomiri.content-hub.dev
+- lomiri.content-hub.examples
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-security-privacy
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-ui-extras
+- lomiri.lomiri-ui-toolkit
+- lomiri.lomiri-ui-toolkit.dev
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.morph-browser
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.suru-icon-theme
+- lomiri.telephony-service
+
+---
+
+LGTM, new gestures icon works:
+
+![image](https://github.com/NixOS/nixpkgs/assets/23431373/47b514e7-71d5-46d5-9a64-fd3010356e4e)
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

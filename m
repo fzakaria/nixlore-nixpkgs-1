@@ -1,17 +1,23 @@
-From: "9p4" <9p4@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_babl:_0.1.106_=E2=86=92_0.1.108?=
-Date: Tue, 27 Feb 2024 14:57:45 +0000
-Message-ID: <290700.rc1504382992@nixpkgs.nixlore.dev>
-In-Reply-To: <290700.rc1501258112@nixpkgs.nixlore.dev>
-References: <290700@nixpkgs.nixlore.dev> <290700.rc1501258112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: added initial linux support
+Date: Tue, 27 Feb 2024 14:59:06 +0000
+Message-ID: <290731.c1966742676@nixpkgs.nixlore.dev>
+In-Reply-To: <290731@nixpkgs.nixlore.dev>
+References: <290731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290700#discussion_r1504382992
-X-GitHub-Login: 9p4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290731#issuecomment-1966742676
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+I tested it two days ago, and it worked fine for now. The only problem was that some directories are unavailable (like `/etc/nixos`).
 
-I see now. I'll put together a patch.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.6, NixOS, 23.11 (Tapir), 23.11.4575.526d051b128b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixpkgs-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`

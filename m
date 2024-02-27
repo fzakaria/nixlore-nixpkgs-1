@@ -1,15 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckdb: 0.9.2 -> 0.10.0, python3Packages.sqlglot:20.9.0 -> 21.1, duckdb-engine: 0.9.2 -> 0.11.1
-Date: Tue, 27 Feb 2024 13:51:39 +0000
-Message-ID: <288913.merged.1709041899@nixpkgs.nixlore.dev>
-In-Reply-To: <288913@nixpkgs.nixlore.dev>
-References: <288913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
+Date: Tue, 27 Feb 2024 14:15:30 +0000
+Message-ID: <289044.rc1504307905@nixpkgs.nixlore.dev>
+In-Reply-To: <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
+References: <289044@nixpkgs.nixlore.dev> <289044.patch.fa6812067d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288913
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044#discussion_r1504307905
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc3cc0f88427d69de8009241c462fcbec8fafa57.
+> diff --git a/pkgs/development/python-modules/python-idzip/default.nix b/pkgs/development/python-modules/python-idzip/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Seekable, gzip compatible, compression format";
+> +    homepage = "https://github.com/bauman/python-idzip";
+> +    changelog = "https://github.com/bauman/python-idzip/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ vizid ];
+> +    platforms = platforms.all;
+
+```suggestion
+```
+Since we use `buildPythonPackage`, we don't need to set meta.platforms.
+https://github.com/NixOS/nixpkgs/blob/e0ab24c8ebb54145afa24b578cd5642d665ff27b/pkgs/development/interpreters/python/mk-python-derivation.nix#L321-L323

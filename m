@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
-Date: Wed, 21 Feb 2024 06:07:53 +0000
-Message-ID: <270372.c1955957972@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 21:11:44 +0000
+Message-ID: <270372.c1967596563@nixpkgs.nixlore.dev>
 In-Reply-To: <270372@nixpkgs.nixlore.dev>
 References: <270372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#issuecomment-1955957972
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#issuecomment-1967596563
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is about as far as I got. I couldn't get it to download any mods or run any games through either the GUI or the CLI.
-
-Specific error messages from the command line might shed some light on this. Would you mind posting the logs?
+I haven't forgotten about this, I just don't have much time at the moment. I wasn't actually getting any errors while installing mods, it just failed silently with the CLI and and through the browser. I will take a closer look soon.

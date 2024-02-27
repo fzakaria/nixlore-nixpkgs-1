@@ -1,51 +1,160 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.2 -> 1.0.0-beta.3
-Date: Tue, 27 Feb 2024 06:55:52 +0000
-Message-ID: <291335.r1902662183@nixpkgs.nixlore.dev>
-In-Reply-To: <291335@nixpkgs.nixlore.dev>
-References: <291335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.cherrypy: 18.8.0 -> 18.9.0
+Date: Tue, 27 Feb 2024 07:19:58 +0000
+Message-ID: <291170.c1965928727@nixpkgs.nixlore.dev>
+In-Reply-To: <291170@nixpkgs.nixlore.dev>
+References: <291170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291335#pullrequestreview-1902662183
-X-GitHub-Login: jalil-salame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291170#issuecomment-1965928727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 291170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Successful nixpkgs-review run
-```console
-$ nix run nixpkgs#nixpkgs-review -- pr 291335
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/291335/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 27, done.
-remote: Counting objects: 100% (19/19), done.
-remote: Compressing objects: 100% (8/8), done.
-remote: Total 27 (delta 13), reused 11 (delta 11), pack-reused 8
-Unpacking objects: 100% (27/27), 288.49 KiB | 2.72 MiB/s, done.
-From https://github.com/NixOS/nixpkgs
-   c8208f98aba6..da3cc41b1f86  master                -> refs/nixpkgs-review/0
- * [new ref]                   refs/pull/291335/head -> refs/nixpkgs-review/1
-$ git worktree add /home/jalil/.cache/nixpkgs-review/pr-291335/nixpkgs da3cc41b1f866abd6255336deed1082655e3aa9d
-Preparing worktree (detached HEAD da3cc41b1f86)
-Updating files: 100% (39701/39701), done.
-HEAD is now at da3cc41b1f86 Merge pull request #291695 from r-ryantm/auto-update/wxformbuilder
-$ git merge --no-commit --no-ff 503df1ef98e71271b3df2c6f4096573cef7490bd
-Auto-merging nixos/doc/manual/release-notes/rl-2405.section.md
-Auto-merging pkgs/top-level/all-packages.nix
-Automatic merge went well; stopped before committing as requested
-$ nix build --nix-path nixpkgs=/home/jalil/.cache/nixpkgs-review/pr-291335/nixpkgs nixpkgs-overlays=/tmp/tmp4zmo6h2r --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/jalil/.cache/nixpkgs-review/pr-291335/build.nix
+  24 packages marked as broken and skipped:
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/291335
+- python311Packages.mapbox
+- python311Packages.mapbox.dist
+- python312Packages.cachecontrol
+- python312Packages.cachecontrol.dist
+- python312Packages.cherrypy
+- python312Packages.cherrypy-cors
+- python312Packages.cherrypy-cors.dist
+- python312Packages.cherrypy.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.mapbox
+- python312Packages.mapbox.dist
+- python312Packages.pylxd
+- python312Packages.pylxd.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
+- python312Packages.ws4py
+- python312Packages.ws4py.dist
+- spring
+- springLobby
 
-2 packages blacklisted:
-nixos-install-tools tests.nixos-functions.nixos-test
+  14 packages failed to build:
 
-2 packages built:
-himalaya vimPlugins.himalaya-vim
+- ceph
+- ceph-client
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man
+- frigate
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- samba4Full
+- samba4Full.dev
+- samba4Full.man
 
-$ /nix/store/nzkd2mf4792r7aia5fw3f7libpk2rxyj-nix-2.18.1/bin/nix-shell /home/jalil/.cache/nixpkgs-review/pr-291335/shell.nix --nix-path nixpkgs=/home/jalil/.cache/nixpkgs-review/pr-291335/nixpkgs nixpkgs-overlays=/tmp/tmp4zmo6h2r
-```
+  98 packages built:
 
-Reviewed-by: jalil-salame <jalil-salame@users.noreply.github.com>
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- clevis.man
+- coreboot-configurator
+- cwltool
+- cwltool.dist
+- dblatexFull
+- disorderfs
+- emojione
+- fim
+- flexget
+- flexget.dist
+- hackneyed
+- hikounomizu
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- k40-whisperer
+- kabeljau
+- kakounePlugins.rep
+- luksmeta
+- mate.mate-utils
+- material-cursors
+- mnemosyne
+- mnemosyne.dist
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pdm
+- pdm.dist
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- pop-gtk-theme
+- python311Packages.cachecontrol
+- python311Packages.cachecontrol.dist
+- python311Packages.cherrypy
+- python311Packages.cherrypy-cors
+- python311Packages.cherrypy-cors.dist
+- python311Packages.cherrypy.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.pyalgotrade
+- python311Packages.pyalgotrade.dist
+- python311Packages.pylxd
+- python311Packages.pylxd.dist
+- python311Packages.pytest-services
+- python311Packages.pytest-services.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python311Packages.scikit-bio
+- python311Packages.scikit-bio.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.ws4py
+- python311Packages.ws4py.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.pytest-services
+- python312Packages.pytest-services.dist
+- sabnzbd
+- tang
+- tang.man
+- tebreak
+- tebreak.dist
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui

@@ -1,27 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roon-tui: init at 0.3.0
-Date: Tue, 27 Feb 2024 02:57:41 +0000
-Message-ID: <291476.rc1503570860@nixpkgs.nixlore.dev>
-In-Reply-To: <291476.patch.fdd3d04748dd@nixpkgs.nixlore.dev>
-References: <291476@nixpkgs.nixlore.dev> <291476.patch.fdd3d04748dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: 2.9.64 -> 2.9.65
+Date: Tue, 27 Feb 2024 03:02:34 +0000
+Message-ID: <291497.merged.1709002954@nixpkgs.nixlore.dev>
+In-Reply-To: <291497@nixpkgs.nixlore.dev>
+References: <291497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291476#discussion_r1503570860
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291497
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roon-tui/package.nix b/pkgs/by-name/ro/roon-tui/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "A Roon Remote for the terminal";
-> +    homepage = "https://github.com/TheAppgineer/roon-tui";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ MichaelCDormann ];
-> +    platforms = [ "x86_64-linux" ];
-
-this could use a [meta.mainProgram](https://nixos.org/manual/nixpkgs/stable/#var-meta-mainProgram) key
+Merged into master as ba195b10cc77767b2b2ac6e01fb7045f8d29f137.

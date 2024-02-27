@@ -1,17 +1,55 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NiklasGollenstede" <NiklasGollenstede@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.xxhash: init at 0.2
-Date: Tue, 27 Feb 2024 16:17:18 +0000
-Message-ID: <291851.c1966926259@nixpkgs.nixlore.dev>
-In-Reply-To: <291851@nixpkgs.nixlore.dev>
-References: <291851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnxruntime: fix evaluation with cudaSupport
+Date: Tue, 27 Feb 2024 16:20:42 +0000
+Message-ID: <291874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291851#issuecomment-1966926259
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291874
+X-GitHub-Login: NiklasGollenstede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I re-added ctypes to both the buildInputs and propagatedBuildInputs
+## Description of changes
 
-This is not needed. But you have to take care of spelling “propagated” properly.
+I don't understand how this slipped in #260745 (great work @autrimpo, tanks!), but my config refused to evaluate after updating pos that PR.
+
+`lib.cmakeFeature` requires both its arguments to be strings, not derivations. This fixes that.
+
+## Things done
+
+`(import ./. { config = { allowUnfree = true; cudaSupport = true; }; }).onnxruntime` now evaluates.
+
+I'll also test whether it builds on `x64` and whether it does anything productive, but that'll take time (and this PR does not change anything about that).
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291874
+base-commit: b15b3854da424a85aea77a6d949fc8bcf9835720

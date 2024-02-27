@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blahaj: enable mt by default and add static
-Date: Tue, 27 Feb 2024 14:38:59 +0000
-Message-ID: <270608.r1903702534@nixpkgs.nixlore.dev>
-In-Reply-To: <270608@nixpkgs.nixlore.dev>
-References: <270608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Systemd netboot
+Date: Tue, 27 Feb 2024 21:44:18 +0000
+Message-ID: <270611.c1967659426@nixpkgs.nixlore.dev>
+In-Reply-To: <270611@nixpkgs.nixlore.dev>
+References: <270611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608#pullrequestreview-1903702534
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#issuecomment-1967659426
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+Updated to just use #286176 which really works well!

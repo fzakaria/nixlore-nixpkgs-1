@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-chef: 0.1.63 -> 0.1.64
-Date: Tue, 27 Feb 2024 10:42:05 +0000
-Message-ID: <291781.patch.049895583c39@nixpkgs.nixlore.dev>
-In-Reply-To: <291781@nixpkgs.nixlore.dev>
-References: <291781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2024.2.3 -> 2024.2.4
+Date: Tue, 27 Feb 2024 10:45:22 +0000
+Message-ID: <291712.merged.1709030722@nixpkgs.nixlore.dev>
+In-Reply-To: <291712@nixpkgs.nixlore.dev>
+References: <291712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291781/commits/049895583c39455f027523a36cd5cb9db4864844
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291712
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-chef/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-chef/default.nix b/pkgs/development/tools/rust/cargo-chef/default.nix
-index 986c70a16fb2..69788f43c2ce 100644
---- a/pkgs/development/tools/rust/cargo-chef/default.nix
-+++ b/pkgs/development/tools/rust/cargo-chef/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-chef";
--  version = "0.1.63";
-+  version = "0.1.64";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-AkkLK1WQFOevKAv+jGd4ofDMmM8l0oJOV9liYJETtIk=";
-+    sha256 = "sha256-TjmtL/0rr/rJPdWSjL6zD3H49Qhg6YE7irS1xjyc3OA=";
-   };
- 
--  cargoHash = "sha256-iqAi+V3AZ+OhR/c9FJSUa8Fon16rpD0B2o5zsGown9U=";
-+  cargoHash = "sha256-1SZZva0b7/0FGqZO4RL5gMnpG+xZwKqLU1Fgv54ewNM=";
- 
-   meta = with lib; {
-     description = "A cargo-subcommand to speed up Rust Docker builds using Docker layer caching";
+Merged into master as ef1dcd61dd2ed68f0105107d302f8e8f7fb1f85b.

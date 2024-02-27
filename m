@@ -1,19 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elf-info: init at 0.3.0
-Date: Tue, 27 Feb 2024 08:26:59 +0000
-Message-ID: <291322.r1902832976@nixpkgs.nixlore.dev>
-In-Reply-To: <291322@nixpkgs.nixlore.dev>
-References: <291322@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 08:28:53 +0000
+Message-ID: <291322.rc1503826766@nixpkgs.nixlore.dev>
+In-Reply-To: <291322.rc1503823212@nixpkgs.nixlore.dev>
+References: <291322@nixpkgs.nixlore.dev> <291322.rc1503823212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291322#pullrequestreview-1902832976
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291322#discussion_r1503826766
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/el/elf-info/package.nix b/pkgs/by-name/el/elf-info/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Inspect and dissect an ELF file with pretty formatting";
+> +    homepage = "https://github.com/kevin-lesenechal/elf-info";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ viperML ];
+> +    mainProgram = "elf";
+> +  };
+> +}
 
-Minor style nit, but otherwise LGTM.
-
-Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
+This was the direct output of nix-init, perhaps we should change nix-init to prevent more style nit's.

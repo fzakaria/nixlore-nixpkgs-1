@@ -1,30 +1,49 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unstableGitUpdater produces version numbers that do not comply with version naming guidelines
-Date: Tue, 27 Feb 2024 03:48:37 +0000
-Message-ID: <291729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "cachix: 1.7 -> 1.7.1"
+Date: Tue, 27 Feb 2024 04:20:40 +0000
+Message-ID: <291730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291729
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291730
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[the package naming rules](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming) say in no uncertain terms "The version attribute must start with a digit".
+This reverts commit c6da730ebbe59fbd95d725b09c73213220bbc604.
 
-however, a very large number of packages do not follow this naming guideline.  almost all of these have a version starting with `unstable-`.  on one occasion i was even instructed to change a version starting with a digit to a version starting with `unstable-`
+## Description of changes
 
-either common practice is wrong, or the documentation is wrong.
+## Things done
 
-my suggested fix would be to tweak the documentation to match common practice: versions must begin with a number, or the string `unstable-` followed by a YYYY-MM-DD date.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/291729
+GitHub: https://github.com/NixOS/nixpkgs/pull/291730
+base-commit: 860a2c5921f100906d8c711d29a5f62bc283b588

@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Tue, 27 Feb 2024 09:20:17 +0000
-Message-ID: <286522.r1902962366@nixpkgs.nixlore.dev>
-In-Reply-To: <286522@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: unstable-2023-10-01 -> 1.32.2
+Date: Tue, 27 Feb 2024 11:03:08 +0000
+Message-ID: <286163.merged.1709031788@nixpkgs.nixlore.dev>
+In-Reply-To: <286163@nixpkgs.nixlore.dev>
+References: <286163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#pullrequestreview-1902962366
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286163
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Running this already since a few weeks with only very minor bugs
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 1d15da73696356de646b86a1b5cb090a9a5f8778.

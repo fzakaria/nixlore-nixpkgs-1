@@ -1,19 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlock: remove unneeded dependencies from build
-Date: Tue, 27 Feb 2024 13:40:09 +0000
-Message-ID: <291842.c1966574710@nixpkgs.nixlore.dev>
-In-Reply-To: <291842@nixpkgs.nixlore.dev>
-References: <291842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.106.0 -> 3.107.0
+Date: Tue, 27 Feb 2024 13:40:21 +0000
+Message-ID: <291652.merged.1709041221@nixpkgs.nixlore.dev>
+In-Reply-To: <291652@nixpkgs.nixlore.dev>
+References: <291652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291842#issuecomment-1966574710
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291652
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- hyprlock
+Merged into master as 9cc5c928c483671b55b7b6c3f41d37cb812c794d.

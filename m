@@ -1,15 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame2003-plus: unstable-2024-02-21 -> unstable-2024-02-26
-Date: Tue, 27 Feb 2024 14:23:53 +0000
-Message-ID: <291834.merged.1709043833@nixpkgs.nixlore.dev>
-In-Reply-To: <291834@nixpkgs.nixlore.dev>
-References: <291834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.LaTeXML: 0.8.7 -> 0.8.8
+Date: Tue, 27 Feb 2024 14:24:12 +0000
+Message-ID: <291766.r1903660546@nixpkgs.nixlore.dev>
+In-Reply-To: <291766@nixpkgs.nixlore.dev>
+References: <291766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291834
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291766#pullrequestreview-1903660546
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82f123906708f3d5609963f31b375e30b196a40e.
+Approved.
+
+LGTM, thanks
+
+Result of `nixpkgs-review pr 291766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- perl536Packages.LaTeXML
+- perl536Packages.LaTeXML.tex
+- perl538Packages.LaTeXML
+- perl538Packages.LaTeXML.tex
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

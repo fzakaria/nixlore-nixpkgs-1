@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: Support systemd initrd
-Date: Tue, 27 Feb 2024 20:52:03 +0000
-Message-ID: <291750.c1967568168@nixpkgs.nixlore.dev>
-In-Reply-To: <291750@nixpkgs.nixlore.dev>
-References: <291750@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mmctl:_9.2.2_=E2=86=92_9.5.1,_use_override_on_m?= =?utf-8?q?attermost?=
+Date: Tue, 27 Feb 2024 21:00:26 +0000
+Message-ID: <291906.c1967580118@nixpkgs.nixlore.dev>
+In-Reply-To: <291906@nixpkgs.nixlore.dev>
+References: <291906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291750#issuecomment-1967568168
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291906#issuecomment-1967580118
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/217173
+I prefer not to be added as a maintainer of mattermost. Apart from that, looks good to me!

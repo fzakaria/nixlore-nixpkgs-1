@@ -1,30 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cosh: init at unstable-2024-01-27
-Date: Tue, 27 Feb 2024 07:08:38 +0000
-Message-ID: <290513.rc1503736146@nixpkgs.nixlore.dev>
-In-Reply-To: <290513.patch.520f54bb47e5@nixpkgs.nixlore.dev>
-References: <290513@nixpkgs.nixlore.dev> <290513.patch.520f54bb47e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rpl: 1.10 -> 1.15.5
+Date: Tue, 27 Feb 2024 08:07:39 +0000
+Message-ID: <290482.c1965991558@nixpkgs.nixlore.dev>
+In-Reply-To: <290482@nixpkgs.nixlore.dev>
+References: <290482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290513#discussion_r1503736146
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290482#issuecomment-1965991558
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosh/package.nix b/pkgs/by-name/co/cosh/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/tomhrr/cosh";
-> +    description = "A concatenative command-line shell written in Rust";
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ binarycat ];
-> +    platforms = platforms.linux;
-
-```suggestion
-    platforms = platforms.linux;
-    mainProgram = "cosh";
-```
+Successfully created backport PR for `release-23.11`:
+- #291754

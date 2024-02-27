@@ -1,23 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mu: 1.10.8 -> 1.12.0
-Date: Tue, 27 Feb 2024 09:54:42 +0000
-Message-ID: <291173.c1966177826@nixpkgs.nixlore.dev>
-In-Reply-To: <291173@nixpkgs.nixlore.dev>
-References: <291173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] poetry: 1.7.1 -> 1.8.1
+Date: Tue, 27 Feb 2024 10:11:10 +0000
+Message-ID: <291404.c1966208098@nixpkgs.nixlore.dev>
+In-Reply-To: <291404@nixpkgs.nixlore.dev>
+References: <291404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291173#issuecomment-1966177826
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291404#issuecomment-1966208098
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- cld2
-- emacsPackages.mu4e
-- lbdb
-- mu
-- mu.mu4e
+Thanks for creating this PR! Poetry 1.8.1 was released yesterday, maybe it makes sense to package this version instead of 1.8.0?

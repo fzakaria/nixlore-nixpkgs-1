@@ -1,15 +1,72 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.5.3 -> 2.5.4
-Date: Tue, 27 Feb 2024 22:10:43 +0000
-Message-ID: <291904.c1967717848@nixpkgs.nixlore.dev>
-In-Reply-To: <291904@nixpkgs.nixlore.dev>
-References: <291904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kord: fix build due to changed compiler features
+Date: Tue, 27 Feb 2024 22:11:53 +0000
+Message-ID: <291930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291904#issuecomment-1967717848
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291930
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build paperless-ngx paperless-ngx.passthru.tests
+The rust feature `no_coverage` has been replaced by one called `coverage_attribute` (and respective `#[no_coverage]` declarations must now be annotated as `#[coverage(off)]`. Because of this, the build of `kord` fails on current versions of the Rust compiler.
+
+Upstream has already resolved these issues [^1], but there haven't been any new releases since these fixes have been committed to trunk. This change pulls the respective patch in using `fetchpatch` for now -- this patch should be removable with the next release.
+
+[^1]: https://github.com/twitchax/kord/commit/fa9bb979b17d77f54812a915657c3121f76c5d82
+
+Failing Hydra build: https://hydra.nixos.org/build/250755802
+Hydra log: https://hydra.nixos.org/build/250755802/nixlog/1
+
+Relevant log excerpt:
+```
+error[E0557]: feature has been removed
+  --> src/lib.rs:49:12
+   |
+49 | #![feature(no_coverage)]
+   |            ^^^^^^^^^^^ feature has been removed
+   |
+   = note: renamed to `coverage_attribute`
+
+error: cannot find attribute `no_coverage` in this scope
+    --> src/core/chord.rs:1233:7
+     |
+1233 |     #[no_coverage]
+     |       ^^^^^^^^^^^ help: a built-in attribute with a similar name exists: `coverage`
+```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291930
+base-commit: f9477e3a752d1b4b129b3adcb4fc2fa430627c11

@@ -1,23 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Tue, 27 Feb 2024 08:53:16 +0000
-Message-ID: <276376.rc1503862753@nixpkgs.nixlore.dev>
-In-Reply-To: <276376.rc1438889139@nixpkgs.nixlore.dev>
-References: <276376@nixpkgs.nixlore.dev> <276376.rc1438889139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unl0kr: 2.0.0 -> 2.0.3
+Date: Tue, 27 Feb 2024 12:37:10 +0000
+Message-ID: <276539.c1966453073@nixpkgs.nixlore.dev>
+In-Reply-To: <276539@nixpkgs.nixlore.dev>
+References: <276539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1503862753
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276539#issuecomment-1966453073
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emacsclient-commands/package.nix b/pkgs/by-name/em/emacsclient-commands/package.nix
-> @@ -0,0 +1,28 @@
-> +{ pkgs, lib, stdenv, fetchFromGitHub, buildGoModule, runCommandLocal }:
-> +
-> +buildGoModule rec {
-> +  pname = "emacsclient-commands";
-> +  version = "0.0.0-unstable-2023-09-22";
-
-For future reference - the current convention is `0-unstable-DATE` if there are no releases/tags
+note that upstream `unl0kr` has been consolidated into the [BuffyBox project](https://gitlab.com/postmarketOS/buffybox/-/tree/master/unl0kr). 2.0.3 remains the latest release at the moment though.

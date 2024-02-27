@@ -1,86 +1,36 @@
-From: "sarahec" <sarahec@nextquestion.net>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Tue, 27 Feb 2024 23:22:10 +0000
-Message-ID: <291938.patch.cd6e28ab9d31@nixpkgs.nixlore.dev>
-In-Reply-To: <291938@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev>
+Subject: Thoughts on `isInOldestRelease`
+Date: Tue, 27 Feb 2024 23:22:34 +0000
+Message-ID: <291939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938/commits/cd6e28ab9d310bdedd16e73292c3139e6ec5c53f
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291939
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/textnets/default.nix       | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+This `isInOldestRelease` function is super confusing, but I'm pretty sure it's meant to be used when you introduce a new feature (`substitutions` here) to deprecate a feature (`replacements` here).
 
-diff --git a/pkgs/development/python-modules/textnets/default.nix b/pkgs/development/python-modules/textnets/default.nix
-index f0dd9ab9a650..2ba5ff701919 100644
---- a/pkgs/development/python-modules/textnets/default.nix
-+++ b/pkgs/development/python-modules/textnets/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , cairocffi
--, cython
-+, cython_3
- , fetchPypi
- , igraph
- , leidenalg
-@@ -9,6 +9,7 @@
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-+, pythonRelaxDepsHook
- , scipy
- , setuptools
- , spacy
-@@ -21,22 +22,25 @@
- 
- buildPythonPackage rec {
-   pname = "textnets";
--  version = "0.9.3";
-+  version = "0.9.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fx2S43IqpSMsfJow26jB/D27dyUFQ1PlXP1rbUIZPPQ=";
-+    hash = "sha256-4154ytzo1QpwhKA1BkVMss9fNIkysnClW/yfSVlX33M=";
-   };
- 
-   nativeBuildInputs = [
--    cython
-+    pythonRelaxDepsHook
-+    cython_3
-     poetry-core
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [ "igraph" "leidenalg" ];
-+
-   propagatedBuildInputs = [
-     cairocffi
-     igraph
-@@ -59,10 +63,14 @@ buildPythonPackage rec {
-     "textnets"
-   ];
- 
-+  # Enables the package to find the cythonized .so files during testing. See #255262
-+  preCheck = ''
-+    rm -r textnets
-+  '';
-+
-   disabledTests = [
--    # Test fails: A warning is triggered because of a deprecation notice by pandas.
--    # TODO: Try to re-enable it when pandas is updated to 2.1.1
--    "test_corpus_czech"
-+    # Test fails: Throws a UserWarning asking the user to install `textnets[fca]`.
-+    "test_context"
-   ];
- 
-   meta = with lib; {
+So the "is in oldest release" terminology refers to the new feature being in the oldest supported release.
+
+If the warning was unconditional, the problem is that third-party projects that aim to support all stable NixOS releases will struggle during the 1 month period in which there's two stable releases, because:
+- The new feature isn't usable because the previous release didn't support it
+- The old feature would always give a warning and users would complain about this
+
+So the third-party project could either:
+- Ignore the user complaints about the warning until the previous release isn't supported anymore anyways
+- Implement some logic to use the new feature conditionally on the new release. But this seems barely worth it for that 1 month period.
+
+By using `isInOldestRelease` here, there's no warning for the old feature during the 1 month period where both releases are stable. Therefore no users will be upset.
+
+Though this does push the problem around a bit, because as soon as the previous release isn't supported anymore, the warning will start appearing. So in order to actually avoid warnings for users, the third-party project has to synchronise releases to NixOS, which doesn't seem ideal.
+
+It might be better to have a version of `isInOldestRelease` that is delayed by one more release, such that third-party projects have an entire release cycle to start using the new feature.
+
+_Originally posted by @infinisil in https://github.com/NixOS/nixpkgs/pull/287364#discussion_r1505134740_
+
+Ping @roberth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291939

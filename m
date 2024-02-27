@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python311Packages.botocore: 1.33.6 -> 1.34.49, python311Packages.s3transfer: 0.8.2 -> 0.10.0, python311Packages.boto3: 1.33.6 -> 1.34.49
-Date: Tue, 27 Feb 2024 11:43:12 +0000
-Message-ID: <291110.rc1504094335@nixpkgs.nixlore.dev>
-In-Reply-To: <291110.rc1501608200@nixpkgs.nixlore.dev>
-References: <291110@nixpkgs.nixlore.dev> <291110.rc1501608200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: 18.6.4 -> 18.6.5
+Date: Tue, 27 Feb 2024 11:58:51 +0000
+Message-ID: <291403.merged.1709035131@nixpkgs.nixlore.dev>
+In-Reply-To: <291403@nixpkgs.nixlore.dev>
+References: <291403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291110#discussion_r1504094335
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291403
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-> @@ -29,7 +32,7 @@ buildPythonPackage rec {
->      jmespath
->      s3transfer
->    ];
-> -
-> +core --commit --b
-
-Yes, thanks.
+Merged into master as 230a30763390754b9cda311db5388135062d3335.

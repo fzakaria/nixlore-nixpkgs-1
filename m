@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 8.21.1 -> 8.21.3
-Date: Tue, 27 Feb 2024 04:40:17 +0000
-Message-ID: <291736.patch.f852899e960d@nixpkgs.nixlore.dev>
-In-Reply-To: <291736@nixpkgs.nixlore.dev>
-References: <291736@nixpkgs.nixlore.dev>
+Subject: Build failure: Prometheus module in NixOS GCE VM
+Date: Tue, 27 Feb 2024 04:57:34 +0000
+Message-ID: <291737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291736/commits/f852899e960db957c54b1bd7b1121724ba5d4e7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291737
+X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/rqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/servers/sql/rqlite/default.nix b/pkgs/servers/sql/rqlite/default.nix
-index 4a3ab9d6832c..66f2ce9ad74e 100644
---- a/pkgs/servers/sql/rqlite/default.nix
-+++ b/pkgs/servers/sql/rqlite/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "rqlite";
--  version = "8.21.1";
-+  version = "8.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "rqlite";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-u6LmzqlRmG8uCl5acGlkqo2pt/vKkc/xuZQhq51gVfY=";
-+    sha256 = "sha256-YnCa0gv+loI+PeQHZWar7GpEhqvQo1AwIj5LGTol3k0=";
-   };
- 
-   vendorHash = "sha256-onR4n6ok6y9APRwGjBoMISbidGDVw19D48TkogRp1uM=";
+Steps to reproduce the behavior:
+1. clone [example repo](https://github.com/dmvianna/hash-mismatch) (Don't worry, it is small)
+2. run `nix build #example`
+
+It fails in my machine (Fedora Linux running single user `nix`), but it succeeds in NixOS.
+
+### Build log
+
+[Full log](https://github.com/dmvianna/hash-mismatch/commit/d086288289b600512086c0584fcf651e85948485)
+
+### Additional context
+
+There is a _hash mismatch_ in `/nix/store/jvfhzshp2djbh9lk3jxrscb8dnq90a4d-rules-checkrules-checked`, which is not a file, but a symlink to `/nix/store/79anwpzm0jsz27yfyh52y71skvrv8s2k-prometheus.rules`. The most aggravating thing is that the latter is an **empty file**, both in my machine and in the other machines that build successfully.
+
+## What did I try already?
+
+- `nix build #example --option build-fallback true` -- fails as above
+- `nix store verify --all --no-trust` -- returns nothing
+- `rm -rf /nix`;
+  `rm -rf ~/.cache/nix ~/.nix-channels ~/.nix-defexpr
+  ~/.nix-profile`; `sudo rm -rf /etc/nix`;
+  `sh <(curl -L https://nixos.org/nix/install) --no-daemon`
+  -- removing **Nix** and reinstalling it did not fix the problem
+- `nix flake update` -- still failing the same way
+- Update the `nix`  binary from 2.19 to 2.20.3 -- no change
+
+### Notify maintainers
+
+@Drakonis @erdnaxe @tilpner @h7x4
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.5-200.fc39.x86_64, Fedora Linux, 39 (Workstation Edition), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.20.3`
+ - nixpkgs: `/home/dmvianna/.nix-defexpr/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291737

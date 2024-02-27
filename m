@@ -1,15 +1,15 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poetry: 1.7.1 -> 1.8.1
-Date: Tue, 27 Feb 2024 10:11:10 +0000
-Message-ID: <291404.c1966208098@nixpkgs.nixlore.dev>
-In-Reply-To: <291404@nixpkgs.nixlore.dev>
-References: <291404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-releaser: 0.1.2 -> 0.1.3
+Date: Tue, 27 Feb 2024 10:30:32 +0000
+Message-ID: <291522.merged.1709029832@nixpkgs.nixlore.dev>
+In-Reply-To: <291522@nixpkgs.nixlore.dev>
+References: <291522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291404#issuecomment-1966208098
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291522
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for creating this PR! Poetry 1.8.1 was released yesterday, maybe it makes sense to package this version instead of 1.8.0?
+Merged into master as 919a0e6242f9bfb9efa20b7671ac035ae422a070.

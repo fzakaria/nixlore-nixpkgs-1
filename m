@@ -1,34 +1,50 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: init at 2.10.1
-Date: Tue, 27 Feb 2024 22:45:00 +0000
-Message-ID: <291647.c1967811590@nixpkgs.nixlore.dev>
-In-Reply-To: <291647@nixpkgs.nixlore.dev>
-References: <291647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.fileset: Fix tests on Darwin, more POSIX
+Date: Tue, 27 Feb 2024 22:45:53 +0000
+Message-ID: <291933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291647#issuecomment-1967811590
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291933
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm, i might not really get the RFC yet:
+## Description of changes
 
-```
-$ nix-build -A localai --with-tts
-error: unexpected argument '--with-tts'
-$ nix run nixpkgs#nixpkgs-review -- pr 291647 --with-tts
-usage: /nix/store/i47y1c2dcsr877irqrc81qgrlcmhzgip-nixpkgs-review-2.10.3/bin/nixpkgs-review
-$ nix run nixpkgs#nixpkgs-review -- pr 291647 --extra-nixpkgs-config '{ with_tts = true; }'
-1 package built:
-local-ai
-$ ./results/local-ai/bin/.local-ai-wrapped
-http://localhost:8080
-$ curl http://localhost:8080/tts -H "Content-Type: application/json" -d '{
-  "input": "Hello world",
-  "model": "tts"
-}'
-{"error":{"code":500,"message":"grpc process not found: /tmp/localai/backend_data/backend-assets/grpc/piper. some backends(stablediffusion, tts) require LocalAI compiled with GO_TAGS","type":""}}
-```
+This was found when trying to [run the fileset tests on Darwin](https://github.com/NixOS/nix/pull/9546#issuecomment-1967409445), which mysteriously fail:
 
-moreover tho, would it be possible to get `BUILD_TYPE=clblas` supported here as well by say a `with_clblas` maybe?
+    test case at lib/fileset/tests.sh:342 failed: toSource { root = "/nix/store/foobar"; fileset = ./.; } should have errored with this regex pattern:
+
+    .fileset.toSource: `root` \(/nix/store/foobar\) is a string-like value, but it should be a path instead.
+    \s*Paths in strings are not supported by `lib.fileset`, use `lib.sources` or derivations instead.
+
+    but this was the actual error:
+
+    error: lib.fileset.toSource: `root` (/nix/store/foobar) is a string-like value, but it should be a path instead.
+        Paths in strings are not supported by `lib.fileset`, use `lib.sources` or derivations instead.
+
+After dissecting this, I find out that apparently `\s` works on Linux, but not on Darwin for some reason!
+
+From the bash source code, it looks like `<regex.h>` with `REG_EXTENDED` is used for all platforms the same, so there's nothing odd there. It's almost impossible to know where `<regex.h>` comes from, but it looks to be a POSIX thing.
+
+So after digging through the almost impossible to find [POSIX specifications](https://pubs.opengroup.org/onlinepubs/007908799/xbd/re.html#tag_007_003_005), I can indeed confirm that there's no mention of `\s` or the like!
+
+_However_, there is a mention of `[[:blank:]]`, which indeed does work on Darwin too! So we'll use that instead.
+
+## Things done
+
+- [x] Tested that this now works on both Linux and Darwin
+
+---
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291933
+base-commit: 98684f4504e98c11b69cae8b9e1a7031e4989a3d

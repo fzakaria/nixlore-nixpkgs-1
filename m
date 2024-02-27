@@ -1,15 +1,16 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipset: 7.19 -> 7.21
-Date: Tue, 27 Feb 2024 11:05:41 +0000
-Message-ID: <285987.merged.1709031941@nixpkgs.nixlore.dev>
-In-Reply-To: <285987@nixpkgs.nixlore.dev>
-References: <285987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: 6.1 -> 6.6
+Date: Tue, 27 Feb 2024 13:40:00 +0000
+Message-ID: <285845.c1966574412@nixpkgs.nixlore.dev>
+In-Reply-To: <285845@nixpkgs.nixlore.dev>
+References: <285845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285987
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285845#issuecomment-1966574412
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d422aeafc8780e1efe49f5891b70685d9c05c40.
+I suspected we should've checked -small before merging.  This broke `nixosTests.nfs3.simple`
+https://hydra.nixos.org/build/251337696

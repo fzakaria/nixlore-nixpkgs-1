@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-releaser: 0.1.2 -> 0.1.3
-Date: Tue, 27 Feb 2024 10:30:32 +0000
-Message-ID: <291522.merged.1709029832@nixpkgs.nixlore.dev>
-In-Reply-To: <291522@nixpkgs.nixlore.dev>
-References: <291522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs.pkgs.seq: stop shadowing it
+Date: Tue, 27 Feb 2024 10:34:35 +0000
+Message-ID: <291416.rc1504009580@nixpkgs.nixlore.dev>
+In-Reply-To: <291416.rc1503568945@nixpkgs.nixlore.dev>
+References: <291416@nixpkgs.nixlore.dev> <291416.rc1503568945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291522
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291416#discussion_r1504009580
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 919a0e6242f9bfb9efa20b7671ac035ae422a070.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+> @@ -60,12 +60,6 @@ self: let
+>          else super.org-transclusion;
+>        rcirc-menu = markBroken super.rcirc-menu; # Missing file header
+>        cl-lib = null; # builtin
+> -      cl-print = null; # builtin
+
+That commit is removed and now all three of them remain unchanged.

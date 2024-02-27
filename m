@@ -1,51 +1,50 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cntb: 1.4.6 -> 1.4.8
-Date: Tue, 27 Feb 2024 12:07:01 +0000
-Message-ID: <291808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cntb: 1.4.6 -> 1.4.8
+Date: Tue, 27 Feb 2024 12:07:02 +0000
+Message-ID: <291808.patch.799100a30ee7@nixpkgs.nixlore.dev>
+In-Reply-To: <291808@nixpkgs.nixlore.dev>
+References: <291808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291808/commits/799100a30ee705b69460cb58c9d483191793415f
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `cntb`, removing the directory `docs` directory is not necessary anymore now ([here](https://github.com/NixOS/nixpkgs/pull/255854#issuecomment-1727208281) some context on why it was)
-
-If ofborg passes for Darwin I would say to merge it.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cn/cntb/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291808
-base-commit: 39412c01a104cbc7a12a51a5b9de074d1f7b44a9
+diff --git a/pkgs/by-name/cn/cntb/package.nix b/pkgs/by-name/cn/cntb/package.nix
+index 78e5f16f303c..98364e8f9a88 100644
+--- a/pkgs/by-name/cn/cntb/package.nix
++++ b/pkgs/by-name/cn/cntb/package.nix
+@@ -3,23 +3,18 @@
+ , fetchFromGitHub
+ }: buildGoModule rec {
+   pname = "cntb";
+-  version = "1.4.6";
++  version = "1.4.8";
+ 
+   src = fetchFromGitHub {
+     owner = "contabo";
+     repo = "cntb";
+-    rev = "v${version}";
+-    hash = "sha256-bvWNcEUSSHEk8fwwPdowATGEHIAj+TN8Z+A156sPVtA=";
+-    # docs contains two files with the same name but different cases,
+-    # this leads to a different hash on case insensitive filesystems (e.g. darwin)
+-    postFetch = ''
+-      rm -rf $out/openapi/docs
+-    '';
++    rev = version;
++    hash = "sha256-Cj1PO82JeztThFAHR4/8UyqKrodgxBqVDMDsun3iGDo=";
+   };
+ 
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-++y2C3jYuGZ0ovRFoxeqnx7S9EwoOZBJ5zxeLGWjkqc=";
++  vendorHash = "sha256-4PhLUUtlnRh2dKkeVD7rZDDVP0eTDVAohvLLftQxQyE=";
+ 
+   meta = with lib; {
+     description = "CLI tool for managing your products from Contabo like VPS and VDS";

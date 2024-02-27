@@ -1,53 +1,58 @@
 From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ollama: 0.1.26 -> 0.1.27
-Date: Tue, 27 Feb 2024 06:39:29 +0000
-Message-ID: <291748.patch.58b1edd61020@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ollama: override kernelPackages with nvidia driver
+Date: Tue, 27 Feb 2024 06:39:30 +0000
+Message-ID: <291748.patch.5c143f03663e@nixpkgs.nixlore.dev>
 In-Reply-To: <291748@nixpkgs.nixlore.dev>
 References: <291748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291748/commits/58b1edd610202191c4da0529d798dfc451b95f60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291748/commits/5c143f03663eb59a7a1eac4b24b7c034abc4f483
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Instead of setting linuxPackages to a singleton set with nvidia_x11,
+override the system's kernelPackages with the nvidia driver.
+This is more semantically correct, though doesn't change any behavior.
 ---
- pkgs/tools/misc/ollama/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ nixos/modules/services/misc/ollama.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-index 32b7f5fcbfc3..7a0fea0c116b 100644
---- a/pkgs/tools/misc/ollama/default.nix
-+++ b/pkgs/tools/misc/ollama/default.nix
-@@ -24,7 +24,14 @@
- 
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index 0d3574a2bac0..7784f3170cef 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -1,11 +1,13 @@
+ { config, lib, pkgs, ... }:
  let
-   pname = "ollama";
--  version = "0.1.26";
-+  version = "0.1.27";
-+  src = fetchFromGitHub {
-+    owner = "jmorganca";
-+    repo = "ollama";
-+    rev = "v${version}";
-+    hash = "sha256-+ayby+yVknFHLTyLjMAPMnOTMSzTKqzi9caN/TppcEg=";
-+    fetchSubmodules = true;
-+  };
+-  inherit (lib.types) nullOr enum;
++  inherit (lib) types;
  
-   validAccel = lib.assertOneOf "ollama.acceleration" acceleration [ null "rocm" "cuda" ];
- 
-@@ -74,14 +81,6 @@ let
-       buildGoModule.override { stdenv = overrideCC stdenv gcc12; }
-     else
-       buildGoModule;
--
--  src = fetchFromGitHub {
--    owner = "jmorganca";
--    repo = "ollama";
--    rev = "v${version}";
--    hash = "sha256-Kw3tt9ayEMgI2V6OeaOkWfNwqfCL7MDD/nN5iXk5LnY=";
--    fetchSubmodules = true;
--  };
-   preparePatch = patch: hash: fetchpatch {
-     url = "file://${src}/llm/patches/${patch}";
-     inherit hash;
+   cfg = config.services.ollama;
+   ollamaPackage = cfg.package.override {
+     inherit (cfg) acceleration;
+-    linuxPackages.nvidia_x11 = config.hardware.nvidia.package;
++    linuxPackages = config.boot.kernelPackages.overrideAttrs {
++      nvidia_x11 = config.hardware.nvidia.package;
++    };
+   };
+ in
+ {
+@@ -15,14 +17,14 @@ in
+         lib.mdDoc "Server for local large language models"
+       );
+       listenAddress = lib.mkOption {
+-        type = lib.types.str;
++        type = types.str;
+         default = "127.0.0.1:11434";
+         description = lib.mdDoc ''
+           Specifies the bind address on which the ollama server HTTP interface listens.
+         '';
+       };
+       acceleration = lib.mkOption {
+-        type = nullOr (enum [ "rocm" "cuda" ]);
++        type = types.nullOr (types.enum [ "rocm" "cuda" ]);
+         default = null;
+         example = "rocm";
+         description = lib.mdDoc ''

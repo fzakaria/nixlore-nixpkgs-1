@@ -1,56 +1,52 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmv: 2.5.1 -> 2.6
-Date: Tue, 27 Feb 2024 19:58:56 +0000
-Message-ID: <291912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmv: 2.5.1 -> 2.6
+Date: Tue, 27 Feb 2024 19:58:57 +0000
+Message-ID: <291912.patch.5df62e8e4304@nixpkgs.nixlore.dev>
+In-Reply-To: <291912@nixpkgs.nixlore.dev>
+References: <291912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291912/commits/5df62e8e430462e134ec5f97d4242995b54b6de8
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #287711. Works for me:
-```
-$ echo 1 > 1.txt
-$ echo 2 > 2.txt
-$ ./result/bin/mmv -a "*.txt" "out.txt"   
-$ cat out.txt
-1
-2
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/mmv/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291912
-base-commit: b5c956262d950cd2accccbe6a1e7fe768d5efaad
+diff --git a/pkgs/tools/misc/mmv/default.nix b/pkgs/tools/misc/mmv/default.nix
+index c8ce33207787..f2d2bd81ae11 100644
+--- a/pkgs/tools/misc/mmv/default.nix
++++ b/pkgs/tools/misc/mmv/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mmv";
+-  version = "2.5.1";
++  version = "2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rrthomas";
+     repo = "mmv";
+     rev = "v${version}";
+-    sha256 = "sha256-01MJjYVPfDaRkzitqKXTJZHbkkZTEaFoyYZEEMizHp0=";
++    sha256 = "sha256-hYSTENSmkJP5rAemDyTzbzMKFrWYcMpsJDRWq43etTM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -19,11 +19,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ gengetopt m4 git gnupg perl autoconf automake help2man pkg-config ];
+   buildInputs = [ boehmgc ];
++  enableParallelBuilding = true;
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     NIX_CFLAGS_COMPILE = toString [
+       "-Wno-error=implicit-function-declaration"
+       "-Wno-error=implicit-int"
++      "-Wno-error=int-conversion"
+     ];
+   };
+ 

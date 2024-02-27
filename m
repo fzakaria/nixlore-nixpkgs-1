@@ -1,49 +1,48 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperless-ngx: 2.5.3 -> 2.5.4
-Date: Tue, 27 Feb 2024 19:00:24 +0000
-Message-ID: <291904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperless-ngx: 2.5.3 -> 2.5.4
+Date: Tue, 27 Feb 2024 19:00:25 +0000
+Message-ID: <291904.patch.f44e5ef4f98c@nixpkgs.nixlore.dev>
+In-Reply-To: <291904@nixpkgs.nixlore.dev>
+References: <291904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291904/commits/f44e5ef4f98cc57e1d6c0a9f5a8d26bab553f339
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.5.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x]] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/paperless-ngx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291904
-base-commit: 923c6a8b5ceb45f1de10ace4e410423393ddb0b0
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index 704689e20282..db6becac38d1 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -22,13 +22,13 @@
+ }:
+ 
+ let
+-  version = "2.5.3";
++  version = "2.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-fZ5grVZjCVkCH6doeqBLHPh9mPvHkiz+QXi/OyoJhR4=";
++    hash = "sha256-F+fZb8Eqw2gHxnv2Zj/xyUOrQu5KIGBIeyhIa1gyayw=";
+   };
+ 
+   python = python3;
+@@ -53,7 +53,7 @@ let
+       cd src-ui
+     '';
+ 
+-    npmDepsHash = "sha256-7//VmAgXB4H8hlalfu4JeqFDa8dj1u5Z1kbwp2Wi4cQ=";
++    npmDepsHash = "sha256-GXGYfyWy6g1XWKyu3jdbszYYhEk1TzjQIwMGT8Rc0a0=";
+ 
+     nativeBuildInputs = [
+       pkg-config

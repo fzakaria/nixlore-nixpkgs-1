@@ -1,49 +1,66 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpftop: init at 0.2.1
-Date: Tue, 27 Feb 2024 03:26:07 +0000
-Message-ID: <291722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpftop: init at 0.2.1
+Date: Tue, 27 Feb 2024 03:26:08 +0000
+Message-ID: <291722.patch.4060be5bf0ff@nixpkgs.nixlore.dev>
+In-Reply-To: <291722@nixpkgs.nixlore.dev>
+References: <291722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291722/commits/4060be5bf0ff9351a23e9494e4f882263e283daa
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bp/bpftop/package.nix | 40 ++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/bp/bpftop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291722
-base-commit: 7c214023a85ff334882b63939faa07145bfac336
+diff --git a/pkgs/by-name/bp/bpftop/package.nix b/pkgs/by-name/bp/bpftop/package.nix
+new file mode 100644
+index 000000000000..75508e3e2f53
+--- /dev/null
++++ b/pkgs/by-name/bp/bpftop/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, elfutils
++, zlib
++, libbpf
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "bpftop";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "Netflix";
++    repo = "bpftop";
++    rev = "v${version}";
++    hash = "sha256-HP8ubzCfBNgISrAyLACylH4PHxLhJPzIQFmIWEL5gjo=";
++  };
++
++  cargoHash = "sha256-+zh7GZ/fbhxLNQkkHFZqtJxy2IeS+KX5s2Qi5N21u/0=";
++
++  buildInputs = [
++    elfutils
++    libbpf
++    zlib
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  meta = {
++    description = "A dynamic real-time view of running eBPF programs";
++    homepage = "https://github.com/Netflix/bpftop";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ mfrw ];
++    mainProgram = "bpftop";
++  };
++}

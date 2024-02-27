@@ -1,17 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "sreehax" <sreehax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpy-cli: init at 1.1.0
-Date: Tue, 27 Feb 2024 16:57:55 +0000
-Message-ID: <291422.c1967125730@nixpkgs.nixlore.dev>
-In-Reply-To: <291422@nixpkgs.nixlore.dev>
-References: <291422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtgreet: init at 2.0.1
+Date: Tue, 27 Feb 2024 18:03:57 +0000
+Message-ID: <291531.c1967313602@nixpkgs.nixlore.dev>
+In-Reply-To: <291531@nixpkgs.nixlore.dev>
+References: <291531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291422#issuecomment-1967125730
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531#issuecomment-1967313602
+X-GitHub-Login: sreehax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason that you are doing version 1.0.0 rather than the version 1.1.0? Think that we should have the most resent version
+@Shawn8901 hmm I didn't think about a NixOS module at the time I made the PR but it makes perfect sense given how much supporting stuff you need to make qtgreet+greetd usable.
 
-It was a mistake because of releases on GitHub, but I switched to 1.1.0.
+I'm just wondering if it would be appropriate to jam into the same PR, as this is my first time contributing. I'll just need further opinions on that.

@@ -1,34 +1,20 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-remote-hg.meta.maintainers: drop myself
-Date: Tue, 27 Feb 2024 13:04:49 +0000
-Message-ID: <291831.patch.f8ccf0d7f683@nixpkgs.nixlore.dev>
-In-Reply-To: <291831@nixpkgs.nixlore.dev>
-References: <291831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] libtiff: drop maintainership
+Date: Tue, 27 Feb 2024 13:04:50 +0000
+Message-ID: <291832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291831/commits/f8ccf0d7f68370d037b732d44bc2d029e198dbc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291832
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use git-cinnabar now.
+Bot-based backport to `release-23.11`, triggered by a label in #274098.
 
-(cherry picked from commit 873a4ad363df2dca599cec5838e35c01c0419b8c)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/applications/version-management/git-remote-hg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/git-remote-hg/default.nix b/pkgs/applications/version-management/git-remote-hg/default.nix
-index b76f7515eba6..57741a076385 100644
---- a/pkgs/applications/version-management/git-remote-hg/default.nix
-+++ b/pkgs/applications/version-management/git-remote-hg/default.nix
-@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/mnauw/git-remote-hg";
-     description = "Semi-official Mercurial bridge from Git project";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ qyliss ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/291832
+base-commit: aded6d27bb10281ebe9688f0904a4ad2e414cd5d

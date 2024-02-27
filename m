@@ -1,40 +1,42 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.notebook-shim: 0.2.3 -> 0.2.4
-Date: Tue, 27 Feb 2024 09:58:27 +0000
-Message-ID: <291769.patch.bfa7b8103636@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.pytest-jupyter: 0.8.0 -> 0.9.0
+Date: Tue, 27 Feb 2024 09:58:28 +0000
+Message-ID: <291769.patch.771c3dfe45ea@nixpkgs.nixlore.dev>
 In-Reply-To: <291769@nixpkgs.nixlore.dev>
 References: <291769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291769/commits/bfa7b8103636b5e0d4eed1f983bf6e7e97a5754d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291769/commits/771c3dfe45ea64dd41aa5f5f3ff3f51c93da36c5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/notebook_shim/compare/refs/tags/v0.2.3...v0.2.4
+Diff: https://github.com/jupyter-server/pytest-jupyter/compare/refs/tags/v0.8.0...v0.9.0
+
+Changelog: https://github.com/jupyter-server/pytest-jupyter/releases/tag/v0.9.0
 ---
- pkgs/development/python-modules/notebook-shim/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-jupyter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notebook-shim/default.nix b/pkgs/development/python-modules/notebook-shim/default.nix
-index 3bdb11416863..c352bd00083c 100644
---- a/pkgs/development/python-modules/notebook-shim/default.nix
-+++ b/pkgs/development/python-modules/notebook-shim/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/pytest-jupyter/default.nix b/pkgs/development/python-modules/pytest-jupyter/default.nix
+index 63771bf4cf3c..2246c5826725 100644
+--- a/pkgs/development/python-modules/pytest-jupyter/default.nix
++++ b/pkgs/development/python-modules/pytest-jupyter/default.nix
+@@ -22,14 +22,14 @@
  
- buildPythonPackage rec {
-   pname = "notebook-shim";
--  version = "0.2.3";
-+  version = "0.2.4";
-   format = "pyproject";
+ let self = buildPythonPackage rec {
+   pname = "pytest-jupyter";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jupyter";
-     repo = "notebook_shim";
+     owner = "jupyter-server";
+     repo = "pytest-jupyter";
      rev = "refs/tags/v${version}";
--    hash = "sha256-eAYZuNYqOMKC6joDbbKk4Q4nrfdbO7b+yZeSvMdWWrI=";
-+    hash = "sha256-CWnXOKE1xvr+a/qWNY6XCTB5+G/fg2O/glgeLzYD+Zc=";
+-    hash = "sha256-ND51UpPsvZGH6LdEaNFXaBLoCMB4n7caPoo1/Go9fNs=";
++    hash = "sha256-8pQNtzMylW9b3vk0kp7NcJnXAJKYeoFsHy/lyQFCNzc=";
    };
  
-   nativeBuildInputs = [ hatchling ];
+   nativeBuildInputs = [

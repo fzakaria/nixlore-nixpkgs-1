@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-23.11] rio: 0.0.34 -> 0.0.35
-Date: Tue, 27 Feb 2024 10:21:56 +0000
-Message-ID: <291775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Merge staging-next-23.11 into staging-23.11
+Date: Tue, 27 Feb 2024 10:21:57 +0000
+Message-ID: <291775.patch.51b93149f50c@nixpkgs.nixlore.dev>
+In-Reply-To: <291775@nixpkgs.nixlore.dev>
+References: <291775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291775/commits/51b93149f50c475255f3f8ca46e9447a0ad5dd02
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.11`, triggered by a label in #291757.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/291775
-base-commit: f432fdb58bdacda075e26adb15661de7bb82942f
+[nixlore: commit 51b93149f50c475255f3f8ca46e9447a0ad5dd02 is a merge and has no patch of its own.]

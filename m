@@ -1,35 +1,47 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: accept `true` and `false` in addition to "yes" and "no" for DHCP= and LinkLocalAddressing=
-Date: Tue, 27 Feb 2024 16:58:07 +0000
-Message-ID: <291882.patch.27d6c242ea3e@nixpkgs.nixlore.dev>
-In-Reply-To: <291882@nixpkgs.nixlore.dev>
-References: <291882@nixpkgs.nixlore.dev>
+Subject: Transmission: Setting `services.transmission.home` results in error
+Date: Tue, 27 Feb 2024 17:00:01 +0000
+Message-ID: <291883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291882/commits/27d6c242ea3e39166a5c6f9f83e04b2f74179b83
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291883
+X-GitHub-Login: rasmus-kirk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were the only two systemd configuration values that were missing the `boolValues ++` treatment, according to my `rg` through the codebase.
----
- nixos/modules/system/boot/networkd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index a7399bd55e77..88d6a2ded873 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -647,9 +647,9 @@ let
-           "BatmanAdvanced"
-         ])
-         # Note: For DHCP the values both, none, v4, v6 are deprecated
--        (assertValueOneOf "DHCP" ["yes" "no" "ipv4" "ipv6"])
-+        (assertValueOneOf "DHCP" (boolValues ++ ["ipv4" "ipv6"]))
-         (assertValueOneOf "DHCPServer" boolValues)
--        (assertValueOneOf "LinkLocalAddressing" ["yes" "no" "ipv4" "ipv6" "fallback" "ipv4-fallback"])
-+        (assertValueOneOf "LinkLocalAddressing" (boolValues ++ ["ipv4" "ipv6" "fallback" "ipv4-fallback"]))
-         (assertValueOneOf "IPv6LinkLocalAddressGenerationMode" ["eui64" "none" "stable-privacy" "random"])
-         (assertValueOneOf "IPv4LLRoute" boolValues)
-         (assertValueOneOf "DefaultRouteOnDevice" boolValues)
+Setting the `services.transmission.home` option results in error an error complaining that the path you set does not contain `.config/transmission-daemon`
+
+### Steps To Reproduce
+Set the `services.transmission.home` option to a directory that does not contain `.config/transmission-daemon`
+
+### Expected behavior
+I would expect the service to create the directory and set permissions using `systemd.tmpfiles.rules` or something similar as is what seems to be done in the service module for other directories.
+
+### Notify maintainers
+
+@julm
+
+### Tempoary fix for readers
+
+Set the following option to your config:
+
+```nix
+      systemd.tmpfiles.rules = [
+        "d /path/to/set/transmission/home/.config/transmission-daemon 0700 transmission root - -"
+      ];
+```
+
+Or simply create and set permissions of the directory statefully.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/291883

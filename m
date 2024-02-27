@@ -1,64 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlas: 0.19.0 -> 0.19.1
-Date: Tue, 27 Feb 2024 03:23:08 +0000
-Message-ID: <291721.patch.ffe913a31a02@nixpkgs.nixlore.dev>
-In-Reply-To: <291721@nixpkgs.nixlore.dev>
-References: <291721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bpftop: init at 0.2.1
+Date: Tue, 27 Feb 2024 03:26:07 +0000
+Message-ID: <291722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291721/commits/ffe913a31a02126c94a7e72bd7a426524cd20ec7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291722
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ariga/atlas/compare/v0.19.0...v0.19.1
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-Changelog: https://github.com/ariga/atlas/releases/tag/v0.19.1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/database/atlas/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                   | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
-index 7d275071ee4a..581d3cda8080 100644
---- a/pkgs/development/tools/database/atlas/default.nix
-+++ b/pkgs/development/tools/database/atlas/default.nix
-@@ -2,19 +2,19 @@
- 
- buildGoModule rec {
-   pname = "atlas";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "ariga";
-     repo = "atlas";
-     rev = "v${version}";
--    hash = "sha256-aTmEQFE+W8qRn7NlMYNr1yXYHLfmvg9Wrd8fzEeaYAo=";
-+    hash = "sha256-fpgtEO17mj7e+LSlUBkFgnpWpr7C1a0pXfp9H6aIXo8=";
-   };
- 
-   modRoot = "cmd/atlas";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-/nrnTydFwIUEUR6ej2XW4GNysO41jHHtGDb9UBEIslU=";
-+  vendorHash = "sha256-roMEd/R+WmsWdCT9eye0ijqCcYzSSqVFU9mRN1Sw0jk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 654110b28613..2be05afa016b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4223,7 +4223,9 @@ with pkgs;
- 
-   atftp = callPackage ../tools/networking/atftp { };
- 
--  atlas = callPackage ../development/tools/database/atlas { };
-+  atlas = callPackage ../development/tools/database/atlas {
-+    buildGoModule = buildGo122Module;
-+  };
- 
-   authoscope = callPackage ../tools/security/authoscope {
-     inherit (darwin.apple_sdk.frameworks) Security;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291722
+base-commit: 7c214023a85ff334882b63939faa07145bfac336

@@ -1,19 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubectl-validate: init at v0.0.1
-Date: Tue, 27 Feb 2024 12:50:35 +0000
-Message-ID: <291373.c1966476596@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 12:52:04 +0000
+Message-ID: <291373.c1966479570@nixpkgs.nixlore.dev>
 In-Reply-To: <291373@nixpkgs.nixlore.dev>
 References: <291373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291373#issuecomment-1966476596
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291373#issuecomment-1966479570
+X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291373` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kubectl-validate
+@jnsgruk thanks for the help. just rebased and squashed the pr history.

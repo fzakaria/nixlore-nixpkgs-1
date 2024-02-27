@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.langsmith: 0.1.6 -> 0.1.8
-Date: Tue, 27 Feb 2024 00:15:55 +0000
-Message-ID: <290376.merged.1708992955@nixpkgs.nixlore.dev>
-In-Reply-To: <290376@nixpkgs.nixlore.dev>
-References: <290376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rpl: 1.10 -> 1.15.5
+Date: Tue, 27 Feb 2024 00:25:46 +0000
+Message-ID: <290482.merged.1708993546@nixpkgs.nixlore.dev>
+In-Reply-To: <290482@nixpkgs.nixlore.dev>
+References: <290482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290376
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290482
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ddd0690f250eb1bac831628f91f0810ae950a53.
+Merged into master as 6baa27147ebd78f4a67ee5e4066db5b1af76c25b.

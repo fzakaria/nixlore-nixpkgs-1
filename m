@@ -1,19 +1,15 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Tue, 27 Feb 2024 19:26:06 +0000
-Message-ID: <291897.r1904632454@nixpkgs.nixlore.dev>
-In-Reply-To: <291897@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.fastparquet: 2023.7.0 -> 2024.2.0, python311Packages.intake: 0.7.0 -> 2.0.3
+Date: Tue, 27 Feb 2024 19:26:46 +0000
+Message-ID: <291877.merged.1709062006@nixpkgs.nixlore.dev>
+In-Reply-To: <291877@nixpkgs.nixlore.dev>
+References: <291877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#pullrequestreview-1904632454
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. As this is based on the flashrom package it's already likely to work, since flashprog is a fork of that. I've also tested the build of the package locally and it produces a working executable on current nixos-unstable on x86_64-linux :)
-
-Reviewed-by: hcsch <hcsch@users.noreply.github.com>
+Merged into master as f7d1dd65bdece952b98c384b853f597bb08516d5.

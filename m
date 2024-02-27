@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "oliviacrain" <oliviacrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outfox: init at 0.5.0-pre042
-Date: Sun, 25 Feb 2024 13:27:51 +0000
-Message-ID: <277255.merged.1708867671@nixpkgs.nixlore.dev>
-In-Reply-To: <277255@nixpkgs.nixlore.dev>
-References: <277255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: 1.5.28 -> 1.5.29
+Date: Tue, 27 Feb 2024 20:09:26 +0000
+Message-ID: <277423.rc1504909378@nixpkgs.nixlore.dev>
+In-Reply-To: <277423.rc1493858414@nixpkgs.nixlore.dev>
+References: <277423@nixpkgs.nixlore.dev> <277423.rc1493858414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277255
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277423#discussion_r1504909378
+X-GitHub-Login: oliviacrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eea11e1f916e283017fa8c7e7e8dde0b86bdbaa.
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+
+Done, thanks!

@@ -1,15 +1,17 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Birdtray hard codes a default path
+Subject: Re: [PATCH 0/1] nixos/systemd-repart: add assertion for partition label length
 Date: Tue, 27 Feb 2024 13:20:14 +0000
-Message-ID: <291745.c1966537859@nixpkgs.nixlore.dev>
-In-Reply-To: <291745@nixpkgs.nixlore.dev>
-References: <291745@nixpkgs.nixlore.dev>
+Message-ID: <291825.r1903490765@nixpkgs.nixlore.dev>
+In-Reply-To: <291825@nixpkgs.nixlore.dev>
+References: <291825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291745#issuecomment-1966537859
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291825#pullrequestreview-1903490765
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally the package should manage this e.g. via [`OPT_THUNDERBIRD_CMDLINE`](https://github.com/gyunaev/birdtray/blob/7261ff0c139b98cf7cf9a1c8727ab74dee82756d/src/utils.cpp#L199).
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>

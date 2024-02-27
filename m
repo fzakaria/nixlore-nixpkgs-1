@@ -1,40 +1,70 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.ipykernel: 6.29.2 -> 6.29.3
-Date: Tue, 27 Feb 2024 09:58:22 +0000
-Message-ID: <291769.patch.d7d1b73519c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.ipyvuetify: 1.8.10 -> 1.9.0
+Date: Tue, 27 Feb 2024 09:58:23 +0000
+Message-ID: <291769.patch.21c9d668f2f0@nixpkgs.nixlore.dev>
 In-Reply-To: <291769@nixpkgs.nixlore.dev>
 References: <291769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291769/commits/d7d1b73519c220b8fc1115b582ce26d10a65f6b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291769/commits/21c9d668f2f095b496123588ff52adbe145778f2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipython/ipykernel/releases/tag/v6.29.3
 ---
- pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ipyvuetify/default.nix     | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index ff10be0092ca..1caa71211c5f 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/ipyvuetify/default.nix b/pkgs/development/python-modules/ipyvuetify/default.nix
+index 28b39f74c4b9..499d6a043854 100644
+--- a/pkgs/development/python-modules/ipyvuetify/default.nix
++++ b/pkgs/development/python-modules/ipyvuetify/default.nix
+@@ -2,20 +2,44 @@
+ , buildPythonPackage
+ , fetchPypi
+   # Python Inputs
++, jupyter-packaging
++, jupyterlab
++, setuptools
++, wheel
+ , ipyvue
+ }:
  
  buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "6.29.2";
-+  version = "6.29.3";
-   pyproject = true;
+   pname = "ipyvuetify";
+-  version = "1.8.10";
+-  format = "setuptools";
++  version = "1.9.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
+   # GitHub version tries to run npm (Node JS)
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-O63igATj/2JO1Xl0lIEWZwYErF9nbRIzlpPzFCF20/A=";
-+    hash = "sha256-4UwlDR+eo5iUkCJcwaVCeBsJWhihlEf88rXq99CsW9I=";
+-    hash = "sha256-m6RCeUefM/XLg69AaqgTBQ7pYgGVXCy6CH/SOoQ9W04=";
++    hash = "sha256-nFN+IYKZ3jIZSx2pSda5a//mwA82u2A1QJ8khf64gec=";
    };
  
-   # debugpy is optional, see https://github.com/ipython/ipykernel/pull/767
++  # drop pynpm which tries to install node_modules
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "jupyter_packaging~=0.7.9" "jupyter_packaging" \
++      --replace-fail "jupyterlab~=3.0" "jupyterlab" \
++      --replace-fail '"pynpm"' ""
++
++    substituteInPlace setup.py \
++      --replace-fail "from pynpm import NPMPackage" "" \
++      --replace-fail "from generate_source import generate_source" "" \
++      --replace-fail 'setup(cmdclass={"egg_info": js_prerelease(egg_info)})' 'setup()'
++  '';
++
++  nativeBuildInputs = [
++    jupyter-packaging
++    jupyterlab
++    setuptools
++    wheel
++  ];
++
+   propagatedBuildInputs = [ ipyvue ];
+ 
+   doCheck = false;  # no tests on PyPi/GitHub

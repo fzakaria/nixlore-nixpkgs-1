@@ -1,31 +1,20 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SpeechRecognition
-Date: Tue, 27 Feb 2024 11:04:24 +0000
-Message-ID: <291788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] apt-mirror: init at 0.5.4
+Date: Tue, 27 Feb 2024 11:07:15 +0000
+Message-ID: <291789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291788
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291789
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Library for performing speech recognition, with support for several engines and APIs, online and offline.
+Bot-based backport to `release-23.11`, triggered by a label in #278162.
 
-**Metadata**
-
-* homepage URL: https://pypi.org/project/SpeechRecognition/
-* source URL: https://github.com/Uberi/speech_recognition
-* license: bsd
-* platforms: unix, linux, darwin
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/291788
+GitHub: https://github.com/NixOS/nixpkgs/pull/291789
+base-commit: 1d553064dcead042255da37283d1b4d618e58552

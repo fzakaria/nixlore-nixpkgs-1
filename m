@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenGL driver failure on unstable after update
-Date: Mon, 26 Feb 2024 00:29:34 +0000
-Message-ID: <281009.c1963124253@nixpkgs.nixlore.dev>
-In-Reply-To: <281009@nixpkgs.nixlore.dev>
-References: <281009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: add comment about filtering
+Date: Tue, 27 Feb 2024 14:12:08 +0000
+Message-ID: <280974.c1966642205@nixpkgs.nixlore.dev>
+In-Reply-To: <280974@nixpkgs.nixlore.dev>
+References: <280974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281009#issuecomment-1963124253
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280974#issuecomment-1966642205
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, OpenGl appears to work for Wayland applications, and I only notice that `swrend`/LLVMPIPE is chosen for Xwayland. Some applications tell me that they failed to load Zink, but the driver is present at `/run/opengl-driver/lib/dri/zink_dri.so`.
+@RaitoBezarius please take a look here. I want the comments to be as helpful and up to date as possible.

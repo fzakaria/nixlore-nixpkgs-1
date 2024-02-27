@@ -1,17 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
-Date: Tue, 27 Feb 2024 07:34:48 +0000
-Message-ID: <289598.r1902724939@nixpkgs.nixlore.dev>
-In-Reply-To: <289598@nixpkgs.nixlore.dev>
-References: <289598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boschshcpy: 0.2.90 -> 0.2.91
+Date: Tue, 27 Feb 2024 20:26:23 +0000
+Message-ID: <289700.c1967534096@nixpkgs.nixlore.dev>
+In-Reply-To: <289700@nixpkgs.nixlore.dev>
+References: <289700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#pullrequestreview-1902724939
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289700#issuecomment-1967534096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 289700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+  5 packages built:
+
+- home-assistant-component-tests.bosch_shc
+- python311Packages.boschshcpy
+- python311Packages.boschshcpy.dist
+- python312Packages.boschshcpy
+- python312Packages.boschshcpy.dist

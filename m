@@ -1,88 +1,48 @@
-From: "Graham J. Norris" <oss@grahamjnorris.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flashgbx: init at 3.37
-Date: Tue, 27 Feb 2024 09:02:41 +0000
-Message-ID: <291763.patch.c22f28f85a32@nixpkgs.nixlore.dev>
-In-Reply-To: <291763@nixpkgs.nixlore.dev>
-References: <291763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.flax: refactor
+Date: Tue, 27 Feb 2024 09:04:09 +0000
+Message-ID: <291764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291763/commits/c22f28f85a3227da0717a4df59b4b05d3d058e9a
-X-GitHub-Login: grahamnorris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flashgbx/package.nix | 63 ++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/fl/flashgbx/package.nix
+## Description of changes
+Fix build (https://hydra.nixos.org/build/251090967)
 
-diff --git a/pkgs/by-name/fl/flashgbx/package.nix b/pkgs/by-name/fl/flashgbx/package.nix
-new file mode 100644
-index 000000000000..c816f7d00528
---- /dev/null
-+++ b/pkgs/by-name/fl/flashgbx/package.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+, makeDesktopItem
-+, copyDesktopItems
-+, qt6
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "flashgbx";
-+  version = "3.37";
-+
-+  src = fetchFromGitHub {
-+    repo = "FlashGBX";
-+    owner = "lesserkuma";
-+    rev = version;
-+    hash = "sha256-3527QmSSpGotFHKTg0yb6MgHKSze+9BECQWqZM3qKsw=";
-+  };
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "flashgbx";
-+      desktopName = "FlashGBX UI";
-+      icon = "flashgbx";
-+      exec = meta.mainProgram;
-+      comment = "UI for reading and writing Game Boy and Game Boy Advance cartridges";
-+      categories = [ "Utility" ];
-+    })
-+  ];
-+
-+  postInstall =
-+  ''
-+      install -D FlashGBX/res/icon.png $out/share/icons/hicolor/256x256/apps/flashgbx.png
-+  '';
-+
-+  pyproject = true;
-+
-+  nativeBuildInputs = [
-+    python3Packages.setuptools
-+    copyDesktopItems
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pillow
-+    pyserial
-+    pyside6
-+    python-dateutil
-+    requests
-+    setuptools
-+    qt6.qtbase
-+  ] ++ lib.optionals stdenv.isLinux [
-+    qt6.qtwayland
-+  ];
-+
-+  meta = with lib; {
-+    description = "GUI for reading and writing GB and GBA cartridges with the GBxCart RW";
-+    homepage = "https://github.com/lesserkuma/FlashGBX";
-+    license = licenses.gpl3Only;
-+    mainProgram = "flashgbx";
-+    maintainers = with maintainers; [ grahamnorris ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291764
+base-commit: 51ea18aaa6b1951be64fcfad57088e2b591ca749

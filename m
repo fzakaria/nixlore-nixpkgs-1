@@ -1,42 +1,34 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: woeusbgui fails to start (package "woeusb-ng")
-Date: Tue, 27 Feb 2024 22:44:30 +0000
-Message-ID: <291932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: init at 2.10.1
+Date: Tue, 27 Feb 2024 22:45:00 +0000
+Message-ID: <291647.c1967811590@nixpkgs.nixlore.dev>
+In-Reply-To: <291647@nixpkgs.nixlore.dev>
+References: <291647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291932
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291647#issuecomment-1967811590
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`woeusbgui` fails to start ( package: `woeusb-ng` )
+hm, i might not really get the RFC yet:
 
-I am using NixOS 23.11 and Gnome. System is up to date, nothing special installed.
-
-Error =>
 ```
-[user:~]$ woeusbgui 
-Traceback (most recent call last):
-  File "/nix/store/hs4r4kavb72qgzz8xs9d22689aqmnyd9-woeusb-ng-0.2.12/bin/..woeusbgui-wrapped-wrapped", line 34, in <module>
-    import WoeUSB.gui
-  File "/nix/store/hs4r4kavb72qgzz8xs9d22689aqmnyd9-woeusb-ng-0.2.12/lib/python3.11/site-packages/WoeUSB/gui.py", line 17, in <module>
-    app = wx.App()
-          ^^^^^^^^
-  File "/nix/store/2798pwc36wnsv8mbzximn76n3p5p9d18-python3.11-wxPython-4.2.1/lib/python3.11/site-packages/wx/core.py", line 2197, in __init__
-    raise SystemExit(msg)
-SystemExit: Unable to access the X Display, is $DISPLAY set properly?
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/hs4r4kavb72qgzz8xs9d22689aqmnyd9-woeusb-ng-0.2.12/bin/..woeusbgui-wrapped-wrapped", line 39, in <module>
-    WoeUSB.utils.update_policy_to_allow_for_running_gui_as_root(__file__)
-  File "/nix/store/hs4r4kavb72qgzz8xs9d22689aqmnyd9-woeusb-ng-0.2.12/lib/python3.11/site-packages/WoeUSB/utils.py", line 385, in update_policy_to_allow_for_running_gui_as_root
-    with open("/nix/store/hs4r4kavb72qgzz8xs9d22689aqmnyd9-woeusb-ng-0.2.12/share/polkit-1/actions/com.github.woeusb.woeusb-ng.policy", "w") as file:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-OSError: [Errno 30] Read-only file system: '/nix/store/hs4r4kavb72qgzz8xs9d22689aqmnyd9-woeusb-ng-0.2.12/share/polkit-1/actions/com.github.woeusb.woeusb-ng.policy'
+$ nix-build -A localai --with-tts
+error: unexpected argument '--with-tts'
+$ nix run nixpkgs#nixpkgs-review -- pr 291647 --with-tts
+usage: /nix/store/i47y1c2dcsr877irqrc81qgrlcmhzgip-nixpkgs-review-2.10.3/bin/nixpkgs-review
+$ nix run nixpkgs#nixpkgs-review -- pr 291647 --extra-nixpkgs-config '{ with_tts = true; }'
+1 package built:
+local-ai
+$ ./results/local-ai/bin/.local-ai-wrapped
+http://localhost:8080
+$ curl http://localhost:8080/tts -H "Content-Type: application/json" -d '{
+  "input": "Hello world",
+  "model": "tts"
+}'
+{"error":{"code":500,"message":"grpc process not found: /tmp/localai/backend_data/backend-assets/grpc/piper. some backends(stablediffusion, tts) require LocalAI compiled with GO_TAGS","type":""}}
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/291932
+moreover tho, would it be possible to get `BUILD_TYPE=clblas` supported here as well by say a `with_clblas` maybe?

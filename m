@@ -1,26 +1,22 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add electron-chromedriver
-Date: Tue, 27 Feb 2024 15:49:23 +0000
-Message-ID: <291414.c1966865803@nixpkgs.nixlore.dev>
-In-Reply-To: <291414@nixpkgs.nixlore.dev>
-References: <291414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imsprog: init at 1.3.2; nixos/programs/imsprog: init
+Date: Tue, 27 Feb 2024 15:55:34 +0000
+Message-ID: <291442.rc1504504607@nixpkgs.nixlore.dev>
+In-Reply-To: <291442.patch.e817e345af7b@nixpkgs.nixlore.dev>
+References: <291442@nixpkgs.nixlore.dev> <291442.patch.e817e345af7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291414#issuecomment-1966865803
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291442#discussion_r1504504607
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi and welcome to nixpkgs :)
-Your PR looks good to me at first glance.
-Thank you for following our maze of contributing guidelines and whatnot :p
+> diff --git a/nixos/modules/programs/imsprog.nix b/nixos/modules/programs/imsprog.nix
+> @@ -0,0 +1,24 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
 
-One question came to mind my mind (as `chromium` maintainer) before I look any further into this though:
-
-The "original" `chromedriver` (for `chromium`) needs to be kept in sync with each major version (which is why `chromedriver` part of our `chromium` version bumps).
-
-I would assume this is also the case with `electron-chromedriver` and `electron`.
-Can you comment on this?
-We maintain multiple major versions of `electron` in nixpkgs at each time.
-Do we need multiple `electron-chromedriver` version due to this as well? :eyes:
+```suggestion
+```

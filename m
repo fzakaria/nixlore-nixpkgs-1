@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: Support systemd initrd
-Date: Tue, 27 Feb 2024 06:54:40 +0000
-Message-ID: <291750.c1965898279@nixpkgs.nixlore.dev>
-In-Reply-To: <291750@nixpkgs.nixlore.dev>
-References: <291750@nixpkgs.nixlore.dev>
+Subject: Re: Birdtray hard codes a default path
+Date: Tue, 27 Feb 2024 06:54:56 +0000
+Message-ID: <291745.c1965898506@nixpkgs.nixlore.dev>
+In-Reply-To: <291745@nixpkgs.nixlore.dev>
+References: <291745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291750#issuecomment-1965898279
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291745#issuecomment-1965898506
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, forgot to mention the weird thing with `findiso=`. Added that to the todo list
+If you've added thunderbird to `environment.systemPackages`, then something like `/run/current-system/sw/bin/thunderbird` should work in the settings.

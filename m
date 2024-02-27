@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.google-cloud-artifact-registry: 1.11.1 -> 1.11.2
-Date: Tue, 27 Feb 2024 15:38:49 +0000
-Message-ID: <290961.merged.1709048329@nixpkgs.nixlore.dev>
-In-Reply-To: <290961@nixpkgs.nixlore.dev>
-References: <290961@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: whois on nixpkgs-23.11-darwin
+Date: Tue, 27 Feb 2024 15:39:11 +0000
+Message-ID: <290701.c1966842451@nixpkgs.nixlore.dev>
+In-Reply-To: <290701@nixpkgs.nixlore.dev>
+References: <290701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290961
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290701#issuecomment-1966842451
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5cfb0c222154120a8c0dd235be696b49251cf3f.
+Using the unstable channel, new whois version builds on Darwin, so I think this build failure probably ought to be of low priority.

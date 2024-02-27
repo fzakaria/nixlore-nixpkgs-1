@@ -1,17 +1,15 @@
 From: "sreehax" <sreehax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qtgreet: init at 2.0.1
-Date: Tue, 27 Feb 2024 18:03:57 +0000
-Message-ID: <291531.c1967313602@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 18:30:22 +0000
+Message-ID: <291531.c1967356420@nixpkgs.nixlore.dev>
 In-Reply-To: <291531@nixpkgs.nixlore.dev>
 References: <291531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531#issuecomment-1967313602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291531#issuecomment-1967356420
 X-GitHub-Login: sreehax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shawn8901 hmm I didn't think about a NixOS module at the time I made the PR but it makes perfect sense given how much supporting stuff you need to make qtgreet+greetd usable.
-
-I'm just wondering if it would be appropriate to jam into the same PR, as this is my first time contributing. I'll just need further opinions on that.
+Actually, I feel like a NixOS module would be for the best no matter what because the package tries to create /var/lib/qtgreet during build which is obviously not gonna work so I suppress it, and we need something to automatically create that directory (systemd.tmpfiles.rules). I took a look at the flake you linked in the qtgreet issue and it has almost everything I want (personally I use sway instead of greetwl so that I can configure a keyboard layout). Regardless, it's a good starting point.

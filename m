@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Tue, 27 Feb 2024 11:06:59 +0000
-Message-ID: <281192.rc1504052314@nixpkgs.nixlore.dev>
-In-Reply-To: <281192.rc1502420289@nixpkgs.nixlore.dev>
-References: <281192@nixpkgs.nixlore.dev> <281192.rc1502420289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.yaspin: fix build, minor cleanup, python311Packages.termcolor: update meta
+Date: Tue, 27 Feb 2024 14:10:26 +0000
+Message-ID: <281299.merged.1709043026@nixpkgs.nixlore.dev>
+In-Reply-To: <281299@nixpkgs.nixlore.dev>
+References: <281299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1504052314
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
-> @@ -9,13 +9,17 @@
-> [...]
->  let
->    # Upstream only works with clang 16, so we're pinning it here to
->    # avoid future incompatibility.
->    # See https://docs.pgvecto.rs/developers/development.html#environment, step 4
->    clang = clang_16;
-> +  rustPlatform' = rustPlatform // {
-> +    bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
-> +  };
-
-Not sure if it also applies to this.
+Merged into master as feec658c3126f7fcafd9daa54e55ff5cff0b43a8.

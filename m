@@ -1,23 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `typescript-language-server` broken?
-Date: Tue, 27 Feb 2024 01:33:21 +0000
-Message-ID: <291709.c1965631491@nixpkgs.nixlore.dev>
-In-Reply-To: <291709@nixpkgs.nixlore.dev>
-References: <291709@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: add guide for packaging shell scripts with dependencies
+Date: Tue, 27 Feb 2024 01:38:00 +0000
+Message-ID: <291667.c1965635365@nixpkgs.nixlore.dev>
+In-Reply-To: <291667@nixpkgs.nixlore.dev>
+References: <291667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291709#issuecomment-1965631491
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291667#issuecomment-1965635365
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I don't see `typescript-language-server` as a top-level package:
+Or alternatively, within this very repo:
 
-```console
-~/C/nixpkgs on master 
-❯ nix run -f . typescript-language-server -- --help
-error: attribute 'typescript-language-server' in selection path 'typescript-language-server' not found
-```
+Search link: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+writeshellapplication+path%3Adoc&type=code
 
-Do you mean `nodePackages.typescript-language-server`? If so, it seems to be working for me.
+MD link: https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/trivial-build-helpers.chapter.md#writeshellapplication-trivial-builder-writeshellapplication

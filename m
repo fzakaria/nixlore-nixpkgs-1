@@ -1,47 +1,60 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-repart: add assertion for partition label length
-Date: Tue, 27 Feb 2024 12:50:56 +0000
-Message-ID: <291825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-repart: add assertion for partition label length
+Date: Tue, 27 Feb 2024 12:50:57 +0000
+Message-ID: <291825.patch.4d59ace14f96@nixpkgs.nixlore.dev>
+In-Reply-To: <291825@nixpkgs.nixlore.dev>
+References: <291825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291825/commits/4d59ace14f96db0b45fc3bef1d9b9e91325b0a2c
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The maximum length for a GPT label supported by systemd is 36
+characters. When a repart definition contains a label that is longer
+than the supported maximum length, it is ignored by systemd-repart and
+a log message is produced.
 
-The maximum length for a [GPT label supported by systemd](https://github.com/systemd/systemd/blob/v255/src/shared/gpt.h#L14) is 36 characters. When a repart definition contains a label that is longer than the supported maximum length, it is [ignored by systemd-repart](https://github.com/systemd/systemd/blob/v255/src/partition/repart.c#L1247-L1252) and a log message is produced.
-
-The new assertion makes this obvious to the user at evaluation time, allowing them to either drop the property entirely or choose a supported label within the length limit instead.
-
-Related upstream PR:
-https://github.com/systemd/systemd/pull/19581
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The new assertion makes this obvious to the user at evaluation time,
+allowing them to either drop the property entirely or choose a supported
+label within the length limit instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/291825
-base-commit: 5d31883bce72721ece5b3cbee89e2f22e79b240e
+ nixos/modules/system/boot/systemd/repart.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+index 3be744acd0b3..6cc387cb6f43 100644
+--- a/nixos/modules/system/boot/systemd/repart.nix
++++ b/nixos/modules/system/boot/systemd/repart.nix
+@@ -10,6 +10,20 @@ let
+     "repart.d"
+     format
+     (lib.mapAttrs (_n: v: { Partition = v; }) cfg.partitions);
++
++  partitionAssertions = lib.mapAttrsToList (fileName: definition:
++    let
++      maxLabelLength = 36; # GPT_LABEL_MAX defined in systemd's gpt.h
++      labelLength = builtins.stringLength definition.Label;
++    in
++    {
++      assertion = definition ? Label -> maxLabelLength >= labelLength;
++      message = ''
++        The partition label '${definition.Label}' defined for '${fileName}' is ${toString labelLength}
++        characters long, but the maximum label length supported by systemd is ${toString maxLabelLength}.
++      '';
++    }
++  ) cfg.partitions;
+ in
+ {
+   options = {
+@@ -81,7 +95,7 @@ in
+           'boot.initrd.systemd.repart.enable' requires 'boot.initrd.systemd.enable' to be enabled.
+         '';
+       }
+-    ];
++    ] ++ partitionAssertions;
+ 
+     # systemd-repart uses loopback devices for partition creation
+     boot.initrd.availableKernelModules = lib.optional initrdCfg.enable "loop";

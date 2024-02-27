@@ -1,17 +1,23 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kicad: 7.0.10 -> 8.0.1
-Date: Tue, 27 Feb 2024 04:37:16 +0000
-Message-ID: <291134.c1965771947@nixpkgs.nixlore.dev>
-In-Reply-To: <291134@nixpkgs.nixlore.dev>
-References: <291134@nixpkgs.nixlore.dev>
+Subject: Re: julia.withPackages fails to build with Knockout.jl
+Date: Tue, 27 Feb 2024 04:55:09 +0000
+Message-ID: <291103.c1965784473@nixpkgs.nixlore.dev>
+In-Reply-To: <291103@nixpkgs.nixlore.dev>
+References: <291103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291134#issuecomment-1965771947
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291103#issuecomment-1965784473
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gotcha. That's a bummer, I thought I just had to look at my email to keep things up to date.
+Thanks for the report!
 
-For the record, I've created https://github.com/NixOS/nixpkgs/pull/291734 to get kikit upgraded. If we can get that merged first, then there shouldn't be a window of time in `master` where kikit is broken.
+The issue seems to be that `Knockout.jl` uses a `build.jl` script which tries to make network calls during the build:
+
+https://github.com/JuliaGizmos/Knockout.jl/blob/1a21c199b1cb90aef6400d9230001fbdaef8dd88/deps/build.jl#L7
+
+This package is evidently a few years old and hasn't been updated to use Julia's [Artifacts](https://pkgdocs.julialang.org/v1/artifacts/) system, which is what `julia.withPackages` integrates with. A package that wants to do network calls during its build is kind of incompatible with the Nix way of doing things.
+
+I think the best solution would be a PR to update `Knockout.jl` upstream to obtain its JS files as artifacts.

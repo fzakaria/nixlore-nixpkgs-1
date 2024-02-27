@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.habluetooth: 2.4.0 -> 2.4.1
-Date: Tue, 27 Feb 2024 20:13:17 +0000
-Message-ID: <291194.c1967516281@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 20:20:37 +0000
+Message-ID: <291194.c1967525998@nixpkgs.nixlore.dev>
 In-Reply-To: <291194@nixpkgs.nixlore.dev>
 References: <291194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291194#issuecomment-1967516281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291194#issuecomment-1967525998
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 291194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages failed to build:
+  5 packages failed to build:
 
-- home-assistant
 - home-assistant-component-tests.aemet
 - home-assistant-component-tests.influxdb
 - home-assistant-component-tests.telegram
 - home-assistant-component-tests.telegram_bot
 - home-assistant-component-tests.teslemetry
-- home-assistant-component-tests.wemo
-- home-assistant.dist
-- python311Packages.homeassistant-stubs
-- python311Packages.homeassistant-stubs.dist
 
-  906 packages built:
+  911 packages built:
 
+- home-assistant
 - home-assistant-component-tests.abode
 - home-assistant-component-tests.accuweather
 - home-assistant-component-tests.acmeda
@@ -793,6 +789,7 @@ Result of `nixpkgs-review pr 291194` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.webhook
 - home-assistant-component-tests.webostv
 - home-assistant-component-tests.websocket_api
+- home-assistant-component-tests.wemo
 - home-assistant-component-tests.whirlpool
 - home-assistant-component-tests.whois
 - home-assistant-component-tests.wiffi
@@ -829,6 +826,7 @@ Result of `nixpkgs-review pr 291194` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.zone
 - home-assistant-component-tests.zwave_js
 - home-assistant-component-tests.zwave_me
+- home-assistant.dist
 - python311Packages.aioshelly
 - python311Packages.aioshelly.dist
 - python311Packages.atc-ble
@@ -847,6 +845,8 @@ Result of `nixpkgs-review pr 291194` run on x86_64-linux [1](https://github.com/
 - python311Packages.habluetooth.dist
 - python311Packages.home-assistant-bluetooth
 - python311Packages.home-assistant-bluetooth.dist
+- python311Packages.homeassistant-stubs
+- python311Packages.homeassistant-stubs.dist
 - python311Packages.ibeacon-ble
 - python311Packages.ibeacon-ble.dist
 - python311Packages.inkbird-ble

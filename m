@@ -1,23 +1,19 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: support cross compilation
-Date: Tue, 27 Feb 2024 13:27:29 +0000
-Message-ID: <291806.r1903511083@nixpkgs.nixlore.dev>
-In-Reply-To: <291806@nixpkgs.nixlore.dev>
-References: <291806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snagboot: 1.2 -> 1.3
+Date: Tue, 27 Feb 2024 13:27:53 +0000
+Message-ID: <291795.r1903511925@nixpkgs.nixlore.dev>
+In-Reply-To: <291795@nixpkgs.nixlore.dev>
+References: <291795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291806#pullrequestreview-1903511083
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291795#pullrequestreview-1903511925
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested
-```console
-╰─λ ./results/swaynotificationcenter/bin/swaync-client --version
-swaync 0.10.0
-```
+LGTM, thanks.
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

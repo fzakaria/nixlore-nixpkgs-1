@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WillPower3309" <WillPower3309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-spotify: unstable-2024-02-11 -> unstable-2024-02-27
-Date: Wed, 28 Feb 2024 07:00:09 +0000
-Message-ID: <292015.patch.48237535307a@nixpkgs.nixlore.dev>
-In-Reply-To: <292015@nixpkgs.nixlore.dev>
-References: <292015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: allow lighthouse the CAP_NET_BIND_SERVICE capability if serving dns
+Date: Wed, 28 Feb 2024 07:00:15 +0000
+Message-ID: <292016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292015/commits/48237535307ae4fe90e92c22892f1ec202ee7a7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292016
+X-GitHub-Login: WillPower3309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/spotify.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+fixes #291755
 
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index 474088572883..58b5f852a4c9 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "unstable-2024-02-11";
-+  version = "unstable-2024-02-27";
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-spotify";
--    rev = "fc6ffb3bbbae9224316e2a888db08ef56608966a";
--    hash = "sha256-V1SW8OyuBKLbUoQ4O5iiS4mq3MOXidcVKpiw125vxjQ=";
-+    rev = "112d4abbb3f5b6477dab796f2824fa42196bfa0a";
-+    hash = "sha256-RkXDzAbOOll3uCNZ2mFRnjqMkT/NkXOGjywLRTC9i60=";
-   };
- 
-   propagatedBuildInputs = [
+Previously, trying to use a lighthouse as a DNS server would fail with
+```console
+Feb 27 08:07:01 nixos.qcow2.gz-s-1vcpu-512mb-10gb-sfo3-01 nebula[3456]: time="2024-02-27T08:07:01Z" level=info msg="Starting DNS responder" dnsListener="[::]:53"
+Feb 27 08:07:01 nixos.qcow2.gz-s-1vcpu-512mb-10gb-sfo3-01 nebula[3456]: time="2024-02-27T08:07:01Z" level=error msg="Failed to start server: listen udp 0.0.0.0:53: bind: permission denied\n "
+```
+
+This PR fixes that issue, and add some logic to open the dns port in the nebula and nixos firewall if the dns server is enabled.
+
+Since this PR introduces a fair bit of conditional logic on whether or not the lighthouse is being used to serve dns, I also created a dedicated dns attrset to make the options more discoverable.
+
+## Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292016
+base-commit: 7eb1e9bf0a8e2ce3f553e61c8c7b4a5afcd40d9c

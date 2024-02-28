@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless: fix uploading files via local folder
-Date: Wed, 28 Feb 2024 14:11:14 +0000
-Message-ID: <292030.r1906371968@nixpkgs.nixlore.dev>
-In-Reply-To: <292030@nixpkgs.nixlore.dev>
-References: <292030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: don't set -march for overridden target
+Date: Wed, 28 Feb 2024 14:17:27 +0000
+Message-ID: <291901.c1969079225@nixpkgs.nixlore.dev>
+In-Reply-To: <291901@nixpkgs.nixlore.dev>
+References: <291901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292030#pullrequestreview-1906371968
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291901#issuecomment-1969079225
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+Can somebody please smoke test this on Darwin, since OfBorg can't?

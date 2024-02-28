@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MichaelCDormann" <MichaelCDormann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc-bin: init at 3.0.20
-Date: Wed, 28 Feb 2024 23:04:20 +0000
-Message-ID: <291405.rc1506779790@nixpkgs.nixlore.dev>
-In-Reply-To: <291405.patch.ea99f64cdec0@nixpkgs.nixlore.dev>
-References: <291405@nixpkgs.nixlore.dev> <291405.patch.ea99f64cdec0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roon-tui: init at 0.3.0
+Date: Wed, 28 Feb 2024 23:05:19 +0000
+Message-ID: <291476.rc1506780439@nixpkgs.nixlore.dev>
+In-Reply-To: <291476.rc1506771836@nixpkgs.nixlore.dev>
+References: <291476@nixpkgs.nixlore.dev> <291476.rc1506771836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291405#discussion_r1506779790
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291476#discussion_r1506780439
+X-GitHub-Login: MichaelCDormann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -35972,6 +35972,15 @@ with pkgs;
+> diff --git a/pkgs/by-name/ro/roon-tui/package.nix b/pkgs/by-name/ro/roon-tui/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
->    vkeybd = callPackage ../applications/audio/vkeybd { };
->  
-> +  vlc-bin = vlc-bin-macos.override {
-> +    variant = if (stdenv.isDarwin && stdenv.isAarch64)
-> +              then "arm64"
-> +              else if (stdenv.isDarwin && stdenv.isx86_64)
-> +              then "intel64"
-> +              else (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +  };
+> +
+> +  meta = {
+> +    description = "A Roon Remote for the terminal";
+> +    homepage = "https://github.com/TheAppgineer/roon-tui";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ MichaelCDormann ];
+> +    platforms = [ "x86_64-linux" ];
 
-I'd move that logic to `pkgs/by-name/vl/vlc-bin-macos/package.nix`. (but is the `-macos` suffix really necessary? The pattern seems unprecedented in Nixpkgs.)
+From what I understand it probably could, but I can only test and verify on x86_64-linux. I figured if somebody wanted to verify that it works on other platforms and help maintain this derivation for those platforms they can. Is the best approach to go ahead and enable other platforms anyway?

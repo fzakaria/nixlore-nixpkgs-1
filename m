@@ -1,29 +1,40 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "Rowan Goemans" <goemansrowan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Yuzu: Only compile with -msse4.1 if on x64
-Date: Wed, 28 Feb 2024 22:19:45 +0000
-Message-ID: <292167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Yuzu: Only compile with -msse4.1 if on x64
+Date: Wed, 28 Feb 2024 22:19:46 +0000
+Message-ID: <292167.patch.46fbd894a87c@nixpkgs.nixlore.dev>
+In-Reply-To: <292167@nixpkgs.nixlore.dev>
+References: <292167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292167/commits/46fbd894a87c6b9e64c22d8a4c462b90d1438dcb
 X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This make Yuzu compatible with aarch64.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/292167
-base-commit: 2f2208aca6f74f3a8894bbb0f080d9b221768ac3
+ pkgs/applications/emulators/yuzu/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/emulators/yuzu/mainline.nix b/pkgs/applications/emulators/yuzu/mainline.nix
+index 3d89e86340c1..2f735cac0782 100644
+--- a/pkgs/applications/emulators/yuzu/mainline.nix
++++ b/pkgs/applications/emulators/yuzu/mainline.nix
+@@ -131,7 +131,7 @@ stdenv.mkDerivation(finalAttrs: {
+   ];
+ 
+   # Does some handrolled SIMD
+-  env.NIX_CFLAGS_COMPILE = "-msse4.1";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isx86_64 "-msse4.1";
+ 
+   # Fixes vulkan detection.
+   # FIXME: patchelf --add-rpath corrupts the binary for some reason, investigate
+@@ -174,7 +174,7 @@ stdenv.mkDerivation(finalAttrs: {
+       Using the early-access branch is recommended if you would like to try out experimental features, with a cost of stability.
+     '';
+     mainProgram = "yuzu";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "aarch64-linux" "x86_64-linux" ];
+     license = with licenses; [
+       gpl3Plus
+       # Icons

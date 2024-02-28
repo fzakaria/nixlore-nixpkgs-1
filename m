@@ -1,18 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg: some more fixes and improvements
-Date: Wed, 28 Feb 2024 21:31:04 +0000
-Message-ID: <291655.c1969953976@nixpkgs.nixlore.dev>
-In-Reply-To: <291655@nixpkgs.nixlore.dev>
-References: <291655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacspeak: 58.0 -> 59.0
+Date: Wed, 28 Feb 2024 21:34:21 +0000
+Message-ID: <291953.rc1506692317@nixpkgs.nixlore.dev>
+In-Reply-To: <291953.rc1505579705@nixpkgs.nixlore.dev>
+References: <291953@nixpkgs.nixlore.dev> <291953.rc1505579705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291655#issuecomment-1969953976
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291953#discussion_r1506692317
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TF was disabled because the transitive closure included an insecure package at that time and would have been unreasonably humongous (even for ffmpeg-full standards) while only enabling a feature that you would only expect in a specialised package variant. (For reference, the AUR's ffmpeg-full also explicitly disables TF.)
+> diff --git a/pkgs/by-name/em/emacspeak/package.nix b/pkgs/by-name/em/emacspeak/package.nix
+> @@ -1,34 +1,38 @@
+> [...]
+> +, stdenv
+>  , tcl
+>  , tclx
+> -, espeak-ng
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +assert lib.versionAtLeast emacs.version "29";
 
-As for the others, your guess is as good as mine. I inherited these defaults.  
-My approach during the merge of ffmpeg and ffmpeg-full was to make their derivations as similar to their previous derivations as reasonably possible. This is also the reason why some things that should obviously be enabled in regular ffmpeg such as `ffplay` are only in ffmpeg-full; I haven't gotten around to cleaning that up.
+> We have an RFC for more accurate package warnings: https://github.com/NixOS/rfcs/pull/127
+
+Good to know. I will watch this now.
+
+> It's important to inform the user of breaking changes whenever possible.
+
+I will add a comment explaining the broken status, then.

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexpetrean80" <alexpetrean80@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
-Date: Mon, 26 Feb 2024 11:32:17 +0000
-Message-ID: <263108.merged.1708947137@nixpkgs.nixlore.dev>
-In-Reply-To: <263108@nixpkgs.nixlore.dev>
-References: <263108@nixpkgs.nixlore.dev>
+Subject: Re: Spotify not working
+Date: Wed, 28 Feb 2024 21:22:01 +0000
+Message-ID: <263197.c1969942329@nixpkgs.nixlore.dev>
+In-Reply-To: <263197@nixpkgs.nixlore.dev>
+References: <263197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263197#issuecomment-1969942329
+X-GitHub-Login: alexpetrean80
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c826e35a91ac04504d1d061d258ad8b35050bed.
+sorry to revive a dead issue, but care to elaborate how did you exactly turn xwayland on?

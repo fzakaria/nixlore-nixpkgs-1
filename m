@@ -1,23 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.fileset: Fix tests on Darwin, more POSIX
-Date: Wed, 28 Feb 2024 00:48:37 +0000
-Message-ID: <291933.r1905087410@nixpkgs.nixlore.dev>
-In-Reply-To: <291933@nixpkgs.nixlore.dev>
-References: <291933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytibber: 0.28.2 -> 0.29.0
+Date: Wed, 28 Feb 2024 00:53:50 +0000
+Message-ID: <291809.c1967988258@nixpkgs.nixlore.dev>
+In-Reply-To: <291809@nixpkgs.nixlore.dev>
+References: <291809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291933#pullrequestreview-1905087410
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291809#issuecomment-1967988258
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 291809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Alternatively we could use `grep` which *seems* to have more consistent behavior.
+  1 package failed to build:
 
-- https://github.com/NixOS/nixpkgs/pull/291936
+- home-assistant-component-tests.tibber
 
-I mostly just want it to work though.
+  4 packages built:
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+- python311Packages.pytibber
+- python311Packages.pytibber.dist
+- python312Packages.pytibber
+- python312Packages.pytibber.dist

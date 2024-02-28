@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-28 -> 7.1.1-29
-Date: Wed, 28 Feb 2024 01:18:13 +0000
-Message-ID: <291459.c1968011218@nixpkgs.nixlore.dev>
-In-Reply-To: <291459@nixpkgs.nixlore.dev>
-References: <291459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nioxs/systemd-repart: fix tests
+Date: Wed, 28 Feb 2024 01:42:31 +0000
+Message-ID: <291226.c1968033612@nixpkgs.nixlore.dev>
+In-Reply-To: <291226@nixpkgs.nixlore.dev>
+References: <291226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291459#issuecomment-1968011218
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291226#issuecomment-1968033612
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #291956
+Interesting... This is making me realize that pulling in these `.wants` directories is pulling in more than I knew... So that's just something to keep an eye on; I'm not 100% sure we have the executables for all of them and I'm not 100% sure we even want all of them.

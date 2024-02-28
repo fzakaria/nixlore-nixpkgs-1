@@ -1,218 +1,45 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] boehmgc: migrate to by-name
-Date: Wed, 28 Feb 2024 18:02:13 +0000
-Message-ID: <292127.patch.82fe6937dc1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] boehmgc: get rid of nested with
+Date: Wed, 28 Feb 2024 18:02:14 +0000
+Message-ID: <292127.patch.b11d7881e3cd@nixpkgs.nixlore.dev>
 In-Reply-To: <292127@nixpkgs.nixlore.dev>
 References: <292127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127/commits/82fe6937dc1aaef2743b1383738361bbf03554e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127/commits/b11d7881e3cdbd9fc14a8b06f1b61b309781279a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boehmgc/package.nix           | 85 +++++++++++++++++++
- .../libraries/boehm-gc/default.nix            | 85 -------------------
- pkgs/top-level/all-packages.nix               |  3 -
- 3 files changed, 85 insertions(+), 88 deletions(-)
- create mode 100644 pkgs/by-name/bo/boehmgc/package.nix
- delete mode 100644 pkgs/development/libraries/boehm-gc/default.nix
+ pkgs/by-name/bo/boehmgc/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-new file mode 100644
-index 000000000000..6da88ee8258f
---- /dev/null
+index 6da88ee8258f..4402b3af57bf 100644
+--- a/pkgs/by-name/bo/boehmgc/package.nix
 +++ b/pkgs/by-name/bo/boehmgc/package.nix
-@@ -0,0 +1,85 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+# doc: https://github.com/ivmai/bdwgc/blob/v8.2.4/doc/README.macros (LARGE_CONFIG)
-+, enableLargeConfig ? false
-+, enableMmap ? true
-+, enableStatic ? false
-+, nixVersions
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "boehm-gc";
-+  version = "8.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ivmai";
-+    repo = "bdwgc";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-KHijT4BBKfDvTpHpwognN+3ZXoC6JabBTFSYFyOUT9o=";
-+  };
-+
-+  outputs = [ "out" "dev" "doc" ];
-+  separateDebugInfo = stdenv.isLinux && stdenv.hostPlatform.libc != "musl";
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  configureFlags = [
-+    "--enable-cplusplus"
-+    "--with-libatomic-ops=none"
-+  ]
-+  ++ lib.optional enableStatic "--enable-static"
-+  ++ lib.optional enableMmap "--enable-mmap"
-+  ++ lib.optional enableLargeConfig "--enable-large-config";
-+
-+  # This stanza can be dropped when a release fixes this issue:
-+  #   https://github.com/ivmai/bdwgc/issues/376
-+  # The version is checked with == instead of versionAtLeast so we
-+  # don't forget to disable the fix (and if the next release does
-+  # not fix the problem the test failure will be a reminder to
-+  # extend the set of versions requiring the workaround).
-+  makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
-+                  finalAttrs.version == "8.2.4")
-+    [
-+      # do not use /proc primitives to track dirty bits; see:
-+      # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
-+      # https://github.com/ivmai/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
-+      "CFLAGS_EXTRA=-DNO_SOFT_VDB"
-+    ];
-+
-+  # `gctest` fails under emulation on aarch64-darwin
-+  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
-+
-+  enableParallelBuilding = true;
-+
-+  passthru.tests = nixVersions;
-+
-+  meta = with lib; {
-+    homepage = "https://hboehm.info/gc/";
-+    description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
-+    longDescription = ''
-+      The Boehm-Demers-Weiser conservative garbage collector can be used as a
-+      garbage collecting replacement for C malloc or C++ new.  It allows you
-+      to allocate memory basically as you normally would, without explicitly
-+      deallocating memory that is no longer useful.  The collector
-+      automatically recycles memory when it determines that it can no longer
-+      be otherwise accessed.
-+
-+      The collector is also used by a number of programming language
-+      implementations that either use C as intermediate code, want to
-+      facilitate easier interoperation with C libraries, or just prefer the
-+      simple collector interface.
-+
-+      Alternatively, the garbage collector may be used as a leak detector for
-+      C or C++ programs, though that is not its primary goal.
-+    '';
-+    # non-copyleft, X11-style license
-+    changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
-+    license = "https://hboehm.info/gc/license.txt";
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-deleted file mode 100644
-index 6da88ee8258f..000000000000
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ /dev/null
-@@ -1,85 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, autoreconfHook
--# doc: https://github.com/ivmai/bdwgc/blob/v8.2.4/doc/README.macros (LARGE_CONFIG)
--, enableLargeConfig ? false
--, enableMmap ? true
--, enableStatic ? false
--, nixVersions
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "boehm-gc";
--  version = "8.2.4";
--
--  src = fetchFromGitHub {
--    owner = "ivmai";
--    repo = "bdwgc";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-KHijT4BBKfDvTpHpwognN+3ZXoC6JabBTFSYFyOUT9o=";
--  };
--
--  outputs = [ "out" "dev" "doc" ];
--  separateDebugInfo = stdenv.isLinux && stdenv.hostPlatform.libc != "musl";
--
--  nativeBuildInputs = [
--    autoreconfHook
--  ];
--
--  configureFlags = [
--    "--enable-cplusplus"
--    "--with-libatomic-ops=none"
--  ]
--  ++ lib.optional enableStatic "--enable-static"
--  ++ lib.optional enableMmap "--enable-mmap"
--  ++ lib.optional enableLargeConfig "--enable-large-config";
--
--  # This stanza can be dropped when a release fixes this issue:
--  #   https://github.com/ivmai/bdwgc/issues/376
--  # The version is checked with == instead of versionAtLeast so we
--  # don't forget to disable the fix (and if the next release does
--  # not fix the problem the test failure will be a reminder to
--  # extend the set of versions requiring the workaround).
--  makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
--                  finalAttrs.version == "8.2.4")
--    [
--      # do not use /proc primitives to track dirty bits; see:
--      # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
--      # https://github.com/ivmai/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
--      "CFLAGS_EXTRA=-DNO_SOFT_VDB"
--    ];
--
--  # `gctest` fails under emulation on aarch64-darwin
--  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
--
--  enableParallelBuilding = true;
--
--  passthru.tests = nixVersions;
--
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = nixVersions;
+ 
 -  meta = with lib; {
--    homepage = "https://hboehm.info/gc/";
--    description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
--    longDescription = ''
--      The Boehm-Demers-Weiser conservative garbage collector can be used as a
--      garbage collecting replacement for C malloc or C++ new.  It allows you
--      to allocate memory basically as you normally would, without explicitly
--      deallocating memory that is no longer useful.  The collector
--      automatically recycles memory when it determines that it can no longer
--      be otherwise accessed.
--
--      The collector is also used by a number of programming language
--      implementations that either use C as intermediate code, want to
--      facilitate easier interoperation with C libraries, or just prefer the
--      simple collector interface.
--
--      Alternatively, the garbage collector may be used as a leak detector for
--      C or C++ programs, though that is not its primary goal.
--    '';
++  meta = {
+     homepage = "https://hboehm.info/gc/";
+     description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
+     longDescription = ''
+@@ -76,10 +76,9 @@ stdenv.mkDerivation (finalAttrs: {
+       Alternatively, the garbage collector may be used as a leak detector for
+       C or C++ programs, though that is not its primary goal.
+     '';
 -    # non-copyleft, X11-style license
--    changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
+     changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
 -    license = "https://hboehm.info/gc/license.txt";
 -    maintainers = with maintainers; [ AndersonTorres ];
 -    platforms = platforms.all;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f4afdec98f3..dae70c939747 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20511,9 +20511,6 @@ with pkgs;
-     then pkgs."androidndkPkgs_${stdenv.hostPlatform.ndkVer}".libraries
-     else callPackage ../os-specific/linux/bionic-prebuilt { };
- 
--
--  boehmgc = callPackage ../development/libraries/boehm-gc { };
--
-   boolstuff = callPackage ../development/libraries/boolstuff { };
- 
-   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
++    license = "https://hboehm.info/gc/license.txt"; # non-copyleft, X11-style license
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.all;
+   };
+ })

@@ -1,19 +1,27 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add electron-chromedriver
-Date: Wed, 28 Feb 2024 02:16:09 +0000
-Message-ID: <291414.c1968064845@nixpkgs.nixlore.dev>
-In-Reply-To: <291414@nixpkgs.nixlore.dev>
-References: <291414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyrsa: default EASYRSA_OPENSSL; add installCheckPhase
+Date: Wed, 28 Feb 2024 02:49:38 +0000
+Message-ID: <291470.rc1505264170@nixpkgs.nixlore.dev>
+In-Reply-To: <291470.rc1502996360@nixpkgs.nixlore.dev>
+References: <291470@nixpkgs.nixlore.dev> <291470.rc1502996360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291414#issuecomment-1968064845
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291470#discussion_r1505264170
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @emilylange, thanks for checking out my PR! 
+> diff --git a/pkgs/tools/networking/easyrsa/default.nix b/pkgs/tools/networking/easyrsa/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "3.1.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "OpenVPN";
+>      repo = "easy-rsa";
+>      rev = "v${version}";
+> -    sha256 = "sha256-zdVcT04nj7eE1a6M7WHeWpwG/TVTwyK+WgD70XwPXfY=";
+> +    sha256 = "zdVcT04nj7eE1a6M7WHeWpwG/TVTwyK+WgD70XwPXfY=";
 
-To answer your question: I intend to keep `electron-chromedriver` up to date with each `chromium` release. To my understanding, the latest `electron` release should be up to date with the latest `chromium` version. This package does not rely on which `electron` version is used apart from deciding which `chromedriver` binary it downloads. To me, the thing that matters most is that it stays compatible with `chromium`. 
-
-Let me know if you need any more info on this, happy to discuss further!
+Ahhhh I totally missed this while testing something. Sorry all.

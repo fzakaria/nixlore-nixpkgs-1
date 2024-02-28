@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 4.4.0 -> 4.4.1
-Date: Wed, 28 Feb 2024 10:47:41 +0000
-Message-ID: <292005.c1968715425@nixpkgs.nixlore.dev>
-In-Reply-To: <292005@nixpkgs.nixlore.dev>
-References: <292005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick, graphicsmagick: remove build coreutils from cross-compiled output
+Date: Wed, 28 Feb 2024 10:54:54 +0000
+Message-ID: <291942.c1968727988@nixpkgs.nixlore.dev>
+In-Reply-To: <291942@nixpkgs.nixlore.dev>
+References: <291942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292005#issuecomment-1968715425
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291942#issuecomment-1968727988
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, we will wait for them to finish and if it succeeds we will merge this.
+applied the `lib.getExe'` suggestion, retargeted to staging (seems > 500 packages depend on \*magick indirectly)

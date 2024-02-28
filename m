@@ -1,16 +1,19 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Yuzu: create multiplayer service module
-Date: Wed, 28 Feb 2024 18:32:03 +0000
-Message-ID: <280731.c1969595017@nixpkgs.nixlore.dev>
-In-Reply-To: <280731@nixpkgs.nixlore.dev>
-References: <280731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: declare `online_backup` options
+Date: Wed, 28 Feb 2024 23:04:58 +0000
+Message-ID: <280628.r1907617850@nixpkgs.nixlore.dev>
+In-Reply-To: <280628@nixpkgs.nixlore.dev>
+References: <280628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280731#issuecomment-1969595017
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280628#pullrequestreview-1907617850
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone knows a better design for this use-case (maybe from nixpkgs), we can steal from it.
-The one from `hostapd` is way more complex so it won't be useful here.
+Approved.
+
+I tried it out and it works. Thanks!
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

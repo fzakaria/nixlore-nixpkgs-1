@@ -1,67 +1,61 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] nixops_unstable_*: Forward overrideAttrs
-Date: Wed, 28 Feb 2024 14:27:30 +0000
-Message-ID: <292099.patch.8b9543baac8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] nixops_unstable_*: Add addAvailablePlugins
+Date: Wed, 28 Feb 2024 14:27:31 +0000
+Message-ID: <292099.patch.5a1285c21631@nixpkgs.nixlore.dev>
 In-Reply-To: <292099@nixpkgs.nixlore.dev>
 References: <292099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/8b9543baac8c68e46382edc92ff3c65294af1310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/5a1285c2163173217d2adc5f56a4b7bd5234b714
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/nixops/default.nix     | 34 +++++++++++--------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+ .../networking/cluster/nixops/default.nix        | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
-index 4d61e019a33e..058400c2d94d 100644
+index 058400c2d94d..d3efd3ed2448 100644
 --- a/pkgs/applications/networking/cluster/nixops/default.nix
 +++ b/pkgs/applications/networking/cluster/nixops/default.nix
-@@ -54,24 +54,30 @@ let
-       postFixup = ''
-         rm $out/nix-support/propagated-build-inputs
-       '';
-+    }));
+@@ -14,10 +14,10 @@ let
+     python = python3.override {
+       packageOverrides = self: super: {
+         nixops = self.callPackage ./unwrapped.nix { };
+-      } // (this.plugins self);
++      } // (this.plugins self super);
+     };
  
--      passthru = old.passthru // {
--        inherit (this) selectedPlugins availablePlugins withPlugins python;
--        tests = old.passthru.tests // {
--          nixos = old.passthru.tests.nixos.passthru.override {
--            nixopsPkg = rawPackage;
--          };
--        }
--          # Make sure we also test with a configuration that's been extended with a plugin.
--          // lib.optionalAttrs (this.selectedPlugins == [ ]) {
--          withAPlugin =
--            lib.recurseIntoAttrs
--              (this.withPlugins (ps: with ps; [ nixops-encrypted-links ])).tests;
-+    # Extra package attributes that aren't derivation attributes, just like `mkDerivation`'s `passthru`.
-+    extraPackageAttrs = {
-+      inherit (this) selectedPlugins availablePlugins withPlugins python;
-+      tests = this.rawPackage.tests // {
-+        nixos = this.rawPackage.tests.nixos.passthru.override {
-+          nixopsPkg = this.rawPackage;
-         };
-+      }
-+        # Make sure we also test with a configuration that's been extended with a plugin.
-+        // lib.optionalAttrs (this.selectedPlugins == [ ]) {
-+        withAPlugin =
-+          lib.recurseIntoAttrs
-+            (this.withPlugins (ps: with ps; [ nixops-encrypted-links ])).tests;
-       };
--    }));
-+      overrideAttrs = f: this.extend (this: oldThis: {
-+        rawPackage = oldThis.rawPackage.overrideAttrs f;
+-    plugins = ps: with ps; rec {
++    plugins = ps: _super: with ps; rec {
+       nixops-aws = callPackage ./plugins/nixops-aws.nix { };
+       nixops-digitalocean = callPackage ./plugins/nixops-digitalocean.nix { };
+       nixops-encrypted-links = callPackage ./plugins/nixops-encrypted-links.nix { };
+@@ -35,7 +35,8 @@ let
+       nixopsvbox = nixops-vbox;
+     };
+ 
+-    availablePlugins = this.plugins this.python.pkgs;
++    # We should not reapply the overlay, but it tends to work out. (It's been this way since poetry2nix was dropped.)
++    availablePlugins = this.plugins this.python.pkgs this.python.pkgs;
+ 
+     selectedPlugins = [];
+ 
+@@ -73,6 +74,15 @@ let
+       overrideAttrs = f: this.extend (this: oldThis: {
+         rawPackage = oldThis.rawPackage.overrideAttrs f;
+       });
++      /**
++       * nixops.addAvailablePlugins: Overlay -> Package
++       *
++       * Add available plugins to the package. You probably also want to enable
++       * them with the `withPlugins` method.
++       */
++      addAvailablePlugins = newPlugins: this.extend (finalThis: oldThis: {
++        plugins = lib.composeExtensions oldThis.plugins newPlugins;
 +      });
-+    };
-+
-+    package = lib.lazyDerivation { outputs = [ "out" "dist" ]; derivation = this.rawPackage; } // this.extraPackageAttrs;
+     };
  
--    public = this.rawPackage;
-+    public = this.package;
-   };
- 
-   minimal = encapsulate nixopsContextBase;
+     package = lib.lazyDerivation { outputs = [ "out" "dist" ]; derivation = this.rawPackage; } // this.extraPackageAttrs;

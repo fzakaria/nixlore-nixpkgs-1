@@ -1,50 +1,71 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] nixops_unstable_*: Remove ad-hoc availablePlugins overriding state
-Date: Wed, 28 Feb 2024 14:27:27 +0000
-Message-ID: <292099.patch.f5f2ef33fad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] nixops_unstable_*: Remove ad-hoc selectedPlugins overriding state
+Date: Wed, 28 Feb 2024 14:27:28 +0000
+Message-ID: <292099.patch.576be941f8cc@nixpkgs.nixlore.dev>
 In-Reply-To: <292099@nixpkgs.nixlore.dev>
 References: <292099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/f5f2ef33fad2f550a833d754edc96686be66adf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/576be941f8cceed14a6a937a61e42814a553312d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/cluster/nixops/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/cluster/nixops/default.nix       | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
-index ad3caf0d9dbf..f8373efdfecf 100644
+index f8373efdfecf..8bcd0f9db630 100644
 --- a/pkgs/applications/networking/cluster/nixops/default.nix
 +++ b/pkgs/applications/networking/cluster/nixops/default.nix
-@@ -35,13 +35,13 @@ let
-       nixopsvbox = nixops-vbox;
-     };
+@@ -37,13 +37,19 @@ let
  
--    withPlugins = this.withPlugins' { availablePlugins = this.plugins this.python.pkgs; };
-+    availablePlugins = this.plugins this.python.pkgs;
+     availablePlugins = this.plugins this.python.pkgs;
  
++    selectedPlugins = [];
++
      # selector is a function mapping pythonPackages to a list of plugins
      # e.g. nixops_unstable.withPlugins (ps: with ps; [ nixops-aws ])
--    withPlugins' = { availablePlugins }: selector:
-+    withPlugins = selector:
-       let
--        selectedPlugins = selector availablePlugins;
-+        selectedPlugins = selector this.availablePlugins;
+     withPlugins = selector:
+-      let
++      this.extend (this: _old: {
+         selectedPlugins = selector this.availablePlugins;
++      });
++
++    rawPackage =
++      let
          r = this.python.pkgs.toPythonApplication (this.python.pkgs.nixops.overridePythonAttrs (old: {
-           propagatedBuildInputs = old.propagatedBuildInputs ++ selectedPlugins;
+-          propagatedBuildInputs = old.propagatedBuildInputs ++ selectedPlugins;
++          propagatedBuildInputs = old.propagatedBuildInputs ++ this.selectedPlugins;
  
-@@ -52,8 +52,8 @@ let
+           # Propagating dependencies leaks them through $PYTHONPATH which causes issues
+           # when used in nix-shell.
+@@ -52,15 +58,14 @@ let
            '';
  
            passthru = old.passthru // {
--            inherit availablePlugins selectedPlugins;
--            inherit (this) withPlugins python;
-+            inherit selectedPlugins;
-+            inherit (this) availablePlugins withPlugins python;
+-            inherit selectedPlugins;
+-            inherit (this) availablePlugins withPlugins python;
++            inherit (this) selectedPlugins availablePlugins withPlugins python;
              tests = old.passthru.tests // {
                nixos = old.passthru.tests.nixos.passthru.override {
                  nixopsPkg = r;
+               };
+             }
+               # Make sure we also test with a configuration that's been extended with a plugin.
+-              // lib.optionalAttrs (selectedPlugins == [ ]) {
++              // lib.optionalAttrs (this.selectedPlugins == [ ]) {
+               withAPlugin =
+                 lib.recurseIntoAttrs
+                   (this.withPlugins (ps: with ps; [ nixops-encrypted-links ])).tests;
+@@ -70,7 +75,7 @@ let
+       in
+       r;
+ 
+-    public = this.withPlugins (ps: []);
++    public = this.rawPackage;
+   };
+ 
+   minimal = encapsulate nixopsContextBase;

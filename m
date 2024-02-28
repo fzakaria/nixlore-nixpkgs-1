@@ -1,31 +1,27 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "WillPower3309" <WillPower3309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upscayl: resolve hash mismatch for 2.9.9
-Date: Wed, 28 Feb 2024 07:00:57 +0000
-Message-ID: <292017.patch.98b5a0648ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <292017@nixpkgs.nixlore.dev>
-References: <292017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: allow lighthouse the CAP_NET_BIND_SERVICE capability if serving dns
+Date: Wed, 28 Feb 2024 07:01:36 +0000
+Message-ID: <292016.rc1505449331@nixpkgs.nixlore.dev>
+In-Reply-To: <292016.patch.b000c7ad80d1@nixpkgs.nixlore.dev>
+References: <292016@nixpkgs.nixlore.dev> <292016.patch.b000c7ad80d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292017/commits/98b5a0648ddde8539d7aaadd307b097c5ec5f9ac
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292016#discussion_r1505449331
+X-GitHub-Login: WillPower3309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/upscayl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+> @@ -227,9 +256,9 @@ in
+> [...]
+>          }) enabledNetworks);
+>  
+> -    # Open the chosen ports for UDP.
+> -    networking.firewall.allowedUDPPorts =
+> -      unique (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks);
+> +    # Open the chosen ports for UDP, as well as the dns port if serving dns
+> +    networking.firewall.allowedUDPPorts = unique ((mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks) ++
+> +      (mapAttrsToList(netName: netCfg: netCfg.dns.port)) enabledNetworks);
 
-diff --git a/pkgs/applications/graphics/upscayl/default.nix b/pkgs/applications/graphics/upscayl/default.nix
-index 40b156551a86..6541aefd7092 100644
---- a/pkgs/applications/graphics/upscayl/default.nix
-+++ b/pkgs/applications/graphics/upscayl/default.nix
-@@ -8,7 +8,7 @@
- 
-   src = fetchurl {
-     url = "https://github.com/upscayl/upscayl/releases/download/v${version}/upscayl-${version}-linux.AppImage";
--    hash = "sha256-33jJRMvRQxL7rPJ6VigEKcDhge46CAA0jJUOhzEyWzA=";
-+    hash = "sha256-EoTFvlLsXQYZldXfEHhP3/bHygm+NdeDsf+p138mM8w";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+is there a better way to do this? I was trying to fit a `lists.optional` in there to only open the DNS port when the dns is enabled, but wasn't sure where to add it. I am relatively new to the nixlang so appreciate any guidance here :smiley:

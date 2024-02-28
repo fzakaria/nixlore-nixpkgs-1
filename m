@@ -1,22 +1,19 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krita: wrap with plugins, krita-plugin-gmic init at 3.2.4.1
-Date: Wed, 28 Feb 2024 02:50:10 +0000
-Message-ID: <285177.c1968094212@nixpkgs.nixlore.dev>
-In-Reply-To: <285177@nixpkgs.nixlore.dev>
-References: <285177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Add support for an XBOOTLDR partition
+Date: Wed, 28 Feb 2024 02:53:13 +0000
+Message-ID: <285401.c1968096597@nixpkgs.nixlore.dev>
+In-Reply-To: <285401@nixpkgs.nixlore.dev>
+References: <285401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177#issuecomment-1968094212
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285401#issuecomment-1968096597
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased on master, as this was getting stale.
+Thanks for the kind words @RaitoBezarius!
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Nice to get this finally in. Thanks @JulienMalka @ElvishJerricco @nikstur for the reviews.
 
-  2 packages built:
-
-- krita
-- krita-plugin-gmic
+And thanks again @colemickens for handing over your PR. I got to have quite a bit of fun.

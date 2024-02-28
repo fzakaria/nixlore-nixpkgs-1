@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.awesomeversion: 23.11.0 -> 24.2.0, python311Packages.aiomysensors: 0.3.11 -> 0.3.12
-Date: Wed, 28 Feb 2024 08:53:23 +0000
-Message-ID: <286830.c1968509229@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2024 08:54:44 +0000
+Message-ID: <286830.c1968511440@nixpkgs.nixlore.dev>
 In-Reply-To: <286830@nixpkgs.nixlore.dev>
 References: <286830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286830#issuecomment-1968509229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286830#issuecomment-1968511440
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 286830` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages failed to build:
+  5 packages failed to build:
 
 - home-assistant-component-tests.aemet
 - home-assistant-component-tests.influxdb
-- home-assistant-component-tests.rpi_power
 - home-assistant-component-tests.telegram
 - home-assistant-component-tests.telegram_bot
 - home-assistant-component-tests.teslemetry
 
-  864 packages built:
+  865 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -590,6 +589,7 @@ Result of `nixpkgs-review pr 286830` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.roku
 - home-assistant-component-tests.roomba
 - home-assistant-component-tests.roon
+- home-assistant-component-tests.rpi_power
 - home-assistant-component-tests.rss_feed_template
 - home-assistant-component-tests.rtsp_to_webrtc
 - home-assistant-component-tests.ruckus_unleashed

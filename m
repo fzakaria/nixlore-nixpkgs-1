@@ -1,16 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pallix" <pallix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_6_5: remove
-Date: Wed, 28 Feb 2024 11:48:41 +0000
-Message-ID: <292046.c1968815201@nixpkgs.nixlore.dev>
-In-Reply-To: <292046@nixpkgs.nixlore.dev>
-References: <292046@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
+Date: Wed, 28 Feb 2024 11:52:40 +0000
+Message-ID: <291868.c1968821087@nixpkgs.nixlore.dev>
+In-Reply-To: <291868@nixpkgs.nixlore.dev>
+References: <291868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292046#issuecomment-1968815201
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1968821087
+X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #292067
+Thanks for the quick feedback!
+
+Here:
+```
+[connection]
+id=my-cool-wifi
+interface=$INTERFACE
+permissions=
+type=wifi
+
+[ipv4]
+dns=$IP_OF_DNS
+dns-search=
+ignore-auto-dns=true
+method=auto
+
+[wifi]
+mode=infrastructure
+ssid=$SSID
+
+[wifi-security]
+auth-alg=open
+key-mgmt=wpa-psk
+psk=$PASSWD
+```
+
+All the `$VAR` things are for anonymity/security of the concerned network.
+
+One of my colleague tried with Debian on the same network and `ignore-auto-dns=true` DID work for them, no `domain x.y.z` was pushed in `/etc/resolv.conf`.

@@ -1,57 +1,52 @@
-From: "naidneelttil" <naidneelttil@users.noreply.github.com>
+From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Runtime Error Bug in the unnethack Nixpkgs
-Date: Wed, 28 Feb 2024 16:23:50 +0000
-Message-ID: <292113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homepage-dashboard: allow server read hostname from environment
+Date: Wed, 28 Feb 2024 16:24:03 +0000
+Message-ID: <292114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292113
-X-GitHub-Login: naidneelttil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292114
+X-GitHub-Login: A1ca7raz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Allow homepage listen to specific IP address.
+Default it listens to all interfaces.
 
-when attempting to run this program it immediately gives a buffer overflow detected error
-the stacktrace seems to indicate the issue originated on line 15 of .wrapped_unnethack in the nix store.
-after getting the error it also alters the terminal. making nothing typed in visible.
+Set `HOSTNAME` to set hostname of NextServer (implemented in newer version of NextJS but not work at all).
+Set `LISTEN_IP` to set listen IP of httpserver.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1.  run the command `nix run "nixpkgs#unnethack"`
+## Things done
 
-### Expected behavior
-I expect the program to run without a buffer overflow detected and the terminal not to be effected.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-this is what it looks like when the program is run:
-![image](https://github.com/NixOS/nixpkgs/assets/42349380/f04b4d5a-5ae3-4e6f-9f71-77453de12d1c)
-
-### Additional context
- N/A
-
-### Notify maintainers
-@trofi
-@Profpatsch
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.6.9-200.fc39.x86_64, Fedora Linux, 39.20240113.0 (Silverblue), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.2`
- - nixpkgs: `/var/home/naidneelttil/.nix-defexpr/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/292113
+GitHub: https://github.com/NixOS/nixpkgs/pull/292114
+base-commit: 96990c69fd59e807cee8ff874d0526c70dffdf8f

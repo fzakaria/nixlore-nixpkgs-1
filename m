@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.2.2 -> 1.2.3
-Date: Wed, 28 Feb 2024 07:26:15 +0000
-Message-ID: <291994.c1968381793@nixpkgs.nixlore.dev>
-In-Reply-To: <291994@nixpkgs.nixlore.dev>
-References: <291994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.wcwidth: fix build
+Date: Wed, 28 Feb 2024 07:28:54 +0000
+Message-ID: <292007.c1968384906@nixpkgs.nixlore.dev>
+In-Reply-To: <292007@nixpkgs.nixlore.dev>
+References: <292007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291994#issuecomment-1968381793
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292007#issuecomment-1968384906
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, we will wait for them to finish and if it succeeds we will merge this.
+@ofborg build python2Packages.wcwidth

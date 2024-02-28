@@ -1,17 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bpftop: 0.2.1 -> 0.2.2
-Date: Wed, 28 Feb 2024 08:58:45 +0000
-Message-ID: <291911.r1905668706@nixpkgs.nixlore.dev>
-In-Reply-To: <291911@nixpkgs.nixlore.dev>
-References: <291911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Chainsaw
+Date: Wed, 28 Feb 2024 08:59:10 +0000
+Message-ID: <291892.rc1505589041@nixpkgs.nixlore.dev>
+In-Reply-To: <291892.rc1505382531@nixpkgs.nixlore.dev>
+References: <291892@nixpkgs.nixlore.dev> <291892.rc1505382531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291911#pullrequestreview-1905668706
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291892#discussion_r1505589041
+X-GitHub-Login: Sanskarzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Chainsaw is a tool developed to run end to end tests in Kubernetes clusters.";
+> +    homepage = "https://github.com/kyverno/chainsaw";
+> +    changelog = "https://github.com/kyverno/chainsaw/releases/tag/v${finalAttrs.version}";
+> +    license = licenses.asl20;
 
-One small mistake in the `git add` it seems - once the rogue file is removed this will be good to go.
+Please wait i will just clarify this with kyverno/chainsaw maintainer .

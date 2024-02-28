@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] linux_6_5: remove
-Date: Wed, 28 Feb 2024 12:06:49 +0000
-Message-ID: <292067.c1968844712@nixpkgs.nixlore.dev>
-In-Reply-To: <292067@nixpkgs.nixlore.dev>
-References: <292067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: include systemd-boot-random-seed.service
+Date: Wed, 28 Feb 2024 12:07:29 +0000
+Message-ID: <292061.c1968845855@nixpkgs.nixlore.dev>
+In-Reply-To: <292061@nixpkgs.nixlore.dev>
+References: <292061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292067#issuecomment-1968844712
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292061#issuecomment-1968845855
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll need to backport #291822 first, and that requires backporting https://github.com/NixOS/nixpkgs/pull/290768.
+This is probably a good time to add a nixos test to make sure we're actually doing random-seed stuff the way we should be... Like, we can put a service ordered before this one to ensure the boot loader was able to update the random seed, and then a service *after* this one to make sure we're changing it too. And same sort of stuff for the system random seed.
+
+I dunno, if that's too out of scope and you want to do that in another PR, I'd understand.

@@ -1,15 +1,16 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: compiler-rt (x86_64-linux -> aarch64-android)
-Date: Thu, 22 Feb 2024 12:43:12 +0000
-Message-ID: <269077.c1959381395@nixpkgs.nixlore.dev>
-In-Reply-To: <269077@nixpkgs.nixlore.dev>
-References: <269077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wsgi-intercept: disable failing tests
+Date: Wed, 28 Feb 2024 10:41:28 +0000
+Message-ID: <269161.c1968704689@nixpkgs.nixlore.dev>
+In-Reply-To: <269161@nixpkgs.nixlore.dev>
+References: <269161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269077#issuecomment-1959381395
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269161#issuecomment-1968704689
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know that I saw the same error tonight, but I can't remember what I did to get past it. Sorry.
+Changed commit message as requested.
+Ready for review.

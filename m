@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zaphar" <zaphar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.282 -> 0.0.285
-Date: Wed, 28 Feb 2024 14:28:09 +0000
-Message-ID: <292100.patch.8bd97b917cba@nixpkgs.nixlore.dev>
-In-Reply-To: <292100@nixpkgs.nixlore.dev>
-References: <292100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_7: 7.0.405 -> 7.0.406
+Date: Wed, 28 Feb 2024 14:32:46 +0000
+Message-ID: <292096.c1969115338@nixpkgs.nixlore.dev>
+In-Reply-To: <292096@nixpkgs.nixlore.dev>
+References: <292096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292100/commits/8bd97b917cba6e10f3ba721d98916cf725cb587d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292096#issuecomment-1969115338
+X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+is there a known issue with `icu` on master right now? Build is failing with:
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index e95b9eb99905..8a19ec12c308 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -4,7 +4,7 @@ let
-     if stdenv.isLinux then {
-       stable = "0.0.43";
-       ptb = "0.0.71";
--      canary = "0.0.282";
-+      canary = "0.0.285";
-       development = "0.0.13";
-     } else {
-       stable = "0.0.294";
-@@ -25,7 +25,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-+Ijl/yPa7DVzVKOWTxCu6FxIsschIqYa+tYBnnKdCBA=";
-+        hash = "sha256-dfBwe/YOzUUAfBrf51mNXtpyGL3Mp235e6TfQM4h04s=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+```sh
+error: builder for '/nix/store/dfzn0bwpll2lhalys3mhzhdqg0j6xbn7-dotnet-sdk-7.0.406.drv' failed with exit code 134;
+       last 10 log lines:
+       > no Makefile or custom buildPhase, doing nothing
+       > Running phase: installPhase
+       > Running phase: fixupPhase
+       > checking for references to /private/tmp/nix-build-dotnet-sdk-7.0.406.drv-0/ in /nix/store/gg3nx9fr6f13bqgs6m10y6lrndf4fa3q-dotnet-sdk-7.0.406...
+       > patching script interpreter paths in /nix/store/gg3nx9fr6f13bqgs6m10y6lrndf4fa3q-dotnet-sdk-7.0.406
+       > stripping (with command strip and flags -S) in  /nix/store/gg3nx9fr6f13bqgs6m10y6lrndf4fa3q-dotnet-sdk-7.0.406/bin
+       > rewriting symlink /nix/store/gg3nx9fr6f13bqgs6m10y6lrndf4fa3q-dotnet-sdk-7.0.406/bin/dotnet to be relative to /nix/store/gg3nx9fr6f13bqgs6m10y6lrndf4fa3q-dotnet-sdk-7.0.406
+       > Running phase: installCheckPhase
+       > Could not load ICU data. UErrorCode: 2
+       > /nix/store/zzgwc93q7ycxwks9743f0900i1lagc98-stdenv-darwin/setup: line 1587: 55745 Abort trap: 6           $out/bin/dotnet --info
+       For full logs, run 'nix log /nix/store/dfzn0bwpll2lhalys3mhzhdqg0j6xbn7-dotnet-sdk-7.0.406.drv'.
+error: 1 dependencies of derivation '/nix/store/4kd15phziph9zzj4srikz26hpd654r43-dotnet-build-hook.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/1c6z2aqnf5h0f2vq7hq4v3m12v028k49-dotnet-check-hook.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/dy23r4yi1d8p8vlh97q3ibcdwxwy44nk-dotnet-install-hook.drv' failed to build
+```

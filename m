@@ -1,15 +1,29 @@
-From: "U2C9727A4" <U2C9727A4@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: tcmalloc issue in older native source games
-Date: Wed, 28 Feb 2024 19:59:11 +0000
-Message-ID: <292139.c1969756929@nixpkgs.nixlore.dev>
-In-Reply-To: <292139@nixpkgs.nixlore.dev>
-References: <292139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Wed, 28 Feb 2024 20:04:40 +0000
+Message-ID: <292144.rc1506575338@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292139#issuecomment-1969756929
-X-GitHub-Login: U2C9727A4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1506575338
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-side note: nix-info was ran on the generation that does run TF2
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "0.1.6";
+> +  cli = "chainsaw";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kyverno";
+> +    repo = "chainsaw";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-14swkcv70qn1ka0pb3za9a4r15shm1aw93by2k3b1kx3qdar1bcs";
+
+```suggestion
+    hash = "sha256-14swkcv70qn1ka0pb3za9a4r15shm1aw93by2k3b1kx3qdar1bcs";
+```

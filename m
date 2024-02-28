@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3proxy: init
-Date: Thu, 22 Feb 2024 23:51:57 +0000
-Message-ID: <267421.merged.1708645917@nixpkgs.nixlore.dev>
-In-Reply-To: <267421@nixpkgs.nixlore.dev>
-References: <267421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyperf: from 2.6.1 -> 2.6.2
+Date: Wed, 28 Feb 2024 10:52:17 +0000
+Message-ID: <267290.c1968723495@nixpkgs.nixlore.dev>
+In-Reply-To: <267290@nixpkgs.nixlore.dev>
+References: <267290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267290#issuecomment-1968723495
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c50b9a5c58296af728161498c3018d38251cbc01.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3536

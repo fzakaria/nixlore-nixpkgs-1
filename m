@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Adam-LX" <Adam-LX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: unstable-2024-02-23 -> unstable-2024-02-26
-Date: Wed, 28 Feb 2024 11:38:41 +0000
-Message-ID: <292065.c1968799881@nixpkgs.nixlore.dev>
-In-Reply-To: <292065@nixpkgs.nixlore.dev>
-References: <292065@nixpkgs.nixlore.dev>
+Subject: Package request: lala-companion
+Date: Wed, 28 Feb 2024 11:47:05 +0000
+Message-ID: <292066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292065#issuecomment-1968799881
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292066
+X-GitHub-Login: Adam-LX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, we will wait for them to finish and if it succeeds we will merge this.
+**Project description**
+
+3D personified desktop assistants, tuned for you, powered by AI vision and voice.
+
+**Metadata**
+
+* source URL: https://github.com/lalaland-ai/lala-companion
+* license: GNU Affero General Public License v3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292066

@@ -1,15 +1,15 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix darwin-builder doc
-Date: Wed, 28 Feb 2024 14:36:13 +0000
-Message-ID: <291518.merged.1709130973@nixpkgs.nixlore.dev>
-In-Reply-To: <291518@nixpkgs.nixlore.dev>
-References: <291518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support system_bridge component
+Date: Wed, 28 Feb 2024 15:32:15 +0000
+Message-ID: <291297.c1969238426@nixpkgs.nixlore.dev>
+In-Reply-To: <291297@nixpkgs.nixlore.dev>
+References: <291297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291518
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291297#issuecomment-1969238426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 267735f78557938ec607e04d966dbac83a5a19bf.
+Not sure if you planned to use this, but the versions are off (compared to what home-assistant wants) and the home-assistant tests have been failing ever since this PR was introduced

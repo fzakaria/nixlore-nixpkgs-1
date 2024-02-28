@@ -1,35 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] stdenv: substituteStream: escape echoed pattern in --replace mismatch warning
-Date: Wed, 28 Feb 2024 12:06:45 +0000
-Message-ID: <292069.patch.407b3d1a92c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] stdenv: fix `substituteStream --replace-quiet` deprecation warning
+Date: Wed, 28 Feb 2024 12:06:46 +0000
+Message-ID: <292069.patch.54724f2c5f67@nixpkgs.nixlore.dev>
 In-Reply-To: <292069@nixpkgs.nixlore.dev>
 References: <292069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292069/commits/407b3d1a92c53c23829f8fb887b3172539b81066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292069/commits/54724f2c5f67c0a88968f9e36f8ed088370b99df
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/setup.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index a3dc2e8378a2..71c0f32cd963 100644
+index 71c0f32cd963..51065a9a7476 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -852,10 +852,10 @@ substituteStream() {
-                     if [ "${!var}" == "$savedvar" ]; then
-                         if [ -z "$is_required" ]; then
-                             if [ -z "$is_quiet" ]; then
--                                echo "substituteStream(): WARNING: pattern '$pattern' doesn't match anything in $description" >&2
-+                                printf "substituteStream(): WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                             fi
-                         else
--                            echo "substituteStream(): ERROR: pattern '$pattern' doesn't match anything in $description" >&2
-+                            printf "substituteStream(): ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                             return 1
-                         fi
-                     fi
+@@ -833,7 +833,7 @@ substituteStream() {
+             --replace)
+                 # deprecated 2023-11-22
+                 # this will either get removed, or switch to the behaviour of --replace-fail in the future
+-                if [ -z "$_substituteStream_has_warned_replace_deprecation" ]; then
++                if [ -z "$is_quiet" ] && [ -z "$_substituteStream_has_warned_replace_deprecation" ]; then
+                     echo "substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. ($description)" >&2
+                     _substituteStream_has_warned_replace_deprecation=1
+                 fi

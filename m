@@ -1,8 +1,8 @@
 From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Bacula Test
-Date: Wed, 28 Feb 2024 07:40:43 +0000
-Message-ID: <277371.reopened.1709106043@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2024 07:41:41 +0000
+Message-ID: <277371.closed.1709106101@nixpkgs.nixlore.dev>
 In-Reply-To: <277371@nixpkgs.nixlore.dev>
 References: <277371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

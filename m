@@ -1,99 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.weconnect: 0.60.0 -> 0.60.1
-Date: Wed, 28 Feb 2024 07:21:12 +0000
-Message-ID: <292021.patch.5b0d65938de6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.weconnect-mqtt: 0.48.3 -> 0.48.4
+Date: Wed, 28 Feb 2024 07:21:13 +0000
+Message-ID: <292021.patch.e4b22d1f9218@nixpkgs.nixlore.dev>
 In-Reply-To: <292021@nixpkgs.nixlore.dev>
 References: <292021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292021/commits/5b0d65938de6c8daac1cdd9c42f0402b44fbbd9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292021/commits/e4b22d1f92185ab5fb33db223325c2a35232a5cf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tillsteinbach/WeConnect-python/compare/refs/tags/v0.60.0...v0.60.1
+Diff: https://github.com/tillsteinbach/WeConnect-mqtt/compare/refs/tags/v0.48.3...v0.48.4
 
-Changelog: https://github.com/tillsteinbach/WeConnect-python/releases/tag/v0.60.1
+Changelog: https://github.com/tillsteinbach/WeConnect-mqtt/releases/tag/v0.48.4
 ---
- .../python-modules/weconnect/default.nix      | 40 +++++++++----------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ .../python-modules/weconnect-mqtt/default.nix   | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
-index e9f4877110ef..df6a1529e929 100644
---- a/pkgs/development/python-modules/weconnect/default.nix
-+++ b/pkgs/development/python-modules/weconnect/default.nix
-@@ -2,18 +2,18 @@
- , ascii-magic
- , buildPythonPackage
- , fetchFromGitHub
-+, oauthlib
- , pillow
--, pytest-httpserver
- , pytestCheckHook
- , pythonOlder
- , requests
--, oauthlib
+diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
+index 1c4b75418fb6..5e00ef399e61 100644
+--- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
++++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
+@@ -6,12 +6,13 @@
+ , paho-mqtt
+ , python-dateutil
+ , weconnect
 +, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "weconnect";
--  version = "0.59.5";
+   pname = "weconnect-mqtt";
+   version = "0.48.4";
 -  format = "setuptools";
-+  version = "0.60.1";
 +  pyproject = true;
  
    disabled = pythonOlder "3.8";
  
-@@ -21,9 +21,24 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ujIA98QD8ds2/iLLeJqn88nY9tZuuOSnOwGvRznA8PQ=";
-+    hash = "sha256-hvV4pbCyzAbi3bKXClzpiyhp+4qnuIj5pViUe7pEq64=";
+@@ -23,15 +24,19 @@ buildPythonPackage rec {
    };
  
-+  postPatch = ''
-+    substituteInPlace weconnect/__version.py \
+   postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "weconnect[Images]~=" "weconnect>="
+     substituteInPlace weconnect_mqtt/__version.py \
+-      --replace "develop" "${version}"
 +      --replace-fail "0.0.0dev" "${version}"
-+    substituteInPlace setup.py \
-+      --replace-fail "setup_requires=SETUP_REQUIRED" "setup_requires=[]" \
-+      --replace-fail "tests_require=TEST_REQUIRED" "tests_require=[]"
-+    substituteInPlace pytest.ini \
-+      --replace-fail "--cov=weconnect --cov-config=.coveragerc --cov-report html" "" \
-+      --replace-fail "required_plugins = pytest-cov" ""
-+  '';
-+
++    substituteInPlace requirements.txt \
++      --replace-fail "weconnect[Images]~=" "weconnect>="
+     substituteInPlace pytest.ini \
+-      --replace "--cov=weconnect_mqtt --cov-config=.coveragerc --cov-report html" "" \
+-      --replace "pytest-cov" ""
++      --replace-fail "--cov=weconnect_mqtt --cov-config=.coveragerc --cov-report html" "" \
++      --replace-fail "pytest-cov" ""
+   '';
+ 
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
    propagatedBuildInputs = [
-     oauthlib
-     requests
-@@ -37,24 +52,9 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
--    pytest-httpserver
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace weconnect/__version.py \
--      --replace "develop" "${version}"
--    substituteInPlace setup.py \
--      --replace "setup_requires=SETUP_REQUIRED," "setup_requires=[]," \
--      --replace "tests_require=TEST_REQUIRED," "tests_require=[],"
--    substituteInPlace image_extra_requirements.txt \
--      --replace "pillow~=" "pillow>=" \
--      --replace "ascii_magic~=" "ascii_magic>="
--    substituteInPlace pytest.ini \
--      --replace "--cov=weconnect --cov-config=.coveragerc --cov-report html" "" \
--      --replace "required_plugins = pytest-httpserver pytest-cov" ""
--  '';
--
-   pythonImportsCheck = [
-     "weconnect"
-   ];
+     paho-mqtt
+     python-dateutil

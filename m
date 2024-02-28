@@ -1,35 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacspeak: 58.0 -> 59.0
-Date: Wed, 28 Feb 2024 15:46:07 +0000
-Message-ID: <291953.rc1506177833@nixpkgs.nixlore.dev>
-In-Reply-To: <291953.rc1505579705@nixpkgs.nixlore.dev>
-References: <291953@nixpkgs.nixlore.dev> <291953.rc1505579705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dnf-plugins-core: 4.4.4 -> 4.5.0
+Date: Wed, 28 Feb 2024 15:49:43 +0000
+Message-ID: <291944.merged.1709135383@nixpkgs.nixlore.dev>
+In-Reply-To: <291944@nixpkgs.nixlore.dev>
+References: <291944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291953#discussion_r1506177833
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291944
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emacspeak/package.nix b/pkgs/by-name/em/emacspeak/package.nix
-> @@ -1,34 +1,38 @@
-> [...]
-> +, stdenv
->  , tcl
->  , tclx
-> -, espeak-ng
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +assert lib.versionAtLeast emacs.version "29";
-
-> Broken does not merely mean that the build will not complete.
-
-This is irrelevant for my argument. Buildtime failures and runtime failures are both undesired outcomes.
-
-There is a difference between "I didn't figure out how to make it work on Clang+Darwin+Arm" and "the upstream does not provide support for older Emacsen".
-
-It makes no sense, e.g., to consider Linux 3.x as broken because it does not compile on [GCC < 4](https://www.kernel.org/doc/html/next/process/changes.html). `unsupported` would be a better name for that specific scenario.
-
-Nonetheless, I will remove this commit.
+Merged into master as 796f010d617914b4831a69e4723a18e71f5a59c5.

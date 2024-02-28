@@ -1,23 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "sbatial" <sbatial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `boot.kernel.sysctl` not working in LXC containers
-Date: Wed, 28 Feb 2024 17:00:09 +0000
-Message-ID: <289174.c1969434431@nixpkgs.nixlore.dev>
-In-Reply-To: <289174@nixpkgs.nixlore.dev>
-References: <289174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitoxide: Install shell completions.
+Date: Wed, 28 Feb 2024 17:17:43 +0000
+Message-ID: <289330.c1969470787@nixpkgs.nixlore.dev>
+In-Reply-To: <289330@nixpkgs.nixlore.dev>
+References: <289330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289174#issuecomment-1969434431
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289330#issuecomment-1969470787
+X-GitHub-Login: sbatial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing!
+I just realised, that my commit b9c5c429f6d7169e48cf287cefd1afec57f38b18 contained more than just the move of the buildInputs.
+I removed it again because the completions for `ein` are not available for gitoxide v0.33.0.
 
->  But I don’t know if there are any problems caused by other hard-coded paths in distrobuilder.
-
-There shouldn't be, since we patch and wrap the distrobuilder lxc generator. I audited it again after updating the patch for this fix. You can always see the resulting file by building `distrobuilder.generator`.
-
-> And I don’t know whether using sysctl on an unprivileged container will cause the service to fail to start, and whether the startup failure will cause problems.
-
-The PR has tests which should cover unprivileged containers. I've just updated them to add a check verifying systemd-sysctl successfully started.
+But [gitoxide v0.34.0](https://github.com/Byron/gitoxide/releases/tag/v0.34.0) contains completions for `ein` as well, so I'll open another PR after #291480 is merged which adds the completions for `ein`.

@@ -1,17 +1,27 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb: broken on m1 mac
-Date: Tue, 27 Feb 2024 11:55:52 +0000
-Message-ID: <278980.c1966385164@nixpkgs.nixlore.dev>
-In-Reply-To: <278980@nixpkgs.nixlore.dev>
-References: <278980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capslock: init at 0.1.1
+Date: Wed, 28 Feb 2024 06:12:49 +0000
+Message-ID: <278968.rc1505411668@nixpkgs.nixlore.dev>
+In-Reply-To: <278968.rc1443652442@nixpkgs.nixlore.dev>
+References: <278968@nixpkgs.nixlore.dev> <278968.rc1443652442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278980#issuecomment-1966385164
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278968#discussion_r1505411668
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using a commit of nixpkgs as a separate input from the fork included with the PR. The initial commit (prior to force push) still works fine.
+> diff --git a/pkgs/by-name/ca/capslock/package.nix b/pkgs/by-name/ca/capslock/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Capability analysis CLI for Go packages that informs users of which privileged operations a given package can access";
+> +    homepage = "https://github.com/google/capslock";
+> +    license = lib.licenses.bsd3;
+> +    mainProgram = "capslock";
+> +    maintainers = with lib.maintainers; [ katexochen ];
 
-This is something that should be fixed but I haven't had time to look into it.
+Revisiting this, this isn't needed, as `buildGoModule` sets the platform per default.

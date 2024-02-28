@@ -1,50 +1,51 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.amaranth-boards: unstable-2021-12-17 -> 0-unstable-2023-12-13
-Date: Wed, 28 Feb 2024 14:59:52 +0000
-Message-ID: <292102.patch.23eaec0f076a@nixpkgs.nixlore.dev>
-In-Reply-To: <292102@nixpkgs.nixlore.dev>
-References: <292102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] home-assistant: 2024.2.4 -> 2024.2.5
+Date: Wed, 28 Feb 2024 15:01:03 +0000
+Message-ID: <292103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102/commits/23eaec0f076a033fb4eac0989f3df6ef50652fae
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292103
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/amaranth-boards/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/home-assistant/core/releases/tag/2024.2.5
 
-diff --git a/pkgs/development/python-modules/amaranth-boards/default.nix b/pkgs/development/python-modules/amaranth-boards/default.nix
-index 719ac71ec5e1..1784e13b4f1c 100644
---- a/pkgs/development/python-modules/amaranth-boards/default.nix
-+++ b/pkgs/development/python-modules/amaranth-boards/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "amaranth-boards";
--  version = "unstable-2021-12-17";
-+  version = "0-unstable-2023-12-13";
-   format = "setuptools";
-   # python setup.py --version
-   realVersion = "0.1.dev202+g${lib.substring 0 7 src.rev}";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "amaranth-lang";
-     repo = "amaranth-boards";
--    rev = "8e2615765e255144403431ca95c5cdf6c78eb638";
--    sha256 = "3EOG8SO5xBNevshXMRrxKWoJUbeaVi8ckbkmqd6Tw70=";
-+    rev = "170675812b71ee722bcf8ccdb88409a9ad97ffe2";
-+    hash = "sha256-9ZyzD4hOGW2sG24ISNwYBY6NiDe5q0rwDeMdYtzjwDA=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
-@@ -34,6 +34,6 @@ buildPythonPackage rec {
-     description = "Board definitions for Amaranth HDL";
-     homepage = "https://github.com/amaranth-lang/amaranth-boards";
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ emily thoughtpolice ];
-+    maintainers = with maintainers; [ emily thoughtpolice pbsds ];
-   };
- }
+coincidentally fixing ceph through the influxdb fix.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292103
+base-commit: 822b9afadcfe95722859a42b6b203670182b4fe5

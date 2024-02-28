@@ -1,31 +1,32 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] llvmPackages_17.libcxx: merge libcxxabi into libcxx
-Date: Wed, 28 Feb 2024 09:47:31 +0000
-Message-ID: <292043.patch.9658d9b47740@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] llvmPackages_git.libcxx: merge libcxxabi into libcxx
+Date: Wed, 28 Feb 2024 09:47:32 +0000
+Message-ID: <292043.patch.53730833c9fc@nixpkgs.nixlore.dev>
 In-Reply-To: <292043@nixpkgs.nixlore.dev>
 References: <292043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/9658d9b4774051cf53597a00571fa12611e07c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/53730833c9fc0a6cb458eae2cf70cfb6f6a481e2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/17/compiler-rt/default.nix |   5 +-
- .../development/compilers/llvm/17/default.nix |  42 +----
- .../compilers/llvm/17/libcxx/default.nix      | 168 +++++++++---------
- .../compilers/llvm/17/libcxxabi/default.nix   | 114 ------------
- .../llvm/17/libcxxabi/gnu-install-dirs.patch  |  22 ---
- 5 files changed, 88 insertions(+), 263 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/17/libcxxabi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch
+ .../llvm/git/compiler-rt/default.nix          |   5 +-
+ .../compilers/llvm/git/default.nix            |  42 +----
+ .../0001-darwin-10.12-mbstate_t-fix.patch     |   8 +-
+ .../compilers/llvm/git/libcxx/default.nix     | 166 ++++++++++--------
+ .../compilers/llvm/git/libcxxabi/default.nix  | 130 --------------
+ .../llvm/git/libcxxabi/gnu-install-dirs.patch |  22 ---
+ 6 files changed, 100 insertions(+), 273 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/git/libcxxabi/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/git/libcxxabi/gnu-install-dirs.patch
 
-diff --git a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
-index 0f15a9e12cde..3891b4ac78c0 100644
---- a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index 7b44a872adc4..51f4e95ef2b5 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
 @@ -1,6 +1,6 @@
  { lib, stdenv, llvm_meta, version
  , monorepoSrc, runCommand
@@ -44,10 +45,10 @@ index 0f15a9e12cde..3891b4ac78c0 100644
  
    env.NIX_CFLAGS_COMPILE = toString ([
      "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-index 60cae920945b..a9138e3c79b6 100644
---- a/pkgs/development/compilers/llvm/17/default.nix
-+++ b/pkgs/development/compilers/llvm/17/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index 1efaa0402fc7..7610dd860283 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
 @@ -134,7 +134,6 @@ in let
        cc = tools.clang-unwrapped;
        libcxx = targetLlvmLibraries.libcxx;
@@ -64,7 +65,7 @@ index 60cae920945b..a9138e3c79b6 100644
          targetLlvmLibraries.compiler-rt
        ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
          targetLlvmLibraries.libunwind
-@@ -308,45 +306,7 @@ in let
+@@ -303,45 +301,7 @@ in let
  
      libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
  
@@ -111,11 +112,33 @@ index 60cae920945b..a9138e3c79b6 100644
      # so: we use the clang from this LLVM package set instead of the regular
      # stdenv's compiler.
      libcxx = callPackage ./libcxx {
-diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
-index 8f4b0cec8d40..29c5dc696bf4 100644
---- a/pkgs/development/compilers/llvm/17/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/17/libcxx/default.nix
-@@ -1,71 +1,101 @@
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch b/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+index 0a2e8db07391..29942f8ed03d 100644
+--- a/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
++++ b/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+@@ -9,13 +9,13 @@ removes space from
+ https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch
+ so it applies cleanly
+ ---
+- include/__mbstate_t.h | 3 +++
++ libcxx/include/__mbstate_t.h | 3 +++
+  1 file changed, 3 insertions(+)
+ 
+-diff --git a/include/__mbstate_t.h b/include/__mbstate_t.h
++diff --git a/libcxx/include/__mbstate_t.h b/libcxx/include/__mbstate_t.h
+ index bfa6d61..5f51112 100644
+---- a/include/__mbstate_t.h
+-+++ b/include/__mbstate_t.h
++--- a/libcxx/include/__mbstate_t.h
+++++ b/libcxx/include/__mbstate_t.h
+ @@ -42,6 +42,9 @@
+  #elif __has_include(<bits/types/mbstate_t.h>)
+  #  include <bits/types/mbstate_t.h> // works on most Unixes
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/default.nix b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+index 11f4c6fe5fd1..a865c27f4845 100644
+--- a/pkgs/development/compilers/llvm/git/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+@@ -1,57 +1,107 @@
  { lib, stdenv, llvm_meta
  , monorepoSrc, runCommand, fetchpatch
 -, cmake, ninja, python3, fixDarwinDylibNames, version
@@ -150,6 +173,8 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
 +
 +  cxxabiCMakeFlags = lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
 +    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
++  ] ++ lib.optionals (lib.versionAtLeast version "18" && !(useLLVM && !stdenv.hostPlatform.isWasm)) [
++    "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF"
 +  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 +    "-DLIBCXXABI_ENABLE_THREADS=OFF"
 +    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
@@ -163,6 +188,8 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
 +    "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${lib.getDev cxxabi}/include"
 +  ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) [
 +    "-DLIBCXX_HAS_MUSL_LIBC=1"
++  ] ++ lib.optionals (lib.versionAtLeast version "18" && !useLLVM && stdenv.hostPlatform.libc == "glibc" && !stdenv.hostPlatform.isStatic) [
++    "-DLIBCXX_ADDITIONAL_LIBRARIES=gcc_s"
 +  ] ++ lib.optionals useLLVM [
 +    "-DLIBCXX_USE_COMPILER_RT=ON"
 +    # There's precedent for this in llvm-project/libcxx/cmake/caches.
@@ -178,23 +205,17 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
 +  ] ++ lib.optionals (!enableShared) [
 +    "-DLIBCXX_ENABLE_SHARED=OFF"
 +  ];
-+
+ 
+-assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
 +  cmakeFlags = [
 +    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
-+  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
-+    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
-+    # but that does not appear to be the case for example when building
-+    # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
-+    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
-+    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
 +  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 +    "-DCMAKE_C_COMPILER_WORKS=ON"
 +    "-DCMAKE_CXX_COMPILER_WORKS=ON"
 +    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
 +  ] ++ cxxCMakeFlags
 +    ++ lib.optionals (cxxabi == null) cxxabiCMakeFlags;
- 
--assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
++
 +in
  
  stdenv.mkDerivation rec {
@@ -220,37 +241,33 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
 -  '';
 -
 -  sourceRoot = "${src.name}/runtimes";
--
--  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
 +  '' + lib.optionalString (cxxabi == null) ''
 +    cp -r ${monorepoSrc}/libcxxabi "$out"
 +  '');
  
+-  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
+-
 -  prePatch = ''
 -    cd ../${basename}
 -    chmod -R u+w .
 -  '';
 +  outputs = [ "out" "dev" ];
  
--  patches = [
--    # fix for https://github.com/NixOS/nixpkgs/issues/269548
--    # https://github.com/llvm/llvm-project/pull/77218
--    (fetchpatch {
--      name = "darwin-system-libcxxabi-link-flags.patch";
--      url = "https://github.com/llvm/llvm-project/commit/c5b89b29ee6e3c444a355fd1cf733ce7ab2e316a.patch";
--      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
--      relative = "libcxx";
--    })
--  ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
-+  patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
+   patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
      # https://github.com/llvm/llvm-project/issues/64226
-     (fetchpatch {
-       name = "0042-mbstate_t-not-defined.patch";
-       url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
--      relative = "libcxx";
--      hash = "sha256-fVbX99W1gQrSaMFeBkzsJmNWNy0xVSw+oFvDe4AYXL0=";
-+      hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
-     })
+     ./0001-darwin-10.12-mbstate_t-fix.patch
++  ] ++ lib.optionals (cxxabi == null && lib.versionAtLeast version "18") [
++    # Allow building libcxxabi alone when using LLVM unwinder
++    (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/77610dd10454e87bb387040d2b51100a17ac5755.patch";
++      revert = true;
++      hash = "sha256-jFbC3vBY3nKfjknJ7UzaPyoy0iSYdD3+jUmOFeOaVcA=";
++    })
++    (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/48e5b5ea92674ded69b998cf35724d9012c0f57d.patch";
++      revert = true;
++      hash = "sha256-WN63L4T3GxVozPZb6kx21AgNe4rwwSUOeeryIGsvQYY=";
++    })
    ];
  
    postPatch = ''
@@ -259,7 +276,7 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
    '';
  
    preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
-@@ -73,50 +103,22 @@ stdenv.mkDerivation rec {
+@@ -59,52 +109,22 @@ stdenv.mkDerivation rec {
    '';
  
    nativeBuildInputs = [ cmake ninja python3 ]
@@ -280,7 +297,9 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
 -    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
 -  ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
 -    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
--    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+-    ++ lib.optionals (lib.versionAtLeast version "18" && !(stdenv.hostPlatform.useLLVM or false) && stdenv.hostPlatform.libc == "glibc" && !stdenv.hostPlatform.isStatic) [
+-    "-DLIBCXX_ADDITIONAL_LIBRARIES=gcc_s"
+-  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
 -      "-DLIBCXX_USE_COMPILER_RT=ON"
 -      # There's precedent for this in llvm-project/libcxx/cmake/caches.
 -      # In a monorepo build you might do the following in the libcxxabi build:
@@ -323,12 +342,12 @@ index 8f4b0cec8d40..29c5dc696bf4 100644
    };
  
    meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/17/libcxxabi/default.nix b/pkgs/development/compilers/llvm/17/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
 deleted file mode 100644
-index 30ca99b20fd7..000000000000
---- a/pkgs/development/compilers/llvm/17/libcxxabi/default.nix
+index 8e1979654325..000000000000
+--- a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
 +++ /dev/null
-@@ -1,114 +0,0 @@
+@@ -1,130 +0,0 @@
 -{ lib, stdenv, llvm_meta, cmake, ninja, python3
 -, monorepoSrc, runCommand, fetchpatch
 -, cxx-headers, libunwind, version
@@ -375,6 +394,20 @@ index 30ca99b20fd7..000000000000
 -      sha256 = "1xyjd56m4pfwq8p3xh6i8lhkk9kq15jaml7qbhxdf87z4jjkk63a";
 -      stripLen = 1;
 -    })
+-  ] ++ lib.optionals (lib.versionAtLeast version "18") [
+-    # Allow building libcxxabi alone when using LLVM unwinder
+-    (fetchpatch {
+-      url = "https://github.com/llvm/llvm-project/commit/77610dd10454e87bb387040d2b51100a17ac5755.patch";
+-      stripLen = 1;
+-      revert = true;
+-      hash = "sha256-Jogx/cvTJ6fdyprTD1QzMIeRWcBlZZMWE/y9joOtVH0=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/llvm/llvm-project/commit/48e5b5ea92674ded69b998cf35724d9012c0f57d.patch";
+-      stripLen = 1;
+-      revert = true;
+-      hash = "sha256-7VeBFjG7CnEMWn0hpBvyNOyhRfz50PnD3zyQNDhNChk=";
+-    })
 -  ];
 -
 -  postPatch = ''
@@ -394,6 +427,8 @@ index 30ca99b20fd7..000000000000
 -    # CMake however checks for this anyways; this flag tells it not to. See:
 -    # https://github.com/llvm/llvm-project/blob/4bd3f3759259548e159aeba5c76efb9a0864e6fa/llvm/runtimes/CMakeLists.txt#L243
 -    "-DCMAKE_CXX_COMPILER_WORKS=ON"
+-  ] ++ lib.optionals (lib.versionAtLeast version "18" && !(stdenv.hostPlatform.useLLVM or false && !stdenv.hostPlatform.isWasm)) [
+-    "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF"
 -  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false && !stdenv.hostPlatform.isWasm) [
 -    "-DLLVM_ENABLE_LIBCXX=ON"
 -    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
@@ -443,10 +478,10 @@ index 30ca99b20fd7..000000000000
 -    maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/git/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/git/libcxxabi/gnu-install-dirs.patch
 deleted file mode 100644
 index 51382fcefed2..000000000000
---- a/pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch
+--- a/pkgs/development/compilers/llvm/git/libcxxabi/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,22 +0,0 @@
 -diff --git a/libcxxabi/CMakeLists.txt b/libcxxabi/CMakeLists.txt

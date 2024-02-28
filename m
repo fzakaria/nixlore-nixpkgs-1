@@ -1,31 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] nixops_unstable_*: Add selectedPlugins attribute
-Date: Wed, 28 Feb 2024 14:27:21 +0000
-Message-ID: <292099.patch.c5180c311eb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] nixosTests.nixops_unstable: Set memorySize to 2G
+Date: Wed, 28 Feb 2024 14:27:22 +0000
+Message-ID: <292099.patch.76fc2db1f59c@nixpkgs.nixlore.dev>
 In-Reply-To: <292099@nixpkgs.nixlore.dev>
 References: <292099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/c5180c311eb26a913815eed888b51932235ab03c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/76fc2db1f59c526bbfa4cbfb2c2ccddf71f20ca3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Give the evaluator some breathing room.
 ---
- pkgs/applications/networking/cluster/nixops/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/nixops/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
-index e07d83a1cbf5..7b3383e6e3ea 100644
---- a/pkgs/applications/networking/cluster/nixops/default.nix
-+++ b/pkgs/applications/networking/cluster/nixops/default.nix
-@@ -41,7 +41,7 @@ let
-     '';
+diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
+index acfe6feee9d1..8477e5059fca 100644
+--- a/nixos/tests/nixops/default.nix
++++ b/nixos/tests/nixops/default.nix
+@@ -32,6 +32,7 @@ let
+           pkgs.hello
+           pkgs.figlet
+         ];
++        virtualisation.memorySize = 2048;
  
-     passthru = old.passthru // {
--      inherit availablePlugins;
-+      inherit availablePlugins selectedPlugins;
-       inherit withPlugins python;
-       tests = old.passthru.tests // {
-         nixos = old.passthru.tests.nixos.passthru.override {
+         # TODO: make this efficient, https://github.com/NixOS/nixpkgs/issues/180529
+         system.includeBuildDependencies = true;

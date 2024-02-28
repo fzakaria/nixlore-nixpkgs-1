@@ -1,44 +1,19 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ioq3-scion: init at unstable-2024-03-03
-Date: Wed, 28 Feb 2024 07:58:01 +0000
-Message-ID: <292027.patch.614bcb2aa958@nixpkgs.nixlore.dev>
-In-Reply-To: <292027@nixpkgs.nixlore.dev>
-References: <292027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.wcwidth: fix build
+Date: Wed, 28 Feb 2024 08:10:35 +0000
+Message-ID: <292007.c1968439559@nixpkgs.nixlore.dev>
+In-Reply-To: <292007@nixpkgs.nixlore.dev>
+References: <292007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292027/commits/614bcb2aa958fafcb300b80e2ef39bfe39d96716
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292007#issuecomment-1968439559
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/io/ioq3-scion/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/io/ioq3-scion/package.nix
+> ofborg build python2Packages.wcwidth
 
-diff --git a/pkgs/by-name/io/ioq3-scion/package.nix b/pkgs/by-name/io/ioq3-scion/package.nix
-new file mode 100644
-index 000000000000..bb28ff198903
---- /dev/null
-+++ b/pkgs/by-name/io/ioq3-scion/package.nix
-@@ -0,0 +1,19 @@
-+{ ioquake3, fetchFromGitHub, pan-bindings, libsodium, lib }:
-+ioquake3.overrideAttrs (old: {
-+  pname = "ioq3-scion";
-+  version = "unstable-2024-03-03";
-+  buildInputs = old.buildInputs ++ [
-+    pan-bindings
-+    libsodium
-+  ];
-+  src = fetchFromGitHub {
-+    owner = "lschulz";
-+    repo = "ioq3-scion";
-+    rev = "9f06abd5030c51cd4582ba3d24ba87531e3eadbc";
-+    hash = "sha256-+zoSlNT+oqozQFnhA26PiMo1NnzJJY/r4tcm2wOCBP0=";
-+  };
-+  meta = {
-+    description = "ioquake3 with support for path aware networking";
-+    maintainers = with lib.maintainers; [ matthewcroughan ];
-+  };
-+})
+Hey thank you for the quick response! I guess ofborg would not be helpful though, as python2 has been marked insecure. I tried building locally with `config.allowInsecure` and it seems to be working fine.
+
+**Update:** just discovered that `nixpkgs-review` has a flag to override`nixpkgs.config`. Running a CI build now with `config.allowInsecure`.

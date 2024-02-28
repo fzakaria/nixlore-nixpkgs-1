@@ -1,15 +1,17 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sn0int: install shell completions
-Date: Wed, 28 Feb 2024 11:19:00 +0000
-Message-ID: <291162.c1968768365@nixpkgs.nixlore.dev>
-In-Reply-To: <291162@nixpkgs.nixlore.dev>
-References: <291162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.7.0 -> 1.8.0
+Date: Wed, 28 Feb 2024 11:56:57 +0000
+Message-ID: <291511.r1906064076@nixpkgs.nixlore.dev>
+In-Reply-To: <291511@nixpkgs.nixlore.dev>
+References: <291511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291162#issuecomment-1968768365
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291511#pullrequestreview-1906064076
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @fabaff, @marsam please help me review this PR, thank you so much.
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

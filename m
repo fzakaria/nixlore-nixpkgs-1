@@ -1,15 +1,24 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trezor-suite fails to see device
-Date: Sun, 25 Feb 2024 21:48:16 +0000
-Message-ID: <281975.c1963072175@nixpkgs.nixlore.dev>
-In-Reply-To: <281975@nixpkgs.nixlore.dev>
-References: <281975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Support systemd-gpt-auto-root
+Date: Wed, 28 Feb 2024 03:51:42 +0000
+Message-ID: <282022.rc1505318974@nixpkgs.nixlore.dev>
+In-Reply-To: <282022.rc1484058889@nixpkgs.nixlore.dev>
+References: <282022@nixpkgs.nixlore.dev> <282022.rc1484058889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-1963072175
-X-GitHub-Login: sudoforge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022#discussion_r1505318974
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak I can confirm that the same issue is present with version `24.2.2`  of `trezor-suite`.
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -370,6 +384,10 @@ in
+>      boot.initrd.systemd.managerEnvironment.SYSTEMD_SYSROOT_FSTAB = initrdFstab;
+>      boot.initrd.systemd.services.initrd-parse-etc.environment.SYSTEMD_SYSROOT_FSTAB = initrdFstab;
+>  
+> +    boot.kernelParams = lib.mkIf config.boot.initrd.systemd.enable [
+> +      "root=${if config.boot.initrd.gptAutoRoot.enable then "gpt-auto" else "fstab"}"
+> +    ];
+
+@nikstur I think that documentation only applies for non-root file systems. Systemd pretty much *expects* you to put `root=` on the cmdline.

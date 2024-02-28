@@ -1,33 +1,35 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] llvmPackages_15.libcxx: merge libcxxabi into libcxx
-Date: Wed, 28 Feb 2024 09:47:29 +0000
-Message-ID: <292043.patch.395f498255fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] llvmPackages_16.libcxx: merge libcxxabi into libcxx
+Date: Wed, 28 Feb 2024 09:47:30 +0000
+Message-ID: <292043.patch.4a1d7e0971d2@nixpkgs.nixlore.dev>
 In-Reply-To: <292043@nixpkgs.nixlore.dev>
 References: <292043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/395f498255fc84ac14c1d62dbb1e8a72721bb4cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/4a1d7e0971d2662c9a37618fbcc364b457c27b29
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/15/compiler-rt/default.nix |   5 +-
- .../development/compilers/llvm/15/default.nix |  42 +----
- .../compilers/llvm/15/libcxx/default.nix      | 175 +++++++++---------
- .../llvm/15/libcxx/gnu-install-dirs.patch     |  22 ---
- .../compilers/llvm/15/libcxxabi/default.nix   | 113 -----------
- .../llvm/15/libcxxabi/gnu-install-dirs.patch  |  22 ---
- 6 files changed, 93 insertions(+), 286 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/15/libcxx/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/15/libcxxabi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/15/libcxxabi/gnu-install-dirs.patch
+ .../compilers/llvm/16/compiler-rt/default.nix |   5 +-
+ .../development/compilers/llvm/16/default.nix |  42 +----
+ .../compilers/llvm/16/libcxx/default.nix      | 166 +++++++++---------
+ .../llvm/16/libcxx/gnu-install-dirs.patch     |  22 ---
+ .../compilers/llvm/16/libcxxabi/default.nix   | 114 ------------
+ .../llvm/16/libcxxabi/gnu-install-dirs.patch  |  22 ---
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   1 -
+ 8 files changed, 86 insertions(+), 287 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch
 
-diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-index fbf25786efee..2d89407c0e63 100644
---- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+index 0f15a9e12cde..3891b4ac78c0 100644
+--- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
 @@ -1,6 +1,6 @@
  { lib, stdenv, llvm_meta, version
  , monorepoSrc, runCommand
@@ -36,7 +38,7 @@ index fbf25786efee..2d89407c0e63 100644
  , doFakeLibgcc ? stdenv.hostPlatform.isFreeBSD
  }:
  
-@@ -30,8 +30,7 @@ stdenv.mkDerivation {
+@@ -31,8 +31,7 @@ stdenv.mkDerivation {
    nativeBuildInputs = [ cmake ninja python3 libllvm.dev ]
      ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
    buildInputs =
@@ -44,12 +46,12 @@ index fbf25786efee..2d89407c0e63 100644
 -    ++ lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
 +    lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders;
  
-   env.NIX_CFLAGS_COMPILE = toString [
+   env.NIX_CFLAGS_COMPILE = toString ([
      "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index d9ca0819f2e0..0ccb9c449a8d 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+index 143076c3f76e..66185071f22b 100644
+--- a/pkgs/development/compilers/llvm/16/default.nix
++++ b/pkgs/development/compilers/llvm/16/default.nix
 @@ -139,7 +139,6 @@ in let
        cc = tools.clang-unwrapped;
        libcxx = targetLlvmLibraries.libcxx;
@@ -58,7 +60,7 @@ index d9ca0819f2e0..0ccb9c449a8d 100644
          targetLlvmLibraries.compiler-rt
        ];
        extraBuildCommands = mkExtraBuildCommands cc;
-@@ -205,7 +204,6 @@ in let
+@@ -214,7 +213,6 @@ in let
        libcxx = targetLlvmLibraries.libcxx;
        bintools = bintools';
        extraPackages = [
@@ -66,7 +68,7 @@ index d9ca0819f2e0..0ccb9c449a8d 100644
          targetLlvmLibraries.compiler-rt
        ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
          targetLlvmLibraries.libunwind
-@@ -309,45 +307,7 @@ in let
+@@ -324,45 +322,7 @@ in let
  
      libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
  
@@ -113,17 +115,16 @@ index d9ca0819f2e0..0ccb9c449a8d 100644
      # so: we use the clang from this LLVM package set instead of the regular
      # stdenv's compiler.
      libcxx = callPackage ./libcxx {
-diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-index 6a055581fffd..ea9f05704b34 100644
---- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-@@ -1,75 +1,110 @@
+diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+index d6c8c57c1743..796eefec2d7b 100644
+--- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+@@ -1,115 +1,113 @@
  { lib, stdenv, llvm_meta
--, monorepoSrc, runCommand, fetchpatch
+ , monorepoSrc, runCommand, fetchpatch
 -, cmake, ninja, python3, fixDarwinDylibNames, version
 -, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
 -, libcxxabi, libcxxrt, libunwind
-+, monorepoSrc, runCommand, fetchpatch, substitute
 +, cmake, lndir, ninja, python3, fixDarwinDylibNames, version
 +, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
 +, libcxxrt, libunwind
@@ -168,6 +169,12 @@ index 6a055581fffd..ea9f05704b34 100644
 +    "-DLIBCXX_HAS_MUSL_LIBC=1"
 +  ] ++ lib.optionals useLLVM [
 +    "-DLIBCXX_USE_COMPILER_RT=ON"
++    # There's precedent for this in llvm-project/libcxx/cmake/caches.
++    # In a monorepo build you might do the following in the libcxxabi build:
++    #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
++    #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
++    # libcxx appears to require unwind and doesn't pull it in via other means.
++    "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
 +  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 +    "-DLIBCXX_ENABLE_THREADS=OFF"
 +    "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
@@ -175,7 +182,8 @@ index 6a055581fffd..ea9f05704b34 100644
 +  ] ++ lib.optionals (!enableShared) [
 +    "-DLIBCXX_ENABLE_SHARED=OFF"
 +  ];
-+
+ 
+-assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
 +  cmakeFlags = [
 +    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
 +  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
@@ -190,8 +198,7 @@ index 6a055581fffd..ea9f05704b34 100644
 +    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
 +  ] ++ cxxCMakeFlags
 +    ++ lib.optionals (cxxabi == null) cxxabiCMakeFlags;
- 
--assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
++
 +in
  
  stdenv.mkDerivation rec {
@@ -215,32 +222,21 @@ index 6a055581fffd..ea9f05704b34 100644
      cp -r ${monorepoSrc}/third-party "$out"
      cp -r ${monorepoSrc}/runtimes "$out"
 -  '';
--
--  sourceRoot = "${src.name}/runtimes";
--
--  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
 +  '' + lib.optionalString (cxxabi == null) ''
 +    cp -r ${monorepoSrc}/libcxxabi "$out"
 +  '');
  
+   sourceRoot = "${src.name}/runtimes";
+ 
+-  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
+-
 -  prePatch = ''
 -    cd ../${basename}
 -    chmod -R u+w .
 -  '';
-+  outputs = [ "out" "dev" ];
- 
-   patches = [
+-
+-  patches = [
 -    ./gnu-install-dirs.patch
-     # See:
-     #   - https://reviews.llvm.org/D133566
-     #   - https://github.com/NixOS/nixpkgs/issues/214524#issuecomment-1429146432
-     # !!! Drop in LLVM 16+
-     (fetchpatch {
-       url = "https://github.com/llvm/llvm-project/commit/57c7bb3ec89565c68f858d316504668f9d214d59.patch";
--      hash = "sha256-AaM9A6tQ4YAw7uDqCIV4VaiUyLZv+unwcOqbakwW9/k=";
--      relative = "libcxx";
-+      hash = "sha256-B07vHmSjy5BhhkGSj3e1E0XmMv5/9+mvC/k70Z29VwY=";
-     })
 -    # fix for https://github.com/NixOS/nixpkgs/issues/269548
 -    # https://github.com/llvm/llvm-project/pull/77218
 -    (fetchpatch {
@@ -248,29 +244,16 @@ index 6a055581fffd..ea9f05704b34 100644
 -      url = "https://github.com/llvm/llvm-project/commit/c5b89b29ee6e3c444a355fd1cf733ce7ab2e316a.patch";
 -      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
 -      relative = "libcxx";
-+    (substitute {
-+      src = ../../common/libcxxabi/wasm.patch;
-+      replacements = [
-+        "--replace-fail" "/cmake/" "/llvm/cmake/"
-+      ];
-     })
-   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
--    ../../common/libcxx/libcxx-0001-musl-hacks.patch
-+    (substitute {
-+      src = ../../common/libcxx/libcxx-0001-musl-hacks.patch;
-+      replacements = [
-+        "--replace-fail" "/include/" "/libcxx/include/"
-+      ];
-+    })
-   ];
- 
-   postPatch = ''
+-    })
+-  ];
+-
+-  postPatch = ''
 -    cd ../runtimes
-+    cd runtimes
-   '';
+-  '';
++  outputs = [ "out" "dev" ];
  
    preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
-@@ -77,52 +112,22 @@ stdenv.mkDerivation rec {
+     patchShebangs utils/cat_files.py
    '';
  
    nativeBuildInputs = [ cmake ninja python3 ]
@@ -278,7 +261,7 @@ index 6a055581fffd..ea9f05704b34 100644
 -
 -  buildInputs =
 -    lib.optionals (!headersOnly) [ cxxabi ]
--    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [ libunwind ];
+-    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false && !stdenv.hostPlatform.isWasm) [ libunwind ];
 -
 -  cmakeFlags = let
 -    # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
@@ -293,19 +276,17 @@ index 6a055581fffd..ea9f05704b34 100644
 -    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
 -    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
 -      "-DLIBCXX_USE_COMPILER_RT=ON"
--      # (Backport fix from 16, which has LIBCXX_ADDITIONAL_LIBRARIES, but 15
--      # does not appear to)
 -      # There's precedent for this in llvm-project/libcxx/cmake/caches.
 -      # In a monorepo build you might do the following in the libcxxabi build:
--      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwind
+-      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
 -      #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
 -      # libcxx appears to require unwind and doesn't pull it in via other means.
--      # "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
--      "-DCMAKE_SHARED_LINKER_FLAGS=-lunwind"
+-      "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
 -    ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 -      "-DLIBCXX_ENABLE_THREADS=OFF"
 -      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
 -      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
+-      "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
 -    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF"
 -    # If we're only building the headers we don't actually *need* a functioning
 -    # C/C++ compiler:
@@ -336,10 +317,10 @@ index 6a055581fffd..ea9f05704b34 100644
    };
  
    meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/15/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/15/libcxx/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch
 deleted file mode 100644
 index daee5bdd0ed3..000000000000
---- a/pkgs/development/compilers/llvm/15/libcxx/gnu-install-dirs.patch
+--- a/pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,22 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
@@ -364,12 +345,12 @@ index daee5bdd0ed3..000000000000
 -       "Path where built libc++ libraries should be installed.")
 -   set(LIBCXX_INSTALL_INCLUDE_TARGET_DIR "${LIBCXX_INSTALL_INCLUDE_DIR}" CACHE PATH
 -       "Path where target-specific libc++ headers should be installed.")
-diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
 deleted file mode 100644
-index 04bfee14aa18..000000000000
---- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+index 90c57dc52a2d..000000000000
+--- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
 +++ /dev/null
-@@ -1,113 +0,0 @@
+@@ -1,114 +0,0 @@
 -{ lib, stdenv, llvm_meta, cmake, ninja, python3
 -, monorepoSrc, runCommand, fetchpatch
 -, cxx-headers, libunwind, version
@@ -400,8 +381,6 @@ index 04bfee14aa18..000000000000
 -
 -  postUnpack = lib.optionalString stdenv.isDarwin ''
 -    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d llvm -i ${../../common/libcxxabi/wasm.patch}
 -  '';
 -
 -  prePatch = ''
@@ -437,7 +416,7 @@ index 04bfee14aa18..000000000000
 -    # CMake however checks for this anyways; this flag tells it not to. See:
 -    # https://github.com/llvm/llvm-project/blob/4bd3f3759259548e159aeba5c76efb9a0864e6fa/llvm/runtimes/CMakeLists.txt#L243
 -    "-DCMAKE_CXX_COMPILER_WORKS=ON"
--  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+-  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false && !stdenv.hostPlatform.isWasm) [
 -    "-DLLVM_ENABLE_LIBCXX=ON"
 -    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
 -    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
@@ -446,8 +425,11 @@ index 04bfee14aa18..000000000000
 -    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
 -    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
 -  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+-    "-DCMAKE_C_COMPILER_WORKS=ON"
+-    "-DCMAKE_CXX_COMPILER_WORKS=ON"
 -    "-DLIBCXXABI_ENABLE_THREADS=OFF"
 -    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+-    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
 -  ] ++ lib.optionals (!enableShared) [
 -    "-DLIBCXXABI_ENABLE_SHARED=OFF"
 -  ];
@@ -483,10 +465,10 @@ index 04bfee14aa18..000000000000
 -    maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/15/libcxxabi/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch
 deleted file mode 100644
 index fa587612aaf6..000000000000
---- a/pkgs/development/compilers/llvm/15/libcxxabi/gnu-install-dirs.patch
+--- a/pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,22 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
@@ -511,3 +493,27 @@ index fa587612aaf6..000000000000
 -       "Path where built libc++abi libraries should be installed.")
 - endif()
 - 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e9ac017bf1b5..9ce4f3c95230 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -554,6 +554,7 @@ mapAliases ({
+   libbpf_1 = libbpf; # Added 2022-12-06
+   libcap_pam = throw "'libcap_pam' has been replaced with 'libcap'"; # Converted to throw 2023-09-10
+   libclc = llvmPackages_latest.libclc; # Added 2023-10-28
++  libcxxabi = throw "'libcxxabi' was merged into 'libcxx'"; # Converted to throw 2024-03-08
+   libgme = game-music-emu; # Added 2022-07-20
+   libgpgerror = libgpg-error; # Added 2021-09-04
+   libheimdal = heimdal; # Added 2022-11-18
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a8128786470b..7676298b4561 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18763,7 +18763,6 @@ with pkgs;
+   devbox = callPackage ../development/tools/devbox { };
+ 
+   libcxx = llvmPackages.libcxx;
+-  libcxxabi = llvmPackages.libcxxabi;
+ 
+   librarian-puppet-go = callPackage ../development/tools/librarian-puppet-go { };
+ 

@@ -1,40 +1,15 @@
-From: "Rowan Goemans" <goemansrowan@gmail.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Yuzu: Only compile with -msse4.1 if on x64
-Date: Wed, 28 Feb 2024 22:19:46 +0000
-Message-ID: <292167.patch.46fbd894a87c@nixpkgs.nixlore.dev>
-In-Reply-To: <292167@nixpkgs.nixlore.dev>
-References: <292167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzip: fix mingw regression
+Date: Wed, 28 Feb 2024 22:22:07 +0000
+Message-ID: <292137.c1970019090@nixpkgs.nixlore.dev>
+In-Reply-To: <292137@nixpkgs.nixlore.dev>
+References: <292137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292167/commits/46fbd894a87c6b9e64c22d8a4c462b90d1438dcb
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292137#issuecomment-1970019090
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/yuzu/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/emulators/yuzu/mainline.nix b/pkgs/applications/emulators/yuzu/mainline.nix
-index 3d89e86340c1..2f735cac0782 100644
---- a/pkgs/applications/emulators/yuzu/mainline.nix
-+++ b/pkgs/applications/emulators/yuzu/mainline.nix
-@@ -131,7 +131,7 @@ stdenv.mkDerivation(finalAttrs: {
-   ];
- 
-   # Does some handrolled SIMD
--  env.NIX_CFLAGS_COMPILE = "-msse4.1";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isx86_64 "-msse4.1";
- 
-   # Fixes vulkan detection.
-   # FIXME: patchelf --add-rpath corrupts the binary for some reason, investigate
-@@ -174,7 +174,7 @@ stdenv.mkDerivation(finalAttrs: {
-       Using the early-access branch is recommended if you would like to try out experimental features, with a cost of stability.
-     '';
-     mainProgram = "yuzu";
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "aarch64-linux" "x86_64-linux" ];
-     license = with licenses; [
-       gpl3Plus
-       # Icons
+I sent an email to lzip-bug@nongnu.org. Any chance we can merge these changes in the interim?

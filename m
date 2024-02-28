@@ -1,39 +1,27 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypridle: 0.1.0 -> 0.1.1
-Date: Wed, 28 Feb 2024 16:51:15 +0000
-Message-ID: <292117.patch.e885ba54c7c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypridle: 0.1.0 -> 0.1.1
+Date: Wed, 28 Feb 2024 16:52:53 +0000
+Message-ID: <292117.c1969418163@nixpkgs.nixlore.dev>
 In-Reply-To: <292117@nixpkgs.nixlore.dev>
 References: <292117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292117/commits/e885ba54c7c663db84dff2bc1c3ca4783ebc4c7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292117#issuecomment-1969418163
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hyprwm/hypridle/compare/v0.1.0...v0.1.1
----
- pkgs/by-name/hy/hypridle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This review has been done with [warden](https://github.com/iogamaster/warden), please report any issues!
 
-diff --git a/pkgs/by-name/hy/hypridle/package.nix b/pkgs/by-name/hy/hypridle/package.nix
-index 9ded2f57d774..0526d741dd9d 100644
---- a/pkgs/by-name/hy/hypridle/package.nix
-+++ b/pkgs/by-name/hy/hypridle/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hypridle";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hypridle";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0x5R6v82nKBualYf+TxAduMsvG80EZAl7gofTIYtpf4=";
-+    hash = "sha256-YayFU0PZkwnKn1RSV3+i2HlSha/IFkG5osXcT0b/EUw=";
-   };
- 
-   nativeBuildInputs = [
+Packages built
+
+✅ hypridle
+
+### `nix-info -m`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 24.05 (Uakari), 24.05.20240216.5863c27`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.19.3`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`

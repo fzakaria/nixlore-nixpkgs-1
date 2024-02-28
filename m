@@ -1,50 +1,106 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-rapidjson: 1.14 -> 1.16
-Date: Wed, 28 Feb 2024 21:36:29 +0000
-Message-ID: <292160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-rapidjson: 1.14 -> 1.16
+Date: Wed, 28 Feb 2024 21:36:30 +0000
+Message-ID: <292160.patch.3e21c520e199@nixpkgs.nixlore.dev>
+In-Reply-To: <292160@nixpkgs.nixlore.dev>
+References: <292160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292160/commits/3e21c520e199b13a024a40de81ba7937161c5d06
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/python-rapidjson/python-rapidjson/compare/refs/tags/v1.14...v1.16
 
 Changelog: https://github.com/python-rapidjson/python-rapidjson/blob/refs/tags/v1.16/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-rapidjson/default.nix              | 22 ++++++++++------
+ .../rapidjson-include-dir.patch               | 25 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-rapidjson/rapidjson-include-dir.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292160
-base-commit: 816cae3ee3bc6161f471e64535474d785aef9abb
+diff --git a/pkgs/development/python-modules/python-rapidjson/default.nix b/pkgs/development/python-modules/python-rapidjson/default.nix
+index c131a3b0c0eb..6c6aea0f161c 100644
+--- a/pkgs/development/python-modules/python-rapidjson/default.nix
++++ b/pkgs/development/python-modules/python-rapidjson/default.nix
+@@ -6,7 +6,8 @@
+ , rapidjson
+ , pytestCheckHook
+ , pytz
+-, glibcLocales
++, setuptools
++, substituteAll
+ }:
+ 
+ let
+@@ -25,25 +26,30 @@ let
+         hash = "sha256-BjSZEwfCXA/9V+kxQ/2JPWbc26jQn35CfN8+8NW24s4=";
+       })
+     ];
+-    # valgrind_unittest failed
+-    cmakeFlags = old.cmakeFlags ++ [ "-DCMAKE_CTEST_ARGUMENTS=-E;valgrind_unittest" ];
+   });
+ in buildPythonPackage rec {
+-  version = "1.14";
++  version = "1.16";
+   pname = "python-rapidjson";
+   disabled = pythonOlder "3.8";
+ 
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-rapidjson";
+     repo = "python-rapidjson";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-fCC6jYUIB89HlEnbsmL0MeCBOO4NAZtePuPgZKYxoM8=";
++    hash = "sha256-4Z8cNu6tK5/yAu6b9Vb/EdXQj+fQgeT0QIszTEUurVM=";
+   };
+ 
+-  setupPyBuildFlags = [
+-    "--rj-include-dir=${lib.getDev rapidjson'}/include"
++  patches = [
++    (substituteAll {
++      src = ./rapidjson-include-dir.patch;
++      rapidjson = lib.getDev rapidjson';
++    })
++  ];
++
++  nativeBuildInputs = [
++    setuptools
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/python-rapidjson/rapidjson-include-dir.patch b/pkgs/development/python-modules/python-rapidjson/rapidjson-include-dir.patch
+new file mode 100644
+index 000000000000..da15fec61ac6
+--- /dev/null
++++ b/pkgs/development/python-modules/python-rapidjson/rapidjson-include-dir.patch
+@@ -0,0 +1,25 @@
++diff --git a/setup.py b/setup.py
++index e86b1b2..9d34d0d 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -29,19 +29,7 @@ if sys.version_info < (3, 6):
++ 
++ ROOT_PATH = os.path.abspath(os.path.dirname(__file__))
++ 
++-rj_include_dir = './rapidjson/include'
++-
++-for idx, arg in enumerate(sys.argv[:]):
++-    if arg.startswith('--rj-include-dir='):
++-        sys.argv.pop(idx)
++-        rj_include_dir = arg.split('=', 1)[1]
++-        break
++-else:
++-    if not os.path.isdir(os.path.join(ROOT_PATH, 'rapidjson', 'include')):
++-        raise RuntimeError("RapidJSON sources not found: if you cloned the git"
++-                           " repository, you should initialize the rapidjson submodule"
++-                           " as explained in the README.rst; in all other cases you may"
++-                           " want to report the issue.")
+++rj_include_dir = '@rapidjson@/include'
++ 
++ with open('version.txt', encoding='utf-8') as f:
++     VERSION = f.read()

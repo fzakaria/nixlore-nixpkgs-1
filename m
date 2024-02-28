@@ -1,10 +1,12 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinycc: refactor
-Date: Wed, 28 Feb 2024 15:44:58 +0000
-Message-ID: <292107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinycc: refactor
+Date: Wed, 28 Feb 2024 15:44:59 +0000
+Message-ID: <292107.patch.5114be97f523@nixpkgs.nixlore.dev>
+In-Reply-To: <292107@nixpkgs.nixlore.dev>
+References: <292107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292107/commits/5114be97f523d120f8ae33fff707893b2aaf4d9b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,136 @@ Content-Transfer-Encoding: 8bit
   - cb89165fb9a5e80a05356af4d75ed826d7d417e0 (#280312, RFCs 107 and 147)
 - strictDeps
 - meta.mainProgram
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/tinycc/default.nix | 62 ++++++++++---------
+ 1 file changed, 33 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292107
-base-commit: 470ce55e715007c33d6555d4cbb224cdba948ccb
+diff --git a/pkgs/development/compilers/tinycc/default.nix b/pkgs/development/compilers/tinycc/default.nix
+index 906df89b2117..a848accf1666 100644
+--- a/pkgs/development/compilers/tinycc/default.nix
++++ b/pkgs/development/compilers/tinycc/default.nix
+@@ -1,20 +1,16 @@
+ { lib
+-, stdenv
+-, fetchFromRepoOrCz
+ , copyPkgconfigItems
++, fetchFromRepoOrCz
+ , makePkgconfigItem
+ , perl
++, stdenv
+ , texinfo
+ , which
+ }:
+ 
+-let
+-  # avoid "malformed 32-bit x.y.z" error on mac when using clang
+-  isCleanVer = version: builtins.match "^[0-9]\\.+[0-9]+\\.[0-9]+" version != null;
+-in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tcc";
+-  version = "unstable-2022-07-15";
++  version = "0.9.27-unstable-2022-07-15";
+ 
+   src = fetchFromRepoOrCz {
+     repo = "tinycc";
+@@ -22,6 +18,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-jY0P2GErmo//YBaz6u4/jj/voOE3C2JaIDRmo0orXN8=";
+   };
+ 
++  outputs = [ "out" "info" "man" ];
++
+   nativeBuildInputs = [
+     copyPkgconfigItems
+     perl
+@@ -29,23 +27,27 @@ stdenv.mkDerivation rec {
+     which
+   ];
+ 
+-  pkgconfigItems = [
+-    (makePkgconfigItem rec {
++  strictDeps = true;
++
++  pkgconfigItems = let
++    libtcc-pcitem = {
+       name = "libtcc";
+-      inherit version;
+-      cflags = [ "-I${variables.includedir}" ];
++      inherit (finalAttrs) version;
++      cflags = [ "-I${libtcc-pcitem.variables.includedir}" ];
+       libs = [
+-        "-L${variables.libdir}"
+-        "-Wl,--rpath ${variables.libdir}"
++        "-L${libtcc-pcitem.variables.libdir}"
++        "-Wl,--rpath ${libtcc-pcitem.variables.libdir}"
+         "-ltcc"
+       ];
+-      variables = rec {
++      variables = {
+         prefix = "${placeholder "out"}";
+-        includedir = "${prefix}/include";
+-        libdir = "${prefix}/lib";
++        includedir = "${placeholder "dev"}/include";
++        libdir = "${placeholder "lib"}/lib";
+       };
+       description = "Tiny C compiler backend";
+-    })
++    };
++  in [
++    (makePkgconfigItem libtcc-pcitem)
+   ];
+ 
+   postPatch = ''
+@@ -64,17 +66,19 @@ stdenv.mkDerivation rec {
+     "--config-musl"
+   ];
+ 
+-  preConfigure = ''
++  preConfigure = let
++    # To avoid "malformed 32-bit x.y.z" error on mac when using clang
++    versionIsClean = version:
++      builtins.match "^[0-9]\\.+[0-9]+\\.[0-9]+" version != null;
++  in ''
+     ${
+-      if stdenv.isDarwin && ! isCleanVer version
++      if stdenv.isDarwin && ! versionIsClean finalAttrs.version
+       then "echo 'not overwriting VERSION since it would upset ld'"
+-      else "echo ${version} > VERSION"
++      else "echo ${finalAttrs.version} > VERSION"
+     }
+     configureFlagsArray+=("--elfinterp=$(< $NIX_CC/nix-support/dynamic-linker)")
+   '';
+ 
+-  outputs = [ "out" "info" "man" ];
+-
+   # Test segfault for static build
+   doCheck = !stdenv.hostPlatform.isStatic;
+ 
+@@ -84,7 +88,7 @@ stdenv.mkDerivation rec {
+     rm tests/tests2/{108,114}*
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://repo.or.cz/tinycc.git";
+     description = "Small, fast, and embeddable C compiler and interpreter";
+     longDescription = ''
+@@ -108,13 +112,13 @@ stdenv.mkDerivation rec {
+ 
+       With libtcc, you can use TCC as a backend for dynamic code generation.
+     '';
+-    license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ joachifm AndersonTorres ];
+-    platforms = platforms.unix;
++    license = with lib.licenses; [ lgpl21Only ];
++    mainProgram = "tcc";
++    maintainers = with lib.maintainers; [ joachifm AndersonTorres ];
++    platforms = lib.platforms.unix;
+     # https://www.mail-archive.com/tinycc-devel@nongnu.org/msg10199.html
+     broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+-}
++})
+ # TODO: more multiple outputs
+ # TODO: self-compilation
+-# TODO: provide expression for stable release

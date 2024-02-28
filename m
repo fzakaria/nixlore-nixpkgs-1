@@ -1,15 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonarr: build from source
-Date: Wed, 28 Feb 2024 15:01:23 +0000
-Message-ID: <291640.c1969173123@nixpkgs.nixlore.dev>
-In-Reply-To: <291640@nixpkgs.nixlore.dev>
-References: <291640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honk: 1.2.1 -> 1.2.3
+Date: Wed, 28 Feb 2024 15:10:16 +0000
+Message-ID: <292003.r1906526066@nixpkgs.nixlore.dev>
+In-Reply-To: <292003@nixpkgs.nixlore.dev>
+References: <292003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291640#issuecomment-1969173123
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292003#pullrequestreview-1906526066
+X-GitHub-Login: Huy-Ngo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was expecting more rebuilds from .NET changes 😅
+Approved.
+
+Reviewed-by: Huy-Ngo <Huy-Ngo@users.noreply.github.com>

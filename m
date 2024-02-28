@@ -1,15 +1,19 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add assertions for migration to `extraConfig`/`configPackages`
-Date: Wed, 28 Feb 2024 11:30:47 +0000
-Message-ID: <291946.c1968787327@nixpkgs.nixlore.dev>
-In-Reply-To: <291946@nixpkgs.nixlore.dev>
-References: <291946@nixpkgs.nixlore.dev>
+Subject: Re: lensfun applications are missing
+Date: Wed, 28 Feb 2024 11:35:06 +0000
+Message-ID: <291860.c1968794218@nixpkgs.nixlore.dev>
+In-Reply-To: <291860@nixpkgs.nixlore.dev>
+References: <291860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291946#issuecomment-1968787327
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291860#issuecomment-1968794218
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand the decision to force an user to package WirePlumber rules to be able to write a few rules for WP. Is there a reason why this assertion was thrown in, but not an extraConfig option?
+`pkgs/development/libraries/lensfun/default.nix` currently has `-DINSTALL_HELPER_SCRIPTS=OFF` in `cmakeFlags`.
+
+I set this initially in c939d8f1999d0452aca081939f5a9ff743e31ec7, with the reasoning described in the commit message.
+
+If the behaviour changed, and lensfun now can have per-user databases, and the script does the right thing, we can probably remove that option. Do you want to do some testing and open a PR?

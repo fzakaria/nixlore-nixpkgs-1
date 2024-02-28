@@ -1,15 +1,15 @@
-From: "mjgallag" <mjgallag@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-bin: 0.19.1 -> 0.20.1
-Date: Wed, 28 Feb 2024 15:12:27 +0000
-Message-ID: <292050.c1969197001@nixpkgs.nixlore.dev>
-In-Reply-To: <292050@nixpkgs.nixlore.dev>
-References: <292050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {chromedriver,chromium}: 122.0.6261.69 -> 122.0.6261.94
+Date: Wed, 28 Feb 2024 15:12:31 +0000
+Message-ID: <291931.merged.1709133151@nixpkgs.nixlore.dev>
+In-Reply-To: <291931@nixpkgs.nixlore.dev>
+References: <291931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292050#issuecomment-1969197001
-X-GitHub-Login: mjgallag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291931
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao can we please get this merged to fix colima `0.6.8` on darwin which requires it but has already been [merged](https://github.com/NixOS/nixpkgs/commit/63d461b7bc0585a8d10a7c6be62648d231166f23)? Thanks!
+Merged into master as 534d4275048fe62b10fd7be97e53f6f61fc981d5.

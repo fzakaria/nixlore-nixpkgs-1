@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] element-desktop: 1.11.58 -> 1.11.59
-Date: Wed, 28 Feb 2024 18:05:41 +0000
-Message-ID: <292112.merged.1709143541@nixpkgs.nixlore.dev>
-In-Reply-To: <292112@nixpkgs.nixlore.dev>
-References: <292112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kana: init at 1.4
+Date: Wed, 28 Feb 2024 18:06:03 +0000
+Message-ID: <292120.rc1506374838@nixpkgs.nixlore.dev>
+In-Reply-To: <292120.patch.37e3d6284971@nixpkgs.nixlore.dev>
+References: <292120@nixpkgs.nixlore.dev> <292120.patch.37e3d6284971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292112
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#discussion_r1506374838
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 60f4bccad6e0439ef11b9c9809b88c5aedb44058.
+> diff --git a/pkgs/by-name/ka/kana/package.nix b/pkgs/by-name/ka/kana/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    gst-plugins-bad
+> +    gst-plugins-good
+> +  ]);
+> +
+> +  meta = with lib; {
+> +    description = "Learn Japanese hiragana and katakana characters";
+> +    homepage = "https://gitlab.gnome.org/fkinoshita/kana";
+> +    license = licenses.gpl3Plus;
+
+```suggestion
+    license = with lib.licenses; [ gpl3Plus ];
+```

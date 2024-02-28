@@ -1,53 +1,65 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "Alex Kladov" <aleksey.kladov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
-Date: Wed, 28 Feb 2024 20:05:56 +0000
-Message-ID: <292148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
+Date: Wed, 28 Feb 2024 20:05:57 +0000
+Message-ID: <292148.patch.871020cad189@nixpkgs.nixlore.dev>
+In-Reply-To: <292148@nixpkgs.nixlore.dev>
+References: <292148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148/commits/871020cad1898c2eec06edf94648398b3d1b3c4c
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Make vivaldi's qt and gtk versions overridable. qt5 and gtk3 are still used by default, but the user now have the option of `vivaldi.override { qt = qt6; }`
-
-Notably, overriding qt to version 6 is required to make vivaldi work with plasma 6:
-
-https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1960433519
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/vivaldi/default.nix         | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292148
-base-commit: 5caf4b9c39057a8d6df0c2d397032bce552e9769
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 7adcec104561..4002b21375f2 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -9,6 +9,10 @@
+ , libdrm, mesa
+ , vulkan-loader
+ , nss, nspr
++# Which gtk version to use. Vivaldi supports both gtk3 and gtk4.
++, gtk ? gtk3
++# Which qt version to use. Vivaldi supports both qt5 and qt6.
++, qt ? qt5
+ , patchelf, makeWrapper
+ , wayland, pipewire
+ , isSnapshot ? false
+@@ -51,8 +55,8 @@ in stdenv.mkDerivation rec {
+   buildInputs = [
+     stdenv.cc.cc stdenv.cc.libc zlib libX11 libXt libXext libSM libICE libxcb libxkbcommon libxshmfence
+     libXi libXft libXcursor libXfixes libXScrnSaver libXcomposite libXdamage libXtst libXrandr
+-    atk at-spi2-atk at-spi2-core alsa-lib dbus cups gtk3 gdk-pixbuf libexif ffmpeg systemd libva
+-    qt5.qtbase
++    atk at-spi2-atk at-spi2-core alsa-lib dbus cups gtk gdk-pixbuf libexif ffmpeg systemd libva
++    qt.qtbase
+     freetype fontconfig libXrender libuuid expat glib nss nspr libGL
+     libxml2 pango cairo
+     libdrm mesa vulkan-loader
+@@ -76,7 +80,7 @@ in stdenv.mkDerivation rec {
+         opt/${vivaldiName}/$f
+     done
+ 
+-    for f in libGLESv2.so libqt5_shim.so ; do
++    for f in libGLESv2.so libqt5_shim.so libqt6_shim.so ; do
+       patchelf --set-rpath "${libPath}" opt/${vivaldiName}/$f
+     done
+   '' + lib.optionalString proprietaryCodecs ''
+@@ -111,9 +115,10 @@ in stdenv.mkDerivation rec {
+     wrapProgram "$out/bin/vivaldi" \
+       --add-flags ${lib.escapeShellArg commandLineArgs} \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --add-flags --gtk-version=${lib.versions.major gtk.version} \
+       --set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf" \
+       --set-default FONTCONFIG_PATH "${fontconfig.out}/etc/fonts" \
+-      --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/ \
++      --suffix XDG_DATA_DIRS : ${gtk}/share/gsettings-schemas/${gtk.name}/ \
+       ${lib.optionalString enableWidevine "--suffix LD_LIBRARY_PATH : ${libPath}"}
+   '' + lib.optionalString enableWidevine ''
+     ln -sf ${widevine-cdm}/share/google/chrome/WidevineCdm $out/opt/${vivaldiName}/WidevineCdm

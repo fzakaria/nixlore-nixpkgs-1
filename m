@@ -1,15 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwsteamgtk: init at 0.6.9
-Date: Tue, 27 Feb 2024 18:05:08 +0000
-Message-ID: <280103.merged.1709057108@nixpkgs.nixlore.dev>
-In-Reply-To: <280103@nixpkgs.nixlore.dev>
-References: <280103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
+Date: Wed, 28 Feb 2024 08:58:36 +0000
+Message-ID: <280501.rc1505588259@nixpkgs.nixlore.dev>
+In-Reply-To: <280501.rc1450896756@nixpkgs.nixlore.dev>
+References: <280501@nixpkgs.nixlore.dev> <280501.rc1450896756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280103
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#discussion_r1505588259
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d0954713ffa76a48507e90db6ad558f1238cf6.
+> diff --git a/pkgs/development/tools/goperf/default.nix b/pkgs/development/tools/goperf/default.nix
+> @@ -20,10 +20,13 @@ buildGoModule rec {
+> [...]
+> +      inherit (src) url;
+> +      hardcodeZeroVersion = true; # no releases
+> +    })}
+>      set -x
+> -    oldhash="$(nix-instantiate . --eval --strict -A "goperf.go-modules.drvAttrs.outputHash" | cut -d'"' -f2)"
+> -    newhash="$(nix-build -A goperf.go-modules --no-out-link 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
+> +    oldhash="$(nix-instantiate . --eval --strict -A "goperf.goModules.drvAttrs.outputHash" | cut -d'"' -f2)"
+> +    newhash="$(nix-build -A goperf.goModules --no-out-link 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
+
+`goperf.goModules` is correct

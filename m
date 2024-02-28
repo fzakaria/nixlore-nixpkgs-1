@@ -1,15 +1,19 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.17.3 -> 1.18.0
-Date: Wed, 28 Feb 2024 08:57:36 +0000
-Message-ID: <291959.merged.1709110656@nixpkgs.nixlore.dev>
-In-Reply-To: <291959@nixpkgs.nixlore.dev>
-References: <291959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpftop: 0.2.1 -> 0.2.2
+Date: Wed, 28 Feb 2024 08:58:12 +0000
+Message-ID: <291911.rc1505587698@nixpkgs.nixlore.dev>
+In-Reply-To: <291911.r1905668706@nixpkgs.nixlore.dev>
+References: <291911@nixpkgs.nixlore.dev> <291911.r1905668706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291911#discussion_r1505587698
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bedcad9ab483c1934abf3a72c1fa9fce7af61ce.
+> diff --git a/pkgs/by-name/bp/bpftop/.syncthing.package.nix.tmp b/pkgs/by-name/bp/bpftop/.syncthing.package.nix.tmp
+> @@ -0,0 +1,43 @@
+> +{ lib
+
+This file needs to be removed :)

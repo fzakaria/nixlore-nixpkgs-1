@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "refactoriel" <refactoriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] popeye: 0.20.3 -> 0.20.4
-Date: Wed, 28 Feb 2024 19:52:53 +0000
-Message-ID: <292146.patch.9bc8b1631499@nixpkgs.nixlore.dev>
-In-Reply-To: <292146@nixpkgs.nixlore.dev>
-References: <292146@nixpkgs.nixlore.dev>
+Subject: Build failure: dropbear (pkgsStatic)
+Date: Wed, 28 Feb 2024 19:57:27 +0000
+Message-ID: <292147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292146/commits/9bc8b163149957a36de5b0611350ee8c1f069d15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292147
+X-GitHub-Login: refactoriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/popeye/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/cluster/popeye/default.nix b/pkgs/applications/networking/cluster/popeye/default.nix
-index 3afe0bfe0eae..f1db435c443c 100644
---- a/pkgs/applications/networking/cluster/popeye/default.nix
-+++ b/pkgs/applications/networking/cluster/popeye/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "popeye";
--  version = "0.20.3";
-+  version = "0.20.4";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "derailed";
-     repo = "popeye";
--    sha256 = "sha256-Iq33TEl6yCw4e6LeOsXcaMGRmOJqq9XV4KChEArDL6Q=";
-+    sha256 = "sha256-rUG2tZokWXWVvGiyDAxVYfVwSDInaLptBCBuawtP1bc=";
-   };
- 
-   ldflags = [
+Steps to reproduce the behavior:
+1. build
+
+```
+nix build github:NixOS/nixpkgs/f52263ced0937e72453e7fbce9fefb5f425f650b#pkgsStatic.dropbear
+```
+
+### Build log
+
+https://gist.github.com/plodocus/152514b888c33a0654e7ee3c37a58e6d
+
+### Additional context
+
+Broken from f52263ced0937e72453e7fbce9fefb5f425f650b, worked in 0df75bc04e14e4af11e0124791bfd41bbff51b88.
+
+### Notify maintainers
+
+@abbradar
+@Ericson2314
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.0-21-generic, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(daniel): `"home-manager, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/daniel/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292147

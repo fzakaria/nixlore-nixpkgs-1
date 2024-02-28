@@ -1,33 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.amaranth: 0.4.dev197+g11d5bb1 -> 0.4.3 (and co)
-Date: Wed, 28 Feb 2024 15:12:21 +0000
-Message-ID: <292102.rc1506125086@nixpkgs.nixlore.dev>
-In-Reply-To: <292102.patch.36319f07f62b@nixpkgs.nixlore.dev>
-References: <292102@nixpkgs.nixlore.dev> <292102.patch.36319f07f62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] {chromedriver,chromium}: 122.0.6261.69 -> 122.0.6261.94
+Date: Wed, 28 Feb 2024 15:14:11 +0000
+Message-ID: <292104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102#discussion_r1506125086
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292104
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdm-backend/setup-hook.sh b/pkgs/development/python-modules/pdm-backend/setup-hook.sh
-> @@ -1,8 +1,8 @@
-> -version-pretend-hook() {
-> -  echo "Setting PDM_BUILD_SCM_VERSION to $version"
-> -  export PDM_BUILD_SCM_VERSION=$version
-> +pdm-version-pretend-hook() {
-> +  echo "Defaulting PDM_BUILD_SCM_VERSION to $version"
-> +  export PDM_BUILD_SCM_VERSION="${PDM_BUILD_SCM_VERSION:-$version}"
+Bot-based backport to `release-23.11`, triggered by a label in #291931.
 
-The `setuptools-scm` hook does this.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```
-    if [ -z "$dontPretendSetuptoolsSCMVersion" -a -z "$SETUPTOOLS_SCM_PRETEND_VERSION" ]; then
-        echo Setting SETUPTOOLS_SCM_PRETEND_VERSION to $version
-        export SETUPTOOLS_SCM_PRETEND_VERSION="$version"
-    fi
-```
-
-Checking `dontPretendSetuptoolsSCMVersion` would be redundant, but I think I prefer the if-clause to the default construction used.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292104
+base-commit: c8e74c2f83fe12b4e5a8bd1abbc090575b0f7611

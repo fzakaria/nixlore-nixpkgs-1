@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-manager: 0-unstable-2024-02-20 -> 0-unstable-2024-02-24
-Date: Wed, 28 Feb 2024 22:10:58 +0000
-Message-ID: <291629.c1970005053@nixpkgs.nixlore.dev>
-In-Reply-To: <291629@nixpkgs.nixlore.dev>
-References: <291629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Wed, 28 Feb 2024 22:12:31 +0000
+Message-ID: <291897.rc1506727296@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291629#issuecomment-1970005053
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1506727296
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    hash = "sha256-iIhj38JUqd18AN/ayKMadIecMdtcFjdfs/IWNHwDzHE=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config installShellFiles ];
+> +  buildInputs = [ libftdi1 libusb1 ]
+> +    ++ lib.optionals (!stdenv.isDarwin) [ pciutils ]
+> +    ++ lib.optional jlinkSupport libjaylink
+> +    ++ lib.optional gpioSupport libgpiod;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1486
+```suggestion
+    ++ lib.optionals jlinkSupport [ libjaylink ]
+    ++ lib.optionals gpioSupport [ libgpiod ];
+```
+
+Let's be consistent.

@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FIDO2 fails on firefox
-Date: Wed, 28 Feb 2024 19:15:58 +0000
-Message-ID: <292134.c1969677733@nixpkgs.nixlore.dev>
-In-Reply-To: <292134@nixpkgs.nixlore.dev>
-References: <292134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus-open-any-terminal: 0.5.0 -> 0.5.1
+Date: Wed, 28 Feb 2024 19:21:22 +0000
+Message-ID: <292091.r1907091354@nixpkgs.nixlore.dev>
+In-Reply-To: <292091@nixpkgs.nixlore.dev>
+References: <292091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-1969677733
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292091#pullrequestreview-1907091354
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me.
+Approved.
 
-![image](https://github.com/NixOS/nixpkgs/assets/131599/ba75c4e8-b939-4440-9ad7-a2ef7eef5255)
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>

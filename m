@@ -1,15 +1,17 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexfiend: 2.16.0 -> 2.17.1
-Date: Wed, 28 Feb 2024 12:33:20 +0000
-Message-ID: <290243.c1968888743@nixpkgs.nixlore.dev>
-In-Reply-To: <290243@nixpkgs.nixlore.dev>
-References: <290243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.eventlet: 0.33.3 -> 0.35.2
+Date: Wed, 28 Feb 2024 12:56:11 +0000
+Message-ID: <290272.r1906201328@nixpkgs.nixlore.dev>
+In-Reply-To: <290272@nixpkgs.nixlore.dev>
+References: <290272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290243#issuecomment-1968888743
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290272#pullrequestreview-1906201328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,23 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg: some more fixes and improvements
-Date: Wed, 28 Feb 2024 21:15:00 +0000
-Message-ID: <291655.rc1506673463@nixpkgs.nixlore.dev>
-In-Reply-To: <291655.rc1506655418@nixpkgs.nixlore.dev>
-References: <291655@nixpkgs.nixlore.dev> <291655.rc1506655418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rope: 1.9.0 -> 1.12.0
+Date: Wed, 28 Feb 2024 21:16:59 +0000
+Message-ID: <291884.rc1506675784@nixpkgs.nixlore.dev>
+In-Reply-To: <291884.rc1505201991@nixpkgs.nixlore.dev>
+References: <291884@nixpkgs.nixlore.dev> <291884.rc1505201991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291655#discussion_r1506673463
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291884#discussion_r1506675784
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -40,7 +40,7 @@
->  , withDav1d ? withHeadlessDeps # AV1 decoder (focused on speed and correctness)
->  , withDc1394 ? withFullDeps && !stdenv.isDarwin # IIDC-1394 grabbing (ieee 1394)
->  , withDrm ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # libdrm support
-> -, withFdkAac ? withFullDeps && withUnfree # Fraunhofer FDK AAC de/encoder
-> +, withFdkAac ? withFullDeps && (!withGPL || withUnfree) # Fraunhofer FDK AAC de/encoder
+> diff --git a/pkgs/development/python-modules/rope/default.nix b/pkgs/development/python-modules/rope/default.nix
+> @@ -10,7 +10,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "rope";
+> -  version = "1.9.0";
+> +  version = "1.12.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
 
-fdk-aac is not unfree by default, it only becomes unfree when GPL is enabled due to license incompatibility.
+done. Thanks for the suggestion

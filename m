@@ -1,65 +1,51 @@
-From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gxml: init at 0.20.3
-Date: Wed, 28 Feb 2024 09:05:54 +0000
-Message-ID: <292024.c1968530313@nixpkgs.nixlore.dev>
-In-Reply-To: <292024@nixpkgs.nixlore.dev>
-References: <292024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pufferpanel: use fetchNpmDeps
+Date: Wed, 28 Feb 2024 09:08:07 +0000
+Message-ID: <292039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292024#issuecomment-1968530313
-X-GitHub-Login: jmarmstrong1207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292039
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Currently, there are a few issues I've found and not sure how to fix:
-> > ```
-> > * cpp files that try accessing it via #include <gxml/gxml.h> won't find it because it's being installed at `/include/gxml-0.20/gxml/gxml.h` instead of `/include/gxml/gxml.h`. I'm not sure of the standard way of fixing this.
-> > 
-> > * When the above is fixed, the cpp file has trouble doing `#include <glib-object.h>`. adding glib to buildInputs does not work.
-> > ```
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> > I made the package.nix based off of the flake.nix as I've said before, so I'm not sure why these issues are happening. This is my first PR afterall!
->
-> How are you building the files? Using pkg-config to get the cflags is the recommended method.
+## Description of changes
 
-this is my mkShell. I have added pkg-config per your suggestion and it cannot find glib-object.h still
-```
-{ pkgs ? import <nixpkgs> {} }:
-  let
-    gxml = import /home/critzlez/.config/nixos/gxml.nix;
-  in
-  with pkgs;
-  pkgs.mkShell {
-    buildInputs = [
-      pkg-config
-      gcc
-      glib
-      gxml
-    ];
-}
-```
-If I solve the error where it can't find <gxml/gxml.h> by moving the gxml folder, this is the exact error:
-`fatal error: glib-object.h: No such file or directory`
+Changes `pufferpanel` package to use fetchNpmDeps instead of building the frontend in a separate derivation.
 
-gxml.h itself references #include <glib-object.h>, which is where it's coming from
+2.6.9 → 2.6.10: no changes https://github.com/pufferpanel/pufferpanel/compare/v2.6.9...v2.6.10
 
-The cpp file im using to test this is simply:
-```
-#include <gxml/gxml.h>
+## Things done
 
-int main()
-{
-	return 0;
-}
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292039
+base-commit: d852b9fdd7ccc3aa1607d5a51085babe42192207

@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura: 0.5.2 -> 0.5.4
-Date: Tue, 27 Feb 2024 14:29:13 +0000
-Message-ID: <278352.merged.1709044153@nixpkgs.nixlore.dev>
-In-Reply-To: <278352@nixpkgs.nixlore.dev>
-References: <278352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Wed, 28 Feb 2024 12:38:45 +0000
+Message-ID: <278454.c1968899041@nixpkgs.nixlore.dev>
+In-Reply-To: <278454@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278352
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1968899041
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d692785dd68ba9ebbc014dad316ba4ac3d9011b3.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-278454-to-release-23.11 origin/release-23.11
+cd .worktree/backport-278454-to-release-23.11
+git switch --create backport-278454-to-release-23.11
+git cherry-pick -x be1320f4285720b694ebb176b3d1c7d408de3b60 c1373dd3abaa278382a45b35b9bd42d38e963707 4ebf2b54b09589e35eccb1a565bfb124cb7d09ba ba9431edf8c436efebe139ebb7aa5182952078da aeb79caaf67e8aa73ac7b4b0a477f38b4d0cab09
+```

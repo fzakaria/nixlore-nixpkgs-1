@@ -1,27 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bobrippling" <bobrippling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.11] stdenv: substituteStream: deprecate --replace in favor of --replace-{fail,warn,quiet}
-Date: Wed, 28 Feb 2024 22:57:29 +0000
-Message-ID: <292069.rc1506774968@nixpkgs.nixlore.dev>
-In-Reply-To: <292069.patch.1160998253d8@nixpkgs.nixlore.dev>
-References: <292069@nixpkgs.nixlore.dev> <292069.patch.1160998253d8@nixpkgs.nixlore.dev>
+Subject: Re: ebusd service sets all logs to `notice`-level
+Date: Wed, 28 Feb 2024 22:57:46 +0000
+Message-ID: <292131.c1970058744@nixpkgs.nixlore.dev>
+In-Reply-To: <292131@nixpkgs.nixlore.dev>
+References: <292131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292069#discussion_r1506774968
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292131#issuecomment-1970058744
+X-GitHub-Login: bobrippling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -815,15 +815,27 @@ fi
-> [...]
->          case "$1" in
->              --replace)
-> +                # deprecated 2023-11-22
-> +                # this will either get removed, or switch to the behaviour of --replace-fail in the future
-> +                if ! "$_substituteStream_has_warned_replace_deprecation"; then
-> +                    echo "substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. ($description)" >&2
-> +                    _substituteStream_has_warned_replace_deprecation=true
-> +                fi
+Thanks @nathan-gs, yes I'm thinking the final `all` directive is overriding all the others, so I guess it is a quirk of the upstream.
 
-Warning about this deprecation on 23.11 version, where the behavior was technically not deprecated at release, i believe is unsound.
+I like the idea of leaving it out, or we could have it at the start of the [log arguments (just after `--scanconfig`)](https://github.com/NixOS/nixpkgs/blob/592047fc9e4f7b74a4dc85d1b9f5243dfe4899e3/nixos/modules/services/home-automation/ebusd.nix#L18), which will allow configuration of an `all` level, with the ability to override it for specific areas, as subsequent arguments. Wdyt?
+
+(although having said that, I guess we always pass the other `--log=<area>:<level>` areas, so perhaps dropping `all` is simpler, leaving the nixos config to default each area)
+
+---
+
+I'm happy to make the PR if you'd be ok with either of those approaches

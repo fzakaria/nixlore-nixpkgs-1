@@ -1,21 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gxml: init at 0.20.3
-Date: Wed, 28 Feb 2024 11:58:17 +0000
-Message-ID: <292024.c1968829976@nixpkgs.nixlore.dev>
-In-Reply-To: <292024@nixpkgs.nixlore.dev>
-References: <292024@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2024 12:00:55 +0000
+Message-ID: <292024.rc1505838349@nixpkgs.nixlore.dev>
+In-Reply-To: <292024.patch.184edcc5d4e8@nixpkgs.nixlore.dev>
+References: <292024@nixpkgs.nixlore.dev> <292024.patch.184edcc5d4e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292024#issuecomment-1968829976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292024#discussion_r1505838349
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the correct way to set the /include path? As I have said before, Planify v4.5 won't compile because it couldnt find <gxml/gxml.h>. Manually moving it to /include/gxml/gxml.h from /include/gxml-0.20/gxml/gxml.h fixes it, but doesn't seem like the correct way
+> diff --git a/pkgs/by-name/gx/gxml/package.nix b/pkgs/by-name/gx/gxml/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "gxml";
+> +    rev = version;
+> +    hash = "sha256-GlctGxsLyQ2kPV3oBmusRiouG4PPncBTh3vgxhVaQOo=";
+> +  };
+> +
+> +  outputs = [ "out" "dev" "devdoc" ];
 
-You would typically use some build system like Meson, which will set the compiler flags properly for your. If you are using compiler directly, you would do something like  `cc foo.c $(pkg-config gxml-0.20 --cflags --libs)`.
-
-> Could you explain further with your review about env attributes and __structuredAttrs? And which lines specifically are you talking about
-
-All environment variables (in this case, the attributes starting with `PKG_CONFIG_`) should go inside the `env` attribute. But you do not actually need any of those here so you can just drop them.
+GNOME packages prefer having the `outputs` attribute between `version` and `src` see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887 and https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/attribute-ordering.md.

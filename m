@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
-Date: Wed, 28 Feb 2024 11:25:12 +0000
-Message-ID: <291868.c1968778481@nixpkgs.nixlore.dev>
-In-Reply-To: <291868@nixpkgs.nixlore.dev>
-References: <291868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add assertions for migration to `extraConfig`/`configPackages`
+Date: Wed, 28 Feb 2024 11:30:47 +0000
+Message-ID: <291946.c1968787327@nixpkgs.nixlore.dev>
+In-Reply-To: <291946@nixpkgs.nixlore.dev>
+References: <291946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1968778481
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291946#issuecomment-1968787327
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you share the content of /run/NetworkManager/system-connections/my-cool-wifi ?
+I don't understand the decision to force an user to package WirePlumber rules to be able to write a few rules for WP. Is there a reason why this assertion was thrown in, but not an extraConfig option?

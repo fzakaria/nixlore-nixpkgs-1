@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "prmadev" <prmadev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.22
-Date: Wed, 28 Feb 2024 09:12:37 +0000
-Message-ID: <290212.rc1505607129@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2024 09:13:43 +0000
+Message-ID: <290212.rc1505608635@nixpkgs.nixlore.dev>
 In-Reply-To: <290212.rc1497137234@nixpkgs.nixlore.dev>
 References: <290212@nixpkgs.nixlore.dev> <290212.rc1497137234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290212#discussion_r1505607129
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290212#discussion_r1505608635
+X-GitHub-Login: prmadev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,9 @@ Content-Transfer-Encoding: 8bit
 > -  buildGoPackage = buildGo121Package;
 > +  go = go_1_22;
 
-I think since its for unstable, I think not waiting for 1.22.1 is ok ( my opinion )
+> I once got a review ([link](https://github.com/NixOS/nixpkgs/pull/250345#discussion_r1299381294)), that we wait for the first point release instead of a big major bump. e.g if we are moving from go1.21 -> go1.22; we should prefer go1.22.1 instead of go1.22.0
+> 
+> /cc @zowoq
 
-sorry to switch threads, my understanding is from 1.21 go version listed in go.mod is treated as requirement. How does this work ? did nixpkgs somehow changed that behavior. Shouldn't all packages listing go 1.21 in go.mod stop building ?
+Since this wait is causing breakage in the toolchain, I strongly urge that unless we have a really good reason for waiting, not to wait.
+@mfrw

@@ -1,67 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.amaranth-soc: unstable-2023-09-15 -> 0-unstable-2024-02-16
-Date: Wed, 28 Feb 2024 14:59:51 +0000
-Message-ID: <292102.patch.7128a8e66652@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.amaranth-boards: unstable-2021-12-17 -> 0-unstable-2023-12-13
+Date: Wed, 28 Feb 2024 14:59:52 +0000
+Message-ID: <292102.patch.23eaec0f076a@nixpkgs.nixlore.dev>
 In-Reply-To: <292102@nixpkgs.nixlore.dev>
 References: <292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102/commits/7128a8e6665241461c94876875dea147c9cde30f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102/commits/23eaec0f076a033fb4eac0989f3df6ef50652fae
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amaranth-soc/default.nix   | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ .../python-modules/amaranth-boards/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amaranth-soc/default.nix b/pkgs/development/python-modules/amaranth-soc/default.nix
-index 11f331d033c7..b509ec551cf8 100644
---- a/pkgs/development/python-modules/amaranth-soc/default.nix
-+++ b/pkgs/development/python-modules/amaranth-soc/default.nix
-@@ -2,35 +2,34 @@
- , buildPythonPackage
- , fetchFromGitHub
- , amaranth
--, setuptools
--, setuptools-scm
-+, pdm-backend
- }:
+diff --git a/pkgs/development/python-modules/amaranth-boards/default.nix b/pkgs/development/python-modules/amaranth-boards/default.nix
+index 719ac71ec5e1..1784e13b4f1c 100644
+--- a/pkgs/development/python-modules/amaranth-boards/default.nix
++++ b/pkgs/development/python-modules/amaranth-boards/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "amaranth-soc";
--  version = "unstable-2023-09-15";
--  format = "setuptools";
--  # python setup.py --version
--  realVersion = "0.1.dev70+g${lib.substring 0 7 src.rev}";
-+  version = "0-unstable-2024-02-16";
-+  pyproject = true;
-+  # from `pdm show`
-+  realVersion = "0.1a1.dev1+g${lib.substring 0 7 src.rev}";
- 
+   pname = "amaranth-boards";
+-  version = "unstable-2021-12-17";
++  version = "0-unstable-2023-12-13";
+   format = "setuptools";
+   # python setup.py --version
+   realVersion = "0.1.dev202+g${lib.substring 0 7 src.rev}";
+@@ -16,8 +16,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "amaranth-lang";
-     repo = "amaranth-soc";
--    rev = "cce8a79a37498f4d5900be21a295ba77e51e6c9d";
--    sha256 = "sha256-hfkJaqICuy3iSTwLM9lbUPvSMDBLW8GdxqswyAOsowo=";
-+    rev = "9f46553aa4289e2a11788a73fade6410a371b162";
-+    hash = "sha256-ZllDSrZEu16jZtbQ7crQSj3XCbsthueXtaAvyf45dmY=";
+     repo = "amaranth-boards";
+-    rev = "8e2615765e255144403431ca95c5cdf6c78eb638";
+-    sha256 = "3EOG8SO5xBNevshXMRrxKWoJUbeaVi8ckbkmqd6Tw70=";
++    rev = "170675812b71ee722bcf8ccdb88409a9ad97ffe2";
++    hash = "sha256-9ZyzD4hOGW2sG24ISNwYBY6NiDe5q0rwDeMdYtzjwDA=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ setuptools amaranth ];
-+  nativeBuildInputs = [ pdm-backend ];
-+  propagatedBuildInputs = [ amaranth ];
- 
-   preBuild = ''
--    export SETUPTOOLS_SCM_PRETEND_VERSION="${realVersion}"
-+    export PDM_BUILD_SCM_VERSION="${realVersion}"
-   '';
- 
-   meta = with lib; {
-     description = "System on Chip toolkit for Amaranth HDL";
-     homepage = "https://github.com/amaranth-lang/amaranth-soc";
+   nativeBuildInputs = [ setuptools-scm ];
+@@ -34,6 +34,6 @@ buildPythonPackage rec {
+     description = "Board definitions for Amaranth HDL";
+     homepage = "https://github.com/amaranth-lang/amaranth-boards";
      license = licenses.bsd2;
 -    maintainers = with maintainers; [ emily thoughtpolice ];
 +    maintainers = with maintainers; [ emily thoughtpolice pbsds ];

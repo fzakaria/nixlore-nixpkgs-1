@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.roombapy: 1.6.13 -> 1.7.0
-Date: Wed, 28 Feb 2024 13:38:13 +0000
-Message-ID: <292088.patch.68e5ab9dc2ab@nixpkgs.nixlore.dev>
-In-Reply-To: <292088@nixpkgs.nixlore.dev>
-References: <292088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauc: 1.11.1 -> 1.11.2
+Date: Wed, 28 Feb 2024 13:41:28 +0000
+Message-ID: <292080.r1906301396@nixpkgs.nixlore.dev>
+In-Reply-To: <292080@nixpkgs.nixlore.dev>
+References: <292080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292088/commits/68e5ab9dc2abdc1ce53b5386ca1a487abe94bdff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292080#pullrequestreview-1906301396
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/roombapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
-index bef8114aa3cf..d40bb33fddc1 100644
---- a/pkgs/development/python-modules/roombapy/default.nix
-+++ b/pkgs/development/python-modules/roombapy/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "roombapy";
--  version = "1.6.13";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "pschmitt";
-     repo = "roombapy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5TFuOk3fj4kg5MyWz7HQ/zWdvceFa3mWnFx+Yuq2III=";
-+    hash = "sha256-vB6+cGqeHFthCbz4q75EwsHb8w1H2vPSaKdtvquh5Kc=";
-   };
- 
-   nativeBuildInputs = [
+- [x] builds on NixOS unstable
+```
+./result/bin/rauc --version
+rauc 1.11.2
+```
+- [x] binaries work in so far that `--version` section is output
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>

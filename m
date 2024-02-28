@@ -1,49 +1,218 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boehmgc: migrate to by-name
-Date: Wed, 28 Feb 2024 18:02:12 +0000
-Message-ID: <292127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boehmgc: migrate to by-name
+Date: Wed, 28 Feb 2024 18:02:13 +0000
+Message-ID: <292127.patch.82fe6937dc1a@nixpkgs.nixlore.dev>
+In-Reply-To: <292127@nixpkgs.nixlore.dev>
+References: <292127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127/commits/82fe6937dc1aaef2743b1383738361bbf03554e3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-And small refactors.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bo/boehmgc/package.nix           | 85 +++++++++++++++++++
+ .../libraries/boehm-gc/default.nix            | 85 -------------------
+ pkgs/top-level/all-packages.nix               |  3 -
+ 3 files changed, 85 insertions(+), 88 deletions(-)
+ create mode 100644 pkgs/by-name/bo/boehmgc/package.nix
+ delete mode 100644 pkgs/development/libraries/boehm-gc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292127
-base-commit: 447750248010eef007ac28cbfefa3290aff4997d
+diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
+new file mode 100644
+index 000000000000..6da88ee8258f
+--- /dev/null
++++ b/pkgs/by-name/bo/boehmgc/package.nix
+@@ -0,0 +1,85 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++# doc: https://github.com/ivmai/bdwgc/blob/v8.2.4/doc/README.macros (LARGE_CONFIG)
++, enableLargeConfig ? false
++, enableMmap ? true
++, enableStatic ? false
++, nixVersions
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "boehm-gc";
++  version = "8.2.4";
++
++  src = fetchFromGitHub {
++    owner = "ivmai";
++    repo = "bdwgc";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-KHijT4BBKfDvTpHpwognN+3ZXoC6JabBTFSYFyOUT9o=";
++  };
++
++  outputs = [ "out" "dev" "doc" ];
++  separateDebugInfo = stdenv.isLinux && stdenv.hostPlatform.libc != "musl";
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  configureFlags = [
++    "--enable-cplusplus"
++    "--with-libatomic-ops=none"
++  ]
++  ++ lib.optional enableStatic "--enable-static"
++  ++ lib.optional enableMmap "--enable-mmap"
++  ++ lib.optional enableLargeConfig "--enable-large-config";
++
++  # This stanza can be dropped when a release fixes this issue:
++  #   https://github.com/ivmai/bdwgc/issues/376
++  # The version is checked with == instead of versionAtLeast so we
++  # don't forget to disable the fix (and if the next release does
++  # not fix the problem the test failure will be a reminder to
++  # extend the set of versions requiring the workaround).
++  makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
++                  finalAttrs.version == "8.2.4")
++    [
++      # do not use /proc primitives to track dirty bits; see:
++      # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
++      # https://github.com/ivmai/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
++      "CFLAGS_EXTRA=-DNO_SOFT_VDB"
++    ];
++
++  # `gctest` fails under emulation on aarch64-darwin
++  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
++
++  enableParallelBuilding = true;
++
++  passthru.tests = nixVersions;
++
++  meta = with lib; {
++    homepage = "https://hboehm.info/gc/";
++    description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
++    longDescription = ''
++      The Boehm-Demers-Weiser conservative garbage collector can be used as a
++      garbage collecting replacement for C malloc or C++ new.  It allows you
++      to allocate memory basically as you normally would, without explicitly
++      deallocating memory that is no longer useful.  The collector
++      automatically recycles memory when it determines that it can no longer
++      be otherwise accessed.
++
++      The collector is also used by a number of programming language
++      implementations that either use C as intermediate code, want to
++      facilitate easier interoperation with C libraries, or just prefer the
++      simple collector interface.
++
++      Alternatively, the garbage collector may be used as a leak detector for
++      C or C++ programs, though that is not its primary goal.
++    '';
++    # non-copyleft, X11-style license
++    changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
++    license = "https://hboehm.info/gc/license.txt";
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.all;
++  };
++})
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+deleted file mode 100644
+index 6da88ee8258f..000000000000
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ /dev/null
+@@ -1,85 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoreconfHook
+-# doc: https://github.com/ivmai/bdwgc/blob/v8.2.4/doc/README.macros (LARGE_CONFIG)
+-, enableLargeConfig ? false
+-, enableMmap ? true
+-, enableStatic ? false
+-, nixVersions
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "boehm-gc";
+-  version = "8.2.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "ivmai";
+-    repo = "bdwgc";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-KHijT4BBKfDvTpHpwognN+3ZXoC6JabBTFSYFyOUT9o=";
+-  };
+-
+-  outputs = [ "out" "dev" "doc" ];
+-  separateDebugInfo = stdenv.isLinux && stdenv.hostPlatform.libc != "musl";
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-  ];
+-
+-  configureFlags = [
+-    "--enable-cplusplus"
+-    "--with-libatomic-ops=none"
+-  ]
+-  ++ lib.optional enableStatic "--enable-static"
+-  ++ lib.optional enableMmap "--enable-mmap"
+-  ++ lib.optional enableLargeConfig "--enable-large-config";
+-
+-  # This stanza can be dropped when a release fixes this issue:
+-  #   https://github.com/ivmai/bdwgc/issues/376
+-  # The version is checked with == instead of versionAtLeast so we
+-  # don't forget to disable the fix (and if the next release does
+-  # not fix the problem the test failure will be a reminder to
+-  # extend the set of versions requiring the workaround).
+-  makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
+-                  finalAttrs.version == "8.2.4")
+-    [
+-      # do not use /proc primitives to track dirty bits; see:
+-      # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
+-      # https://github.com/ivmai/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
+-      "CFLAGS_EXTRA=-DNO_SOFT_VDB"
+-    ];
+-
+-  # `gctest` fails under emulation on aarch64-darwin
+-  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
+-
+-  enableParallelBuilding = true;
+-
+-  passthru.tests = nixVersions;
+-
+-  meta = with lib; {
+-    homepage = "https://hboehm.info/gc/";
+-    description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
+-    longDescription = ''
+-      The Boehm-Demers-Weiser conservative garbage collector can be used as a
+-      garbage collecting replacement for C malloc or C++ new.  It allows you
+-      to allocate memory basically as you normally would, without explicitly
+-      deallocating memory that is no longer useful.  The collector
+-      automatically recycles memory when it determines that it can no longer
+-      be otherwise accessed.
+-
+-      The collector is also used by a number of programming language
+-      implementations that either use C as intermediate code, want to
+-      facilitate easier interoperation with C libraries, or just prefer the
+-      simple collector interface.
+-
+-      Alternatively, the garbage collector may be used as a leak detector for
+-      C or C++ programs, though that is not its primary goal.
+-    '';
+-    # non-copyleft, X11-style license
+-    changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
+-    license = "https://hboehm.info/gc/license.txt";
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6f4afdec98f3..dae70c939747 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20511,9 +20511,6 @@ with pkgs;
+     then pkgs."androidndkPkgs_${stdenv.hostPlatform.ndkVer}".libraries
+     else callPackage ../os-specific/linux/bionic-prebuilt { };
+ 
+-
+-  boehmgc = callPackage ../development/libraries/boehm-gc { };
+-
+   boolstuff = callPackage ../development/libraries/boolstuff { };
+ 
+   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })

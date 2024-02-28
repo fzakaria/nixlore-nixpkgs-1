@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Wed, 28 Feb 2024 19:14:01 +0000
-Message-ID: <287632.c1969674722@nixpkgs.nixlore.dev>
-In-Reply-To: <287632@nixpkgs.nixlore.dev>
-References: <287632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cantools: 39.4.4 -> 39.4.5
+Date: Wed, 28 Feb 2024 19:30:54 +0000
+Message-ID: <287883.c1969700510@nixpkgs.nixlore.dev>
+In-Reply-To: <287883@nixpkgs.nixlore.dev>
+References: <287883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287632#issuecomment-1969674722
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287883#issuecomment-1969700510
+X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3539
+@dotlambda 
+`passthru.optional-dependencies.plot` or `passthru.optional-dependencies.matplotlib`? See https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/librosa/default.nix

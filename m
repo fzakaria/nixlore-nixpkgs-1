@@ -1,43 +1,21 @@
-From: "pallix" <pallix@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
-Date: Wed, 28 Feb 2024 11:52:40 +0000
-Message-ID: <291868.c1968821087@nixpkgs.nixlore.dev>
-In-Reply-To: <291868@nixpkgs.nixlore.dev>
-References: <291868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gxml: init at 0.20.3
+Date: Wed, 28 Feb 2024 11:58:17 +0000
+Message-ID: <292024.c1968829976@nixpkgs.nixlore.dev>
+In-Reply-To: <292024@nixpkgs.nixlore.dev>
+References: <292024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1968821087
-X-GitHub-Login: pallix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292024#issuecomment-1968829976
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick feedback!
+> What is the correct way to set the /include path? As I have said before, Planify v4.5 won't compile because it couldnt find <gxml/gxml.h>. Manually moving it to /include/gxml/gxml.h from /include/gxml-0.20/gxml/gxml.h fixes it, but doesn't seem like the correct way
 
-Here:
-```
-[connection]
-id=my-cool-wifi
-interface=$INTERFACE
-permissions=
-type=wifi
+You would typically use some build system like Meson, which will set the compiler flags properly for your. If you are using compiler directly, you would do something like  `cc foo.c $(pkg-config gxml-0.20 --cflags --libs)`.
 
-[ipv4]
-dns=$IP_OF_DNS
-dns-search=
-ignore-auto-dns=true
-method=auto
+> Could you explain further with your review about env attributes and __structuredAttrs? And which lines specifically are you talking about
 
-[wifi]
-mode=infrastructure
-ssid=$SSID
-
-[wifi-security]
-auth-alg=open
-key-mgmt=wpa-psk
-psk=$PASSWD
-```
-
-All the `$VAR` things are for anonymity/security of the concerned network.
-
-One of my colleague tried with Debian on the same network and `ignore-auto-dns=true` DID work for them, no `domain x.y.z` was pushed in `/etc/resolv.conf`.
+All environment variables (in this case, the attributes starting with `PKG_CONFIG_`) should go inside the `env` attribute. But you do not actually need any of those here so you can just drop them.

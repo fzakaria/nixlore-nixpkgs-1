@@ -1,31 +1,22 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/bootstrap-files: fix two typos in README.md
-Date: Wed, 28 Feb 2024 16:59:06 +0000
-Message-ID: <292118.patch.f83aea707a56@nixpkgs.nixlore.dev>
-In-Reply-To: <292118@nixpkgs.nixlore.dev>
-References: <292118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gns3-server: fix ubridge_path
+Date: Wed, 28 Feb 2024 17:11:53 +0000
+Message-ID: <292095.c1969460357@nixpkgs.nixlore.dev>
+In-Reply-To: <292095@nixpkgs.nixlore.dev>
+References: <292095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292118/commits/f83aea707a569d3818f8b1ea80f0a5ef31df1aa8
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292095#issuecomment-1969460357
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/bootstrap-files/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Now I get:
+```
+Could not determine uBridge version for /run/wrappers/bin/ubridge
+```
 
-diff --git a/maintainers/scripts/bootstrap-files/README.md b/maintainers/scripts/bootstrap-files/README.md
-index ae385cbd6ce8..b55878f34192 100644
---- a/maintainers/scripts/bootstrap-files/README.md
-+++ b/maintainers/scripts/bootstrap-files/README.md
-@@ -39,7 +39,7 @@ target:
-    ```
- 
-    To validate cross-targets `binfmt` `NixOS` helper can be useful.
--   For `riscv64-unknown-linux-gnu` the `/etc/nixox/configuraqtion.nix`
-+   For `riscv64-unknown-linux-gnu` the `/etc/nixos/configuration.nix`
-    entry would be `boot.binfmt.emulatedSystems = [ "riscv64-linux" ]`.
- 
- 3. Propose the commit as a PR to update bootstrap tarballs, tag people
+I guess it has something to do with permissions. But since there is no logging in the gns3server for this part, I would probably need to patch the gns3-server package to get that message.
+
+I have tried adding `o=rx` to security wrapper, but that didn't fix the problem. And since it runs fine when launched as normal user with docker and ubridge groups, I suspect it has something to do with systemd service config.

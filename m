@@ -1,8 +1,8 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-23.11] lib.fileset: Fix tests on Darwin, more POSIX
-Date: Wed, 28 Feb 2024 01:09:15 +0000
-Message-ID: <291954.closed.1709082555@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2024 01:09:17 +0000
+Message-ID: <291954.reopened.1709082557@nixpkgs.nixlore.dev>
 In-Reply-To: <291954@nixpkgs.nixlore.dev>
 References: <291954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

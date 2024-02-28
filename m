@@ -1,47 +1,94 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromatic: init at 0-unstable-2023-08-05
-Date: Wed, 28 Feb 2024 18:33:39 +0000
-Message-ID: <292133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromatic: init at 0-unstable-2023-08-05
+Date: Wed, 28 Feb 2024 18:33:40 +0000
+Message-ID: <292133.patch.d736c68268eb@nixpkgs.nixlore.dev>
+In-Reply-To: <292133@nixpkgs.nixlore.dev>
+References: <292133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292133/commits/d736c68268eb7cfb40522d2eb0d88604f4b60a55
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chromatic/package.nix | 69 +++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chromatic/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292133
-base-commit: 18a2629c281a47ca54e55405aeabac23f85aa12b
+diff --git a/pkgs/by-name/ch/chromatic/package.nix b/pkgs/by-name/ch/chromatic/package.nix
+new file mode 100644
+index 000000000000..7eaae7818543
+--- /dev/null
++++ b/pkgs/by-name/ch/chromatic/package.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, meson
++, ninja
++, pkg-config
++, rustc
++, cargo
++, wrapGAppsHook4
++, desktop-file-utils
++, libxml2
++, libadwaita
++, portaudio
++, libpulseaudio
++}:
++
++stdenv.mkDerivation rec {
++  pname = "chromatic";
++  version = "0-unstable-2023-08-05";
++
++  src = fetchFromGitHub {
++    owner = "nate-xyz";
++    repo = "chromatic";
++    rev = "ffaeb50dcce74bf3ba1b05f98423cf48f205f55e";
++    hash = "sha256-E3v3UoQumBBYDOiXMfCRh5J7bfUCkettHth7SAresCE=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-M3UMeGkLf57/I/9BIkyiMpOvjbKQJrOk+axf05vRoW0=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
++    wrapGAppsHook4
++    desktop-file-utils
++    libxml2.bin # xmllint
++  ];
++
++  buildInputs = [
++    libadwaita
++    portaudio
++    libpulseaudio
++  ];
++
++  meta = with lib; {
++    description = "Fine-tune your instruments";
++    longDescription = ''
++      Fine-tune your instruments with Chromatic. Chromatic
++      detects the frequency of audio input, converts it to
++      a musical note with the correct semitone and octave,
++      and displays the cents error. Cents are displayed on
++      an analog gauge to make tuning more visually intuitive.
++      Requires PulseAudio or PipeWire.
++    '';
++    homepage = "https://github.com/nate-xyz/chromatic";
++    license = licenses.gpl3Plus;
++    mainProgram = "chromatic";
++    maintainers = with maintainers; [ aleksana ];
++    platforms = platforms.linux;
++  };
++}

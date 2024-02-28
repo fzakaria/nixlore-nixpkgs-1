@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.overrides: 7.4.0 -> 7.6.0
-Date: Wed, 28 Feb 2024 19:57:44 +0000
-Message-ID: <282544.merged.1709150264@nixpkgs.nixlore.dev>
-In-Reply-To: <282544@nixpkgs.nixlore.dev>
-References: <282544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pipewire: add configPackages options
+Date: Wed, 28 Feb 2024 20:21:26 +0000
+Message-ID: <282377.c1969846387@nixpkgs.nixlore.dev>
+In-Reply-To: <282377@nixpkgs.nixlore.dev>
+References: <282377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#issuecomment-1969846387
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9099616b93301d5cf84274b184a3a5ec69e94e08.
+I'm not sure I even understood the original motivation for this PR, as the PR description explains what the changes are, rather than _why_.
+
+What was the intention behind switching to configPackages?
+
+Also, I find it extremely questionable that a massive change affecting anyone who uses wayland (plus all X users who use pw) was merged without feedback or testing, and new PRs continue to get merged in this fashion.
+
+I will note that there are zero functionality tests for pw or wp at the moment.

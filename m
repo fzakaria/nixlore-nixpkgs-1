@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn: unstable-2024-02-15 -> unstable-2024-02-25
-Date: Wed, 28 Feb 2024 04:01:49 +0000
-Message-ID: <290602.c1968174949@nixpkgs.nixlore.dev>
-In-Reply-To: <290602@nixpkgs.nixlore.dev>
-References: <290602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.haskell-language-server: Correct dependency versions
+Date: Wed, 28 Feb 2024 05:28:46 +0000
+Message-ID: <290606.c1968260676@nixpkgs.nixlore.dev>
+In-Reply-To: <290606@nixpkgs.nixlore.dev>
+References: <290606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290602#issuecomment-1968174949
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290606#issuecomment-1968260676
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+Oh, that explains my confusion!

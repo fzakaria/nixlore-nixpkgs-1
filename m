@@ -1,17 +1,17 @@
-From: "mjgallag" <mjgallag@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.19.1 -> 0.20.1
-Date: Wed, 28 Feb 2024 01:15:58 +0000
-Message-ID: <282861.c1968009156@nixpkgs.nixlore.dev>
-In-Reply-To: <282861@nixpkgs.nixlore.dev>
-References: <282861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Allow streaming layered containers with non-root Nix store
+Date: Wed, 28 Feb 2024 02:43:01 +0000
+Message-ID: <282886.r1905178773@nixpkgs.nixlore.dev>
+In-Reply-To: <282886@nixpkgs.nixlore.dev>
+References: <282886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282861#issuecomment-1968009156
-X-GitHub-Login: mjgallag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282886#pullrequestreview-1905178773
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we please get this merged to fix colima `0.6.8` which requires it but has already been [merged](https://github.com/NixOS/nixpkgs/commit/63d461b7bc0585a8d10a7c6be62648d231166f23)? Thanks!
+Approved.
 
-Note that this unfortunately blocks the lima-bin update PR from being automatically [created](https://r.ryantm.com/log/lima-bin/2024-02-25.log).
+Reviewed-by: roberth <roberth@users.noreply.github.com>

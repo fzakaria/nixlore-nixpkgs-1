@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: 16.0.6 -> 17.0.6 on Linux
-Date: Wed, 28 Feb 2024 10:02:32 +0000
-Message-ID: <285333.c1968633319@nixpkgs.nixlore.dev>
-In-Reply-To: <285333@nixpkgs.nixlore.dev>
-References: <285333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krita: wrap with plugins, krita-plugin-gmic init at 3.2.4.1
+Date: Wed, 28 Feb 2024 15:34:38 +0000
+Message-ID: <285177.r1906587332@nixpkgs.nixlore.dev>
+In-Reply-To: <285177@nixpkgs.nixlore.dev>
+References: <285177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285333#issuecomment-1968633319
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177#pullrequestreview-1906587332
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's what I thought.
+Approved.
+
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>

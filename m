@@ -1,111 +1,51 @@
-From: "William McKinnon" <contact@willmckinnon.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: allow lighthouse the CAP_NET_BIND_SERVICE capability if serving dns
-Date: Wed, 28 Feb 2024 07:00:16 +0000
-Message-ID: <292016.patch.b000c7ad80d1@nixpkgs.nixlore.dev>
-In-Reply-To: <292016@nixpkgs.nixlore.dev>
-References: <292016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upscayl: resolve hash mismatch for 2.9.9
+Date: Wed, 28 Feb 2024 07:00:56 +0000
+Message-ID: <292017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292016/commits/b000c7ad80d18b38e15391eb89534b61d816b21f
-X-GitHub-Login: WillPower3309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292017
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nebula.nix | 47 ++++++++++++++++----
- 1 file changed, 38 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-index e13876172dac..9d396f8c5db4 100644
---- a/nixos/modules/services/networking/nebula.nix
-+++ b/nixos/modules/services/networking/nebula.nix
-@@ -88,6 +88,24 @@ in
-               example = [ "192.168.100.1" ];
-             };
- 
-+            dns.enable = mkOption {
-+              type = types.bool;
-+              default = false;
-+              description = lib.mdDoc "Whether this node should serve DNS.";
-+            };
-+
-+            dns.host = mkOption {
-+              type = types.str;
-+              default = "[::]";
-+              description = lib.mdDoc "the interface to serve DNS on.";
-+            };
-+
-+            dns.port = mkOption {
-+              type = types.port;
-+              default = 53;
-+              description = lib.mdDoc "Port to serve DNS on.";
-+            };
-+
-             listen.host = mkOption {
-               type = types.str;
-               default = "0.0.0.0";
-@@ -138,9 +156,11 @@ in
-               '';
-               example = literalExpression ''
-                 {
--                  lighthouse.dns = {
--                    host = "0.0.0.0";
--                    port = 53;
-+                  punchy = {
-+                    punch = true;
-+                    respond = true;
-+                    delay = "1s";
-+                    respond_delay = "5s";
-                   };
-                 }
-               '';
-@@ -166,6 +186,11 @@ in
-           lighthouse = {
-             am_lighthouse = netCfg.isLighthouse;
-             hosts = netCfg.lighthouses;
-+            serve_dns = netCfg.dns.enable;
-+            dns = lib.attrsets.optionalAttrs netCfg.dns.enable {
-+              host = netCfg.dns.host;
-+              port = netCfg.dns.port;
-+            };
-           };
-           relay = {
-             am_relay = netCfg.isRelay;
-@@ -181,7 +206,11 @@ in
-             dev = if (netCfg.tun.device != null) then netCfg.tun.device else "nebula.${netName}";
-           };
-           firewall = {
--            inbound = netCfg.firewall.inbound;
-+            inbound = netCfg.firewall.inbound ++ lists.optional netCfg.dns.enable {
-+              port = netCfg.dns.port;
-+              proto = "udp";
-+              host = "any";
-+            };
-             outbound = netCfg.firewall.outbound;
-           };
-         } netCfg.settings;
-@@ -200,8 +229,8 @@ in
-               Restart = "always";
-               ExecStart = "${netCfg.package}/bin/nebula -config ${configFile}";
-               UMask = "0027";
--              CapabilityBoundingSet = "CAP_NET_ADMIN";
--              AmbientCapabilities = "CAP_NET_ADMIN";
-+              CapabilityBoundingSet = if settings.lighthouse.serve_dns then "CAP_NET_ADMIN CAP_NET_BIND_SERVICE" else "CAP_NET_ADMIN";
-+              AmbientCapabilities = if settings.lighthouse.serve_dns then "CAP_NET_ADMIN CAP_NET_BIND_SERVICE" else "CAP_NET_ADMIN";
-               LockPersonality = true;
-               NoNewPrivileges = true;
-               PrivateDevices = false; # needs access to /dev/net/tun (below)
-@@ -227,9 +256,9 @@ in
-           };
-         }) enabledNetworks);
- 
--    # Open the chosen ports for UDP.
--    networking.firewall.allowedUDPPorts =
--      unique (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks);
-+    # Open the chosen ports for UDP, as well as the dns port if serving dns
-+    networking.firewall.allowedUDPPorts = unique ((mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks) ++
-+      (mapAttrsToList(netName: netCfg: netCfg.dns.port)) enabledNetworks);
- 
-     # Create the service users and groups.
-     users.users = mkMerge (mapAttrsToList (netName: netCfg:
+Somehow when building upscayl v2.9.9 now we are greeted with a rather strange hash mismatch error that had not been encountered during the review phase of #287665.
+
+Fixes #291914.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292017
+base-commit: 7eb1e9bf0a8e2ce3f553e61c8c7b4a5afcd40d9c

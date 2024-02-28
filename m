@@ -1,15 +1,21 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak-scim-user-storage-api: 20230710 -> 20240214
-Date: Wed, 28 Feb 2024 04:58:08 +0000
-Message-ID: <291320.c1968231081@nixpkgs.nixlore.dev>
-In-Reply-To: <291320@nixpkgs.nixlore.dev>
-References: <291320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.8.0 -> 0.9.5
+Date: Wed, 28 Feb 2024 05:10:47 +0000
+Message-ID: <291447.c1968241828@nixpkgs.nixlore.dev>
+In-Reply-To: <291447@nixpkgs.nixlore.dev>
+References: <291447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291320#issuecomment-1968231081
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447#issuecomment-1968241828
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thansk for the merge
+Result of `nixpkgs-review pr 291447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- uiua
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode

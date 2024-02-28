@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauc: 1.11.1 -> 1.11.2
-Date: Wed, 28 Feb 2024 16:07:32 +0000
-Message-ID: <292080.merged.1709136452@nixpkgs.nixlore.dev>
-In-Reply-To: <292080@nixpkgs.nixlore.dev>
-References: <292080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.amaranth: 0.4.dev197+g11d5bb1 -> 0.4.3 (and co)
+Date: Wed, 28 Feb 2024 16:08:07 +0000
+Message-ID: <292102.c1969316819@nixpkgs.nixlore.dev>
+In-Reply-To: <292102@nixpkgs.nixlore.dev>
+References: <292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292080
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102#issuecomment-1969316819
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e1939268099b38ae655369ef1cb6b4dba33faba.
+I approve of the setup-hook changes.

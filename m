@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] fontforge: add patch for CVE-2024-25081 & CVE-2024-25082
-Date: Wed, 28 Feb 2024 12:36:44 +0000
-Message-ID: <292042.merged.1709123804@nixpkgs.nixlore.dev>
-In-Reply-To: <292042@nixpkgs.nixlore.dev>
-References: <292042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] TLS Support for Bacula
+Date: Wed, 28 Feb 2024 12:39:20 +0000
+Message-ID: <292025.r1906167798@nixpkgs.nixlore.dev>
+In-Reply-To: <292025@nixpkgs.nixlore.dev>
+References: <292025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292042
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292025#pullrequestreview-1906167798
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 1f7c17de7cd1522220d5cd6ec9f8f112a91bc658.
+Approved.
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>

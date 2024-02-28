@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tart: 2.4.3 -> 2.6.0
-Date: Tue, 27 Feb 2024 15:44:35 +0000
-Message-ID: <279648.merged.1709048675@nixpkgs.nixlore.dev>
-In-Reply-To: <279648@nixpkgs.nixlore.dev>
-References: <279648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-cli: Enable shell completions
+Date: Wed, 28 Feb 2024 12:04:47 +0000
+Message-ID: <279587.merged.1709121887@nixpkgs.nixlore.dev>
+In-Reply-To: <279587@nixpkgs.nixlore.dev>
+References: <279587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279648
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279587
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9652c73ed25249b36e62420f527edac2060d462.
+Merged into master as 2fed6e1f256dad01c88c252908db95074063b236.

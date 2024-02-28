@@ -1,64 +1,49 @@
-From: "ibbem" <ibbem@ibbem.net>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agda: Don't be too picky about `everythingFile`
-Date: Wed, 28 Feb 2024 17:59:22 +0000
-Message-ID: <292126.patch.b9343ad4c63f@nixpkgs.nixlore.dev>
-In-Reply-To: <292126@nixpkgs.nixlore.dev>
-References: <292126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] boehmgc: migrate to by-name
+Date: Wed, 28 Feb 2024 18:02:12 +0000
+Message-ID: <292127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292126/commits/b9343ad4c63f7fb9b72690c018c1ff4a3650d2a4
-X-GitHub-Login: ibbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `-path` test of `find` does string comparison, not path comparison.
-Hence, the format of `everythingFile` needed to be very specific. Now,
-it can be denormalized (e.g. it can contain `/./`) and an error is
-emitted if the everything file or its interface file can't be removed.
----
- pkgs/build-support/agda/default.nix | 3 ++-
- pkgs/build-support/agda/lib.nix     | 8 +++++---
- 2 files changed, 7 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-index 397e6d89b933..681d1ea681bb 100644
---- a/pkgs/build-support/agda/default.nix
-+++ b/pkgs/build-support/agda/default.nix
-@@ -75,13 +75,14 @@ let
-         buildPhase = if buildPhase != null then buildPhase else ''
-           runHook preBuild
-           agda ${includePathArgs} ${everythingFile}
-+          rm ${everythingFile} ${lib.interfaceFile Agda.version everythingFile}
-           runHook postBuild
-         '';
- 
-         installPhase = if installPhase != null then installPhase else ''
-           runHook preInstall
-           mkdir -p $out
--          find -not \( -path ${everythingFile} -or -path ${lib.interfaceFile Agda.version everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
-+          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
-           runHook postInstall
-         '';
- 
-diff --git a/pkgs/build-support/agda/lib.nix b/pkgs/build-support/agda/lib.nix
-index 9346b569dcda..63fa6ccddba6 100644
---- a/pkgs/build-support/agda/lib.nix
-+++ b/pkgs/build-support/agda/lib.nix
-@@ -2,11 +2,13 @@
- {
-   /* Returns the Agda interface file to a given Agda file.
-   *
-+  * The resulting path may not be normalized.
-+  *
-   * Examples:
--  * interfaceFile pkgs.agda.version "./Everything.agda" == "./_build/2.6.4.3/agda/Everything.agdai"
--  * interfaceFile pkgs.agda.version "./src/Everything.lagda.tex" == "./_build/2.6.4.3/agda/src/Everything.agdai"
-+  * interfaceFile pkgs.agda.version "./Everything.agda" == "_build/2.6.4.3/agda/./Everything.agdai"
-+  * interfaceFile pkgs.agda.version "src/Everything.lagda.tex" == "_build/2.6.4.3/agda/src/Everything.agdai"
-   */
--  interfaceFile = agdaVersion: agdaFile: "./_build/" + agdaVersion + "/agda/" + lib.head (builtins.match ''./(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
-+  interfaceFile = agdaVersion: agdaFile: "_build/" + agdaVersion + "/agda/" + lib.head (builtins.match ''(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
- 
-   /* Takes an arbitrary derivation and says whether it is an agda library package
-   *  that is not marked as broken.
+And small refactors.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292127
+base-commit: 447750248010eef007ac28cbfefa3290aff4997d

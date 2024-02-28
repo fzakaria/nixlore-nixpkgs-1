@@ -1,22 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-lxml: init at 2024.02.09
-Date: Wed, 28 Feb 2024 08:29:34 +0000
-Message-ID: <292034.c1968467064@nixpkgs.nixlore.dev>
-In-Reply-To: <292034@nixpkgs.nixlore.dev>
-References: <292034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyrisco: 0.5.9 -> 0.5.10
+Date: Wed, 28 Feb 2024 08:31:06 +0000
+Message-ID: <291928.c1968469235@nixpkgs.nixlore.dev>
+In-Reply-To: <291928@nixpkgs.nixlore.dev>
+References: <291928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292034#issuecomment-1968467064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291928#issuecomment-1968469235
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 291928` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  5 packages built:
 
-- python311Packages.types-lxml
-- python311Packages.types-lxml.dist
-- python312Packages.types-lxml
-- python312Packages.types-lxml.dist
+- home-assistant-component-tests.risco
+- python311Packages.pyrisco
+- python311Packages.pyrisco.dist
+- python312Packages.pyrisco
+- python312Packages.pyrisco.dist

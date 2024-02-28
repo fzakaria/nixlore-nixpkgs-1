@@ -1,41 +1,43 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] llvmPackages_13.libcxx: merge libcxxabi into libcxx
-Date: Wed, 28 Feb 2024 09:47:27 +0000
-Message-ID: <292043.patch.3520e908de78@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] llvmPackages_14.libcxx: merge libcxxabi into libcxx
+Date: Wed, 28 Feb 2024 09:47:28 +0000
+Message-ID: <292043.patch.8ea05db4f02d@nixpkgs.nixlore.dev>
 In-Reply-To: <292043@nixpkgs.nixlore.dev>
 References: <292043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/3520e908de787fb7ed946c160c906ce69e24b7e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/8ea05db4f02dc98b7ac8fdcde2af9cfde218e5fd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/13/compiler-rt/default.nix |   5 +-
- .../development/compilers/llvm/13/default.nix |  26 +--
- .../compilers/llvm/13/libcxx/default.nix      | 154 +++++++++++-------
- .../llvm/13/libcxx/gnu-install-dirs.patch     |  82 ----------
- .../compilers/llvm/13/libcxxabi/default.nix   |  84 ----------
- .../llvm/13/libcxxabi/gnu-install-dirs.patch  |  37 -----
- 6 files changed, 102 insertions(+), 286 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/13/libcxx/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/13/libcxxabi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/13/libcxxabi/gnu-install-dirs.patch
+ .../compilers/llvm/14/compiler-rt/default.nix |   5 +-
+ .../development/compilers/llvm/14/default.nix |  20 +--
+ .../compilers/llvm/14/libcxx/default.nix      | 152 +++++++++++-------
+ .../llvm/14/libcxx/gnu-install-dirs.patch     |  21 ---
+ .../compilers/llvm/14/libcxxabi/default.nix   | 103 ------------
+ .../llvm/14/libcxxabi/gnu-install-dirs.patch  |  22 ---
+ pkgs/top-level/all-packages.nix               |   1 -
+ 7 files changed, 100 insertions(+), 224 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/14/libcxx/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/14/libcxxabi/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/14/libcxxabi/gnu-install-dirs.patch
 
-diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-index b6a9c13ba943..7853981bb003 100644
---- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, llvm_meta, version, src
+diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+index 1652b3a7fac0..53da1bb125b3 100644
+--- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, llvm_meta, version
+ , monorepoSrc, runCommand
 -, cmake, python3, xcbuild, libllvm, linuxHeaders, libcxxabi, libxcrypt
 +, cmake, python3, xcbuild, libllvm, linuxHeaders, libxcrypt
  , doFakeLibgcc ? stdenv.hostPlatform.isFreeBSD
  }:
  
-@@ -22,8 +22,7 @@ stdenv.mkDerivation {
+@@ -30,8 +30,7 @@ stdenv.mkDerivation {
    nativeBuildInputs = [ cmake python3 libllvm.dev ]
      ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
    buildInputs =
@@ -45,11 +47,11 @@ index b6a9c13ba943..7853981bb003 100644
  
    env.NIX_CFLAGS_COMPILE = toString [
      "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index c811b24c48ef..cd96231e62c3 100644
---- a/pkgs/development/compilers/llvm/13/default.nix
-+++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -137,7 +137,6 @@ in let
+diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
+index 090eec234886..66f5c7385a15 100644
+--- a/pkgs/development/compilers/llvm/14/default.nix
++++ b/pkgs/development/compilers/llvm/14/default.nix
+@@ -134,7 +134,6 @@ in let
        cc = tools.clang-unwrapped;
        libcxx = targetLlvmLibraries.libcxx;
        extraPackages = [
@@ -57,7 +59,7 @@ index c811b24c48ef..cd96231e62c3 100644
          targetLlvmLibraries.compiler-rt
        ];
        extraBuildCommands = mkExtraBuildCommands cc;
-@@ -203,7 +202,6 @@ in let
+@@ -200,7 +199,6 @@ in let
        libcxx = targetLlvmLibraries.libcxx;
        bintools = bintools';
        extraPackages = [
@@ -65,18 +67,13 @@ index c811b24c48ef..cd96231e62c3 100644
          targetLlvmLibraries.compiler-rt
        ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
          targetLlvmLibraries.libunwind
-@@ -297,28 +295,8 @@ in let
+@@ -296,23 +294,7 @@ in let
  
      libcxx = callPackage ./libcxx {
        inherit llvm_meta;
 -      stdenv = if stdenv.hostPlatform.useLLVM or false
 -               then overrideCC stdenv buildLlvmTools.clangNoLibcxx
--               else (
--                 # libcxx >= 13 does not build on gcc9
--                 if stdenv.cc.isGNU && lib.versionOlder stdenv.cc.version "10"
--                 then pkgs.gcc10Stdenv
--                 else stdenv
--               );
+-               else stdenv;
 -    };
 -
 -    libcxxabi = let
@@ -92,19 +89,19 @@ index c811b24c48ef..cd96231e62c3 100644
 -      stdenv = stdenv_;
 -      inherit llvm_meta cxx-headers;
 +      stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
-+      monorepoSrc = src;
      };
  
      libunwind = callPackage ./libunwind {
-diff --git a/pkgs/development/compilers/llvm/13/libcxx/default.nix b/pkgs/development/compilers/llvm/13/libcxx/default.nix
-index 2974fc80e191..c44149904652 100644
---- a/pkgs/development/compilers/llvm/13/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/13/libcxx/default.nix
-@@ -1,80 +1,123 @@
--{ lib, stdenv, llvm_meta, src, cmake, python3, fixDarwinDylibNames, version
+diff --git a/pkgs/development/compilers/llvm/14/libcxx/default.nix b/pkgs/development/compilers/llvm/14/libcxx/default.nix
+index ad9e82291cde..3234b2814379 100644
+--- a/pkgs/development/compilers/llvm/14/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/14/libcxx/default.nix
+@@ -1,87 +1,129 @@
+ { lib, stdenv, llvm_meta
+-, monorepoSrc, runCommand
+-, cmake, python3, fixDarwinDylibNames, version
 -, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
 -, libcxxabi, libcxxrt
-+{ lib, stdenv, llvm_meta
 +, monorepoSrc, runCommand, substitute
 +, cmake, lndir, ninja, python3, fixDarwinDylibNames, version
 +, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
@@ -119,14 +116,14 @@ index 2974fc80e191..c44149904652 100644
 -, headersOnly ? false
  }:
  
--assert stdenv.isDarwin -> cxxabi.pname == "libcxxabi";
 +# external cxxabi is not supported on Darwin as the build will not link libcxx
 +# properly and not re-export the cxxabi symbols into libcxx
 +# https://github.com/NixOS/nixpkgs/issues/166205
 +# https://github.com/NixOS/nixpkgs/issues/269548
 +assert cxxabi == null || !stdenv.hostPlatform.isDarwin;
-+let
-+  basename = "libcxx";
+ let
+   basename = "libcxx";
+-in
 +  cxxabiName = "lib${if cxxabi == null then "cxxabi" else cxxabi.libName}";
 +  runtimes = [ "libcxx" ] ++ lib.optional (cxxabi == null) "libcxxabi";
 +
@@ -157,7 +154,8 @@ index 2974fc80e191..c44149904652 100644
 +  ] ++ lib.optionals (!enableShared) [
 +    "-DLIBCXX_ENABLE_SHARED=OFF"
 +  ];
-+
+ 
+-assert stdenv.isDarwin -> cxxabi.pname == "libcxxabi";
 +  cmakeFlags = [
 +    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
 +  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
@@ -176,18 +174,27 @@ index 2974fc80e191..c44149904652 100644
 +in
  
  stdenv.mkDerivation rec {
--  pname = if headersOnly then "cxx-headers" else "libcxx";
+-  pname = basename + lib.optionalString headersOnly "-headers";
 -  inherit version;
 +  pname = basename;
 +  inherit version cmakeFlags;
  
--  inherit src;
--  sourceRoot = "${src.name}/libcxx";
+-  src = runCommand "${pname}-src-${version}" {} ''
+-    mkdir -p "$out"
+-    cp -r ${monorepoSrc}/cmake "$out"
+-    cp -r ${monorepoSrc}/${basename} "$out"
+-    mkdir -p "$out/libcxxabi"
+-    cp -r ${monorepoSrc}/libcxxabi/include "$out/libcxxabi"
 +  src = runCommand "${pname}-src-${version}" {} (''
-+    mkdir -p "$out/llvm"
+     mkdir -p "$out/llvm"
++    cp -r ${monorepoSrc}/cmake "$out"
 +    cp -r ${monorepoSrc}/libcxx "$out"
-+    cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
-+    cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
+     cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
+     cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
+-  '';
+-
+-  sourceRoot = "${src.name}/${basename}";
++    cp -r ${monorepoSrc}/third-party "$out"
 +    cp -r ${monorepoSrc}/runtimes "$out"
 +  '' + lib.optionalString (cxxabi == null) ''
 +    cp -r ${monorepoSrc}/libcxxabi "$out"
@@ -215,6 +222,10 @@ index 2974fc80e191..c44149904652 100644
    ];
  
 +  postPatch = ''
++    # fix CMake error when static and LIBCXXABI_USE_LLVM_UNWINDER=ON. aren't
++    # building unwind so don't need to depend on it
++    substituteInPlace libcxx/src/CMakeLists.txt \
++      --replace-fail "add_dependencies(cxx_static unwind)" "# add_dependencies(cxx_static unwind)"
 +    cd runtimes
 +  '';
 +
@@ -224,14 +235,9 @@ index 2974fc80e191..c44149904652 100644
  
 -  nativeBuildInputs = [ cmake python3 ]
 -    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+  nativeBuildInputs = [ cmake ninja python3 ]
-+    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
-+    ++ lib.optional (cxxabi != null) lndir;
- 
+-
 -  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
-+  buildInputs = [ cxxabi ]
-+    ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [ libunwind ];
- 
+-
 -  cmakeFlags = [ "-DLIBCXX_CXX_ABI=${cxxabi.pname}" ]
 -    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
 -    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
@@ -247,24 +253,20 @@ index 2974fc80e191..c44149904652 100644
 -  preInstall = lib.optionalString (stdenv.isDarwin && !headersOnly) ''
 -    for file in lib/*.dylib; do
 -      if [ -L "$file" ]; then continue; fi
--
++  nativeBuildInputs = [ cmake ninja python3 ]
++    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
++    ++ lib.optional (cxxabi != null) lndir;
+ 
 -      baseName=$(basename $(${stdenv.cc.targetPrefix}otool -D $file | tail -n 1))
 -      installName="$out/lib/$baseName"
 -      abiName=$(echo "$baseName" | sed -e 's/libc++/libc++abi/')
--
++  buildInputs = [ cxxabi ]
++    ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [ libunwind ];
+ 
 -      for other in $(${stdenv.cc.targetPrefix}otool -L $file | awk '$1 ~ "/libc\\+\\+abi" { print $1 }'); do
 -        ${stdenv.cc.targetPrefix}install_name_tool -change $other ${cxxabi}/lib/$abiName $file
 -      done
 -    done
--  '';
--
--  # At this point, cxxabi headers would be installed in the dev output, which
--  # prevents moveToOutput from doing its job later in the build process.
--  postInstall = lib.optionalString (!headersOnly) ''
--    mv "$dev/include/c++/v1/"* "$out/include/c++/v1/"
--    pushd "$dev"
--    rmdir -p include/c++/v1
--    popd
 +  # libc++.so is a linker script which expands to multiple libraries,
 +  # libc++.so.1 and libc++abi.so or the external cxxabi. ld-wrapper doesn't
 +  # support linker scripts so the external cxxabi needs to be symlinked in
@@ -279,119 +281,61 @@ index 2974fc80e191..c44149904652 100644
    };
  
    meta = llvm_meta // {
-@@ -84,7 +127,6 @@ stdenv.mkDerivation rec {
-       libc++ is an implementation of the C++ standard library, targeting C++11,
-       C++14 and above.
-     '';
--
-     # "All of the code in libc++ is dual licensed under the MIT license and the
-     # UIUC License (a BSD-like license)":
-     license = with lib.licenses; [ mit ncsa ];
-diff --git a/pkgs/development/compilers/llvm/13/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/13/libcxx/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/14/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/14/libcxx/gnu-install-dirs.patch
 deleted file mode 100644
-index 744967a6ee0b..000000000000
---- a/pkgs/development/compilers/llvm/13/libcxx/gnu-install-dirs.patch
+index bddf55d1e605..000000000000
+--- a/pkgs/development/compilers/llvm/14/libcxx/gnu-install-dirs.patch
 +++ /dev/null
-@@ -1,82 +0,0 @@
+@@ -1,21 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index b1e25358d41a..7fe1f4d85401 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
--@@ -26,6 +26,8 @@ set(LIBCXX_BINARY_INCLUDE_DIR "${LIBCXX_BINARY_DIR}/include/c++build")
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 13.0.0git)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -412,7 +414,7 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
+-@@ -436,7 +436,7 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
 -   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE})
 -   set(LIBCXX_GENERATED_INCLUDE_DIR "${LLVM_BINARY_DIR}/include/c++/v1")
 -   set(LIBCXX_GENERATED_INCLUDE_TARGET_DIR "${LLVM_BINARY_DIR}/include/${LLVM_DEFAULT_TARGET_TRIPLE}/c++/v1")
 --  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE PATH
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE PATH
+-+  set(LIBCXX_INSTALL_LIBRARY_DIR "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}" CACHE PATH
 -       "Path where built libc++ libraries should be installed.")
--   set(LIBCXX_INSTALL_INCLUDE_DIR "include/c++/v1" CACHE PATH
--       "Path where target-agnostic libc++ headers should be installed.")
--@@ -426,7 +428,7 @@ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
--   set(LIBCXX_GENERATED_INCLUDE_DIR "${LLVM_BINARY_DIR}/include/c++/v1")
+-   set(LIBCXX_INSTALL_INCLUDE_TARGET_DIR "${CMAKE_INSTALL_INCLUDEDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++/v1" CACHE PATH
+-       "Path where target-specific libc++ headers should be installed.")
+-@@ -453,7 +453,7 @@ else()
+-     set(LIBCXX_GENERATED_INCLUDE_DIR "${CMAKE_BINARY_DIR}/include/c++/v1")
+-   endif()
 -   set(LIBCXX_GENERATED_INCLUDE_TARGET_DIR "${LIBCXX_GENERATED_INCLUDE_DIR}")
 --  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX} CACHE PATH
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} CACHE PATH
+-+  set(LIBCXX_INSTALL_LIBRARY_DIR "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" CACHE PATH
 -       "Path where built libc++ libraries should be installed.")
--   set(LIBCXX_INSTALL_INCLUDE_DIR "include/c++/v1" CACHE PATH
--       "Path where target-agnostic libc++ headers should be installed.")
--@@ -436,7 +438,7 @@ else()
--   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
--   set(LIBCXX_GENERATED_INCLUDE_DIR "${CMAKE_BINARY_DIR}/include/c++/v1")
--   set(LIBCXX_GENERATED_INCLUDE_TARGET_DIR "${LIBCXX_GENERATED_INCLUDE_DIR}")
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX} CACHE PATH
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} CACHE PATH
--       "Path where built libc++ libraries should be installed.")
--   set(LIBCXX_INSTALL_INCLUDE_DIR "include/c++/v1" CACHE PATH
--       "Path where target-agnostic libc++ headers should be installed.")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index 5a8a4a270a1a..c06bae0001aa 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -63,7 +63,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-- 
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION include/c++/v1/${dstdir}
--+            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 496429f3841e..1a0c9c0a3159 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -376,21 +376,21 @@ if (LIBCXX_INSTALL_SHARED_LIBRARY)
--   install(TARGETS cxx_shared
--     ARCHIVE DESTINATION ${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--     LIBRARY DESTINATION ${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---    RUNTIME DESTINATION bin COMPONENT cxx)
--+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-- endif()
-- 
-- if (LIBCXX_INSTALL_STATIC_LIBRARY)
--   install(TARGETS cxx_static
--     ARCHIVE DESTINATION ${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--     LIBRARY DESTINATION ${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---    RUNTIME DESTINATION bin COMPONENT cxx)
--+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-- endif()
-- 
-- if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
--   install(TARGETS cxx_experimental
--     LIBRARY DESTINATION ${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--     ARCHIVE DESTINATION ${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---    RUNTIME DESTINATION bin COMPONENT cxx)
--+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-- endif()
-- 
-- # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/13/libcxxabi/default.nix b/pkgs/development/compilers/llvm/13/libcxxabi/default.nix
+-   set(LIBCXX_INSTALL_INCLUDE_TARGET_DIR "${LIBCXX_INSTALL_INCLUDE_DIR}" CACHE PATH
+-       "Path where target-specific libc++ headers should be installed.")
+diff --git a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix b/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
 deleted file mode 100644
-index 50f09831e974..000000000000
---- a/pkgs/development/compilers/llvm/13/libcxxabi/default.nix
+index 0f7cec3695d6..000000000000
+--- a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
 +++ /dev/null
-@@ -1,84 +0,0 @@
--{ lib, stdenv, llvm_meta, cmake, python3, src, cxx-headers, libunwind, version
+@@ -1,103 +0,0 @@
+-{ lib, stdenv, llvm_meta, cmake, python3
+-, monorepoSrc, runCommand
+-, cxx-headers, libunwind, version
 -, enableShared ? !stdenv.hostPlatform.isStatic
--, standalone ? stdenv.hostPlatform.useLLVM or false
--, withLibunwind ? !stdenv.isDarwin && !stdenv.hostPlatform.isWasm
 -}:
 -
 -stdenv.mkDerivation rec {
 -  pname = "libcxxabi";
 -  inherit version;
 -
--  inherit src;
+-  src = runCommand "${pname}-src-${version}" {} ''
+-    mkdir -p "$out"
+-    cp -r ${monorepoSrc}/cmake "$out"
+-    cp -r ${monorepoSrc}/${pname} "$out"
+-    mkdir -p "$out/libcxx/src"
+-    cp -r ${monorepoSrc}/libcxx/cmake "$out/libcxx"
+-    cp -r ${monorepoSrc}/libcxx/include "$out/libcxx"
+-    cp -r ${monorepoSrc}/libcxx/src/include "$out/libcxx/src"
+-    mkdir -p "$out/llvm"
+-    cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
+-  '';
+-
 -  sourceRoot = "${src.name}/${pname}";
 -
 -  outputs = [ "out" "dev" ];
@@ -407,13 +351,12 @@ index 50f09831e974..000000000000
 -  ];
 -
 -  nativeBuildInputs = [ cmake python3 ];
--  buildInputs = lib.optional withLibunwind libunwind;
+-  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.hostPlatform.isWasm) libunwind;
 -
 -  cmakeFlags = [
 -    "-DLIBCXXABI_LIBCXX_INCLUDES=${cxx-headers}/include/c++/v1"
--  ] ++ lib.optionals standalone [
+-  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
 -    "-DLLVM_ENABLE_LIBCXX=ON"
--  ] ++ lib.optionals (standalone && withLibunwind) [
 -    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
 -  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 -    "-DLIBCXXABI_ENABLE_THREADS=OFF"
@@ -422,32 +365,41 @@ index 50f09831e974..000000000000
 -    "-DLIBCXXABI_ENABLE_SHARED=OFF"
 -  ];
 -
--  preInstall = lib.optionalString stdenv.isDarwin ''
--    for file in lib/*.dylib; do
--      if [ -L "$file" ]; then continue; fi
+-  installPhase = if stdenv.isDarwin
+-    then ''
+-      for file in lib/*.dylib; do
+-        if [ -L "$file" ]; then continue; fi
 -
--      # Fix up the install name. Preserve the basename, just replace the path.
--      installName="$out/lib/$(basename $(${stdenv.cc.targetPrefix}otool -D $file | tail -n 1))"
+-        # Fix up the install name. Preserve the basename, just replace the path.
+-        installName="$out/lib/$(basename $(${stdenv.cc.targetPrefix}otool -D $file | tail -n 1))"
 -
--      # this should be done in CMake, but having trouble figuring out
--      # the magic combination of necessary CMake variables
--      # if you fancy a try, take a look at
--      # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--      ${stdenv.cc.targetPrefix}install_name_tool -id $installName $file
+-        # this should be done in CMake, but having trouble figuring out
+-        # the magic combination of necessary CMake variables
+-        # if you fancy a try, take a look at
+-        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
+-        ${stdenv.cc.targetPrefix}install_name_tool -id $installName $file
 -
--      # cc-wrapper passes '-lc++abi' to all c++ link steps, but that causes
--      # libcxxabi to sometimes link against a different version of itself.
--      # Here we simply make that second reference point to ourselves.
--      for other in $(${stdenv.cc.targetPrefix}otool -L $file | awk '$1 ~ "/libc\\+\\+abi" { print $1 }'); do
--        ${stdenv.cc.targetPrefix}install_name_tool -change $other $installName $file
+-        # cc-wrapper passes '-lc++abi' to all c++ link steps, but that causes
+-        # libcxxabi to sometimes link against a different version of itself.
+-        # Here we simply make that second reference point to ourselves.
+-        for other in $(${stdenv.cc.targetPrefix}otool -L $file | awk '$1 ~ "/libc\\+\\+abi" { print $1 }'); do
+-          ${stdenv.cc.targetPrefix}install_name_tool -change $other $installName $file
+-        done
 -      done
--    done
--  '';
 -
--  postInstall = ''
--    mkdir -p "$dev/include"
--    install -m 644 ../include/${if stdenv.isDarwin then "*" else "cxxabi.h"} "$dev/include"
--  '';
+-      make install
+-      install -d 755 $out/include
+-      install -m 644 ../include/*.h $out/include
+-    ''
+-    else ''
+-      install -d -m 755 $out/include $out/lib
+-      install -m 644 lib/libc++abi.a $out/lib
+-      install -m 644 ../include/cxxabi.h $out/include
+-    '' + lib.optionalString enableShared ''
+-      install -m 644 lib/libc++abi.so.1.0 $out/lib
+-      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
+-      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
+-    '';
 -
 -  passthru = {
 -    libName = "c++abi";
@@ -465,26 +417,17 @@ index 50f09831e974..000000000000
 -    maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/13/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/13/libcxxabi/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/14/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/14/libcxxabi/gnu-install-dirs.patch
 deleted file mode 100644
-index 5d562dd59a99..000000000000
---- a/pkgs/development/compilers/llvm/13/libcxxabi/gnu-install-dirs.patch
+index bd25c903d5bc..000000000000
+--- a/pkgs/development/compilers/llvm/14/libcxxabi/gnu-install-dirs.patch
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,22 +0,0 @@
 -diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 9fb35860d483..5739d9e8af62 100644
+-index ecbc7091864e..53ba2dbc3bd1 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
--@@ -27,6 +27,8 @@ set(LIBCXXABI_LIBCXX_PATH "${CMAKE_CURRENT_LIST_DIR}/../libcxx" CACHE PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 11.0.0git)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -195,7 +197,7 @@ set(CMAKE_MODULE_PATH
+-@@ -216,7 +216,7 @@ set(LIBCXXABI_INSTALL_RUNTIME_DIR "${CMAKE_INSTALL_BINDIR}" CACHE PATH
 - if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
 -   set(LIBCXXABI_HEADER_DIR ${LLVM_BINARY_DIR})
 -   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE})
@@ -493,18 +436,24 @@ index 5d562dd59a99..000000000000
 -       "Path where built libc++abi libraries should be installed.")
 -   if(LIBCXX_LIBDIR_SUBDIR)
 -     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--@@ -204,12 +206,12 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXXABI_HEADER_DIR ${LLVM_BINARY_DIR})
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX} CACHE PATH
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} CACHE PATH
--       "Path where built libc++abi libraries should be installed.")
-- else()
--   set(LIBCXXABI_HEADER_DIR ${CMAKE_BINARY_DIR})
--   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
+-@@ -230,7 +230,7 @@ else()
+-     set(LIBCXXABI_HEADER_DIR ${CMAKE_BINARY_DIR})
+-     set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
+-   endif()
 --  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX} CACHE PATH
 -+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} CACHE PATH
 -       "Path where built libc++abi libraries should be installed.")
 - endif()
 - 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7e7707c9cef..a8128786470b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16547,7 +16547,6 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_14.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_14.libraries or llvmPackages_14.libraries;
+     targetLlvm = targetPackages.llvmPackages_14.llvm or llvmPackages_14.llvm;
+-    stdenv = if stdenv.cc.cc.isGNU or false then gcc12Stdenv else stdenv; # does not build with gcc13
+   }));
+ 
+   llvmPackages_15 = recurseIntoAttrs (callPackage ../development/compilers/llvm/15 ({

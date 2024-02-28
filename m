@@ -1,20 +1,27 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/navidrome: add user/group options, ensure dirs exist/are valid & format changes
-Date: Wed, 28 Feb 2024 06:32:04 +0000
-Message-ID: <288687.c1968321450@nixpkgs.nixlore.dev>
-In-Reply-To: <288687@nixpkgs.nixlore.dev>
-References: <288687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycelium: init at 0.4.2
+Date: Wed, 28 Feb 2024 07:35:51 +0000
+Message-ID: <288956.rc1505482778@nixpkgs.nixlore.dev>
+In-Reply-To: <288956.rc1504189244@nixpkgs.nixlore.dev>
+References: <288956@nixpkgs.nixlore.dev> <288956.rc1504189244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288687#issuecomment-1968321450
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288956#discussion_r1505482778
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For readability and as per the guidelines, please split the commits so that 1 commit corresponds to a logical change - i.e. reformatting should be a separate commit from the functionality changes
+> diff --git a/pkgs/by-name/my/mycelium/package.nix b/pkgs/by-name/my/mycelium/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "";
+> +    homepage = "https://github.com/threefoldtech/mycelium";
+> +    changelog = "https://github.com/threefoldtech/mycelium/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ matthewcroughan ];
+> +    mainProgram = "mycelium";
 
-removal of `with lib;` and `lib.mdDoc` are non functional right? as they should make zero difference to the result? ( well not zero ig since its skipping an alias? not sure how that works internally lol )
-those + misc formatting changes to one commit,
-adding user/group options, removal of `apply` in the `settings` option, and using `lib.getExe` in another?
-I think I misinterpret "1 commit corresponds to a logical change", wouldnt that mean a change as small as moving to use `lib.getExe` would be its own commit?
+Please add `platforms = [ "aarch64-darwin" "aarch64-linux" "x86_64-linux" ];`.

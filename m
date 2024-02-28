@@ -1,62 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] home-assistant: 2024.2.4 -> 2024.2.5
-Date: Wed, 28 Feb 2024 15:01:04 +0000
-Message-ID: <292103.patch.69186303729c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.homeassistant-stubs: 2024.2.4 -> 2024.2.5
+Date: Wed, 28 Feb 2024 15:01:05 +0000
+Message-ID: <292103.patch.9f7f4fc6d0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <292103@nixpkgs.nixlore.dev>
 References: <292103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292103/commits/69186303729c60c64b85e4e482f0bb61b326f7fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292103/commits/9f7f4fc6d0f873dcf5daa84d1b3cec4f4be78da9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2024.2.5
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.2.5
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 42002c5e75a1..6cc484b64a59 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 1a1428df5f1b..602e04aacdbc 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -8,7 +8,7 @@
  
- {
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
 -  version = "2024.2.4";
 +  version = "2024.2.5";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 8f820485682b..f3d3a37c866e 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -453,7 +453,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+   format = "pyproject";
  
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2024.2.4";
-+  hassVersion = "2024.2.5";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -471,13 +471,13 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
+   disabled = python.version != home-assistant.python.version;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      rev = "refs/tags/${version}";
--    hash = "sha256-k1Rfx8TsMBbLFfaY6FAn5ebyZlHbxg0k/HYXVRIkNMU=";
-+    hash = "sha256-RRoxWNcubpxzmExzrifRKhgNm0IM5OuNZYHz6tp9zm8=";
+-    hash = "sha256-cKVVP69IIY/KPnEsM3ann0oZ2GUNN+2Ee8EnqjcFTDk=";
++    hash = "sha256-izXAm9lK5mhjc8vVTRflDdxYQesqnkBJtFonOHoht9c=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rkD1rZz4sYV1L78c2gc4g/cGoxJRYqK41SUOskeoqYg=";
-+    hash = "sha256-qhUfOMSM4FKUQ9LdeoHLLrVm5cWFrlTER02s+tLVAMU=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
+   nativeBuildInputs = [

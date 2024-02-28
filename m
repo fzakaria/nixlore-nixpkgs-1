@@ -1,15 +1,15 @@
-From: "ok-nick" <ok-nick@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c2patool: init at 0.8.2
-Date: Wed, 28 Feb 2024 17:22:06 +0000
-Message-ID: <292020.c1969479121@nixpkgs.nixlore.dev>
-In-Reply-To: <292020@nixpkgs.nixlore.dev>
-References: <292020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.86 -> 2.87
+Date: Wed, 28 Feb 2024 17:48:41 +0000
+Message-ID: <292009.merged.1709142521@nixpkgs.nixlore.dev>
+In-Reply-To: <292009@nixpkgs.nixlore.dev>
+References: <292009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292020#issuecomment-1969479121
-X-GitHub-Login: ok-nick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292009
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it builds fine on Linux, I’ll add it to supported platforms later today
+Merged into master as 447750248010eef007ac28cbfefa3290aff4997d.

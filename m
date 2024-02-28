@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karmor: 1.1.0 -> 1.1.1
-Date: Wed, 28 Feb 2024 16:06:49 +0000
-Message-ID: <292075.merged.1709136409@nixpkgs.nixlore.dev>
-In-Reply-To: <292075@nixpkgs.nixlore.dev>
-References: <292075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.amaranth: 0.4.dev197+g11d5bb1 -> 0.4.3 (and co)
+Date: Wed, 28 Feb 2024 16:07:07 +0000
+Message-ID: <292102.r1906663256@nixpkgs.nixlore.dev>
+In-Reply-To: <292102@nixpkgs.nixlore.dev>
+References: <292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292075
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102#pullrequestreview-1906663256
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a00e20e159addf5b76fae8860a544396e90be30.
+The actual updates look fine to me; but I'll defer the `setup-hook.sh` changes to Martin, though.

@@ -1,119 +1,88 @@
 From: "Litchi Pi" <litchi.pi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/mealie: init module
-Date: Wed, 28 Feb 2024 12:45:12 +0000
-Message-ID: <292081.patch.29cd3214eb4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/mealie: init tests
+Date: Wed, 28 Feb 2024 12:45:13 +0000
+Message-ID: <292081.patch.30c38e413f58@nixpkgs.nixlore.dev>
 In-Reply-To: <292081@nixpkgs.nixlore.dev>
 References: <292081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292081/commits/29cd3214eb4a54849af3ba69b579e22caf852d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292081/commits/30c38e413f585a869a171653e666d5badf03c2d5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Litchi Pi <litchi.pi@proton.me>
-(cherry picked from commit 4ebf2b54b09589e35eccb1a565bfb124cb7d09ba)
+(cherry picked from commit aeb79caaf67e8aa73ac7b4b0a477f38b4d0cab09)
 ---
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/web-apps/mealie.nix | 79 ++++++++++++++++++++++
- 2 files changed, 80 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/mealie.nix
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/mealie.nix             | 24 ++++++++++++++++++++++++
+ pkgs/by-name/me/mealie/package.nix |  5 +++++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 nixos/tests/mealie.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a3732ad33f5a..8448d7c6f7bb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1285,6 +1285,7 @@
-   ./services/web-apps/mastodon.nix
-   ./services/web-apps/matomo.nix
-   ./services/web-apps/mattermost.nix
-+  ./services/web-apps/mealie.nix
-   ./services/web-apps/mediawiki.nix
-   ./services/web-apps/meme-bingo-web.nix
-   ./services/web-apps/microbin.nix
-diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ba20943bc7d5..cdde035e071a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -500,6 +500,7 @@ in {
+   matrix-synapse = handleTest ./matrix/synapse.nix {};
+   matrix-synapse-workers = handleTest ./matrix/synapse-workers.nix {};
+   mattermost = handleTest ./mattermost.nix {};
++  mealie = handleTest ./mealie.nix {};
+   mediamtx = handleTest ./mediamtx.nix {};
+   mediatomb = handleTest ./mediatomb.nix {};
+   mediawiki = handleTest ./mediawiki.nix {};
+diff --git a/nixos/tests/mealie.nix b/nixos/tests/mealie.nix
 new file mode 100644
-index 000000000000..8bb7542c6b56
+index 000000000000..88f749c71294
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/mealie.nix
-@@ -0,0 +1,79 @@
-+{ config, lib, pkgs, ...}:
-+let
-+  cfg = config.services.mealie;
-+  pkg = cfg.package;
-+in
++++ b/nixos/tests/mealie.nix
+@@ -0,0 +1,24 @@
++import ./make-test-python.nix ({ pkgs, ...} :
++
 +{
-+  options.services.mealie = {
-+    enable = lib.mkEnableOption "Mealie, a recipe manager and meal planner";
-+
-+    package = lib.mkPackageOption pkgs "mealie" { };
-+
-+    listenAddress = lib.mkOption {
-+      type = lib.types.str;
-+      default = "0.0.0.0";
-+      description = "Address on which the service should listen.";
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 9000;
-+      description = "Port on which to serve the Mealie service.";
-+    };
-+
-+    settings = lib.mkOption {
-+      type = with lib.types; attrsOf anything;
-+      default = {};
-+      description = lib.mdDoc ''
-+        Configuration of the Mealie service.
-+
-+        See [the mealie documentation](https://nightly.mealie.io/documentation/getting-started/installation/backend-config/) for available options and default values.
-+
-+        In addition to the official documentation, you can set {env}`MEALIE_LOG_FILE`.
-+      '';
-+      example = {
-+        ALLOW_SIGNUP = "false";
-+      };
-+    };
-+
-+    credentialsFile = lib.mkOption {
-+      type = with lib.types; nullOr path;
-+      default = null;
-+      example = "/run/secrets/mealie-credentials.env";
-+      description = ''
-+        File containing credentials used in mealie such as {env}`POSTGRES_PASSWORD`
-+        or sensitive LDAP options.
-+
-+        Expects the format of an `EnvironmentFile=`, as described by {manpage}`systemd.exec(5)`.
-+      '';
-+    };
++  name = "mealie";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ litchipi ];
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.mealie = {
-+      description = "Mealie, a self hosted recipe manager and meal planner";
-+
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = {
-+        PRODUCTION = "true";
-+        ALEMBIC_CONFIG_FILE="${pkg}/config/alembic.ini";
-+        API_PORT = toString cfg.port;
-+        DATA_DIR = "/var/lib/mealie";
-+        CRF_MODEL_PATH = "/var/lib/mealie/model.crfmodel";
-+      } // (builtins.mapAttrs (_: val: toString val) cfg.settings);
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        User = "mealie";
-+        ExecStartPre = "${pkg}/libexec/init_db";
-+        ExecStart = "${lib.getExe pkg} -b ${cfg.listenAddress}:${builtins.toString cfg.port}";
-+        EnvironmentFile = lib.mkIf (cfg.credentialsFile != null) cfg.credentialsFile;
-+        StateDirectory = "mealie";
-+        StandardOutput="journal";
++  nodes = {
++    server = {
++      services.mealie = {
++        enable = true;
++        port = 9001;
 +      };
 +    };
 +  };
-+}
++
++  testScript = ''
++    start_all()
++    server.wait_for_unit("mealie.service")
++    server.wait_for_open_port(9001)
++    server.succeed("curl --fail http://localhost:9001")
++  '';
++})
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index 63dbac82c44a..27b4881f2bbf 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , makeWrapper
++, nixosTests
+ , python3Packages
+ , stdenv
+ , writeShellScript
+@@ -140,6 +141,10 @@ in pythonpkgs.buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) mealie;
++  };
++
+   meta = with lib; {
+     description = "A self hosted recipe manager and meal planner";
+     longDescription = ''

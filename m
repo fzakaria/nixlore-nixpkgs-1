@@ -1,54 +1,54 @@
-From: "legalgig" <legalgig@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netbird service doesn't work on MacOS and Linux OSes (i.e. Ubuntu)
-Date: Wed, 28 Feb 2024 15:43:05 +0000
-Message-ID: <292106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinycc: refactor
+Date: Wed, 28 Feb 2024 15:44:58 +0000
+Message-ID: <292107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292106
-X-GitHub-Login: legalgig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292107
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Nixpkg for netbird client replaces socket path which breaks compatibility with MacOS and Linux OSes (i.e. Ubuntu)
+- get rid of rec
+  - extreme use of recursive rec
+- format version string according to commit
+  - cb89165fb9a5e80a05356af4d75ed826d7d417e0 (#280312, RFCs 107 and 147)
+- strictDeps
+- meta.mainProgram
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install netbird client
-2. Execute `netbird service install`
-3. Execute `netbird service start`
-4. Check service status (i.e. `systemctl status netbird`) - netbird daemon should fail to start with `Error: failed to listen daemon interface: listen unix /var/run/netbird/sock: bind: no such file or directory`
-5. Create netbird directory `mkdir /var/run/netbird`
-6. Execute `netbird service restart`
-7. Now service starts as it should
+## Description of changes
 
-### Expected behavior
-Netbird service should start without creating netbird directory after every reboot
+## Things done
 
-### Screenshots
-/
-
-### Additional context
-/
-
-### Notify maintainers
-@misuzu 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[nix-shell:~]$ nix-info
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.20.1, channels(root): "nixpkgs", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixpkgs
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/292106
+GitHub: https://github.com/NixOS/nixpkgs/pull/292107
+base-commit: 470ce55e715007c33d6555d4cbb224cdba948ccb

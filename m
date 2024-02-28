@@ -1,20 +1,25 @@
 From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Yuzu: create multiplayer service module
-Date: Wed, 28 Feb 2024 17:43:35 +0000
-Message-ID: <280731.c1969515549@nixpkgs.nixlore.dev>
+Date: Wed, 28 Feb 2024 18:09:15 +0000
+Message-ID: <280731.c1969559140@nixpkgs.nixlore.dev>
 In-Reply-To: <280731@nixpkgs.nixlore.dev>
 References: <280731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280731#issuecomment-1969515549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280731#issuecomment-1969559140
 X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was using both `Environment` and `EnvironmentFile` before this commit: https://github.com/PaulGrandperrin/nix-systems/commit/2cb5f2eba5cd7f29eaa7f8d3fe3daee663f24f43
+Ok, I think I remember the main reason why I dropped `Environment` and `EnvironmentFile`.
 
-I didn't write in the commit msg what was broken with that unfortunately.
-I remember I had to solve issues with whitespaces in values and the order of overriding between values from secrets and values from the nix conf... but maybe it was something else entirely.
+It made it extremely inconveniant to inspect/debug the service.
 
-I'll have to try again this code to see the issue.
+Before this change, when something went wrong with the service, it was very cubbersome to launch the service manually from the command line.
+One had to grep the generated system unit, source all `Environment` variables one by one, source the `EnvironmentFile` and then start the `ExecStart` script.
+I guess for some configs it's ok when the `Environment*` vars are just here to add some optional configuration, but for this project they are mandatory and numerous.
+
+Dropping `Environment*` and moving the vars in to the script made it easy to grep the `ExecStart` and launch it manually. Everything about how the program is launched is self contained in the script.
+
+I think it's useful but I don't have hard feelings and I can revert this.

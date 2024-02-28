@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `pkgs.substitute`: Deprecate `replacements`, introduce `substitutions` that can handle spaces
-Date: Tue, 27 Feb 2024 23:21:05 +0000
-Message-ID: <287364.rc1505134740@nixpkgs.nixlore.dev>
-In-Reply-To: <287364.rc1503418821@nixpkgs.nixlore.dev>
-References: <287364@nixpkgs.nixlore.dev> <287364.rc1503418821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `lib`: Remove unneeded polyfills
+Date: Wed, 28 Feb 2024 01:08:02 +0000
+Message-ID: <287369.r1905104546@nixpkgs.nixlore.dev>
+In-Reply-To: <287369@nixpkgs.nixlore.dev>
+References: <287369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287364#discussion_r1505134740
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287369#pullrequestreview-1905104546
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/substitute/substitute.nix b/pkgs/build-support/substitute/substitute.nix
-> @@ -1,14 +1,54 @@
-> [...]
-> +    lib.concatLists
-> +    (lib.concatMapStringsSep " " lib.strings.escapeNixString)
-> +  ];
-> +  optionalDeprecationWarning =
-> +    # substitutions is only available starting 24.05.
-> +    lib.warnIf (args ? replacements && lib.isInOldestRelease 2405) ''
-> +      pkgs.substitute: For "${name}", `replacements` is used, which is deprecated since it doesn't support arguments with spaces. Use `substitutions` instead:
-> +        substitutions = [ ${deprecationReplacement} ];'';
-
-I wrote a comment as a reply which I think justifies being in its own issue: https://github.com/NixOS/nixpkgs/issues/291939
+- :heavy_check_mark: All builtins exist in the latest 2.3; 2.3.17.
+- :question: How about `2.3` proper?
+- :heavy_check_mark: `zip-int-bits.nix` does not have other imports in Nixpkgs, and almost all files are not entrypoints, as usual.

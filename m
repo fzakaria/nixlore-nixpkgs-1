@@ -1,35 +1,31 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] llvmPackages_16.libcxx: merge libcxxabi into libcxx
-Date: Wed, 28 Feb 2024 09:47:30 +0000
-Message-ID: <292043.patch.4a1d7e0971d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] llvmPackages_17.libcxx: merge libcxxabi into libcxx
+Date: Wed, 28 Feb 2024 09:47:31 +0000
+Message-ID: <292043.patch.9658d9b47740@nixpkgs.nixlore.dev>
 In-Reply-To: <292043@nixpkgs.nixlore.dev>
 References: <292043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/4a1d7e0971d2662c9a37618fbcc364b457c27b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043/commits/9658d9b4774051cf53597a00571fa12611e07c89
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/16/compiler-rt/default.nix |   5 +-
- .../development/compilers/llvm/16/default.nix |  42 +----
- .../compilers/llvm/16/libcxx/default.nix      | 166 +++++++++---------
- .../llvm/16/libcxx/gnu-install-dirs.patch     |  22 ---
- .../compilers/llvm/16/libcxxabi/default.nix   | 114 ------------
- .../llvm/16/libcxxabi/gnu-install-dirs.patch  |  22 ---
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   1 -
- 8 files changed, 86 insertions(+), 287 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/16/libcxxabi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch
+ .../compilers/llvm/17/compiler-rt/default.nix |   5 +-
+ .../development/compilers/llvm/17/default.nix |  42 +----
+ .../compilers/llvm/17/libcxx/default.nix      | 168 +++++++++---------
+ .../compilers/llvm/17/libcxxabi/default.nix   | 114 ------------
+ .../llvm/17/libcxxabi/gnu-install-dirs.patch  |  22 ---
+ 5 files changed, 88 insertions(+), 263 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/17/libcxxabi/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch
 
-diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
 index 0f15a9e12cde..3891b4ac78c0 100644
---- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+--- a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
 @@ -1,6 +1,6 @@
  { lib, stdenv, llvm_meta, version
  , monorepoSrc, runCommand
@@ -48,11 +44,11 @@ index 0f15a9e12cde..3891b4ac78c0 100644
  
    env.NIX_CFLAGS_COMPILE = toString ([
      "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index 143076c3f76e..66185071f22b 100644
---- a/pkgs/development/compilers/llvm/16/default.nix
-+++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -139,7 +139,6 @@ in let
+diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+index 60cae920945b..a9138e3c79b6 100644
+--- a/pkgs/development/compilers/llvm/17/default.nix
++++ b/pkgs/development/compilers/llvm/17/default.nix
+@@ -134,7 +134,6 @@ in let
        cc = tools.clang-unwrapped;
        libcxx = targetLlvmLibraries.libcxx;
        extraPackages = [
@@ -60,7 +56,7 @@ index 143076c3f76e..66185071f22b 100644
          targetLlvmLibraries.compiler-rt
        ];
        extraBuildCommands = mkExtraBuildCommands cc;
-@@ -214,7 +213,6 @@ in let
+@@ -199,7 +198,6 @@ in let
        libcxx = targetLlvmLibraries.libcxx;
        bintools = bintools';
        extraPackages = [
@@ -68,7 +64,7 @@ index 143076c3f76e..66185071f22b 100644
          targetLlvmLibraries.compiler-rt
        ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
          targetLlvmLibraries.libunwind
-@@ -324,45 +322,7 @@ in let
+@@ -308,45 +306,7 @@ in let
  
      libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
  
@@ -115,11 +111,11 @@ index 143076c3f76e..66185071f22b 100644
      # so: we use the clang from this LLVM package set instead of the regular
      # stdenv's compiler.
      libcxx = callPackage ./libcxx {
-diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-index d6c8c57c1743..796eefec2d7b 100644
---- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-@@ -1,115 +1,113 @@
+diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
+index 8f4b0cec8d40..29c5dc696bf4 100644
+--- a/pkgs/development/compilers/llvm/17/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/17/libcxx/default.nix
+@@ -1,71 +1,101 @@
  { lib, stdenv, llvm_meta
  , monorepoSrc, runCommand, fetchpatch
 -, cmake, ninja, python3, fixDarwinDylibNames, version
@@ -182,8 +178,7 @@ index d6c8c57c1743..796eefec2d7b 100644
 +  ] ++ lib.optionals (!enableShared) [
 +    "-DLIBCXX_ENABLE_SHARED=OFF"
 +  ];
- 
--assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
++
 +  cmakeFlags = [
 +    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
 +  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
@@ -198,7 +193,8 @@ index d6c8c57c1743..796eefec2d7b 100644
 +    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
 +  ] ++ cxxCMakeFlags
 +    ++ lib.optionals (cxxabi == null) cxxabiCMakeFlags;
-+
+ 
+-assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
 +in
  
  stdenv.mkDerivation rec {
@@ -222,21 +218,21 @@ index d6c8c57c1743..796eefec2d7b 100644
      cp -r ${monorepoSrc}/third-party "$out"
      cp -r ${monorepoSrc}/runtimes "$out"
 -  '';
+-
+-  sourceRoot = "${src.name}/runtimes";
+-
+-  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
 +  '' + lib.optionalString (cxxabi == null) ''
 +    cp -r ${monorepoSrc}/libcxxabi "$out"
 +  '');
  
-   sourceRoot = "${src.name}/runtimes";
- 
--  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
--
 -  prePatch = ''
 -    cd ../${basename}
 -    chmod -R u+w .
 -  '';
--
++  outputs = [ "out" "dev" ];
+ 
 -  patches = [
--    ./gnu-install-dirs.patch
 -    # fix for https://github.com/NixOS/nixpkgs/issues/269548
 -    # https://github.com/llvm/llvm-project/pull/77218
 -    (fetchpatch {
@@ -245,15 +241,25 @@ index d6c8c57c1743..796eefec2d7b 100644
 -      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
 -      relative = "libcxx";
 -    })
--  ];
--
--  postPatch = ''
+-  ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
++  patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
+     # https://github.com/llvm/llvm-project/issues/64226
+     (fetchpatch {
+       name = "0042-mbstate_t-not-defined.patch";
+       url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
+-      relative = "libcxx";
+-      hash = "sha256-fVbX99W1gQrSaMFeBkzsJmNWNy0xVSw+oFvDe4AYXL0=";
++      hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
+     })
+   ];
+ 
+   postPatch = ''
 -    cd ../runtimes
--  '';
-+  outputs = [ "out" "dev" ];
++    cd runtimes
+   '';
  
    preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
-     patchShebangs utils/cat_files.py
+@@ -73,50 +103,22 @@ stdenv.mkDerivation rec {
    '';
  
    nativeBuildInputs = [ cmake ninja python3 ]
@@ -317,38 +323,10 @@ index d6c8c57c1743..796eefec2d7b 100644
    };
  
    meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/17/libcxxabi/default.nix b/pkgs/development/compilers/llvm/17/libcxxabi/default.nix
 deleted file mode 100644
-index daee5bdd0ed3..000000000000
---- a/pkgs/development/compilers/llvm/16/libcxx/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 74eff2002fc9..c935d10878bb 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -419,7 +419,7 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE})
--   set(LIBCXX_GENERATED_INCLUDE_DIR "${LLVM_BINARY_DIR}/include/c++/v1")
--   set(LIBCXX_GENERATED_INCLUDE_TARGET_DIR "${LLVM_BINARY_DIR}/include/${LLVM_DEFAULT_TARGET_TRIPLE}/c++/v1")
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE PATH
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE PATH
--       "Path where built libc++ libraries should be installed.")
--   set(LIBCXX_INSTALL_INCLUDE_TARGET_DIR "${CMAKE_INSTALL_INCLUDEDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++/v1" CACHE PATH
--       "Path where target-specific libc++ headers should be installed.")
--@@ -436,7 +436,7 @@ else()
--     set(LIBCXX_GENERATED_INCLUDE_DIR "${CMAKE_BINARY_DIR}/include/c++/v1")
--   endif()
--   set(LIBCXX_GENERATED_INCLUDE_TARGET_DIR "${LIBCXX_GENERATED_INCLUDE_DIR}")
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX} CACHE PATH
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} CACHE PATH
--       "Path where built libc++ libraries should be installed.")
--   set(LIBCXX_INSTALL_INCLUDE_TARGET_DIR "${LIBCXX_INSTALL_INCLUDE_DIR}" CACHE PATH
--       "Path where target-specific libc++ headers should be installed.")
-diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-deleted file mode 100644
-index 90c57dc52a2d..000000000000
---- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+index 30ca99b20fd7..000000000000
+--- a/pkgs/development/compilers/llvm/17/libcxxabi/default.nix
 +++ /dev/null
 @@ -1,114 +0,0 @@
 -{ lib, stdenv, llvm_meta, cmake, ninja, python3
@@ -429,7 +407,7 @@ index 90c57dc52a2d..000000000000
 -    "-DCMAKE_CXX_COMPILER_WORKS=ON"
 -    "-DLIBCXXABI_ENABLE_THREADS=OFF"
 -    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
--    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
+-    "-DUNIX=ON"
 -  ] ++ lib.optionals (!enableShared) [
 -    "-DLIBCXXABI_ENABLE_SHARED=OFF"
 -  ];
@@ -465,55 +443,31 @@ index 90c57dc52a2d..000000000000
 -    maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch
 deleted file mode 100644
-index fa587612aaf6..000000000000
---- a/pkgs/development/compilers/llvm/16/libcxxabi/gnu-install-dirs.patch
+index 51382fcefed2..000000000000
+--- a/pkgs/development/compilers/llvm/17/libcxxabi/gnu-install-dirs.patch
 +++ /dev/null
 @@ -1,22 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index b8326d08d23a..a1e36f713161 100644
+-diff --git a/libcxxabi/CMakeLists.txt b/libcxxabi/CMakeLists.txt
+-index f380fe6b6b92..a9656258c38e 100644
 ---- a/CMakeLists.txt
 -+++ b/CMakeLists.txt
--@@ -187,7 +187,7 @@ set(LIBCXXABI_INSTALL_RUNTIME_DIR "${CMAKE_INSTALL_BINDIR}" CACHE PATH
+-@@ -188,7 +188,7 @@ set(LIBCXXABI_INSTALL_RUNTIME_DIR "${CMAKE_INSTALL_BINDIR}" CACHE STRING
 - if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
 -   set(LIBCXXABI_HEADER_DIR ${LLVM_BINARY_DIR})
 -   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE PATH
+--  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE STRING
 -+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE} CACHE PATH
 -       "Path where built libc++abi libraries should be installed.")
 -   if(LIBCXX_LIBDIR_SUBDIR)
 -     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--@@ -201,7 +201,7 @@ else()
+-@@ -202,7 +202,7 @@ else()
 -     set(LIBCXXABI_HEADER_DIR ${CMAKE_BINARY_DIR})
 -     set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
 -   endif()
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX} CACHE PATH
+--  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX} CACHE STRING
 -+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} CACHE PATH
 -       "Path where built libc++abi libraries should be installed.")
 - endif()
 - 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e9ac017bf1b5..9ce4f3c95230 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -554,6 +554,7 @@ mapAliases ({
-   libbpf_1 = libbpf; # Added 2022-12-06
-   libcap_pam = throw "'libcap_pam' has been replaced with 'libcap'"; # Converted to throw 2023-09-10
-   libclc = llvmPackages_latest.libclc; # Added 2023-10-28
-+  libcxxabi = throw "'libcxxabi' was merged into 'libcxx'"; # Converted to throw 2024-03-08
-   libgme = game-music-emu; # Added 2022-07-20
-   libgpgerror = libgpg-error; # Added 2021-09-04
-   libheimdal = heimdal; # Added 2022-11-18
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8128786470b..7676298b4561 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18763,7 +18763,6 @@ with pkgs;
-   devbox = callPackage ../development/tools/devbox { };
- 
-   libcxx = llvmPackages.libcxx;
--  libcxxabi = llvmPackages.libcxxabi;
- 
-   librarian-puppet-go = callPackage ../development/tools/librarian-puppet-go { };
- 

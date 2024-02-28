@@ -1,71 +1,80 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] nixops_unstable_*: Remove ad-hoc selectedPlugins overriding state
-Date: Wed, 28 Feb 2024 14:27:28 +0000
-Message-ID: <292099.patch.576be941f8cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] nixops_unstable_*: Remove unnecessary r fixpoint
+Date: Wed, 28 Feb 2024 14:27:29 +0000
+Message-ID: <292099.patch.88e807a141d2@nixpkgs.nixlore.dev>
 In-Reply-To: <292099@nixpkgs.nixlore.dev>
 References: <292099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/576be941f8cceed14a6a937a61e42814a553312d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292099/commits/88e807a141d2d5e9049083381ec2a9ac9148455a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/nixops/default.nix       | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../networking/cluster/nixops/default.nix     | 50 +++++++++----------
+ 1 file changed, 23 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
-index f8373efdfecf..8bcd0f9db630 100644
+index 8bcd0f9db630..4d61e019a33e 100644
 --- a/pkgs/applications/networking/cluster/nixops/default.nix
 +++ b/pkgs/applications/networking/cluster/nixops/default.nix
-@@ -37,13 +37,19 @@ let
- 
-     availablePlugins = this.plugins this.python.pkgs;
- 
-+    selectedPlugins = [];
-+
-     # selector is a function mapping pythonPackages to a list of plugins
-     # e.g. nixops_unstable.withPlugins (ps: with ps; [ nixops-aws ])
-     withPlugins = selector:
--      let
-+      this.extend (this: _old: {
+@@ -46,34 +46,30 @@ let
          selectedPlugins = selector this.availablePlugins;
-+      });
+       });
+ 
+-    rawPackage =
+-      let
+-        r = this.python.pkgs.toPythonApplication (this.python.pkgs.nixops.overridePythonAttrs (old: {
+-          propagatedBuildInputs = old.propagatedBuildInputs ++ this.selectedPlugins;
+-
+-          # Propagating dependencies leaks them through $PYTHONPATH which causes issues
+-          # when used in nix-shell.
+-          postFixup = ''
+-            rm $out/nix-support/propagated-build-inputs
+-          '';
+-
+-          passthru = old.passthru // {
+-            inherit (this) selectedPlugins availablePlugins withPlugins python;
+-            tests = old.passthru.tests // {
+-              nixos = old.passthru.tests.nixos.passthru.override {
+-                nixopsPkg = r;
+-              };
+-            }
+-              # Make sure we also test with a configuration that's been extended with a plugin.
+-              // lib.optionalAttrs (this.selectedPlugins == [ ]) {
+-              withAPlugin =
+-                lib.recurseIntoAttrs
+-                  (this.withPlugins (ps: with ps; [ nixops-encrypted-links ])).tests;
+-            };
++    rawPackage = this.python.pkgs.toPythonApplication (this.python.pkgs.nixops.overridePythonAttrs (old: {
++      propagatedBuildInputs = old.propagatedBuildInputs ++ this.selectedPlugins;
 +
-+    rawPackage =
-+      let
-         r = this.python.pkgs.toPythonApplication (this.python.pkgs.nixops.overridePythonAttrs (old: {
--          propagatedBuildInputs = old.propagatedBuildInputs ++ selectedPlugins;
-+          propagatedBuildInputs = old.propagatedBuildInputs ++ this.selectedPlugins;
++      # Propagating dependencies leaks them through $PYTHONPATH which causes issues
++      # when used in nix-shell.
++      postFixup = ''
++        rm $out/nix-support/propagated-build-inputs
++      '';
++
++      passthru = old.passthru // {
++        inherit (this) selectedPlugins availablePlugins withPlugins python;
++        tests = old.passthru.tests // {
++          nixos = old.passthru.tests.nixos.passthru.override {
++            nixopsPkg = rawPackage;
+           };
+-        }));
+-      in
+-      r;
++        }
++          # Make sure we also test with a configuration that's been extended with a plugin.
++          // lib.optionalAttrs (this.selectedPlugins == [ ]) {
++          withAPlugin =
++            lib.recurseIntoAttrs
++              (this.withPlugins (ps: with ps; [ nixops-encrypted-links ])).tests;
++        };
++      };
++    }));
  
-           # Propagating dependencies leaks them through $PYTHONPATH which causes issues
-           # when used in nix-shell.
-@@ -52,15 +58,14 @@ let
-           '';
- 
-           passthru = old.passthru // {
--            inherit selectedPlugins;
--            inherit (this) availablePlugins withPlugins python;
-+            inherit (this) selectedPlugins availablePlugins withPlugins python;
-             tests = old.passthru.tests // {
-               nixos = old.passthru.tests.nixos.passthru.override {
-                 nixopsPkg = r;
-               };
-             }
-               # Make sure we also test with a configuration that's been extended with a plugin.
--              // lib.optionalAttrs (selectedPlugins == [ ]) {
-+              // lib.optionalAttrs (this.selectedPlugins == [ ]) {
-               withAPlugin =
-                 lib.recurseIntoAttrs
-                   (this.withPlugins (ps: with ps; [ nixops-encrypted-links ])).tests;
-@@ -70,7 +75,7 @@ let
-       in
-       r;
- 
--    public = this.withPlugins (ps: []);
-+    public = this.rawPackage;
+     public = this.rawPackage;
    };
- 
-   minimal = encapsulate nixopsContextBase;

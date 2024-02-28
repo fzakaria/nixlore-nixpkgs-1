@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn: unstable-2024-02-15 -> unstable-2024-02-25
-Date: Wed, 28 Feb 2024 02:51:12 +0000
-Message-ID: <290602.c1968095008@nixpkgs.nixlore.dev>
-In-Reply-To: <290602@nixpkgs.nixlore.dev>
-References: <290602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] wayland-pipewire-idle-inhibit: init at 0.4.5
+Date: Wed, 28 Feb 2024 03:18:40 +0000
+Message-ID: <290724.c1968123949@nixpkgs.nixlore.dev>
+In-Reply-To: <290724@nixpkgs.nixlore.dev>
+References: <290724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290602#issuecomment-1968095008
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290724#issuecomment-1968123949
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, I guess closing and let ryantm reopen would be easier?
+Result of `nixpkgs-review pr 290724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wayland-pipewire-idle-inhibit

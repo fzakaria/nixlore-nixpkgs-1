@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.thriftpy2: 0.4.19 -> 0.4.20
-Date: Wed, 28 Feb 2024 01:48:44 +0000
-Message-ID: <291965.patch.e1cff65f16fb@nixpkgs.nixlore.dev>
-In-Reply-To: <291965@nixpkgs.nixlore.dev>
-References: <291965@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling dotnet does not work
+Date: Wed, 28 Feb 2024 01:48:57 +0000
+Message-ID: <291773.c1968040624@nixpkgs.nixlore.dev>
+In-Reply-To: <291773@nixpkgs.nixlore.dev>
+References: <291773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291965/commits/e1cff65f16fbad398cdf0edc0fecc186e76cdf24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291773#issuecomment-1968040624
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/thriftpy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This actually does seem to work for me:
 
-diff --git a/pkgs/development/python-modules/thriftpy2/default.nix b/pkgs/development/python-modules/thriftpy2/default.nix
-index 092a3d03b602..e6a696dec9bb 100644
---- a/pkgs/development/python-modules/thriftpy2/default.nix
-+++ b/pkgs/development/python-modules/thriftpy2/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "thriftpy2";
--  version = "0.4.19";
-+  version = "0.4.20";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Thriftpy";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-u5k9dP6llfTjM745fRHvKC2vM7jd9D8lvPUsDcYx0EI=";
-+    hash = "sha256-IEYoSLaJUeQdwHaXR0UUlCZg5zBEh5Y2/IwB4RVEAcg=";
-   };
- 
-   nativeBuildInputs = [
+```
+with import ./. {
+  crossSystem = "aarch64-linux";
+};
+buildDotnetModule {
+  name = "dotnet-sdk-smoke-test";
+  nugetDeps = emptyDirectory;
+  dotnet-sdk = buildPackages.dotnet-sdk;
+  dotnet-runtime = dotnet-runtime;
+  unpackPhase = ''
+    runHook preUnpack
+    dotnet new nugetconfig
+    dotnet new console -n test -o .
+    runHook postUnpack
+  '';
+}
+```
+
+Note that even if rewrite this to be called with `callPackage`, I have to specify `buildPackages.dotnet-sdk`.  I think `buildDotnetModule` is probably doing some stuff that's incompatible with splicing.

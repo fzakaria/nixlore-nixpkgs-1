@@ -1,31 +1,23 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pufferpanel: remove ckie from maintainers
-Date: Wed, 28 Feb 2024 09:08:10 +0000
-Message-ID: <292039.patch.e583fb0c95b3@nixpkgs.nixlore.dev>
-In-Reply-To: <292039@nixpkgs.nixlore.dev>
-References: <292039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tesla-fleet-api: 0.4.4 -> 0.4.6
+Date: Wed, 28 Feb 2024 09:09:00 +0000
+Message-ID: <292037.c1968535644@nixpkgs.nixlore.dev>
+In-Reply-To: <292037@nixpkgs.nixlore.dev>
+References: <292037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292039/commits/e583fb0c95b3903cc4a891e31f1ece5c22c2e80c
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292037#issuecomment-1968535644
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pufferpanel/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 292037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pu/pufferpanel/package.nix b/pkgs/by-name/pu/pufferpanel/package.nix
-index 171746e9166a..71f64808652a 100644
---- a/pkgs/by-name/pu/pufferpanel/package.nix
-+++ b/pkgs/by-name/pu/pufferpanel/package.nix
-@@ -127,7 +127,7 @@ buildGoModule rec {
-     description = "A free, open source game management panel";
-     homepage = "https://pufferpanel.com";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ ckie tie ];
-+    maintainers = with maintainers; [ tie ];
-     mainProgram = "pufferpanel";
-   };
- }
+  5 packages built:
+
+- home-assistant-component-tests.teslemetry
+- python311Packages.tesla-fleet-api
+- python311Packages.tesla-fleet-api.dist
+- python312Packages.tesla-fleet-api
+- python312Packages.tesla-fleet-api.dist

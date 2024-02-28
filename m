@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql12JitPackages.pgroonga: 3.1.7 -> 3.1.8
-Date: Wed, 28 Feb 2024 10:24:02 +0000
-Message-ID: <292047.patch.0793cb12358c@nixpkgs.nixlore.dev>
-In-Reply-To: <292047@nixpkgs.nixlore.dev>
-References: <292047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: mark as broken for Darwin
+Date: Wed, 28 Feb 2024 10:28:24 +0000
+Message-ID: <291631.rc1505722407@nixpkgs.nixlore.dev>
+In-Reply-To: <291631.patch.2dfeca2f8afb@nixpkgs.nixlore.dev>
+References: <291631@nixpkgs.nixlore.dev> <291631.patch.2dfeca2f8afb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292047/commits/0793cb12358c507fba82577d3478cf8578889f9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291631#discussion_r1505722407
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ux/uxn/package.nix b/pkgs/by-name/ux/uxn/package.nix
+> @@ -7,7 +7,7 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "uxn";
+> -  version = "unstable-2024-02-15";
+> +  version = "0-unstable-2024-02-15";
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index d4d316dd6547..28303612fef3 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgroonga";
--  version = "3.1.7";
-+  version = "3.1.8";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-13hRe7nooWvx0VhQ1fvZs6ytu30AwJFBwDGjAawDRBI=";
-+    hash = "sha256-Wjh0NJK6IfcI30R7HKCsB87/lxXZYEqiMD9t2nldCW4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+1. This was unrelated to the PR & commit title.
+2. Just slapping a `0` in there for the sake of being guideline-conformant is wrong. Correct version would've been `1.0-unstable-2024-02-15`.

@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "JulianFP" <JulianFP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `OVMFFull.fd` [nixos-23.11]
-Date: Wed, 28 Feb 2024 18:34:06 +0000
-Message-ID: <291898.closed.1709145246@nixpkgs.nixlore.dev>
-In-Reply-To: <291898@nixpkgs.nixlore.dev>
-References: <291898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] TLS Support for Bacula
+Date: Wed, 28 Feb 2024 18:36:22 +0000
+Message-ID: <292025.r1906995055@nixpkgs.nixlore.dev>
+In-Reply-To: <292025@nixpkgs.nixlore.dev>
+References: <292025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291898
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292025#pullrequestreview-1906995055
+X-GitHub-Login: JulianFP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+same as before
+
+Reviewed-by: JulianFP <JulianFP@users.noreply.github.com>

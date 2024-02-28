@@ -1,34 +1,53 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Subject: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
 Date: Wed, 28 Feb 2024 20:05:56 +0000
-Message-ID: <292144.rc1506578933@nixpkgs.nixlore.dev>
-In-Reply-To: <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev> <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
+Message-ID: <292148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1506578933
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    "-s" "-w"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildVersion=v${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Chainsaw is a tool developed to run end-to-end tests in Kubernetes clusters.";
+## Description of changes
 
-```suggestion
-    description = "Chainsaw is a tool developed to run end-to-end tests in Kubernetes clusters.";
-    longDescription = ''
-      Kubernetes policy engine and CNCF project that has the ability to
-      validate, mutate, generate, and clean-up resources plus verify OCI container
-      images for supply chain security guarantees.
-    '';
-```
+Make vivaldi's qt and gtk versions overridable. qt5 and gtk3 are still used by default, but the user now have the option of `vivaldi.override { qt = qt6; }`
+
+Notably, overriding qt to version 6 is required to make vivaldi work with plasma 6:
+
+https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1960433519
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292148
+base-commit: 5caf4b9c39057a8d6df0c2d397032bce552e9769

@@ -1,65 +1,47 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nodejs: remove references to build dependencies"
-Date: Wed, 28 Feb 2024 14:45:38 +0000
-Message-ID: <292101.patch.e57cbfc8cb92@nixpkgs.nixlore.dev>
-In-Reply-To: <292101@nixpkgs.nixlore.dev>
-References: <292101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.amaranth: 0.4.dev197+g11d5bb1 -> 0.4.3 (and co)
+Date: Wed, 28 Feb 2024 14:59:48 +0000
+Message-ID: <292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292101/commits/e57cbfc8cb92682414df98438c429e21f4afde38
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index ef17c68d3250..b1bd0ae912d9 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, nukeReferences, openssl, python, zlib, libuv, http-parser, bash
-+{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser, bash
- , pkg-config, which, buildPackages
- # for `.pkgs` attribute
- , callPackage
-@@ -6,7 +6,7 @@
- , writeScript, coreutils, gnugrep, jq, curl, common-updater-scripts, nix, runtimeShell
- , gnupg
- , darwin, xcbuild
--, icu
-+, procps, icu
- }:
- 
- { enableNpm ? true, version, sha256, patches ? [] } @args:
-@@ -69,10 +69,10 @@ let
-     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
-       ++ [ zlib libuv openssl http-parser icu bash ];
- 
--    nativeBuildInputs = [ nukeReferences which pkg-config python ]
-+    nativeBuildInputs = [ which pkg-config python ]
-       ++ lib.optionals stdenv.isDarwin [ xcbuild ];
- 
--    outputs = [ "out" "dev" "libv8" ];
-+    outputs = [ "out" "libv8" ];
-     setOutputFlags = false;
-     moveToDev = false;
- 
-@@ -157,13 +157,8 @@ let
-         done
-       ''}
- 
--      # remove references to build time dependencies
--      nuke-refs $out/bin/node
--
--      moveToOutput "include" "$dev"
--
-       # install the missing headers for node-gyp
--      cp -r ${lib.concatStringsSep " " copyLibHeaders} $dev/include/node
-+      cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
- 
-       # assemble a static v8 library and put it in the 'libv8' output
-       mkdir -p $libv8/lib
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292102
+base-commit: 074a096a379e815dcb7b6d3c6e201336944ab318

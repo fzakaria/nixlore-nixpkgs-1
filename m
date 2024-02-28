@@ -1,86 +1,64 @@
 From: "ibbem" <ibbem@ibbem.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agda: Remove the --local-interfaces flag
-Date: Wed, 28 Feb 2024 17:59:21 +0000
-Message-ID: <292126.patch.16426544536d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agda: Don't be too picky about `everythingFile`
+Date: Wed, 28 Feb 2024 17:59:22 +0000
+Message-ID: <292126.patch.b9343ad4c63f@nixpkgs.nixlore.dev>
 In-Reply-To: <292126@nixpkgs.nixlore.dev>
 References: <292126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292126/commits/16426544536ddbe939e28b08d0b638ae78667dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292126/commits/b9343ad4c63f7fb9b72690c018c1ff4a3650d2a4
 X-GitHub-Login: ibbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream now provides a library file for the builtin library and ensured
-that the existing interface files will be used regardless of whether
---local-interfaces is in effect. Hence, Agda will not try to write to
-the Nix store anymore except if the build flags are changed.
+The `-path` test of `find` does string comparison, not path comparison.
+Hence, the format of `everythingFile` needed to be very specific. Now,
+it can be denormalized (e.g. it can contain `/./`) and an error is
+emitted if the everything file or its interface file can't be removed.
 ---
- nixos/tests/agda.nix                | 7 -------
- pkgs/build-support/agda/default.nix | 7 +++----
- pkgs/build-support/agda/lib.nix     | 6 +++---
- 3 files changed, 6 insertions(+), 14 deletions(-)
+ pkgs/build-support/agda/default.nix | 3 ++-
+ pkgs/build-support/agda/lib.nix     | 8 +++++---
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
-index 6f51300111ac..a8e90725c06b 100644
---- a/nixos/tests/agda.nix
-+++ b/nixos/tests/agda.nix
-@@ -25,13 +25,6 @@ in
-   };
- 
-   testScript = ''
--    assert (
--        "${pkgs.agdaPackages.lib.interfaceFile "Everything.agda"}" == "Everything.agdai"
--    ), "wrong interface file for Everything.agda"
--    assert (
--        "${pkgs.agdaPackages.lib.interfaceFile "tmp/Everything.agda.md"}" == "tmp/Everything.agdai"
--    ), "wrong interface file for tmp/Everything.agda.md"
--
-     # Minimal script that typechecks
-     machine.succeed("touch TestEmpty.agda")
-     machine.succeed("agda TestEmpty.agda")
 diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-index 893383a759ae..397e6d89b933 100644
+index 397e6d89b933..681d1ea681bb 100644
 --- a/pkgs/build-support/agda/default.nix
 +++ b/pkgs/build-support/agda/default.nix
-@@ -31,10 +31,9 @@ let
-     mkdir -p $out/bin
-     makeWrapper ${Agda}/bin/agda $out/bin/agda \
-       --add-flags "--with-compiler=${ghc}/bin/ghc" \
--      --add-flags "--library-file=${library-file}" \
--      --add-flags "--local-interfaces"
-+      --add-flags "--library-file=${library-file}"
-     ln -s ${Agda}/bin/agda-mode $out/bin/agda-mode
--    ''; # Local interfaces has been added for now: See https://github.com/agda/agda/issues/4526
-+    '';
+@@ -75,13 +75,14 @@ let
+         buildPhase = if buildPhase != null then buildPhase else ''
+           runHook preBuild
+           agda ${includePathArgs} ${everythingFile}
++          rm ${everythingFile} ${lib.interfaceFile Agda.version everythingFile}
+           runHook postBuild
+         '';
  
-   withPackages = arg: if builtins.isAttrs arg then withPackages' arg else withPackages' { pkgs = arg; };
- 
-@@ -82,7 +81,7 @@ let
          installPhase = if installPhase != null then installPhase else ''
            runHook preInstall
            mkdir -p $out
--          find -not \( -path ${everythingFile} -or -path ${lib.interfaceFile everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
-+          find -not \( -path ${everythingFile} -or -path ${lib.interfaceFile Agda.version everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
+-          find -not \( -path ${everythingFile} -or -path ${lib.interfaceFile Agda.version everythingFile} \) -and \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
++          find \( ${concatMapStringsSep " -or " (p: "-name '*.${p}'") (extensions ++ extraExtensions)} \) -exec cp -p --parents -t "$out" {} +
            runHook postInstall
          '';
  
 diff --git a/pkgs/build-support/agda/lib.nix b/pkgs/build-support/agda/lib.nix
-index e6e391b2cedd..9346b569dcda 100644
+index 9346b569dcda..63fa6ccddba6 100644
 --- a/pkgs/build-support/agda/lib.nix
 +++ b/pkgs/build-support/agda/lib.nix
-@@ -3,10 +3,10 @@
+@@ -2,11 +2,13 @@
+ {
    /* Returns the Agda interface file to a given Agda file.
    *
++  * The resulting path may not be normalized.
++  *
    * Examples:
--  * interfaceFile "Everything.agda" == "Everything.agdai"
--  * interfaceFile "src/Everything.lagda.tex" == "src/Everything.agdai"
-+  * interfaceFile pkgs.agda.version "./Everything.agda" == "./_build/2.6.4.3/agda/Everything.agdai"
-+  * interfaceFile pkgs.agda.version "./src/Everything.lagda.tex" == "./_build/2.6.4.3/agda/src/Everything.agdai"
+-  * interfaceFile pkgs.agda.version "./Everything.agda" == "./_build/2.6.4.3/agda/Everything.agdai"
+-  * interfaceFile pkgs.agda.version "./src/Everything.lagda.tex" == "./_build/2.6.4.3/agda/src/Everything.agdai"
++  * interfaceFile pkgs.agda.version "./Everything.agda" == "_build/2.6.4.3/agda/./Everything.agdai"
++  * interfaceFile pkgs.agda.version "src/Everything.lagda.tex" == "_build/2.6.4.3/agda/src/Everything.agdai"
    */
--  interfaceFile = agdaFile: lib.head (builtins.match ''(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
-+  interfaceFile = agdaVersion: agdaFile: "./_build/" + agdaVersion + "/agda/" + lib.head (builtins.match ''./(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
+-  interfaceFile = agdaVersion: agdaFile: "./_build/" + agdaVersion + "/agda/" + lib.head (builtins.match ''./(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
++  interfaceFile = agdaVersion: agdaFile: "_build/" + agdaVersion + "/agda/" + lib.head (builtins.match ''(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
  
    /* Takes an arbitrary derivation and says whether it is an agda library package
    *  that is not marked as broken.

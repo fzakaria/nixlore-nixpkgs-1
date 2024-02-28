@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildCrystalPackage: add copyShardDeps flag
-Date: Wed, 28 Feb 2024 08:17:48 +0000
-Message-ID: <289266.c1968449658@nixpkgs.nixlore.dev>
-In-Reply-To: <289266@nixpkgs.nixlore.dev>
-References: <289266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loramon: init at 0.9.7
+Date: Wed, 28 Feb 2024 08:49:48 +0000
+Message-ID: <289391.r1905649056@nixpkgs.nixlore.dev>
+In-Reply-To: <289391@nixpkgs.nixlore.dev>
+References: <289391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289266#issuecomment-1968449658
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289391#pullrequestreview-1905649056
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3535
+LGTM, thanks and welcome to nixpkgs!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

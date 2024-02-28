@@ -1,18 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.amaranth: 0.4.dev197+g11d5bb1 -> 0.4.3 (and co)
-Date: Wed, 28 Feb 2024 23:05:46 +0000
-Message-ID: <292102.c1970066875@nixpkgs.nixlore.dev>
-In-Reply-To: <292102@nixpkgs.nixlore.dev>
-References: <292102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] patch2pr: init at 0.22.0
+Date: Wed, 28 Feb 2024 23:08:34 +0000
+Message-ID: <292179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102#issuecomment-1970066875
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292179
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll cut this `nixpkgs-review` short.
-![image](https://github.com/NixOS/nixpkgs/assets/140964/ffa3fa50-7ca4-489d-b1bf-4ef8f76509de)
+Bot-based backport to `release-23.11`, triggered by a label in #291104.
 
-I sampled a few failures, which all failed on hydra as well. Should be safe
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292179
+base-commit: e4973102d8e9112c41c5f09263c7489c350042b8

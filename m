@@ -1,52 +1,69 @@
-From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
+From: "A1ca7raz" <7345998+A1ca7raz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] homepage-dashboard: allow server read hostname from environment
-Date: Wed, 28 Feb 2024 16:24:03 +0000
-Message-ID: <292114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homepage-dashboard: allow server read hostname from environment
+Date: Wed, 28 Feb 2024 16:24:04 +0000
+Message-ID: <292114.patch.8ae4d37b4353@nixpkgs.nixlore.dev>
+In-Reply-To: <292114@nixpkgs.nixlore.dev>
+References: <292114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292114/commits/8ae4d37b43538364277783a6f0767217dfbd4343
 X-GitHub-Login: A1ca7raz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Allow homepage listen to specific IP address.
-Default it listens to all interfaces.
-
-Set `HOSTNAME` to set hostname of NextServer (implemented in newer version of NextJS but not work at all).
-Set `LISTEN_IP` to set listen IP of httpserver.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../allow_env_hostname.patch                  | 30 +++++++++++++++++++
+ pkgs/servers/homepage-dashboard/default.nix   |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/servers/homepage-dashboard/allow_env_hostname.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292114
-base-commit: 96990c69fd59e807cee8ff874d0526c70dffdf8f
+diff --git a/pkgs/servers/homepage-dashboard/allow_env_hostname.patch b/pkgs/servers/homepage-dashboard/allow_env_hostname.patch
+new file mode 100644
+index 000000000000..c0c89a64329d
+--- /dev/null
++++ b/pkgs/servers/homepage-dashboard/allow_env_hostname.patch
+@@ -0,0 +1,30 @@
++--- a/server.js
+++++ b/server.js
++@@ -24,14 +24,16 @@ const server = http.createServer(async (req, res) => {
++   }
++ })
++ const currentPort = parseInt(process.env.PORT, 10) || 3000
+++const hostname = process.env.HOSTNAME || 'localhost'
+++const listenIP = process.env.LISTEN_IP || '0.0.0.0'
++ 
++-server.listen(currentPort, (err) => {
+++server.listen(currentPort, listenIP, (err) => {
++   if (err) {
++     console.error("Failed to start server", err)
++     process.exit(1)
++   }
++   const nextServer = new NextServer({
++-    hostname: 'localhost',
+++    hostname,
++     port: currentPort,
++     dir: path.join(__dirname),
++     dev: false,
++@@ -40,6 +42,5 @@ server.listen(currentPort, (err) => {
++   })
++   handler = nextServer.getRequestHandler()
++ 
++-  console.log("Listening on port", currentPort)
+++  console.log(`Listening on ${listenIP}:${currentPort}`)
++ })
++-    
++\ No newline at end of file
+diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+index 7a28803df611..6ad09038da59 100644
+--- a/pkgs/servers/homepage-dashboard/default.nix
++++ b/pkgs/servers/homepage-dashboard/default.nix
+@@ -44,6 +44,8 @@ buildNpmPackage rec {
+   '';
+ 
+   postBuild = ''
++    # Allow standalone program read HOSTNAME from env
++    patch -p1 .next/standalone/server.js -i ${./allow_env_hostname.patch}
+     # Add a shebang to the server js file, then patch the shebang.
+     sed -i '1s|^|#!/usr/bin/env node\n|' .next/standalone/server.js
+     patchShebangs .next/standalone/server.js

@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ripser: 0.6.4 -> 0.6.7
-Date: Wed, 28 Feb 2024 06:24:15 +0000
-Message-ID: <292010.patch.c8e25527fc35@nixpkgs.nixlore.dev>
-In-Reply-To: <292010@nixpkgs.nixlore.dev>
-References: <292010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.dhall-lsp-server: use latest revision from git
+Date: Wed, 28 Feb 2024 06:28:16 +0000
+Message-ID: <292011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292010/commits/c8e25527fc3547c8c50d6c77aedcdea60c6921d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292011
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ripser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is for merging into the `haskell-updates` branch, PR #279413.
 
-diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
-index 0b65e8c1c487..6e847e483636 100644
---- a/pkgs/development/python-modules/ripser/default.nix
-+++ b/pkgs/development/python-modules/ripser/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "ripser";
--  version = "0.6.4";
-+  version = "0.6.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-eps+lCCGnFDfhemkRskSuK+BYh5iyhr4+UksYzW35ZQ=";
-+    hash = "sha256-UuxI1bA6H8s2D9xWVwCecXEHkCV0rhkxuoooaer/a8A=";
-   };
- 
-   nativeBuildInputs = [
+It fixes the build of dhall-lsp-server by using an unreleased revision from git main branch.
+
+cc: @dalpd @Gabriella439
+
+See also: dhall-lang/dhall-haskell#2566
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292011
+base-commit: f3c1e18cf356462186d1f4007907c336822189f4

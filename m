@@ -1,32 +1,27 @@
-From: "U2C9727A4" <U2C9727A4@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: tcmalloc issue in older native source games
-Date: Thu, 29 Feb 2024 06:30:21 +0000
-Message-ID: <292139.c1970493151@nixpkgs.nixlore.dev>
-In-Reply-To: <292139@nixpkgs.nixlore.dev>
-References: <292139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rPackages.arrow: fix build v14.0.0.2
+Date: Thu, 29 Feb 2024 06:38:46 +0000
+Message-ID: <292149.rc1507081501@nixpkgs.nixlore.dev>
+In-Reply-To: <292149.r1908076437@nixpkgs.nixlore.dev>
+References: <292149@nixpkgs.nixlore.dev> <292149.r1908076437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292139#issuecomment-1970493151
-X-GitHub-Login: U2C9727A4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292149#discussion_r1507081501
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you post a log of what happens when you try to launch TF2? Specifically, here’s how you can get a log of TF2’s stdout and stderr:
-> 
->     1. Open your Steam library.
-> 
->     2. Right click on Team Fortress 2 and select “Properties…”
-> 
->     3. Set the launch options to `%command% &> log.txt`
-> 
->     4. Close out of the properties window.
-> 
->     5. Launch TF2.
-> 
-> 
-> That will create a file named “log.txt” in TF2’s root folder. If you could post that log file, that would be super helpful.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -939,6 +938,39 @@ let
+> [...]
+> +        pkgs.pkg-config
+> +        pkgs.cmake
+> +        pkgs.curl
+> +        pkgs.openssl
+> +        arrow-cpp
+> +        pkgs.R
+> +      ] ++  lib.optionals stdenv.isDarwin [ pkgs.intltool ];
+> +      buildInputs = [
 
-Heres the file 
-# Its from the generation that cannot launch TF2
-[TF2.log](https://github.com/NixOS/nixpkgs/files/14443766/TF2.log)
+Are these needed in buildinputs? If yes, are they needed in nativebuildinputs? I doubt that they need to be in both.

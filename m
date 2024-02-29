@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.24.0 -> 0.27.0
-Date: Thu, 29 Feb 2024 05:31:54 +0000
-Message-ID: <290205.merged.1709184714@nixpkgs.nixlore.dev>
-In-Reply-To: <290205@nixpkgs.nixlore.dev>
-References: <290205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] firefox-{beta,devedition}{-bin}-unwrapped: 123.0b9 -> 124.0b2
+Date: Thu, 29 Feb 2024 06:24:26 +0000
+Message-ID: <290533.merged.1709187866@nixpkgs.nixlore.dev>
+In-Reply-To: <290533@nixpkgs.nixlore.dev>
+References: <290533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290205
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290533
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efccd13d8d46d2a371c8e97f198a01d11787900b.
+Merged into release-23.11 as bc3c6abcbad87c2e1dd831b3febd6f31ff823488.

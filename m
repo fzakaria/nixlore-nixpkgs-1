@@ -1,15 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lomiri.suru-icon-theme: 20.05.1 -> 2024.02.1
-Date: Thu, 29 Feb 2024 12:03:43 +0000
-Message-ID: <291791.merged.1709208223@nixpkgs.nixlore.dev>
-In-Reply-To: <291791@nixpkgs.nixlore.dev>
-References: <291791@nixpkgs.nixlore.dev>
+Subject: Re: `programs.ddcutil` should set up a working `ddcutil`
+Date: Thu, 29 Feb 2024 12:11:50 +0000
+Message-ID: <292049.c1971007568@nixpkgs.nixlore.dev>
+In-Reply-To: <292049@nixpkgs.nixlore.dev>
+References: <292049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291791
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292049#issuecomment-1971007568
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5160edfab6d7cfe7752e1ec5922a90c5100eb634.
+> OK, then that's what programs.ddcutil.enable should do.
+
+It doesn't justify an ad-hoc option, IMHO: ddcutil is not the only program that wants i2c access and it doesn't require any other particular setup.
+
+> The point is that neither of these are obvious, so they should be behind a simple switch.
+
+I don't like the idea of options just for the sake of explaining other options: this is what the manual is for.

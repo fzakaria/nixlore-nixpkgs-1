@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-index-legacy: 0.10.12 -> 0.10.14
-Date: Thu, 29 Feb 2024 21:35:54 +0000
-Message-ID: <292425.patch.0950e4d62f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <292425@nixpkgs.nixlore.dev>
-References: <292425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins: expose mkHyprlandPlugin
+Date: Thu, 29 Feb 2024 21:37:55 +0000
+Message-ID: <292419.r1909919132@nixpkgs.nixlore.dev>
+In-Reply-To: <292419@nixpkgs.nixlore.dev>
+References: <292419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292425/commits/0950e4d62f4d7c515569845923610f681cf1d3b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292419#pullrequestreview-1909919132
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 101429849f7f..708230eed628 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.12";
-+  version = "0.10.14";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Xn4Gqr5zjZGAEHg5duqkS9GLWWlC83puDHNktNYzvDw=";
-+    hash = "sha256-9EbhiW2VPaX6Ffrm5a3pJxw2M73x1JOna+OurSJErSM=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+Reviewed-by: aacebedo <aacebedo@users.noreply.github.com>

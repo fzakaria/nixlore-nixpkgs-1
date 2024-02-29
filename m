@@ -1,19 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Thu, 29 Feb 2024 21:06:44 +0000
-Message-ID: <286522.c1971962190@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 21:53:45 +0000
+Message-ID: <286522.c1972032911@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1971962190
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1972032911
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing I noticed is that Application Launcher does not show new applications I recently installed. Applications that I recently uninstalled still show up with blank icons, clicking them does not work obviously.
-> 
-> I just noticed kmail was not installed so I added it to my nix config and rebooted. But it still does not show up in the application menu.
-
-I now have this reproduced on two devices. Still unsure on the cause
+Do also note that if you use Plasma 6, it's probably a good idea to make sure all your *manually installed* KDE applications come from `pkgs.kdePackages` and not from the old `pkgs.libsForQt5`.

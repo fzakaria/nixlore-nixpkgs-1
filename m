@@ -1,15 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `haskellPackages.time` is null?
-Date: Thu, 29 Feb 2024 22:04:52 +0000
-Message-ID: <292416.c1972047890@nixpkgs.nixlore.dev>
-In-Reply-To: <292416@nixpkgs.nixlore.dev>
-References: <292416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castopod: 1.6.4 -> 1.10.4
+Date: Thu, 29 Feb 2024 22:06:06 +0000
+Message-ID: <292361.c1972049781@nixpkgs.nixlore.dev>
+In-Reply-To: <292361@nixpkgs.nixlore.dev>
+References: <292361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292416#issuecomment-1972047890
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292361#issuecomment-1972049781
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean you don’t trace it every time but only if some body wants build it.
+Still blocked by https://github.com/NixOS/nixpkgs/pull/260518#issuecomment-1849333215.

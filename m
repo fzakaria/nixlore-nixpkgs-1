@@ -1,17 +1,19 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Thu, 29 Feb 2024 18:22:51 +0000
-Message-ID: <286522.c1971706660@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 18:24:54 +0000
+Message-ID: <286522.c1971709776@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1971706660
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1971709776
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I noticed is that Application Launcher does not show new applications I recently installed. Applications that I recently uninstalled still show up with blank icons, clicking them does not work obviously.
+> One thing I noticed is that Application Launcher does not show new applications I recently installed. Applications that I recently uninstalled still show up with blank icons, clicking them does not work obviously.
 
-I just noticed kmail was not installed so I added it to my nix config and rebooted. But it still does not show up in the application menu.
+This was the case with Plasma 5 too, I think? The reason is that the list of installed applications is only updated by the session setup script that gets run once when you log in.
+
+KMail does show up for me (manually installed as well).

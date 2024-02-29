@@ -1,53 +1,85 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Alexis Ehret" <git@08a.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etebase-server: add patch to support pydantic V2
-Date: Thu, 29 Feb 2024 19:46:14 +0000
-Message-ID: <292399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etebase-server: add patch to support pydantic V2
+Date: Thu, 29 Feb 2024 19:46:15 +0000
+Message-ID: <292399.patch.86a3d36e08c3@nixpkgs.nixlore.dev>
+In-Reply-To: <292399@nixpkgs.nixlore.dev>
+References: <292399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292399/commits/86a3d36e08c34f8fa6ca8ab4c2aa28e72e16becd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The new version of fastapi required pydantic V2 which introduce a lot of
+breaking changes. The patch modify all pydantic imports to use the old
+API.
 
-The new version of fastapi required pydantic V2 which introduce a lot of breaking changes. The patch modify all pydantic imports to use the old API.
-
-**It is a short term fix. A better solution is to downstream (to the etebase repository) a patch that migrate from pydantic V1 to pydantic V2.**
-
-Close https://github.com/NixOS/nixpkgs/issues/291257
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+**It is a short term fix. A better solution is to downstream (to the
+etebase repository) a patch that migrate from pydantic V1 to pydantic
+V2.**
 ---
+ pkgs/servers/etebase/default.nix    |  2 +-
+ pkgs/servers/etebase/pydantic.patch | 39 +++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/etebase/pydantic.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292399
-base-commit: c45e6f9dacbe6c67c58a8791162cbd7e376692fa
+diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
+index f397b78eca0b..90e4f6c56454 100644
+--- a/pkgs/servers/etebase/default.nix
++++ b/pkgs/servers/etebase/default.nix
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     hash = "sha256-+MSNX+CFmIQII+SFjM2TQKCgRMOTdsOIVAP8ur4WjQY=";
+   };
+ 
+-  patches = [ ./secret.patch ];
++  patches = [ ./pydantic.patch ./secret.patch ];
+ 
+   propagatedBuildInputs = [
+     aiofiles
+diff --git a/pkgs/servers/etebase/pydantic.patch b/pkgs/servers/etebase/pydantic.patch
+new file mode 100644
+index 000000000000..c8c31f06f442
+--- /dev/null
++++ b/pkgs/servers/etebase/pydantic.patch
+@@ -0,0 +1,39 @@
++diff --git a/etebase_server/fastapi/exceptions.py b/etebase_server/fastapi/exceptions.py
++index 1a98fcb..e93b002 100644
++--- a/etebase_server/fastapi/exceptions.py
+++++ b/etebase_server/fastapi/exceptions.py
++@@ -1,7 +1,7 @@
++ from fastapi import status, HTTPException
++ import typing as t
++ 
++-from pydantic import BaseModel
+++from pydantic.v1 import BaseModel
++ from django.core.exceptions import ValidationError as DjangoValidationError
++ 
++ 
++diff --git a/etebase_server/fastapi/msgpack.py b/etebase_server/fastapi/msgpack.py
++index 3871d15..e702e25 100644
++--- a/etebase_server/fastapi/msgpack.py
+++++ b/etebase_server/fastapi/msgpack.py
++@@ -1,7 +1,7 @@
++ import typing as t
++ 
++ from fastapi.routing import APIRoute, get_request_handler
++-from pydantic import BaseModel
+++from pydantic.v1 import BaseModel
++ from starlette.requests import Request
++ from starlette.responses import Response
++ 
++diff --git a/etebase_server/fastapi/utils.py b/etebase_server/fastapi/utils.py
++index 334633c..7d8242d 100644
++--- a/etebase_server/fastapi/utils.py
+++++ b/etebase_server/fastapi/utils.py
++@@ -5,7 +5,7 @@ import msgpack
++ import base64
++ 
++ from fastapi import status, Query, Depends
++-from pydantic import BaseModel as PyBaseModel
+++from pydantic.v1 import BaseModel as PyBaseModel
++ 
++ from django.db.models import Model, QuerySet
++ from django.core.exceptions import ObjectDoesNotExist

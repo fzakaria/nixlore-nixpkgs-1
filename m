@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] More Python 3.12 enablement (home-assistant edition)
-Date: Thu, 29 Feb 2024 02:19:20 +0000
-Message-ID: <289893.c1970276930@nixpkgs.nixlore.dev>
-In-Reply-To: <289893@nixpkgs.nixlore.dev>
-References: <289893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 122.0.1 -> 123.0; 115.7.0esr -> 115.8.0esr
+Date: Thu, 29 Feb 2024 05:11:33 +0000
+Message-ID: <289987.c1970413124@nixpkgs.nixlore.dev>
+In-Reply-To: <289987@nixpkgs.nixlore.dev>
+References: <289987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289893#issuecomment-1970276930
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289987#issuecomment-1970413124
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fyi, I believe the `pkgs/by-name` check failed due to the base branch change, probably staging-next didn't have https://github.com/NixOS/nixpkgs/pull/282707 yet or so. Shouldn't occur again in the future. Please ping me if you see the check failing though, it generally shouldn't be ignored, I'm continuously improving it.
+It seems that upstream has a bug for this actually: https://bugzilla.mozilla.org/show_bug.cgi?id=1876366
+Please don't ask me how I missed that one when I was looking for something.

@@ -1,15 +1,23 @@
-From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gxml: init at 0.20.3
-Date: Thu, 29 Feb 2024 01:20:15 +0000
-Message-ID: <292024.c1970206855@nixpkgs.nixlore.dev>
-In-Reply-To: <292024@nixpkgs.nixlore.dev>
-References: <292024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysignalclirestapi: 0.3.22 -> 0.3.23
+Date: Thu, 29 Feb 2024 01:21:21 +0000
+Message-ID: <291978.c1970207785@nixpkgs.nixlore.dev>
+In-Reply-To: <291978@nixpkgs.nixlore.dev>
+References: <291978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292024#issuecomment-1970206855
-X-GitHub-Login: jmarmstrong1207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291978#issuecomment-1970207785
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added prebuildphase fixing the include directory file. Should be temporary until the PR in gxml fixes it. Not sure if git push --force is preferred to have clean commits, but i've done so
+Result of `nixpkgs-review pr 291978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.signal_messenger
+- python311Packages.pysignalclirestapi
+- python311Packages.pysignalclirestapi.dist
+- python312Packages.pysignalclirestapi
+- python312Packages.pysignalclirestapi.dist

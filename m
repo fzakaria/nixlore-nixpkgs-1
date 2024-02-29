@@ -1,27 +1,23 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Thu, 29 Feb 2024 20:16:11 +0000
-Message-ID: <291938.rc1508142757@nixpkgs.nixlore.dev>
-In-Reply-To: <291938.rc1506986239@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev> <291938.rc1506986239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-authenticator: rename yubioath-flutter
+Date: Thu, 29 Feb 2024 20:34:53 +0000
+Message-ID: <291584.rc1508161328@nixpkgs.nixlore.dev>
+In-Reply-To: <291584.rc1506906324@nixpkgs.nixlore.dev>
+References: <291584@nixpkgs.nixlore.dev> <291584.rc1506906324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#discussion_r1508142757
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291584#discussion_r1508161328
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textnets/default.nix b/pkgs/development/python-modules/textnets/default.nix
-> @@ -59,10 +64,18 @@ buildPythonPackage rec {
-> [...]
-> -    # Test fails: A warning is triggered because of a deprecation notice by pandas.
-> -    # TODO: Try to re-enable it when pandas is updated to 2.1.1
-> -    "test_corpus_czech"
-> +  # The package has a few deprecation warnings that are thrown during testing (including as furure warnings).
-> +  #
-> +  # network.py:45 throws a UserWarning when it can't import Cythonized code.
-> +  # The .so files aren't present during the build, so let network.py use its pure-python replacement in testing.
-> +  # These files will be present when the package is installed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25513,7 +25513,7 @@ with pkgs;
+>  
+>    yubihsm-shell = callPackage ../tools/security/yubihsm-shell { };
+>  
+> -  yubioath-flutter = callPackage ../applications/misc/yubioath-flutter { };
+> +  yubico-authenticator = callPackage ../applications/misc/yubico-authenticator { };
 
-Found a fix for the underlying issue, see below.
+So I can just ignore that error?

@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-bench: 0.7.1 -> 0.7.2
-Date: Thu, 29 Feb 2024 20:55:08 +0000
-Message-ID: <292409.patch.a91b0e863c35@nixpkgs.nixlore.dev>
-In-Reply-To: <292409@nixpkgs.nixlore.dev>
-References: <292409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.13.2 -> 1.13.3
+Date: Thu, 29 Feb 2024 20:57:22 +0000
+Message-ID: <292233.c1971949027@nixpkgs.nixlore.dev>
+In-Reply-To: <292233@nixpkgs.nixlore.dev>
+References: <292233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292409/commits/a91b0e863c3571c5778afb75e973ccd28be65579
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292233#issuecomment-1971949027
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kube-bench/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 292233` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kube-bench/default.nix b/pkgs/tools/security/kube-bench/default.nix
-index 28b90f3d4bae..673dde4a58a1 100644
---- a/pkgs/tools/security/kube-bench/default.nix
-+++ b/pkgs/tools/security/kube-bench/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kube-bench";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EsUjGc7IIu5PK9KaODlQSfmm8jpjuBXvGZPNjSc1824=";
-+    hash = "sha256-e8iB66fXc8lKwFEZlkk4qbsgExKUrf5WpEVCOiHiZUg=";
-   };
- 
--  vendorHash = "sha256-i4k7eworPUvLUustr5U53qizHqUVw8yqGjdPQT6UIf4=";
-+  vendorHash = "sha256-8DWjuweGCx2yxocm1GvcP+O3QYWYUdOFKmu6neQfWI4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  6 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+
+  4 packages failed to build:
+
+- khoj
+- khoj.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+
+  22 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- home-assistant-component-tests.openai_conversation
+- imaginer
+- llm (python311Packages.llm)
+- llm.dist (python311Packages.llm.dist)
+- open-interpreter (python311Packages.open-interpreter)
+- open-interpreter.dist (python311Packages.open-interpreter.dist)
+- openai (python311Packages.openai)
+- openai.dist (python311Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python312Packages.openai
+- python312Packages.openai.dist
+- shell-genie
+- shell-genie.dist

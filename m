@@ -1,44 +1,70 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: stop running strip-preserve-atime.test
-Date: Thu, 29 Feb 2024 18:50:37 +0000
-Message-ID: <292379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: stop running strip-preserve-atime.test
+Date: Thu, 29 Feb 2024 18:50:38 +0000
+Message-ID: <292379.patch.7201396492e8@nixpkgs.nixlore.dev>
+In-Reply-To: <292379@nixpkgs.nixlore.dev>
+References: <292379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292379/commits/7201396492e8a4f3716153c1603ae3e884c79edc
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This test fails in the presence of anti-virus software or other
+intrusion-detection software that modifies the atime when run.
 
-The [strip-preserve-atime test](https://raw.githubusercontent.com/llvm/llvm-project/main/llvm/test/tools/llvm-objcopy/ELF/strip-preserve-atime.test) fails in the presence of anti-virus software or other intrusion-detection software that modifies the atime when run.
-
-Fixes #284056; see llvm/llvm-project#82372 for the upstream issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See nixos/nixpkgs#284056 and llvm/llvm-project#82372.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/292379
-base-commit: 446e5710f3df776c50c7175ad1372a8f85f0ff71
+ pkgs/development/compilers/llvm/16/llvm/default.nix  | 5 +++++
+ pkgs/development/compilers/llvm/17/llvm/default.nix  | 4 ++++
+ pkgs/development/compilers/llvm/git/llvm/default.nix | 4 ++++
+ 3 files changed, 13 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/16/llvm/default.nix b/pkgs/development/compilers/llvm/16/llvm/default.nix
+index aed9c367d1ad..0a8d877ba83c 100644
+--- a/pkgs/development/compilers/llvm/16/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/16/llvm/default.nix
+@@ -220,6 +220,11 @@ in
+       --replace "PassBuilderCallbacksTest.cpp" ""
+     rm unittests/IR/PassBuilderCallbacksTest.cpp
+     rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
++
++    # Fails in the presence of anti-virus software or other intrusion-detection software that
++    # modifies the atime when run. See #284056.
++    rm test/tools/llvm-objcopy/ELF/strip-preserve-atime.test
++
+     # timing-based tests are trouble
+     rm utils/lit/tests/googletest-timeout.py
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+diff --git a/pkgs/development/compilers/llvm/17/llvm/default.nix b/pkgs/development/compilers/llvm/17/llvm/default.nix
+index 2c5d6aeb5cec..ec2edabe4ec5 100644
+--- a/pkgs/development/compilers/llvm/17/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/17/llvm/default.nix
+@@ -219,6 +219,10 @@ stdenv.mkDerivation (rec {
+       --replace "PassBuilderCallbacksTest.cpp" ""
+     rm unittests/IR/PassBuilderCallbacksTest.cpp
+     rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
++
++    # Fails in the presence of anti-virus software or other intrusion-detection software that
++    # modifies the atime when run. See #284056.
++    rm test/tools/llvm-objcopy/ELF/strip-preserve-atime.test
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+     patch -p1 -i ${../../common/llvm/TLI-musl.patch}
+     substituteInPlace unittests/Support/CMakeLists.txt \
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 6dc2b51aaf9a..b8715228ab1c 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -223,6 +223,10 @@ stdenv.mkDerivation (rec {
+       --replace "PassBuilderCallbacksTest.cpp" ""
+     rm unittests/IR/PassBuilderCallbacksTest.cpp
+     rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
++
++    # Fails in the presence of anti-virus software or other intrusion-detection software that
++    # modifies the atime when run. See #284056.
++    rm test/tools/llvm-objcopy/ELF/strip-preserve-atime.test
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+     patch -p1 -i ${../../common/llvm/TLI-musl.patch}
+     substituteInPlace unittests/Support/CMakeLists.txt \

@@ -1,15 +1,27 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] mealie: init at 1.2.0
-Date: Thu, 29 Feb 2024 08:08:32 +0000
-Message-ID: <292081.c1970615725@nixpkgs.nixlore.dev>
-In-Reply-To: <292081@nixpkgs.nixlore.dev>
-References: <292081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Thu, 29 Feb 2024 08:08:50 +0000
+Message-ID: <292144.rc1507169469@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.rc1507112338@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.rc1507112338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292081#issuecomment-1970615725
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1507169469
+X-GitHub-Login: Sanskarzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, otherwise LGTM
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  version = "0.1.6";
+> +  cli = "chainsaw";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kyverno";
+> +    repo = "chainsaw";
+> +    rev = "v${version}";
+> +    hash = "sha256-14swkcv70qn1ka0pb3za9a4r15shm1aw93by2k3b1kx3qdar1bcs";
+
+please tell me how to check vendor hash also ?

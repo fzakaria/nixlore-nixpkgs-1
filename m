@@ -1,19 +1,19 @@
-From: "ThePinkUnicorn6" <ThePinkUnicorn6@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FIDO2 fails on firefox
-Date: Thu, 29 Feb 2024 12:49:58 +0000
-Message-ID: <292134.c1971072857@nixpkgs.nixlore.dev>
-In-Reply-To: <292134@nixpkgs.nixlore.dev>
-References: <292134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jellyfin: pin uid/gid of jellyfin to 330
+Date: Thu, 29 Feb 2024 12:52:40 +0000
+Message-ID: <292327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-1971072857
-X-GitHub-Login: ThePinkUnicorn6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292327
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it is just creating the keys that is effected, because after creating the key in chromium logging in through firefox works.
+nixos/jellyfin: pin uid/gid of jellyfin to 330
 
-> I just have `firefox` in my user packages. I'm unable to comfortably try a Live ISO right now due to Secure Boot.
+I have used this to sync jellyfin uid/gid in multiple hosts.
 
-Ok understandable. It is possible that it is an issue with my key, as I am using a rpi pico running the [pico keys firmware](https://www.picokeys.com/), but that would not make sense as to why it works with firefox on other distros but not NixOS.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292327
+base-commit: 62ddb29bdb22195aa8981696979da065e2e745a2

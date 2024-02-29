@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.docstr-coverage: 2.3.0 -> 2.3.1
-Date: Thu, 29 Feb 2024 03:58:24 +0000
-Message-ID: <292236.patch.7f4946e12588@nixpkgs.nixlore.dev>
-In-Reply-To: <292236@nixpkgs.nixlore.dev>
-References: <292236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name: recommendations for multi-versioned packages
+Date: Thu, 29 Feb 2024 03:59:42 +0000
+Message-ID: <292214.c1970353858@nixpkgs.nixlore.dev>
+In-Reply-To: <292214@nixpkgs.nixlore.dev>
+References: <292214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292236/commits/7f4946e12588434a1f9ca52207ad8b79cf1103f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292214#issuecomment-1970353858
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docstr-coverage/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> There are a lot of options in here, but it's not clear to me on first read which I'd want.
 
-diff --git a/pkgs/development/python-modules/docstr-coverage/default.nix b/pkgs/development/python-modules/docstr-coverage/default.nix
-index 2c3289c0f393..ba0945ad15af 100644
---- a/pkgs/development/python-modules/docstr-coverage/default.nix
-+++ b/pkgs/development/python-modules/docstr-coverage/default.nix
-@@ -8,7 +8,7 @@
- , pytest-mock
- }:
- let
--  version = "2.3.0";
-+  version = "2.3.1";
- in
- buildPythonPackage {
-   pname = "docstr-coverage";
-@@ -17,8 +17,8 @@ buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "HunterMcGushion";
-     repo = "docstr_coverage";
--    rev = "v${version}";
--    hash = "sha256-eYHhE5zs3hYzK3aAimF0Gx/Kyk1Ot1F/lKf1poR2er0=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-QmQE6KZ2NdXKQun+uletxYPktWvfkrj6NPAVl/mmpAY=";
-   };
- 
-   propagatedBuildInputs = [ click pyyaml tqdm ];
+I do think the first one is the best general recommendation, maybe that should be highlighted more. The others are really just further refactorings that could optionally be done, which at that point don't actually have much to do with `pkgs/by-name` anymore. I don't think any of those refactorings is strictly superior either.
+
+> Is there no way to loosen the checks somehow for packages that have yet to migrate?
+
+I'm fairly undecided about this, but that is indeed a possibility. It will even be fairly easy once the automated migration is implemented (in code), because that needs to check the very same property: It can only migrate packages that don't share any files with other packages.

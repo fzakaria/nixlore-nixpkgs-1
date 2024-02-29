@@ -1,15 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord-vencord: 4.7.1 -> 4.8.0
-Date: Thu, 29 Feb 2024 08:43:55 +0000
-Message-ID: <292255.c1970667599@nixpkgs.nixlore.dev>
-In-Reply-To: <292255@nixpkgs.nixlore.dev>
-References: <292255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Thu, 29 Feb 2024 08:44:48 +0000
+Message-ID: <292144.rc1507212432@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292255#issuecomment-1970667599
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1507212432
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting as there's an open PR to update webcord properly that the bot is missing. Will keep this in draft until the PR is merged, so that the bot doesn't try to open a new PR.
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "kyverno";
+> +    repo = "chainsaw";
+> +    rev = "v${version}";
+> +    hash = "sha256-14swkcv70qn1ka0pb3za9a4r15shm1aw93by2k3b1kx3qdar1bcs";
+> +  };
+> +
+> +  vendorHash = "sha256-466ad9e33cfd22ba799db99b21ab23d4";
+
+```suggestion
+  vendorHash = "sha256-lHV5Ik/L/Svn9AvcKZupq778ektEsbxfOkCts4Ocx9g=";
+```

@@ -1,27 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undbx: init at 0.22-unstable-2019-02-11
-Date: Thu, 29 Feb 2024 17:20:37 +0000
-Message-ID: <291663.rc1507931053@nixpkgs.nixlore.dev>
-In-Reply-To: <291663.rc1507518730@nixpkgs.nixlore.dev>
-References: <291663@nixpkgs.nixlore.dev> <291663.rc1507518730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: support cross compilation
+Date: Thu, 29 Feb 2024 17:22:45 +0000
+Message-ID: <291806.merged.1709227365@nixpkgs.nixlore.dev>
+In-Reply-To: <291806@nixpkgs.nixlore.dev>
+References: <291806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291663#discussion_r1507931053
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291806
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/undbx/package.nix b/pkgs/by-name/un/undbx/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    hash = "sha256-leregcv3dv/D3WvFkYyjQePdKi4BgE0aj5PY6JiSKl8=";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +
-> +  makeFlags = [
-> +    "CC=cc"
-> +  ];
-
-What happens without it? To me this looks like something `autoreconfHook` should handle though, if it is indeed required
+Merged into master as c932ac9d742b0d7fb4b1aaef5a6659fecc8dc1a5.

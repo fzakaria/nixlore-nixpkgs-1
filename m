@@ -1,17 +1,15 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tinygo: 0.30.0 -> 0.31.1
-Date: Thu, 29 Feb 2024 17:23:59 +0000
-Message-ID: <262346.rc1507934910@nixpkgs.nixlore.dev>
-In-Reply-To: <262346@nixpkgs.nixlore.dev>
-References: <262346@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_binutils_2.40_=E2=86=92_2.41?=
+Date: Thu, 29 Feb 2024 22:57:11 +0000
+Message-ID: <262159.c1972113275@nixpkgs.nixlore.dev>
+In-Reply-To: <262159@nixpkgs.nixlore.dev>
+References: <262159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262346#discussion_r1507934910
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262159#issuecomment-1972113275
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/0002-buildid.patch b/pkgs/development/compilers/tinygo/0002-buildid.patch
-
-Could you cherry pick #286984?
+d0f26a4af195bf03b7e1a8fac387555ec7c80020 updated `binutils`.

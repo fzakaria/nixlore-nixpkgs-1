@@ -1,27 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Thu, 29 Feb 2024 16:47:48 +0000
-Message-ID: <291938.rc1507888268@nixpkgs.nixlore.dev>
-In-Reply-To: <291938.rc1506986239@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev> <291938.rc1506986239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undbx: init at 0.22-unstable-2019-02-11
+Date: Thu, 29 Feb 2024 17:17:18 +0000
+Message-ID: <291663.rc1507926980@nixpkgs.nixlore.dev>
+In-Reply-To: <291663.rc1507518730@nixpkgs.nixlore.dev>
+References: <291663@nixpkgs.nixlore.dev> <291663.rc1507518730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#discussion_r1507888268
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291663#discussion_r1507926980
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textnets/default.nix b/pkgs/development/python-modules/textnets/default.nix
-> @@ -59,10 +64,18 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/un/undbx/package.nix b/pkgs/by-name/un/undbx/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> -    # Test fails: A warning is triggered because of a deprecation notice by pandas.
-> -    # TODO: Try to re-enable it when pandas is updated to 2.1.1
-> -    "test_corpus_czech"
-> +  # The package has a few deprecation warnings that are thrown during testing (including as furure warnings).
-> +  #
-> +  # network.py:45 throws a UserWarning when it can't import Cythonized code.
-> +  # The .so files aren't present during the build, so let network.py use its pure-python replacement in testing.
-> +  # These files will be present when the package is installed.
+> +    hash = "sha256-leregcv3dv/D3WvFkYyjQePdKi4BgE0aj5PY6JiSKl8=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  makeFlags = [
+> +    "CC=cc"
+> +  ];
 
-Since this is a textnets build, I'm not sure what it would mean to remove it from CWD
+Darwin compatibility

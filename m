@@ -1,35 +1,66 @@
 From: "rina" <k@rina.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add katrinafyi
-Date: Thu, 29 Feb 2024 07:22:07 +0000
-Message-ID: <292263.patch.4f84d29d956f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] patch2pr: init at 0.21.0
+Date: Thu, 29 Feb 2024 07:22:08 +0000
+Message-ID: <292263.patch.936485845213@nixpkgs.nixlore.dev>
 In-Reply-To: <292263@nixpkgs.nixlore.dev>
 References: <292263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292263/commits/4f84d29d956f6dc7b840b94e844a37dc7f75eb6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292263/commits/936485845213fe40a4cb50564ede6a890accba51
 X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63220cb7265b6b7b532863b2d9eccc2b22f278fd)
+(cherry picked from commit 7897fc4abbf1084012709537ed31a1ec84d88557)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pa/patch2pr/package.nix | 40 ++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/pa/patch2pr/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4c979e5140cf..fd05c55020ab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9302,6 +9302,11 @@
-     githubId = 49727155;
-     name = "Paul Meyer";
-   };
-+  katrinafyi = {
-+    name = "katrinafyi";
-+    github = "katrinafyi";
-+    githubId = 39479354;
+diff --git a/pkgs/by-name/pa/patch2pr/package.nix b/pkgs/by-name/pa/patch2pr/package.nix
+new file mode 100644
+index 000000000000..2bc4b0b5a933
+--- /dev/null
++++ b/pkgs/by-name/pa/patch2pr/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, patch2pr
++}:
++
++buildGoModule rec {
++  pname = "patch2pr";
++  version = "0.21.0";
++
++  src = fetchFromGitHub {
++    owner = "bluekeyes";
++    repo = "patch2pr";
++    rev = "v${version}";
++    hash = "sha256-NG6I7tsgmKV5dzBX/f/FxSpfi1pZ5EWMmkIW2l3u6Is=";
 +  };
-   kayhide = {
-     email = "kayhide@gmail.com";
-     github = "kayhide";
++
++  vendorHash = "sha256-mJ6Gprsh74wCzkqp2zy6F60i7rQusZK8FXLP6Z9XA3Q=";
++
++  ldflags = [
++    "-X main.version=${version}"
++    "-X main.commit=${src.rev}"
++  ];
++
++  passthru.tests.patch2pr-version = testers.testVersion {
++    package = patch2pr;
++    command = "${patch2pr.meta.mainProgram} --version";
++    version = version;
++  };
++
++  meta = with lib; {
++    description = "Create pull requests from patches without cloning the repository";
++    homepage = "https://github.com/bluekeyes/patch2pr";
++    changelog = "https://github.com/bluekeyes/patch2pr/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ katrinafyi ];
++    mainProgram = "patch2pr";
++  };
++}

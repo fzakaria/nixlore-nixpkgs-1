@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `programs.ddcutil` should set up a working `ddcutil`
-Date: Thu, 29 Feb 2024 20:13:36 +0000
-Message-ID: <292049.c1971881772@nixpkgs.nixlore.dev>
-In-Reply-To: <292049@nixpkgs.nixlore.dev>
-References: <292049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
+Date: Thu, 29 Feb 2024 20:16:11 +0000
+Message-ID: <291938.rc1508142757@nixpkgs.nixlore.dev>
+In-Reply-To: <291938.rc1506986239@nixpkgs.nixlore.dev>
+References: <291938@nixpkgs.nixlore.dev> <291938.rc1506986239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292049#issuecomment-1971881772
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#discussion_r1508142757
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that as of ddcutil 2.0, installation generally takes care of ensuring that driver i2c-dev is loaded and that the logged on uses has read/write access to /dev/i2c devices associated with displays. See the [release notes for version 2.0.0](http://www.ddcutil.com/release_notes/).
+> diff --git a/pkgs/development/python-modules/textnets/default.nix b/pkgs/development/python-modules/textnets/default.nix
+> @@ -59,10 +64,18 @@ buildPythonPackage rec {
+> [...]
+> -    # Test fails: A warning is triggered because of a deprecation notice by pandas.
+> -    # TODO: Try to re-enable it when pandas is updated to 2.1.1
+> -    "test_corpus_czech"
+> +  # The package has a few deprecation warnings that are thrown during testing (including as furure warnings).
+> +  #
+> +  # network.py:45 throws a UserWarning when it can't import Cythonized code.
+> +  # The .so files aren't present during the build, so let network.py use its pure-python replacement in testing.
+> +  # These files will be present when the package is installed.
 
-Is that actually going to be done by the nixpkgs install, though? If I understand correctly, @ElvishJerricco and @rnhmjoj think that installing this package should *not* load i2c. I agree, with an additional caveat: enabling `programs.foo` should install `programs.foo.package` and apply all the necessary side effects to get `foo` working standalone, without any more manual work. Installing `pkgs.foo`, on the other hand, should not have any side effects other than installing the package files in the Nix store. That way, foo's files can be used by other packages which *don't* depend on the extra side effects of `programs.foo`.
+Found a fix for the underlying issue, see below.

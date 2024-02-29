@@ -1,15 +1,23 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] rPackages.RQuantLib: Fix quantlib
-Date: Thu, 29 Feb 2024 20:41:13 +0000
-Message-ID: <292029.c1971923223@nixpkgs.nixlore.dev>
-In-Reply-To: <292029@nixpkgs.nixlore.dev>
-References: <292029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-authenticator: rename yubioath-flutter
+Date: Thu, 29 Feb 2024 20:42:19 +0000
+Message-ID: <291584.rc1508168150@nixpkgs.nixlore.dev>
+In-Reply-To: <291584.rc1506906324@nixpkgs.nixlore.dev>
+References: <291584@nixpkgs.nixlore.dev> <291584.rc1506906324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292029#issuecomment-1971923223
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291584#discussion_r1508168150
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built successfully on  x86_64-linux, just wondering about the commits, should it just be one? Or at most two, one for quantlib, another for RQuantib?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25513,7 +25513,7 @@ with pkgs;
+>  
+>    yubihsm-shell = callPackage ../tools/security/yubihsm-shell { };
+>  
+> -  yubioath-flutter = callPackage ../applications/misc/yubioath-flutter { };
+> +  yubico-authenticator = callPackage ../applications/misc/yubico-authenticator { };
+
+Okay, will do once #291598 is merged.

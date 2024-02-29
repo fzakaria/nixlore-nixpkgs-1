@@ -1,27 +1,15 @@
-From: "MichaelCDormann" <MichaelCDormann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roon-tui: init at 0.3.0
-Date: Thu, 29 Feb 2024 02:35:32 +0000
-Message-ID: <291476.rc1506921608@nixpkgs.nixlore.dev>
-In-Reply-To: <291476.rc1506852513@nixpkgs.nixlore.dev>
-References: <291476@nixpkgs.nixlore.dev> <291476.rc1506852513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] zabbix50: 5.0.37 -> 5.0.41, zabbix60: 6.0.21 -> 6.0.26
+Date: Thu, 29 Feb 2024 06:18:11 +0000
+Message-ID: <291412.c1970482033@nixpkgs.nixlore.dev>
+In-Reply-To: <291412@nixpkgs.nixlore.dev>
+References: <291412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291476#discussion_r1506921608
-X-GitHub-Login: MichaelCDormann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291412#issuecomment-1970482033
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roon-tui/package.nix b/pkgs/by-name/ro/roon-tui/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "A Roon Remote for the terminal";
-> +    homepage = "https://github.com/TheAppgineer/roon-tui";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ MichaelCDormann ];
-> +    platforms = [ "x86_64-linux" ];
-
-Got it, that makes sense
+This [broke evaluation](https://hydra.nixos.org/build/251417979) and blocks channels.  The `zabbix40` wasn't adjusted for parameter rename.

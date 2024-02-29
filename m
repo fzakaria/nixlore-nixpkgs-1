@@ -1,35 +1,48 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perl: add comment why enableParallelBuilding is disabled
-Date: Thu, 29 Feb 2024 14:36:32 +0000
-Message-ID: <292344.patch.aeb09c602bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <292344@nixpkgs.nixlore.dev>
-References: <292344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdsh: 0.7.0 -> 0.8.0
+Date: Thu, 29 Feb 2024 14:38:31 +0000
+Message-ID: <292345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292344/commits/aeb09c602bc9e08baa86cadbc6dbc8fdbd6f0a0f
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292345
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only a partial explanation but it's better to have at least this much in code
-such that people don't have to dig it out of old PR comments.
----
- pkgs/development/interpreters/perl/interpreter.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-index 8861a0ed0456..182bf6494ca8 100644
---- a/pkgs/development/interpreters/perl/interpreter.nix
-+++ b/pkgs/development/interpreters/perl/interpreter.nix
-@@ -123,6 +123,10 @@ stdenv.mkDerivation (rec {
- 
-   dontAddPrefix = !crossCompiling;
- 
-+  # FIXME @stigtsp disabled this in https://github.com/NixOS/nixpkgs/pull/241848
-+  # but does not fully remember what exact issue they caused in local builds.
-+  # @Atemu: This should be investigated and either be enabled again or have a
-+  # good reason attached why it's disabled.
-   enableParallelBuilding = false;
- 
-   # perl includes the build date, the uname of the build system and the
+Package upgrade and move to pkgs/by-name
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292345
+base-commit: 51363e5c0d9fc457f5ceb2df210be855e410ddb6

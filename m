@@ -1,59 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pydub: refactor
-Date: Thu, 29 Feb 2024 11:21:56 +0000
-Message-ID: <292309.c1970922311@nixpkgs.nixlore.dev>
-In-Reply-To: <292309@nixpkgs.nixlore.dev>
-References: <292309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.9.24 -> 0.9.25
+Date: Thu, 29 Feb 2024 11:32:08 +0000
+Message-ID: <292269.r1908634322@nixpkgs.nixlore.dev>
+In-Reply-To: <292269@nixpkgs.nixlore.dev>
+References: <292269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292309#issuecomment-1970922311
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292269#pullrequestreview-1908634322
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  22 packages failed to build:
-
-- ffsubsync
-- ffsubsync.dist
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
-- python311Packages.shazamio
-- python311Packages.shazamio.dist
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
-- python312Packages.aigpy
-- python312Packages.aigpy.dist
-- python312Packages.auditok
-- python312Packages.auditok.dist
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.pydub
-- python312Packages.pydub.dist
-- python312Packages.shazamio
-- python312Packages.shazamio.dist
-- shaq
-- shaq.dist
-
-  16 packages built:
-
-- manim
-- manim.dist
-- python311Packages.aigpy
-- python311Packages.aigpy.dist
-- python311Packages.auditok
-- python311Packages.auditok.dist
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python311Packages.pydub
-- python311Packages.pydub.dist
-- tidal-dl
-- tidal-dl.dist
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>

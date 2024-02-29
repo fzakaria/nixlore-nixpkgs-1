@@ -1,15 +1,17 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.email-validator: 2.1.0 -> 2.1.1
-Date: Thu, 29 Feb 2024 06:26:12 +0000
-Message-ID: <291925.c1970489291@nixpkgs.nixlore.dev>
-In-Reply-To: <291925@nixpkgs.nixlore.dev>
-References: <291925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless: fix uploading files via local folder
+Date: Thu, 29 Feb 2024 07:10:15 +0000
+Message-ID: <292030.r1908116563@nixpkgs.nixlore.dev>
+In-Reply-To: <292030@nixpkgs.nixlore.dev>
+References: <292030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291925#issuecomment-1970489291
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292030#pullrequestreview-1908116563
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know either, and I'm not sure what nixpkgs' best practice is. I was just testing some "what can I build without substituters?" and decided to drive-by a fix.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

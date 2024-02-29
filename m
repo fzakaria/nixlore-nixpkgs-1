@@ -1,17 +1,32 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: recommendations for multi-versioned packages
-Date: Thu, 29 Feb 2024 02:37:11 +0000
-Message-ID: <292214.c1970293161@nixpkgs.nixlore.dev>
-In-Reply-To: <292214@nixpkgs.nixlore.dev>
-References: <292214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lazyDerivation: Support multi-output derivations
+Date: Thu, 29 Feb 2024 02:41:07 +0000
+Message-ID: <292209.rc1506924594@nixpkgs.nixlore.dev>
+In-Reply-To: <292209.patch.612dcbe11ebc@nixpkgs.nixlore.dev>
+References: <292209@nixpkgs.nixlore.dev> <292209.patch.612dcbe11ebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292214#issuecomment-1970293161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292209#discussion_r1506924594
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Quick thoughts: I like how `pkgs/by-name` highlights such oddities and urges us to resolve them. While I think it's totally possible to fix that, I don't have an immediate answer.
+> diff --git a/lib/derivations.nix b/lib/derivations.nix
+> @@ -64,18 +77,44 @@ in
+> [...]
+>          throwIfNot (derivation.type or null == "derivation")
+> -          "lazySimpleDerivation: input must be a derivation."
+> +          "lazyDerivation: input must be a derivation."
+>            throwIfNot
+> -          (derivation.outputs == [ "out" ])
+> -          # Supporting multiple outputs should be a matter of inheriting more attrs.
+> -          "The derivation ${derivation.name or "<unknown>"} has multiple outputs. This is not supported by lazySimpleDerivation yet. Support could be added, and be useful as long as the set of outputs is known in advance, without evaluating the actual derivation."
+> +          (derivation.outputs == outputs)
 
-This seems like an orthogonal problem though, could you open an issue for this?
+Oh actually, how about
+```suggestion
+          (all (output: elem output derivation.outputs) outputs)
+```
+
+This makes sure that _at least_ all assumed outputs actually exist, without requiring all actual outputs to be given.

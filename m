@@ -1,50 +1,125 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chiaki4deck: 1.5.1 -> 1.6.4
-Date: Thu, 29 Feb 2024 00:07:22 +0000
-Message-ID: <292190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chiaki4deck: 1.5.1 -> 1.6.4
+Date: Thu, 29 Feb 2024 00:07:23 +0000
+Message-ID: <292190.patch.bef8f555952a@nixpkgs.nixlore.dev>
+In-Reply-To: <292190@nixpkgs.nixlore.dev>
+References: <292190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292190/commits/bef8f555952a334c271f96de3d6c1e15a153c845
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/streetpea/chiaki4deck/compare/v1.5.1...v1.6.3
-- Add new dependencies (including Qt 6)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/chiaki4deck/default.nix | 40 +++++++++++++++++++++++++++---
+ pkgs/top-level/all-packages.nix    |  2 +-
+ 2 files changed, 37 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292190
-base-commit: 6af7e814afb3b62171eee1edc31989ee61528d25
+diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
+index fcb2ed831fb7..1edde87068bd 100644
+--- a/pkgs/games/chiaki4deck/default.nix
++++ b/pkgs/games/chiaki4deck/default.nix
+@@ -1,38 +1,52 @@
+ { lib
+ , fetchFromGitHub
+-, mkDerivation
++, fetchpatch
++, stdenv
+ , cmake
+ , pkg-config
+ , protobuf
+ , python3
+ , ffmpeg_6
+ , libopus
++, wrapQtAppsHook
+ , qtbase
+ , qtmultimedia
+ , qtsvg
++, qtwayland
++, qtdeclarative
++, qtwebengine
+ , SDL2
+ , libevdev
+ , udev
+ , hidapi
+ , fftw
+ , speexdsp
++, libplacebo
++, vulkan-loader
++, vulkan-headers
++, libunwind
++, shaderc
++, lcms2
++, libdovi
++, xxHash
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "chiaki4deck";
+-  version = "1.5.1";
++  version = "1.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "streetpea";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-XNpD9JPbckiq0HgpV/QJR8hDmvGTptxBMoGihHz44lc=";
++    hash = "sha256-x//E3HgS9NHQW7IHEJYWnAnfw2umcktcL0/28BPh1PY=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    wrapQtAppsHook
+     protobuf
+     python3
+     python3.pkgs.wrapPython
+@@ -46,6 +60,9 @@ mkDerivation rec {
+     qtbase
+     qtmultimedia
+     qtsvg
++    qtdeclarative
++    qtwayland
++    qtwebengine
+     protobuf
+     SDL2
+     hidapi
+@@ -53,6 +70,21 @@ mkDerivation rec {
+     libevdev
+     udev
+     speexdsp
++    libplacebo
++    vulkan-headers
++    libunwind
++    shaderc
++    lcms2
++    libdovi
++    xxHash
++  ];
++
++  cmakeFlags = [
++    "-Wno-dev"
++  ];
++
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
+   ];
+ 
+   pythonPath = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f6edde48394..6cacadd408f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37061,7 +37061,7 @@ with pkgs;
+ 
+   chiaki = libsForQt5.callPackage ../games/chiaki { };
+ 
+-  chiaki4deck = libsForQt5.callPackage ../games/chiaki4deck { };
++  chiaki4deck = qt6Packages.callPackage ../games/chiaki4deck { };
+ 
+   chromium-bsu = callPackage ../games/chromium-bsu { };
+ 

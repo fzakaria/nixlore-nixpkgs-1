@@ -1,17 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pipewire: add configPackages options
-Date: Thu, 29 Feb 2024 06:12:26 +0000
-Message-ID: <282377.c1970475461@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 07:23:28 +0000
+Message-ID: <282377.c1970552348@nixpkgs.nixlore.dev>
 In-Reply-To: <282377@nixpkgs.nixlore.dev>
 References: <282377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#issuecomment-1970475461
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#issuecomment-1970552348
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the right approach for a downstream pipewire module that wants to work against nixos-unstable and stable?
-
-https://github.com/tpwrules/nixos-apple-silicon/commit/2baeec1705a47f3b158d8beac79059ccd02ee34c was my approach for what it's worth; see `newHotness`
+I still think it is too late to revert this, and with https://github.com/NixOS/nixpkgs/pull/291946 providing a better error message, it should hopefully be less confusing for people who are just now upgrading. I'm going to look into the `environment.etc` situation, but probably not right now, so if someone wants to work on that, feel free to snipe.

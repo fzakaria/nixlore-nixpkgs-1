@@ -1,49 +1,142 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] duden: 0.18.0 -> 0.19.1
-Date: Thu, 29 Feb 2024 00:41:47 +0000
-Message-ID: <292193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] duden: migrate to python-modules
+Date: Thu, 29 Feb 2024 00:41:48 +0000
+Message-ID: <292193.patch.8a6251839a8a@nixpkgs.nixlore.dev>
+In-Reply-To: <292193@nixpkgs.nixlore.dev>
+References: <292193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292193/commits/8a6251839a8a4f913ae1d9a17a56170980c32ac8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/292064 and https://github.com/NixOS/nixpkgs/pull/291670
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Because it is a "dual package": a Python app and lib.
 ---
+ pkgs/applications/misc/duden/default.nix      | 40 -------------------
+ .../python-modules/duden/default.nix          | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 43 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/misc/duden/default.nix
+ create mode 100644 pkgs/development/python-modules/duden/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292193
-base-commit: 4b8265ab7f19d2a61da568bdb22f8e640dc06d01
+diff --git a/pkgs/applications/misc/duden/default.nix b/pkgs/applications/misc/duden/default.nix
+deleted file mode 100644
+index 0d310e8c23dc..000000000000
+--- a/pkgs/applications/misc/duden/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-}:
+-
+-python3.pkgs.buildPythonPackage rec {
+-  pname = "duden";
+-  version = "0.18.0";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "radomirbosak";
+-    repo = "duden";
+-    rev = version;
+-    hash = "sha256-ZrarN09Znw4m6YiZxD7q7dTJ49WjmHDobLnOt8JCwvc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    python3.pkgs.poetry-core
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    beautifulsoup4
+-    crayons
+-    pyxdg
+-    pyyaml
+-    requests
+-    setuptools
+-  ];
+-
+-  pythonImportsCheck = [ "duden" ];
+-
+-  meta = with lib; {
+-    description = "CLI for http://duden.de dictionary written in Python";
+-    homepage = "https://github.com/radomirbosak/duden";
+-    changelog = "https://github.com/radomirbosak/duden/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/duden/default.nix b/pkgs/development/python-modules/duden/default.nix
+new file mode 100644
+index 000000000000..0d310e8c23dc
+--- /dev/null
++++ b/pkgs/development/python-modules/duden/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "duden";
++  version = "0.18.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "radomirbosak";
++    repo = "duden";
++    rev = version;
++    hash = "sha256-ZrarN09Znw4m6YiZxD7q7dTJ49WjmHDobLnOt8JCwvc=";
++  };
++
++  nativeBuildInputs = [
++    python3.pkgs.poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    beautifulsoup4
++    crayons
++    pyxdg
++    pyyaml
++    requests
++    setuptools
++  ];
++
++  pythonImportsCheck = [ "duden" ];
++
++  meta = with lib; {
++    description = "CLI for http://duden.de dictionary written in Python";
++    homepage = "https://github.com/radomirbosak/duden";
++    changelog = "https://github.com/radomirbosak/duden/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4af9c196390..0fe2f15909df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41713,7 +41713,7 @@ with pkgs;
+ 
+   udict = callPackage ../applications/misc/udict { };
+ 
+-  duden = callPackage ../applications/misc/duden { };
++  duden = python3Packages.toPythonApplication python3Packages.duden;
+ 
+   zf = callPackage ../tools/misc/zf { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d2fceb9e64e6..3df2e45be2cc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3500,6 +3500,8 @@ self: super: with self; {
+ 
+   duct-py = callPackage ../development/python-modules/duct-py { };
+ 
++  duden = callPackage ../development/python-modules/duden { };
++
+   duecredit = callPackage ../development/python-modules/duecredit { };
+ 
+   duet = callPackage ../development/python-modules/duet { };

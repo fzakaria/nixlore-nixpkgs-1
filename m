@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `programs.ddcutil` should set up a working `ddcutil`
-Date: Thu, 29 Feb 2024 21:10:43 +0000
-Message-ID: <292049.c1971967668@nixpkgs.nixlore.dev>
-In-Reply-To: <292049@nixpkgs.nixlore.dev>
-References: <292049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tabby: init at 0.7.0 take 2
+Date: Thu, 29 Feb 2024 21:46:32 +0000
+Message-ID: <291744.merged.1709243192@nixpkgs.nixlore.dev>
+In-Reply-To: <291744@nixpkgs.nixlore.dev>
+References: <291744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292049#issuecomment-1971967668
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291744
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that as of ddcutil 2.0, installation generally takes care of ensuring that driver i2c-dev is loaded and that the logged on uses has read/write access to /dev/i2c devices associated with displays. See
-
-I don't think this works on NixOS.
+Merged into master as 6d71a969473838cfaaea19b9c2601856fa62979e.

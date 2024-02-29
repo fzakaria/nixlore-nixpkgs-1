@@ -1,17 +1,43 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Thu, 29 Feb 2024 11:09:11 +0000
-Message-ID: <292144.c1970905973@nixpkgs.nixlore.dev>
-In-Reply-To: <292144@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev>
+Subject: Re: vscode, vscodium: `--help` errors out
+Date: Thu, 29 Feb 2024 11:19:08 +0000
+Message-ID: <292182.c1970919357@nixpkgs.nixlore.dev>
+In-Reply-To: <292182@nixpkgs.nixlore.dev>
+References: <292182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#issuecomment-1970905973
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292182#issuecomment-1970919357
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for putting in all the hard work and effort, @Sanskarzz, much appreciated! Overall I think this package looks good. Can you investigate why the tests fail and what is needed to make them succeed?
+Can't repro this on `master` either.
+```
+$ git rev-parse HEAD
+728d2d1fd999b9be599793a12bae719709129577
 
-Here is my [kyverno-chainsaw-0.1.7.log](https://github.com/NixOS/nixpkgs/files/14446967/kyverno-chainsaw-0.1.7.log) from running `nix run nixpkgs#nixpkgs-review -- pr --print-result 292144`.
+$ nix run .#vscodium -- --help | head
+VSCodium 1.86.2
+
+Usage: codium [options][paths...]
+
+To read from stdin, append '-' (e.g. 'ps aux | grep code | codium -')
+
+Options
+  -d --diff <file> <file>                    Compare two files with each
+                                             other.
+  -m --merge <path1> <path2> <base> <result> Perform a three-way merge by
+
+$ env NIXPKGS_ALLOW_UNFREE=1 nix run .#vscode --impure -- --help | head
+Visual Studio Code 1.86.2
+
+Usage: code [options][paths...]
+
+To read from stdin, append '-' (e.g. 'ps aux | grep code | code -')
+
+Options
+  -d --diff <file> <file>                    Compare two files with each
+                                             other.
+  -m --merge <path1> <path2> <base> <result> Perform a three-way merge by
+```

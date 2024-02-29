@@ -1,29 +1,19 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Thu, 29 Feb 2024 08:44:48 +0000
-Message-ID: <292144.rc1507212432@nixpkgs.nixlore.dev>
-In-Reply-To: <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev> <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 08:45:28 +0000
+Message-ID: <292144.r1908283689@nixpkgs.nixlore.dev>
+In-Reply-To: <292144@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1507212432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#pullrequestreview-1908283689
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "kyverno";
-> +    repo = "chainsaw";
-> +    rev = "v${version}";
-> +    hash = "sha256-14swkcv70qn1ka0pb3za9a4r15shm1aw93by2k3b1kx3qdar1bcs";
-> +  };
-> +
-> +  vendorHash = "sha256-466ad9e33cfd22ba799db99b21ab23d4";
+Changes requested.
 
-```suggestion
-  vendorHash = "sha256-lHV5Ik/L/Svn9AvcKZupq778ektEsbxfOkCts4Ocx9g=";
-```
+As [0.1.7](https://github.com/kyverno/chainsaw/releases/tag/v0.1.7) was released recently, would you be willing to update this PR accordingly, @Sanskarzz?
+
+Note, that tests seem to fail, possibly due to this package providing `version.BuildVersion` in the `ldflags`?

@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FIDO2 fails on firefox
-Date: Thu, 29 Feb 2024 12:59:29 +0000
-Message-ID: <292134.c1971088767@nixpkgs.nixlore.dev>
-In-Reply-To: <292134@nixpkgs.nixlore.dev>
-References: <292134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flask-seasurf: fix with werkzeug update and powerdns-admin: 0.4.1 -> 0.4.2
+Date: Thu, 29 Feb 2024 13:00:42 +0000
+Message-ID: <292178.merged.1709211642@nixpkgs.nixlore.dev>
+In-Reply-To: <292178@nixpkgs.nixlore.dev>
+References: <292178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-1971088767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292178
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is very well possibly that FIDO2 onboarding is still problematic with Firefox. My key was onboarded way back when Firefox did not support it. Must've been during the 112 release series. I also used chromium to get that part done.
+Merged into master as 9485bf9f5a76022a8ef84bf1a9da27fd5cede248.

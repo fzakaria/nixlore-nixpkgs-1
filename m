@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfitsio: 4.3.1 -> 4.4.0
-Date: Thu, 29 Feb 2024 11:08:29 +0000
-Message-ID: <292318.patch.293b31a96e2e@nixpkgs.nixlore.dev>
-In-Reply-To: <292318@nixpkgs.nixlore.dev>
-References: <292318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Thu, 29 Feb 2024 11:09:11 +0000
+Message-ID: <292144.c1970905973@nixpkgs.nixlore.dev>
+In-Reply-To: <292144@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292318/commits/293b31a96e2e14bd3c6c9147e659a3e3ad08dede
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#issuecomment-1970905973
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/astronomy/cfitsio/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you for putting in all the hard work and effort, @Sanskarzz, much appreciated! Overall I think this package looks good. Can you investigate why the tests fail and what is needed to make them succeed?
 
-diff --git a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-index aa8c3f54e2fe..65f7d61d0269 100644
---- a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cfitsio";
--  version = "4.3.1";
-+  version = "4.4.0";
- 
-   src = fetchurl {
-     url = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-${finalAttrs.version}.tar.gz";
--    hash = "sha256-R6fI7gVoe+Hh2O7rlPuI8GD7882KTfUsy4jV6w9QYr4=";
-+    hash = "sha256-lZAM+VrnYIOefLlninsvrQhY1qwSI0+TS9HLa/wka6k=";
-   };
- 
-   patches = [
+Here is my [kyverno-chainsaw-0.1.7.log](https://github.com/NixOS/nixpkgs/files/14446967/kyverno-chainsaw-0.1.7.log) from running `nix run nixpkgs#nixpkgs-review -- pr --print-result 292144`.

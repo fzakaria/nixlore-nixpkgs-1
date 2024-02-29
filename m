@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasabiwallet: 2.0.5 -> 2.0.6
+Subject: [PATCH 1/1] scraper: 0.18.1 -> 0.19.0
 Date: Thu, 29 Feb 2024 23:07:05 +0000
-Message-ID: <292453.patch.ab2a497ffc98@nixpkgs.nixlore.dev>
-In-Reply-To: <292453@nixpkgs.nixlore.dev>
-References: <292453@nixpkgs.nixlore.dev>
+Message-ID: <292454.patch.71daae4aa560@nixpkgs.nixlore.dev>
+In-Reply-To: <292454@nixpkgs.nixlore.dev>
+References: <292454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292453/commits/ab2a497ffc983d48fdb2a1fef507a7957ae9abc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292454/commits/71daae4aa560f8bdca180ca2081770e8a45b426b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/wasabiwallet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/scraper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
-index 18dac7501b79..fd2b0d245333 100644
---- a/pkgs/applications/blockchains/wasabiwallet/default.nix
-+++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wasabiwallet";
--  version = "2.0.5";
-+  version = "2.0.6";
+diff --git a/pkgs/tools/text/scraper/default.nix b/pkgs/tools/text/scraper/default.nix
+index 05c4957f27dd..c148f1e57f3f 100644
+--- a/pkgs/tools/text/scraper/default.nix
++++ b/pkgs/tools/text/scraper/default.nix
+@@ -2,14 +2,14 @@
  
-   src = fetchurl {
-     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/Wasabi-${version}.tar.gz";
--    sha256 = "sha256-1AgX+Klw/IsRRBV2M1OkLGE4DPqq6hX2h72RNzad2DM=";
-+    sha256 = "sha256-VxtQZFsiUEeCMEWkdnmE9xXFoa7fWfOWC2UxnZZAia0=";
+ rustPlatform.buildRustPackage rec {
+   pname = "scraper";
+-  version = "0.18.1";
++  version = "0.19.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-fnX2v7VxVFgn9UT1+qWBvN+oDDI2DbK6UFKmby5aB5c=";
++    hash = "sha256-HfZ8zyjghTXIyIYS+MaGF5OdMLJv6NIjQswdn/tvQbU=";
    };
  
-   dontBuild = true;
+-  cargoHash = "sha256-HeT3U4H/OM/91BdXTvZq+gpmOnt/P4wTlqc2dl4erlQ=";
++  cargoHash = "sha256-py8VVciNJ36/aSTlTH+Bx36yrh/8AuzB9XNNv/PrFak=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

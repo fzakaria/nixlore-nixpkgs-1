@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slither-analyzer: 0.10.0 -> 0.10.1
-Date: Thu, 29 Feb 2024 22:24:14 +0000
-Message-ID: <292444.patch.5dc3b22950d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.slither-analyzer: refactor
+Date: Thu, 29 Feb 2024 22:24:15 +0000
+Message-ID: <292444.patch.27623c76f56c@nixpkgs.nixlore.dev>
 In-Reply-To: <292444@nixpkgs.nixlore.dev>
 References: <292444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292444/commits/5dc3b22950d0314c3f8c7978aaa4ddf35b893ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292444/commits/27623c76f56cb2d4056de6f2c43939df720b3926
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,30 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index f613645b390a..ba8288a941b7 100644
+index ba8288a941b7..42d65ebdbe00 100644
 --- a/pkgs/development/python-modules/slither-analyzer/default.nix
 +++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -15,7 +15,7 @@
- 
+@@ -16,7 +16,7 @@
  buildPythonPackage rec {
    pname = "slither-analyzer";
--  version = "0.10.0";
-+  version = "0.10.1";
-   format = "setuptools";
+   version = "0.10.1";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "crytic";
-     repo = "slither";
-     rev = "refs/tags/${version}";
--    hash = "sha256-lyjHubnYIwGiA6uAt9erKlTr2sCRGHQy/ZkNByFrFgM=";
-+    hash = "sha256-MjO2ZYFat+byH0DEt2v/wPXaYL2lmlESgQCZXD4Jpt0=";
-   };
+ 
+@@ -29,13 +29,13 @@ buildPythonPackage rec {
  
    nativeBuildInputs = [
+     makeWrapper
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+     crytic-compile
+     packaging
+     prettytable
+-    setuptools
+     web3
+   ];
+ 

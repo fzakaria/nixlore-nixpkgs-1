@@ -1,15 +1,15 @@
-From: "ptman" <ptman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: robotframework-browserlibrary
-Date: Thu, 29 Feb 2024 12:13:38 +0000
-Message-ID: <292321.c1971010468@nixpkgs.nixlore.dev>
-In-Reply-To: <292321@nixpkgs.nixlore.dev>
-References: <292321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] zabbix40: unblock evaluation and fetching
+Date: Thu, 29 Feb 2024 12:13:55 +0000
+Message-ID: <292275.c1971010933@nixpkgs.nixlore.dev>
+In-Reply-To: <292275@nixpkgs.nixlore.dev>
+References: <292275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292321#issuecomment-1971010468
-X-GitHub-Login: ptman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292275#issuecomment-1971010933
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried packaging this myself, but didn't get it working: https://gist.github.com/ptman/da9c1fcb5d3406bda0211bbc48c336b5
+I pushed at least _something_ fast to unblock channels.  Feel free to improve.

@@ -1,46 +1,49 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mesa: switch elfutils in for abandoned libelf
-Date: Thu, 29 Feb 2024 05:24:12 +0000
-Message-ID: <292250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mesa: switch to elfutils from abandoned libelf
+Date: Thu, 29 Feb 2024 05:24:13 +0000
+Message-ID: <292250.patch.67d41749a0f4@nixpkgs.nixlore.dev>
+In-Reply-To: <292250@nixpkgs.nixlore.dev>
+References: <292250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292250/commits/67d41749a0f4c23b736b208ac0df99bc03b85ec0
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Swapped out libelf for elfutils in glib; as https://github.com/NixOS/nixpkgs/issues/271473 notes:
-
-> libelf did not see an update since 2014: https://github.com/Distrotech/libelf. elfutils is a popular API-compatible ELF parser that most users expect.
-
-I targeted staging since mesa is at the base of a lot of packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/292250
-base-commit: 392bc69fa749302c8859db904530dcdf8f971705
+ pkgs/development/libraries/mesa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index dff2f0021d46..6391e6a4709e 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -3,7 +3,7 @@
+ , intltool, bison, flex, file, python3Packages, wayland-scanner
+ , expat, libdrm, xorg, wayland, wayland-protocols, openssl
+ , llvmPackages, libffi, libomxil-bellagio, libva-minimal
+-, libelf, libvdpau
++, elfutils, libvdpau
+ , libglvnd, libunwind, lm_sensors
+ , vulkan-loader, glslang
+ , galliumDrivers ?
+@@ -241,7 +241,7 @@ self = stdenv.mkDerivation {
+   buildInputs = with xorg; [
+     expat glslang llvmPackages.libllvm libglvnd xorgproto
+     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+-    libffi libvdpau libelf libXvMC
++    libffi libvdpau libXvMC
+     libpthreadstubs openssl
+     zstd
+   ] ++ lib.optionals withLibunwind [
+@@ -249,7 +249,7 @@ self = stdenv.mkDerivation {
+   ] ++ [
+     python3Packages.python # for shebang
+   ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
+-    ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
++    ++ lib.optionals stdenv.isLinux [ elfutils libomxil-bellagio libva-minimal udev lm_sensors ]
+     ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
+     ++ lib.optional withValgrind valgrind-light
+     ++ lib.optional haveZink vulkan-loader

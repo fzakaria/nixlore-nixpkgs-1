@@ -1,47 +1,64 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oci-cli: install shell completion
-Date: Thu, 29 Feb 2024 23:45:50 +0000
-Message-ID: <292467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oci-cli: install shell completion
+Date: Thu, 29 Feb 2024 23:45:51 +0000
+Message-ID: <292467.patch.e33b7e1bad11@nixpkgs.nixlore.dev>
+In-Reply-To: <292467@nixpkgs.nixlore.dev>
+References: <292467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292467/commits/e33b7e1bad11049a75141be8971b2dcd6800393b
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/oci-cli/default.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292467
-base-commit: dd5b898b7e9ac9494d46d502531255a7fbaeeec7
+diff --git a/pkgs/tools/admin/oci-cli/default.nix b/pkgs/tools/admin/oci-cli/default.nix
+index 1d09e02b6ba6..a84c62ca6330 100644
+--- a/pkgs/tools/admin/oci-cli/default.nix
++++ b/pkgs/tools/admin/oci-cli/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , fetchPypi
+ , python3
++, installShellFiles
+ }:
+ 
+ let
+@@ -46,6 +47,8 @@ buildPythonApplication rec {
+     hash = "sha256-yooEZuSIw2EMJVyT/Z/x4hJi8a1F674CtsMMGkMAYLg=";
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   propagatedBuildInputs = [
+     arrow
+     certifi
+@@ -73,6 +76,24 @@ buildPythonApplication rec {
+       --replace "oci==2.78.0" "oci"
+   '';
+ 
++  postInstall = ''
++    cat >oci.zsh <<EOF
++    #compdef oci
++    zmodload -i zsh/parameter
++    autoload -U +X bashcompinit && bashcompinit
++    if ! (( $+functions[compdef] )) ; then
++        autoload -U +X compinit && compinit
++    fi
++
++    EOF
++    cat src/oci_cli/bin/oci_autocomplete.sh >>oci.zsh
++
++    installShellCompletion \
++      --cmd oci \
++      --bash src/oci_cli/bin/oci_autocomplete.sh \
++      --zsh oci.zsh
++  '';
++
+   # https://github.com/oracle/oci-cli/issues/187
+   doCheck = false;
+ 

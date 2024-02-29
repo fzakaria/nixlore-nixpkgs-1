@@ -1,15 +1,52 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halloy: run under wayland, if available
-Date: Thu, 29 Feb 2024 17:12:41 +0000
-Message-ID: <289013.r1909443968@nixpkgs.nixlore.dev>
-In-Reply-To: <289013@nixpkgs.nixlore.dev>
-References: <289013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] virtualboxKvm: init
+Date: Thu, 29 Feb 2024 18:15:49 +0000
+Message-ID: <288579.c1971695448@nixpkgs.nixlore.dev>
+In-Reply-To: <288579@nixpkgs.nixlore.dev>
+References: <288579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289013#pullrequestreview-1909443968
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288579#issuecomment-1971695448
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can add an option `waylandSupport? stdenv.isLinux`?
+Result of `nixpkgs-review pr 288579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  29 packages built:
+
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxPackages_5_15_hardened.virtualbox (linuxKernel.packages.linux_5_15_hardened.virtualbox)
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxPackages_5_4_hardened.virtualbox (linuxKernel.packages.linux_5_4_hardened.virtualbox)
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxPackages_6_1_hardened.virtualbox (linuxKernel.packages.linux_6_1_hardened.virtualbox)
+- linuxPackages.virtualbox (linuxKernel.packages.linux_6_6.virtualbox)
+- linuxPackages_hardened.virtualbox (linuxPackages_6_6_hardened.virtualbox)
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_7.virtualbox)
+- linuxPackages_6_7_hardened.virtualbox (linuxKernel.packages.linux_6_7_hardened.virtualbox)
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox ,linuxPackages_xanmod_stable.virtualbox)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- virtualbox
+- virtualbox.modsrc
+- virtualboxHardened
+- virtualboxHardened.modsrc
+- virtualboxHeadless
+- virtualboxHeadless.modsrc
+- virtualboxKvm
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc

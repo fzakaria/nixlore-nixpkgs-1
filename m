@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bfs: 3.1.1 -> 3.1.2
-Date: Thu, 29 Feb 2024 20:14:21 +0000
-Message-ID: <292402.patch.79dd7b22814e@nixpkgs.nixlore.dev>
-In-Reply-To: <292402@nixpkgs.nixlore.dev>
-References: <292402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.karton-core: 5.3.2 -> 5.3.3
+Date: Thu, 29 Feb 2024 20:21:51 +0000
+Message-ID: <292397.c1971893869@nixpkgs.nixlore.dev>
+In-Reply-To: <292397@nixpkgs.nixlore.dev>
+References: <292397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292402/commits/79dd7b22814ea02fc486ed8178fe3f211df398a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292397#issuecomment-1971893869
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 292397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
-index db663f46d70e..9ea63fafdeda 100644
---- a/pkgs/tools/system/bfs/default.nix
-+++ b/pkgs/tools/system/bfs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bfs";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     repo = "bfs";
-     owner = "tavianator";
-     rev = version;
--    hash = "sha256-lsVfsNVjFX38YaYVBJWEst3c3RhUCbK2ycteqZZUM3M=";
-+    hash = "sha256-xq29KzONDkq+KeABl8rpu0vr50KKFw/UKPFDXcAMNoo=";
-   };
- 
-   buildInputs = [ oniguruma ] ++ lib.optionals stdenv.isLinux [ libcap acl liburing ];
+  4 packages failed to build:
+
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
+- python312Packages.karton-config-extractor
+- python312Packages.karton-config-extractor.dist
+
+  28 packages built:
+
+- python311Packages.karton-asciimagic
+- python311Packages.karton-asciimagic.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-classifier
+- python311Packages.karton-classifier.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+- python311Packages.karton-core
+- python311Packages.karton-core.dist
+- python311Packages.karton-dashboard
+- python311Packages.karton-dashboard.dist
+- python311Packages.karton-mwdb-reporter
+- python311Packages.karton-mwdb-reporter.dist
+- python311Packages.karton-yaramatcher
+- python311Packages.karton-yaramatcher.dist
+- python312Packages.karton-asciimagic
+- python312Packages.karton-asciimagic.dist
+- python312Packages.karton-classifier
+- python312Packages.karton-classifier.dist
+- python312Packages.karton-core
+- python312Packages.karton-core.dist
+- python312Packages.karton-dashboard
+- python312Packages.karton-dashboard.dist
+- python312Packages.karton-mwdb-reporter
+- python312Packages.karton-mwdb-reporter.dist
+- python312Packages.karton-yaramatcher
+- python312Packages.karton-yaramatcher.dist

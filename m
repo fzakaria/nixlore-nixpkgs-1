@@ -1,49 +1,54 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkg-config: set prefixed mainProgram for cross compilation
-Date: Thu, 29 Feb 2024 19:04:56 +0000
-Message-ID: <292388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkg-config: set prefixed mainProgram for cross compilation
+Date: Thu, 29 Feb 2024 19:04:57 +0000
+Message-ID: <292388.patch.2f46085c1958@nixpkgs.nixlore.dev>
+In-Reply-To: <292388@nixpkgs.nixlore.dev>
+References: <292388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292388/commits/2f46085c19586ff4838dd84d7d3f5f629af3293f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib.getExe pkgsCross.riscv64.buildPackages.pkg-config` should return `<prefix>/bin/riscv64-unknown-linux-gnu-pkg-config` not `<prefix>/bin/pkg-config`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`lib.getExe pkgsCross.riscv64.buildPackages.pkg-config` should return
+`<prefix>/bin/riscv64-unknown-linux-gnu-pkg-config` not `<prefix>/bin/pkg-config`
 ---
+ pkgs/build-support/pkg-config-wrapper/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292388
-base-commit: f088beac1967868c3a10de09103111e02b2fe66f
+diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
+index c7856bd1f876..4a6c189bd0a4 100644
+--- a/pkgs/build-support/pkg-config-wrapper/default.nix
++++ b/pkgs/build-support/pkg-config-wrapper/default.nix
+@@ -34,6 +34,7 @@ let
+   # See description in cc-wrapper.
+   suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
+ 
++  wrapperBinName = "${targetPrefix}${baseBinName}";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -73,7 +74,7 @@ stdenv.mkDerivation {
+ 
+       echo $pkg-config > $out/nix-support/orig-pkg-config
+ 
+-      wrap ${targetPrefix}${baseBinName} ${./pkg-config-wrapper.sh} "${getBin pkg-config}/bin/${baseBinName}"
++      wrap ${wrapperBinName} ${./pkg-config-wrapper.sh} "${getBin pkg-config}/bin/${baseBinName}"
+     ''
+     # symlink in share for autoconf to find macros
+ 
+@@ -128,10 +129,11 @@ stdenv.mkDerivation {
+ 
+   meta =
+     let pkg-config_ = optionalAttrs (pkg-config != null) pkg-config; in
+-    (optionalAttrs (pkg-config_ ? meta) (removeAttrs pkg-config.meta ["priority"])) //
++    (optionalAttrs (pkg-config_ ? meta) (removeAttrs pkg-config.meta ["priority" "mainProgram"])) //
+     { description =
+         attrByPath ["meta" "description"] "pkg-config" pkg-config_
+         + " (wrapper script)";
+       priority = 10;
++      mainProgram = wrapperBinName;
+   };
+ }

@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 1.13.2 -> 1.13.3
-Date: Thu, 29 Feb 2024 20:51:48 +0000
-Message-ID: <292233.c1971938659@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 20:52:55 +0000
+Message-ID: <292233.c1971941294@nixpkgs.nixlore.dev>
 In-Reply-To: <292233@nixpkgs.nixlore.dev>
 References: <292233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292233#issuecomment-1971938659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292233#issuecomment-1971941294
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292233` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 292233` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   8 packages marked as broken and skipped:
 
@@ -25,19 +25,19 @@ Result of `nixpkgs-review pr 292233` run on x86_64-darwin [1](https://github.com
 - python312Packages.guidance
 - python312Packages.guidance.dist
 
-  6 packages failed to build:
+  4 packages failed to build:
 
-- checkov
-- checkov.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
 - python312Packages.open-interpreter
 - python312Packages.open-interpreter.dist
 
-  17 packages built:
+  19 packages built:
 
 - chatblade
 - chatblade.dist
+- checkov
+- checkov.dist
 - imaginer
 - llm (python311Packages.llm)
 - llm.dist (python311Packages.llm.dist)

@@ -1,17 +1,15 @@
-From: "ghthor" <ghthor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tabby: init at 0.7.0 take 2
-Date: Thu, 29 Feb 2024 13:23:27 +0000
-Message-ID: <291744.c1971130131@nixpkgs.nixlore.dev>
-In-Reply-To: <291744@nixpkgs.nixlore.dev>
-References: <291744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dontgo403: 0.9.4 -> 1.0.0
+Date: Thu, 29 Feb 2024 13:56:46 +0000
+Message-ID: <291960.merged.1709215006@nixpkgs.nixlore.dev>
+In-Reply-To: <291960@nixpkgs.nixlore.dev>
+References: <291960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291744#issuecomment-1971130131
-X-GitHub-Login: ghthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291960
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada
-@donovanglover
-@de11n
+Merged into master as a28ba508304d6e48b2c1a782566e07e67d70fb33.

@@ -1,46 +1,53 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] diffoscope: 252 -> 253
-Date: Thu, 29 Feb 2024 21:49:44 +0000
-Message-ID: <292428.patch.8fff927aa8d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] diffoscope: organize better missing tools and explain why docx2txt cannot be added
+Date: Thu, 29 Feb 2024 21:49:45 +0000
+Message-ID: <292428.patch.04e966cb375d@nixpkgs.nixlore.dev>
 In-Reply-To: <292428@nixpkgs.nixlore.dev>
 References: <292428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292428/commits/8fff927aa8d63a2b6abdafb1b862d5e3cfc364bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292428/commits/04e966cb375db542a24c1a2d89b88cb0463926df
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://diffoscope.org/news/diffoscope-253-released/
-(cherry picked from commit 61da111d6f3cce9f81103d584ccf183ab867f463)
+docx2txt is *IN* nixpkgs but cannot be used.
+
+lipo, otool are theoretically available in darling… but I doubt they would work.
+
+(cherry picked from commit 4e9e090585ae52dc7b836477dc83c7107052d66b)
 ---
- pkgs/tools/misc/diffoscope/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/diffoscope/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 76017127b1c1..5fda0d8f577f 100644
+index 5fda0d8f577f..4636266e0279 100644
 --- a/pkgs/tools/misc/diffoscope/default.nix
 +++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -79,11 +79,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "252";
-+  version = "253";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-NmYv5htZT2v04vVksIWGuaPI1rXfNmrVSmErT/faBbQ=";
-+    hash = "sha256-xI+SIEUPKFxz7sk9qqE1ibSJX0WRPnJEpco0Mqv7Wp8=";
-   };
- 
-   outputs = [
-@@ -118,7 +118,6 @@ python3.pkgs.buildPythonApplication rec {
-   # docx2txt
+@@ -113,11 +113,16 @@ python3.pkgs.buildPythonApplication rec {
+   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
+   #
+   # Still missing these tools:
++  # Android-specific tools:
+   # aapt2
+   # dexdump
+-  # docx2txt
++  # Darwin-specific tools:
    # lipo
    # otool
--  # r2pipe
++  # Other tools:
++  # docx2txt <- makes tests broken:
++  # > FAILED tests/comparators/test_docx.py::test_diff - IndexError: list index out of range
++  # > FAILED tests/comparators/test_docx.py::test_compare_non_existing - AssertionError
    #
    # We filter automatically all packages for the host platform (some dependencies are not supported on Darwin, aarch64, etc.).
    pythonPath = lib.filter (lib.meta.availableOn stdenv.hostPlatform) ([
+@@ -209,6 +214,7 @@ python3.pkgs.buildPythonApplication rec {
+       guestfs
+       h5py
+       pdfminer-six
++      # docx2txt, breaks the tests.
+     ])
+     # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+     ++ lib.optionals stdenv.isLinux [ oggvideotools ]

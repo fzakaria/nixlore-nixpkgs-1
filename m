@@ -1,17 +1,19 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] rPackages.arrow: fix for current CRAN version 14.0.0.2
-Date: Wed, 28 Feb 2024 22:11:54 +0000
-Message-ID: <289274.c1970006072@nixpkgs.nixlore.dev>
-In-Reply-To: <289274@nixpkgs.nixlore.dev>
-References: <289274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: pull upstream flake changes
+Date: Thu, 29 Feb 2024 00:42:39 +0000
+Message-ID: <289513.rc1506842994@nixpkgs.nixlore.dev>
+In-Reply-To: <289513.rc1503406942@nixpkgs.nixlore.dev>
+References: <289513@nixpkgs.nixlore.dev> <289513.rc1503406942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289274#issuecomment-1970006072
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289513#discussion_r1506842994
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> closing i totally messed up the rebasing.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -146,7 +156,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      license = licenses.mit;
 
-I feel you. It brings back memories of my (very recent) first rebase.
+I was a little lazy, and wasn't 100% sure it was going to be accepted. I wanted to make the smallest change possible. How about we do that in a follow up PR ?

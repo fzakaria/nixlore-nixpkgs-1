@@ -1,37 +1,29 @@
-From: "pallix" <pallix@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
-Date: Thu, 29 Feb 2024 12:24:26 +0000
-Message-ID: <291868.c1971028391@nixpkgs.nixlore.dev>
-In-Reply-To: <291868@nixpkgs.nixlore.dev>
-References: <291868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undbx: init at 0.22-unstable-2019-02-11
+Date: Thu, 29 Feb 2024 12:44:09 +0000
+Message-ID: <291663.rc1507518730@nixpkgs.nixlore.dev>
+In-Reply-To: <291663.patch.bd84aa21a08e@nixpkgs.nixlore.dev>
+References: <291663@nixpkgs.nixlore.dev> <291663.patch.bd84aa21a08e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1971028391
-X-GitHub-Login: pallix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291663#discussion_r1507518730
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much!!
+> diff --git a/pkgs/by-name/un/undbx/package.nix b/pkgs/by-name/un/undbx/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-leregcv3dv/D3WvFkYyjQePdKi4BgE0aj5PY6JiSKl8=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  makeFlags = [
+> +    "CC=cc"
+> +  ];
 
-A workaround is to have a dispatchScript, like so:
-
+```suggestion
 ```
-networking.networkmanager.dispatcherScripts = [
-    {
-     source = pkgs.writeText "upHook" ''
-              if [ "$2" != "up" ]; then
-                logger "exit: event $2 != up"
-                exit
-              fi
-
-              sleep 2s
-              sed -i 's/domain x.y.z.*//' /etc/resolv.conf
-
-              # coreutils and iproute are in PATH too
-              logger "Device $DEVICE_IFACE coming up"
-            '';
-     type = "basic";
-   }
-  ];
-```
+I don't see a reason for this

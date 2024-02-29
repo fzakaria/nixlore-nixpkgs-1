@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.fixedPoints: fix rendering of docs for `extends`
-Date: Thu, 29 Feb 2024 15:05:52 +0000
-Message-ID: <292340.r1909130142@nixpkgs.nixlore.dev>
-In-Reply-To: <292340@nixpkgs.nixlore.dev>
-References: <292340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.112.0 -> 0.112.1
+Date: Thu, 29 Feb 2024 15:06:24 +0000
+Message-ID: <292212.merged.1709219184@nixpkgs.nixlore.dev>
+In-Reply-To: <292212@nixpkgs.nixlore.dev>
+References: <292212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292340#pullrequestreview-1909130142
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292212
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as 259874d826b77ea7142ba37022b11bebbbe22f13.

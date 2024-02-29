@@ -1,27 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Thu, 29 Feb 2024 19:07:11 +0000
-Message-ID: <289642.rc1508072594@nixpkgs.nixlore.dev>
-In-Reply-To: <289642.rc1507677440@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev> <289642.rc1507677440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
+Date: Thu, 29 Feb 2024 19:42:15 +0000
+Message-ID: <289593.rc1508108415@nixpkgs.nixlore.dev>
+In-Reply-To: <289593.rc1505510277@nixpkgs.nixlore.dev>
+References: <289593@nixpkgs.nixlore.dev> <289593.rc1505510277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1508072594
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1508108415
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    qt5.qtwebengine
-> +    qt5.qtquickcontrols2
-> +    lomiri.lomiri-ui-toolkit
-> +    lomiri.lomiri-ui-extras
-> +    lomiri.lomiri-api
-> +    lomiri.lomiri-indicator-network # Lomiri.Connectivity module
-> +    lomiri.qqc2-suru-style
-> +    lomiri.suru-icon-theme
+> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+> @@ -183,6 +182,14 @@ in {
+>          echo "BindReadOnlyPaths=$realprog:/bin/sh" >> "$serviceFile"
+>        ''}
+>  
+> +      # If DynamicUser= is enabled, PrivateTmp= is implied (and cannot be turned off).
+> +      # but with "chroot-only" the tmp directories are not expected,
+> +      # So disable them unless PrivateTmp=true is explicitely set **in the NixOS configuration**.
+> +      ${lib.optionalString (cfg.confinement.mode == "chroot-only" && !cfg.serviceConfig.PrivateTmp) ''
 
-That's all QML modules, so should stay.
+I've updated accordingly.

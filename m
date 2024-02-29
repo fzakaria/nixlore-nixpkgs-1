@@ -1,53 +1,37 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] diffoscope: organize better missing tools and explain why docx2txt cannot be added
-Date: Thu, 29 Feb 2024 21:49:45 +0000
-Message-ID: <292428.patch.04e966cb375d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] diffoscope: fix on aarch64-darwin
+Date: Thu, 29 Feb 2024 21:49:46 +0000
+Message-ID: <292428.patch.c862d123f907@nixpkgs.nixlore.dev>
 In-Reply-To: <292428@nixpkgs.nixlore.dev>
 References: <292428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292428/commits/04e966cb375db542a24c1a2d89b88cb0463926df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292428/commits/c862d123f907fbe09806b46bfba00b9f49d99f0f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-docx2txt is *IN* nixpkgs but cannot be used.
+This was comparing stdenv.hostPlatform (an attr set) to a string. This
+comparison always returned not-equal, which resulted in trying to
+evaluate the broken gnumeric on macOS. This change fixes that to compare
+the "system" string as was intended originally.
 
-lipo, otool are theoretically available in darling… but I doubt they would work.
-
-(cherry picked from commit 4e9e090585ae52dc7b836477dc83c7107052d66b)
+(cherry picked from commit 5d238d0d637c69c3a6fe77df87124c69192bdad3)
 ---
- pkgs/tools/misc/diffoscope/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/diffoscope/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 5fda0d8f577f..4636266e0279 100644
+index 4636266e0279..512ff2872c08 100644
 --- a/pkgs/tools/misc/diffoscope/default.nix
 +++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -113,11 +113,16 @@ python3.pkgs.buildPythonApplication rec {
-   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-   #
-   # Still missing these tools:
-+  # Android-specific tools:
-   # aapt2
-   # dexdump
--  # docx2txt
-+  # Darwin-specific tools:
-   # lipo
-   # otool
-+  # Other tools:
-+  # docx2txt <- makes tests broken:
-+  # > FAILED tests/comparators/test_docx.py::test_diff - IndexError: list index out of range
-+  # > FAILED tests/comparators/test_docx.py::test_compare_non_existing - AssertionError
-   #
-   # We filter automatically all packages for the host platform (some dependencies are not supported on Darwin, aarch64, etc.).
-   pythonPath = lib.filter (lib.meta.availableOn stdenv.hostPlatform) ([
-@@ -209,6 +214,7 @@ python3.pkgs.buildPythonApplication rec {
-       guestfs
-       h5py
-       pdfminer-six
-+      # docx2txt, breaks the tests.
-     ])
+@@ -219,7 +219,7 @@ python3.pkgs.buildPythonApplication rec {
      # oggvideotools is broken on Darwin, please put it back when it will be fixed?
      ++ lib.optionals stdenv.isLinux [ oggvideotools ]
+     # This doesn't work on aarch64-darwin
+-    ++ lib.optionals (stdenv.hostPlatform != "aarch64-darwin") [ gnumeric ]
++    ++ lib.optionals (stdenv.hostPlatform.system != "aarch64-darwin") [ gnumeric ]
+   ));
+ 
+   nativeCheckInputs = with python3.pkgs; [

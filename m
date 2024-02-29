@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: 1.8.1 -> 1.9.0
-Date: Thu, 29 Feb 2024 11:06:52 +0000
-Message-ID: <287805.merged.1709204812@nixpkgs.nixlore.dev>
-In-Reply-To: <287805@nixpkgs.nixlore.dev>
-References: <287805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cantools: 39.4.4 -> 39.4.5
+Date: Thu, 29 Feb 2024 12:48:23 +0000
+Message-ID: <287883.c1971070483@nixpkgs.nixlore.dev>
+In-Reply-To: <287883@nixpkgs.nixlore.dev>
+References: <287883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287805
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287883#issuecomment-1971070483
+X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 728d2d1fd999b9be599793a12bae719709129577.
+@dotlambda Is there a way to get this merged on the bot's branch -- https://github.com/r-ryantm/nixpkgs/pull/8, or should I make a separate PR into nixos/nixpkgs?

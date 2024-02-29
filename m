@@ -1,15 +1,29 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typescript-language-server: use fetchYarnDeps
-Date: Thu, 29 Feb 2024 21:57:10 +0000
-Message-ID: <291918.r1909944616@nixpkgs.nixlore.dev>
-In-Reply-To: <291918@nixpkgs.nixlore.dev>
-References: <291918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tabby: init at 0.7.0 take 2
+Date: Thu, 29 Feb 2024 22:14:12 +0000
+Message-ID: <291744.rc1508254816@nixpkgs.nixlore.dev>
+In-Reply-To: <291744.patch.52b3f4602cc5@nixpkgs.nixlore.dev>
+References: <291744@nixpkgs.nixlore.dev> <291744.patch.52b3f4602cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291918#pullrequestreview-1909944616
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291744#discussion_r1508254816
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM overall.
+> diff --git a/pkgs/by-name/ta/tabby/package.nix b/pkgs/by-name/ta/tabby/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  ;
+> +
+> +  postInstall = ''
+> +    ${if nvidia then ''
+> +    addOpenGLRunpath "$out/bin/tabby"
+> +    '' else ''
+> +    ''}
+> +  '';
+
+```suggestion
+  postInstall = lib.optionalString nvidia ''addOpenGLRunpath "$out/bin/tabby"'';
+```

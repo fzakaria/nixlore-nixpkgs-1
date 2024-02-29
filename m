@@ -1,49 +1,32 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.huggingface-hub: remove kira-bruneau as maintainer
-Date: Thu, 29 Feb 2024 20:13:29 +0000
-Message-ID: <292401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.huggingface-hub: remove kira-bruneau as maintainer
+Date: Thu, 29 Feb 2024 20:13:30 +0000
+Message-ID: <292401.patch.fdc5dd49b6e3@nixpkgs.nixlore.dev>
+In-Reply-To: <292401@nixpkgs.nixlore.dev>
+References: <292401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292401/commits/fdc5dd49b6e3632b3b3a158d7bf1d145a3374485
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I don't use this package anymore, and I haven't been keeping up with the latest releases.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I don't use this package anymore, and I haven't been good at keeping
+up with the latest releases.
 ---
+ pkgs/development/python-modules/huggingface-hub/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292401
-base-commit: 1536926ef5621b09bba54035ae2bb6d806d72ac8
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index e9c477cef97b..f57aa1a4cbb9 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -52,6 +52,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/huggingface/huggingface_hub";
+     changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ kira-bruneau ];
++    maintainers = with maintainers; [ ];
+   };
+ }

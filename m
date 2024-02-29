@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw32 support qtbase
-Date: Thu, 29 Feb 2024 14:53:20 +0000
-Message-ID: <287077.merged.1709218400@nixpkgs.nixlore.dev>
-In-Reply-To: <287077@nixpkgs.nixlore.dev>
-References: <287077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pex: 2.2.1 -> 2.2.2
+Date: Thu, 29 Feb 2024 18:39:18 +0000
+Message-ID: <287347.r1909602602@nixpkgs.nixlore.dev>
+In-Reply-To: <287347@nixpkgs.nixlore.dev>
+References: <287347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287077
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287347#pullrequestreview-1909602602
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e487dbc283c62844a76c63a20164f1bdac5b12a2.
+Approved.
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>

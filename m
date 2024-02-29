@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Thu, 29 Feb 2024 04:42:57 +0000
-Message-ID: <291938.rc1506986239@nixpkgs.nixlore.dev>
-In-Reply-To: <291938.patch.cd6e28ab9d31@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev> <291938.patch.cd6e28ab9d31@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 04:52:19 +0000
+Message-ID: <291938.rc1506991004@nixpkgs.nixlore.dev>
+In-Reply-To: <291938.rc1506986239@nixpkgs.nixlore.dev>
+References: <291938@nixpkgs.nixlore.dev> <291938.rc1506986239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#discussion_r1506986239
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#discussion_r1506991004
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,22 @@ Content-Transfer-Encoding: 8bit
 > +  # The .so files aren't present during the build, so let network.py use its pure-python replacement in testing.
 > +  # These files will be present when the package is installed.
 
-I guess we can add the following phase to avoid these warnings.
+Unfortunately, it doesn't seem to work. Adding the suggested change:
 
 ```nix
-preCheck = ''
-  cd $out
-'';
+...
+  preCheck = ''
+    cd $ out
+  '';
+...
 ```
-For more information, see https://github.com/NixOS/nixpkgs/issues/255262
+
+Yields the following error:
+
+```console
+...
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+/nix/store/3qnm3nwjajgqa771dmi2dnwxrw0kzq5m-stdenv-linux/setup: line 114: cd: too many arguments
+/nix/store/3qnm3nwjajgqa771dmi2dnwxrw0kzq5m-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
+```

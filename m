@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma6: fix meta.position
-Date: Thu, 29 Feb 2024 18:37:02 +0000
-Message-ID: <292376.c1971727710@nixpkgs.nixlore.dev>
-In-Reply-To: <292376@nixpkgs.nixlore.dev>
-References: <292376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: 3.32-15 -> 3.32-16
+Date: Thu, 29 Feb 2024 18:39:01 +0000
+Message-ID: <292246.c1971730645@nixpkgs.nixlore.dev>
+In-Reply-To: <292246@nixpkgs.nixlore.dev>
+References: <292246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292376#issuecomment-1971727710
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292246#issuecomment-1971730645
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict?
+It works fine like usual. Still got that aliased font rendering which I don't know how to solve.

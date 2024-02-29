@@ -1,64 +1,49 @@
-From: "Alex Chen" <awchen@fastmail.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add faust2sndfile
-Date: Thu, 29 Feb 2024 09:59:55 +0000
-Message-ID: <292302.patch.62b5362dc31c@nixpkgs.nixlore.dev>
-In-Reply-To: <292302@nixpkgs.nixlore.dev>
-References: <292302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmeet: init at 2.0.1
+Date: Thu, 29 Feb 2024 10:03:09 +0000
+Message-ID: <292303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292302/commits/62b5362dc31c4594ce01d8342d2bd9a0b54a6ebb
-X-GitHub-Login: awjchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292303
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/faust/faust2sndfile.nix             | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/audio/faust/faust2sndfile.nix
+## Description of changes
 
-diff --git a/pkgs/applications/audio/faust/faust2sndfile.nix b/pkgs/applications/audio/faust/faust2sndfile.nix
-new file mode 100644
-index 000000000000..821fec90f739
---- /dev/null
-+++ b/pkgs/applications/audio/faust/faust2sndfile.nix
-@@ -0,0 +1,25 @@
-+{ faust
-+, flac
-+, lame
-+, libmpg123
-+, libogg
-+, libopus
-+, libsndfile
-+, libvorbis
-+}:
-+
-+faust.wrapWithBuildEnv {
-+
-+  baseName = "faust2sndfile";
-+
-+  propagatedBuildInputs = [
-+    flac
-+    lame
-+    libmpg123
-+    libogg
-+    libopus
-+    libsndfile
-+    libvorbis
-+  ];
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3eb23f160f6d..0e8a9c53c38e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40012,6 +40012,8 @@ with pkgs;
- 
-   faust2lv2 = libsForQt5.callPackage ../applications/audio/faust/faust2lv2.nix { };
- 
-+  faust2sndfile = callPackage ../applications/audio/faust/faust2sndfile.nix { };
-+
-   faustlive = callPackage ../applications/audio/faust/faustlive.nix { };
- 
-   faustPhysicalModeling = callPackage ../applications/audio/faustPhysicalModeling  { };
+Add infomaniak kmeet desktop application.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292303
+base-commit: ebe6e807793e7c9cc59cf81225fdee1a03413811

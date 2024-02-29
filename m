@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-idzip init at 0.3.9
-Date: Thu, 29 Feb 2024 05:48:55 +0000
-Message-ID: <289044.merged.1709185735@nixpkgs.nixlore.dev>
-In-Reply-To: <289044@nixpkgs.nixlore.dev>
-References: <289044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halloy: run under wayland, if available
+Date: Thu, 29 Feb 2024 17:12:41 +0000
+Message-ID: <289013.r1909443968@nixpkgs.nixlore.dev>
+In-Reply-To: <289013@nixpkgs.nixlore.dev>
+References: <289013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289044
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289013#pullrequestreview-1909443968
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d829f3ddf9c56540b9a837289c8430a8d5731d0.
+Maybe we can add an option `waylandSupport? stdenv.isLinux`?

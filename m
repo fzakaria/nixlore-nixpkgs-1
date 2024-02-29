@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] staging-next-23.11 iteration 5 - 2024-02-25
-Date: Thu, 29 Feb 2024 21:50:54 +0000
-Message-ID: <291328.c1972028406@nixpkgs.nixlore.dev>
-In-Reply-To: <291328@nixpkgs.nixlore.dev>
-References: <291328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: 2.6 -> 2.6.1
+Date: Thu, 29 Feb 2024 22:21:35 +0000
+Message-ID: <291236.r1909979562@nixpkgs.nixlore.dev>
+In-Reply-To: <291236@nixpkgs.nixlore.dev>
+References: <291236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328#issuecomment-1972028406
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291236#pullrequestreview-1909979562
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the `diffoscope` failure was fixed upstreamin [256 version](https://diffoscope.org/news/diffoscope-256-released/). Proposed `diffoscope` fix as https://github.com/NixOS/nixpkgs/pull/292428 by pulling all the fixes from `master`.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

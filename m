@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uiua: 0.8.0 -> 0.9.5
-Date: Thu, 29 Feb 2024 01:02:43 +0000
-Message-ID: <291447.merged.1709168563@nixpkgs.nixlore.dev>
-In-Reply-To: <291447@nixpkgs.nixlore.dev>
-References: <291447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.48.0 -> 6.48.1
+Date: Thu, 29 Feb 2024 01:11:27 +0000
+Message-ID: <291242.c1970199851@nixpkgs.nixlore.dev>
+In-Reply-To: <291242@nixpkgs.nixlore.dev>
+References: <291242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291447
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291242#issuecomment-1970199851
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a297038c596966cece5cca104ef9508e4317d5a4.
+Successfully created backport PR for `release-23.11`:
+- #292198

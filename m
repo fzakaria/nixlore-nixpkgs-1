@@ -1,25 +1,25 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Thu, 29 Feb 2024 19:51:55 +0000
-Message-ID: <291938.c1971850705@nixpkgs.nixlore.dev>
-In-Reply-To: <291938@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev>
+Subject: Re: `programs.ddcutil` should set up a working `ddcutil`
+Date: Thu, 29 Feb 2024 20:02:59 +0000
+Message-ID: <292049.c1971867146@nixpkgs.nixlore.dev>
+In-Reply-To: <292049@nixpkgs.nixlore.dev>
+References: <292049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#issuecomment-1971850705
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292049#issuecomment-1971867146
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for the review feedback. Exploring the patches under #255262 led me to this fix:
+> > OK, then that's what programs.ddcutil.enable should do.
+> 
+> It doesn't justify an ad-hoc option, IMHO: ddcutil is not the only program that wants i2c access and it doesn't require any other particular setup.
 
-```nix
-  preCheck = ''
-    python setup.py build_ext --inplace
-  '';
-```
+Any program which requires i2c access should have such a switch, since it's not done as part of package install. But that's another issue.
+ 
+> > The point is that neither of these are obvious, so they should be behind a simple switch.
+> 
+> I don't like the idea of options just for the sake of explaining other options: this is what the manual is for.
 
-That removed one source of the UserWarning. The other source was a test that had been flagged as an expected error (see [test_context:294](https://github.com/jboynyc/textnets/blob/c40ed245954035112ca9037e9c6899c8ca6a6224/tests/test_textnets.py#L294) but for a different exception. 
-
-In this case, the warning asks the user to install `textnets[fca]` to use the FCA feature. Since this test was already marked as an expected failure, I felt it was OK to mark it as skipped.
+It's not for explaining anything, it's a convenience since discovering the need for i2c is non-obvious.

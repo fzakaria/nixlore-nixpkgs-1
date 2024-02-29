@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-policy-agent: 0.61.0 -> 0.62.0
-Date: Thu, 29 Feb 2024 21:21:23 +0000
-Message-ID: <292417.patch.ff5ae9b17741@nixpkgs.nixlore.dev>
-In-Reply-To: <292417@nixpkgs.nixlore.dev>
-References: <292417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] k3s: k3s_1_28 -> k3s_1_29
+Date: Thu, 29 Feb 2024 21:21:26 +0000
+Message-ID: <292418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292417/commits/ff5ae9b1774117c480775c676200b52401864e69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292418
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/open-policy-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+k3s: k3s_1_28 -> k3s_1_29
 
-diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index ee249c2c7657..873d9b19da4a 100644
---- a/pkgs/development/tools/open-policy-agent/default.nix
-+++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -11,13 +11,13 @@ assert enableWasmEval && stdenv.isDarwin -> builtins.throw "building with wasm o
- 
- buildGoModule rec {
-   pname = "open-policy-agent";
--  version = "0.61.0";
-+  version = "0.62.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     rev = "v${version}";
--    hash = "sha256-d0/S9XP/W6Mhs1b9IBzm7kerb6SJ7UzsYS0DnTDVfvY=";
-+    hash = "sha256-Afaa6ykGyZQGjzSDYuJ954LF0IOzRDG8rV9hgXVT7YE=";
-   };
- 
-   vendorHash = null;
+On quality:
+* k3s_1_29 is fine. I'm using it without issues for a while now.
+
+On timing:
+* Last version bump happened a week ago.
+* There is a delay between PR proposal and maintainers approving it.
+* After PR is merged, there is usually 3-5 days delay to reach `nixos-unstable`.
+
+Let me know the preference of when this gets merged.
+
+Also, please review the release notes. Should this be added? What to change?
+
+Maintainers: @euank @mic92 @yajo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292418
+base-commit: 5250ee5c0b7086edd435843ae6c3ce537ba44fde

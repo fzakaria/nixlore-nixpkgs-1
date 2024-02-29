@@ -1,37 +1,32 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_iwd:_2.14_=E2=86=92_2.15?=
-Date: Thu, 29 Feb 2024 05:41:44 +0000
-Message-ID: <292251.patch.944472c645d0@nixpkgs.nixlore.dev>
-In-Reply-To: <292251@nixpkgs.nixlore.dev>
-References: <292251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Thu, 29 Feb 2024 05:48:36 +0000
+Message-ID: <292144.rc1507045620@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292251/commits/944472c645d0a6383015dc3c03605ad61ee02689
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1507045620
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iwd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Chainsaw is a tool developed to run end-to-end tests in Kubernetes clusters.";
+> +    longDescription = ''
+> +      Chainsaw is meant to test Kubernetes operators work as expected by running a sequence of test steps for
+> +      Creating resources and Asserting operators react (or not) the way they should
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index ccaf54759d85..2c3819359d96 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -13,12 +13,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iwd";
--  version = "2.14";
-+  version = "2.15";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     rev = version;
--    hash = "sha256-35hKb8IVL8jQG80y48a5CcozUEWxLCdTqAHhZlPFCYE=";
-+    hash = "sha256-LluD1jJN0k6oK6nKRD5ywXhC57nDCFYJkAy/jum1MqQ=";
-   };
- 
-   outputs = [ "out" "man" "doc" ]
+I think keeping the list formatting from the [Chainsaw intro page](https://kyverno.github.io/chainsaw/latest/intro/) helps with understanding what this is for:
+```suggestion
+      Chainsaw is meant to test Kubernetes operators work as expected by running a sequence of test steps for:
+        * Creating resources
+        * Asserting operators react (or not) the way they should
+```

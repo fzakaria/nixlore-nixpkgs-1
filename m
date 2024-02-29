@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotrue-supabase: 2.105.0 -> 2.155.1
-Date: Thu, 22 Feb 2024 01:32:43 +0000
-Message-ID: <274483.c1958499671@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 01:11:09 +0000
+Message-ID: <274483.c1970199598@nixpkgs.nixlore.dev>
 In-Reply-To: <274483@nixpkgs.nixlore.dev>
 References: <274483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274483#issuecomment-1958499671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274483#issuecomment-1970199598
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for gotrue-supabase is: A JWT based API for managing users and 
 
 meta.homepage for gotrue-supabase is: https://github.com/supabase/gotrue
 
-meta.changelog for gotrue-supabase is: https://github.com/supabase/gotrue/releases/tag/v2.143.0
+meta.changelog for gotrue-supabase is: https://github.com/supabase/gotrue/releases/tag/v2.143.1
 
 ###### Updates performed
 - Golang update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/supabase/gotrue/releases/tag/v2.143.0)
+- [Release on GitHub](https://github.com/supabase/gotrue/releases/tag/v2.143.1)
 
-- [Compare changes on GitHub](https://github.com/supabase/gotrue/compare/v2.105.0...v2.143.0)
+- [Compare changes on GitHub](https://github.com/supabase/gotrue/compare/v2.105.0...v2.143.1)
 
 ###### Impact
 
@@ -37,7 +37,7 @@ meta.changelog for gotrue-supabase is: https://github.com/supabase/gotrue/releas
 
 - built on NixOS
 - Warning: a test defined in `passthru.tests` did not pass
-- found 2.143.0 in filename of file in /nix/store/msbhraqqja4yba43caw60d04hw7mgmy7-gotrue-2.143.0
+- found 2.143.1 in filename of file in /nix/store/s3247q6g582dzc5v3wcvry5gw7zj8pmy-gotrue-2.143.1
 
 ---
 
@@ -55,7 +55,7 @@ gotrue-supabase
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/msbhraqqja4yba43caw60d04hw7mgmy7-gotrue-2.143.0 \
+nix-store -r /nix/store/s3247q6g582dzc5v3wcvry5gw7zj8pmy-gotrue-2.143.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,16 +67,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A gotrue-supabase https://github.com/r-ryantm/nixpkgs/archive/2b6b90b6afa6f818c9a96af9589f348ba01e9e34.tar.gz
+nix-build -A gotrue-supabase https://github.com/r-ryantm/nixpkgs/archive/8e16d37a605c03a76511759bd130776faf0927d6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2b6b90b6afa6f818c9a96af9589f348ba01e9e34#gotrue-supabase
+nix build github:r-ryantm/nixpkgs/8e16d37a605c03a76511759bd130776faf0927d6#gotrue-supabase
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/msbhraqqja4yba43caw60d04hw7mgmy7-gotrue-2.143.0
-ls -la /nix/store/msbhraqqja4yba43caw60d04hw7mgmy7-gotrue-2.143.0/bin
+ls -la /nix/store/s3247q6g582dzc5v3wcvry5gw7zj8pmy-gotrue-2.143.1
+ls -la /nix/store/s3247q6g582dzc5v3wcvry5gw7zj8pmy-gotrue-2.143.1/bin
 ```
 ---
 
@@ -89,7 +89,7 @@ This gives evidence on whether the upgrade will break dependent packages.
 Note sometimes packages show up as _failed to build_ independent of the
 change, simply because they are already broken on the target branch.
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 

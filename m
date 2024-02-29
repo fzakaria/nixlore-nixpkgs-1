@@ -1,25 +1,59 @@
-From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: DITA Open Toolkit
-Date: Thu, 29 Feb 2024 14:26:13 +0000
-Message-ID: <292341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pydub: refactor
+Date: Thu, 29 Feb 2024 14:30:08 +0000
+Message-ID: <292309.c1971267483@nixpkgs.nixlore.dev>
+In-Reply-To: <292309@nixpkgs.nixlore.dev>
+References: <292309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292341
-X-GitHub-Login: judgeNotFound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292309#issuecomment-1971267483
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 292309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I want to be able to run DITA to generate artifacts from it. There are executables available on GH that can simply be downloaded. They just require Java 17 running on the system.
+  14 packages marked as broken and skipped:
 
-**Metadata**
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.shazamio
+- python311Packages.shazamio.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.shazamio
+- python312Packages.shazamio.dist
+- shaq
+- shaq.dist
 
-* homepage URL: [https://www.dita-ot.org/](https://www.dita-ot.org/)
-* source URL: https://github.com/dita-ot/dita-ot
-* license: [Apache-2.0 license](https://github.com/dita-ot/dita-ot#Apache-2.0-1-ov-file)
-* platforms: Unix, Linux, Darwin
+  24 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/292341
+- ffsubsync
+- ffsubsync.dist
+- manim
+- manim.dist
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.auditok
+- python311Packages.auditok.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.pydub
+- python311Packages.pydub.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- tidal-dl
+- tidal-dl.dist

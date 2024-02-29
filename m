@@ -1,17 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: move out of x11
-Date: Thu, 29 Feb 2024 22:48:48 +0000
-Message-ID: <292141.c1972103744@nixpkgs.nixlore.dev>
-In-Reply-To: <292141@nixpkgs.nixlore.dev>
-References: <292141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
+Date: Thu, 29 Feb 2024 22:49:22 +0000
+Message-ID: <292338.rc1508281985@nixpkgs.nixlore.dev>
+In-Reply-To: <292338.patch.db0bcdd637d7@nixpkgs.nixlore.dev>
+References: <292338@nixpkgs.nixlore.dev> <292338.patch.db0bcdd637d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292141#issuecomment-1972103744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#discussion_r1508281985
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you add a sentence or two in the commit msg about how are you giving it a justice?
+> diff --git a/pkgs/by-name/gp/gpustat/package.nix b/pkgs/by-name/gp/gpustat/package.nix
+> @@ -0,0 +1,62 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, pkg-config
+> +, fontconfig
+> +, libGL
+> +, xorg
 
-By moving the options from ``services.xserver.desktopManager.plasma6`` to ``services.desktopManager.plasma6``.
+```suggestion
+, libX11
+, libXcursor
+, libXi
+, libXrandr
+```
+
+xorg packages are passed via `callPackage`

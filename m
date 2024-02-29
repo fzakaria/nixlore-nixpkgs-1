@@ -1,15 +1,27 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages: add dschrempf as maintainer
-Date: Thu, 29 Feb 2024 18:32:38 +0000
-Message-ID: <289568.c1971721384@nixpkgs.nixlore.dev>
-In-Reply-To: <289568@nixpkgs.nixlore.dev>
-References: <289568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
+Date: Thu, 29 Feb 2024 19:07:11 +0000
+Message-ID: <289642.rc1508072594@nixpkgs.nixlore.dev>
+In-Reply-To: <289642.rc1507677440@nixpkgs.nixlore.dev>
+References: <289642@nixpkgs.nixlore.dev> <289642.rc1507677440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289568#issuecomment-1971721384
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1508072594
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I amended the commit. Let me know when you need help!
+> diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    qt5.qtwebengine
+> +    qt5.qtquickcontrols2
+> +    lomiri.lomiri-ui-toolkit
+> +    lomiri.lomiri-ui-extras
+> +    lomiri.lomiri-api
+> +    lomiri.lomiri-indicator-network # Lomiri.Connectivity module
+> +    lomiri.qqc2-suru-style
+> +    lomiri.suru-icon-theme
+
+That's all QML modules, so should stay.

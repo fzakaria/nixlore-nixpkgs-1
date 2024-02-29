@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rafameou" <rafameou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.google-cloud-kms: 2.20.0 -> 2.21.2
-Date: Thu, 29 Feb 2024 18:57:01 +0000
-Message-ID: <292384.patch.c90d5b6f2cbd@nixpkgs.nixlore.dev>
-In-Reply-To: <292384@nixpkgs.nixlore.dev>
-References: <292384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.oxygen: fix build
+Date: Thu, 29 Feb 2024 18:57:04 +0000
+Message-ID: <292377.c1971772222@nixpkgs.nixlore.dev>
+In-Reply-To: <292377@nixpkgs.nixlore.dev>
+References: <292377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292384/commits/c90d5b6f2cbd4227b567ea1f3b1d54f102907d49
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292377#issuecomment-1971772222
+X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-kms-v2.21.2/packages/google-cloud-kms/CHANGELOG.md
----
- pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hm, looks like it did get updated for Qt6 between the time it was announced that it wasn't going to be and now. There is, however, no _Plasma_ Oxygen theme anymore, just the widget style. I'll have to test if this works.
 
-diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
-index a43835674755..deab86952e76 100644
---- a/pkgs/development/python-modules/google-cloud-kms/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "2.20.0";
-+  version = "2.21.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hvUIKtKNY97Ph6cHlekHcNH4ceBLkXTxSNBT+jzMu+0=";
-+    hash = "sha256-8GrZ38gBVE+6EYN4i5ZPawF0g6Zgkapoa1Gr0HSAbIQ=";
-   };
- 
-   nativeBuildInputs = [
+The _**plasma**_ oxygen theme is aparently shipped with plasma 6 already? Since it's installed already on my system, even without the oxygen package.

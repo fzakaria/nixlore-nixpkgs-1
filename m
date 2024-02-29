@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.urlextract: 1.8.0 -> 1.9.0
-Date: Thu, 29 Feb 2024 22:15:44 +0000
-Message-ID: <292439.patch.3900e9e1b733@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.urlextract: refactor
+Date: Thu, 29 Feb 2024 22:15:45 +0000
+Message-ID: <292439.patch.58faec2bb4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <292439@nixpkgs.nixlore.dev>
 References: <292439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292439/commits/3900e9e1b7333a77c12b043654b54d3ced9ed9b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292439/commits/58faec2bb4cdd84e2378bb2086d77112be8d7aed
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/urlextract/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/urlextract/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/urlextract/default.nix b/pkgs/development/python-modules/urlextract/default.nix
-index 90fb0d457c0a..f2a15a8a9b15 100644
+index f2a15a8a9b15..df2b134f9a65 100644
 --- a/pkgs/development/python-modules/urlextract/default.nix
 +++ b/pkgs/development/python-modules/urlextract/default.nix
-@@ -12,14 +12,14 @@
+@@ -7,13 +7,14 @@
+ , platformdirs
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ , uritools
+ }:
  
  buildPythonPackage rec {
    pname = "urlextract";
--  version = "1.8.0";
-+  version = "1.9.0";
-   format = "setuptools";
+   version = "1.9.0";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NXP2uBKBTv4GykbpHoLZhO2qPNB9qqqilqRnrZiBoDc=";
-+    hash = "sha256-cFCOArqd83LiXPBkLbNnzs4nPocSzQzngXj8XdfqANs=";
+@@ -22,6 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-cFCOArqd83LiXPBkLbNnzs4nPocSzQzngXj8XdfqANs=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     filelock
+     idna

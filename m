@@ -1,59 +1,179 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ipfs-cluster: init
-Date: Thu, 29 Feb 2024 08:40:37 +0000
-Message-ID: <292290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ipfs-cluster: init
+Date: Thu, 29 Feb 2024 08:40:38 +0000
+Message-ID: <292290.patch.950324a23eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <292290@nixpkgs.nixlore.dev>
+References: <292290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292290/commits/950324a23eafb1b9787cfed00b030d57f061573e
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow up to abandoned https://github.com/NixOS/nixpkgs/pull/100871/ by @lordcirth
-
-@lordcirth let me know if you want to be added as a module maintainer as well.
-
-CC @1000101 @mmahut
-
-## Things done
-
-* squashed and rebased on master
-* added a `default = false` for `openSwarmPort`
-* added an assertion that the service requires IPFS
-* added maintainers
-* service type changed to notify as this is supported as of v1.0.7
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sorki <srk@48.io>
 ---
+ .../manual/release-notes/rl-2505.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../network-filesystems/ipfs-cluster.nix      | 126 ++++++++++++++++++
+ 3 files changed, 129 insertions(+)
+ create mode 100644 nixos/modules/services/network-filesystems/ipfs-cluster.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292290
-base-commit: faa3ba8c02f82c036c7c8ec50cbb7b0e567d69e5
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index f9cc4337af7e..55d6f658eea4 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -204,6 +204,8 @@
+ 
+ - [Pareto Security](https://paretosecurity.com/) is an alternative to corporate compliance solutions for companies that care about security but know it doesn't have to be invasive. Available as [services.paretosecurity](#opt-services.paretosecurity.enable)
+ 
++- [ipfs-cluster](https://ipfscluster.io/), Pinset orchestration for IPFS. Available as [services.ipfs-cluster](#opt-services.ipfs-cluster.enable)
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## Backward Incompatibilities {#sec-release-25.05-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 133ca8ef8d98..8ae97b71a986 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1018,6 +1018,7 @@
+   ./services/network-filesystems/kubo.nix
+   ./services/network-filesystems/litestream/default.nix
+   ./services/network-filesystems/moosefs.nix
++  ./services/network-filesystems/ipfs-cluster.nix
+   ./services/network-filesystems/netatalk.nix
+   ./services/network-filesystems/nfsd.nix
+   ./services/network-filesystems/openafs/client.nix
+diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
+new file mode 100644
+index 000000000000..4e7db74930cb
+--- /dev/null
++++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
+@@ -0,0 +1,126 @@
++{
++  config,
++  lib,
++  pkgs,
++  options,
++  ...
++}:
++let
++  cfg = config.services.ipfs-cluster;
++
++  # secret is by envvar, not flag
++  initFlags = toString [
++    (lib.optionalString (cfg.initPeers != [ ]) "--peers")
++    (lib.strings.concatStringsSep "," cfg.initPeers)
++  ];
++in
++{
++  options = {
++
++    services.ipfs-cluster = {
++
++      enable = lib.mkEnableOption "Pinset orchestration for IPFS - requires ipfs daemon to be useful";
++
++      consensus = lib.mkOption {
++        type = lib.types.enum [
++          "raft"
++          "crdt"
++        ];
++        description = "Consensus protocol - 'raft' or 'crdt'. https://cluster.ipfs.io/documentation/guides/consensus/";
++      };
++
++      dataDir = lib.mkOption {
++        type = lib.types.str;
++        default = "/var/lib/ipfs-cluster";
++        description = "The data dir for ipfs-cluster.";
++      };
++
++      initPeers = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        description = "Peer addresses to initialize with on first run.";
++      };
++
++      openSwarmPort = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Open swarm port, secured by the cluster secret. This does not expose the API or proxy. https://cluster.ipfs.io/documentation/guides/security/";
++      };
++
++      secretFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          File containing the cluster secret in the format of EnvironmentFile as described by
++          {manpage}`systemd.exec(5)`. For example:
++          <programlisting>
++          CLUSTER_SECRET=<replaceable>...</replaceable>
++          </programlisting>
++
++          If null, a new secret will be generated on first run and stored in the data directory.
++          A secret in the correct format can also be generated by: `openssl rand -hex 32`
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.enable -> config.services.kubo.enable;
++        message = "ipfs-cluster requires ipfs - configure and enable services.kubo";
++      }
++    ];
++
++    environment.systemPackages = [ pkgs.ipfs-cluster ];
++
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' - ${config.services.kubo.user} ${config.services.kubo.group} - -"
++    ];
++
++    systemd.services.ipfs-cluster-init = {
++      path = [
++        "/run/wrappers"
++        pkgs.ipfs-cluster
++      ];
++      environment.IPFS_CLUSTER_PATH = cfg.dataDir;
++      wantedBy = [ "default.target" ];
++
++      serviceConfig = {
++        ExecStart = [
++          "${lib.getExe' pkgs.ipfs-cluster "ipfs-cluster-service"} init --consensus ${cfg.consensus} ${initFlags}"
++        ];
++        Type = "oneshot";
++        RemainAfterExit = true;
++        User = config.services.kubo.user;
++        Group = config.services.kubo.group;
++        EnvironmentFile = lib.mkIf (cfg.secretFile != null) cfg.secretFile;
++      };
++      # only run once (= when the data directory is empty)
++      unitConfig.ConditionDirectoryNotEmpty = "!${cfg.dataDir}";
++    };
++
++    systemd.services.ipfs-cluster = {
++      environment.IPFS_CLUSTER_PATH = cfg.dataDir;
++      wantedBy = [ "multi-user.target" ];
++
++      wants = [ "ipfs-cluster-init.service" ];
++      after = [ "ipfs-cluster-init.service" ];
++
++      serviceConfig = {
++        Type = "notify";
++        ExecStart = [ "${lib.getExe' pkgs.ipfs-cluster "ipfs-cluster-service"} daemon" ];
++        User = config.services.kubo.user;
++        Group = config.services.kubo.group;
++      };
++    };
++
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openSwarmPort [ 9096 ];
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [
++      sorki
++    ];
++  };
++}

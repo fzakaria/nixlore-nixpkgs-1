@@ -1,19 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flatpak: pass system icons and fonts
-Date: Tue, 27 Feb 2024 20:50:52 +0000
-Message-ID: <262462.r1904781694@nixpkgs.nixlore.dev>
-In-Reply-To: <262462@nixpkgs.nixlore.dev>
-References: <262462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tinygo: 0.30.0 -> 0.31.1
+Date: Thu, 29 Feb 2024 17:15:44 +0000
+Message-ID: <262346.c1971598790@nixpkgs.nixlore.dev>
+In-Reply-To: <262346@nixpkgs.nixlore.dev>
+References: <262346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262462#pullrequestreview-1904781694
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262346#issuecomment-1971598790
+X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+I've updated the package to the v0.31.1, which is our last release. It is now ready for review.

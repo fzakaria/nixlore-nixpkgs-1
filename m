@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "HippieMitch" <HippieMitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langsmith: 0.1.8 -> 0.1.10
-Date: Thu, 29 Feb 2024 05:23:46 +0000
-Message-ID: <291969.closed.1709184226@nixpkgs.nixlore.dev>
-In-Reply-To: <291969@nixpkgs.nixlore.dev>
-References: <291969@nixpkgs.nixlore.dev>
+Subject: Re: `phpcbf` is now deprecated, use `php-codesniffer` instead which contains both `phpcs` and `phpcbf`.
+Date: Thu, 29 Feb 2024 05:24:05 +0000
+Message-ID: <292006.c1970427176@nixpkgs.nixlore.dev>
+In-Reply-To: <292006@nixpkgs.nixlore.dev>
+References: <292006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291969
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292006#issuecomment-1970427176
+X-GitHub-Login: HippieMitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks!  Sorry this was in the wrong place.  I realize it is technically a build error and not a bug, but I just couldn't pinpoint the responsible package.  I will try --show-trace with issues in the future.

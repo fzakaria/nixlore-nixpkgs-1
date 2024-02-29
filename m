@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ausweisapp: 2.0.3 -> 2.1.0
-Date: Thu, 29 Feb 2024 17:54:52 +0000
-Message-ID: <292370.patch.704ca6186007@nixpkgs.nixlore.dev>
-In-Reply-To: <292370@nixpkgs.nixlore.dev>
-References: <292370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cheetah3: 3.3.3 -> 3.3.3.post1
+Date: Thu, 29 Feb 2024 18:02:24 +0000
+Message-ID: <292239.c1971673564@nixpkgs.nixlore.dev>
+In-Reply-To: <292239@nixpkgs.nixlore.dev>
+References: <292239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292370/commits/704ca6186007f307c492858282def4b5393a36ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292239#issuecomment-1971673564
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ausweisapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 292239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/ausweisapp/default.nix b/pkgs/applications/misc/ausweisapp/default.nix
-index 25599f383819..f00271bf7233 100644
---- a/pkgs/applications/misc/ausweisapp/default.nix
-+++ b/pkgs/applications/misc/ausweisapp/default.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ausweisapp";
--  version = "2.0.3";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Governikus";
-     repo = "AusweisApp2";
-     rev = finalAttrs.version;
--    hash = "sha256-pnGtlNXwYNG+m3mmo815dqp2i098I/i7EKdLrDm/Su8=";
-+    hash = "sha256-wgVu5Yr65Gu1z5SEWy5l4B6UiI5bIobBfZLhL7s+SRE=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages failed to build:
+
+- mongodb (mongodb-6_0)
+- mongodb-5_0
+
+  7 packages built:
+
+- mongodb-4_4
+- python311Packages.cheetah3
+- python311Packages.cheetah3.dist
+- python312Packages.cheetah3
+- python312Packages.cheetah3.dist
+- sabnzbd
+- sickgear
+
+Failure is due to my machine lacking avx or whatever (SIGILL).

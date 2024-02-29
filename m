@@ -1,17 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer-tools: mention PulseAudio+PipeWire instead of ALSA+PulseAudio in generated config
-Date: Wed, 28 Feb 2024 17:30:35 +0000
-Message-ID: <271668.r1906861700@nixpkgs.nixlore.dev>
-In-Reply-To: <271668@nixpkgs.nixlore.dev>
-References: <271668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [DO NOT MERGE/FOR REVIEW/DISCUSSION] zfs_2_1: support Linux 6.7
+Date: Thu, 29 Feb 2024 23:12:23 +0000
+Message-ID: <271703.c1972129347@nixpkgs.nixlore.dev>
+In-Reply-To: <271703@nixpkgs.nixlore.dev>
+References: <271703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271668#pullrequestreview-1906861700
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271703#issuecomment-1972129347
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+2.1.15 has support for it, closing in the meantime.

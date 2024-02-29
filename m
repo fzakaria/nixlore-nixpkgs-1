@@ -1,78 +1,51 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: xdg-utils (aarch64-linux cross)
-Date: Thu, 29 Feb 2024 19:11:48 +0000
-Message-ID: <292393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.neo4j: 5.17.0 -> 5.18.0
+Date: Thu, 29 Feb 2024 19:13:02 +0000
+Message-ID: <292394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292393
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/neo4j/neo4j-python-driver/compare/refs/tags/5.17.0...5.18.0
 
-Steps to reproduce the behavior:
-1. `nix-build -A pkgsCross.aarch64-multiplatform.xdg-utils -j1 --cores 16`
+Changelog: https://github.com/neo4j/neo4j-python-driver/releases/tag/5.18.0
 
-### Build log
-A lot of similar failures via `binlore`/`yallback`/`resholve`.
-```
-building '/nix/store/7qdf9vjpizykfkwz7jfrdl9vvkp9d7sv-xdg-user-dirs-aarch64-unknown-linux-gnu-0.18-binlore.drv'...
-generating binlore for /nix/store/7731h00maa974hx6hd1pa2cac14l3lii-xdg-user-dirs-aarch64-unknown-linux-gnu-0.18 by running:
-/nix/store/g9cip59gy4vips6wfgnn8k0ds6ycw6ba-yara-aarch64-unknown-linux-gnu-4.4.0/bin/yara --scan-list --recursive /nix/store/pj1yyp67mw43x0wib284ywgifll6rink-source/execers.yar <(printf '%s\n' /nix/store/7731h00maa974hx6hd1pa2cac14l3lii-xdg-user-dirs-aarch64-unknown-linux-gnu-0.18/{bin,lib,libexec}) | /nix/store/6f8b71wahxqn95013rrbji8j7x44zl0n-yallback-aarch64-unknown-linux-gnu-0.2.0/bin/yallback /nix/store/pj1yyp67mw43x0wib284ywgifll6rink-source/execers.yall
-/build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90: line 21: /nix/store/g9cip59gy4vips6wfgnn8k0ds6ycw6ba-yara-aarch64-unknown-linux-gnu-4.4.0/bin/yara: cannot execute binary file: Exec format error
-/nix/store/6f8b71wahxqn95013rrbji8j7x44zl0n-yallback-aarch64-unknown-linux-gnu-0.2.0/bin/.yallback-wrapped: line 4: shopt: progcomp: invalid shell option name
-/nix/store/pj1yyp67mw43x0wib284ywgifll6rink-source/execers.yall: line 8: /nix/store/f1j59l21z68vr1ds4garm518czs328nc-coreutils-aarch64-unknown-linux-gnu-9.4/bin/mktemp: cannot execute binary file: Exec format error
-/nix/store/pj1yyp67mw43x0wib284ywgifll6rink-source/execers.yall: line 8: /nix/store/f1j59l21z68vr1ds4garm518czs328nc-coreutils-aarch64-unknown-linux-gnu-9.4/bin/mktemp: cannot execute binary file: Exec format error
-/nix/store/6f8b71wahxqn95013rrbji8j7x44zl0n-yallback-aarch64-unknown-linux-gnu-0.2.0/bin/.yallback-wrapped: line 31: compgen: command not found
-/nix/store/6f8b71wahxqn95013rrbji8j7x44zl0n-yallback-aarch64-unknown-linux-gnu-0.2.0/bin/.yallback-wrapped: line 31: /nix/store/f1j59l21z68vr1ds4garm518czs328nc-coreutils-aarch64-unknown-linux-gnu-9.4/bin/sort: cannot execute binary file: Exec format error
-/nix/store/6f8b71wahxqn95013rrbji8j7x44zl0n-yallback-aarch64-unknown-linux-gnu-0.2.0/bin/.yallback-wrapped: line 159: /nix/store/f1j59l21z68vr1ds4garm518czs328nc-coreutils-aarch64-unknown-linux-gnu-9.4/bin/sort: cannot execute binary file: Exec format error
-/nix/store/pj1yyp67mw43x0wib284ywgifll6rink-source/execers.yall: line 54: /nix/store/f1j59l21z68vr1ds4garm518czs328nc-coreutils-aarch64-unknown-linux-gnu-9.4/bin/sort: cannot execute binary file: Exec format error
-/nix/store/pj1yyp67mw43x0wib284ywgifll6rink-source/execers.yall: line 55: /nix/store/f1j59l21z68vr1ds4garm518czs328nc-coreutils-aarch64-unknown-linux-gnu-9.4/bin/sort: cannot execute binary file: Exec format error
-note: keeping build directory '/var/buildroot/nix-build-xdg-user-dirs-aarch64-unknown-linux-gnu-0.18-binlore.drv-3'
-```
-### Additional context
-1. `xdg-utils` depends on procmail, which also fail to cross-build
-2. Following change fix some issues, but uncover more `resholve` stuff
-```diff
-diff --git a/pkgs/development/tools/analysis/binlore/default.nix b/pkgs/development/tools/analysis/binlore/default.nix
-index 54ea108b7d46..ecc4399a4641 100644
---- a/pkgs/development/tools/analysis/binlore/default.nix
-+++ b/pkgs/development/tools/analysis/binlore/default.nix
-@@ -1,8 +1,7 @@
- { lib
- , fetchFromGitHub
- , runCommand
--, yallback
--, yara
-+, buildPackages
- }:
- 
- /* TODO/CAUTION:
-@@ -27,6 +26,7 @@ that down will almost certainly mean reworking the API.
- */
- 
- let
-+  inherit (buildPackages) yara yallback;
-   src = fetchFromGitHub {
-     owner = "abathur";
-     repo = "binlore";
-```
-### Notify maintainers
+## Description of changes
 
-/cc @K900
-also /cc @emilylange because it affecting chromium cross-build (sorry for bothering you)
+## Things done
 
-### Metadata
-Verified on  575147aed746e3230b46795176e50645b8fe8387 (origin/master, origin/HEAD)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/292393
+GitHub: https://github.com/NixOS/nixpkgs/pull/292394
+base-commit: 71799e1ad3e9d4cf8ded1d4e269b4e20c00e9b28

@@ -1,16 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] staging-next-23.11 iteration 5 - 2024-02-25
-Date: Thu, 29 Feb 2024 11:43:19 +0000
-Message-ID: <291328.c1970960409@nixpkgs.nixlore.dev>
-In-Reply-To: <291328@nixpkgs.nixlore.dev>
-References: <291328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vlc-bin: init at 3.0.20
+Date: Thu, 29 Feb 2024 12:01:01 +0000
+Message-ID: <291405.rc1507465727@nixpkgs.nixlore.dev>
+In-Reply-To: <291405.rc1506778065@nixpkgs.nixlore.dev>
+References: <291405@nixpkgs.nixlore.dev> <291405.rc1506778065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291328#issuecomment-1970960409
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291405#discussion_r1507465727
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `diffoscope` regressed some tests: https://hydra.nixos.org/build/251218114
-  I'd /cc @trofi and @RaitoBezarius for that, based on recent history and .maintainers.
+> diff --git a/pkgs/by-name/vl/vlc-bin-macos/package.nix b/pkgs/by-name/vl/vlc-bin-macos/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Cross-platform media player and streaming server; precompiled binary for MacOS, repacked from official website";
+> +    homepage = "https://www.videolan.org/vlc/";
+> +    downloadPage = "https://www.videolan.org/vlc/download-macosx.html";
+> +    license = lib.licenses.lgpl21Plus;
+> +    maintainers = with lib.maintainers; [ ];
+
+I'd gladly maintain it. 😃

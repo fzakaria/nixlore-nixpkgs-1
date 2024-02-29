@@ -1,31 +1,23 @@
-From: "Samuel Tardieu" <sam@rfc1149.net>
+From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services/pipewire: fix wireplumber assertion message
-Date: Thu, 29 Feb 2024 10:06:53 +0000
-Message-ID: <292307.patch.f66bba4dcf0a@nixpkgs.nixlore.dev>
-In-Reply-To: <292307@nixpkgs.nixlore.dev>
-References: <292307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Thu, 29 Feb 2024 10:09:01 +0000
+Message-ID: <292144.rc1507331870@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.rc1507211140@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.rc1507211140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292307/commits/f66bba4dcf0a58c198cc31ccdbebe2edcd799922
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1507331870
+X-GitHub-Login: Sanskarzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/pipewire/wireplumber.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "kyverno-chainsaw";
+> +  version = "0.1.6";
 
-diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-index 99aea8facb16..27861858f619 100644
---- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
-+++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-@@ -108,7 +108,7 @@ in
-                   )
-                   config.environment.etc
-               )) == 1;
--          message = "Using `environment.etc.\"wireplumber<...>\"` directly is no longer supported in 24.05. Use `services.wireplumber.configPackages` instead.";
-+          message = "Using `environment.etc.\"wireplumber<...>\"` directly is no longer supported in 24.05. Use `services.pipewire.wireplumber.configPackages` instead.";
-         }
-       ];
- 
+okay i will check regularly after release

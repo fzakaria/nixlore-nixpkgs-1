@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: dlopen libsoup_3 with an absolute path
-Date: Thu, 29 Feb 2024 18:22:10 +0000
-Message-ID: <276408.rc1508002101@nixpkgs.nixlore.dev>
-In-Reply-To: <276408.patch.f465c29e045b@nixpkgs.nixlore.dev>
-References: <276408@nixpkgs.nixlore.dev> <276408.patch.f465c29e045b@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 18:26:18 +0000
+Message-ID: <276408.rc1508006507@nixpkgs.nixlore.dev>
+In-Reply-To: <276408.rc1508002101@nixpkgs.nixlore.dev>
+References: <276408@nixpkgs.nixlore.dev> <276408.rc1508002101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#discussion_r1508002101
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#discussion_r1508006507
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      libshout
 > +    libxml2
 
-Why is this added?  I fail to see any reason or comment about it.
+libsoup_3 does not propagate it.

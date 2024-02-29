@@ -1,62 +1,44 @@
-From: "mrtnvgr" <root@unixis.fun>
+From: "ibbem" <ibbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iso-image: expose boot entries
-Date: Thu, 29 Feb 2024 16:36:08 +0000
-Message-ID: <292357.patch.d27ad5cd68d8@nixpkgs.nixlore.dev>
-In-Reply-To: <292357@nixpkgs.nixlore.dev>
-References: <292357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agda: Remove `--local-interfaces` workaround
+Date: Thu, 29 Feb 2024 16:38:16 +0000
+Message-ID: <292126.rc1507874328@nixpkgs.nixlore.dev>
+In-Reply-To: <292126.rc1506387886@nixpkgs.nixlore.dev>
+References: <292126@nixpkgs.nixlore.dev> <292126.rc1506387886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292357/commits/d27ad5cd68d8aea0a1e94817e3532bf51bf058b1
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292126#discussion_r1507874328
+X-GitHub-Login: ibbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will allow users to specify and override boot entries.
-E.g. creating a boot variant with `toram` flag to increase performance.
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 24 ++++++++++++--------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/build-support/agda/lib.nix b/pkgs/build-support/agda/lib.nix
+> @@ -6,7 +6,7 @@
+>    * interfaceFile "Everything.agda" == "Everything.agdai"
+>    * interfaceFile "src/Everything.lagda.tex" == "src/Everything.agdai"
+>    */
+> -  interfaceFile = agdaFile: lib.head (builtins.match ''(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
+> +  interfaceFile = agdaVersion: agdaFile: "./_build/" + agdaVersion + "/agda/" + lib.head (builtins.match ''./(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 6adb94e09aff..75fa6d725290 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -62,15 +62,7 @@ let
-     };
- 
-   in
--    menuBuilderGrub2
--    finalCfg
--    [
--      { class = "installer"; }
--      { class = "nomodeset"; params = "nomodeset"; }
--      { class = "copytoram"; params = "copytoram"; }
--      { class = "debug";     params = "debug"; }
--    ]
--  ;
-+    menuBuilderGrub2 finalCfg config.isoImage.bootEntries;
- 
-   # Timeout in syslinux is in units of 1/10 of a second.
-   # null means max timeout (35996, just under 1h in 1/10 seconds)
-@@ -706,6 +698,20 @@ in
-       '';
-     };
- 
-+    isoImage.bootEntries = mkOption {
-+      default = [
-+        { class = "installer"; }
-+        { class = "nomodeset"; params = "nomodeset"; }
-+        { class = "copytoram"; params = "copytoram"; }
-+        { class = "debug";     params = "debug"; }
-+      ];
-+      example = [ { class = "toram"; params = "toram"; } ];
-+      type = with types; listOf (attrsOf (uniq str));
-+      description = lib.mdDoc ''
-+        List of boot entries with params.
-+      '';
-+    };
-+
-   };
- 
-   # store them in lib so we can mkImageMediaOverride the
+Excerpt from `git log`:
+
+> commit 226299e1a2e8dbc9ee8b10042182d8a1f47d7f16
+> Author: Alexander Ben Nasrallah <me@abn.sh>
+> Date:   Mon Jan 18 20:01:31 2021 +0100
+>
+>     agdaPackages.mkDerivation: don't install Everything module
+>
+>     The Everthing module is not part of a library and should therefore
+>     not be copied to the nix store.
+>
+>     This is particularly bad, if the Everything module is defined in
+>     an agda library included directory, e.g. consider an agda-lib with
+>
+>         include: .
+>
+>     and Everything.agda in the project root (.), in which case the
+>     Everything module would become part of the library.
+>     If multiple such projects are in the dependency tree, the Everything
+>     module becomes ambiguous and the build would fail.
+
+However, in the case of 1lab and agdarsec the everything file kind of act as documentation so I'm not sure what should be done there.

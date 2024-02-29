@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devspace: 6.3.11 -> 6.3.12
-Date: Thu, 29 Feb 2024 19:44:25 +0000
-Message-ID: <292398.patch.89b7b7a115ef@nixpkgs.nixlore.dev>
-In-Reply-To: <292398@nixpkgs.nixlore.dev>
-References: <292398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-pubsub: 2.19.6 -> 2.19.7
+Date: Thu, 29 Feb 2024 19:45:55 +0000
+Message-ID: <292381.c1971842315@nixpkgs.nixlore.dev>
+In-Reply-To: <292381@nixpkgs.nixlore.dev>
+References: <292381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292398/commits/89b7b7a115eff006664c57ff30f79c7dd5ea8377
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292381#issuecomment-1971842315
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/devspace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 292381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
-index 93707f993cd5..4a1393f79d46 100644
---- a/pkgs/development/tools/misc/devspace/default.nix
-+++ b/pkgs/development/tools/misc/devspace/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "devspace";
--  version = "6.3.11";
-+  version = "6.3.12";
- 
-   src = fetchFromGitHub {
-     owner = "devspace-sh";
-     repo = "devspace";
-     rev = "v${version}";
--    hash = "sha256-g+M34y7GTbQ8FyO4BieNYgo68ZE5x3hyXiMJrx6Nqug=";
-+    hash = "sha256-tnkMXB0BWavSZF3HEdvtCE42zgcHNRGI5CdK3RDvv9c=";
-   };
- 
-   vendorHash = null;
+  4 packages marked as broken and skipped:
+
+- python312Packages.google-cloud-pubsub
+- python312Packages.google-cloud-pubsub.dist
+- python312Packages.google-nest-sdm
+- python312Packages.google-nest-sdm.dist
+
+  6 packages built:
+
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist

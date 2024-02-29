@@ -1,15 +1,15 @@
-From: "cboylan" <cboylan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libafs.ko module fails to load on AARCH64 with 'unsupported RELA relocation: 311'
-Date: Wed, 28 Feb 2024 22:11:38 +0000
-Message-ID: <284501.c1970005777@nixpkgs.nixlore.dev>
-In-Reply-To: <284501@nixpkgs.nixlore.dev>
-References: <284501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: remove unused perl dependency
+Date: Thu, 29 Feb 2024 18:27:02 +0000
+Message-ID: <284370.merged.1709231222@nixpkgs.nixlore.dev>
+In-Reply-To: <284370@nixpkgs.nixlore.dev>
+References: <284370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284501#issuecomment-1970005777
-X-GitHub-Login: cboylan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284370
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a heads up https://gerrit.openafs.org/#/c/15668/ should fix this problem.
+Merged into staging as 4ea1e038d70cf0dab2c0ccf72aee9f5ec12a1661.

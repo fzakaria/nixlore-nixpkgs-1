@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsonpath: 0.8.6 -> 0.8.7
-Date: Thu, 29 Feb 2024 22:23:36 +0000
-Message-ID: <292443.patch.7d8db8024153@nixpkgs.nixlore.dev>
-In-Reply-To: <292443@nixpkgs.nixlore.dev>
-References: <292443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.userpath: 1.9.1 -> 1.9.2
+Date: Thu, 29 Feb 2024 22:23:51 +0000
+Message-ID: <292440.r1909982275@nixpkgs.nixlore.dev>
+In-Reply-To: <292440@nixpkgs.nixlore.dev>
+References: <292440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292443/commits/7d8db80241538d3fb9a196f56955c3f022ea3d3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292440#pullrequestreview-1909982275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/rsonpath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
-index 26b25b1b5d94..1d673ae35ded 100644
---- a/pkgs/development/tools/misc/rsonpath/default.nix
-+++ b/pkgs/development/tools/misc/rsonpath/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rsonpath";
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "v0ldek";
-     repo = "rsonpath";
-     rev = "v${version}";
--    hash = "sha256-p1cbxEvnV5vR1fznNbglHfKa53DboIFJqEWAXBLoQ+s=";
-+    hash = "sha256-AMnUErmufHc05MxHru/b4mFHH+HF9jfhoNi8yIejc64=";
-   };
- 
--  cargoHash = "sha256-rVJbrHsbSF8ZF44gmCUFxlGGhloC/kLBT5vSJjglxHE=";
-+  cargoHash = "sha256-flMzNxA1NWGy4ea7/dmPiEKspBmVuy82VPe5r8jaEGg=";
- 
-   cargoBuildFlags = [ "-p=rsonpath" ];
-   cargoTestFlags = cargoBuildFlags;
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

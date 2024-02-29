@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.eventlet: 0.33.3 -> 0.35.2
-Date: Wed, 28 Feb 2024 19:52:14 +0000
-Message-ID: <290272.merged.1709149934@nixpkgs.nixlore.dev>
-In-Reply-To: <290272@nixpkgs.nixlore.dev>
-References: <290272@nixpkgs.nixlore.dev>
+Subject: Re: `git clone` fails inside dockerTools.buildNixShellImage
+Date: Thu, 29 Feb 2024 00:09:41 +0000
+Message-ID: <290400.c1970142877@nixpkgs.nixlore.dev>
+In-Reply-To: <290400@nixpkgs.nixlore.dev>
+References: <290400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290400#issuecomment-1970142877
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5134b74edfb4fd8aab15254c42dc8c362a1505b7.
+Ohh good catch. Could you make a PR to also set `NIX_SSL_CERT_FILE` for `buildNixShellImage`?
+
+Right below https://github.com/NixOS/nixpkgs/blob/34bab064075b1eab277f8323f25fc99c4043c7a3/pkgs/build-support/docker/default.nix#L1199-L1200

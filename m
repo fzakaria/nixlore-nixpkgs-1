@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang: don't set -march for overridden target
-Date: Thu, 29 Feb 2024 09:38:09 +0000
-Message-ID: <291901.c1970754950@nixpkgs.nixlore.dev>
-In-Reply-To: <291901@nixpkgs.nixlore.dev>
-References: <291901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: 2.5.0 -> 2.5.2
+Date: Thu, 29 Feb 2024 09:38:28 +0000
+Message-ID: <291683.c1970755551@nixpkgs.nixlore.dev>
+In-Reply-To: <291683@nixpkgs.nixlore.dev>
+References: <291683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291901#issuecomment-1970754950
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291683#issuecomment-1970755551
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really — I just needed to know that I hadn't somehow completely broken the compiler wrapper.  That sounds like a decent test — let me know when it's done?
+`2.5.2` is released to address missing include. Ready for review.

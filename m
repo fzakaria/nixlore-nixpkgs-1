@@ -1,19 +1,30 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-ssh: Generate host keys if not set
-Date: Thu, 29 Feb 2024 14:06:41 +0000
-Message-ID: <292036.r1908979309@nixpkgs.nixlore.dev>
-In-Reply-To: <292036@nixpkgs.nixlore.dev>
-References: <292036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libshumate: support cross compilation
+Date: Thu, 29 Feb 2024 14:07:54 +0000
+Message-ID: <291947.rc1507644075@nixpkgs.nixlore.dev>
+In-Reply-To: <291947.patch.d61c83b4dfbc@nixpkgs.nixlore.dev>
+References: <291947@nixpkgs.nixlore.dev> <291947.patch.d61c83b4dfbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292036#pullrequestreview-1908979309
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291947#discussion_r1507644075
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libshumate/default.nix b/pkgs/development/libraries/libshumate/default.nix
+> @@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
+>      sha256 = "+h0dKLECtvfsxwD5aRTIgiNI9jG/tortUJYFiYMe60g=";
+>    };
+>  
+> +  # build pkg-config is required to find native gi-docgen when cross compiling
+> +  depsBuildBuild = [ pkg-config ];
 
-Looks like a nice change, with one minor suggestion on wording for the docs :slightly_smiling_face:
+Maybe the following for more uniform style and to avoid dissociating the comment when more are added.
 
-Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
+```suggestion
+  depsBuildBuild = [
+    # required to find native gi-docgen when cross compiling
+    pkg-config
+  ];
+```

@@ -1,48 +1,94 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdsh: 0.7.0 -> 0.8.0
-Date: Thu, 29 Feb 2024 14:38:31 +0000
-Message-ID: <292345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdsh: 0.7.0 -> 0.8.0
+Date: Thu, 29 Feb 2024 14:38:32 +0000
+Message-ID: <292345.patch.e3597ddd55ae@nixpkgs.nixlore.dev>
+In-Reply-To: <292345@nixpkgs.nixlore.dev>
+References: <292345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292345/commits/e3597ddd55aebec64c85f8464bac8d574693251b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package upgrade and move to pkgs/by-name
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And also move it to pkgs/by-name
 ---
+ pkgs/by-name/md/mdsh/package.nix              | 23 +++++++++++++++++++
+ .../tools/documentation/mdsh/default.nix      | 23 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 23 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/md/mdsh/package.nix
+ delete mode 100644 pkgs/development/tools/documentation/mdsh/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292345
-base-commit: 51363e5c0d9fc457f5ceb2df210be855e410ddb6
+diff --git a/pkgs/by-name/md/mdsh/package.nix b/pkgs/by-name/md/mdsh/package.nix
+new file mode 100644
+index 000000000000..e97b8eee51fe
+--- /dev/null
++++ b/pkgs/by-name/md/mdsh/package.nix
+@@ -0,0 +1,23 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mdsh";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "zimbatm";
++    repo = "mdsh";
++    rev = "v${version}";
++    hash = "sha256-ammLbKEKXDSuZMr4DwPpcRSkKh7BzNC+4ZRCqTNNCQk=";
++  };
++
++  cargoHash = "sha256-wLHMccxk3ceZyGK27t5Kyal48yj9dQNgmEHjH9hR9Pc=";
++
++  meta = with lib; {
++    description = "Markdown shell pre-processor";
++    homepage = "https://github.com/zimbatm/mdsh";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ zimbatm ];
++    mainProgram = "mdsh";
++  };
++}
+diff --git a/pkgs/development/tools/documentation/mdsh/default.nix b/pkgs/development/tools/documentation/mdsh/default.nix
+deleted file mode 100644
+index 654721c50ea9..000000000000
+--- a/pkgs/development/tools/documentation/mdsh/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, fetchFromGitHub, rustPlatform }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "mdsh";
+-  version = "0.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "zimbatm";
+-    repo = "mdsh";
+-    rev = "v${version}";
+-    hash = "sha256-Y8ss/aw01zpgM6Z6fCGshP21kcdSOTVG/VqL8H3tlls=";
+-  };
+-
+-  cargoSha256 = "sha256-8o4gN6mqUU+o80IqlAYAD5qpZBSQ/FY5HoNbpwzTm0A=";
+-
+-  meta = with lib; {
+-    description = "Markdown shell pre-processor";
+-    homepage = "https://github.com/zimbatm/mdsh";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ zimbatm ];
+-    mainProgram = "mdsh";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4f6fd0c3476..b27b4911dc1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10749,8 +10749,6 @@ with pkgs;
+ 
+   mbuffer = callPackage ../tools/misc/mbuffer { };
+ 
+-  mdsh = callPackage ../development/tools/documentation/mdsh { };
+-
+   mecab =
+     let
+       mecab-nodic = callPackage ../tools/text/mecab/nodic.nix { };

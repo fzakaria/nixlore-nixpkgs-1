@@ -1,19 +1,48 @@
-From: "Chobbes" <Chobbes@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pipewire: add configPackages options
-Date: Thu, 29 Feb 2024 20:41:22 +0000
-Message-ID: <282377.c1971923433@nixpkgs.nixlore.dev>
-In-Reply-To: <282377@nixpkgs.nixlore.dev>
-References: <282377@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: onnxruntime
+Date: Thu, 29 Feb 2024 23:55:39 +0000
+Message-ID: <282465.c1972169946@nixpkgs.nixlore.dev>
+In-Reply-To: <282465@nixpkgs.nixlore.dev>
+References: <282465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377#issuecomment-1971923433
-X-GitHub-Login: Chobbes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282465#issuecomment-1972169946
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think it would be really helpful to have an example of how to update existing configurations when an option is deprecated. I know what file I want added to my wireplumber config, but I don't know how to add that with the new changes because it's not just a renaming of an option.
+In addition, if you build with `cudaSupport = true`, the derivation doesn't even evaluate:
 
-Also, I could be mistaken, but I think the error message should say `services.pipewire.wireplumber.configPackages` instead of `services.wireplumber.configPackages`?
+```
+       … while evaluating derivation 'onnxruntime-1.16.3'
+         whose name attribute is located at /nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source/pkgs/stdenv/generic/make-derivation.nix:353:7
 
-Also would it be possible to deprecate the option before removing the existing functionality to give people a window to migrate?
+       … while evaluating attribute 'cmakeFlags' of derivation 'onnxruntime-1.16.3'
+         at /nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source/pkgs/stdenv/generic/make-derivation.nix:417:7:
+          416|
+          417|       cmakeFlags =
+             |       ^
+          418|         cmakeFlags
+
+       … from call site
+         at /nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source/pkgs/development/libraries/onnxruntime/default.nix:190:6:
+          189|   ] ++ lib.optionals cudaSupport [
+          190|     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass)
+             |      ^
+          191|     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn)
+
+       … while calling 'cmakeFeature'
+         at /nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source/lib/strings.nix:812:27:
+          811|   */
+          812|   cmakeFeature = feature: value:
+             |                           ^
+          813|     assert (lib.isString feature);
+
+       error: assertion '((lib).isString value)' failed
+       at /nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source/lib/strings.nix:814:5:
+          813|     assert (lib.isString feature);
+          814|     assert (lib.isString value);
+             |     ^
+          815|     cmakeOptionType "string" feature value;
+```

@@ -1,17 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron cross-compilation failed
-Date: Thu, 29 Feb 2024 16:58:25 +0000
-Message-ID: <292346.c1971567335@nixpkgs.nixlore.dev>
-In-Reply-To: <292346@nixpkgs.nixlore.dev>
-References: <292346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] griffe: 0.40.1 -> 0.41.0
+Date: Thu, 29 Feb 2024 17:01:09 +0000
+Message-ID: <292331.r1909419946@nixpkgs.nixlore.dev>
+In-Reply-To: <292331@nixpkgs.nixlore.dev>
+References: <292331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292346#issuecomment-1971567335
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292331#pullrequestreview-1909419946
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange I have some time to check/debug, but like to have some hinting as well (some parts of process of chromium/electron build looks pretty cryptic). And yes, full build of electron take ~12 hours for me (using 16-20 cores).
+Approved.
 
-I'll meanwhile check what prevent cross build on master (some depends failed to cross-build -- `binlore` and `yallback`, would go fix them to check if problems affect master or not)
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

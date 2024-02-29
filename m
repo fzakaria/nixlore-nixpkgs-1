@@ -1,49 +1,47 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] policycoreutils: 3.3 -> 3.6
-Date: Thu, 29 Feb 2024 00:36:18 +0000
-Message-ID: <292192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] policycoreutils: 3.3 -> 3.6
+Date: Thu, 29 Feb 2024 00:36:19 +0000
+Message-ID: <292192.patch.d28551252b78@nixpkgs.nixlore.dev>
+In-Reply-To: <292192@nixpkgs.nixlore.dev>
+References: <292192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292192/commits/d28551252b7896dfe100898acd22f1c0f6bd32ae
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fix #292143.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/policycoreutils/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292192
-base-commit: 5bcb0e67ea412db217d707097cef69a41ee7782d
+diff --git a/pkgs/os-specific/linux/policycoreutils/default.nix b/pkgs/os-specific/linux/policycoreutils/default.nix
+index 33875049747d..5fdb3583b5cf 100644
+--- a/pkgs/os-specific/linux/policycoreutils/default.nix
++++ b/pkgs/os-specific/linux/policycoreutils/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "policycoreutils";
+-  version = "3.3";
++  version = "3.6";
+   inherit (libsepol) se_url;
+ 
+   src = fetchurl {
+     url = "${se_url}/${version}/policycoreutils-${version}.tar.gz";
+-    sha256 = "0y0hl32b2ks7r0fhbx3k2j1gqqms5aplyasjs3fz50caxl6096a1";
++    hash = "sha256-p2rEMepAo1qDFkzpAHkJwcbBL9EFZif2IhROSnBcCiw=";
+   };
+ 
+   postPatch = ''
+@@ -15,8 +15,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace po/Makefile \
+        --replace /usr/bin/install install --replace /usr/share /share
+     substituteInPlace newrole/Makefile --replace /usr/share /share
+-
+-    sed -i -e '39i#include <crypt.h>' run_init/run_init.c
+   '';
+ 
+   nativeBuildInputs = [ gettext ];

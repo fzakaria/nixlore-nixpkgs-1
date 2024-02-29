@@ -1,39 +1,38 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] dcgm: fix build by using static yaml-cpp
-Date: Thu, 29 Feb 2024 23:20:30 +0000
-Message-ID: <292459.patch.ca5b44fbd011@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] dcgm: 3.2.5 -> 3.3.5
+Date: Thu, 29 Feb 2024 23:20:31 +0000
+Message-ID: <292459.patch.f7b4ce1cfe07@nixpkgs.nixlore.dev>
 In-Reply-To: <292459@nixpkgs.nixlore.dev>
 References: <292459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459/commits/ca5b44fbd011933618be66ad9bd40decf0aa9192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459/commits/f7b4ce1cfe07acb31191fed323e306afa0fe5799
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dcgm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/dcgm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-index f3ebdf1427eb..63fb669d922c 100644
+index 63fb669d922c..7017c34a7ddd 100644
 --- a/pkgs/os-specific/linux/dcgm/default.nix
 +++ b/pkgs/os-specific/linux/dcgm/default.nix
-@@ -26,6 +26,7 @@ let
-   });
+@@ -86,13 +86,13 @@ let
+ # C.f. https://github.com/NVIDIA/DCGM/blob/7e1012302679e4bb7496483b32dcffb56e528c92/dcgmbuild/build.sh#L22
+ in gcc11Stdenv.mkDerivation rec {
+   pname = "dcgm";
+-  version = "3.2.5"; # N.B: If you change this, be sure prometheus-dcgm-exporter supports this version.
++  version = "3.3.5"; # N.B: If you change this, be sure prometheus-dcgm-exporter supports this version.
  
-   jsoncpp-static = jsoncpp.override { enableStatic = true; };
-+  yaml-cpp-static = yaml-cpp.override { static = true; };
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "DCGM";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iMyYOr3dSpdRV2S/TlB/tEOAWYhK09373ZRbd5vzogQ=";
++    hash = "sha256-n/uWvgvxAGfr1X51XgtHfFGDOO5AMBSV5UWQQpsylpg=";
+   };
  
-   # DCGM depends on 3 different versions of CUDA at the same time.
-   # The runtime closure, thankfully, is quite small because most things
-@@ -123,7 +124,7 @@ in gcc11Stdenv.mkDerivation rec {
-     fmt_9
-     jsoncpp-static
-     libevent-nossl-static
--    yaml-cpp
-+    yaml-cpp-static
-   ];
- 
-   disallowedReferences = lib.concatMap (x: x.pkgSet) cudaPackageSetByVersion;
+   # Add our paths to the CUDA paths so FindCuda.cmake can find them.

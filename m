@@ -1,38 +1,23 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "LennysLounge" <LennysLounge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad-realthunder: init at 2023.01.31
-Date: Wed, 28 Feb 2024 05:42:33 +0000
-Message-ID: <273555.c1968275048@nixpkgs.nixlore.dev>
-In-Reply-To: <273555@nixpkgs.nixlore.dev>
-References: <273555@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Desktop: Display bounds broken & mouse-click completely unusable, userland entirely broken on 23.11
+Date: Thu, 29 Feb 2024 20:37:06 +0000
+Message-ID: <273549.c1971917070@nixpkgs.nixlore.dev>
+In-Reply-To: <273549@nixpkgs.nixlore.dev>
+References: <273549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273555#issuecomment-1968275048
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273549#issuecomment-1971917070
+X-GitHub-Login: LennysLounge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+ Hey i think i have the same problem.
+ 
+ I heard some nice things about nix and wanted to try it out. Fresh install of i belive 23.11 with gnome. I log in and cant click anything.
+ 
+ At this point i would love to give some information about the problem like some log files or my configuration but i litterally never got that far that i would even know where to start.
+ 
+As for closing this issue ... maybe dont do that. I certainly found this issue on google and was reliefed that it was already take care of when it cleary wasnt. Closing this issue just tells the everyone that the problem is take care of ... which it isnt.
 
-  1 package failed to build:
-
-- freecad-realthunder
-
-Posted the log of what exactly failed
-```
-[1/0/2 built] building freecad-realthunder-2023.01.31 (buildPhase): [140/4213] Building C
-error: builder for '/nix/store/5wwi09s1m2w6ij9h6qgnnan6d6cy3byf-freecad-realthunder-2023.01.31.drv' failed with exit code 1;
-       last 10 log lines:
-       >                  from /nix/store/05767xjnsmvx6k9bf734xklvp7qnfahv-opencascade-occt-7.6.2/include/opencascade/NCollection_DefineSequence.hxx:24,
-       >                  from /build/source/src/3rdParty/salomesmesh/inc/SMESH_TypeDefs.hxx:188,
-       >                  from /build/source/src/3rdParty/salomesmesh/inc/SMESH_ProxyMesh.hxx:31:
-       > /nix/store/05767xjnsmvx6k9bf734xklvp7qnfahv-opencascade-occt-7.6.2/include/opencascade/NCollection_StlIterator.hxx:30:15: warning: 'template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator' is deprecated [-Wdeprecated-declarations]
-       >    30 |   public std::iterator<Category, ItemType, ptrdiff_t,
-       >       |               ^~~~~~~~
-       > /nix/store/6bksvyqw0fz0s64a62b56xyiswxb40il-gfortran-13.2.0/include/c++/13.2.0/bits/stl_iterator_base_types.h:127:34: note: declared here
-       >   127 |     struct _GLIBCXX17_DEPRECATED iterator
-       >       |                                  ^~~~~~~~
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/5wwi09s1m2w6ij9h6qgnnan6d6cy3byf-freecad-realthunder-2023.01.31.drv'.
-error: 1 dependencies of derivation '/nix/store/wrl9r8h55invzhxcmvd300wcmc4vnfmh-review-shell.drv' failed to build
-```
+I understand that that op might not feel like anybody is interested in solving this issue but closing it out of spite achives litteraly nothing.

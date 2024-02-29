@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.osmnx:_1.3.0_=E2=86=92_1.9.1?=
-Date: Thu, 29 Feb 2024 17:56:10 +0000
-Message-ID: <291273.c1971663583@nixpkgs.nixlore.dev>
-In-Reply-To: <291273@nixpkgs.nixlore.dev>
-References: <291273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.4.6 -> 5.6.0
+Date: Thu, 29 Feb 2024 18:00:38 +0000
+Message-ID: <291205.c1971670812@nixpkgs.nixlore.dev>
+In-Reply-To: <291205@nixpkgs.nixlore.dev>
+References: <291205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291273#issuecomment-1971663583
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291205#issuecomment-1971670812
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3542
+Notably:
+ - Multithreaded mode is now the default.

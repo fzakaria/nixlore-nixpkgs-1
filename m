@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cloudpathlib: 0.18.0 -> 0.18.1
-Date: Thu, 29 Feb 2024 12:56:34 +0000
-Message-ID: <292262.r1908803349@nixpkgs.nixlore.dev>
-In-Reply-To: <292262@nixpkgs.nixlore.dev>
-References: <292262@nixpkgs.nixlore.dev>
+Subject: Re: FIDO2 fails on firefox
+Date: Thu, 29 Feb 2024 12:59:29 +0000
+Message-ID: <292134.c1971088767@nixpkgs.nixlore.dev>
+In-Reply-To: <292134@nixpkgs.nixlore.dev>
+References: <292134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292262#pullrequestreview-1908803349
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-1971088767
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No regression, OK for me !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+It is very well possibly that FIDO2 onboarding is still problematic with Firefox. My key was onboarded way back when Firefox did not support it. Must've been during the 112 release series. I also used chromium to get that part done.

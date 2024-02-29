@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dbt-core: 1.7.8 -> 1.7.9
-Date: Thu, 29 Feb 2024 07:22:33 +0000
-Message-ID: <292231.merged.1709191353@nixpkgs.nixlore.dev>
-In-Reply-To: <292231@nixpkgs.nixlore.dev>
-References: <292231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: switch elfutils in for abandoned libelf
+Date: Thu, 29 Feb 2024 07:25:08 +0000
+Message-ID: <292250.c1970554149@nixpkgs.nixlore.dev>
+In-Reply-To: <292250@nixpkgs.nixlore.dev>
+References: <292250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292231
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292250#issuecomment-1970554149
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8b02ec2be369aa2cad19ba7248ca56550e728e.
+Darwin will likely never touch any of the libelf code.

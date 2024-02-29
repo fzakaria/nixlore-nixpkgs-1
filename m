@@ -1,24 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.arviz: disable failing test
-Date: Thu, 29 Feb 2024 09:54:46 +0000
-Message-ID: <292292.c1970783875@nixpkgs.nixlore.dev>
-In-Reply-To: <292292@nixpkgs.nixlore.dev>
-References: <292292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orange3: fix ModuleNotFoundError pkg_resources
+Date: Thu, 29 Feb 2024 09:55:25 +0000
+Message-ID: <292201.rc1507308278@nixpkgs.nixlore.dev>
+In-Reply-To: <292201.patch.5e00e168e2dc@nixpkgs.nixlore.dev>
+References: <292201@nixpkgs.nixlore.dev> <292201.patch.5e00e168e2dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292292#issuecomment-1970783875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292201#discussion_r1507308278
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292292` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
+> @@ -92,6 +92,7 @@ let
+>        pandas
+>        pyqtwebengine
+>        serverfiles
+> +      setuptools
 
-  6 packages built:
-
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
+Either add the package to `propagatedBuildInputs` or `nativeBuildInputs`. Don't keep it in both.

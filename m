@@ -1,23 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lan-mouse: init at 0.6.0
-Date: Thu, 29 Feb 2024 13:50:37 +0000
-Message-ID: <292333.r1908899995@nixpkgs.nixlore.dev>
-In-Reply-To: <292333@nixpkgs.nixlore.dev>
-References: <292333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.11] stdenv: substituteStream: deprecate --replace in favor of --replace-{fail,warn,quiet}
+Date: Thu, 29 Feb 2024 13:52:00 +0000
+Message-ID: <292069.c1971190782@nixpkgs.nixlore.dev>
+In-Reply-To: <292069@nixpkgs.nixlore.dev>
+References: <292069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292333#pullrequestreview-1908899995
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292069#issuecomment-1971190782
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some feedback below.
+> Functionality LGTM, but I'm not sure if we should backport the release note and deprecation warning.
 
-Also, the program fails to start on my end. `strace` indicates that it can't find the applicable socket:
-
-```
-socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 10
-connect(10, {sa_family=AF_UNIX, sun_path="/run/user/1000/lan-mouse-socket.sock"}, 39) = -1 ENOENT (No such file or directory)
-close(10)
-```
+Removed. Should I remove the changes to the docs too?

@@ -1,64 +1,37 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: install shell completion
-Date: Thu, 29 Feb 2024 23:45:51 +0000
-Message-ID: <292467.patch.e33b7e1bad11@nixpkgs.nixlore.dev>
-In-Reply-To: <292467@nixpkgs.nixlore.dev>
-References: <292467@nixpkgs.nixlore.dev>
+Subject: Documentation: style guide for use of `with`
+Date: Thu, 29 Feb 2024 23:52:08 +0000
+Message-ID: <292468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292467/commits/e33b7e1bad11049a75141be8971b2dcd6800393b
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/oci-cli/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+## Problem
 
-diff --git a/pkgs/tools/admin/oci-cli/default.nix b/pkgs/tools/admin/oci-cli/default.nix
-index 1d09e02b6ba6..a84c62ca6330 100644
---- a/pkgs/tools/admin/oci-cli/default.nix
-+++ b/pkgs/tools/admin/oci-cli/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , fetchPypi
- , python3
-+, installShellFiles
- }:
- 
- let
-@@ -46,6 +47,8 @@ buildPythonApplication rec {
-     hash = "sha256-yooEZuSIw2EMJVyT/Z/x4hJi8a1F674CtsMMGkMAYLg=";
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   propagatedBuildInputs = [
-     arrow
-     certifi
-@@ -73,6 +76,24 @@ buildPythonApplication rec {
-       --replace "oci==2.78.0" "oci"
-   '';
- 
-+  postInstall = ''
-+    cat >oci.zsh <<EOF
-+    #compdef oci
-+    zmodload -i zsh/parameter
-+    autoload -U +X bashcompinit && bashcompinit
-+    if ! (( $+functions[compdef] )) ; then
-+        autoload -U +X compinit && compinit
-+    fi
-+
-+    EOF
-+    cat src/oci_cli/bin/oci_autocomplete.sh >>oci.zsh
-+
-+    installShellCompletion \
-+      --cmd oci \
-+      --bash src/oci_cli/bin/oci_autocomplete.sh \
-+      --zsh oci.zsh
-+  '';
-+
-   # https://github.com/oracle/oci-cli/issues/187
-   doCheck = false;
- 
+i see a lot of `license = with licenses; [ mit ]` in PRs recently.
+
+compared to the simpler `license = licenses.mit`, this is both longer and more syntactically complex, taking longer to read for humans, and possibly longer to evaluate too.
+
+## Proposal
+this should be avoided for single-license packages (which is most of them).
+
+this would not apply to `meta.maintainers`, for the following reason:
+* it is more likely to have multiple values
+* it is much more likely to have extra values added in the future.
+* `maintainers` is plural, which implies a list
+
+i would be willing to write this into `pkgs/README.md` but i'm not going to open a PR until i've gotten some feedback, it wouldn't make sense for me to single-handedly decide what the best practice is.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292468

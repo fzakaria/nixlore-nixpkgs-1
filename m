@@ -1,31 +1,15 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ib-tws: deprecate phases
-Date: Thu, 29 Feb 2024 23:15:49 +0000
-Message-ID: <292458.patch.833ed0604015@nixpkgs.nixlore.dev>
-In-Reply-To: <292458@nixpkgs.nixlore.dev>
-References: <292458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.geoalchemy2: 0.14.4 -> 0.14.6
+Date: Thu, 29 Feb 2024 23:15:57 +0000
+Message-ID: <292432.merged.1709248557@nixpkgs.nixlore.dev>
+In-Reply-To: <292432@nixpkgs.nixlore.dev>
+References: <292432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292458/commits/833ed0604015580194d92bf15092416f3cb86300
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292432
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/ib/tws/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/applications/office/ib/tws/default.nix b/pkgs/applications/office/ib/tws/default.nix
-index 24c8cafcdda5..3b267d79f39f 100644
---- a/pkgs/applications/office/ib/tws/default.nix
-+++ b/pkgs/applications/office/ib/tws/default.nix
-@@ -16,8 +16,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1a2jiwwnr5g3xfba1a89c257bdbnq4zglri8hz021vk7f6s4rlrf";
-   };
- 
--  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
--
-   buildInputs = [ jdk ];
- 
-   buildPhase = ''
+Merged into master as 685070907c276bdc8ebcbedee626eb6860989c5d.

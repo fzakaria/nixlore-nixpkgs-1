@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] fcitx5: 5.1.7 -> 5.1.8
-Date: Fri, 01 Mar 2024 14:16:48 +0000
-Message-ID: <292595.c1973284112@nixpkgs.nixlore.dev>
-In-Reply-To: <292595@nixpkgs.nixlore.dev>
-References: <292595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.172.0 -> 0.173.0
+Date: Fri, 01 Mar 2024 14:17:23 +0000
+Message-ID: <292590.r1911278530@nixpkgs.nixlore.dev>
+In-Reply-To: <292590@nixpkgs.nixlore.dev>
+References: <292590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292595#issuecomment-1973284112
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292590#pullrequestreview-1911278530
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-测试 by `nix build --impure --expr 'with (builtins.getFlake "/home/vonfry/repos/nixpkgs").outputs.legacyPackages.x86_64-linux; fcitx5-with-addons.override { addons = [ fcitx5-rime ]; }'`
+@NixOS/nixpkgs-merge-bot merge

@@ -1,12 +1,12 @@
 From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] compiler-explorer: init at 10723
-Date: Fri, 01 Mar 2024 15:33:44 +0000
-Message-ID: <290706.rc1509165907@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 15:45:19 +0000
+Message-ID: <290706.rc1509179981@nixpkgs.nixlore.dev>
 In-Reply-To: <290706.rc1508890648@nixpkgs.nixlore.dev>
 References: <290706@nixpkgs.nixlore.dev> <290706.rc1508890648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#discussion_r1509165907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#discussion_r1509179981
 X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +     cp ${pythonConfigFile} etc/config/python.defaults.properties
 > +     cp ${goConfigFile} etc/config/go.defaults.properties
 
-[loadSiteTemplates(configDir);](https://github.com/compiler-explorer/compiler-explorer/blob/1e72627cb7b9c61860f0588069cb0dd3ed2807d1/app.ts#L665-L666)
+```
+rucadi@Rucadi:~/ce/nixpkgs$ ls -lah result_nm/
+total 12K
+dr-xr-xr-x  3 rucadi rucadi 4.0K Mar  1 16:44 .
+drwxr-xr-x 11 rucadi rucadi 4.0K Mar  1 16:44 ..
+dr-xr-xr-x  7 root   root   4.0K Mar  1 16:44 etc
 
-It seems like it could be done without much hassle
+
+rucadi@Rucadi:~/ce/nixpkgs$ nix run  .#compiler-explorer --  --rootDir=/home/rucadi/ce/nixpkgs/result_nm/etc
+```
+
+
+This seems to work without any problems! Nice! Then probably all the configurations should be handled by a nixos module and create a home-manager module for configs

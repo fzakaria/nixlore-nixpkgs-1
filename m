@@ -1,27 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep: replace custom builder with hooks
-Date: Fri, 01 Mar 2024 13:18:36 +0000
-Message-ID: <275111.rc1508981116@nixpkgs.nixlore.dev>
-In-Reply-To: <275111.rc1508951937@nixpkgs.nixlore.dev>
-References: <275111@nixpkgs.nixlore.dev> <275111.rc1508951937@nixpkgs.nixlore.dev>
+Subject: Re: Unifi does not start in NixOS 23.11
+Date: Fri, 01 Mar 2024 18:40:12 +0000
+Message-ID: <275227.c1973732388@nixpkgs.nixlore.dev>
+In-Reply-To: <275227@nixpkgs.nixlore.dev>
+References: <275227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275111#discussion_r1508981116
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275227#issuecomment-1973732388
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnustep/back/default.nix b/pkgs/desktops/gnustep/back/default.nix
-> @@ -1,26 +1,35 @@
-> [...]
-> -gsmakeDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "gnustep-back";
->    version = "0.30.0";
->  
->    src = fetchzip {
-> -    url = "ftp://ftp.gnustep.org/pub/gnustep/core/${pname}-${version}.tar.gz";
-> +    url = "ftp://ftp.gnustep.org/pub/gnustep/core/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-
-Oh, good point!
+We might need some `stateVersion` stuff again?

@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
-Date: Fri, 01 Mar 2024 07:07:35 +0000
-Message-ID: <292115.rc1508560051@nixpkgs.nixlore.dev>
-In-Reply-To: <292115.patch.72ed33777c6b@nixpkgs.nixlore.dev>
-References: <292115@nixpkgs.nixlore.dev> <292115.patch.72ed33777c6b@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 07:10:45 +0000
+Message-ID: <292115.rc1508562136@nixpkgs.nixlore.dev>
+In-Reply-To: <292115.rc1508559750@nixpkgs.nixlore.dev>
+References: <292115@nixpkgs.nixlore.dev> <292115.rc1508559750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#discussion_r1508560051
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#discussion_r1508562136
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-> @@ -24,6 +60,224 @@ in
+> @@ -4,6 +4,42 @@ let
 > [...]
-> +          default = { };
-> +          example = {
-> +            "41-celluloid-default-volume" = ''
-> +              table.insert (stream_defaults.rules, {
-> +                {
-> +                  matches = {
-> +                    {
-> +                      { "application.name", "matches", "io.github.celluloid_player.Celluloid" },
+> +    to your extra config, you would unset `wireplumber.script-engine`.
+> +    If you don't want to accidentally unset sub-attributes in the same top-level
+> +    attribute like this, then be sure to copy the defaults for the top-level
+> +    attribute (in this case `context.properties`).
+> +  '';
+> +  mkConfigFileFromDefault = name: extraConfig:
+> +    {
+> +      "share/wireplumber/${name}.conf" = pkgs.writeText name (
 
-This is a very cool example.
+As far as I can tell, WirePlumber does not merge `.conf` files at the moment and it also does not merge attribute objects in them. So if you redefine a top-level attribute, you basically unset all of its sub-attributes unless you copy them along. If my understanding of this is incorrect, then please correct me. This is just what I've come to believe based on some testing. This is sadly not documented well/at all it seems.

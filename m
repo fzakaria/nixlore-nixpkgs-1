@@ -1,39 +1,79 @@
-From: "elythh" <gwenchlan@tuta.io>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquidsoap-prettier: init at 1.0.0
-Date: Fri, 01 Mar 2024 21:30:50 +0000
-Message-ID: <292664.patch.360a65cb093d@nixpkgs.nixlore.dev>
-In-Reply-To: <292664@nixpkgs.nixlore.dev>
-References: <292664@nixpkgs.nixlore.dev>
+Subject: KDE Modules are missing in Plasma 6
+Date: Fri, 01 Mar 2024 21:33:29 +0000
+Message-ID: <292665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292664/commits/360a65cb093dad72cfd24fd88264f154ea0d100a
-X-GitHub-Login: elythh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292665
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/node-packages.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### Describe the bug
+I wont to upgrade two plasmoids to Plasma6 but there are two modules missing somehow:
+- org.kde.kcoreaddons
+- org.kde.plasma.calendar
 
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index b4e6477be9d3..310c3b2e4817 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -35917,6 +35917,16 @@ let
-         sha512 = "ygPCgYyiFKQNyRi/CK3s3U5RimosBtrIq7TaMYK5ek93mUl9CZ6xxqw2T+1G4kVc9dAmwI71bWLQNKRToV8SsQ==";
-       };
-     };
-+    "liquidsoap-prettier" = {
-+      name = "liquidsoap-prettier";
-+      packageName = "liquidsoap-prettier";
-+      version = "1.0.0";
-+      src = fetchgit {
-+        url = "https://github.com/savonet/liquidsoap-prettier";
-+        rev = "dbb495aa7b1f1632b6528e976e6a926372339211";
-+        sha256 = "0khwa7scmrznd9dllcjjyprjvajgz614q6lbfi4y1l795xjjqg4g";
-+      };
-+    };
-     "listenercount-1.0.1" = {
-       name = "listenercount";
-       packageName = "listenercount";
+Here are the repos:
+- https://github.com/Svenum/shutdown_or_switch/tree/plasma6
+- https://github.com/Svenum/kde-plasmoid-betterinlineclock/tree/plasma6
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/Svenum/shutdown_or_switch.git
+   cd shutdown_or_switch
+   git checkout plasma6
+   # OR
+   git clone https://github.com/Svenum/kde-plasmoid-betterinlineclock.git
+   cd kde-plasmoid-betterinlineclock
+   git checkout plasma6
+   ```
+2. Start the plasmoid
+    ``` bash
+    plasmoidviewer -a ./plasmoid/
+    # OR
+    plasmoidviewer -a ./org.kde.plasma.betterinlineclock
+    ```
+### Expected behavior
+Plasmoid start
+
+### Additional context
+Plasmoid porting guide:
+https://develop.kde.org/docs/plasma/widget/porting_kf6/
+
+My nix plasma config:
+https://github.com/Svenum/NixOS-Config/blob/master/modules/desktop/plasma.nix
+
+### Notify maintainers
+@K900
+@ilya-fedin
+@LunNova
+@mjm
+@NickCao
+@SuperSandro2000
+@ttuegel
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.6, NixOS, 24.05 (Uakari), 24.05.20240228.9099616`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292665

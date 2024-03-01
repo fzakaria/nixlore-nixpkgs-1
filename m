@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knockpy: 6.1.0 -> 7.0.0
-Date: Fri, 01 Mar 2024 11:13:23 +0000
-Message-ID: <292541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knockpy: 6.1.0 -> 7.0.0
+Date: Fri, 01 Mar 2024 11:13:24 +0000
+Message-ID: <292541.patch.e6462a706534@nixpkgs.nixlore.dev>
+In-Reply-To: <292541@nixpkgs.nixlore.dev>
+References: <292541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292541/commits/e6462a706534963c3cfa089ddfffc460978e5334
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,59 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/guelfoweb/knock/compare/refs/tags/6.1.0...7.0.0
 
 Changelog: https://github.com/guelfoweb/knock/releases/tag/7.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/knockpy/default.nix | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292541
-base-commit: 6706a36a0d5c62879996b6eabfd11f0fb65b66b6
+diff --git a/pkgs/tools/security/knockpy/default.nix b/pkgs/tools/security/knockpy/default.nix
+index a3342e0b3809..5b68560c1fa3 100644
+--- a/pkgs/tools/security/knockpy/default.nix
++++ b/pkgs/tools/security/knockpy/default.nix
+@@ -5,30 +5,39 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "knockpy";
+-  version = "6.1.0";
+-  format = "setuptools";
++  version = "7.0.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "guelfoweb";
+     repo = "knock";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-O4tXq4pDzuTBEGAls2I9bfBRdHssF4rFBec4OtfUx6A=";
++    hash = "sha256-Xtv7K19OBS2iHFFoSasNcy9VLL15eQ8AD79wAEhxCHk=";
+   };
+ 
++  pythonRelaxDeps = [
++    "beautifulsoup4"
++    "tqdm"
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++    setuptools
++  ];
++
+   propagatedBuildInputs = with python3.pkgs; [
+     beautifulsoup4
+-    colorama
+-    matplotlib
+-    networkx
+-    pyqt5
++    dnspython
++    pyopenssl
+     requests
++    tqdm
+   ];
+ 
+   # Project has no tests
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+-    "knockpy"
++    "knock"
+   ];
+ 
+   meta = with lib; {

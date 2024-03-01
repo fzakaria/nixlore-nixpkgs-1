@@ -1,17 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.35.0 -> 0.36.0; hyprlandPlugins.hy3: 0.35.0 -> unstable-2024-02-23
-Date: Fri, 01 Mar 2024 06:12:14 +0000
-Message-ID: <292279.r1910380195@nixpkgs.nixlore.dev>
-In-Reply-To: <292279@nixpkgs.nixlore.dev>
-References: <292279@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gns3-server: ubridge doesn't work
+Date: Fri, 01 Mar 2024 06:14:59 +0000
+Message-ID: <292258.c1972578406@nixpkgs.nixlore.dev>
+In-Reply-To: <292258@nixpkgs.nixlore.dev>
+References: <292258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292279#pullrequestreview-1910380195
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292258#issuecomment-1972578406
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like it has something to do with systemd dynamic users, created gns3 user normally, and the wrapper seems to be working. 
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+However, there is another error now:
+```
+Could not start auxiliary console process: [Errno 2] No such file or directory: 'script'
+```
+
+Not sure if related to dynamic user removal, or unrelated to above yet.

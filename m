@@ -1,59 +1,52 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pythonCatchConflictsHook: avoid infinite recursion
+Subject: [PATCH 0/2] androidStudioPackages: update stable and canary
 Date: Fri, 01 Mar 2024 08:45:05 +0000
-Message-ID: <292500.patch.e5d73251660f@nixpkgs.nixlore.dev>
-In-Reply-To: <292500@nixpkgs.nixlore.dev>
-References: <292500@nixpkgs.nixlore.dev>
+Message-ID: <292501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/e5d73251660f231dd15a14993d4042d9dc082c78
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292501
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Albeit counter-intutive, the `propagatedBuildInputs`
-mechanism and the corresponding package files in
-`nix-support/propagated-build-inputs`
-can form a dependency cycle.
-This can happen if a package adds itself to this file,
-or if multiple outputs of one derivation reference each other.
+## Description of changes
 
-An example for this is the `patchPpdFilesHook`:
-In its mission to collect dependency packages with binaries
-that might be required by the dependent package to be created,
-it sometimes picks up the dependent package itself.
-This indicates that if a file of the dependent package
-is used, the package itself should also be installed.
-In the case of a multiple output package,
-it is also possible that two outputs depend on each other,
-creating a dependency cycle.
+- androidStudioPackages.canary: 2023.3.1.9 -> 2023.3.1.12
+- androidStudioPackages.stable: 2023.1.1.28 -> 2023.2.1.23
 
-Since commit 2651ddc7b0788932df9da7416ccd1618d76c11fe,
-the `find_packages` function in `catch_conflicts.py`
-recursively collects all `propagated-build-inputs` files.
-If it encounters a dependency cycle, it must not follow the
-cycle to avoid infinite recursion (and a stack overflow).
+The beta channel was promoted to stable so I've made them both point to the same version
 
-The commit at hand adds a check so that the function skips over
-a package that it already encountered and processed earlier.
-This does not loosen the script's checks as the script
-still recursively collects all propagated build inputs.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../interpreters/python/catch_conflicts/catch_conflicts.py     | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-index d4219192790b..ad679d9f9f99 100644
---- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-+++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-@@ -57,7 +57,8 @@ def find_packages(store_path: Path, site_packages_path: str, parents: List[str])
-         with open(propagated_build_inputs, "r") as f:
-             build_inputs: List[str] = f.read().strip().split(" ")
-             for build_input in build_inputs:
--                find_packages(Path(build_input), site_packages_path, parents + [build_input])
-+                if build_input not in parents:
-+                    find_packages(Path(build_input), site_packages_path, parents + [build_input])
- 
- 
- find_packages(out_path, site_packages_path, [f"this derivation: {out_path}"])
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292501
+base-commit: bf214f403bbbb3220be9049ffd804dac1ff93da8

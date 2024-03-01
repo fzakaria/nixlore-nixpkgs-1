@@ -1,34 +1,42 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] linux_xanmod_latest: 6.6.15 -> 6.7.5
-Date: Fri, 01 Mar 2024 19:23:25 +0000
-Message-ID: <292640.patch.b178c75c90d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] hamster: 3.0.2 -> 3.0.3
+Date: Fri, 01 Mar 2024 19:23:26 +0000
+Message-ID: <292640.patch.0e37d674868e@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/b178c75c90d49caf4994430e65ca7e3faf386c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/0e37d674868ed825b25b73484e1457c87ab45061
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65706932e752c4e6e188625fc8c06281ec1fd066)
+(cherry picked from commit 3acbd72d27e0d5ab040983b99c90c496e9a5c210)
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/hamster/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 06f407ffda58..b321e0bcd649 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
+diff --git a/pkgs/applications/misc/hamster/default.nix b/pkgs/applications/misc/hamster/default.nix
+index 925d246ba844..5f7b51bb6ee6 100644
+--- a/pkgs/applications/misc/hamster/default.nix
++++ b/pkgs/applications/misc/hamster/default.nix
+@@ -3,15 +3,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "hamster";
+-  version = "3.0.2";
++  version = "3.0.3";
+ 
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "projecthamster";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "09ikiwc2izjvwqbbyp8knn190x5y4anwslkmb9k2h3r3jwrg2vd2";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-cUmUvJP9Y3de5OaNgIxvigDsX2ww7NNRY5son/gg+WI=";
    };
  
-   mainVariant = {
--    version = "6.6.15";
--    hash = "sha256-KHn4Ntm1QStgJRWzwmPYXEbEcuZcF4pWJ964wc6J2Wk=";
-+    version = "6.7.5";
-+    hash = "sha256-achx+rElMOdPUD0qU2TStrlJXZU71E89HVlM4tKf7WE=";
-     variant = "main";
-   };
- 
+   nativeBuildInputs = [

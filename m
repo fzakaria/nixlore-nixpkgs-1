@@ -1,35 +1,31 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] systemd: disable trivialautovarinit hardening flag
-Date: Fri, 01 Mar 2024 08:44:48 +0000
-Message-ID: <292500.patch.12970b96ed55@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] coreutils: disable trivialautovarinit hardening flag
+Date: Fri, 01 Mar 2024 08:44:49 +0000
+Message-ID: <292500.patch.1cae11c0fc71@nixpkgs.nixlore.dev>
 In-Reply-To: <292500@nixpkgs.nixlore.dev>
 References: <292500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/12970b96ed55cf36a0d3f8cb49b7ea621077f43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/1cae11c0fc716d0a2ae83b6916e90fa538714308
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to avoid a reported performance regression
 ---
- pkgs/os-specific/linux/systemd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/misc/coreutils/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 064c465bd6e3..c304cb1dc2f8 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -404,6 +404,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 24e25e584d4b..388dcd428c71 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -104,6 +104,8 @@ stdenv.mkDerivation rec {
+     # TODO(@Ericson2314): Investigate whether Darwin could benefit too
+     ++ optional (isCross && stdenv.hostPlatform.libc != "glibc") libiconv;
  
-   outputs = [ "out" "dev" ] ++ (lib.optional (!buildLibsOnly) "man");
- 
-+  hardeningDisable = [
-+    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111523
-+    "trivialautovarinit"
-+  ];
++  hardeningDisable = [ "trivialautovarinit" ];
 +
-   nativeBuildInputs =
-     [
-       pkg-config
+   configureFlags = [ "--with-packager=https://nixos.org" ]
+     ++ optional (singleBinary != false)
+       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")

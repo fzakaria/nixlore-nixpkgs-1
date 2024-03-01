@@ -1,61 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/nextcloud: add regression test for not delivering code anymore
-Date: Fri, 01 Mar 2024 19:24:01 +0000
-Message-ID: <292640.patch.3b6ccc22a245@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] renode-dts2repl: unstable-2024-02-16 -> unstable-2024-02-19
+Date: Fri, 01 Mar 2024 19:24:02 +0000
+Message-ID: <292640.patch.fed6670bff55@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/3b6ccc22a24556c8ba5deb09852290c342d608ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/fed6670bff554ff6ce4bb44ae9635665924664e3
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #277382 didn't fix just an issue with .mjs files for the `forms` app,
-but an underlying, more problematic issue: for `/nix-apps` &
-`/store-apps`, the fcgi config for PHP and the block for assets were
-never reached.
-
-That meant that e.g. `/nix-apps/notes/lib/AppInfo/Application.php`
-returned the PHP source code as text/plain. Considering that there was
-never a fundamental change to how this config's structure, I'm pretty
-sure that the issue was pretty much there since the module exists.
-
-After consulting the NixOS security team we agreed that this is most
-likely harmless because you'd have to use private apps with secrets in
-the raw PHP code of said app. However, this is still problematic because
-one important assumption - that PHP code is never sent to the browser -
-is broken which is why we decided on not mentioning this impact in the
-previous PR from December 2023.
-
-To make sure that we don't regress our nginx config, I decided to add
-the reproducer which fails on 8bbbb228b4f6c0ecbd746296a67be7723b0851b9
-as testcase to our integration tests.
-
-(cherry picked from commit 37d6961f33897b0c1cfc1872c115b6e3aeb9c5ca)
+(cherry picked from commit 3a768f970c8115683b47f22cb77460a6e38baa77)
 ---
- nixos/tests/nextcloud/with-postgresql-and-redis.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 586bf50fd939..a879d43ab4b2 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -40,7 +40,7 @@ in {
-         };
-         extraAppsEnable = true;
-         extraApps = {
--          inherit (pkgs."nextcloud${lib.versions.major config.services.nextcloud.package.version}Packages".apps) notify_push;
-+          inherit (pkgs."nextcloud${lib.versions.major config.services.nextcloud.package.version}Packages".apps) notify_push notes;
-         };
-       };
+diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
+index 54d320362a45..370a9523217e 100644
+--- a/pkgs/by-name/re/renode-dts2repl/package.nix
++++ b/pkgs/by-name/re/renode-dts2repl/package.nix
+@@ -6,14 +6,14 @@
  
-@@ -92,5 +92,7 @@ in {
+ python3.pkgs.buildPythonApplication {
+   pname = "renode-dts2repl";
+-  version = "unstable-2024-02-16";
++  version = "unstable-2024-02-19";
+   pyproject = true;
  
-     # redis cache should not be empty
-     nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
-+
-+    nextcloud.fail("curl -f http://nextcloud/nix-apps/notes/lib/AppInfo/Application.php")
-   '';
- })) args
+   src = fetchFromGitHub {
+     owner = "antmicro";
+     repo = "dts2repl";
+-    rev = "83c35ebd87c000f37a0b873e7c82134da7daa7a2";
+-    hash = "sha256-ga9D/5MkAso9NVK7cv2JryOoDF+a2ORN4MVQ3uns/zk=";
++    rev = "d0bf509a04327bfe5a8542fdbcc71cf368bb9ac7";
++    hash = "sha256-era8iyKOk5JzemSWk20ojjtoRsjSA43uzQC1ZFXUkZc=";
+   };
+ 
+   nativeBuildInputs = [

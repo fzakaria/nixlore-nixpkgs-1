@@ -1,49 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autogen: patch out use of LFS64 functions
-Date: Fri, 01 Mar 2024 16:51:18 +0000
-Message-ID: <292617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autogen: patch out use of LFS64 functions
+Date: Fri, 01 Mar 2024 16:51:19 +0000
+Message-ID: <292617.patch.6d72a791c06c@nixpkgs.nixlore.dev>
+In-Reply-To: <292617@nixpkgs.nixlore.dev>
+References: <292617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292617/commits/6d72a791c06c29d223db2e005dab565d90067b59
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 These transitional APIs have been removed in musl 1.2.4.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/autogen/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292617
-base-commit: aba28d51032fc7c1055e579cab280cc6b1a52492
+diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+index a1e543f30fa0..3cb6760842f5 100644
+--- a/pkgs/development/tools/misc/autogen/default.nix
++++ b/pkgs/development/tools/misc/autogen/default.nix
+@@ -51,6 +51,12 @@ stdenv.mkDerivation rec {
+       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-devel/autogen/files/autogen-5.18.16-guile-3.patch?id=43bcc61c56a5a7de0eaf806efec7d8c0e4c01ae7";
+       sha256 = "18d7y1f6164dm1wlh7rzbacfygiwrmbc35a7qqsbdawpkhydm5lr";
+     })
++    (fetchpatch {
++      name = "lfs64.patch";
++      url = "https://cygwin.com/cgit/cygwin-packages/autogen/plain/5.16.2-cygwin17.patch?id=6f39882873b3d1290ba3739e0557a84bfe05ba60";
++      stripLen = 1;
++      hash = "sha256-6dk2imqForUHKhI82CTronWaS3KUWW/EKfA/JZZcRe0=";
++    })
+   ];
+ 
+   outputs = [ "bin" "dev" "lib" "out" "man" "info" ];
+@@ -79,6 +85,7 @@ stdenv.mkDerivation rec {
+     # If you are curious about the number 78, it has been cargo-culted from
+     # Debian: https://salsa.debian.org/debian/autogen/-/blob/master/debian/rules#L21
+     "--enable-timeout=78"
++    "CFLAGS=-D_FILE_OFFSET_BITS=64"
+   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     # the configure check for regcomp wants to run a host program
+     "libopts_cv_with_libregex=yes"

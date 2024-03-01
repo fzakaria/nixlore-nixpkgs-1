@@ -1,125 +1,49 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "delta1" <delta1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot boot EFI image in shielded for google compute engine
-Date: Fri, 01 Mar 2024 10:37:41 +0000
-Message-ID: <292521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lwk: init at 0.3.0
+Date: Fri, 01 Mar 2024 10:38:46 +0000
+Message-ID: <292522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292521
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292522
+X-GitHub-Login: delta1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-After generating an EFI image for Google Compute Engine using https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/google-compute-image.nix and creating an image with UEFI compatibility, the VM won't start.
+New package definition for LWK CLI https://github.com/Blockstream/lwk
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a new `configuration.nix`
-```nix
-{ ... }:
-{
-  imports = [
-    <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix>
-  ];
-  virtualisation.googleComputeImage.efi = true;
-}
-```
-2. Build the image (inspired by [create-gce.sh](https://github.com/NixOS/nixpkgs/blob/master/nixos/maintainers/scripts/gce/create-gce.sh))
-```sh
-nix-build '<nixpkgs/nixos/lib/eval-config.nix>' \
-   -A config.system.build.googleComputeImage \
-   --arg modules "[ (import /tmp/nixos-gce/configuration.nix {})  <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix> ]" \
-   --argstr system x86_64-linux \
-   -o gce \
-   -j 10
-```
-3. Upload the resulting `.raw.tar.gz` to Google Cloud Storage (GCS)
-4. Create a new image with UEFI compatibility
-```sh
-gcloud compute images create [IMAGE_NAME] \
-  --source-uri [SOURCE_DISK_STORAGE_URI] \
-  --source-disk-zone [ZONE] \
-  --guest-os-features="UEFI_COMPATIBLE"
-```
-5. Create a new **shielded** VM using the cloud console
-6. Enable serial port logging if you don't have access to the serial port
-```
-gcloud compute instances add-metadata [INSTANCE_NAME] \
-    --metadata serial-port-logging-enable=true
-```
-7. start the VM
+## Things done
 
-### Expected behavior
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The VM should boot and it should be possible to SSH into it.
-
-### Screenshots
-
-`-`
-
-### Additional context
-
-The serial console just loops with
-```
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Google PersistentDisk " from PciRoot(0x0)/Pci(0x3,0x0)/Scsi(0x1,0x0)
-
-
-UEFI: Failed to load image.
-Description: UEFI Google PersistentDisk 
-FilePath: PciRoot(0x0)/Pci(0x3,0x0)/Scsi(0x1,0x0)
-OptionNumber: 1.
-Status: Security Violation.
-
-
-BdsDxe: failed to load Boot0001 "UEFI Google PersistentDisk " from PciRoot(0x0)/Pci(0x3,0x0)/Scsi(0x1,0x0): Security Violation
-
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Google PersistentDisk " from PciRoot(0x0)/Pci(0x3,0x0)/Scsi(0x1,0x0)
-
-
-
-UEFI: Failed to load image.
-Description: UEFI Google PersistentDisk 
-FilePath: PciRoot(0x0)/Pci(0x3,0x0)/Scsi(0x1,0x0)
-OptionNumber: 1.
-Status: Security Violation.
-```
-Also tried using the disk in virtualbox, to no avail.
-```sh
-mkdir -p ~/tmp/nixos-gce
-cd ~/tmp/nixos-gce
-# Extract raw disk from tar
-tar xvf /nix/store/3icfh8x26ns9dcygd9x6b0b1jqw7k8nk-google-compute-image/nixos-image-23.11.4621.3cb4ae6689d2-x86_64-linux.raw.tar.gz
-# Convert raw disk to VDI
-VBoxManage convertfromraw disk.raw disk.vdi
-```
-The create a new machine with virtualbox, enable UEFI and secure boot, then try to boot.
-
-![image](https://github.com/NixOS/nixpkgs/assets/132582212/1dc89ed5-b1d1-4d00-b01f-3ad691681f07)
-
-### Notify maintainers
-
-@AmineChikhaoui @Atry @Mic92
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.78, NixOS, 23.11 (Tapir), 23.11.4621.3cb4ae6689d2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/292521
+GitHub: https://github.com/NixOS/nixpkgs/pull/292522
+base-commit: 92c4362182cb55aaa0c88512bfed88b1740491c8

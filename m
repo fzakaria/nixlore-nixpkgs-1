@@ -1,37 +1,48 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] OVMF: remove invalid `assert` on SMM
-Date: Fri, 01 Mar 2024 19:02:20 +0000
-Message-ID: <292636.patch.99cf2d1e882f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/qemu-vm: remove implicit dependency on SSM
+Date: Fri, 01 Mar 2024 19:02:21 +0000
+Message-ID: <292636.patch.ce1d1f3e6c97@nixpkgs.nixlore.dev>
 In-Reply-To: <292636@nixpkgs.nixlore.dev>
 References: <292636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292636/commits/99cf2d1e882f0677996420d37f4e0bb70b75f68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292636/commits/ce1d1f3e6c9759be7f2cf807827623d8ac47516c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone seems to believe that SMM implies x86, this is wrong.
-aarch64 supports SMM too, see upstream QEMU code.
+The qemu module shouldn't implicitly (and for all architectures) enable
+SSM when enabling Secure Boot.
 
-The proper way to do this is to signal support via QEMU itself, this is something
-we cannot do because we have no way to communicate QEMU support itself (yet?).
-
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+Additionally, this breaks aarch64 Secure Boot tests because this module
+doesn't use the right machine type for anything but X86.
 ---
- pkgs/applications/virtualization/OVMF/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 2e8c5bd1f603..4798e324141d 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -74,7 +74,6 @@ let
- in
- 
- assert platformSpecific ? ${cpuName};
--assert systemManagementModeRequired -> stdenv.hostPlatform.isx86;
- assert msVarsTemplate -> fdSize4MB;
- assert msVarsTemplate -> platformSpecific.${cpuName} ? msVarsArgs;
- 
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 75ba6dacc122..b5a8b08eee70 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -877,11 +877,9 @@ in
+         type = types.package;
+         default = (pkgs.OVMF.override {
+           secureBoot = cfg.useSecureBoot;
+-          systemManagementModeRequired = cfg.useSecureBoot;
+         }).fd;
+         defaultText = ''(pkgs.OVMF.override {
+           secureBoot = cfg.useSecureBoot;
+-          systemManagementModeRequired = cfg.useSecureBoot;
+         }).fd'';
+         description =
+         lib.mdDoc "OVMF firmware package, defaults to OVMF configured with secure boot if needed.";
+@@ -1185,7 +1183,7 @@ in
+         "-tpmdev emulator,id=tpm_dev_0,chardev=chrtpm"
+         "-device ${cfg.tpm.deviceModel},tpmdev=tpm_dev_0"
+       ])
+-      (mkIf (cfg.efi.OVMF.systemManagementModeRequired or false) [
++      (mkIf (pkgs.stdenv.hostPlatform.isx86 && cfg.efi.OVMF.systemManagementModeRequired) [
+         "-machine" "q35,smm=on"
+         "-global" "driver=cfi.pflash01,property=secure,value=on"
+       ])

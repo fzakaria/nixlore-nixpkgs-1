@@ -1,53 +1,68 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsar: 1.109.0 -> 1.114.0
-Date: Fri, 01 Mar 2024 16:42:47 +0000
-Message-ID: <292611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsar: 1.109.0 -> 1.114.0
+Date: Fri, 01 Mar 2024 16:42:48 +0000
+Message-ID: <292611.patch.18e2854db00c@nixpkgs.nixlore.dev>
+In-Reply-To: <292611@nixpkgs.nixlore.dev>
+References: <292611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292611/commits/18e2854db00c9cd7c6c9a3c98e77af556e1f7519
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Release notes: https://github.com/pulsar-edit/pulsar/releases/tag/v1.114.0
 
-A patchelf fixup is no longer valid in v1.114 so it is simply removed.
+pulsar has been marked insecure so this change would not be verified by
+ofborg. Still, it is very actively developed and quite enjoyable to use.
+As an atom veteran, I would like to help keep it usable; thus adding
+myself to the maintainers.
 
-`pulsar` has been marked insecure so this change would not be verified by ofborg. Still, it is very actively developed and quite enjoyable to use. As an atom veteran, I would like to help keep it usable; thus adding myself to the maintainers.
+A patchelf fixup for `ctags-linux` is adjusted according to the new
+location of the binary.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
 ---
+ pkgs/applications/editors/pulsar/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292611
-base-commit: 1af958d71798b37ca6d7793243669223932f2828
+diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+index ef08ac9352dd..b1af335ec1d4 100644
+--- a/pkgs/applications/editors/pulsar/default.nix
++++ b/pkgs/applications/editors/pulsar/default.nix
+@@ -33,13 +33,13 @@
+ 
+ let
+   pname = "pulsar";
+-  version = "1.109.0";
++  version = "1.114.0";
+ 
+   sourcesPath = {
+     x86_64-linux.tarname = "Linux.${pname}-${version}.tar.gz";
+-    x86_64-linux.hash = "sha256-pIm3mI1YdfapxXgIciSHtI4LeqMw5RdYTnH+eHUQ4Yo=";
++    x86_64-linux.hash = "sha256-O//dowoMgQfS3hq088IKr5aJd5St9zpT/ypfuswnyv0=";
+     aarch64-linux.tarname = "ARM.Linux.${pname}-${version}-arm64.tar.gz";
+-    aarch64-linux.hash = "sha256-KIY/qzfl7CU0YwIgQlNHoAMhLfrTbQe7ZZvzdkUVw+M=";
++    aarch64-linux.hash = "sha256-EzCTB1Ib9cTbslEdXPsS5gehHr1qd5v4iZgOqpxhUmA=";
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   newLibpath = lib.makeLibraryPath [
+@@ -137,7 +137,7 @@ stdenv.mkDerivation rec {
+       --set-rpath "${newLibpath}" \
+       $opt/resources/app/ppm/bin/node
+     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      $opt/resources/app.asar.unpacked/node_modules/symbols-view/vendor/ctags-linux
++      $opt/resources/app.asar.unpacked/node_modules/symbol-provider-ctags/vendor/ctags-linux
+ 
+   '' + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
+     # Replace the bundled git with the one from nixpkgs
+@@ -208,7 +208,7 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ colamaroro ];
++    maintainers = with maintainers; [ colamaroro bryango ];
+     knownVulnerabilities = [
+       "CVE-2023-5217"
+       "CVE-2022-21718"

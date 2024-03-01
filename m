@@ -1,51 +1,42 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] iosevka: 28.1.0 -> 29.0.3
-Date: Fri, 01 Mar 2024 07:51:35 +0000
-Message-ID: <292498.patch.c531d48ec60b@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] hishtory: 0.277 -> 0.282
+Date: Fri, 01 Mar 2024 07:51:36 +0000
+Message-ID: <292498.patch.27bca5e4b012@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/c531d48ec60b2f0d6c76a6b991f5680525f9fff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/27bca5e4b012540ce473b7ec627429348d7fa996
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/iosevka/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/shells/hishtory/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index c379fe7ebb3b..a44fe0a09737 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
+diff --git a/pkgs/shells/hishtory/default.nix b/pkgs/shells/hishtory/default.nix
+index 83b719164123..8f3f8ddde564 100644
+--- a/pkgs/shells/hishtory/default.nix
++++ b/pkgs/shells/hishtory/default.nix
+@@ -5,16 +5,16 @@
  
- buildNpmPackage rec {
-   pname = "Iosevka${toString set}";
--  version = "28.1.0";
-+  version = "29.0.3";
+ buildGoModule rec {
+   pname = "hishtory";
+-  version = "0.277";
++  version = "0.282";
  
    src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
+     owner = "ddworken";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-cYnGJ7Z0PDRZtC/vz8hX/+mqk7iVkajFTfNGgRW+edQ=";
-+    hash = "sha256-7vNfmrQ/B+T9hF5/ikIU1RvBcSRStnEmOY7VPbrll6s=";
+-    hash = "sha256-Gb2E9IlXU+3WuEDIh/McwoHPEUqVAxMeaGVmers5Hvw=";
++    hash = "sha256-vuIeNa2Kr19L2lHTtsamjvnMsNNPQYU0yOPXXtXAOvA=";
    };
  
--  npmDepsHash = "sha256-bzQ7dc7UiC++0DxnQHusu6Ym7rd7GgeA6bGSnnla1nk=";
-+  npmDepsHash = "sha256-FGGhuMlDhXd97AY23/ZPlrcrmirZIooAYJaskn2aM6w=";
+-  vendorHash = "sha256-qWKLYGDbL5LL3CjD2yz9CjwAM6lL9Pjnbk+ERCmW94c=";
++  vendorHash = "sha256-MUE6cq3mTRUcxO+lhAWr73wAzSYv9eMmv9Twpq/QHTc=";
  
-   nativeBuildInputs = [
-     remarshal
-@@ -110,7 +110,7 @@ buildNpmPackage rec {
-   buildPhase = ''
-     export HOME=$TMPDIR
-     runHook preBuild
--    npm run build --no-update-notifier -- --jCmd=$NIX_BUILD_CORES --verbose=9 ttf::$pname
-+    npm run build --no-update-notifier --targets ttf::$pname -- --jCmd=$NIX_BUILD_CORES --verbose=9
-     runHook postBuild
-   '';
+   ldflags = [ "-X github.com/ddworken/hishtory/client/lib.Version=${version}" ];
  

@@ -1,40 +1,17 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless: fix uploading files via local folder
-Date: Fri, 01 Mar 2024 17:04:40 +0000
-Message-ID: <292030.c1973556761@nixpkgs.nixlore.dev>
-In-Reply-To: <292030@nixpkgs.nixlore.dev>
-References: <292030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubioath-flutter: add darwin support
+Date: Fri, 01 Mar 2024 17:15:13 +0000
+Message-ID: <291598.c1973574451@nixpkgs.nixlore.dev>
+In-Reply-To: <291598@nixpkgs.nixlore.dev>
+References: <291598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292030#issuecomment-1973556761
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291598#issuecomment-1973574451
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I need any special settings for this to happen or what do I need to do?
+I'm not _super_ excited about this, because it isn't a from-source build. How much effort would it be to do a from-source build for Darwin? I guess that maybe the Flutter infrastructure in nixpkgs isn't there yet?
 
-I use the following configuration:
-
-```
-    # Enable Paperless-ngx
-    services.paperless = {
-        enable = true;
-        mediaDir = "/data/paperless-ngx/Media";
-        dataDir = "/data/paperless-ngx/Data";
-        consumptionDir = "/data/samba/Paperless";
-        consumptionDirIsPublic = true;
-        address = "0.0.0.0";
-        port = 58080;
-        settings = {
-            PAPERLESS_OCR_LANGUAGE = "deu+eng";
-            PAPERLESS_FILENAME_FORMAT = "{created_year}/{created_month}/{correspondent}/{created_year}-{created_month}-{created_day} - {correspondent} - {title} - {document_type} - {tag_list}";
-            PAPERLESS_OCR_USER_ARGS = "{\"invalidate_digital_signatures\": true}";
-        };
-    };
-```
-
-
-And before the fix I got that here:
-
-https://github.com/paperless-ngx/paperless-ngx/issues/5943
+Failing that, please split the two derivations into a linux.nix and a darwin.nix and rather than putting two quite different things into the same file. This does maybe run the risk that the Darwin version will get out of sync with the Linux variant, though.

@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] compiler-explorer: init at 10723
-Date: Fri, 01 Mar 2024 12:21:53 +0000
-Message-ID: <290706.c1973094688@nixpkgs.nixlore.dev>
-In-Reply-To: <290706@nixpkgs.nixlore.dev>
-References: <290706@nixpkgs.nixlore.dev>
+Subject: Re: acsccid-1.1.8 driver for 072F/9000 (ACS ACR38U) card reader only works in debian-latest distrobox container, but not in NixOS 24.05 host
+Date: Fri, 01 Mar 2024 12:36:24 +0000
+Message-ID: <290662.c1973115150@nixpkgs.nixlore.dev>
+In-Reply-To: <290662@nixpkgs.nixlore.dev>
+References: <290662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#issuecomment-1973094688
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1973115150
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have any interest in this package so I'm going to delegate to @katrinafyi and unsubscribe. Ping me if you need a merge :)
+My bugreport seems identical to following closed bugreport:  https://github.com/NixOS/nixpkgs/issues/121088
+
+See my comment here: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1962299427

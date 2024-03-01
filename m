@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ejabberd_23.10_=E2=86=92_24.02?=
-Date: Fri, 01 Mar 2024 16:37:46 +0000
-Message-ID: <292339.closed.1709311066@nixpkgs.nixlore.dev>
-In-Reply-To: <292339@nixpkgs.nixlore.dev>
-References: <292339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud28: 28.0.2 -> 28.0.3
+Date: Fri, 01 Mar 2024 16:43:19 +0000
+Message-ID: <292343.merged.1709311399@nixpkgs.nixlore.dev>
+In-Reply-To: <292343@nixpkgs.nixlore.dev>
+References: <292343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292339
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292343
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ae230e25cea146fd2d5c51e9e9740ffcd056d856.

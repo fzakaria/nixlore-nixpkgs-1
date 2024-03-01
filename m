@@ -1,134 +1,86 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] bibata-cursors: move to `pkgs/by-name`
-Date: Fri, 01 Mar 2024 07:51:08 +0000
-Message-ID: <292498.patch.d73d17b934c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] bibata-cursors: 2.0.3 -> 2.0.6
+Date: Fri, 01 Mar 2024 07:51:09 +0000
+Message-ID: <292498.patch.a742e5da2e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/d73d17b934c47499d8feb76e3689f439cbb3cd33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/a742e5da2e8a00f47d1b81d8755e14d0c6831726
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+updates build process based on some upstream breaking changes, and preserves pre/post-hook phases
 ---
- pkgs/by-name/bi/bibata-cursors/package.nix | 44 ++++++++++++++++++++++
- pkgs/data/icons/bibata-cursors/default.nix | 44 ----------------------
- pkgs/top-level/all-packages.nix            |  1 -
- 3 files changed, 44 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/bi/bibata-cursors/package.nix
- delete mode 100644 pkgs/data/icons/bibata-cursors/default.nix
+ pkgs/by-name/bi/bibata-cursors/package.nix | 36 +++++++++++++++-------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bibata-cursors/package.nix b/pkgs/by-name/bi/bibata-cursors/package.nix
-new file mode 100644
-index 000000000000..90ae06950b50
---- /dev/null
+index 90ae06950b50..4a0e8c1ef170 100644
+--- a/pkgs/by-name/bi/bibata-cursors/package.nix
 +++ b/pkgs/by-name/bi/bibata-cursors/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, fetchurl
-+, clickgen
-+, python3Packages
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "bibata-cursors";
-+  version = "2.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "ful1e5";
-+    repo = "Bibata_Cursor";
-+    rev = "v${version}";
-+    sha256 = "zCk7qgPeae0BfzhxxU2Dk1SOWJQOxiWyJuzH/ri+Gq4=";
-+  };
-+
-+  buildInputs = [ clickgen python3Packages.attrs ];
-+
-+  buildPhase = ''
-+    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Amber' -n 'Bibata-Modern-Amber' -c 'Yellowish and rounded edge bibata cursors.'
-+    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Classic' -n 'Bibata-Modern-Classic' -c 'Black and rounded edge Bibata cursors.'
-+    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Ice' -n 'Bibata-Modern-Ice' -c 'White and rounded edge Bibata cursors.'
-+
-+    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Amber' -n 'Bibata-Original-Amber' -c 'Yellowish and sharp edge Bibata cursors.'
-+    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Classic' -n 'Bibata-Original-Classic' -c 'Black and sharp edge Bibata cursors.'
-+    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Ice' -n 'Bibata-Original-Ice' -c 'White and sharp edge Bibata cursors.'
-+  '';
-+
-+  installPhase = ''
-+    install -dm 0755 $out/share/icons
-+    cp -rf themes/* $out/share/icons/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Material Based Cursor Theme";
-+    homepage = "https://github.com/ful1e5/Bibata_Cursor";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
-+  };
-+}
-diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
-deleted file mode 100644
-index 06c8becd64e5..000000000000
---- a/pkgs/data/icons/bibata-cursors/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib
--, stdenvNoCC
--, fetchFromGitHub
+@@ -1,37 +1,51 @@
+ { lib
+ , stdenvNoCC
+ , fetchFromGitHub
 -, fetchurl
--, clickgen
--, attrs
--}:
--
--stdenvNoCC.mkDerivation rec {
--  pname = "bibata-cursors";
++, fetchzip
+ , clickgen
+-, python3Packages
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "bibata-cursors";
 -  version = "2.0.3";
--
--  src = fetchFromGitHub {
--    owner = "ful1e5";
--    repo = "Bibata_Cursor";
--    rev = "v${version}";
++  version = "2.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ful1e5";
+     repo = "Bibata_Cursor";
+     rev = "v${version}";
 -    sha256 = "zCk7qgPeae0BfzhxxU2Dk1SOWJQOxiWyJuzH/ri+Gq4=";
--  };
--
--  buildInputs = [ clickgen attrs ];
--
--  buildPhase = ''
++    hash = "sha256-iLBgQ0reg8HzUQMUcZboMYJxqpKXks5vJVZMHirK48k=";
+   };
+ 
+-  buildInputs = [ clickgen python3Packages.attrs ];
++  bitmaps = fetchzip {
++    url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v${version}/bitmaps.zip";
++    hash = "sha256-8ujkyqby5sPcnscIPkay1gvd/1CH4R9yMJs1nH/mx8M=";
++  };
++
++  nativeBuildInputs = [
++    clickgen
++  ];
+ 
+   buildPhase = ''
 -    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Amber' -n 'Bibata-Modern-Amber' -c 'Yellowish and rounded edge bibata cursors.'
 -    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Classic' -n 'Bibata-Modern-Classic' -c 'Black and rounded edge Bibata cursors.'
 -    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Ice' -n 'Bibata-Modern-Ice' -c 'White and rounded edge Bibata cursors.'
--
++    runHook preBuild
++
++    ctgen build.toml -p x11 -d $bitmaps/Bibata-Modern-Amber -n 'Bibata-Modern-Amber' -c 'Yellowish and rounded edge bibata cursors.'
++    ctgen build.toml -p x11 -d $bitmaps/Bibata-Modern-Classic -n 'Bibata-Modern-Classic' -c 'Black and rounded edge Bibata cursors.'
++    ctgen build.toml -p x11 -d $bitmaps/Bibata-Modern-Ice -n 'Bibata-Modern-Ice' -c 'White and rounded edge Bibata cursors.'
+ 
 -    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Amber' -n 'Bibata-Original-Amber' -c 'Yellowish and sharp edge Bibata cursors.'
 -    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Classic' -n 'Bibata-Original-Classic' -c 'Black and sharp edge Bibata cursors.'
 -    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Ice' -n 'Bibata-Original-Ice' -c 'White and sharp edge Bibata cursors.'
--  '';
--
--  installPhase = ''
--    install -dm 0755 $out/share/icons
--    cp -rf themes/* $out/share/icons/
--  '';
--
--  meta = with lib; {
--    description = "Material Based Cursor Theme";
--    homepage = "https://github.com/ful1e5/Bibata_Cursor";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0bab3ff8b0e2..0eb8fd25d627 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29061,7 +29061,6 @@ with pkgs;
++    ctgen build.toml -p x11 -d $bitmaps/Bibata-Original-Amber -n 'Bibata-Original-Amber' -c 'Yellowish and sharp edge Bibata cursors.'
++    ctgen build.toml -p x11 -d $bitmaps/Bibata-Original-Classic -n 'Bibata-Original-Classic' -c 'Black and sharp edge Bibata cursors.'
++    ctgen build.toml -p x11 -d $bitmaps/Bibata-Original-Ice -n 'Bibata-Original-Ice' -c 'White and sharp edge Bibata cursors.'
++
++    runHook postBuild
+   '';
  
-   bgnet = callPackage ../data/documentation/bgnet { };
+   installPhase = ''
++    runHook preInstall
++
+     install -dm 0755 $out/share/icons
+     cp -rf themes/* $out/share/icons/
++
++    runHook postInstall
+   '';
  
--  bibata-cursors = callPackage ../data/icons/bibata-cursors { attrs = python3Packages.attrs; };
-   bibata-extra-cursors = callPackage ../data/icons/bibata-cursors/extra.nix { };
-   bibata-cursors-translucent = callPackage ../data/icons/bibata-cursors/translucent.nix { };
- 
+   meta = with lib; {

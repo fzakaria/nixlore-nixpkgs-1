@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.urlextract: 1.8.0 -> 1.9.0
-Date: Fri, 01 Mar 2024 07:20:10 +0000
-Message-ID: <292439.merged.1709277610@nixpkgs.nixlore.dev>
-In-Reply-To: <292439@nixpkgs.nixlore.dev>
-References: <292439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.24 -> 3.2.28
+Date: Fri, 01 Mar 2024 07:20:35 +0000
+Message-ID: <292447.merged.1709277635@nixpkgs.nixlore.dev>
+In-Reply-To: <292447@nixpkgs.nixlore.dev>
+References: <292447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292447
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20defc562fc669494c249ae234d51396fe40490f.
+Merged into master as f7fca9d98b0ec282f4b0d63f1fc2e38caf4ea55a.

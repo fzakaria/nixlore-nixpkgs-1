@@ -1,27 +1,27 @@
 From: "katrinafyi" <katrinafyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] compiler-explorer: init at 10723
-Date: Fri, 01 Mar 2024 12:02:34 +0000
-Message-ID: <290706.rc1508891298@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 12:03:45 +0000
+Message-ID: <290706.rc1508892316@nixpkgs.nixlore.dev>
 In-Reply-To: <290706.patch.4a4071eaeb1f@nixpkgs.nixlore.dev>
 References: <290706@nixpkgs.nixlore.dev> <290706.patch.4a4071eaeb1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#discussion_r1508891298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#discussion_r1508892316
 X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/compiler-explorer/package.nix b/pkgs/by-name/co/compiler-explorer/package.nix
-> @@ -0,0 +1,144 @@
+> diff --git a/pkgs/by-name/co/compiler-explorer/cfg/utils.nix b/pkgs/by-name/co/compiler-explorer/cfg/utils.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    owner = "compiler-explorer";
-> +    repo = "compiler-explorer";
-> +    rev = "gh-${version}";
-> +    hash = "sha256-e8G1WNII61FWGscxSTlB2GvDP5e3945AslDP2h4jr2k=";
-> +  };
-> +  npmDepsHash = "sha256-8e8JtVeJXx1NxwYlN4SRJB2K/RJv9plnAwlRNWHWD1M=";
+> +        return '\n'.join([f"{key}={value}" for key, value in target.items()])
+> +    try:
+> +        print(dot_notate(json.loads(sys.stdin.read())))
+> +    except json.JSONDecodeError as e:
+> +        print(f'Error parsing JSON: {e}', file=sys.stderr)
+> +  '';
 > +
-> +  nativeBuildInputs = [ nodejs_20 typescript husky rsync ];
+> +  attrToDot = x: builtins.readFile (runCommand "jsonToDot.dot" { } ''
 
-what's husky used for?
+This should be possible to rewrite in Nix (see pkgs.format). I can give this a try.

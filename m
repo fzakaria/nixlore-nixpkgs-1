@@ -1,49 +1,43 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/test-driver: make the warning message more noticeable
-Date: Fri, 01 Mar 2024 10:20:45 +0000
-Message-ID: <292514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/test-driver: make the warning message more noticeable
+Date: Fri, 01 Mar 2024 10:20:46 +0000
+Message-ID: <292514.patch.e758ca61feef@nixpkgs.nixlore.dev>
+In-Reply-To: <292514@nixpkgs.nixlore.dev>
+References: <292514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292514/commits/e758ca61feefb3de4bf0381f3123916cdadd0a53
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-![image](https://github.com/NixOS/nixpkgs/assets/386765/ced380e5-fa49-4cb4-af08-a376a582e0d9)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/test-driver/test_driver/driver.py | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292514
-base-commit: 1dfd9a62f32d09b918744985efb1b18e542f30d9
+diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
+index 72a33e0b2d57..f792c0459199 100644
+--- a/nixos/lib/test-driver/test_driver/driver.py
++++ b/nixos/lib/test-driver/test_driver/driver.py
+@@ -7,6 +7,8 @@ from contextlib import contextmanager
+ from pathlib import Path
+ from typing import Any, Callable, ContextManager, Dict, Iterator, List, Optional, Union
+ 
++from colorama import Fore, Style
++
+ from test_driver.logger import rootlog
+ from test_driver.machine import Machine, NixStartScript, retry
+ from test_driver.polling_condition import PollingCondition
+@@ -226,7 +228,10 @@ class Driver:
+                 )
+ 
+             rootlog.warning(
+-                "Using create_machine with a single dictionary argument is deprecated, and will be removed in NixOS 24.11"
++                Fore.YELLOW
++                + Style.BRIGHT
++                + "WARNING: Using create_machine with a single dictionary argument is deprecated and will be removed in NixOS 24.11"
++                + Style.RESET_ALL
+             )
+         # End legacy args handling
+ 

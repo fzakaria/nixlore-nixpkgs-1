@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.172.0 -> 0.173.0
-Date: Fri, 01 Mar 2024 15:20:41 +0000
-Message-ID: <292590.c1973377930@nixpkgs.nixlore.dev>
-In-Reply-To: <292590@nixpkgs.nixlore.dev>
-References: <292590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fcitx5: 5.1.7 -> 5.1.8
+Date: Fri, 01 Mar 2024 15:21:15 +0000
+Message-ID: <292595.r1911408563@nixpkgs.nixlore.dev>
+In-Reply-To: <292595@nixpkgs.nixlore.dev>
+References: <292595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292590#issuecomment-1973377930
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292595#pullrequestreview-1911408563
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

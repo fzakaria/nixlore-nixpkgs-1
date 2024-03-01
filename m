@@ -1,29 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liba2i: init at 0.6
-Date: Fri, 01 Mar 2024 13:00:55 +0000
-Message-ID: <282329.rc1508955470@nixpkgs.nixlore.dev>
-In-Reply-To: <282329.patch.da5ded987375@nixpkgs.nixlore.dev>
-References: <282329@nixpkgs.nixlore.dev> <282329.patch.da5ded987375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] macOS support for NixOS tests
+Date: Fri, 01 Mar 2024 16:58:39 +0000
+Message-ID: <282401.rc1509266781@nixpkgs.nixlore.dev>
+In-Reply-To: <282401.patch.315229bcd718@nixpkgs.nixlore.dev>
+References: <282401@nixpkgs.nixlore.dev> <282401.patch.315229bcd718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282329#discussion_r1508955470
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401#discussion_r1509266781
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liba2i/package.nix b/pkgs/by-name/li/liba2i/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -123,7 +123,18 @@
 > [...]
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "liba2i";
-> +  version = "0.6";
-> +
-> +  src = fetchgit {
-> +    url = "git://www.alejandro-colomar.es/src/alx/alx/lib/liba2i.git";
-> +    rev = "0.6";
+> +              # … because we want to to be able to reinstantiate `nixpkgs.pkgs`
+> +              # with the (possibly different) `nixpkgs.system` specified in
+> +              # `./nixos/lib/testing/nodes.nix`.  This means that only package
+> +              # overrides specified in the `overlays` or
+> +              # `config.packageOverrides` arguments to Nixpkgs will be passed
+> +              # through to `nixpkgs.pkgs`.
+> +              config.nixpkgs.overlays = lib.mkDefault pkgs.overlays;
+> +              config.nixpkgs.config = lib.mkDefault pkgs.config;
 
-```suggestion
-    rev = finalAttrs.version;
-```
+This was too much of a breaking change, regressing evaluation performance and possibly other things, considering that this part is heavily, thoroughly used.
+
+Fortunately, we can don't have to pick the same solution in both places. I'm sending a few commits that bring this closer to the previous solution and fix some other small problems.

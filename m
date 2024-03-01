@@ -1,20 +1,27 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: expose boot entries
-Date: Fri, 01 Mar 2024 13:36:00 +0000
-Message-ID: <292357.c1973218270@nixpkgs.nixlore.dev>
-In-Reply-To: <292357@nixpkgs.nixlore.dev>
-References: <292357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.akonadi: restore mysql backend
+Date: Fri, 01 Mar 2024 13:49:23 +0000
+Message-ID: <292506.rc1509040238@nixpkgs.nixlore.dev>
+In-Reply-To: <292506.rc1508948571@nixpkgs.nixlore.dev>
+References: <292506@nixpkgs.nixlore.dev> <292506.rc1508948571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292357#issuecomment-1973218270
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292506#discussion_r1509040238
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there should be more customization for the module.
+> diff --git a/pkgs/kde/gear/akonadi/default.nix b/pkgs/kde/gear/akonadi/default.nix
+> @@ -5,12 +5,20 @@
+> [...]
+> -  # FIXME(later): investigate nixpkgs patches
+> +  patches = [
+> +    # Always regenerate MySQL config, as the store paths don't have accurate timestamps
+> +    ./ignore-mysql-config-timestamp.patch
+> +  ];
+> +
+> +  extraCmakeFlags = [
+> +    "-DMYSQLD_SCRIPTS_PATH=${mariadb}/bin"
 
-Option wishlist so far (if you are okay with these ideas, I can try to make PRs):
-- [ ] Disable refind
-- [ ] systemd-boot support
-- [ ] persistent storage support (auto resizing, maybe something like in `sd-image`?)
+Sure.

@@ -1,79 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python312Packages.pushbullet-py: disable failing tests
-Date: Fri, 01 Mar 2024 08:44:25 +0000
-Message-ID: <292500.patch.5bba46edf73a@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python311Packages.gpiozero: 2.0 -> 2.0.1
+Date: Fri, 01 Mar 2024 08:44:26 +0000
+Message-ID: <292500.patch.2f77f5cc86a6@nixpkgs.nixlore.dev>
 In-Reply-To: <292500@nixpkgs.nixlore.dev>
 References: <292500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/5bba46edf73a44010205856ca4f39424794713fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/2f77f5cc86a6ed5a714bbb34aba4c82341a9367a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and refactor, use pep 517 builder.
+https://github.com/gpiozero/gpiozero/blob/v2.0.1/docs/changelog.rst
 ---
- .../python-modules/pushbullet-py/default.nix  | 25 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ .../python-modules/gpiozero/default.nix        | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pushbullet-py/default.nix b/pkgs/development/python-modules/pushbullet-py/default.nix
-index 472f4dcc5853..1ef8728d0614 100644
---- a/pkgs/development/python-modules/pushbullet-py/default.nix
-+++ b/pkgs/development/python-modules/pushbullet-py/default.nix
-@@ -1,33 +1,52 @@
+diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
+index 929ce0e24f5b..3aaa5ba77506 100644
+--- a/pkgs/development/python-modules/gpiozero/default.nix
++++ b/pkgs/development/python-modules/gpiozero/default.nix
+@@ -1,17 +1,26 @@
  { lib
  , buildPythonPackage
- , fetchPypi
+ , fetchFromGitHub
++, pythonOlder
++
++# build-system
 +, setuptools
- , requests
- , websocket-client
- , python-magic
- , cryptography
++
++# docs
+ , sphinx-rtd-theme
+ , sphinxHook
++
++# dependencies
+ , colorzero
+-, pythonOlder
++
++# tests
  , pytestCheckHook
-+, pythonAtLeast
  }:
  
  buildPythonPackage rec {
-   pname = "pushbullet-py";
-   version = "0.12.0";
+   pname = "gpiozero";
+-  version = "2.0";
 -  format = "setuptools";
++  version = "2.0.1";
 +  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "917883e1af4a0c979ce46076b391e0243eb8fe0a81c086544bcfa10f53e5ae64";
+   disabled = pythonOlder "3.9";
+ 
+@@ -19,7 +28,7 @@ buildPythonPackage rec {
+     owner = "gpiozero";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-6qSB9RMypNXNj+Ds1nyzB7iaeHXvF0swSubrJSn2L34=";
++    hash = "sha256-ifdCFcMH6SrhKQK/TJJ5lJafSfAUzd6ZT5ANUzJGwxI=";
    };
  
--  propagatedBuildInputs = [ cryptography requests websocket-client python-magic ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    cryptography
-+    python-magic
-+    requests
-+    websocket-client
-+  ];
- 
-   preCheck = ''
-     export PUSHBULLET_API_KEY=""
-   '';
--  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-   disabledTests = [
-     "test_auth_fail"
-     "test_auth_success"
-     "test_decryption"
-+  ] ++ lib.optionals (pythonAtLeast "3.12") [
-+    # AttributeError: 'called_once_with' is not a valid assertion. Use a spec for the mock if 'called_once_with' is meant to be an attribute.. Did you mean: 'assert_called_once_with'?
-+    "test_new_device_ok"
-+    "test_new_chat_ok"
+   postPatch = ''
+@@ -33,6 +42,7 @@ buildPythonPackage rec {
    ];
  
-   meta = with lib; {
+   nativeBuildInputs = [
++    setuptools
+     sphinx-rtd-theme
+     sphinxHook
+   ];

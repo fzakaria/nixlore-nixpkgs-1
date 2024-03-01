@@ -1,36 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python312Packages.tencentcloud-sdk-python: refactor
-Date: Fri, 01 Mar 2024 07:51:56 +0000
-Message-ID: <292498.patch.154d2f38c73d@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] prometheus-gitlab-ci-pipelines-exporter: 0.5.6 -> 0.5.7
+Date: Fri, 01 Mar 2024 07:51:57 +0000
+Message-ID: <292498.patch.1e3c4e26cd35@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/154d2f38c73da284f7cc0cbba5124c328a6fa989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/1e3c4e26cd35575ac69520980603ae2ddea0d285
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../monitoring/prometheus/gitlab-ci-pipelines-exporter.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index adfaddaf3215..7e34e8b17a2d 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -21,11 +21,11 @@ buildPythonPackage rec {
-     hash = "sha256-3tkkLB27R4trvS3LY0tRv0+q37SfT7S6gr9i1OWaNUU=";
+diff --git a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+index 8e86aa10b671..42cb8e2e0db2 100644
+--- a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "gitlab-ci-pipelines-exporter";
+-  version = "0.5.6";
++  version = "0.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mvisonneau";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-SbFaB808Xa7XvHR8ruu9wADVPUVwe5ogA+L+PSYb7kQ=";
++    sha256 = "sha256-zJCvjgymwFUDOl3ubrTdaX0KpzzR+fzUIiCkRmZNUOE=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
+   subPackages = [ "cmd/${pname}" ];
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     "-X main.version=v${version}"
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     requests
-   ];
+-  vendorHash = "sha256-qZ9Ph8YZBBGS3dFlk3zTynU9WuRUHl2fVSPtd7hUB8E=";
++  vendorHash = "sha256-Wnn2KIz4XtdJ6JoYLkGnykgc+MLstHS7s8MegSAQbiQ=";
+   doCheck = true;
  
+   meta = with lib; {

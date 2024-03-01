@@ -1,64 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] prometheus-fastly-exporter: refactor
-Date: Fri, 01 Mar 2024 19:24:26 +0000
-Message-ID: <292640.patch.679f635bbfb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] discord-ptb: 0.0.67 -> 0.0.69
+Date: Fri, 01 Mar 2024 19:24:27 +0000
+Message-ID: <292640.patch.78ebebf07fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/679f635bbfb825a5a740748aa0fe638608b6d706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/78ebebf07fbd648caf0b7a424745f47e67057690
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update source repo, it was migrated to fastly
-- Hook up the NixOS test
-- Add meta.mainProgram
-
-(cherry picked from commit d679c69737ffc14b8d00339fa52ec45ae5fce9cb)
+(cherry picked from commit 982f791d34a176c502632922a267f44a1f7fa822)
 ---
- .../monitoring/prometheus/fastly-exporter.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-index 0659ead43ccc..ba2d5217e344 100644
---- a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-@@ -1,22 +1,31 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, nixosTests
-+}:
- 
- buildGoModule rec {
-   pname = "fastly-exporter";
-   version = "7.6.1";
- 
-   src = fetchFromGitHub {
--    owner = "peterbourgon";
--    repo = pname;
-+    owner = "fastly";
-+    repo = "fastly-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-JUbjWAJ70iq0RCr6U2thbtZ3nmCic9wGtSf2ArRy4uA=";
-+    hash = "sha256-JUbjWAJ70iq0RCr6U2thbtZ3nmCic9wGtSf2ArRy4uA=";
-   };
- 
-   vendorHash = "sha256-lEaMhJL/sKNOXx0W+QHMG4QUUE6Pc4AqulhgyCMQQNY=";
- 
-+  passthru.tests = {
-+    inherit (nixosTests.prometheus-exporters) fastly;
-+  };
-+
-   meta = with lib; {
-     description = "Prometheus exporter for the Fastly Real-time Analytics API";
--    homepage = "https://github.com/peterbourgon/fastly-exporter";
-+    homepage = "https://github.com/fastly/fastly-exporter";
-     license = licenses.asl20;
-     maintainers = teams.deshaw.members;
-+    mainProgram = "fastly-exporter";
-   };
- }
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 53473310b6a3..dfd9752e8ac0 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -3,7 +3,7 @@ let
+   versions =
+     if stdenv.isLinux then {
+       stable = "0.0.43";
+-      ptb = "0.0.67";
++      ptb = "0.0.69";
+       canary = "0.0.278";
+       development = "0.0.13";
+     } else {
+@@ -21,7 +21,7 @@ let
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-LySb261stSdUWMfCZ6Ca/MZMhnJ+CEEKmm38cuD1k1s=";
++        hash = "sha256-xAfKqWopvrosogQ43feMJlM3mMx+vbdhNe7jo6cpkW0=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";

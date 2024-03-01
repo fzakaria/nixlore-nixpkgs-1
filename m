@@ -1,15 +1,18 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: 2.53.2 -> 2.53.4
-Date: Wed, 28 Feb 2024 08:49:46 +0000
-Message-ID: <290078.merged.1709110186@nixpkgs.nixlore.dev>
-In-Reply-To: <290078@nixpkgs.nixlore.dev>
-References: <290078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sopwith: init at 2.3.0
+Date: Fri, 01 Mar 2024 05:46:41 +0000
+Message-ID: <290116.c1972553598@nixpkgs.nixlore.dev>
+In-Reply-To: <290116@nixpkgs.nixlore.dev>
+References: <290116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290078
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290116#issuecomment-1972553598
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44dff7c2c0c6489697a7d7a758742a55b4f0a891.
+thanks for fixing the commit to `maintainers.nix` but it seems like the commit to add the sopwith package is now missing. it is fine for a PR to contain multiple commits. in this case there should be two:
+
+    maintainers: add evilbulgarian
+    sopwith: init at 2.3.0

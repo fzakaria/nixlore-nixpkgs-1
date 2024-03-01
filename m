@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.9.13 -> 1.9.14
-Date: Fri, 01 Mar 2024 00:11:32 +0000
-Message-ID: <291839.merged.1709251892@nixpkgs.nixlore.dev>
-In-Reply-To: <291839@nixpkgs.nixlore.dev>
-References: <291839@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
+Date: Fri, 01 Mar 2024 00:44:04 +0000
+Message-ID: <291868.c1972234530@nixpkgs.nixlore.dev>
+In-Reply-To: <291868@nixpkgs.nixlore.dev>
+References: <291868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291839
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1972234530
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6a84940248f7ea903c9dfffbb777c558b6cfe3d.
+Feel free to take a look at #292472 it has some very basic NM vm-tests I'll add a test case for your problem this weekend or so.

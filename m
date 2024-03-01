@@ -1,21 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/php: remove the dev packages information when they are not needed
-Date: Fri, 01 Mar 2024 10:18:44 +0000
-Message-ID: <292508.c1972912349@nixpkgs.nixlore.dev>
-In-Reply-To: <292508@nixpkgs.nixlore.dev>
-References: <292508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unrar: 6.2.12 -> 7.0.7
+Date: Fri, 01 Mar 2024 10:19:49 +0000
+Message-ID: <292396.c1972914289@nixpkgs.nixlore.dev>
+In-Reply-To: <292396@nixpkgs.nixlore.dev>
+References: <292396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292508#issuecomment-1972912349
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292396#issuecomment-1972914289
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+Result of `nixpkgs-review pr 292396` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I have concerns with this:
+  9 packages built:
 
-1. In case of an existing `composer.lock` in the repository, what's the behavior when setting this variable?
-2. When a `composer.json` doesn't have a `require-dev` field, this is going to add an empty field. Can we prevent that?
-3. I firmly believe that this issue should be fixed by us. We need to build the `composer.lock` with `php81`, see the corresponding PR: https://github.com/NixOS/nixpkgs/pull/292513
+- python311Packages.unrardll
+- python311Packages.unrardll.dist
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- rarcrack
+- unrar
+- unrar.dev
+- unrar_6
+- unrar_6.dev

@@ -1,40 +1,49 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] floorp: use `branding` parameter of `buildMozillaMach`
-Date: Fri, 01 Mar 2024 19:24:35 +0000
-Message-ID: <292640.patch.882f4ce4b289@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] floorp: align with upstream build configuration more closely
+Date: Fri, 01 Mar 2024 19:24:36 +0000
+Message-ID: <292640.patch.ebe3eafabc1a@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/882f4ce4b289fb8d01b3cdd0ea08e8865f040a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/ebe3eafabc1a9a7b4a3bb799493cd4683e587554
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit ff516bb178e3c3ba73f1043003979466540e757e)
+(cherry picked from commit d79d0ea08be4b0bc1b6f02c987f13f9f48d0fbad)
 ---
- pkgs/applications/networking/browsers/floorp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/floorp/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 099e9fcde4b6..a987356732ef 100644
+index a987356732ef..4b8757eb662e 100644
 --- a/pkgs/applications/networking/browsers/floorp/default.nix
 +++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -10,6 +10,7 @@
-   packageVersion = "11.9.0";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-+  branding = "browser/branding/official";
- 
-   # Must match the contents of `browser/config/version.txt` in the source tree
-   version = "115.7.0";
-@@ -25,7 +26,6 @@
+@@ -26,7 +26,7 @@
    extraConfigureFlags = [
      "--with-app-name=${pname}"
      "--with-app-basename=${applicationName}"
--    "--with-branding=browser/branding/official"
-     "--with-distribution-id=app.floorp.Floorp"
+-    "--with-distribution-id=app.floorp.Floorp"
++    "--with-distribution-id=one.ablaze.floorp"
      "--with-unsigned-addon-scopes=app,system"
      "--allow-addon-sideload"
+   ];
+@@ -44,9 +44,15 @@
+   };
+   tests = [ nixosTests.floorp ];
+ }).override {
++  # Upstream build configuration can be found at
++  # .github/workflows/src/linux/shared/mozconfig_linux_base
+   privacySupport = true;
+   webrtcSupport = true;
+   enableOfficialBranding = false;
++  googleAPISupport = true;
++  mlsAPISupport = true;
+ }).overrideAttrs (prev: {
++  MOZ_DATA_REPORTING = "";
+   MOZ_REQUIRE_SIGNING = "";
++  MOZ_TELEMETRY_REPORTING = "";
+ })

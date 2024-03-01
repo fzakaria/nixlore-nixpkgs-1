@@ -1,27 +1,27 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Fri, 01 Mar 2024 22:19:12 +0000
-Message-ID: <292667.rc1509631937@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.rc1509629110@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.rc1509629110@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 22:20:01 +0000
+Message-ID: <292667.rc1509632348@nixpkgs.nixlore.dev>
+In-Reply-To: <292667.rc1509621072@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev> <292667.rc1509621072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1509631937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1509632348
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -21,15 +21,17 @@
+> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+> @@ -28,12 +28,20 @@ let
 > [...]
->  let
-> -  defaultVersion = "2023.07.02";
-> +  defaultVersion = "2024.01";
->    defaultSrc = fetchurl {
->      url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
-> -    hash = "sha256-a2pIWBwUq7D5W9h8GvTXQJIkBte4AQAqn5Ryf93gIdU=";
-> +    hash = "sha256-uZYR8e0je/NUG9yENLaMlqbgWWcGH5kkQ8swqr6+9bM=";
->    };
+> -      hash = "sha256-CAuftVST9Fje/DWaaoX0K2SfWwlGMaUFG4huuwsTOSU=";
+> -    };
+> +    # TODO: remove this condition once mainline ATF has support for the rk3588 platform
+> +    src = if platform == "rk3588" then (
+> +      fetchurl {
+> +        url = "https://gitlab.collabora.com/hardware-enablement/rockchip-3588/trusted-firmware-a/-/archive/rk3588/trusted-firmware-a-rk3588.tar.gz?002d8e85ce5f4f06ebc2c2c52b4923a514bfa701";
+> +        hash = "sha256-hw/LW5DaXfvlpIpFTMp1T/yok9K4XJyS2btL+BII/UA=";
+> +      }
 
-Understandable, I'll do that tomorrow :)
+Understood, will tend to this tomorrow morning :)

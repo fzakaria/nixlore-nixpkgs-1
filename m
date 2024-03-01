@@ -1,21 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lk108" <lk108@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Fri, 01 Mar 2024 15:09:51 +0000
-Message-ID: <289642.r1911255455@nixpkgs.nixlore.dev>
-In-Reply-To: <289642@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 15:15:32 +0000
+Message-ID: <289642.rc1509144530@nixpkgs.nixlore.dev>
+In-Reply-To: <289642.rc1509059026@nixpkgs.nixlore.dev>
+References: <289642@nixpkgs.nixlore.dev> <289642.rc1509059026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#pullrequestreview-1911255455
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1509144530
+X-GitHub-Login: lk108
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    mv $out/deltatouch $out/bin
+> +    cp --no-preserve=mode ${libdeltachat}/lib/libdeltachat.so $out/lib/libdeltachat.so
+> +    cp --no-preserve=mode ${quirc}/lib/libquirc.so.1.0 $out/lib/libquirc.so.1.2
+> +  '';
+> +
+> +  qtWrapperArgs = [
+> +    ''--set CLICKABLE_DESKTOP_MODE y'' # Hack to make sending/receiving messages work, we don't use clickable
 
-Launches fine:
-![Bildschirmfoto_2024-03-01_14-54-32](https://github.com/NixOS/nixpkgs/assets/23431373/d52fa23a-6f21-430d-9516-1052acfdfc77)
-
-With the suggested changes, localisation works partially (large parts seem untranslated):
-![Bildschirmfoto_2024-03-01_15-51-02](https://github.com/NixOS/nixpkgs/assets/23431373/e069ece9-6f0d-440e-a4f1-20dfae3487c9)
+You're correct on all accounts. It was needed at some point in the past, and it may soon be needed again as I will try to merge the nixpkg branch into main.

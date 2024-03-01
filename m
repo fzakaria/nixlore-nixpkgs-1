@@ -1,49 +1,55 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/make-disk-image.nix: fix systemd-boot-builder clobbering /homeless-shelter
-Date: Fri, 01 Mar 2024 11:59:24 +0000
-Message-ID: <292561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/make-disk-image.nix: fix systemd-boot-builder clobbering /homeless-shelter
+Date: Fri, 01 Mar 2024 11:59:25 +0000
+Message-ID: <292561.patch.b75a29cb6ca9@nixpkgs.nixlore.dev>
+In-Reply-To: <292561@nixpkgs.nixlore.dev>
+References: <292561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292561/commits/b75a29cb6ca9b5d2e4823622be84d10a6b2e299f
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-systemd-boot-builder.py calls nix-env --list-generations which creates $HOME/.nix-defexpr/channels/nixos if it doesn't exist. This would cause a folder /homeless-shelter to show up in the final image which in turn breaks nix builds in the target image if sandboxing is turned off (as /homeless-shelter is never allowed to exist).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+systemd-boot-builder.py calls nix-env --list-generations which creates
+$HOME/.nix-defexpr/channels/nixos if it doesn't exist. This would cause a folder
+/homeless-shelter to show up in the final image which in turn breaks nix builds
+in the target image if sandboxing is turned off (as /homeless-shelter is never
+allowed to exist).
 ---
+ nixos/lib/make-disk-image.nix               | 7 +++++++
+ nixos/tests/qemu-vm-external-disk-image.nix | 3 +++
+ 2 files changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292561
-base-commit: dbc93a12161bff01eba5902fbba6d539dd6c7b0c
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index da94ef16654c..9bdbf4e0713d 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -609,6 +609,13 @@ let format' = format; in let
+         ''}
+ 
+         # Set up core system link, bootloader (sd-boot, GRUB, uboot, etc.), etc.
++
++        # NOTE: systemd-boot-builder.py calls nix-env --list-generations which
++        # clobbers $HOME/.nix-defexpr/channels/nixos This would cause a  folder
++        # /homeless-shelter to show up in the final image which  in turn breaks
++        # nix builds in the target image if sandboxing is turned off (through
++        # __noChroot for example).
++        export HOME=$TMPDIR
+         NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root $mountPoint -- /nix/var/nix/profiles/system/bin/switch-to-configuration boot
+ 
+         # The above scripts will generate a random machine-id and we don't want to bake a single ID into all our images
+diff --git a/nixos/tests/qemu-vm-external-disk-image.nix b/nixos/tests/qemu-vm-external-disk-image.nix
+index a229fc5e3963..c481159511a0 100644
+--- a/nixos/tests/qemu-vm-external-disk-image.nix
++++ b/nixos/tests/qemu-vm-external-disk-image.nix
+@@ -69,5 +69,8 @@ in
+     os.environ['NIX_DISK_IMAGE'] = tmp_disk_image.name
+ 
+     machine.succeed("findmnt --kernel --source ${rootFsDevice} --target /")
++
++    # Make sure systemd boot didn't clobber this
++    machine.succeed("[ ! -e /homeless-shelter ]")
+   '';
+ }

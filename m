@@ -1,21 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-disk-image.nix: fix systemd-boot-builder clobbering /homeless-shelter
-Date: Fri, 01 Mar 2024 15:06:27 +0000
-Message-ID: <292561.c1973357636@nixpkgs.nixlore.dev>
-In-Reply-To: <292561@nixpkgs.nixlore.dev>
-References: <292561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.172.0 -> 0.173.0
+Date: Fri, 01 Mar 2024 15:07:13 +0000
+Message-ID: <292590.r1911380689@nixpkgs.nixlore.dev>
+In-Reply-To: <292590@nixpkgs.nixlore.dev>
+References: <292590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292561#issuecomment-1973357636
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292590#pullrequestreview-1911380689
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Replace the `nix-env --list-generations` call in `systemd-boot-builder.py` with a `ls /nix/var/nix/profiles/system` call?
-> 
-> 
-> 
-> This is what lanzaboote does. @JulienMalka do you have an opinion?
-
-Such a change would be fine by me :)
+@NixOS/nixpkgs-merge-bot merge

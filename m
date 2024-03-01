@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Packages.psalm: fix the build
-Date: Fri, 01 Mar 2024 10:47:27 +0000
-Message-ID: <292511.r1910852153@nixpkgs.nixlore.dev>
-In-Reply-To: <292511@nixpkgs.nixlore.dev>
-References: <292511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenly-cli: 0.2.3 -> 0.2.4
+Date: Fri, 01 Mar 2024 10:47:36 +0000
+Message-ID: <292505.rc1508818691@nixpkgs.nixlore.dev>
+In-Reply-To: <292505.rc1508812029@nixpkgs.nixlore.dev>
+References: <292505@nixpkgs.nixlore.dev> <292505.rc1508812029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292511#pullrequestreview-1910852153
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292505#discussion_r1508818691
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
+> @@ -7,31 +7,21 @@
+> [...]
+> +    hash = "sha256-DSeI7ddsdsb+DLVPRyqpvz6WIRFBBaWjYJHlFpN8SrY=";
+>    };
+>  
+> -  cargoPatches = [
+> -    # This patch introduces the Cargo.lock file, which was previously missing from the repository.
+> -    # This can be removed at the next release of the Screenly CLI. The patch was introduced in
+> -    # this PR: https://github.com/Screenly/cli/pull/139.
+> -    (fetchpatch {
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Good catch! Done :+1:

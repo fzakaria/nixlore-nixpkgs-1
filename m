@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pict-rs: 0.5.9 -> 0.5.10
-Date: Fri, 01 Mar 2024 07:51:40 +0000
-Message-ID: <292498.patch.5d820591e934@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python312Packages.app-model: 0.2.5 -> 0.2.6
+Date: Fri, 01 Mar 2024 07:51:41 +0000
+Message-ID: <292498.patch.263b8f97d247@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/5d820591e93462fe2d12d579997bfb7934d5d01d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/263b8f97d2474e52e3b06135cb7bafdb6bacf698
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/pict-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/app-model/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
-index fdd975e3682c..9d710b6f7895 100644
---- a/pkgs/servers/web-apps/pict-rs/default.nix
-+++ b/pkgs/servers/web-apps/pict-rs/default.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/development/python-modules/app-model/default.nix b/pkgs/development/python-modules/app-model/default.nix
+index a3af5ba33b86..7dc1c65349ea 100644
+--- a/pkgs/development/python-modules/app-model/default.nix
++++ b/pkgs/development/python-modules/app-model/default.nix
+@@ -14,7 +14,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "pict-rs";
--  version = "0.5.9";
-+  version = "0.5.10";
+ buildPythonPackage rec {
+   pname = "app-model";
+-  version = "0.2.5";
++  version = "0.2.6";
+   pyproject = true;
  
-   src = fetchFromGitea {
-     domain = "git.asonix.dog";
-     owner = "asonix";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZRT382ClImnlwvWyA1w7ZIIF4PXr3rWmeIsqJYngkfM=";
-+    sha256 = "sha256-SxGgj4yRtMcRKIQMVhRaeK2NudU581RDYLmAecWyxak=";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "pyapp-kit";
+     repo = "app-model";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-lnsaplJJk+c0hdHyQPH98ssppxBXqj/O0K6xlRfk+Oc=";
++    hash = "sha256-EMlxY9Xna9e3kWJ7X8oRuLHEmivwVFcEXRDvZfN2rNY=";
    };
  
--  cargoHash = "sha256-FTb8VoQJFS55CKlQvoWkBQEBUCvUnFaUAxIW22zEIHI=";
-+  cargoHash = "sha256-T8L6geDOF8qBZYABtJX+MBhwYFyZwT7PCMigk0vuuDc=";
- 
-   # needed for internal protobuf c wrapper library
-   PROTOC = "${protobuf}/bin/protoc";
+   nativeBuildInputs = [

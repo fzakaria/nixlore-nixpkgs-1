@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tippecanoe: 2.46.0 -> 2.47.0
-Date: Fri, 01 Mar 2024 17:21:12 +0000
-Message-ID: <292622.patch.5920196c6984@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tippecanoe: add mainProgram
+Date: Fri, 01 Mar 2024 17:21:13 +0000
+Message-ID: <292622.patch.98325e4ba770@nixpkgs.nixlore.dev>
 In-Reply-To: <292622@nixpkgs.nixlore.dev>
 References: <292622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292622/commits/5920196c69843bed60cdc5362ec58102f590b5f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292622/commits/98325e4ba7700850df97825f3bf37bf46d1a9a41
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tippecanoe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ti/tippecanoe/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ti/tippecanoe/package.nix b/pkgs/by-name/ti/tippecanoe/package.nix
-index 3a949234c65a..7e1234d5ddb0 100644
+index 7e1234d5ddb0..80fb8c195cff 100644
 --- a/pkgs/by-name/ti/tippecanoe/package.nix
 +++ b/pkgs/by-name/ti/tippecanoe/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tippecanoe";
--  version = "2.46.0";
-+  version = "2.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "felt";
-     repo = "tippecanoe";
-     rev = finalAttrs.version;
--    hash = "sha256-UsQb90DKK05JByF3rh6kcvSaugEemU2Gg4c/owImNVs=";
-+    hash = "sha256-tkecrbrkwYJU0eZMzU+7rJGAn+S/vnh/rw5co0x1m5M=";
+@@ -32,5 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.unix;
++    mainProgram = "tippecanoe";
    };
- 
-   buildInputs = [ sqlite zlib ];
+ })

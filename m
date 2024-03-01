@@ -1,20 +1,29 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] corretto: fix Darwin build
-Date: Fri, 01 Mar 2024 13:36:32 +0000
-Message-ID: <290808.c1973219094@nixpkgs.nixlore.dev>
-In-Reply-To: <290808@nixpkgs.nixlore.dev>
-References: <290808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] compiler-explorer: init at 10723
+Date: Fri, 01 Mar 2024 14:22:18 +0000
+Message-ID: <290706.c1973292655@nixpkgs.nixlore.dev>
+In-Reply-To: <290706@nixpkgs.nixlore.dev>
+References: <290706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1973219094
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#issuecomment-1973292655
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @pcasaretto , thanks for chiming in. Well yes, I think fixing the build locally would be great. I can only guess from here. Thanks for adding the run log. I am blindly guessing: Maybe adding `xcode` would do the trick, maybe adding Foundation? Some hints from my side: 
-* https://github.com/NixOS/nixpkgs/issues/32105
-* https://github.com/SerenityOS/serenity/issues/20946
-* https://github.com/corretto/corretto-11/blob/develop/make/autoconf/basic.m4#L306
+> This is a massive piece of work! I've been looking at packaging this as well, though my package is fairly bare bones. It's good to see a PR!
+> 
+> My main comment is that configuration should be split from the package itself which should only build the server.
+> 
+> My second comment is that the derivation is very complex, and more bespoke than I think it needs to be. In my experimenting, the default npmInstallPhase seems to work ok. If possible, it's always nicer to keep things minimal.
+> 
+> Atemu is also right in that IFD is banned in nixpkgs, but I think this can be avoided with not too much work. The configuration files (or some way to generate them) are necessary I think. Upstream does ship with some defaults but these are (1) PATH-using and (2) numerous in quantity, more than most users would want. So, I think Nixos modules are a good fit here but I'm not sure how package configuration files are usually handled (@Atemu ?).
+> 
+> Finally, let me know if you'd like to work together on this! I have some thoughts on how it can be cleaned up a bit, and also an interest in seeing it merged :)
 
-Mind the [comment above](https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1962759871), too.
+Please!
+
+I would love to improve this, and your contributions are very welcome.  Let's work to make this mergeable 💯 
+
+I'm 100% open to discussion and to change everything if needed, so let's work together.

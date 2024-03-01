@@ -1,72 +1,54 @@
-From: "Rafael Mazzutti" <rafaelmazz22@gmail.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] wayland-pipewire-idle-inhibit: init at 0.4.5
-Date: Fri, 01 Mar 2024 19:24:42 +0000
-Message-ID: <292640.patch.91ad15e1aa58@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] forgejo: 1.20.6-1 -> 1.20.6-1-unstable-2024-02-22
+Date: Fri, 01 Mar 2024 19:24:43 +0000
+Message-ID: <292640.patch.e1c388587aab@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/91ad15e1aa58cefcab84dc2ffbe6df3ff5c46566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/e1c388587aabd2fade58c54ebfb243aec3a7fb28
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b79fd410c38349c8761d832761bb1e4d1af1b358)
----
- .../wayland-pipewire-idle-inhibit/package.nix | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
+Yes, the version string looks silly, but it's just how our version
+guidelines for such cases intend it.
 
-diff --git a/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-new file mode 100644
-index 000000000000..e6f159786210
---- /dev/null
-+++ b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-@@ -0,0 +1,46 @@
-+{ clang
-+, lib
-+, libclang
-+, fetchFromGitHub
-+, pipewire
-+, pkg-config
-+, rustPlatform
-+, wayland
-+, wayland-protocols
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "wayland-pipewire-idle-inhibit";
-+  version = "0.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "rafaelrc7";
-+    repo = "wayland-pipewire-idle-inhibit";
-+    rev = "v${version}";
-+    sha256 = "sha256-VOP1VOeXOyjn+AJfSHzVNT0l+rgm63ev9p4uTfMfYY0=";
-+  };
-+
-+  cargoSha256 = "sha256-7XuDZ57+F8Ot5oNO9/BXjFljNmoMgNgURfmPEIy2PHo=";
-+
-+  nativeBuildInputs = [
-+    clang
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    pipewire
-+    wayland
-+    wayland-protocols
-+  ];
-+
-+  LIBCLANG_PATH = "${libclang.lib}/lib";
-+
-+  meta = with lib; {
-+    description = "Suspends automatic idling of Wayland compositors when media is being played through Pipewire.";
-+    homepage = "https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit/";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ rafameou ];
-+    mainProgram = "wayland-pipewire-idle-inhibit";
-+  };
-+}
-+
+This is 1.20.6-1 with the XSS security fix backported from 1.21.6-0,
+after some amazing help from the Forgejo maintainers in
+#forgejo-development:matrix.org.
+
+Thanks a lot again!
+
+https://codeberg.org/forgejo/forgejo/pulls/2443
+
+https://forgejo.org/2024-02-release-v1-21-6-0/#cross-site-scripting-xss-vulnerability
+---
+ pkgs/applications/version-management/forgejo/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+index 9403a091078b..02f348c2b6c4 100644
+--- a/pkgs/applications/version-management/forgejo/default.nix
++++ b/pkgs/applications/version-management/forgejo/default.nix
+@@ -39,13 +39,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "forgejo";
+-  version = "1.20.6-1";
++  version = "1.20.6-1-unstable-2024-02-22";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "forgejo";
+     repo = "forgejo";
+-    rev = "v${version}";
++    # latest commit from 1.20.x branch (2024-02-22) with 1.21.6-0's XSS fix backported.
++    # coordinated with upstream in #forgejo-development:matrix.org :)
++    # https://codeberg.org/forgejo/forgejo/pulls/2443
++    # https://codeberg.org/forgejo/forgejo/commit/2fe5f6f73283c2f6935ded62440a1f15ded12dcd
++    rev = "2fe5f6f73283c2f6935ded62440a1f15ded12dcd";
+     hash = "sha256-s+hYFpgQ6MJgQBRW3Ze7BIjvsc765D5sAcrtO/wmIgo=";
+   };
+ 

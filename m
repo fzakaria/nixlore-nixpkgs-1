@@ -1,17 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ludtwig: 0.8.0 -> 0.8.2
-Date: Fri, 01 Mar 2024 16:05:17 +0000
-Message-ID: <285799.r1911493239@nixpkgs.nixlore.dev>
-In-Reply-To: <285799@nixpkgs.nixlore.dev>
-References: <285799@nixpkgs.nixlore.dev>
+Subject: Re: Pulumi language plugin warning
+Date: Fri, 01 Mar 2024 17:25:42 +0000
+Message-ID: <285848.c1973590756@nixpkgs.nixlore.dev>
+In-Reply-To: <285848@nixpkgs.nixlore.dev>
+References: <285848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285799#pullrequestreview-1911493239
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285848#issuecomment-1973590756
+X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't think there should be anything to do on Nixpkgs side. The only "fix" I can think of is to put all the binaries into a single nixpkgs package (like what `pulumi-bin` package is). I don't like this approach though, as nixpkgs is designed around separation, and most of the time a user only needs `pulumi` binary with a single language engine binary. I'd argue that requiring all the binaries to be in the same directory is a bad packaging decision.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+The warning is rather harmless, in my opinion, so can we all just ignore it? The linked issue also suggests that upstream is fine with a compromise on their end and is open to a community PR.

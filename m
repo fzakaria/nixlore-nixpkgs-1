@@ -1,55 +1,134 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] ffmpeg: some more improvements
-Date: Fri, 01 Mar 2024 07:51:07 +0000
-Message-ID: <292498@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] bibata-cursors: move to `pkgs/by-name`
+Date: Fri, 01 Mar 2024 07:51:08 +0000
+Message-ID: <292498.patch.d73d17b934c4@nixpkgs.nixlore.dev>
+In-Reply-To: <292498@nixpkgs.nixlore.dev>
+References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/d73d17b934c47499d8feb76e3689f439cbb3cd33
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- set pkgconfig modules depending on library
-- enable opengl and rtmp
-- add a comment about tensorflow being disabled
-- ~point changelog to the src.rev~ tested this wrongly
-- make implicit dependency on nvcodec explicit
-- give cuvid its own option
-- ~clean up the darwin libraries~ moving this into separated pr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bibata-cursors/package.nix | 44 ++++++++++++++++++++++
+ pkgs/data/icons/bibata-cursors/default.nix | 44 ----------------------
+ pkgs/top-level/all-packages.nix            |  1 -
+ 3 files changed, 44 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/bi/bibata-cursors/package.nix
+ delete mode 100644 pkgs/data/icons/bibata-cursors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292498
-base-commit: 02d746d6c3d3b524e3607573eef785f5c14a721c
+diff --git a/pkgs/by-name/bi/bibata-cursors/package.nix b/pkgs/by-name/bi/bibata-cursors/package.nix
+new file mode 100644
+index 000000000000..90ae06950b50
+--- /dev/null
++++ b/pkgs/by-name/bi/bibata-cursors/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, fetchurl
++, clickgen
++, python3Packages
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "bibata-cursors";
++  version = "2.0.3";
++
++  src = fetchFromGitHub {
++    owner = "ful1e5";
++    repo = "Bibata_Cursor";
++    rev = "v${version}";
++    sha256 = "zCk7qgPeae0BfzhxxU2Dk1SOWJQOxiWyJuzH/ri+Gq4=";
++  };
++
++  buildInputs = [ clickgen python3Packages.attrs ];
++
++  buildPhase = ''
++    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Amber' -n 'Bibata-Modern-Amber' -c 'Yellowish and rounded edge bibata cursors.'
++    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Classic' -n 'Bibata-Modern-Classic' -c 'Black and rounded edge Bibata cursors.'
++    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Ice' -n 'Bibata-Modern-Ice' -c 'White and rounded edge Bibata cursors.'
++
++    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Amber' -n 'Bibata-Original-Amber' -c 'Yellowish and sharp edge Bibata cursors.'
++    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Classic' -n 'Bibata-Original-Classic' -c 'Black and sharp edge Bibata cursors.'
++    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Ice' -n 'Bibata-Original-Ice' -c 'White and sharp edge Bibata cursors.'
++  '';
++
++  installPhase = ''
++    install -dm 0755 $out/share/icons
++    cp -rf themes/* $out/share/icons/
++  '';
++
++  meta = with lib; {
++    description = "Material Based Cursor Theme";
++    homepage = "https://github.com/ful1e5/Bibata_Cursor";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
++  };
++}
+diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
+deleted file mode 100644
+index 06c8becd64e5..000000000000
+--- a/pkgs/data/icons/bibata-cursors/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, fetchurl
+-, clickgen
+-, attrs
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "bibata-cursors";
+-  version = "2.0.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "ful1e5";
+-    repo = "Bibata_Cursor";
+-    rev = "v${version}";
+-    sha256 = "zCk7qgPeae0BfzhxxU2Dk1SOWJQOxiWyJuzH/ri+Gq4=";
+-  };
+-
+-  buildInputs = [ clickgen attrs ];
+-
+-  buildPhase = ''
+-    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Amber' -n 'Bibata-Modern-Amber' -c 'Yellowish and rounded edge bibata cursors.'
+-    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Classic' -n 'Bibata-Modern-Classic' -c 'Black and rounded edge Bibata cursors.'
+-    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Modern-Ice' -n 'Bibata-Modern-Ice' -c 'White and rounded edge Bibata cursors.'
+-
+-    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Amber' -n 'Bibata-Original-Amber' -c 'Yellowish and sharp edge Bibata cursors.'
+-    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Classic' -n 'Bibata-Original-Classic' -c 'Black and sharp edge Bibata cursors.'
+-    ctgen build.toml -p x11 -d 'bitmaps/Bibata-Original-Ice' -n 'Bibata-Original-Ice' -c 'White and sharp edge Bibata cursors.'
+-  '';
+-
+-  installPhase = ''
+-    install -dm 0755 $out/share/icons
+-    cp -rf themes/* $out/share/icons/
+-  '';
+-
+-  meta = with lib; {
+-    description = "Material Based Cursor Theme";
+-    homepage = "https://github.com/ful1e5/Bibata_Cursor";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bab3ff8b0e2..0eb8fd25d627 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29061,7 +29061,6 @@ with pkgs;
+ 
+   bgnet = callPackage ../data/documentation/bgnet { };
+ 
+-  bibata-cursors = callPackage ../data/icons/bibata-cursors { attrs = python3Packages.attrs; };
+   bibata-extra-cursors = callPackage ../data/icons/bibata-cursors/extra.nix { };
+   bibata-cursors-translucent = callPackage ../data/icons/bibata-cursors/translucent.nix { };
+ 

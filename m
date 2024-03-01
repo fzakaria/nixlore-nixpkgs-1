@@ -1,21 +1,31 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Thu, 29 Feb 2024 18:56:26 +0000
-Message-ID: <287632.c1971770586@nixpkgs.nixlore.dev>
-In-Reply-To: <287632@nixpkgs.nixlore.dev>
-References: <287632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mihomo: init
+Date: Fri, 01 Mar 2024 17:15:27 +0000
+Message-ID: <287966.rc1509287714@nixpkgs.nixlore.dev>
+In-Reply-To: <287966.r1911654092@nixpkgs.nixlore.dev>
+References: <287966@nixpkgs.nixlore.dev> <287966.r1911654092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287632#issuecomment-1971770586
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287966#discussion_r1509287714
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking, Sandro.
+> diff --git a/nixos/modules/services/networking/clash-meta.nix b/nixos/modules/services/networking/clash-meta.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +      description = "Clash.Meta daemon, A rule-based proxy in Go.";
+> +      documentation = [ "https://wiki.metacubex.one/" ];
+> +      requires = [ "network-online.target" ];
+> +      after = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig =
+> +        {
+> +          ExecStart = builtins.concatStringsSep " " [
 
-This appears to be a [known issue](https://github.com/rust-lang/rust-bindgen/issues/2693) with bindgen < 0.69.
-pgrx 0.11.3 and upwards pull in bindgen >= 0.69.
+```suggestion
+          ExecStart = lib.concatStringsSep " " [
+```
 
-pgvecto.rs 0.2.0 depends on pgrx 0.11.2 and thus does not include the fix yet, but will include it in the next release.
-Thus I removed aarch64 from the platform list again, and will add it back with the next release of pgvecto.rs.
+For better compatibility, I guess?

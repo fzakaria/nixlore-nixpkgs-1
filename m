@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.akonadi: restore sqlite default
-Date: Fri, 01 Mar 2024 08:25:08 +0000
-Message-ID: <292495.c1972732030@nixpkgs.nixlore.dev>
-In-Reply-To: <292495@nixpkgs.nixlore.dev>
-References: <292495@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KMail fails to find akonadi_control
+Date: Fri, 01 Mar 2024 08:26:42 +0000
+Message-ID: <292450.c1972734291@nixpkgs.nixlore.dev>
+In-Reply-To: <292450@nixpkgs.nixlore.dev>
+References: <292450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292495#issuecomment-1972732030
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1972734291
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it doesn't want to work with sqlite now either, see #292450. We might have to go back to mysql, at least for now...
+Ah, I was deleting `~/.local/akonadi` by mistake. After deleting `~/.local/share/akonadi` it launches fine -- but is missing my mailboxes. (no big deal in my case, it's all IMAP and my main e-mail setup is on another machine)

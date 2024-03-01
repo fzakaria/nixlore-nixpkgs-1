@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-rfc-style: 2024-01-31 -> 2024-03-01
-Date: Fri, 01 Mar 2024 18:25:36 +0000
-Message-ID: <292625.c1973712734@nixpkgs.nixlore.dev>
-In-Reply-To: <292625@nixpkgs.nixlore.dev>
-References: <292625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage_0_8: 0.8.5 -> 0.8.6, garage: 0.9.1 -> 0.9.2
+Date: Fri, 01 Mar 2024 18:33:02 +0000
+Message-ID: <292619.c1973722669@nixpkgs.nixlore.dev>
+In-Reply-To: <292619@nixpkgs.nixlore.dev>
+References: <292619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292625#issuecomment-1973712734
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292619#issuecomment-1973722669
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 292619` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/call-for-testing-nix-formatter/39179/18
+  2 packages marked as broken and skipped:
+
+- garage_0_8
+- garage_0_8_6
+
+  1 package failed to build:
+
+- garage (garage_0_9 ,garage_0_9_2)

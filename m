@@ -1,20 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] wasmtime: 18.0.1 -> 18.0.2
-Date: Fri, 01 Mar 2024 11:43:19 +0000
-Message-ID: <292534.c1973039018@nixpkgs.nixlore.dev>
-In-Reply-To: <292534@nixpkgs.nixlore.dev>
-References: <292534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.123.4 -> 0.123.6
+Date: Fri, 01 Mar 2024 11:44:00 +0000
+Message-ID: <292490.r1910943634@nixpkgs.nixlore.dev>
+In-Reply-To: <292490@nixpkgs.nixlore.dev>
+References: <292490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292534#issuecomment-1973039018
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292490#pullrequestreview-1910943634
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- wasmtime
-- wasmtime.dev
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

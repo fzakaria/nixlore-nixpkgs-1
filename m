@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tgpt: 2.0.4 -> 2.7.1, set `passthru.updateScript`, move to `by-name`
-Date: Fri, 01 Mar 2024 13:25:19 +0000
-Message-ID: <286236.r1911160518@nixpkgs.nixlore.dev>
-In-Reply-To: <286236@nixpkgs.nixlore.dev>
-References: <286236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Fri, 01 Mar 2024 13:26:08 +0000
+Message-ID: <286522.c1973201108@nixpkgs.nixlore.dev>
+In-Reply-To: <286522@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286236#pullrequestreview-1911160518
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1973201108
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Since Fcitx5-configtool is still using Qt5, I can't use that in KDE 6 to type in Korean. Is there any other alternatives I can use?
 
-worked fine for me
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+You should still be able to use the standalone fcitx5-configtool (not the one in kde settings). Sadly fixing this for Plasma 6 means breaking it for all Plasma 5 users.

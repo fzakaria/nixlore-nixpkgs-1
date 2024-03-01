@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] deepin desktop environment: Minor update
-Date: Fri, 01 Mar 2024 06:52:55 +0000
-Message-ID: <272406.c1972611802@nixpkgs.nixlore.dev>
-In-Reply-To: <272406@nixpkgs.nixlore.dev>
-References: <272406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] converseen: init at 0.12.1.0
+Date: Fri, 01 Mar 2024 11:42:07 +0000
+Message-ID: <272288.c1973037551@nixpkgs.nixlore.dev>
+In-Reply-To: <272288@nixpkgs.nixlore.dev>
+References: <272288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272406#issuecomment-1972611802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272288#issuecomment-1973037551
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3545
+@ofborg eval

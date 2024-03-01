@@ -1,49 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python311Packages.odp-amsterdam: relax pytz constraint
-Date: Fri, 01 Mar 2024 08:44:32 +0000
-Message-ID: <292500.patch.ea191d7790f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python312Packages.pysqueebox: disable failing test
+Date: Fri, 01 Mar 2024 08:44:33 +0000
+Message-ID: <292500.patch.854eab2389c2@nixpkgs.nixlore.dev>
 In-Reply-To: <292500@nixpkgs.nixlore.dev>
 References: <292500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/ea191d7790f80f90fb813389906397426a7d3b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/854eab2389c2b292012830ac1126537c160f7285
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/odp-amsterdam/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pysqueezebox/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/odp-amsterdam/default.nix b/pkgs/development/python-modules/odp-amsterdam/default.nix
-index 9f8f810b4be9..6e499686f136 100644
---- a/pkgs/development/python-modules/odp-amsterdam/default.nix
-+++ b/pkgs/development/python-modules/odp-amsterdam/default.nix
+diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
+index 7c9425a9d02a..31748f890765 100644
+--- a/pkgs/development/python-modules/pysqueezebox/default.nix
++++ b/pkgs/development/python-modules/pysqueezebox/default.nix
 @@ -4,6 +4,7 @@
- , buildPythonPackage
  , fetchFromGitHub
- , poetry-core
-+, pythonRelaxDepsHook
- , pythonOlder
  , pytest-asyncio
  , pytestCheckHook
-@@ -26,12 +27,17 @@ buildPythonPackage rec {
++, pythonAtLeast
+ , pythonOlder
+ }:
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace '"0.0.0"' '"${version}"'
-+      --replace-fail '"0.0.0"' '"${version}"'
-     sed -i '/addopts/d' pyproject.toml
-   '';
- 
-   nativeBuildInputs = [
-     poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "pytz"
+@@ -34,6 +35,11 @@ buildPythonPackage rec {
+     "pysqueezebox"
    ];
  
-   propagatedBuildInputs = [
++  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++    # AttributeError: 'has_calls' is not a valid assertion. Use a spec for the mock if 'has_calls' is meant to be an attribute.
++    "test_verified_pause"
++  ];
++
+   disabledTestPaths = [
+     # Tests require network access
+     "tests/test_integration.py"

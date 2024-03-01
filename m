@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.transformers: 4.38.1 -> 4.38.2
-Date: Fri, 01 Mar 2024 17:45:27 +0000
-Message-ID: <292504.merged.1709315127@nixpkgs.nixlore.dev>
-In-Reply-To: <292504@nixpkgs.nixlore.dev>
-References: <292504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: stop running strip-preserve-atime.test
+Date: Fri, 01 Mar 2024 17:49:14 +0000
+Message-ID: <292379.c1973626611@nixpkgs.nixlore.dev>
+In-Reply-To: <292379@nixpkgs.nixlore.dev>
+References: <292379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292504
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292379#issuecomment-1973626611
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c8a6eb13f210b50587d5a6c7dd46453932eb07.
+https://gist.github.com/GrahamcOfBorg/93024b7b86944e34ae27facd1b78fed1
+
+Sigh, there's some issue with mlir that's happening on all staging PRs.
+
+**EDIT** It was https://github.com/NixOS/nixpkgs/pull/292633; rebased since that's been merged into staging.

@@ -1,21 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: switch elfutils in for abandoned libelf
-Date: Fri, 01 Mar 2024 16:52:54 +0000
-Message-ID: <292250.c1973535607@nixpkgs.nixlore.dev>
-In-Reply-To: <292250@nixpkgs.nixlore.dev>
-References: <292250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
+Date: Fri, 01 Mar 2024 16:53:05 +0000
+Message-ID: <292144.rc1509260677@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.rc1508565667@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.rc1508565667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292250#issuecomment-1973535607
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1509260677
+X-GitHub-Login: Sanskarzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder... has anyone looked into _why_ it was in the steam env? I thought it was about _binary_ compatibility with some stuff and this changes SONAME of the lib, so **if** it was about more than mesa, I expect it would break now.
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ldflags = [
+> +    "-s" "-w"
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildVersion=v${version}"
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
+> +  ];
+> +
+> +  meta = with lib; {
 
-@vcunat: I did, yeah. https://github.com/NixOS/nixpkgs/pull/114024 (specifically https://github.com/NixOS/nixpkgs/commit/cd29b6ff97e6bf95e537ed425fce8f0b2a92a493) was when it was introduced, and it says nothing except "steam: add mesa dependencies for pressure-vessel"... which I took as the indication that it was the mesa dependency that motivated the addition.
-
-`(lib.getLib elfutils)` -- which resolves to `elfutils` -- was added by @SuperSandro2000 in https://github.com/NixOS/nixpkgs/pull/216972, specifically https://github.com/NixOS/nixpkgs/commit/a62d444697933940052260f1fe86ace6df52c14b.
-
-There's likely a better way to concoct these environments, one that doesn't involve this kind of action at a distance and fear about app compat... but I'm on a different mission. 🙂
+is it working with doCheck = false ? 
+i had asked chainsaw maintainer for above error [look](https://github.com/kyverno/chainsaw/issues/962#issuecomment-1972570190) we shall wait for that

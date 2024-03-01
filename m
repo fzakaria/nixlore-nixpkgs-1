@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aemet-opendata: 0.4.7 -> 0.4.8
-Date: Thu, 29 Feb 2024 23:15:14 +0000
-Message-ID: <289953.closed.1709248514@nixpkgs.nixlore.dev>
-In-Reply-To: <289953@nixpkgs.nixlore.dev>
-References: <289953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cemu: 2.0-65 -> 2.0-66, pin imgui 1.90.1
+Date: Fri, 01 Mar 2024 01:50:05 +0000
+Message-ID: <289867.c1972306011@nixpkgs.nixlore.dev>
+In-Reply-To: <289867@nixpkgs.nixlore.dev>
+References: <289867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289953
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289867#issuecomment-1972306011
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can confirm it now builds successfully. @SuperSandro2000

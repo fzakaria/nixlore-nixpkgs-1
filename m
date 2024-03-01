@@ -1,95 +1,60 @@
-From: "nuko" <nuko@shimeji.cafe>
+From: "nu-nu-ko" <153512689+nu-nu-ko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/vaultwarden: add extra systemd service hardening
-Date: Fri, 01 Mar 2024 03:19:21 +0000
-Message-ID: <292485.patch.f2c75d3f82de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/vaultwarden: move to /var/lib/vaultwarden in 24.05
+Date: Fri, 01 Mar 2024 03:19:22 +0000
+Message-ID: <292485.patch.d7adf9072663@nixpkgs.nixlore.dev>
 In-Reply-To: <292485@nixpkgs.nixlore.dev>
 References: <292485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292485/commits/f2c75d3f82dec5fd48df7324dbb57c9d4988e748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292485/commits/d7adf9072663ac98b60bdc70fbe119828672bddc
 X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/security/vaultwarden/default.nix | 51 +++++++++++++++++--
- 1 file changed, 46 insertions(+), 5 deletions(-)
+ .../services/security/vaultwarden/default.nix | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-index 11d49b580b31..b95594dc6c21 100644
+index b95594dc6c21..97fe6ed6ffff 100644
 --- a/nixos/modules/services/security/vaultwarden/default.nix
 +++ b/nixos/modules/services/security/vaultwarden/default.nix
-@@ -218,11 +218,31 @@ in {
-         RestrictSUIDSGID = true;
-         inherit StateDirectory;
+@@ -27,7 +27,13 @@ let
+       configEnv = lib.concatMapAttrs (name: value: lib.optionalAttrs (value != null) {
+         ${nameToEnvVar name} = if lib.isBool value then lib.boolToString value else toString value;
+       }) cfg.config;
+-    in { DATA_FOLDER = dataDir; } // lib.optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
++    in {
++      DATA_FOLDER = (
++        if lib.versionAtLeast config.system.stateVersion "24.05"
++        then "/var/lib/vaultwarden"
++        else "/var/lib/bitwarden_rs"
++      );
++      } // lib.optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
+       WEB_VAULT_FOLDER = "${cfg.webVaultPackage}/share/vaultwarden/vault";
+     } // configEnv;
+ 
+@@ -207,16 +213,12 @@ in {
+         ProtectKernelTunables = true;
+         ProtectProc = "noaccess";
+         ProtectSystem = "strict";
+-        RemoveIPC = true;
+-        RestrictAddressFamilies = [
+-          "AF_INET"
+-          "AF_INET6"
+-          "AF_UNIX"
+-        ];
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        inherit StateDirectory;
++        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
++        StateDirectory = (
++          if lib.versionAtLeast config.system.stateVersion "24.05"
++          then "vaultwarden"
++          else "bitwarden_rs"
++        );
          StateDirectoryMode = "0700";
--        SystemCallArchitectures = "native";
--        SystemCallFilter = [
--          "@system-service"
--          "~@privileged"
-+        RemoveIPC = true;
-+        NoNewPrivileges = true;
-+        CapabilityBoundingSet = "";
-+        SystemCallFilter = [ "@system-service" ];
-+        ProtectProc = "invisible";
-+        ProtectClock = true;
-+        ProcSubset = "pid";
-+        PrivateUsers = true;
-+        ProtectHostname = true;
-+        ProtectKernelTunables = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_NETLINK"
-+          "AF_UNIX"
-         ];
-+        LockPersonality = true;
-+        RestrictNamespaces = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        ProtectKernelModules = true;
-+        SystemCallArchitectures = "native";
-+        MemoryDenyWriteExecute = true;
-+        RestrictSUIDSGID = true;
-+        RestrictRealtime = true;
-         Restart = "always";
-         UMask = "0077";
-       };
-@@ -232,7 +252,7 @@ in {
-     systemd.services.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
-       description = "Backup vaultwarden";
-       environment = {
--        DATA_FOLDER = dataDir;
-+        inherit (configEnv) DATA_FOLDER;
-         BACKUP_FOLDER = cfg.backupDir;
-       };
-       path = with pkgs; [ sqlite ];
-@@ -244,6 +264,27 @@ in {
-         User = lib.mkDefault user;
-         Group = lib.mkDefault group;
-         ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
-+        ReadOnlyDirectories = lib.mkIf (!lib.hasPrefix configEnv.DATA_FOLDER cfg.backupDir) [ configEnv.DATA_FOLDER ];
-+        ReadWriteDirectories = [ "-${cfg.backupDir}" ];
-+
-+        # Hardening
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        PrivateNetwork = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "full";
-       };
-       wantedBy = [ "multi-user.target" ];
-     };
+         RemoveIPC = true;
+         NoNewPrivileges = true;

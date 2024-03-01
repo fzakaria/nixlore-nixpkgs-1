@@ -1,42 +1,22 @@
-From: "haunt98" <haunt98@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qmk: fixup avr CFLAGS for darwin, add smoke test
-Date: Fri, 01 Mar 2024 04:21:48 +0000
-Message-ID: <273047.c1972480970@nixpkgs.nixlore.dev>
-In-Reply-To: <273047@nixpkgs.nixlore.dev>
-References: <273047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [Backport release-23.11] cuda-modules
+Date: Fri, 01 Mar 2024 08:46:14 +0000
+Message-ID: <272784.c1972762105@nixpkgs.nixlore.dev>
+In-Reply-To: <272784@nixpkgs.nixlore.dev>
+References: <272784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273047#issuecomment-1972480970
-X-GitHub-Login: haunt98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784#issuecomment-1972762105
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @emilytrau, thanks for the PR.
+Hi @IlyaNiklyaev,
 
-I have problem building for my board dz60rgb_wkl
+I think backporting new features and breaking interface changes is far from the optimal way to go here:
+- it's two months until the next release;
+- the PR had (as anticipated) caused a bit of fall out on the unstable which we've been slowly addressing, that it won't be clear what else to backport;
+- cross-compilation support actually requires more work anyway (I think @ConnorBaker is iterating on that rn in https://github.com/ConnorBaker/cuda-modules).
 
-```sh
-Processor: atmega32u4
-Bootloader: lufa-ms
-```
-
-Command:
-
-`qmk flash -c -kb dztech/dz60rgb_wkl/v2_1`
-
-Error:
-
-```txt
-Linking: .build/dztech_dz60rgb_wkl_v2_1_haunt98.elf                                                 [ERRORS]
- |
- | /nix/store/b9s2hq9ya724s8cz4j221fmb4g79afn9-avr-binutils-2.40/bin/avr-ld: /nix/store/9di9vdaigfbwp2yg21jka8sa5n30l7x9-avr-libc-avr-2.1.0/avr/lib/libc.a(calloc.o): in function `calloc':
- | calloc.c:(.text.avr-libc+0x8): undefined reference to `__mulhi3'
- | collect2: error: ld returned 1 exit status
- |
-make[1]: *** [builddefs/common_rules.mk:280: .build/dztech_dz60rgb_wkl_v2_1_haunt98.elf] Error 1
-```
-
-Searching through the Internet, I came across your PR :D will your PR fix this issue?
-
-I use qmk nix on macOS M1 (aarch64)
+I too would like to see a model more like rolling releases with merge trains, but right now it's easier to accept that "new features" take up to 6 months to "stabilize". Wdyt?

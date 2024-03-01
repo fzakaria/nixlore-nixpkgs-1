@@ -1,63 +1,24 @@
-From: "emilylange" <git@emilylange.de>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laurel: 0.5.6 -> 0.6.0
-Date: Fri, 01 Mar 2024 18:15:59 +0000
-Message-ID: <292627.patch.1f4d82f1ac8c@nixpkgs.nixlore.dev>
-In-Reply-To: <292627@nixpkgs.nixlore.dev>
-References: <292627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage_0_8: 0.8.5 -> 0.8.6, garage: 0.9.1 -> 0.9.2
+Date: Fri, 01 Mar 2024 18:16:37 +0000
+Message-ID: <292619.c1973692622@nixpkgs.nixlore.dev>
+In-Reply-To: <292619@nixpkgs.nixlore.dev>
+References: <292619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292627/commits/1f4d82f1ac8c33ce24880a8cfe96a867f9d960cc
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292619#issuecomment-1973692622
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/threathunters-io/laurel/releases/tag/v0.6.0
+Result of `nixpkgs-review pr 292619` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff: https://github.com/threathunters-io/laurel/compare/refs/tags/v0.5.6...v0.6.0
----
- pkgs/servers/monitoring/laurel/default.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+  2 packages marked as broken and skipped:
 
-diff --git a/pkgs/servers/monitoring/laurel/default.nix b/pkgs/servers/monitoring/laurel/default.nix
-index 8b26a04f2a05..a667d1d442b1 100644
---- a/pkgs/servers/monitoring/laurel/default.nix
-+++ b/pkgs/servers/monitoring/laurel/default.nix
-@@ -1,21 +1,33 @@
- { acl
- , fetchFromGitHub
-+, fetchpatch
- , lib
- , rustPlatform
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "laurel";
--  version = "0.5.6";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "threathunters-io";
--    repo = pname;
-+    repo = "laurel";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IGmpNSHGlQGJn4cvcXXWbIOWqsXizzp1azfT41B4rm4=";
-+    hash = "sha256-lWVrp0ytomrQBSDuQCMFJpSuAuwjSYPwoE4yh/WO2ls=";
-   };
- 
--  cargoHash = "sha256-jm1AWybDnpc1E4SWieQcsVwn8mxkJ5damMsXqg54LI8=";
-+  cargoHash = "sha256-GY7vpst+Epsy/x/ths6pwtGQgM6Bx0KI+NsCMFCBujE=";
-+
-+  cargoPatches = [
-+    # Upstream forgot to bump the Cargo.lock before tagging the release.
-+    # This patch is the first commit immediately after the tag fixing this mistake.
-+    # Needs to be removed next release.
-+    (fetchpatch {
-+      name = "Cargo-lock-version-bump.patch";
-+      url = "https://github.com/threathunters-io/laurel/commit/f38393d1098e8f75394f83ad3da5c1160fb96652.patch";
-+      hash = "sha256-x+7p21X38KYqLclFtGnLO5nOHz819+XTaSPMvDbSo/I=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
-   buildInputs = [ acl ];
+- garage_0_8
+- garage_0_8_6
+
+  1 package failed to build:
+
+- garage (garage_0_9 ,garage_0_9_2)

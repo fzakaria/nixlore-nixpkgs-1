@@ -1,27 +1,21 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Fri, 01 Mar 2024 15:01:41 +0000
-Message-ID: <289642.rc1509127585@nixpkgs.nixlore.dev>
-In-Reply-To: <289642.patch.1d093cb42658@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev> <289642.patch.1d093cb42658@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 15:09:51 +0000
+Message-ID: <289642.r1911255455@nixpkgs.nixlore.dev>
+In-Reply-To: <289642@nixpkgs.nixlore.dev>
+References: <289642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1509127585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#pullrequestreview-1911255455
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    qt5.qtwebengine
-> +    qt5.qtquickcontrols2
-> +    lomiri.lomiri-ui-toolkit
-> +    lomiri.lomiri-ui-extras
-> +    lomiri.lomiri-api
-> +    lomiri.lomiri-indicator-network # Lomiri.Connectivity module
-> +    lomiri.qqc2-suru-style
-> +  ];
+Changes requested.
 
-It's a (soft?) convention to have `buildInputs` right after `nativeBuildInputs`. Could you move this up to `nativeBuildInputs`?
+Launches fine:
+![Bildschirmfoto_2024-03-01_14-54-32](https://github.com/NixOS/nixpkgs/assets/23431373/d52fa23a-6f21-430d-9516-1052acfdfc77)
+
+With the suggested changes, localisation works partially (large parts seem untranslated):
+![Bildschirmfoto_2024-03-01_15-51-02](https://github.com/NixOS/nixpkgs/assets/23431373/e069ece9-6f0d-440e-a4f1-20dfae3487c9)

@@ -1,27 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Fri, 01 Mar 2024 22:15:41 +0000
-Message-ID: <292667.rc1509629110@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.patch.d245844528d5@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.patch.d245844528d5@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 22:16:52 +0000
+Message-ID: <292667.c1974009344@nixpkgs.nixlore.dev>
+In-Reply-To: <292667@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1509629110
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#issuecomment-1974009344
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -21,15 +21,17 @@
-> [...]
->  let
-> -  defaultVersion = "2023.07.02";
-> +  defaultVersion = "2024.01";
->    defaultSrc = fetchurl {
->      url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
-> -    hash = "sha256-a2pIWBwUq7D5W9h8GvTXQJIkBte4AQAqn5Ryf93gIdU=";
-> +    hash = "sha256-uZYR8e0je/NUG9yENLaMlqbgWWcGH5kkQ8swqr6+9bM=";
->    };
+> Good job!
+> 
+> Gentle reminder about https://nixos.wiki/wiki/NixOS_on_ARM/Orange_Pi_5 once this is in a good state.
 
-Can you extract the upgrade to 2024.01 in a different PR? This will need testing and validation on the existing builds too.
+Too tired to understand what's happening or what I need to do but AFAIK, booting with both of these boards should be possible with steps laid out here: https://nixos.wiki/wiki/NixOS_on_ARM/UEFI#UEFI.2C_on_my_SBC.3F.3F.3F

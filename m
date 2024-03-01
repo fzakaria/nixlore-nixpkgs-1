@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citra: use lib.cmakeBool
-Date: Fri, 01 Mar 2024 16:47:24 +0000
-Message-ID: <292404.r1911574944@nixpkgs.nixlore.dev>
-In-Reply-To: <292404@nixpkgs.nixlore.dev>
-References: <292404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.86.2 -> 1.87.0
+Date: Fri, 01 Mar 2024 16:49:16 +0000
+Message-ID: <292191.c1973529518@nixpkgs.nixlore.dev>
+In-Reply-To: <292191@nixpkgs.nixlore.dev>
+References: <292191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292404#pullrequestreview-1911574944
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292191#issuecomment-1973529518
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+The merge is waiting for version 1.87.~~1~~2 ? :thinking: 
+at the time of taking bets :)
+Shall we open a casino?

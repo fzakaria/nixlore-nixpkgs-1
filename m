@@ -1,156 +1,205 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Avoid top-level `with ...;` in lib/systems/parse.nix
-Date: Fri, 01 Mar 2024 07:51:22 +0000
-Message-ID: <292498.patch.79ce46fe49f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] gramps: 5.1.6 -> 5.2.0
+Date: Fri, 01 Mar 2024 07:51:23 +0000
+Message-ID: <292498.patch.0cbd598e0c92@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/79ce46fe49f27bf034f1d8792c92120018a50dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/0cbd598e0c92d4324f6cb52fa97a112e9134945a
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/parse.nix | 59 +++++++++++++++++++++++++++++++------------
- 1 file changed, 43 insertions(+), 16 deletions(-)
+ .../check-locale-hasattr-textdomain.patch     | 19 +++++
+ pkgs/applications/misc/gramps/default.nix     | 80 ++++++++-----------
+ .../gramps/disable-gtk-warning-dialog.patch   | 14 ++++
+ 3 files changed, 66 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
+ create mode 100644 pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 9721024e700a..191e9734b879 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -15,12 +15,26 @@
- # systems that overlap with existing ones and won't notice something amiss.
- #
- { lib }:
--with lib.lists;
--with lib.types;
--with lib.attrsets;
--with lib.strings;
+diff --git a/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch b/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
+new file mode 100644
+index 000000000000..e1573ba5de33
+--- /dev/null
++++ b/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
+@@ -0,0 +1,19 @@
++diff --git a/gramps/gen/utils/grampslocale.py b/gramps/gen/utils/grampslocale.py
++index f25030e..59c1c90 100644
++--- a/gramps/gen/utils/grampslocale.py
+++++ b/gramps/gen/utils/grampslocale.py
++@@ -370,8 +370,12 @@ class GrampsLocale:
++                 )
++             else:
++                 # bug12278, _build_popup_ui() under linux and macOS
++-                locale.textdomain(self.localedomain)
++-                locale.bindtextdomain(self.localedomain, self.localedir)
+++                if hasattr(locale, 'textdomain'):
+++                    locale.textdomain(self.localedomain)
+++                    locale.bindtextdomain(self.localedomain, self.localedir)
+++                else:
+++                    gettext.textdomain(self.localedomain)
+++                    gettext.bindtextdomain(self.localedomain, self.localedir)
++ 
++         self.rtl_locale = False
++         if self.language[0] in _RTL_LOCALES:
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index bd0690b381a9..a24cff0942e1 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, fetchpatch
+ , fetchFromGitHub
+ , gtk3
+ , pythonPackages
+@@ -10,8 +9,8 @@
+ , gobject-introspection
+ , wrapGAppsHook
+ , gettext
+-, # Optional packages:
+-  enableOSM ? true
++  # Optional packages:
++, enableOSM ? true
+ , osm-gps-map
+ , glib-networking
+ , enableGraphviz ? true
+@@ -21,13 +20,29 @@
+ }:
  
  let
-+  inherit (lib)
-+    all
-+    any
-+    attrValues
-+    elem
-+    elemAt
-+    hasPrefix
-+    id
-+    length
-+    mapAttrs
-+    mergeOneOption
-+    optionalString
-+    splitString
-+    versionAtLeast
-+    ;
-+
-+  inherit (lib.strings) match;
-+
-   inherit (lib.systems.inspect.predicates)
-     isAarch32
-     isBigEndian
-@@ -29,7 +43,17 @@ let
-     isPower64
-     isWindows
-     ;
--  inherit (lib.options) mergeOneOption;
-+
-+  inherit (lib.types)
-+    enum
-+    float
-+    isType
-+    mkOptionType
-+    number
-+    setType
-+    string
-+    types
-+    ;
- 
-   setTypes = type:
-     mapAttrs (name: value:
-@@ -40,10 +64,10 @@ let
-   # regex `e?abi.*$` when determining the validity of a triple.  In
-   # other words, `i386-linuxabichickenlips` is a valid triple.
-   removeAbiSuffix = x:
--    let match = builtins.match "(.*)e?abi.*" x;
--    in if match==null
-+    let found = match "(.*)e?abi.*" x;
-+    in if found == null
-        then x
--       else lib.elemAt match 0;
-+       else elemAt found 0;
- 
+-  inherit (pythonPackages) python buildPythonApplication;
++  inherit (pythonPackages) buildPythonApplication pythonOlder;
  in
+ buildPythonApplication rec {
+-  version = "5.1.6";
++  version = "5.2.0";
+   pname = "gramps";
+   pyproject = true;
  
-@@ -83,7 +107,7 @@ rec {
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "gramps-project";
++    repo = "gramps";
++    rev = "v${version}";
++    hash = "sha256-8iQcaWLiBegVjcV16TfZbp8/4N/9f5pEl7mdV78CeEY=";
++  };
++
++  patches = [
++    # textdomain doesn't exist as a property on locale when running on Darwin
++    ./check-locale-hasattr-textdomain.patch
++    # disables the startup warning about bad GTK installation
++    ./disable-gtk-warning-dialog.patch
++  ];
++
+   nativeBuildInputs = [
+     wrapGAppsHook
+     intltool
+@@ -38,6 +53,7 @@ buildPythonApplication rec {
  
-   types.cpuType = enum (attrValues cpuTypes);
+   nativeCheckInputs = [
+     glibcLocales
++    pythonPackages.unittestCheckHook
+     pythonPackages.jsonschema
+     pythonPackages.mock
+     pythonPackages.lxml
+@@ -52,55 +68,25 @@ buildPythonApplication rec {
+     ++ lib.optional enableGhostscript ghostscript
+   ;
  
--  cpuTypes = with significantBytes; setTypes types.openCpuType {
-+  cpuTypes = let inherit (significantBytes) bigEndian littleEndian; in setTypes types.openCpuType {
-     arm      = { bits = 32; significantByte = littleEndian; family = "arm"; };
-     armv5tel = { bits = 32; significantByte = littleEndian; family = "arm"; version = "5"; arch = "armv5t"; };
-     armv6m   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "6"; arch = "armv6-m"; };
-@@ -173,7 +197,7 @@ rec {
-   # Note: Since 22.11 the archs of a mode switching CPU are no longer considered
-   # pairwise compatible. Mode switching implies that binaries built for A
-   # and B respectively can't be executed at the same time.
--  isCompatible = a: b: with cpuTypes; lib.any lib.id [
-+  isCompatible = with cpuTypes; a: b: any id [
-     # x86
-     (b == i386 && isCompatible a i486)
-     (b == i486 && isCompatible a i586)
-@@ -294,7 +318,10 @@ rec {
+-  src = fetchFromGitHub {
+-    owner = "gramps-project";
+-    repo = "gramps";
+-    rev = "v${version}";
+-    hash = "sha256-BerkDXdFYfZ3rV5AeMo/uk53IN2U5z4GFs757Ar26v0=";
+-  };
+-
+-  pythonPath = with pythonPackages; [
++  propagatedBuildInputs = with pythonPackages; [
+     bsddb3
+     pyicu
+     pygobject3
+     pycairo
+   ];
  
-   types.kernel = enum (attrValues kernels);
+-  patches = [
+-    # fix for running tests with a temporary home - remove next release
+-    # https://gramps-project.org/bugs/view.php?id=12577
+-    (fetchpatch {
+-      url = "https://github.com/gramps-project/gramps/commit/1e95d8a6b5193d655d8caec1e6ab13628ad123db.patch";
+-      hash = "sha256-2riWB13Yl+tk9+Tuo0YDLoxY2Rc0xrJKfb+ZU7Puzxk=";
+-    })
+-  ];
+-
+-  # Same installPhase as in buildPythonApplication but without --old-and-unmanageble
+-  # install flag.
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/${python.sitePackages}"
+-
+-    export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
  
--  kernels = with execFormats; with kernelFamilies; setTypes types.openKernel {
-+  kernels = let
-+    inherit (execFormats) elf pe wasm unknown macho;
-+    inherit (kernelFamilies) bsd darwin;
-+  in setTypes types.openKernel {
-     # TODO(@Ericson2314): Don't want to mass-rebuild yet to keeping 'darwin' as
-     # the normalized name for macOS.
-     macos    = { execFormat = macho;   families = { inherit darwin; }; name = "darwin"; };
-@@ -366,7 +393,7 @@ rec {
-             The "gnu" ABI is ambiguous on 32-bit ARM. Use "gnueabi" or "gnueabihf" instead.
-           '';
-         }
--        { assertion = platform: with platform; !(isPower64 && isBigEndian);
-+        { assertion = platform: !(platform.isPower64 && platform.isBigEndian);
-           message = ''
-             The "gnu" ABI is ambiguous on big-endian 64-bit PowerPC. Use "gnuabielfv2" or "gnuabielfv1" instead.
-           '';
-@@ -487,7 +514,7 @@ rec {
-         /**/ if args ? abi       then getAbi args.abi
-         else if isLinux parsed || isWindows parsed then
-           if isAarch32 parsed then
--            if lib.versionAtLeast (parsed.cpu.version or "0") "6"
-+            if versionAtLeast (parsed.cpu.version or "0") "6"
-             then abis.gnueabihf
-             else abis.gnueabi
-           # Default ppc64 BE to ELFv2
-@@ -498,7 +525,7 @@ rec {
+-    ${python}/bin/${python.executable} setup.py install \
+-      --install-lib=$out/${python.sitePackages} \
+-      --prefix="$out"
+-
+-    eapth="$out/${python.sitePackages}/easy-install.pth"
+-    if [ -e "$eapth" ]; then
+-        # move colliding easy_install.pth to specifically named one
+-        mv "$eapth" $(dirname "$eapth")/${pname}-${version}.pth
+-    fi
+-
+-    rm -f "$out/${python.sitePackages}"/site.py*
+-
+-    runHook postInstall
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    mkdir .git # Make gramps think that it's not in an installed state
+   '';
  
-   in mkSystem parsed;
+-  preCheck = ''
+-    export HOME=$TMPDIR
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++    )
+   '';
  
--  mkSystemFromString = s: mkSystemFromSkeleton (mkSkeletonFromList (lib.splitString "-" s));
-+  mkSystemFromString = s: mkSystemFromSkeleton (mkSkeletonFromList (splitString "-" s));
- 
-   kernelName = kernel:
-     kernel.name + toString (kernel.version or "");
-@@ -510,10 +537,10 @@ rec {
- 
-   tripleFromSystem = { cpu, vendor, kernel, abi, ... } @ sys: assert isSystem sys; let
-     optExecFormat =
--      lib.optionalString (kernel.name == "netbsd" &&
-+      optionalString (kernel.name == "netbsd" &&
-                           gnuNetBSDDefaultExecFormat cpu != kernel.execFormat)
-         kernel.execFormat.name;
--    optAbi = lib.optionalString (abi != abis.unknown) "-${abi.name}";
-+    optAbi = optionalString (abi != abis.unknown) "-${abi.name}";
-   in "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
- 
-   ################################################################################
+   # https://github.com/NixOS/nixpkgs/issues/149812
+@@ -111,8 +97,8 @@ buildPythonApplication rec {
+     description = "Genealogy software";
+     mainProgram = "gramps";
+     homepage = "https://gramps-project.org";
+-    maintainers = with maintainers; [ jk pinpox ];
+-    changelog = "https://github.com/gramps-project/gramps/blob/v${version}/ChangeLog";
++    maintainers = with maintainers; [ jk pinpox tomasajt ];
++    changelog = "https://github.com/gramps-project/gramps/blob/${src.rev}/ChangeLog";
+     longDescription = ''
+       Every person has their own story but they are also part of a collective
+       family history. Gramps gives you the ability to record the many details of
+diff --git a/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch b/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
+new file mode 100644
+index 000000000000..c97fe9dde9f4
+--- /dev/null
++++ b/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
+@@ -0,0 +1,14 @@
++diff --git a/gramps/gui/grampsgui.py b/gramps/gui/grampsgui.py
++index 0c0d4c3..522f65a 100644
++--- a/gramps/gui/grampsgui.py
+++++ b/gramps/gui/grampsgui.py
++@@ -573,9 +573,6 @@ class Gramps:
++         dbstate = DbState()
++         self._vm = ViewManager(app, dbstate, config.get("interface.view-categories"))
++ 
++-        if lin() and glocale.lang != "C" and not gettext.find(GTK_GETTEXT_DOMAIN):
++-            _display_gtk_gettext_message(parent=self._vm.window)
++-
++         _display_translator_message(parent=self._vm.window)
++ 
++         self._vm.init_interface()

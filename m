@@ -1,27 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
-Date: Fri, 01 Mar 2024 08:16:38 +0000
-Message-ID: <292115.rc1508637952@nixpkgs.nixlore.dev>
-In-Reply-To: <292115.rc1508559750@nixpkgs.nixlore.dev>
-References: <292115@nixpkgs.nixlore.dev> <292115.rc1508559750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: do not run check_now test
+Date: Fri, 01 Mar 2024 08:18:08 +0000
+Message-ID: <292480.c1972721635@nixpkgs.nixlore.dev>
+In-Reply-To: <292480@nixpkgs.nixlore.dev>
+References: <292480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#discussion_r1508637952
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292480#issuecomment-1972721635
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-> @@ -4,6 +4,42 @@ let
-> [...]
-> +    to your extra config, you would unset `wireplumber.script-engine`.
-> +    If you don't want to accidentally unset sub-attributes in the same top-level
-> +    attribute like this, then be sure to copy the defaults for the top-level
-> +    attribute (in this case `context.properties`).
-> +  '';
-> +  mkConfigFileFromDefault = name: extraConfig:
-> +    {
-> +      "share/wireplumber/${name}.conf" = pkgs.writeText name (
+I ran into this issue trying to recompile my system with the following
+```
+nix.settings.system-features = [ "benchmark" "big-parallel" "kvm" "nixos-test" "gccarch-znver2" ];
 
-That definitely sounds like a bug.
+  nixpkgs.hostPlatform = {
+    gcc.arch = "znver2";
+    gcc.tune = "znver2";
+    system = "x86_64-linux";
+  };
+```
+When can I expect this to be in unstable?

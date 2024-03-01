@@ -1,50 +1,94 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-bloat: add `meta.mainProgram`
-Date: Fri, 01 Mar 2024 16:38:38 +0000
-Message-ID: <292609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-bloat: migrate to by-name
+Date: Fri, 01 Mar 2024 16:38:39 +0000
+Message-ID: <292609.patch.253d5068d8ca@nixpkgs.nixlore.dev>
+In-Reply-To: <292609@nixpkgs.nixlore.dev>
+References: <292609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292609/commits/253d5068d8ca446c2b99929dda2f17370b1839ac
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **cargo-bloat: migrate to by-name**
-- **cargo-bloat: add `meta.mainProgram`**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-bloat/package.nix       | 24 +++++++++++++++++++
+ .../tools/rust/cargo-bloat/default.nix        | 24 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 24 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/ca/cargo-bloat/package.nix
+ delete mode 100644 pkgs/development/tools/rust/cargo-bloat/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292609
-base-commit: 3d01643d7b190e7c90a09222922f157b8f220048
+diff --git a/pkgs/by-name/ca/cargo-bloat/package.nix b/pkgs/by-name/ca/cargo-bloat/package.nix
+new file mode 100644
+index 000000000000..03f8922ba632
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-bloat/package.nix
+@@ -0,0 +1,24 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-bloat";
++  version = "0.11.1";
++
++  src = fetchFromGitHub {
++    owner = "RazrFalcon";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-lCA7C1G2xu65jn3/wzj6prWSrjQz3EqqJyMlPR/HRFs=";
++  };
++
++  cargoSha256 = "sha256-fOenXn5gagFss9DRDXXsGxQlDqVXZ5LZcdM4WsXAyUU=";
++
++  meta = with lib; {
++    description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
++    homepage = "https://github.com/RazrFalcon/cargo-bloat";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ xrelkd matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/development/tools/rust/cargo-bloat/default.nix b/pkgs/development/tools/rust/cargo-bloat/default.nix
+deleted file mode 100644
+index 03f8922ba632..000000000000
+--- a/pkgs/development/tools/rust/cargo-bloat/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-bloat";
+-  version = "0.11.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "RazrFalcon";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-lCA7C1G2xu65jn3/wzj6prWSrjQz3EqqJyMlPR/HRFs=";
+-  };
+-
+-  cargoSha256 = "sha256-fOenXn5gagFss9DRDXXsGxQlDqVXZ5LZcdM4WsXAyUU=";
+-
+-  meta = with lib; {
+-    description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
+-    homepage = "https://github.com/RazrFalcon/cargo-bloat";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ xrelkd matthiasbeyer ];
+-  };
+-}
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a5e69c07568..a5fbc343d43b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16913,7 +16913,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+   cargo-binutils = callPackage ../development/tools/rust/cargo-binutils { };
+-  cargo-bloat = callPackage ../development/tools/rust/cargo-bloat { };
+   cargo-bolero = callPackage ../development/tools/rust/cargo-bolero { };
+   cargo-bundle = callPackage ../development/tools/rust/cargo-bundle { };
+   cargo-bundle-licenses = callPackage ../development/tools/rust/cargo-bundle-licenses { };

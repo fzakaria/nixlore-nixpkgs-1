@@ -1,15 +1,17 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cemu: 2.0-65 -> 2.0-66, pin imgui 1.90.1
-Date: Fri, 01 Mar 2024 01:50:05 +0000
-Message-ID: <289867.c1972306011@nixpkgs.nixlore.dev>
-In-Reply-To: <289867@nixpkgs.nixlore.dev>
-References: <289867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.RationalMatrix: added deps
+Date: Fri, 01 Mar 2024 06:02:46 +0000
+Message-ID: <289828.c1972566747@nixpkgs.nixlore.dev>
+In-Reply-To: <289828@nixpkgs.nixlore.dev>
+References: <289828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289867#issuecomment-1972306011
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289828#issuecomment-1972566747
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm it now builds successfully. @SuperSandro2000
+Thanks, done.
+
+You're right, maybe in the future we could cleanup the whole file in a dedicated PR.

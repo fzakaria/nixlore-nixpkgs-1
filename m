@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.14.12 -> 0.14.14
-Date: Fri, 01 Mar 2024 11:57:16 +0000
-Message-ID: <291845.c1973058210@nixpkgs.nixlore.dev>
-In-Reply-To: <291845@nixpkgs.nixlore.dev>
-References: <291845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: add option to pass flags to tailscaled
+Date: Fri, 01 Mar 2024 11:58:01 +0000
+Message-ID: <291907.r1910964407@nixpkgs.nixlore.dev>
+In-Reply-To: <291907@nixpkgs.nixlore.dev>
+References: <291907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291845#issuecomment-1973058210
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291907#pullrequestreview-1910964407
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-291845-to-release-23.11 origin/release-23.11
-cd .worktree/backport-291845-to-release-23.11
-git switch --create backport-291845-to-release-23.11
-git cherry-pick -x 307fee3f8a5f3e52b2246fff0d747b4f03ab3439
-```
+Nice update, thanks!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

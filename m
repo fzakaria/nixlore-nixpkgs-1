@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] cargo-mutants: 24.2.1 -> 24.3.0
-Date: Fri, 01 Mar 2024 07:51:38 +0000
-Message-ID: <292498.patch.67bc46cd41d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python311Packages.pygithub: 2.2.0 -> 2.3.0
+Date: Fri, 01 Mar 2024 07:51:39 +0000
+Message-ID: <292498.patch.56d33d48c9cd@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/67bc46cd41d7007918ba881bb9ff5913c7a486f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/56d33d48c9cd67aba9cfb216eb4158430b3ce843
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-mutants/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygithub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-mutants/default.nix b/pkgs/development/tools/rust/cargo-mutants/default.nix
-index ba54eeb56bd7..33204d80b9d2 100644
---- a/pkgs/development/tools/rust/cargo-mutants/default.nix
-+++ b/pkgs/development/tools/rust/cargo-mutants/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/pygithub/default.nix b/pkgs/development/python-modules/pygithub/default.nix
+index c207ef8b12a1..926f16c46af3 100644
+--- a/pkgs/development/python-modules/pygithub/default.nix
++++ b/pkgs/development/python-modules/pygithub/default.nix
+@@ -14,7 +14,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-mutants";
--  version = "24.2.1";
-+  version = "24.3.0";
+ buildPythonPackage rec {
+   pname = "pygithub";
+-  version = "2.2.0";
++  version = "2.3.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "sourcefrog";
-     repo = "cargo-mutants";
-     rev = "v${version}";
--    hash = "sha256-sZI3Y4wsToDt1fF8ZT494V3q5LwHZ+7uU6of7LOWu3M=";
-+    hash = "sha256-FlD2bSCNToyXLiMb4c2tJYJxHN4QORMJPeFPuFpjMEM=";
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "PyGithub";
+     repo = "PyGithub";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-RNv/6Rs7NapP/XOdBFIWPg+/BmaK1+OY0+bP/i2YKaA=";
++    hash = "sha256-ccAbn9x1r+wBIAK66ur8+2Op9ij09rQvHumq5Wh7TUU=";
    };
  
--  cargoHash = "sha256-zCuNvhZ2CvsdG1CiQJ9fXFBTQxybqz/lk85lX5WrpG4=";
-+  cargoHash = "sha256-GJFUSOAY6F0ZmqF/9SHOGMNFssfHUdFIcsgz6JwZuqE=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+   build-system = [

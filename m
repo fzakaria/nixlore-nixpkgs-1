@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] hishtory: 0.277 -> 0.282
-Date: Fri, 01 Mar 2024 07:51:36 +0000
-Message-ID: <292498.patch.27bca5e4b012@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] kor: 0.3.6 -> 0.3.7
+Date: Fri, 01 Mar 2024 07:51:37 +0000
+Message-ID: <292498.patch.99271380d003@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/27bca5e4b012540ce473b7ec627429348d7fa996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/99271380d0037ba865e1db1dd554a7ca752c6bb9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/hishtory/default.nix | 6 +++---
+ pkgs/by-name/ko/kor/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/hishtory/default.nix b/pkgs/shells/hishtory/default.nix
-index 83b719164123..8f3f8ddde564 100644
---- a/pkgs/shells/hishtory/default.nix
-+++ b/pkgs/shells/hishtory/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/by-name/ko/kor/package.nix b/pkgs/by-name/ko/kor/package.nix
+index 7fe5937dfba8..ee9d43af7c59 100644
+--- a/pkgs/by-name/ko/kor/package.nix
++++ b/pkgs/by-name/ko/kor/package.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "hishtory";
--  version = "0.277";
-+  version = "0.282";
+   pname = "kor";
+-  version = "0.3.6";
++  version = "0.3.7";
  
    src = fetchFromGitHub {
-     owner = "ddworken";
+     owner = "yonahd";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-Gb2E9IlXU+3WuEDIh/McwoHPEUqVAxMeaGVmers5Hvw=";
-+    hash = "sha256-vuIeNa2Kr19L2lHTtsamjvnMsNNPQYU0yOPXXtXAOvA=";
+-    hash = "sha256-Q2VUc91ecBRr/m9DGYWwuSsH2prB+EKmBoQrekgPvTE=";
++    hash = "sha256-wjq4IkF3agmculIH+WfBAGd0ciJBX9aj4EsmUvje9Aw=";
    };
  
--  vendorHash = "sha256-qWKLYGDbL5LL3CjD2yz9CjwAM6lL9Pjnbk+ERCmW94c=";
-+  vendorHash = "sha256-MUE6cq3mTRUcxO+lhAWr73wAzSYv9eMmv9Twpq/QHTc=";
+-  vendorHash = "sha256-DRbwM6fKTIlefD0rUmNLlUXrK+t3vNCl4rxHF7m8W10=";
++  vendorHash = "sha256-UN3Zf8eo6kMNNzkGsnqyDVMgE2QXRn4wg+XULu/uBGE=";
  
-   ldflags = [ "-X github.com/ddworken/hishtory/client/lib.Version=${version}" ];
- 
+   preCheck = ''
+     HOME=$(mktemp -d)

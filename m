@@ -1,49 +1,136 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "Massimo Gengarelli" <massimo.gengarelli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tana: init at 1.0.15
-Date: Fri, 01 Mar 2024 10:53:05 +0000
-Message-ID: <292527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tana: init at 1.0.15
+Date: Fri, 01 Mar 2024 10:53:06 +0000
+Message-ID: <292527.patch.6893d06d3e80@nixpkgs.nixlore.dev>
+In-Reply-To: <292527@nixpkgs.nixlore.dev>
+References: <292527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292527/commits/6893d06d3e800169a6deea7b3a5936ec1e56e737
 X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/tana/package.nix | 111 +++++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tana/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-This should also close #291639
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292527
-base-commit: 0ed678cfed764be34e7313782034095cd91f081f
+diff --git a/pkgs/by-name/ta/tana/package.nix b/pkgs/by-name/ta/tana/package.nix
+new file mode 100644
+index 000000000000..0034f72725c6
+--- /dev/null
++++ b/pkgs/by-name/ta/tana/package.nix
+@@ -0,0 +1,111 @@
++{ libX11
++, libxcb
++, libXcomposite
++, libXdamage
++, libXext
++, libXfixes
++, libXrandr
++, stdenv
++, lib
++, alsa-lib
++, at-spi2-atk
++, atkmm
++, cairo
++, cups
++, dbus
++, expat
++, glib
++, gtk3
++, libdrm
++, libglvnd
++, libxkbcommon
++, mesa
++, nspr
++, nss
++, pango
++, systemd
++, fetchurl
++, autoPatchelfHook
++, dpkg
++}:
++let
++  glLibs = [ libglvnd mesa ];
++  libs = [
++    alsa-lib
++    atkmm
++    at-spi2-atk
++    cairo
++    cups
++    dbus
++    expat
++    glib
++    gtk3
++    libdrm
++    libX11
++    libxcb
++    libXcomposite
++    libXdamage
++    libXext
++    libXfixes
++    libxkbcommon
++    libXrandr
++    nspr
++    nss
++    pango
++  ];
++  buildInputs = glLibs ++ libs;
++  runpathPackages = glLibs ++ [ stdenv.cc.cc stdenv.cc.libc ];
++  version = "1.0.15";
++in
++stdenv.mkDerivation {
++  pname = "tana";
++  inherit version buildInputs;
++
++  src = fetchurl {
++    url = "https://github.com/tanainc/tana-desktop-releases/releases/download/v${version}/tana_${version}_amd64.deb";
++    hash = "sha256-94AyAwNFN5FCol97US1Pv8IN1+WMRA3St9kL2w+9FJU=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++  ];
++
++  appendRunpaths = map (pkg: "${lib.getLib pkg}/lib") runpathPackages ++ [ "${placeholder "out"}/lib/tana" ];
++
++  # Needed for Zygote
++  runtimeDependencies = [
++    systemd
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    cp -r usr/* $out
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    substituteInPlace $out/share/applications/tana.desktop \
++      --replace "Exec=tana" "Exec=$out/bin/tana" \
++      --replace "Name=tana" "Name=Tana"
++  '';
++
++  meta = with lib; {
++    description = "Tana is an intelligent all-in-one workspace";
++    longDescription = ''
++      At its core, Tana is an outline editor which can be extended to
++      cover multiple use-cases and different workflows.
++      For individuals, it supports GTD, P.A.R.A., Zettelkasten note-taking
++      out of the box. Teams can leverage the powerful project management
++      views, like Kanban.
++      To complete all, a powerful AI system is integrated to help with most
++      of the tasks.
++    '';
++    homepage = "https://tana.inc";
++    license = licenses.unfree;
++    maintainers = [ maintainers.massimogengarelli ];
++    platforms = platforms.linux;
++    mainProgram = "tana";
++  };
++}

@@ -1,51 +1,38 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matrix-synapse: allow synapse to write to directories of unix socket paths
-Date: Fri, 01 Mar 2024 01:37:56 +0000
-Message-ID: <292473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matrix-synapse: allow synapse to write to directories of unix socket paths
+Date: Fri, 01 Mar 2024 01:37:57 +0000
+Message-ID: <292473.patch.10fc05bfc1bb@nixpkgs.nixlore.dev>
+In-Reply-To: <292473@nixpkgs.nixlore.dev>
+References: <292473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292473/commits/10fc05bfc1bb3713f37b730987d0a4c539b166c7
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+this patch takes the path of all unix socket listeners and appends their
+respective parent directories to the ReadWritePaths allow list for the
+matrix-synapse systemd service.
 
-This pull request takes the path of all unix socket listeners and appends their respective parent directories to the `ReadWritePaths` allow list for the matrix-synapse systemd service.
-
-Previously configuring a unix socket in a directory not writable by synapse would fail.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+previously configuring a unix socket in a directory not writable by
+synapse would fail.
 ---
+ nixos/modules/services/matrix/synapse.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292473
-base-commit: 2f2208aca6f74f3a8894bbb0f080d9b221768ac3
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index e3f9c7742cc7..7291c0fcbcdd 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -1232,7 +1232,8 @@ in {
+             ProtectKernelTunables = true;
+             ProtectProc = "invisible";
+             ProtectSystem = "strict";
+-            ReadWritePaths = [ cfg.dataDir cfg.settings.media_store_path ];
++            ReadWritePaths = [ cfg.dataDir cfg.settings.media_store_path ] ++
++              (map (listener: dirOf listener.path) (filter (listener: listener.path != null) cfg.settings.listeners));
+             RemoveIPC = true;
+             RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
+             RestrictNamespaces = true;

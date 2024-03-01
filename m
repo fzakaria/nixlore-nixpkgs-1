@@ -1,41 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python312Packages.uncertainties: disable tests
-Date: Fri, 01 Mar 2024 08:44:14 +0000
-Message-ID: <292500.patch.24d4e25fa3c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.uvcclient: switch to pynose, fix test
+Date: Fri, 01 Mar 2024 08:44:15 +0000
+Message-ID: <292500.patch.1d170e2aecb6@nixpkgs.nixlore.dev>
 In-Reply-To: <292500@nixpkgs.nixlore.dev>
 References: <292500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/24d4e25fa3c974b7331f6f4b239ada8ca2cc4572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/1d170e2aecb6b8871a939261e9efdf5f51336880
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib2to3 is not supported in setuptools since a longer time.
 ---
- pkgs/development/python-modules/uncertainties/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/uvcclient/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uncertainties/default.nix b/pkgs/development/python-modules/uncertainties/default.nix
-index 8299effe6f5e..040f37847617 100644
---- a/pkgs/development/python-modules/uncertainties/default.nix
-+++ b/pkgs/development/python-modules/uncertainties/default.nix
-@@ -1,5 +1,6 @@
- { lib, fetchPypi, buildPythonPackage
- , nose, numpy, future
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/uvcclient/default.nix b/pkgs/development/python-modules/uvcclient/default.nix
+index 59e6f93aff8d..8cd0a28b533d 100644
+--- a/pkgs/development/python-modules/uvcclient/default.nix
++++ b/pkgs/development/python-modules/uvcclient/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, nose, mock }:
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pynose, mock }:
  
  buildPythonPackage rec {
-@@ -13,6 +14,10 @@ buildPythonPackage rec {
+   pname = "uvcclient";
+@@ -12,8 +12,13 @@ buildPythonPackage rec {
+     sha256 = "0k8aswrk1n08w6pi6dg0zdzsmk23cafihkrss9ywg3i85w7q43x2";
    };
  
-   propagatedBuildInputs = [ future ];
++  postPatch = ''
++    substituteInPlace tests/test_camera.py \
++      --replace-fail "assertEquals" "assertEqual"
++  '';
 +
-+  # uses removed lib2to3.tests
-+  doCheck = pythonOlder "3.12";
-+
-   nativeCheckInputs = [ nose numpy ];
+   nativeCheckInputs = [
+-    nose
++    pynose
+     mock
+   ];
  
-   checkPhase = ''

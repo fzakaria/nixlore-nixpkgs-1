@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-novaclient: 18.4.0 -> 18.5.0
-Date: Fri, 01 Mar 2024 16:42:39 +0000
-Message-ID: <292610.patch.f9cf9ecda4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <292610@nixpkgs.nixlore.dev>
-References: <292610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.autopep8: add support for python 3.12
+Date: Fri, 01 Mar 2024 16:42:45 +0000
+Message-ID: <292563.rc1509249644@nixpkgs.nixlore.dev>
+In-Reply-To: <292563.rc1509056640@nixpkgs.nixlore.dev>
+References: <292563@nixpkgs.nixlore.dev> <292563.rc1509056640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292610/commits/f9cf9ecda4cf926144207ca26db6bebcc04f445d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292563#discussion_r1509249644
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-novaclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+> @@ -1,20 +1,26 @@
+> [...]
+> +  pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
+>  
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
 
-diff --git a/pkgs/development/python-modules/python-novaclient/default.nix b/pkgs/development/python-modules/python-novaclient/default.nix
-index 1bad0f4e6930..866e4cb097ec 100644
---- a/pkgs/development/python-modules/python-novaclient/default.nix
-+++ b/pkgs/development/python-modules/python-novaclient/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-novaclient";
--  version = "18.4.0";
-+  version = "18.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-a2tq4sEescEI469V6qchGw/JGZk1oimmuj4N5RTBK1A=";
-+    hash = "sha256-4j7kQMDI6uK1OvqIHTCsrsBof8660kY5HsKblsVDA40=";
-   };
- 
-   propagatedBuildInputs = [
+Done. Thanks a lot, I will be more careful regarding the order in the future

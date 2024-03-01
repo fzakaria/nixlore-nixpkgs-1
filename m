@@ -1,50 +1,88 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbe: patch /tmp to ${TMPDIR:-/tmp} on tests and enable parallel building
-Date: Fri, 01 Mar 2024 21:15:11 +0000
-Message-ID: <292660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbe: patch /tmp to ${TMPDIR:-/tmp} on tests and enable parallel building
+Date: Fri, 01 Mar 2024 21:15:12 +0000
+Message-ID: <292660.patch.1d5d897eb9ee@nixpkgs.nixlore.dev>
+In-Reply-To: <292660@nixpkgs.nixlore.dev>
+References: <292660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292660/commits/1d5d897eb9eefc91f964a52bdf29686e57c15dec
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fix the tests on darwin because of `/tmp` being hardcode.
-- Enable parallel building
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/qbe/001-dont-hardcode-tmp.patch | 43 +++++++++++++++++++
+ pkgs/development/compilers/qbe/default.nix    |  8 ++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/compilers/qbe/001-dont-hardcode-tmp.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292660
-base-commit: 1d5355f4389028555b656e3c5a6af0b97e79964d
+diff --git a/pkgs/development/compilers/qbe/001-dont-hardcode-tmp.patch b/pkgs/development/compilers/qbe/001-dont-hardcode-tmp.patch
+new file mode 100644
+index 000000000000..556dc5aab2a6
+--- /dev/null
++++ b/pkgs/development/compilers/qbe/001-dont-hardcode-tmp.patch
+@@ -0,0 +1,43 @@
++diff --git a/minic/mcc b/minic/mcc
++index 492947e..5258aac 100755
++--- a/minic/mcc
+++++ b/minic/mcc
++@@ -31,9 +31,9 @@ then
++ fi
++ 
++ 
++-$DIR/minic < $file          > /tmp/minic.ssa &&
++-$QBE       < /tmp/minic.ssa > /tmp/minic.s   &&
++-cc /tmp/minic.s $flags
+++$DIR/minic < $file          > ${TMPDIR:-/tmp}/minic.ssa &&
+++$QBE       < ${TMPDIR:-/tmp}/minic.ssa > ${TMPDIR:-/tmp}/minic.s   &&
+++cc ${TMPDIR:-/tmp}/minic.s $flags
++ 
++ if test $? -ne 0
++ then
++diff --git a/tools/cra.sh b/tools/cra.sh
++index 5988267..57a4b34 100755
++--- a/tools/cra.sh
+++++ b/tools/cra.sh
++@@ -2,7 +2,7 @@
++ 
++ DIR=`cd $(dirname "$0"); pwd`
++ QBE=$DIR/../qbe
++-BUGF=/tmp/bug.id
+++BUGF=${TMPDIR:-/tmp}/bug.id
++ FIND=$1
++ FIND=${FIND:-afl-find}
++ 
++diff --git a/tools/test.sh b/tools/test.sh
++index 23c6663..fb36222 100755
++--- a/tools/test.sh
+++++ b/tools/test.sh
++@@ -4,7 +4,7 @@ dir=`dirname "$0"`
++ bin=$dir/../qbe
++ binref=$dir/../qbe.ref
++ 
++-tmp=/tmp/qbe.zzzz
+++tmp=${TMPDIR:-/tmp}/qbe.zzzz
++ 
++ drv=$tmp.c
++ asm=$tmp.s
+diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
+index d9694c9b4bce..aeb739bb84d0 100644
+--- a/pkgs/development/compilers/qbe/default.nix
++++ b/pkgs/development/compilers/qbe/default.nix
+@@ -16,6 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  enableParallelBuilding = true;
++
++  patches = [
++    # Use "${TMPDIR:-/tmp}" instead of the latter directly
++    # see <https://lists.sr.ht/~mpu/qbe/patches/49613>
++    ./001-dont-hardcode-tmp.patch
++  ];
++
+   passthru = {
+     tests.can-run-hello-world = callPackage ./test-can-run-hello-world.nix { };
+   };

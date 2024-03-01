@@ -1,15 +1,25 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: init at 1.6.1
-Date: Fri, 01 Mar 2024 22:31:27 +0000
-Message-ID: <292014.merged.1709332287@nixpkgs.nixlore.dev>
-In-Reply-To: <292014@nixpkgs.nixlore.dev>
-References: <292014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.asciicast: fix build
+Date: Fri, 01 Mar 2024 23:12:57 +0000
+Message-ID: <291604.rc1509658809@nixpkgs.nixlore.dev>
+In-Reply-To: <291604.patch.a6b2ea4147cd@nixpkgs.nixlore.dev>
+References: <291604@nixpkgs.nixlore.dev> <291604.patch.a6b2ea4147cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292014
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291604#discussion_r1509658809
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1f53dc4dd07a8a7321fa32b458eec5aa9d75528.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -309,6 +309,7 @@ let
+>    };
+>  
+>    packagesWithNativeBuildInputs = {
+> +    asciicast = [ pkgs.lzma pkgs.bzip2 pkgs.zlib pkgs.icu ];
+
+```suggestion
+    asciicast = with pkgs; [ lzma.dev bzip2.dev zlib.dev icu.dev ];
+```
+I think this can work.

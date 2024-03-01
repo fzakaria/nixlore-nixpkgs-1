@@ -1,38 +1,27 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlogout: 1.2 -> 1.2.1
-Date: Fri, 01 Mar 2024 10:41:16 +0000
-Message-ID: <292523.patch.643b34f317ee@nixpkgs.nixlore.dev>
-In-Reply-To: <292523@nixpkgs.nixlore.dev>
-References: <292523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenly-cli: 0.2.3 -> 0.2.4
+Date: Fri, 01 Mar 2024 10:41:22 +0000
+Message-ID: <292505.rc1508812029@nixpkgs.nixlore.dev>
+In-Reply-To: <292505.patch.0f5c4e1f132e@nixpkgs.nixlore.dev>
+References: <292505@nixpkgs.nixlore.dev> <292505.patch.0f5c4e1f132e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292523/commits/643b34f317ee50aa2fdd568d62bd16b69b098249
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292505#discussion_r1508812029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wlogout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
+> @@ -7,31 +7,21 @@
+> [...]
+> +    hash = "sha256-DSeI7ddsdsb+DLVPRyqpvz6WIRFBBaWjYJHlFpN8SrY=";
+>    };
+>  
+> -  cargoPatches = [
+> -    # This patch introduces the Cargo.lock file, which was previously missing from the repository.
+> -    # This can be removed at the next release of the Screenly CLI. The patch was introduced in
+> -    # this PR: https://github.com/Screenly/cli/pull/139.
+> -    (fetchpatch {
 
-diff --git a/pkgs/tools/wayland/wlogout/default.nix b/pkgs/tools/wayland/wlogout/default.nix
-index 96cabcc38e87..08f4dd661057 100644
---- a/pkgs/tools/wayland/wlogout/default.nix
-+++ b/pkgs/tools/wayland/wlogout/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wlogout";
--  version = "1.2";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ArtsyMacaw";
-     repo = "wlogout";
-     rev = version;
--    hash = "sha256-xeTO8MBUrvcVA7WTRY7OhaVGInijuvXsVYEax8JmMZ0=";
-+    hash = "sha256-n8r+E6GXXjyDYBTOMiv5musamaUFSpRTM2qHgb047og=";
-   };
- 
-   strictDeps = true;
+Please remove the unused fetchpatch from inputs.

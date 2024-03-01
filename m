@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onionshare-gui: fix triple wrapping, fix meta.mainProgram
-Date: Fri, 01 Mar 2024 08:38:52 +0000
-Message-ID: <292448.merged.1709282332@nixpkgs.nixlore.dev>
-In-Reply-To: <292448@nixpkgs.nixlore.dev>
-References: <292448@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KMail fails to find akonadi_control
+Date: Fri, 01 Mar 2024 08:40:06 +0000
+Message-ID: <292450.c1972753451@nixpkgs.nixlore.dev>
+In-Reply-To: <292450@nixpkgs.nixlore.dev>
+References: <292450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292448
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1972753451
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c768c8351b0ec115b2ce580a1e43d4bc59d2d4b.
+My `akonadiserverrc` already includes `QMYSQL` as the driver, so as people start trying akonadi stuff they all will have this file configured to use mysql, potentially making the switch harder (requiring manual intervention to use sqlite).
+
+I don't know what the right step here is, but at to least raise the concern of a automatic-migration process to upstream.
+
+Edit: even with an automatic migration from the KDE part, in nixos if we just switch from mysql to sqlite, after the rebuild switch, mysql is gone, so can't be done anything really.

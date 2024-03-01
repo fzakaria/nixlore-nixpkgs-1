@@ -1,64 +1,45 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] xfce.libxfce4windowing: 4.19.2 -> 4.19.3
-Date: Fri, 01 Mar 2024 07:51:32 +0000
-Message-ID: <292498.patch.0bda80b6faad@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] budgie.budgie-desktop: Fix build with libxfce4windowing 4.19.3
+Date: Fri, 01 Mar 2024 07:51:33 +0000
+Message-ID: <292498.patch.fd077ac57e48@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/0bda80b6faad95f3147c308d1b916d1bcda53dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/fd077ac57e488f551d3f5ebd7c1058e760921908
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/libxfce4windowing/-/compare/libxfce4windowing-4.19.2...libxfce4windowing-4.19.3
+Which removes xfw_(window|application)_get_id().
 ---
- .../xfce/core/libxfce4windowing/default.nix   | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/desktops/budgie/budgie-desktop/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
-index 621115616e5c..d18419968b2c 100644
---- a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
-+++ b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
-@@ -1,14 +1,35 @@
--{ lib, mkXfceDerivation, gobject-introspection, glib, gtk3, libwnck, wayland }:
-+{ lib
-+, mkXfceDerivation
-+, gobject-introspection
-+, wayland-scanner
-+, glib
-+, gtk3
-+, libwnck
-+, libX11
-+, wayland
-+, wlr-protocols
-+}:
+diff --git a/pkgs/desktops/budgie/budgie-desktop/default.nix b/pkgs/desktops/budgie/budgie-desktop/default.nix
+index 26c2231870b0..015e4fe45273 100644
+--- a/pkgs/desktops/budgie/budgie-desktop/default.nix
++++ b/pkgs/desktops/budgie/budgie-desktop/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch2
+ , accountsservice
+ , alsa-lib
+ , budgie-screensaver
+@@ -49,6 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
  
- mkXfceDerivation {
-   category = "xfce";
-   pname = "libxfce4windowing";
--  version = "4.19.2";
-+  version = "4.19.3";
- 
--  sha256 = "sha256-mXxxyfwZB/AJFVVGFAAXLqC5p7pZAeqmhljQym55hyM=";
-+  sha256 = "sha256-nsobRyGeagUq1WHzYBq6vd9g5A65KEQC4cX+m7w0pqg=";
- 
--  nativeBuildInputs = [ gobject-introspection ];
--  buildInputs = [ glib gtk3 libwnck wayland ];
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    wayland-scanner
-+  ];
+   patches = [
+     ./plugins.patch
 +
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libwnck
-+    libX11
-+    wayland
-+    wlr-protocols
-+  ];
++    # vapi: Update libxfce4windowing to 4.19.3
++    # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/546
++    (fetchpatch2 {
++      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/a040ccb96094f1d3a1ee81a6733c9434722bdf6c.patch";
++      hash = "sha256-9eMYB5Zyn3BDYvAwORXTHaPGYDP7LnqHAwp+6Wy6XLk=";
++    })
+   ];
  
-   meta = {
-     description = "Windowing concept abstraction library for X11 and Wayland";
+   nativeBuildInputs = [

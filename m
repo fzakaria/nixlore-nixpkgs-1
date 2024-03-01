@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cemu
-Date: Fri, 01 Mar 2024 10:47:18 +0000
-Message-ID: <289416.c1972958953@nixpkgs.nixlore.dev>
-In-Reply-To: <289416@nixpkgs.nixlore.dev>
-References: <289416@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam-run
+Date: Fri, 01 Mar 2024 10:59:04 +0000
+Message-ID: <289232.c1972976735@nixpkgs.nixlore.dev>
+In-Reply-To: <289232@nixpkgs.nixlore.dev>
+References: <289232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289416#issuecomment-1972958953
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289232#issuecomment-1972976735
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build log
+Closing this as this is clearly not a Nixpkgs problem.
 
-Always paste the full log or big parts from it, not just the short log.
+(Feel free to discuss further but note that the appropriate place for remote asynchronous debugging is a forum post in the NixOS discourse.)

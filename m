@@ -1,15 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.forgit: 24.02.0 -> 24.03.0
-Date: Fri, 01 Mar 2024 17:45:59 +0000
-Message-ID: <292587.merged.1709315159@nixpkgs.nixlore.dev>
-In-Reply-To: <292587@nixpkgs.nixlore.dev>
-References: <292587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage_0_8: 0.8.5 -> 0.8.6, garage: 0.9.1 -> 0.9.2
+Date: Fri, 01 Mar 2024 17:47:21 +0000
+Message-ID: <292619.c1973624021@nixpkgs.nixlore.dev>
+In-Reply-To: <292619@nixpkgs.nixlore.dev>
+References: <292619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292587
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292619#issuecomment-1973624021
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62176ef162cbee378bfcf7037a1660775d81f6a2.
+Result of `nixpkgs-review pr 292619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- garage (garage_0_9 ,garage_0_9_2)
+- garage_0_8 (garage_0_8_6)

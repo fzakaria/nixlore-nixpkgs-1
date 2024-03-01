@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] macOS support for NixOS tests
-Date: Fri, 01 Mar 2024 17:27:05 +0000
-Message-ID: <282401.c1973592762@nixpkgs.nixlore.dev>
-In-Reply-To: <282401@nixpkgs.nixlore.dev>
-References: <282401@nixpkgs.nixlore.dev>
+Subject: Re: libxml2 regression (fixed in 2.12.4)
+Date: Fri, 01 Mar 2024 18:21:47 +0000
+Message-ID: <282180.c1973707724@nixpkgs.nixlore.dev>
+In-Reply-To: <282180@nixpkgs.nixlore.dev>
+References: <282180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401#issuecomment-1973592762
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282180#issuecomment-1973707724
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth: Thanks!  Your changes look good to me
+Seems to be fixed in https://github.com/NixOS/nixpkgs/pull/282347

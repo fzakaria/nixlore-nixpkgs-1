@@ -1,35 +1,32 @@
-From: "Marian Hammer" <marian.hammer@meetwise.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud28: 28.0.2 -> 28.0.3
-Date: Fri, 01 Mar 2024 16:45:59 +0000
-Message-ID: <292612.patch.5970a821d8f8@nixpkgs.nixlore.dev>
-In-Reply-To: <292612@nixpkgs.nixlore.dev>
-References: <292612@nixpkgs.nixlore.dev>
+Subject: Package request: percetto
+Date: Fri, 01 Mar 2024 16:46:22 +0000
+Message-ID: <292613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292612/commits/5970a821d8f804c189ff45a3b2956018eb24c12b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292613
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nextcloud/server/releases/tag/v28.0.3
-(cherry picked from commit acf6041a4f8da0561c7406bcab85abc211d9c2d0)
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index dc5ce1cee348..9e5329f225ae 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -67,8 +67,8 @@ in {
-   };
- 
-   nextcloud28 = generic {
--    version = "28.0.2";
--    hash = "sha256-3jTWuvPszqz90TjoVSDNheHSzmeY2f+keKwX6x76HQg=";
-+    version = "28.0.3";
-+    hash = "sha256-ntQTwN4W9bAzzu/8ypnA1h/GmNvrjbhRrJrfnu+VGQY=";
-     packages = nextcloud28Packages;
-   };
- 
+PerCetto is a minimal C wrapper for Perfetto SDK to enable app-specific tracing. Internally, there is a minimal implementation of `TrackEvent` data source.
+
+**Metadata**
+
+* homepage URL: NA
+* source URL: https://github.com/olvaffe/percetto
+* license: apache2
+* platforms: unix, linux[, maybe darwin]
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292613

@@ -1,53 +1,81 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sequoia-sq: 0.32.0 -> 0.34.0
-Date: Fri, 01 Mar 2024 14:33:58 +0000
-Message-ID: <292596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sequoia-sq: 0.32.0 -> 0.34.0
+Date: Fri, 01 Mar 2024 14:33:59 +0000
+Message-ID: <292596.patch.b8abf67c26a7@nixpkgs.nixlore.dev>
+In-Reply-To: <292596@nixpkgs.nixlore.dev>
+References: <292596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292596/commits/b8abf67c26a7723d41fcb738340c6f6a2814fc5a
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-And move the package into `pkgs/by-name`.
-
-Changelog: https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/main/NEWS#L5-50
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @doronbehar
-
 ---
+ pkgs/tools/security/sequoia-sq/default.nix | 25 +++++++++++++++-------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292596
-base-commit: a481a7c16caae63e6b1dc2e20bebac20392c86c1
+diff --git a/pkgs/tools/security/sequoia-sq/default.nix b/pkgs/tools/security/sequoia-sq/default.nix
+index 699a8ee63632..2214b346f87b 100644
+--- a/pkgs/tools/security/sequoia-sq/default.nix
++++ b/pkgs/tools/security/sequoia-sq/default.nix
+@@ -6,26 +6,30 @@
+ , nix-update-script
+ , rustPlatform
+ , pkg-config
++, capnproto
++, installShellFiles
+ , openssl
+ , sqlite
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sequoia-sq";
+-  version = "0.32.0";
++  version = "0.34.0";
+ 
+   src = fetchFromGitLab {
+     owner = "sequoia-pgp";
+     repo = "sequoia-sq";
+     rev = "v${version}";
+-    hash = "sha256-2a6LIW5ohSi7fbMwk/wmNJ0AOz5JIXiXJI7EoVKv1Sk=";
++    hash = "sha256-voFektWZnkmIQzI7s5nKzVVWQtEhzk2GKtxX926RtxU=";
+   };
+ 
+-  cargoHash = "sha256-beA0viJVDjfANsPegkc/x2syVp8uGKTMnrPcM7jcvG4=";
++  cargoHash = "sha256-3ncBpRi0v6g6wwPkSASDwt0d8cOOAUv9BwZaYvnif1U=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
++    capnproto
++    installShellFiles
+   ];
+ 
+   buildInputs = [
+@@ -41,14 +45,19 @@ rustPlatform.buildRustPackage rec {
+     "--skip=macros::time_it"
+   ];
+ 
+-  # Install manual pages, see https://gitlab.com/sequoia-pgp/sequoia-sq#building
+-  postInstall = ''
+-    mkdir -p $out/share/man
+-    SQ_MAN=$out/share/man/man1 cargo run
+-  '';
++  env.ASSET_OUT_DIR = "/tmp/";
+ 
+   doCheck = true;
+ 
++  postInstall = ''
++    installManPage /tmp/man-pages/*.*
++    installShellCompletion \
++      --cmd sq \
++      --bash /tmp/shell-completions/sq.bash \
++      --fish /tmp/shell-completions/sq.fish \
++      --zsh /tmp/shell-completions/_sq
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {

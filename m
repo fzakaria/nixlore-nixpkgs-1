@@ -1,44 +1,40 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] CODEOWNERS: Remove myself as codeowner from PHP
-Date: Fri, 01 Mar 2024 19:24:34 +0000
-Message-ID: <292640.patch.79dff2c99bb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] floorp: use `branding` parameter of `buildMozillaMach`
+Date: Fri, 01 Mar 2024 19:24:35 +0000
+Message-ID: <292640.patch.882f4ce4b289@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/79dff2c99bb02b7098ed8f6ddbc2d900783bdd2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/882f4ce4b289fb8d01b3cdd0ea08e8865f040a16
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d216170770635164e272ff8991be428e17e0a606)
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+(cherry picked from commit ff516bb178e3c3ba73f1043003979466540e757e)
 ---
- .github/CODEOWNERS | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/browsers/floorp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 20303e98b871..85bce4ebb2d0 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -245,13 +245,13 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/applications/editors/vscode/extensions   @jonringer
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index 099e9fcde4b6..a987356732ef 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -10,6 +10,7 @@
+   packageVersion = "11.9.0";
+   applicationName = "Floorp";
+   binaryName = "floorp";
++  branding = "browser/branding/official";
  
- # PHP interpreter, packages, extensions, tests and documentation
--/doc/languages-frameworks/php.section.md          @aanderse @drupol @etu @globin @ma27 @talyz
--/nixos/tests/php                                  @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/build-support/php/build-pecl.nix            @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/build-support/php                                     @drupol @etu
--/pkgs/development/interpreters/php       @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/development/php-packages                    @aanderse @drupol @etu @globin @ma27 @talyz
--/pkgs/top-level/php-packages.nix         @aanderse @drupol @etu @globin @ma27 @talyz
-+/doc/languages-frameworks/php.section.md          @aanderse @drupol @globin @ma27 @talyz
-+/nixos/tests/php                                  @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/build-support/php/build-pecl.nix            @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/build-support/php                                     @drupol
-+/pkgs/development/interpreters/php                @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/development/php-packages                    @aanderse @drupol @globin @ma27 @talyz
-+/pkgs/top-level/php-packages.nix                  @aanderse @drupol @globin @ma27 @talyz
- 
- # Podman, CRI-O modules and related
- /nixos/modules/virtualisation/containers.nix @adisbladis
+   # Must match the contents of `browser/config/version.txt` in the source tree
+   version = "115.7.0";
+@@ -25,7 +26,6 @@
+   extraConfigureFlags = [
+     "--with-app-name=${pname}"
+     "--with-app-basename=${applicationName}"
+-    "--with-branding=browser/branding/official"
+     "--with-distribution-id=app.floorp.Floorp"
+     "--with-unsigned-addon-scopes=app,system"
+     "--allow-addon-sideload"

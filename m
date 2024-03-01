@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonnet: Fix build failures on Darwin
-Date: Fri, 01 Mar 2024 06:32:58 +0000
-Message-ID: <286572.closed.1709274778@nixpkgs.nixlore.dev>
-In-Reply-To: <286572@nixpkgs.nixlore.dev>
-References: <286572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python311Packages.sphinx: speed up tests with xdist
+Date: Fri, 01 Mar 2024 10:52:08 +0000
+Message-ID: <286742.c1972966167@nixpkgs.nixlore.dev>
+In-Reply-To: <286742@nixpkgs.nixlore.dev>
+References: <286742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286572
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286742#issuecomment-1972966167
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+<del>Please rebase against staging-next ASAP.</del>
+
+Nevermind, darwin-stdenv rebuild is too expensive. Let's send it into staging.

@@ -1,40 +1,33 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pythonCatchConflictsHook: test cyclic dependency
+Subject: [PATCH 1/2] androidStudioPackages.canary: 2023.3.1.9 -> 2023.3.1.12
 Date: Fri, 01 Mar 2024 08:45:06 +0000
-Message-ID: <292500.patch.b1bccc25ec52@nixpkgs.nixlore.dev>
-In-Reply-To: <292500@nixpkgs.nixlore.dev>
-References: <292500@nixpkgs.nixlore.dev>
+Message-ID: <292501.patch.e687cfd88b09@nixpkgs.nixlore.dev>
+In-Reply-To: <292501@nixpkgs.nixlore.dev>
+References: <292501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/b1bccc25ec523b1d4f6508ccb750b91bc07bb473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292501/commits/e687cfd88b0998196905a82bb1950c8d277ebe64
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add test case where a package enlists
-itself as propagated build input.
 ---
- .../python/hooks/python-catch-conflicts-hook-tests.nix   | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/editors/android-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
-index f3d9235799e0..cba1034e0963 100644
---- a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
-+++ b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
-@@ -78,6 +78,15 @@ in {
-       ];
-     };
- 
-+  # multi-output derivation with dependency on itself must not crash
-+  cyclic-dependencies =
-+    generatePythonPackage {
-+      pname = "cyclic-dependencies";
-+      preFixup = ''
-+        propagatedBuildInputs+=("$out")
-+      '';
-+    };
-+
-   # Simplest test case that should trigger a conflict
-   catches-simple-conflict = let
-     # this build must fail due to conflicts
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index c2ad3a774053..82d716b09372 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -18,8 +18,8 @@ let
+     sha256Hash = "sha256-sy4Cfg+d4DuIUCrP4/Fp6mnsn5bWSy6PQ42kw3NpH/o=";
+   };
+   latestVersion = {
+-    version = "2023.3.1.9"; # "Android Studio Jellyfish | 2023.3.1 Canary 9"
+-    sha256Hash = "sha256-xn84sodpYcJgILwGBixuwhug9hZupqfizG98KYLSHsw=";
++    version = "2023.3.1.12"; # "Android Studio Jellyfish | 2023.3.1 Canary 12"
++    sha256Hash = "sha256-yg84WBLHfb6q+OlHuh5SJ5P4Fuc8yqO9eZ8iecOhZj4=";
+   };
+ in {
+   # Attributes are named by their corresponding release channels

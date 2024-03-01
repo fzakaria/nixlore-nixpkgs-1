@@ -1,16 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Alanazane" <Alanazane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cemu
-Date: Fri, 01 Mar 2024 19:46:35 +0000
-Message-ID: <289416.c1973813297@nixpkgs.nixlore.dev>
-In-Reply-To: <289416@nixpkgs.nixlore.dev>
-References: <289416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app: init at 0.7.1
+Date: Fri, 01 Mar 2024 19:47:06 +0000
+Message-ID: <289149.c1973813900@nixpkgs.nixlore.dev>
+In-Reply-To: <289149@nixpkgs.nixlore.dev>
+References: <289149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289416#issuecomment-1973813297
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289149#issuecomment-1973813900
+X-GitHub-Login: Alanazane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gist.github.com/khaneliman/8dccd3fb617c92af79d8e9d2ae3f6819
-my build log failure
+Thanks for doing this!
+Manually tested and was successfully able to install mods/launch Minecraft :tada:
+
+Result of `nixpkgs-review pr 289149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped

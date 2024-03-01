@@ -1,43 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] tailscale-nginx-auth: 1.58.2 -> 1.62.0
-Date: Fri, 01 Mar 2024 07:51:49 +0000
-Message-ID: <292498.patch.cd5d14d96f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] roadrunner: 2023.3.10 -> 2023.3.12
+Date: Fri, 01 Mar 2024 07:51:50 +0000
+Message-ID: <292498.patch.aba8ce92d0cd@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/cd5d14d96f519782484873f47062806d872ebcbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/aba8ce92d0cd268a36a7fdff554477c831f516f3
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tailscale-nginx-auth/package.nix | 6 +++---
+ pkgs/servers/roadrunner/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-index 304e94f5ed67..cfdc17ae95f1 100644
---- a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-+++ b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/servers/roadrunner/default.nix b/pkgs/servers/roadrunner/default.nix
+index 0f47c6ebeb3a..c1754e3ac958 100644
+--- a/pkgs/servers/roadrunner/default.nix
++++ b/pkgs/servers/roadrunner/default.nix
+@@ -6,12 +6,12 @@
  
- let
--  version = "1.58.2";
-+  version = "1.62.0";
- in
- buildGoModule {
-   pname = "tailscale-nginx-auth";
-@@ -11,9 +11,9 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
+ buildGoModule rec {
+   pname = "roadrunner";
+-  version = "2023.3.10";
++  version = "2023.3.12";
+   src = fetchFromGitHub {
+     repo = "roadrunner";
+     owner = "roadrunner-server";
      rev = "v${version}";
--    hash = "sha256-FiFFfUtse0CKR4XJ82HEjpZNxCaa4FnwSJfEzJ5kZgk=";
-+    hash = "sha256-qotoCKUb5INgdSELvJpDaDvCuzVqet5zeIazzRnYoqo=";
+-    hash = "sha256-8wcZWnRi+wIg78VdGV/38Oldwjry7QXxmdacjYfe3sw=";
++    hash = "sha256-d/GXZ0rQ8prkOgvkx8/TBwP2zwISef5ClMGy1pkW7g4=";
    };
--  vendorHash = "sha256-BK1zugKGtx2RpWHDvFZaFqz/YdoewsG8SscGt25uwtQ=";
-+  vendorHash = "sha256-jyRjT/CQBlmjHzilxJvMuzZQlGyJB4X/yISgWjBVDxc=";
  
-   CGO_ENABLED = 0;
+   nativeBuildInputs = [
+@@ -44,7 +44,7 @@ buildGoModule rec {
+       --replace "127.0.0.1:0" "127.0.0.1:55554"
+   '';
  
+-  vendorHash = "sha256-xAzZdElu0rzoWnEQbhMO7DhQx3P7241yMy/Gvk9jnCA=";
++  vendorHash = "sha256-GNWd+SFjAeIkIkPSh+UtQwoWfQ9lUATXfnkWbqwQfsY=";
+ 
+   meta = {
+     changelog = "https://github.com/roadrunner-server/roadrunner/blob/v${version}/CHANGELOG.md";

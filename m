@@ -1,59 +1,49 @@
 From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bpf-linker: 0.9.5 -> 0.9.10
-Date: Fri, 01 Mar 2024 12:33:06 +0000
-Message-ID: <292566.patch.2dc581bbc4e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bpf-linker: add option to use Rust LLVM instead of system LLVM
+Date: Fri, 01 Mar 2024 12:33:07 +0000
+Message-ID: <292566.patch.f8a9fd428692@nixpkgs.nixlore.dev>
 In-Reply-To: <292566@nixpkgs.nixlore.dev>
 References: <292566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292566/commits/2dc581bbc4e43c71b77152349ddad036e4fedba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292566/commits/f8a9fd42869208c459312826c24c8cb024ae9d2f
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The system-llvm feature is removed, and no-default-features is
-sufficient for using system-llvm.
 ---
- pkgs/development/tools/bpf-linker/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/tools/bpf-linker/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/bpf-linker/default.nix b/pkgs/development/tools/bpf-linker/default.nix
-index 8c5cb8863e3d..1d95bb9c8cf7 100644
+index 1d95bb9c8cf7..f5fd6c3a456b 100644
 --- a/pkgs/development/tools/bpf-linker/default.nix
 +++ b/pkgs/development/tools/bpf-linker/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , rustPlatform
- , fetchFromGitHub
--, llvmPackages_15
-+, llvmPackages_16
+@@ -6,6 +6,7 @@
  , zlib
  , ncurses
  , libxml2
-@@ -10,21 +10,20 @@
++, useRustLlvm ? false
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "bpf-linker";
--  version = "0.9.5";
-+  version = "0.9.10";
+@@ -21,11 +22,16 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "aya-rs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-LEZ2to1bzJ/H/XYytuh/7NT7+04aI8chpKIFxxVzM+4=";
-+    hash = "sha256-EIZqeqCCnRqJIuhX5Dj9ogZCgFGfA2ukoPwU8AzYupI=";
-   };
+   cargoHash = "sha256-jLbQ49fxLROEAgokbVAy8yDIRe/MhFJxutRzSEtlnEk=";
  
--  cargoHash = "sha256-s8cW7lXtvgemuQueTtAywewnDVJ/WDcz8SBqsC/tO80=";
-+  cargoHash = "sha256-jLbQ49fxLROEAgokbVAy8yDIRe/MhFJxutRzSEtlnEk=";
+-  buildNoDefaultFeatures = true;
++  buildNoDefaultFeatures = !useRustLlvm;
  
-   buildNoDefaultFeatures = true;
--  buildFeatures = [ "system-llvm" ];
- 
--  nativeBuildInputs = [ llvmPackages_15.llvm ];
-+  nativeBuildInputs = [ llvmPackages_16.llvm ];
+-  nativeBuildInputs = [ llvmPackages_16.llvm ];
++  nativeBuildInputs = lib.optional (!useRustLlvm) llvmPackages_16.llvm;
    buildInputs = [ zlib ncurses libxml2 ];
  
++  # aya-rustc-llvm-proxy will run cargo-metadata from $cargoDeps, so we need to fixup the .cargo/config there.
++  postPatch = lib.optionalString useRustLlvm ''
++    substituteInPlace $cargoDepsCopy/.cargo/config --replace @vendor@ $cargoDepsCopy
++  '';
++
    # fails with: couldn't find crate `core` with expected target triple bpfel-unknown-none
+   # rust-src and `-Z build-std=core` are required to properly run the tests
+   doCheck = false;

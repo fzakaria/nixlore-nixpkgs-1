@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Fri, 01 Mar 2024 22:29:31 +0000
-Message-ID: <287852.rc1509637626@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 22:30:04 +0000
+Message-ID: <287852.rc1509637917@nixpkgs.nixlore.dev>
 In-Reply-To: <287852.patch.ba8b6022112a@nixpkgs.nixlore.dev>
 References: <287852@nixpkgs.nixlore.dev> <287852.patch.ba8b6022112a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1509637626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1509637917
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
-> @@ -0,0 +1,146 @@
+> diff --git a/pkgs/development/compilers/factor-lang/unwrapped.nix b/pkgs/development/compilers/factor-lang/unwrapped.nix
+> @@ -0,0 +1,101 @@
 > [...]
-> +    wrapProgram "$out/lib/factor/factor" --argv0 factor \
-> +        --set FACTOR_LD_SO_CACHE "$out/lib/factor/ld.so.cache" \
-> +        $wrapperArgs
-> +    mv $out/lib/factor/factor.image $out/lib/factor/.factor-wrapped.image
-> +    cp $out/lib/factor/factor $out/bin/
-> +
-> +    # Emacs fuel expects the image being named `factor.image` in the factor base dir
-> +    (cd $out/lib/factor; ln -s .factor-wrapped.image factor.image)
+> +      supporting interactive development. Factor applications are portable
+> +      between all common platforms. Factor can deploy stand-alone applications
+> +      on all platforms. Full source code for the Factor project is available
+> +      under a BSD license.
+> +    '';
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ vrthra spacefrogg ];
+> +    platforms = lib.intersectLists platforms.x86_64 platforms.linux;
 
 ```suggestion
-    ln -rs $out/lib/factor/.factor-wrapped.image $out/lib/factor/factor.image
+    platforms = [ "x86_64-linux" ];
 ```

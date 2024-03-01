@@ -1,90 +1,61 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python311Packages.rlax: fix build
-Date: Fri, 01 Mar 2024 19:24:00 +0000
-Message-ID: <292640.patch.40c5ae26acba@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/nextcloud: add regression test for not delivering code anymore
+Date: Fri, 01 Mar 2024 19:24:01 +0000
+Message-ID: <292640.patch.3b6ccc22a245@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/40c5ae26acba9c1b31c20eb18d985d61096698af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/3b6ccc22a24556c8ba5deb09852290c342d608ce
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1166a3501bf2d6ae773b971e82a770878811cc6)
----
- .../python-modules/rlax/default.nix           | 42 ++++++++++++-------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+PR #277382 didn't fix just an issue with .mjs files for the `forms` app,
+but an underlying, more problematic issue: for `/nix-apps` &
+`/store-apps`, the fcgi config for PHP and the block for assets were
+never reached.
 
-diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
-index 6793cf747b5f..024c698457c4 100644
---- a/pkgs/development/python-modules/rlax/default.nix
-+++ b/pkgs/development/python-modules/rlax/default.nix
-@@ -1,38 +1,52 @@
- { lib
--, fetchPypi
- , buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, absl-py
- , chex
-+, distrax
-+, dm-env
-+, jax
- , jaxlib
-+, numpy
- , tensorflow-probability
--, optax
- , dm-haiku
--, bsuite
--, frozendict
-+, optax
- , pytestCheckHook
--, dm-env
--, distrax }:
-+}:
+That meant that e.g. `/nix-apps/notes/lib/AppInfo/Application.php`
+returned the PHP source code as text/plain. Considering that there was
+never a fundamental change to how this config's structure, I'm pretty
+sure that the issue was pretty much there since the module exists.
+
+After consulting the NixOS security team we agreed that this is most
+likely harmless because you'd have to use private apps with secrets in
+the raw PHP code of said app. However, this is still problematic because
+one important assumption - that PHP code is never sent to the browser -
+is broken which is why we decided on not mentioning this impact in the
+previous PR from December 2023.
+
+To make sure that we don't regress our nginx config, I decided to add
+the reproducer which fails on 8bbbb228b4f6c0ecbd746296a67be7723b0851b9
+as testcase to our integration tests.
+
+(cherry picked from commit 37d6961f33897b0c1cfc1872c115b6e3aeb9c5ca)
+---
+ nixos/tests/nextcloud/with-postgresql-and-redis.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+index 586bf50fd939..a879d43ab4b2 100644
+--- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
++++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+@@ -40,7 +40,7 @@ in {
+         };
+         extraAppsEnable = true;
+         extraApps = {
+-          inherit (pkgs."nextcloud${lib.versions.major config.services.nextcloud.package.version}Packages".apps) notify_push;
++          inherit (pkgs."nextcloud${lib.versions.major config.services.nextcloud.package.version}Packages".apps) notify_push notes;
+         };
+       };
  
- buildPythonPackage rec {
-   pname = "rlax";
-   version = "0.1.6";
+@@ -92,5 +92,7 @@ in {
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-C3nFOv/zxvAoz6WZ0RAZffzEbxIx/XrGabO4QPxrik8=";
-+  src = fetchFromGitHub {
-+    owner = "google-deepmind";
-+    repo = "rlax";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-v2Lbzya+E9d7tlUVlQQa4fuPp2q3E309Qvyt70mcdb0=";
-   };
- 
--  buildInputs = [
-+  patches = [
-+    (fetchpatch {  # Follow chex API change (https://github.com/google-deepmind/chex/pull/52)
-+      name = "replace-deprecated-chex-assertions";
-+      url = "https://github.com/google-deepmind/rlax/commit/30e7913a1102667137654d6e652a6c4b9e9ba1f4.patch";
-+      hash = "sha256-OPnuTKEtwZ28hzR1660v3DcktxTYjhR1xYvFbQvOhgs=";
-+    })
-+  ];
+     # redis cache should not be empty
+     nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
 +
-+  propagatedBuildInputs = [
-+    absl-py
-     chex
--    jaxlib
-     distrax
-+    dm-env
-+    jax
-+    jaxlib
-+    numpy
-     tensorflow-probability
-   ];
- 
-   nativeCheckInputs = [
--    bsuite
--    dm-env
-     dm-haiku
--    frozendict
-     optax
-     pytestCheckHook
-   ];
++    nextcloud.fail("curl -f http://nextcloud/nix-apps/notes/lib/AppInfo/Application.php")
+   '';
+ })) args

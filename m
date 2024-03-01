@@ -1,18 +1,17 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duden: 0.18.0 -> 0.19.1
-Date: Fri, 01 Mar 2024 19:04:44 +0000
-Message-ID: <292193.c1973762132@nixpkgs.nixlore.dev>
-In-Reply-To: <292193@nixpkgs.nixlore.dev>
-References: <292193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 535.43.28 -> 550.40.53
+Date: Fri, 01 Mar 2024 19:06:44 +0000
+Message-ID: <292410.r1911839368@nixpkgs.nixlore.dev>
+In-Reply-To: <292410@nixpkgs.nixlore.dev>
+References: <292410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292193#issuecomment-1973762132
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292410#pullrequestreview-1911839368
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @linuxissuper are you interested in co-maintainership?
+Approved.
 
-yes, thanks for asking  
-should I create a new MR for this or do you just add my name?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

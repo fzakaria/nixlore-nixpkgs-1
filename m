@@ -1,27 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screenly-cli: 0.2.3 -> 0.2.4
-Date: Fri, 01 Mar 2024 10:47:36 +0000
-Message-ID: <292505.rc1508818691@nixpkgs.nixlore.dev>
-In-Reply-To: <292505.rc1508812029@nixpkgs.nixlore.dev>
-References: <292505@nixpkgs.nixlore.dev> <292505.rc1508812029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lwk: init at 0.3.0
+Date: Fri, 01 Mar 2024 10:50:13 +0000
+Message-ID: <292522.rc1508821642@nixpkgs.nixlore.dev>
+In-Reply-To: <292522.patch.2b3750792b2e@nixpkgs.nixlore.dev>
+References: <292522@nixpkgs.nixlore.dev> <292522.patch.2b3750792b2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292505#discussion_r1508818691
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292522#discussion_r1508821642
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
-> @@ -7,31 +7,21 @@
+> diff --git a/pkgs/by-name/lw/lwk/package.nix b/pkgs/by-name/lw/lwk/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    hash = "sha256-DSeI7ddsdsb+DLVPRyqpvz6WIRFBBaWjYJHlFpN8SrY=";
->    };
->  
-> -  cargoPatches = [
-> -    # This patch introduces the Cargo.lock file, which was previously missing from the repository.
-> -    # This can be removed at the next release of the Screenly CLI. The patch was introduced in
-> -    # this PR: https://github.com/Screenly/cli/pull/139.
-> -    (fetchpatch {
+> +  pname = "lwk";
+> +  version = "0.2.0";
+> +  cargoBuildFlags = "--bin lwk_cli";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Blockstream";
+> +    repo = pname;
+> +    rev = "f1e1473b20f0699c9419986094e094786cb30be4";
 
-Good catch! Done :+1:
+Please use the equivalent tag (`"refs/tags/cli_${version}"` in this case, I suppose) when using a release version

@@ -1,27 +1,27 @@
 From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
-Date: Fri, 01 Mar 2024 22:32:02 +0000
-Message-ID: <287565.rc1509638954@nixpkgs.nixlore.dev>
-In-Reply-To: <287565.rc1501865695@nixpkgs.nixlore.dev>
-References: <287565@nixpkgs.nixlore.dev> <287565.rc1501865695@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 22:35:26 +0000
+Message-ID: <287565.rc1509640823@nixpkgs.nixlore.dev>
+In-Reply-To: <287565.rc1501866599@nixpkgs.nixlore.dev>
+References: <287565@nixpkgs.nixlore.dev> <287565.rc1501866599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#discussion_r1509638954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#discussion_r1509640823
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
-> @@ -0,0 +1,208 @@
+> diff --git a/pkgs/servers/pingvin-share/backend.nix b/pkgs/servers/pingvin-share/backend.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +      wants = [ "network-online.target" "pingvin-share-backend.service" ];
-> +      after = [ "network-online.target" "pingvin-share-backend.service" ];
+> +buildNpmPackage {
+> +  pname = "pingvin-share-backend";
+> +  inherit version;
 > +
-> +      environment = {
-> +        PORT = toString cfg.frontend.port;
-> +        API_URL = "${if cfg.settings.https then "https" else "http"}://${cfg.settings.hostname}";
-> +      };
-> +      path = with pkgs; [ cfg.frontend.package ];
+> +  src = "${src}/backend";
+> +
+> +  postPatch = ''
+> +    cp ${./backend-package-lock.json} package-lock.json
 
-Done
+During my tests I ran into the error `Error: getaddrinfo EAI_AGAIN github.com` which has been fixed with with the custom lockfiles (patched with `npm-lockfile-fix`)

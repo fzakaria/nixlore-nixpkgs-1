@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.akonadi: restore mysql backend
-Date: Fri, 01 Mar 2024 16:17:43 +0000
-Message-ID: <292506.merged.1709309863@nixpkgs.nixlore.dev>
-In-Reply-To: <292506@nixpkgs.nixlore.dev>
-References: <292506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [staging-next-23.11] diffoscope: 252 ->257
+Date: Fri, 01 Mar 2024 16:18:17 +0000
+Message-ID: <292428.merged.1709309897@nixpkgs.nixlore.dev>
+In-Reply-To: <292428@nixpkgs.nixlore.dev>
+References: <292428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292506
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292428
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c999f2e369508fca13646ca5a0fb926b3ce0063e.
+Merged into staging-next-23.11 as 2efd02b097d17695fa7a2b94c5a9827151418a53.

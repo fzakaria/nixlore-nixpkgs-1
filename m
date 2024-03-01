@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] hamster: 3.0.2 -> 3.0.3
-Date: Fri, 01 Mar 2024 19:23:26 +0000
-Message-ID: <292640.patch.0e37d674868e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] signal-desktop (aarch64): 6.44.0 -> 6.46.0
+Date: Fri, 01 Mar 2024 19:23:27 +0000
+Message-ID: <292640.patch.1de08eafbab0@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/0e37d674868ed825b25b73484e1457c87ab45061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/1de08eafbab04c097f9ea2940c07ced6c8a6af4c
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3acbd72d27e0d5ab040983b99c90c496e9a5c210)
+(cherry picked from commit 47dc12e62f91f0280ad221306def45c913cd7677)
 ---
- pkgs/applications/misc/hamster/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../signal-desktop/signal-desktop-aarch64.nix                 | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hamster/default.nix b/pkgs/applications/misc/hamster/default.nix
-index 925d246ba844..5f7b51bb6ee6 100644
---- a/pkgs/applications/misc/hamster/default.nix
-+++ b/pkgs/applications/misc/hamster/default.nix
-@@ -3,15 +3,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "hamster";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "projecthamster";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "09ikiwc2izjvwqbbyp8knn190x5y4anwslkmb9k2h3r3jwrg2vd2";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-cUmUvJP9Y3de5OaNgIxvigDsX2ww7NNRY5son/gg+WI=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
+index c1ccec86b366..46c049b9d2f2 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "6.44.0";
++  version = "6.46.0";
+   url = "https://github.com/0mniteck/Signal-Desktop-Mobian/raw/${version}/builds/release/signal-desktop_${version}_arm64.deb";
+-  hash = "sha256-M4Xiy8cDQciMzgGl1/eeKZjEaelVtkk6JXJYBP4ua2s=";
++  hash = "sha256-rHmG2brzlQtYd3l5EFhjndPF5T7nQWzUhEe7LsEFVpc=";
+ }

@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rohrsben" <rohrsben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 8.21.3 -> 8.22.1
-Date: Fri, 01 Mar 2024 03:26:19 +0000
-Message-ID: <292488.patch.a956a175bb56@nixpkgs.nixlore.dev>
-In-Reply-To: <292488@nixpkgs.nixlore.dev>
-References: <292488@nixpkgs.nixlore.dev>
+Subject: fira-code package doesn't play nice with kitty font_features setting
+Date: Fri, 01 Mar 2024 03:42:46 +0000
+Message-ID: <292489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292488/commits/a956a175bb56c5403f1f205df8af220752a2c607
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292489
+X-GitHub-Login: rohrsben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/rqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Impossible to enable stylistic sets in Fira Code using kitty's font_features setting, when using the nixpkgs#fira-code package.
 
-diff --git a/pkgs/servers/sql/rqlite/default.nix b/pkgs/servers/sql/rqlite/default.nix
-index 66f2ce9ad74e..d8bcadbb9df9 100644
---- a/pkgs/servers/sql/rqlite/default.nix
-+++ b/pkgs/servers/sql/rqlite/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "rqlite";
--  version = "8.21.3";
-+  version = "8.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "rqlite";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YnCa0gv+loI+PeQHZWar7GpEhqvQo1AwIj5LGTol3k0=";
-+    sha256 = "sha256-g5W+rHD4gUS82E+wFLQ3VTSwIWQUogwTutwPTtf+IdM=";
-   };
- 
-   vendorHash = "sha256-onR4n6ok6y9APRwGjBoMISbidGDVw19D48TkogRp1uM=";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install both nixpkgs#kitty and nixpkgs#fira-code, through either nixos or home-manager
+2. In .config/kitty/kitty.conf, add the line "font_family FiraCodeRoman_400wght
+3. In new kitty window, type "0"
+4. In kitty.conf, append the line "font_features FiraCodeRoman_400wght +zero"
+5. in new kitty window, type "0" again
+
+### Expected behavior
+Zero character would switch from zero with a slash through it to zero with a dot (or more generally, any of the stylistic sets work at all)
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+As far as I can tell the problem is that nixpkgs#fira-code installs only the variable weight font. I tested this by removing the fira-code package entirely, downloading the same zip that the package downloads, and then copying the resultant "ttf/FiraCode-Regular.ttf" into .local/share/fonts (and running fc-cache).
+
+After resetting my kitty.conf ("font_family FiraCode-Regular" and "font_features FiraCode-Regular +zero") expected behaviour resumes and I can use stylistic sets again. I then followed the same process, but this time copying the variable weight to .local/share/fonts, and the issue resumed.
+
+I don't know enough to contribute a merge to fix this, otherwise I would do more than just filing a report. Sorry!
+
+### Notify maintainers
+@rycee
+the person who made the change, just in case they know something extra: @midchildan
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.6-zen1, NixOS, 24.05 (Uakari), 24.05.20240228.9099616`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/cbbsvzjcqvzlylq9s7p6d2gyxh64q88p-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292489

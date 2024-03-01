@@ -1,15 +1,29 @@
-From: "RoseHobgoblin" <RoseHobgoblin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fcitx5-rose-pine: init at 0-unstable-2024-03-01
-Date: Fri, 01 Mar 2024 04:43:27 +0000
-Message-ID: <292491.c1972496616@nixpkgs.nixlore.dev>
-In-Reply-To: <292491@nixpkgs.nixlore.dev>
-References: <292491@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 04:44:30 +0000
+Message-ID: <292491.rc1508475106@nixpkgs.nixlore.dev>
+In-Reply-To: <292491.patch.cce7bb25e112@nixpkgs.nixlore.dev>
+References: <292491@nixpkgs.nixlore.dev> <292491.patch.cce7bb25e112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292491#issuecomment-1972496616
-X-GitHub-Login: RoseHobgoblin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292491#discussion_r1508475106
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whatever. I lowercased it in the file.
+> diff --git a/pkgs/by-name/fc/fcitx5-rose-pine/package.nix b/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +
+> +  meta = {
+> +    description = "Fcitx5 themes based on Rosé Pine";
+> +    homepage = "https://github.com/rose-pine/fcitx5";
+> +    maintainers = with lib.maintainers; [ rosehobgoblin ];
+> +    platforms = lib.platforms.all;
+> +    meta.license = lib.licenses.unfree;
+
+```suggestion
+    license = lib.licenses.unfree;
+```

@@ -1,28 +1,23 @@
-From: "Sanskarzz" <Sanskarzz@users.noreply.github.com>
+From: "SmolPatches" <SmolPatches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Fri, 01 Mar 2024 16:53:05 +0000
-Message-ID: <292144.rc1509260677@nixpkgs.nixlore.dev>
-In-Reply-To: <292144.rc1508565667@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev> <292144.rc1508565667@nixpkgs.nixlore.dev>
+Subject: Re: emacs: epkgs.treesit-grammars can't find native libraries anymore
+Date: Fri, 01 Mar 2024 16:54:42 +0000
+Message-ID: <292496.c1973538740@nixpkgs.nixlore.dev>
+In-Reply-To: <292496@nixpkgs.nixlore.dev>
+References: <292496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1509260677
-X-GitHub-Login: Sanskarzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292496#issuecomment-1973538740
+X-GitHub-Login: SmolPatches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  ldflags = [
-> +    "-s" "-w"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildVersion=v${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
-> +  ];
-> +
-> +  meta = with lib; {
-
-is it working with doCheck = false ? 
-i had asked chainsaw maintainer for above error [look](https://github.com/kyverno/chainsaw/issues/962#issuecomment-1972570190) we shall wait for that
+I am having this same issue where emacs can't find rust tree-sitter. 
+I even added the following to home-manager
+```
+programs.emacs = {
+      enable = true;
+      package = pkgs.emacs29-pgtk;
+      extraPackages = epkgs: with epkgs; [ tsc tree-sitter-langs tree-sitter ];
+ };
+```

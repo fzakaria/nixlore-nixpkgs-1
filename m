@@ -1,62 +1,58 @@
-From: "hellwolf" <hellwolf@freehell.org>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] build-fhsenv-bubblewrap: fix fhsenv etc entries
-Date: Fri, 01 Mar 2024 07:51:15 +0000
-Message-ID: <292498.patch.09b82b349a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] obs-studio-plugins.obs-source-clone: 0.1.4 -> 0.1.4-unstable-2024-02-19
+Date: Fri, 01 Mar 2024 07:51:16 +0000
+Message-ID: <292498.patch.12e62036282f@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/09b82b349a12789585fcc4afb4a181c0388409d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/12e62036282f15163be3320ba2a98f12c22708a0
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* added more comments.
-* symlink fhsenv etc entries when necessary.
 ---
- pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../video/obs-studio/plugins/obs-source-clone.nix    | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-index 3292f4039a63..5b4de2dd04ca 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-@@ -123,6 +123,8 @@ let
-     ro_mounts=()
-     symlinks=()
-     etc_ignored=()
-+
-+    # loop through all entries of root in the fhs environment, except its /etc.
-     for i in ${fhsenv}/*; do
-       path="/''${i##*/}"
-       if [[ $path == '/etc' ]]; then
-@@ -136,6 +138,7 @@ let
-       fi
-     done
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
+index 7850d0229f24..bc27eca43d03 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
+@@ -5,22 +5,22 @@
+ , obs-studio
+ }:
  
-+    # loop through the entries of /etc in the fhs environment.
-     if [[ -d ${fhsenv}/etc ]]; then
-       for i in ${fhsenv}/etc/*; do
-         path="/''${i##*/}"
-@@ -144,7 +147,11 @@ let
-         if [[ $path == '/fonts' || $path == '/ssl' ]]; then
-           continue
-         fi
--        ro_mounts+=(--ro-bind "$i" "/etc$path")
-+        if [[ -L $i ]]; then
-+          symlinks+=(--symlink "$i" "/etc$path")
-+        else
-+          ro_mounts+=(--ro-bind "$i" "/etc$path")
-+        fi
-         etc_ignored+=("/etc$path")
-       done
-     fi
-@@ -156,6 +163,7 @@ let
-       ro_mounts+=(--ro-bind /etc /.host-etc)
-     fi
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "obs-source-clone";
+-  version = "0.1.4";
++  version = "0.1.4-unstable-2024-02-19";
  
-+    # link selected etc entries from the actual root
-     for i in ${lib.escapeShellArgs etcBindEntries}; do
-       if [[ "''${etc_ignored[@]}" =~ "$i" ]]; then
-         continue
+   src = fetchFromGitHub {
+     owner = "exeldro";
+     repo = "obs-source-clone";
+-    rev = version;
+-    sha256 = "sha256-E2pHJO3cdOXmSlTVGsz4tncm9fMaa8Rhsq9YZDNidjs=";
++    rev = "d1524d5d932d6841a1fbd6061cc4a0033fb615b7";
++    hash = "sha256-W9IIIGQdreI2FQGii5NUB5tVHcqsiYAKTutOHEPCyms=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ obs-studio ];
+ 
+   cmakeFlags = [
+-    "-DBUILD_OUT_OF_TREE=On"
++    (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
+   ];
+ 
+   postInstall = ''
+@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/exeldro/obs-source-clone";
+     maintainers = with maintainers; [ flexiondotorg ];
+     license = licenses.gpl2Plus;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = platforms.linux;
+   };
+ }

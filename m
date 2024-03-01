@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screenly-cli: 0.2.3 -> 0.2.4
-Date: Fri, 01 Mar 2024 10:41:22 +0000
-Message-ID: <292505.rc1508812029@nixpkgs.nixlore.dev>
-In-Reply-To: <292505.patch.0f5c4e1f132e@nixpkgs.nixlore.dev>
-References: <292505@nixpkgs.nixlore.dev> <292505.patch.0f5c4e1f132e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test-driver: make the warning message more noticeable
+Date: Fri, 01 Mar 2024 10:41:37 +0000
+Message-ID: <292514.merged.1709289697@nixpkgs.nixlore.dev>
+In-Reply-To: <292514@nixpkgs.nixlore.dev>
+References: <292514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292505#discussion_r1508812029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292514
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
-> @@ -7,31 +7,21 @@
-> [...]
-> +    hash = "sha256-DSeI7ddsdsb+DLVPRyqpvz6WIRFBBaWjYJHlFpN8SrY=";
->    };
->  
-> -  cargoPatches = [
-> -    # This patch introduces the Cargo.lock file, which was previously missing from the repository.
-> -    # This can be removed at the next release of the Screenly CLI. The patch was introduced in
-> -    # this PR: https://github.com/Screenly/cli/pull/139.
-> -    (fetchpatch {
-
-Please remove the unused fetchpatch from inputs.
+Merged into master as b2280d1c9da97ef7bd4fc1a4a75572a494a678fc.

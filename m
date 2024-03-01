@@ -1,71 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python312Packages.pyicloud: disable failing test
-Date: Fri, 01 Mar 2024 08:44:31 +0000
-Message-ID: <292500.patch.8c9e9cfdb0f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python311Packages.odp-amsterdam: relax pytz constraint
+Date: Fri, 01 Mar 2024 08:44:32 +0000
+Message-ID: <292500.patch.ea191d7790f8@nixpkgs.nixlore.dev>
 In-Reply-To: <292500@nixpkgs.nixlore.dev>
 References: <292500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/8c9e9cfdb0f4fa69784b9105f99cd790adcbd799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500/commits/ea191d7790f80f90fb813389906397426a7d3b9a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and convert to pep517 build.
 ---
- .../python-modules/pyicloud/default.nix       | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/odp-amsterdam/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
-index f58435810991..2765f457991b 100644
---- a/pkgs/development/python-modules/pyicloud/default.nix
-+++ b/pkgs/development/python-modules/pyicloud/default.nix
-@@ -1,6 +1,8 @@
- { lib
+diff --git a/pkgs/development/python-modules/odp-amsterdam/default.nix b/pkgs/development/python-modules/odp-amsterdam/default.nix
+index 9f8f810b4be9..6e499686f136 100644
+--- a/pkgs/development/python-modules/odp-amsterdam/default.nix
++++ b/pkgs/development/python-modules/odp-amsterdam/default.nix
+@@ -4,6 +4,7 @@
  , buildPythonPackage
  , fetchFromGitHub
-+, pythonAtLeast
-+, setuptools
- , certifi
- , click
- , keyring
-@@ -17,7 +19,7 @@
- buildPythonPackage rec {
-   pname = "pyicloud";
-   version = "1.0.0";
--  format = "setuptools";
-+  pyproject = true;
+ , poetry-core
++, pythonRelaxDepsHook
+ , pythonOlder
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -26,12 +27,17 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "picklepete";
-@@ -26,6 +28,10 @@ buildPythonPackage rec {
-     hash = "sha256-2E1pdHHt8o7CGpdG+u4xy5OyNCueUGVw5CY8oicYd5w=";
-   };
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace '"0.0.0"' '"${version}"'
++      --replace-fail '"0.0.0"' '"${version}"'
+     sed -i '/addopts/d' pyproject.toml
+   '';
  
-+  nativeBuildInputs = [
-+    setuptools
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
 +  ];
 +
-   propagatedBuildInputs = [
-     certifi
-     click
-@@ -43,14 +49,10 @@ buildPythonPackage rec {
-     pytestCheckHook
++  pythonRelaxDeps = [
++    "pytz"
    ];
  
--  postPatch = ''
--    sed -i \
--      -e 's!click>=.*!click!' \
--      -e 's!keyring>=.*!keyring!' \
--      -e 's!keyrings.alt>=.*!keyrings.alt!' \
--      -e 's!tzlocal==.*!tzlocal!' \
--      requirements.txt
--  '';
-+  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-+    # https://github.com/picklepete/pyicloud/issues/446
-+    "test_storage"
-+  ];
- 
-   meta = with lib; {
-     description = "PyiCloud is a module which allows pythonistas to interact with iCloud webservices";
+   propagatedBuildInputs = [

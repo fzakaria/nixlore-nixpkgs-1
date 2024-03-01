@@ -1,13 +1,13 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
-Date: Fri, 01 Mar 2024 07:10:45 +0000
-Message-ID: <292115.rc1508562136@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 07:11:31 +0000
+Message-ID: <292115.rc1508563219@nixpkgs.nixlore.dev>
 In-Reply-To: <292115.rc1508559750@nixpkgs.nixlore.dev>
 References: <292115@nixpkgs.nixlore.dev> <292115.rc1508559750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#discussion_r1508562136
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#discussion_r1508563219
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    {
 > +      "share/wireplumber/${name}.conf" = pkgs.writeText name (
 
-As far as I can tell, WirePlumber does not merge `.conf` files at the moment and it also does not merge attribute objects in them. So if you redefine a top-level attribute, you basically unset all of its sub-attributes unless you copy them along. If my understanding of this is incorrect, then please correct me. This is just what I've come to believe based on some testing. This is sadly not documented well/at all it seems.
+I feel like that shouldn't be the case, but I'm going to go ask upstream.

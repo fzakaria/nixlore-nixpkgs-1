@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 2249 -> 2277
-Date: Fri, 01 Mar 2024 23:18:24 +0000
-Message-ID: <291761.closed.1709335104@nixpkgs.nixlore.dev>
-In-Reply-To: <291761@nixpkgs.nixlore.dev>
-References: <291761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
+Date: Fri, 01 Mar 2024 23:29:59 +0000
+Message-ID: <291705.c1974071127@nixpkgs.nixlore.dev>
+In-Reply-To: <291705@nixpkgs.nixlore.dev>
+References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291761
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-1974071127
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oof idk... your diff LGTM... perhaps this is an upstream issue? or they changed their build process in some material way?

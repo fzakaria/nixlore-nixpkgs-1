@@ -1,55 +1,95 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "nuko" <nuko@shimeji.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/vaultwarden: add more systemd service hardening; move state dir in 24.05
-Date: Fri, 01 Mar 2024 03:19:20 +0000
-Message-ID: <292485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vaultwarden: add extra systemd service hardening
+Date: Fri, 01 Mar 2024 03:19:21 +0000
+Message-ID: <292485.patch.f2c75d3f82de@nixpkgs.nixlore.dev>
+In-Reply-To: <292485@nixpkgs.nixlore.dev>
+References: <292485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292485/commits/f2c75d3f82dec5fd48df7324dbb57c9d4988e748
 X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-added systemd service hardening to `vaultwarden` and `backup-vaultwarden`.
-change state directory defaults to `/var/lib/vaultwarden` over `/var/lib/bitwarden_rs` when `system.stateVersion` is `>= 24.05`
-
-removed changes.
-~~`ReadWritePaths = [ "/var/lib/bitwarden_rs" ];` I thought was a requirement when `protectSystem` is `strict` but I guess that's not the case when `stateDirectory`  is used?
-The following should have no affect
-removed `with`, mostly to address the top level use of `with lib;` but also removed some pointless uses ( like on lists a single item long).
-removed now pointless `lib.mdDoc`
-applied the rfc style formatting.~~
-
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 ---
+ .../services/security/vaultwarden/default.nix | 51 +++++++++++++++++--
+ 1 file changed, 46 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292485
-base-commit: 98a31cdb8d64cc0d260b9ba6260ca9502bf5c944
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 11d49b580b31..b95594dc6c21 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -218,11 +218,31 @@ in {
+         RestrictSUIDSGID = true;
+         inherit StateDirectory;
+         StateDirectoryMode = "0700";
+-        SystemCallArchitectures = "native";
+-        SystemCallFilter = [
+-          "@system-service"
+-          "~@privileged"
++        RemoveIPC = true;
++        NoNewPrivileges = true;
++        CapabilityBoundingSet = "";
++        SystemCallFilter = [ "@system-service" ];
++        ProtectProc = "invisible";
++        ProtectClock = true;
++        ProcSubset = "pid";
++        PrivateUsers = true;
++        ProtectHostname = true;
++        ProtectKernelTunables = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_NETLINK"
++          "AF_UNIX"
+         ];
++        LockPersonality = true;
++        RestrictNamespaces = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        SystemCallArchitectures = "native";
++        MemoryDenyWriteExecute = true;
++        RestrictSUIDSGID = true;
++        RestrictRealtime = true;
+         Restart = "always";
+         UMask = "0077";
+       };
+@@ -232,7 +252,7 @@ in {
+     systemd.services.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
+       description = "Backup vaultwarden";
+       environment = {
+-        DATA_FOLDER = dataDir;
++        inherit (configEnv) DATA_FOLDER;
+         BACKUP_FOLDER = cfg.backupDir;
+       };
+       path = with pkgs; [ sqlite ];
+@@ -244,6 +264,27 @@ in {
+         User = lib.mkDefault user;
+         Group = lib.mkDefault group;
+         ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
++        ReadOnlyDirectories = lib.mkIf (!lib.hasPrefix configEnv.DATA_FOLDER cfg.backupDir) [ configEnv.DATA_FOLDER ];
++        ReadWriteDirectories = [ "-${cfg.backupDir}" ];
++
++        # Hardening
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateNetwork = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "full";
+       };
+       wantedBy = [ "multi-user.target" ];
+     };

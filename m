@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: recommendations for multi-versioned packages
-Date: Fri, 01 Mar 2024 01:58:34 +0000
-Message-ID: <292214.c1972314155@nixpkgs.nixlore.dev>
-In-Reply-To: <292214@nixpkgs.nixlore.dev>
-References: <292214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable CONFIG_BLK_DEV_ZONED
+Date: Fri, 01 Mar 2024 02:07:01 +0000
+Message-ID: <292298.r1910198814@nixpkgs.nixlore.dev>
+In-Reply-To: <292298@nixpkgs.nixlore.dev>
+References: <292298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292214#issuecomment-1972314155
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292298#pullrequestreview-1910198814
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh Thanks, done that!
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

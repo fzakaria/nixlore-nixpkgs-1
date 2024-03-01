@@ -1,68 +1,27 @@
-From: "Bryan Lai" <bryanlais@gmail.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulsar: 1.109.0 -> 1.114.0
-Date: Fri, 01 Mar 2024 16:42:48 +0000
-Message-ID: <292611.patch.18e2854db00c@nixpkgs.nixlore.dev>
-In-Reply-To: <292611@nixpkgs.nixlore.dev>
-References: <292611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.autopep8: add support for python 3.12
+Date: Fri, 01 Mar 2024 16:42:56 +0000
+Message-ID: <292563.rc1509249840@nixpkgs.nixlore.dev>
+In-Reply-To: <292563.rc1509058452@nixpkgs.nixlore.dev>
+References: <292563@nixpkgs.nixlore.dev> <292563.rc1509058452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292611/commits/18e2854db00c9cd7c6c9a3c98e77af556e1f7519
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292563#discussion_r1509249840
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/pulsar-edit/pulsar/releases/tag/v1.114.0
+> diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+> @@ -28,6 +34,15 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    # patch to support python 3.12. To remove after updating autopep8 to version > 2.0.4
+> +    (fetchpatch {
+> +      name = "fix-python-3.12.patch";
+> +      url = "https://github.com/hhatto/autopep8/compare/8f12c0a..af7399d.diff";
+> +      hash = "sha256-stRGgx1sJj02jAKTOETr+AJ/XGrBpaElUk57uyMBofE=";
+> +    })
+> +  ];
 
-pulsar has been marked insecure so this change would not be verified by
-ofborg. Still, it is very actively developed and quite enjoyable to use.
-As an atom veteran, I would like to help keep it usable; thus adding
-myself to the maintainers.
-
-A patchelf fixup for `ctags-linux` is adjusted according to the new
-location of the binary.
-
-Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
----
- pkgs/applications/editors/pulsar/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
-index ef08ac9352dd..b1af335ec1d4 100644
---- a/pkgs/applications/editors/pulsar/default.nix
-+++ b/pkgs/applications/editors/pulsar/default.nix
-@@ -33,13 +33,13 @@
- 
- let
-   pname = "pulsar";
--  version = "1.109.0";
-+  version = "1.114.0";
- 
-   sourcesPath = {
-     x86_64-linux.tarname = "Linux.${pname}-${version}.tar.gz";
--    x86_64-linux.hash = "sha256-pIm3mI1YdfapxXgIciSHtI4LeqMw5RdYTnH+eHUQ4Yo=";
-+    x86_64-linux.hash = "sha256-O//dowoMgQfS3hq088IKr5aJd5St9zpT/ypfuswnyv0=";
-     aarch64-linux.tarname = "ARM.Linux.${pname}-${version}-arm64.tar.gz";
--    aarch64-linux.hash = "sha256-KIY/qzfl7CU0YwIgQlNHoAMhLfrTbQe7ZZvzdkUVw+M=";
-+    aarch64-linux.hash = "sha256-EzCTB1Ib9cTbslEdXPsS5gehHr1qd5v4iZgOqpxhUmA=";
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   newLibpath = lib.makeLibraryPath [
-@@ -137,7 +137,7 @@ stdenv.mkDerivation rec {
-       --set-rpath "${newLibpath}" \
-       $opt/resources/app/ppm/bin/node
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      $opt/resources/app.asar.unpacked/node_modules/symbols-view/vendor/ctags-linux
-+      $opt/resources/app.asar.unpacked/node_modules/symbol-provider-ctags/vendor/ctags-linux
- 
-   '' + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
-     # Replace the bundled git with the one from nixpkgs
-@@ -208,7 +208,7 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ colamaroro ];
-+    maintainers = with maintainers; [ colamaroro bryango ];
-     knownVulnerabilities = [
-       "CVE-2023-5217"
-       "CVE-2022-21718"
+Done. Thanks a lot

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "elythh" <elythh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-qt incorrect repository parameters
-Date: Fri, 01 Mar 2024 21:37:28 +0000
-Message-ID: <292656.c1973958837@nixpkgs.nixlore.dev>
-In-Reply-To: <292656@nixpkgs.nixlore.dev>
-References: <292656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidsoap-prettier: init at 1.0.0
+Date: Fri, 01 Mar 2024 21:38:37 +0000
+Message-ID: <292664.closed.1709329117@nixpkgs.nixlore.dev>
+In-Reply-To: <292664@nixpkgs.nixlore.dev>
+References: <292664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292656#issuecomment-1973958837
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292664
+X-GitHub-Login: elythh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is me wrongfully using `pname` in place of `repo`, would fix soon.
+Closed without merging.

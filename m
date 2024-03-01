@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gradio: 4.9.1 -> 4.19.2, gradio-client: 0.7.3 -> 0.10.1
-Date: Fri, 01 Mar 2024 00:32:58 +0000
-Message-ID: <292195.merged.1709253178@nixpkgs.nixlore.dev>
-In-Reply-To: <292195@nixpkgs.nixlore.dev>
-References: <292195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iso-image: expose boot entries
+Date: Fri, 01 Mar 2024 00:34:40 +0000
+Message-ID: <292357.c1972219369@nixpkgs.nixlore.dev>
+In-Reply-To: <292357@nixpkgs.nixlore.dev>
+References: <292357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292195
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292357#issuecomment-1972219369
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a8b962a17c01bd59864feddf7e4c978c67f14cd.
+`toram` will load the ISO into memory, https://askubuntu.com/a/1256937

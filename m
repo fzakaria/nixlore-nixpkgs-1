@@ -1,39 +1,20 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "SrTobi" <SrTobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] compiler-explorer: init at 10723
-Date: Fri, 01 Mar 2024 15:45:19 +0000
-Message-ID: <290706.rc1509179981@nixpkgs.nixlore.dev>
-In-Reply-To: <290706.rc1508890648@nixpkgs.nixlore.dev>
-References: <290706@nixpkgs.nixlore.dev> <290706.rc1508890648@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
+Date: Fri, 01 Mar 2024 15:47:37 +0000
+Message-ID: <290949.c1973422247@nixpkgs.nixlore.dev>
+In-Reply-To: <290949@nixpkgs.nixlore.dev>
+References: <290949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290706#discussion_r1509179981
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-1973422247
+X-GitHub-Login: SrTobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/compiler-explorer/package.nix b/pkgs/by-name/co/compiler-explorer/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +     cd $out
-> +     cp ${ceConfigFile} etc/config/compiler-explorer.defaults.properties
-> +     cp ${executionConfigFile} etc/config/execution.defaults.properties
-> +     cp ${cConfigFile} etc/config/c.defaults.properties
-> +     cp ${cppConfigFile} etc/config/c++.defaults.properties
-> +     cp ${rustConfigFile} etc/config/rust.defaults.properties
-> +     cp ${pythonConfigFile} etc/config/python.defaults.properties
-> +     cp ${goConfigFile} etc/config/go.defaults.properties
+I don't think we can fix this. I looked up the vulnerabilities and for examples
+CVE-2021-40262
+-> https://security-tracker.debian.org/tracker/CVE-2021-40262
+-> https://sourceforge.net/p/freeimage/bugs/338/
 
-```
-rucadi@Rucadi:~/ce/nixpkgs$ ls -lah result_nm/
-total 12K
-dr-xr-xr-x  3 rucadi rucadi 4.0K Mar  1 16:44 .
-drwxr-xr-x 11 rucadi rucadi 4.0K Mar  1 16:44 ..
-dr-xr-xr-x  7 root   root   4.0K Mar  1 16:44 etc
-
-
-rucadi@Rucadi:~/ce/nixpkgs$ nix run  .#compiler-explorer --  --rootDir=/home/rucadi/ce/nixpkgs/result_nm/etc
-```
-
-
-This seems to work without any problems! Nice! Then probably all the configurations should be handled by a nixos module and create a home-manager module for configs
+is still open and the whole freeimage library seems half abandoned (?)

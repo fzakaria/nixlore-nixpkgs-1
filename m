@@ -1,45 +1,51 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] budgie.budgie-desktop: Backport a few fixes
-Date: Fri, 01 Mar 2024 07:51:34 +0000
-Message-ID: <292498.patch.4c9331d517d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] iosevka: 28.1.0 -> 29.0.3
+Date: Fri, 01 Mar 2024 07:51:35 +0000
+Message-ID: <292498.patch.c531d48ec60b@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/4c9331d517d59a05764a4f06619f4ccbf0b96059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/c531d48ec60b2f0d6c76a6b991f5680525f9fff2
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we are fetching patches already, these fixes looks
-good to fetch early and are already patched in Fedora.
 ---
- pkgs/desktops/budgie/budgie-desktop/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/data/fonts/iosevka/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/budgie/budgie-desktop/default.nix b/pkgs/desktops/budgie/budgie-desktop/default.nix
-index 015e4fe45273..f710aa8ddd73 100644
---- a/pkgs/desktops/budgie/budgie-desktop/default.nix
-+++ b/pkgs/desktops/budgie/budgie-desktop/default.nix
-@@ -51,6 +51,20 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./plugins.patch
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index c379fe7ebb3b..a44fe0a09737 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
  
-+    # Fix workspace applet window icon click not performing workspace switch
-+    # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/524
-+    (fetchpatch2 {
-+      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/9b775d613ad0c324db628ed5a32d3fccc90f82d6.patch";
-+      hash = "sha256-QtPviPW7pJYZIs28CYwE3N8vcDswqnjD6d0WVPFchL4=";
-+    })
-+
-+    # Work around even more SNI noncompliance
-+    # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/539
-+    (fetchpatch2 {
-+      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/84269e2fcdcac6d737ee5100881e8b306eaae570.patch";
-+      hash = "sha256-1Uj+6GZ9/oDQOt+5P8UYiVP3P0BrsJe3HqXVLkWCkAM=";
-+    })
-+
-     # vapi: Update libxfce4windowing to 4.19.3
-     # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/546
-     (fetchpatch2 {
+ buildNpmPackage rec {
+   pname = "Iosevka${toString set}";
+-  version = "28.1.0";
++  version = "29.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo = "iosevka";
+     rev = "v${version}";
+-    hash = "sha256-cYnGJ7Z0PDRZtC/vz8hX/+mqk7iVkajFTfNGgRW+edQ=";
++    hash = "sha256-7vNfmrQ/B+T9hF5/ikIU1RvBcSRStnEmOY7VPbrll6s=";
+   };
+ 
+-  npmDepsHash = "sha256-bzQ7dc7UiC++0DxnQHusu6Ym7rd7GgeA6bGSnnla1nk=";
++  npmDepsHash = "sha256-FGGhuMlDhXd97AY23/ZPlrcrmirZIooAYJaskn2aM6w=";
+ 
+   nativeBuildInputs = [
+     remarshal
+@@ -110,7 +110,7 @@ buildNpmPackage rec {
+   buildPhase = ''
+     export HOME=$TMPDIR
+     runHook preBuild
+-    npm run build --no-update-notifier -- --jCmd=$NIX_BUILD_CORES --verbose=9 ttf::$pname
++    npm run build --no-update-notifier --targets ttf::$pname -- --jCmd=$NIX_BUILD_CORES --verbose=9
+     runHook postBuild
+   '';
+ 

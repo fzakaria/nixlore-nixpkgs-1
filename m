@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glibc: 2.38-44 -> 2.39-5
-Date: Thu, 29 Feb 2024 19:55:57 +0000
-Message-ID: <287594.c1971856764@nixpkgs.nixlore.dev>
-In-Reply-To: <287594@nixpkgs.nixlore.dev>
-References: <287594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
+Date: Fri, 01 Mar 2024 22:04:21 +0000
+Message-ID: <287565.rc1509616688@nixpkgs.nixlore.dev>
+In-Reply-To: <287565.rc1501863670@nixpkgs.nixlore.dev>
+References: <287565@nixpkgs.nixlore.dev> <287565.rc1501863670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287594#issuecomment-1971856764
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#discussion_r1509616688
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-linux` added, as there's free capacity now.
+> diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = mdDoc ''
+> +          Whether to open the firewall for the port in {option}`services.pingvin-share.frontend.port`.
+> +        '';
+> +      };
+> +
+> +      settings = {
+
+I'm not sure that `settings` is only "restricted" for `pkgs.formats` but if you think that this should change, I can see two ways of doing so:
+- rename `settings` to `config`
+- delete `settings` and move everything setting to the upper level
+
+What is the more suited option for you ?

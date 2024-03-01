@@ -1,45 +1,29 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-lfs: 3.4.1 -> 3.5.0
-Date: Fri, 01 Mar 2024 02:32:36 +0000
-Message-ID: <292479.patch.258e14f69e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <292479@nixpkgs.nixlore.dev>
-References: <292479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fcitx5-rose-pine
+Date: Fri, 01 Mar 2024 02:33:04 +0000
+Message-ID: <292478.rc1508413072@nixpkgs.nixlore.dev>
+In-Reply-To: <292478.patch.66a244df2b26@nixpkgs.nixlore.dev>
+References: <292478@nixpkgs.nixlore.dev> <292478.patch.66a244df2b26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292479/commits/258e14f69e6fff2cc23fd824343aa99a67740a63
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292478#discussion_r1508413072
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/git-lfs/git-lfs/compare/v3.4.1...v3.5.0
+> diff --git a/pkgs/by-name/fc/fcitx5-rose-pine/package.nix b/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    runHook postInstall
+> +
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Fcitx5 themes based on Rosé Pine";
+> +    homepage = "https://github.com/rose-pine/fcitx5";
+> +    maintainers = with maintainers; [ RoseHobgoblin ];
 
-Changelog: https://github.com/git-lfs/git-lfs/raw/v3.5.0/CHANGELOG.md
----
- pkgs/applications/version-management/git-lfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+You are a first time contributor, you must add yourself to https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix via a separate commit.
 
-diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-index 6988e590cf72..d8e0815c91a8 100644
---- a/pkgs/applications/version-management/git-lfs/default.nix
-+++ b/pkgs/applications/version-management/git-lfs/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "git-lfs";
--  version = "3.4.1";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-lfs";
-     repo = "git-lfs";
-     rev = "v${version}";
--    hash = "sha256-XqxkNCC2yzUTVOi/1iDsnxtLkw4jfQuBh9UsjtZ1zVc=";
-+    hash = "sha256-iBv9kUaoyH9yEoCZYGYm+gmdjb797hWftzwkRNDNu3k=";
-   };
- 
--  vendorHash = "sha256-VmPeQYWOHFqFLHKcKH3WHz50yx7GMHVIDPzqiVwwjSg=";
-+  vendorHash = "sha256-N8HB2qwBxjzfNucftHxmX2W9srCx62pjmkCWzwiCj/I=";
- 
-   nativeBuildInputs = [ asciidoctor installShellFiles ];
- 
+See https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers and https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md

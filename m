@@ -1,38 +1,49 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] bibata-cursors: fix meta
-Date: Fri, 01 Mar 2024 07:51:10 +0000
-Message-ID: <292498.patch.bc67fc6decea@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] material-icons: 3.0.1 -> 4.0.0
+Date: Fri, 01 Mar 2024 07:51:11 +0000
+Message-ID: <292498.patch.955bc676eb35@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/bc67fc6decea9f0811e0bc250b87144626dca2df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/955bc676eb3557429ab4c4e67091b439d012cd4c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bibata-cursors/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/material-icons/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bibata-cursors/package.nix b/pkgs/by-name/bi/bibata-cursors/package.nix
-index 4a0e8c1ef170..d3749c14a6c2 100644
---- a/pkgs/by-name/bi/bibata-cursors/package.nix
-+++ b/pkgs/by-name/bi/bibata-cursors/package.nix
-@@ -48,11 +48,11 @@ stdenvNoCC.mkDerivation rec {
+diff --git a/pkgs/data/fonts/material-icons/default.nix b/pkgs/data/fonts/material-icons/default.nix
+index f03e8683e509..f8dcde02ed2e 100644
+--- a/pkgs/data/fonts/material-icons/default.nix
++++ b/pkgs/data/fonts/material-icons/default.nix
+@@ -2,20 +2,23 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "material-icons";
+-  version = "3.0.1";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "material-design-icons";
+     rev = version;
+-    hash = "sha256-4FphNJCsaLWzlVR4TmXnDBid0EVj39fkeoh5j1leBZ8=";
++    hash = "sha256-wX7UejIYUxXOnrH2WZYku9ljv4ZAlvgk8EEJJHOCCjE=";
+   };
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/share/fonts/truetype
+-    cp iconfont/*.ttf $out/share/fonts/truetype
++    cp font/*.ttf $out/share/fonts/truetype
++
++    mkdir -p $out/share/fonts/opentype
++    cp font/*.otf $out/share/fonts/opentype
+ 
      runHook postInstall
    '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Material Based Cursor Theme";
-     homepage = "https://github.com/ful1e5/Bibata_Cursor";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ rawkode AdsonCicilioti ];
-   };
- }

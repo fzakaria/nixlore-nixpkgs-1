@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: 0.105.1 -> 1.0.0
-Date: Thu, 29 Feb 2024 23:54:57 +0000
-Message-ID: <292470.patch.1d4aca80905d@nixpkgs.nixlore.dev>
-In-Reply-To: <292470@nixpkgs.nixlore.dev>
-References: <292470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] ungoogled-chromium: 122.0.6261.69-1 -> 122.0.6261.94-1
+Date: Fri, 01 Mar 2024 00:00:11 +0000
+Message-ID: <292380.c1972173749@nixpkgs.nixlore.dev>
+In-Reply-To: <292380@nixpkgs.nixlore.dev>
+References: <292380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292470/commits/1d4aca80905d9ca37a97342e0212a8e06eb27061
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292380#issuecomment-1972173749
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/syft/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 292380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
-index 5ed4c5ec1e92..ae2b11d6be2e 100644
---- a/pkgs/tools/admin/syft/default.nix
-+++ b/pkgs/tools/admin/syft/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "syft";
--  version = "0.105.1";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-laseVMbgzKuVyF6PWpthtt3Wgv+WW5ccTjp0jj15nB0=";
-+    hash = "sha256-JDPHAFLs1o2dH72CRSglRbpmF+/xcSjvBqyYJUU3Ta8=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   };
-   # hash mismatch with darwin
-   proxyVendor = true;
--  vendorHash = "sha256-u5leq9K9c31No6saMO5cK9futt4Wl4f/d6V2djC8T1w=";
-+  vendorHash = "sha256-tgptjaW9yu8Vk98YY+nX/lZU+ys/VuFKrwS8QIG8mXE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  2 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+
+---
+
+~~~bash
+# git describe --abbrev=40
+23.11-3917-g068d4db604958d05d0b46c47f79b507d84dbc069
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/9q4zy195i4glr21lv4arnjkma0znrcdl-vm-test-run-chromium-ungoogled
+~~~

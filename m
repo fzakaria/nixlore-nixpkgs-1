@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/armagetronad: Add module with NixOS tests
-Date: Thu, 29 Feb 2024 23:46:34 +0000
-Message-ID: <263765.merged.1709250394@nixpkgs.nixlore.dev>
-In-Reply-To: <263765@nixpkgs.nixlore.dev>
-References: <263765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: disable log upload by default
+Date: Fri, 01 Mar 2024 12:54:56 +0000
+Message-ID: <263717.closed.1709297696@nixpkgs.nixlore.dev>
+In-Reply-To: <263717@nixpkgs.nixlore.dev>
+References: <263717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263717
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbabfca453cdf16844f3140766f6d678abbc853f.
+Closed without merging.

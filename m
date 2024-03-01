@@ -1,24 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: fix determination for cross-compiled nixos system
-Date: Fri, 01 Mar 2024 16:15:50 +0000
-Message-ID: <292487.c1973473015@nixpkgs.nixlore.dev>
-In-Reply-To: <292487@nixpkgs.nixlore.dev>
-References: <292487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.akonadi: restore mysql backend
+Date: Fri, 01 Mar 2024 16:17:43 +0000
+Message-ID: <292506.merged.1709309863@nixpkgs.nixlore.dev>
+In-Reply-To: <292506@nixpkgs.nixlore.dev>
+References: <292506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292487#issuecomment-1973473015
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292506
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi
-
-> Where did this isCross come from? 😅. It's way too vague like this...
-
-From me. I don't think it is vague.
-
-> What about other cross types, like Canadian cross?
-
-Nixpkgs is not a compiler, so Canadian cross does not apply to it. Its configuration only has two platforms: build and host; no target.
-Individual packages may well support a Canadian cross, but this isn't about individual packages.
+Merged into master as c999f2e369508fca13646ca5a0fb926b3ce0063e.

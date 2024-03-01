@@ -1,15 +1,15 @@
-From: "haraldh" <haraldh@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.19.2 pkg-config for protobuf-c
-Date: Fri, 01 Mar 2024 14:40:30 +0000
-Message-ID: <289979.c1973321263@nixpkgs.nixlore.dev>
-In-Reply-To: <289979@nixpkgs.nixlore.dev>
-References: <289979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: switch elfutils in for abandoned libelf
+Date: Fri, 01 Mar 2024 17:47:55 +0000
+Message-ID: <290034.c1973624857@nixpkgs.nixlore.dev>
+In-Reply-To: <290034@nixpkgs.nixlore.dev>
+References: <290034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289979#issuecomment-1973321263
-X-GitHub-Login: haraldh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290034#issuecomment-1973624857
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm.. ofborg-eval seems to be broken after rebasing to current staging
+Rebased on latest staging to avoid evail failed due to tzdata bug https://github.com/NixOS/nixpkgs/pull/292480 and the MLIR issue.

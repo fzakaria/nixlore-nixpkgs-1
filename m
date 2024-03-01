@@ -1,69 +1,58 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] garage: 0.9.1 -> 0.9.2
-Date: Fri, 01 Mar 2024 17:03:45 +0000
-Message-ID: <292619.patch.b041481ef31d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] garage: mark broken on Darwin
+Date: Fri, 01 Mar 2024 17:03:46 +0000
+Message-ID: <292619.patch.4ffb9ba70757@nixpkgs.nixlore.dev>
 In-Reply-To: <292619@nixpkgs.nixlore.dev>
 References: <292619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292619/commits/b041481ef31d70e2728fa4c97a80ec6ae131ca19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292619/commits/4ffb9ba70757d3ba610129ed4d5ba449883bdc4c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.9.2
+It broke again because of some linker error.
+```
+garage-aarch64-darwin> warning: use of deprecated associated function `garage_db::sled_adapter::SledDb::init`: The Sled database is now deprecated and will be removed in Garage v1.0. Please migrate to LMDB or Sqlite as soon as possible.
+garage-aarch64-darwin>    --> src/model/garage.rs:134:31
+garage-aarch64-darwin>     |
+garage-aarch64-darwin> 134 |                 db::sled_adapter::SledDb::init(db)
+garage-aarch64-darwin>     |                                           ^^^^
+garage-aarch64-darwin>     |
+garage-aarch64-darwin>     = note: `#[warn(deprecated)]` on by default
+garage-aarch64-darwin>
+garage-aarch64-darwin>    Compiling garage_api v0.9.2 (/private/tmp/nix-build-garage-0.9.2.drv-0/source/src/api)
+garage-aarch64-darwin>    Compiling garage_web v0.9.2 (/private/tmp/nix-build-garage-0.9.2.drv-0/source/src/web)
+garage-aarch64-darwin> warning: `garage_model` (lib) generated 1 warning
+garage-aarch64-darwin>    Compiling garage v0.9.2 (/private/tmp/nix-build-garage-0.9.2.drv-0/source/src/garage)
+garage-aarch64-darwin> warning: use of deprecated associated function `garage_db::sled_adapter::SledDb::init`: The Sled database is now deprecated and will be removed in Garage v1.0. Please migrate to LMDB or Sqlite as soon as possible.
+garage-aarch64-darwin>   --> src/garage/cli/convert_db.rs:65:29
+garage-aarch64-darwin>    |
+garage-aarch64-darwin> 65 |             Ok(sled_adapter::SledDb::init(db))
+garage-aarch64-darwin>    |                                      ^^^^
+garage-aarch64-darwin>    |
+garage-aarch64-darwin>    = note: `#[warn(deprecated)]` on by default
+garage-aarch64-darwin>
+garage-aarch64-darwin> error: linker `/nix/store/6kpjydf9x7zqa1xq2qipnwr32ki3fs2n-clang-wrapper-16.0.6/bin/cc` not found
+garage-aarch64-darwin>   |
+garage-aarch64-darwin>   = note: No such file or directory (os error 2)
+```
+
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/tools/filesystems/garage/default.nix | 15 ++++++++++-----
- pkgs/top-level/all-packages.nix           |  2 +-
- 2 files changed, 11 insertions(+), 6 deletions(-)
+ pkgs/tools/filesystems/garage/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index ade94f1d1ed6..c24194f40e32 100644
+index c24194f40e32..b374618037bd 100644
 --- a/pkgs/tools/filesystems/garage/default.nix
 +++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -70,6 +70,11 @@ let
-       "sqlite"
-     ];
- 
-+    disabledTests = [
-+      # Upstream told us this test is flakey.
-+      "k2v::poll::test_poll_item"
-+    ];
-+
-     passthru.tests = nixosTests.garage;
- 
-     meta = {
-@@ -98,13 +103,13 @@ rec {
- 
-   garage_0_8 = garage_0_8_6;
- 
--  garage_0_9_1 = generic {
--    version = "0.9.1";
--    sha256 = "sha256-AXLaifVmZU4j5D/wKn/0TzhjHZBzZW1+tMyhsAo2eBU=";
--    cargoSha256 = "sha256-4/+OsM73TroBB1TGqare2xASO5KhqVyNkkss0Y0JZXg=";
-+  garage_0_9_2 = generic {
-+    version = "0.9.2";
-+    sha256 = "sha256-6a400/wOZunVH+LAByd6BEA0gs56Rxyh+gvM4hUO4Y8=";
-+    cargoSha256 = "sha256-1p6bB2gMOCHDdILEwgoJ1EqvgGhLPcThNkwaz6NMZhQ=";
+@@ -107,6 +107,7 @@ rec {
+     version = "0.9.2";
+     sha256 = "sha256-6a400/wOZunVH+LAByd6BEA0gs56Rxyh+gvM4hUO4Y8=";
+     cargoSha256 = "sha256-1p6bB2gMOCHDdILEwgoJ1EqvgGhLPcThNkwaz6NMZhQ=";
++    broken = stdenv.isDarwin;
    };
  
--  garage_0_9 = garage_0_9_1;
-+  garage_0_9 = garage_0_9_2;
- 
-   garage = garage_0_9;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e669441041ab..b60f2f4c6a26 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8405,7 +8405,7 @@ with pkgs;
-   })
-     garage
-       garage_0_8 garage_0_9
--      garage_0_8_6 garage_0_9_1;
-+      garage_0_8_6 garage_0_9_2;
- 
-   garmintools = callPackage ../development/libraries/garmintools { };
- 
+   garage_0_9 = garage_0_9_2;

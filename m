@@ -1,49 +1,87 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "Soispha" <soispha@vhack.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] redlib: init at 0.31.0
-Date: Fri, 01 Mar 2024 20:01:04 +0000
-Message-ID: <292645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] redlib: init at 0.31.0
+Date: Fri, 01 Mar 2024 20:01:05 +0000
+Message-ID: <292645.patch.161bec729615@nixpkgs.nixlore.dev>
+In-Reply-To: <292645@nixpkgs.nixlore.dev>
+References: <292645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292645/commits/161bec7296158d38e9192938b1cdf6c99a0ac720
 X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds [redlib](https://github.com/redlib-org/redlib) and closes #292634. It only includes the package, as the libreddit module can be reused.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: #292634
 ---
+ pkgs/by-name/re/redlib/package.nix | 61 ++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/re/redlib/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292645
-base-commit: 4e06413537f08e0203ee5f8f78f849878fe28904
+diff --git a/pkgs/by-name/re/redlib/package.nix b/pkgs/by-name/re/redlib/package.nix
+new file mode 100644
+index 000000000000..c3778b9cd0fa
+--- /dev/null
++++ b/pkgs/by-name/re/redlib/package.nix
+@@ -0,0 +1,61 @@
++{ lib
++, stdenv
++, cacert
++, nixosTests
++, rustPlatform
++, fetchFromGitHub
++, darwin
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "redlib";
++  version = "0.31.0";
++
++  src = fetchFromGitHub {
++    owner = "redlib-org";
++    repo = "redlib";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-d3Jjs/a2EgdqRBTjXKwDDRnU6orb7RQGl1CVz9b9SdI=";
++  };
++
++  cargoHash = "sha256-2MugS0/MO85lQvDbiFwnsX4LYdk7TACDFR8OOLEFGUQ=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  checkFlags = [
++    # All these test try to connect to Reddit.
++    "--skip=test_fetching_subreddit_quarantined"
++    "--skip=test_fetching_nsfw_subreddit"
++    "--skip=test_fetching_ws"
++
++    "--skip=test_obfuscated_share_link"
++    "--skip=test_share_link_strip_json"
++
++    "--skip=test_localization_popular"
++    "--skip=test_fetching_subreddit"
++    "--skip=test_fetching_user"
++
++    # These try to connect to the oauth client
++    "--skip=test_oauth_client"
++    "--skip=test_oauth_client_refresh"
++    "--skip=test_oauth_token_exists"
++  ];
++
++  env = {
++    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++  };
++
++  passthru.tests = {
++    inherit (nixosTests) redlib;
++  };
++
++  meta = {
++    changelog = "https://github.com/redlib-org/redlib/releases/tag/v${version}";
++    description = "Private front-end for Reddit (Continued fork of Libreddit)";
++    homepage = "https://github.com/redlib-org/redlib";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "redlib";
++    maintainers = with lib.maintainers; [ soispha ];
++  };
++}

@@ -1,33 +1,17 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Fri, 01 Mar 2024 07:14:54 +0000
-Message-ID: <292144.rc1508565667@nixpkgs.nixlore.dev>
-In-Reply-To: <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev> <292144.patch.a53c538ea810@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 07:15:57 +0000
+Message-ID: <292144.r1910449791@nixpkgs.nixlore.dev>
+In-Reply-To: <292144@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1508565667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#pullrequestreview-1910449791
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  ldflags = [
-> +    "-s" "-w"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildVersion=v${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
-> +  ];
-> +
-> +  meta = with lib; {
+Changes requested.
 
-```suggestion
-  ];
-  
-  doCheck = false; # requires running kubernetes
-  
-  meta = with lib; {
-```
+If the test require a running kubernetes, @Sanskarzz, I suggest to skip the checks (see comment below).

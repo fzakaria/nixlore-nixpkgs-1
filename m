@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix a bug in applyPatches trivial builder
-Date: Thu, 29 Feb 2024 00:29:48 +0000
-Message-ID: <283887.merged.1709166588@nixpkgs.nixlore.dev>
-In-Reply-To: <283887@nixpkgs.nixlore.dev>
-References: <283887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Fetch Flake's default configurationName (Hostname) from targetHost
+Date: Fri, 01 Mar 2024 00:22:24 +0000
+Message-ID: <283634.r1910091921@nixpkgs.nixlore.dev>
+In-Reply-To: <283634@nixpkgs.nixlore.dev>
+References: <283634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283887
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283634#pullrequestreview-1910091921
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aa4ed448704ab8acd5a57a607e3489710aa358a.
+Approved.
+
+oh wow, this is such a footgun by default. This seems like a good idea to me.
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>

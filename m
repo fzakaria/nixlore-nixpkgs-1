@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang: don't set -march for overridden target
-Date: Fri, 01 Mar 2024 10:32:48 +0000
-Message-ID: <291901.merged.1709289168@nixpkgs.nixlore.dev>
-In-Reply-To: <291901@nixpkgs.nixlore.dev>
-References: <291901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
+Date: Fri, 01 Mar 2024 10:51:29 +0000
+Message-ID: <291938.r1910859193@nixpkgs.nixlore.dev>
+In-Reply-To: <291938@nixpkgs.nixlore.dev>
+References: <291938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291901
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#pullrequestreview-1910859193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0e4d8e918e1d40751b41a91a8295e54a218d3916.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

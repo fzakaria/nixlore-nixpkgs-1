@@ -1,15 +1,17 @@
 From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nix says to add the wrong package name to the allowUnfreePredicate list
-Date: Thu, 29 Feb 2024 23:56:55 +0000
-Message-ID: <290576.c1972171095@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 00:00:34 +0000
+Message-ID: <290576.c1972174191@nixpkgs.nixlore.dev>
 In-Reply-To: <290576@nixpkgs.nixlore.dev>
 References: <290576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290576#issuecomment-1972171095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290576#issuecomment-1972174191
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in the future, please copy/paste the error message into a code block instead of screenshotting it, i had to retype the error message to find the offending code.
+offending line is [pkgs/stdenv/generic/check-meta.nix:184](https://github.com/NixOS/nixpkgs/blob/bbabfca453cdf16844f3140766f6d678abbc853f/pkgs/stdenv/generic/check-meta.nix#L184)
+
+i'm not sure if i want to fix this right now, i'm unsure if every package has pname set

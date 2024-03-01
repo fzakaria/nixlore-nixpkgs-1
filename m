@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytestCheckHook: ignore warnings by default
-Date: Fri, 01 Mar 2024 13:11:27 +0000
-Message-ID: <292350.r1911099215@nixpkgs.nixlore.dev>
-In-Reply-To: <292350@nixpkgs.nixlore.dev>
-References: <292350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioautomower: 2024.2.9 -> 2024.2.10
+Date: Fri, 01 Mar 2024 13:11:34 +0000
+Message-ID: <292549.merged.1709298694@nixpkgs.nixlore.dev>
+In-Reply-To: <292549@nixpkgs.nixlore.dev>
+References: <292549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292350#pullrequestreview-1911099215
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Commit message lacks a motivation.
+Merged into master as 2389d07844063d1800d68db048caf907544b95d6.

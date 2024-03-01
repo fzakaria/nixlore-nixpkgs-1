@@ -1,38 +1,34 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: enable cross-compilation
-Date: Fri, 01 Mar 2024 18:54:02 +0000
-Message-ID: <292608.c1973749397@nixpkgs.nixlore.dev>
-In-Reply-To: <292608@nixpkgs.nixlore.dev>
-References: <292608@nixpkgs.nixlore.dev>
+Subject: Package request: redlib
+Date: Fri, 01 Mar 2024 18:56:39 +0000
+Message-ID: <292634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292608#issuecomment-1973749397
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292634
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292608` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package marked as broken and skipped:
+> Private front-end for Reddit. 
 
-- himitsu-firefox
+This is continuation of the Libreddit project, which is already packaged in nixpkgs. Thus, the Libreddit module could probably be reused, if Redlib was packaged. 
+> While originating as a fork of Libreddit, the name "Redlib" was adopted to avoid legal issues, as Reddit only allows the use of their name if structured as "XYZ For Reddit". 
 
-  16 packages built:
+**Mtadata**
 
-- bonsai
-- hare
-- hare.man
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-json
-- hareThirdParty.hare-png
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- harec
-- haredo
-- haredo.man
-- himitsu
-- qbe
-- treecat
-- treecat.man
+* source URL: https://github.com/redlib-org/redlib
+* license:  AGPL-3.0
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292634

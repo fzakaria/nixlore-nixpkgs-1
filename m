@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-git: 0.5.2 -> 0.6.0
-Date: Fri, 01 Mar 2024 08:33:14 +0000
-Message-ID: <291895.merged.1709281994@nixpkgs.nixlore.dev>
-In-Reply-To: <291895@nixpkgs.nixlore.dev>
-References: <291895@nixpkgs.nixlore.dev>
+Subject: Re: I can't compile my C++ program
+Date: Fri, 01 Mar 2024 09:31:55 +0000
+Message-ID: <291943.c1972833858@nixpkgs.nixlore.dev>
+In-Reply-To: <291943@nixpkgs.nixlore.dev>
+References: <291943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291895
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291943#issuecomment-1972833858
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17ccbc0aac9003e30fc19a20f22a008fd7fea6ac.
+@dinhokusanagi you'd simply package the application (ideally using the same expression as the shell uses) and deploy it via Nix.
+
+I'm going to close this issue now because this is a bug tracker, not a public forum for general discussion and help Q&A. Please use the Discourse forum for that purpose.

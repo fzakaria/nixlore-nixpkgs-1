@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Fri, 01 Mar 2024 10:51:29 +0000
-Message-ID: <291938.r1910859193@nixpkgs.nixlore.dev>
-In-Reply-To: <291938@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: add option to pass flags to tailscaled
+Date: Fri, 01 Mar 2024 11:00:09 +0000
+Message-ID: <291907.r1910874140@nixpkgs.nixlore.dev>
+In-Reply-To: <291907@nixpkgs.nixlore.dev>
+References: <291907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938#pullrequestreview-1910859193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291907#pullrequestreview-1910874140
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>

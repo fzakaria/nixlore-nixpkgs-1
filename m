@@ -1,33 +1,38 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
-Date: Fri, 01 Mar 2024 18:48:53 +0000
-Message-ID: <292632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: enable cross-compilation
+Date: Fri, 01 Mar 2024 18:51:40 +0000
+Message-ID: <292608.c1973746465@nixpkgs.nixlore.dev>
+In-Reply-To: <292608@nixpkgs.nixlore.dev>
+References: <292608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292608#issuecomment-1973746465
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When applications are added or removed, the menu stays with the current list from when I originally installed Plasma. Reboots or restarts does not refresh it.
+Result of `nixpkgs-review pr 292608` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Plasma
-2. Add or remove applications (in my case within nixos config)
-3. Menu keeps old list
+  1 package marked as broken and skipped:
 
-### Expected behavior
-Application menu refreshed with current available applications
+- himitsu-firefox
 
----
+  16 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/292632
+- bonsai
+- hare
+- hare.man
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-json
+- hareThirdParty.hare-png
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- harec
+- haredo
+- haredo.man
+- himitsu
+- qbe
+- treecat
+- treecat.man

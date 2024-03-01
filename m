@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: 2.2.4.3 -> 2.2.5.1
-Date: Fri, 01 Mar 2024 11:34:37 +0000
-Message-ID: <290663.c1973027468@nixpkgs.nixlore.dev>
-In-Reply-To: <290663@nixpkgs.nixlore.dev>
-References: <290663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.faster-whisper: 0.10.0 -> 1.0.1
+Date: Fri, 01 Mar 2024 11:56:28 +0000
+Message-ID: <290678.merged.1709294188@nixpkgs.nixlore.dev>
+In-Reply-To: <290678@nixpkgs.nixlore.dev>
+References: <290678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290663#issuecomment-1973027468
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290678
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eliot00 do you still maintain this package?
+Merged into master as dbc93a12161bff01eba5902fbba6d539dd6c7b0c.

@@ -1,30 +1,15 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.TreeSearch: fix build
-Date: Fri, 01 Mar 2024 20:43:10 +0000
-Message-ID: <292651.patch.c309b32e6595@nixpkgs.nixlore.dev>
-In-Reply-To: <292651@nixpkgs.nixlore.dev>
-References: <292651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: Add missing optional dependencies
+Date: Fri, 01 Mar 2024 20:46:41 +0000
+Message-ID: <292639.c1973894020@nixpkgs.nixlore.dev>
+In-Reply-To: <292639@nixpkgs.nixlore.dev>
+References: <292639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292651/commits/c309b32e6595ede6f1d523aba2b7f57ac092a85d
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292639#issuecomment-1973894020
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1fd0fe8e7cfa..9f9850b78a27 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -869,6 +869,7 @@ let
-     "stepR"
-     "styler"
-     "TreeTools"
-+    "TreeSearch"
-     "ACNE"
-     "APAlyzer"
-     "EstMix"
+I'm keeping this as a draft for now until I have tested this. For some reason, the compiler is failing when trying to build the 6.6.19 kernel. I've tested the build manually using `cmake` and the git repository, and it works there, so I don't see any reason this should fail.

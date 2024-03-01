@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] benthos: 4.24.0 -> 4.25.1
-Date: Fri, 01 Mar 2024 22:46:17 +0000
-Message-ID: <292676.patch.149419839cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] benthos: set proxyVendor
+Date: Fri, 01 Mar 2024 22:46:18 +0000
+Message-ID: <292676.patch.1a97b5d6cfa5@nixpkgs.nixlore.dev>
 In-Reply-To: <292676@nixpkgs.nixlore.dev>
 References: <292676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292676/commits/149419839cba290f111134974d6826f239bd297f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292676/commits/1a97b5d6cfa561d5494389db8b03a004dcfda711
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/benthos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/benthos/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/benthos/default.nix b/pkgs/development/tools/benthos/default.nix
-index 57541ceb1760..00dc80dc49cb 100644
+index 00dc80dc49cb..12466c8cfe82 100644
 --- a/pkgs/development/tools/benthos/default.nix
 +++ b/pkgs/development/tools/benthos/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "benthos";
--  version = "4.24.0";
-+  version = "4.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "benthosdev";
-     repo = "benthos";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cZhx/a6bTOMP7JKM7ZnMzUEe5R79TIrVpv+6y/9qR0U=";
-+    hash = "sha256-s81svVIu/6VsZCKyDtP0TMBN6ZLxToTLGpMxRAzZLXs=";
+@@ -14,7 +14,9 @@ buildGoModule rec {
+     hash = "sha256-s81svVIu/6VsZCKyDtP0TMBN6ZLxToTLGpMxRAzZLXs=";
    };
  
--  vendorHash = "sha256-6JEFToCBdfdS9MluApkEOcktWU66PpAD07Y9BKSzGx4=";
-+  vendorHash = "sha256-ufZjNDIdj8zRkEYgZ87knsjggDDB4oC/FNc6BzpqF+k=";
+-  vendorHash = "sha256-ufZjNDIdj8zRkEYgZ87knsjggDDB4oC/FNc6BzpqF+k=";
++  proxyVendor = true;
++
++  vendorHash = "sha256-bnQn6gdHhbUJUPWU3CKrw1sq5CL0Tkss4DINPwlsiPU=";
  
    doCheck = false;
  

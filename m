@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-03-01
-Date: Fri, 01 Mar 2024 22:41:31 +0000
-Message-ID: <292500.c1974031119@nixpkgs.nixlore.dev>
-In-Reply-To: <292500@nixpkgs.nixlore.dev>
-References: <292500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duden: 0.18.0 -> 0.19.1
+Date: Fri, 01 Mar 2024 22:44:38 +0000
+Message-ID: <292193.c1974033783@nixpkgs.nixlore.dev>
+In-Reply-To: <292193@nixpkgs.nixlore.dev>
+References: <292193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292500#issuecomment-1974031119
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292193#issuecomment-1974033783
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an inconsequential `pkgs/by-name` check failure with this PR, here's a PR to fix it though: https://github.com/NixOS/nixpkgs/pull/292674
+> > @linuxissuper are you interested in co-maintainership?
+> 
+> yes, thanks for asking should I create a new MR for this or do you just add my name?
+
+I will just add your tag to maintainers list.

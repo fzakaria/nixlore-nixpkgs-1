@@ -1,40 +1,66 @@
-From: "jkoking" <jacobosborne757@gmail.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] nordic: fix installation directories of plasma styles
-Date: Fri, 01 Mar 2024 19:23:43 +0000
-Message-ID: <292640.patch.e44eb0305d32@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] dns2tcp: init at 0.5.2
+Date: Fri, 01 Mar 2024 19:23:44 +0000
+Message-ID: <292640.patch.001f63ce689a@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/e44eb0305d32c7c8ac888c86e7caab7af906021d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/001f63ce689ac459e833d6033ff88b66d5cf9850
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: José Romildo Malaquias <malaquias@gmail.com>
-(cherry picked from commit 5ba5c89194f3bcac806dfbfab1bf3e81f044aeb9)
+(cherry picked from commit 3fedc5e1196144f065bba27378095575b4a5ad2e)
 ---
- pkgs/data/themes/nordic/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/dn/dns2tcp/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/dn/dns2tcp/package.nix
 
-diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
-index 16eefee7bbb9..a443bc46b1e9 100644
---- a/pkgs/data/themes/nordic/default.nix
-+++ b/pkgs/data/themes/nordic/default.nix
-@@ -121,10 +121,14 @@ stdenv.mkDerivation rec {
-     mv -v $out/share/themes/Nordic/kde/colorschemes/* $out/share/color-schemes/
-     mv -v $out/share/themes/Nordic/kde/konsole $out/share/
-     mv -v $out/share/themes/Nordic/kde/kvantum/* $out/share/Kvantum/
--    mv -v $out/share/themes/Nordic/kde/plasma/look-and-feel $out/share/plasma/
-+    cp -vr $out/share/themes/Nordic/kde/plasma/look-and-feel $out/share/plasma/look-and-feel/
-+    mv -v $out/share/themes/Nordic/kde/plasma/look-and-feel $out/share/plasma/desktoptheme/
-     mv -v $out/share/themes/Nordic/kde/folders/* $out/share/icons/
-     mv -v $out/share/themes/Nordic/kde/cursors/*-cursors $out/share/icons/
- 
-+    rm -rf $out/share/plasma/look-and-feel/*/contents/{logout,osd,components}
-+    rm -rf $out/share/plasma/desktoptheme/*/contents/{{defaults,splash,previews}
+diff --git a/pkgs/by-name/dn/dns2tcp/package.nix b/pkgs/by-name/dn/dns2tcp/package.nix
+new file mode 100644
+index 000000000000..2cbd2149d0e5
+--- /dev/null
++++ b/pkgs/by-name/dn/dns2tcp/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++}:
 +
-     mkdir -p $sddm/share/sddm/themes
-     mv -v $out/share/themes/Nordic/kde/sddm/* $sddm/share/sddm/themes/
- 
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dns2tcp";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "alex-sector";
++    repo = "dns2tcp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-oBKkuQGVQNVzx8pds3qkZkZpwg8b44g1ovonrq2nqKw=";
++  };
++
++  patches = [
++    # fixes gcc-10 build issues.
++    (fetchpatch {
++      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/86b518ce169e88488d71c6b0270d4fc814dc1fbc/debian/patches/01_fix_gcc10_issues.patch.";
++      hash = "sha256-IGpUIajkhruou7meZZJEJ5nnsQ/hVflyPfAuh3J0otI=";
++    })
++    # fixes some spelling errors.
++    (fetchpatch {
++      url = "https://salsa.debian.org/debian/dns2tcp/-/raw/13481f37b7184e52b83cc0c41edfc6b20a5debed/debian/patches/fix_spelling_errors.patch";
++      hash = "sha256-b65olctlwLOY2GnVb7i7axGFiR0iLoTYstXdtVkU3vQ=";
++    })
++  ];
++
++
++  meta = with lib; {
++    description = "A tool for relaying TCP connections over DNS";
++    homepage = "https://github.com/alex-sector/dns2tcp";
++    license = licenses.gpl2Plus;
++    mainProgram = "dns2tcpc";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++  };
++})

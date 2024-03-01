@@ -1,44 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] cargo-crev: 0.25.4 -> 0.25.6
-Date: Fri, 01 Mar 2024 19:24:54 +0000
-Message-ID: <292640.patch.0fe7ee6bcc07@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] cargo-dist: 0.4.3 -> 0.5.0
+Date: Fri, 01 Mar 2024 19:24:55 +0000
+Message-ID: <292640.patch.2285ac6e4380@nixpkgs.nixlore.dev>
 In-Reply-To: <292640@nixpkgs.nixlore.dev>
 References: <292640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/0fe7ee6bcc070768656e016f39736bba7d7a7657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292640/commits/2285ac6e438008b437e71aa94cb5a9828857e5f5
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 279710140a1ba327a73add25856ad8379b15f561)
+Diff: https://github.com/axodotdev/cargo-dist/compare/v0.4.3...v0.5.0
+
+Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.5.0/CHANGELOG.md
+(cherry picked from commit ec383f5377c76a1f3cac0edceb3ee0a7bda775df)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-crev/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-dist/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index 30a2fd44eab5..26606ecd5ee7 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
+index 89d5b1547c8e..b365ae528b59 100644
+--- a/pkgs/development/tools/rust/cargo-dist/default.nix
++++ b/pkgs/development/tools/rust/cargo-dist/default.nix
+@@ -13,16 +13,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-crev";
--  version = "0.25.4";
-+  version = "0.25.6";
+   pname = "cargo-dist";
+-  version = "0.4.3";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
+     owner = "axodotdev";
+     repo = "cargo-dist";
      rev = "v${version}";
--    sha256 = "sha256-cXGZhTLIxR9VHrQT+unbl69AviiQ6FCOJTdOP/4fRYI=";
-+    sha256 = "sha256-kMbbUXiU549JwblLzcP4X5rs6Qu8vaLKB5rnZSpKHKQ=";
+-    hash = "sha256-QN+fO8aH4z0gtbDhS3BLKpiWMFoYP1JjPehWHUjR9z4=";
++    hash = "sha256-Km/vaEOna+RvckNawIQTSp+FW49P5jx9euKeMaLuOsw=";
    };
  
--  cargoHash = "sha256-H/5OZCnshGOUKVaBTbFAiMpYdsNC/96gV+rOgiuwDYc=";
-+  cargoHash = "sha256-gUHy8yXTiQd3/7IyVmiq0QqXKF4ZVhF+riryEj/w2NI=";
+-  cargoHash = "sha256-tNRZx5i5noahhoxJ15rBSnPxqoJ4MlBRjcuUYmrNDVg=";
++  cargoHash = "sha256-ccVflBHwEAuG0Y9Mmit1X6FLsM4bbt8Kd7fB6zBwKMc=";
  
-   preCheck = ''
-     export HOME=$(mktemp -d)
+   nativeBuildInputs = [
+     pkg-config

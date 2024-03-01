@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.3.5 -> 24.0.1
-Date: Fri, 01 Mar 2024 06:23:39 +0000
-Message-ID: <289051.c1972585781@nixpkgs.nixlore.dev>
-In-Reply-To: <289051@nixpkgs.nixlore.dev>
-References: <289051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phpPackages.composer: 2.6.6 -> 2.7.1
+Date: Fri, 01 Mar 2024 10:15:36 +0000
+Message-ID: <288574.c1972907122@nixpkgs.nixlore.dev>
+In-Reply-To: <288574@nixpkgs.nixlore.dev>
+References: <288574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289051#issuecomment-1972585781
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288574#issuecomment-1972907122
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You do not need to override Mesa, it will be built with NVK out of the box.
+Removing the security flag on this one since we patched the security issue in #288858

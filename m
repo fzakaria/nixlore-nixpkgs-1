@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: recommendations for multi-versioned packages
-Date: Fri, 01 Mar 2024 22:46:13 +0000
-Message-ID: <292214.merged.1709333173@nixpkgs.nixlore.dev>
-In-Reply-To: <292214@nixpkgs.nixlore.dev>
-References: <292214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlog: apply patch for CVE-2024-22857
+Date: Fri, 01 Mar 2024 23:17:31 +0000
+Message-ID: <292517.r1912231565@nixpkgs.nixlore.dev>
+In-Reply-To: <292517@nixpkgs.nixlore.dev>
+References: <292517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292214
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292517#pullrequestreview-1912231565
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e619d7837d53ca5085c61152998a1d30c4eaaa0.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64. Builds, aarch64-linux & `pkgsi686Linux` variant. Already broken on macos.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

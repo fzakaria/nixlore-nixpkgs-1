@@ -1,43 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "delta1" <delta1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-awscrt: 0.20.4 -> 0.20.5
-Date: Fri, 01 Mar 2024 11:57:34 +0000
-Message-ID: <292546.c1973058627@nixpkgs.nixlore.dev>
-In-Reply-To: <292546@nixpkgs.nixlore.dev>
-References: <292546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lwk: init at 0.3.0
+Date: Fri, 01 Mar 2024 11:58:50 +0000
+Message-ID: <292522.c1973060456@nixpkgs.nixlore.dev>
+In-Reply-To: <292522@nixpkgs.nixlore.dev>
+References: <292522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292546#issuecomment-1973058627
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292522#issuecomment-1973060456
+X-GitHub-Login: delta1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python312Packages.dsnap
-- python312Packages.dsnap.dist
-
-  20 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python311Packages.types-awscrt
-- python311Packages.types-awscrt.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python312Packages.types-awscrt
-- python312Packages.types-awscrt.dist
+@eclairevoyant thank you for your review, I have made those changes

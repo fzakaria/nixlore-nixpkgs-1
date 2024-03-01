@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rename package flashrom-stable to flashprog
-Date: Fri, 01 Mar 2024 14:13:16 +0000
-Message-ID: <292592.c1973278348@nixpkgs.nixlore.dev>
-In-Reply-To: <292592@nixpkgs.nixlore.dev>
-References: <292592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fcitx5: 5.1.7 -> 5.1.8
+Date: Fri, 01 Mar 2024 14:16:48 +0000
+Message-ID: <292595.c1973284112@nixpkgs.nixlore.dev>
+In-Reply-To: <292595@nixpkgs.nixlore.dev>
+References: <292595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292592#issuecomment-1973278348
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292595#issuecomment-1973284112
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure about the process for renaming packages and if I've done it correctly. Would be great if you could guide me a bit.
+测试 by `nix build --impure --expr 'with (builtins.getFlake "/home/vonfry/repos/nixpkgs").outputs.legacyPackages.x86_64-linux; fcitx5-with-addons.override { addons = [ fcitx5-rime ]; }'`

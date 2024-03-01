@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autogen: patch out use of LFS64 functions
-Date: Fri, 01 Mar 2024 22:18:27 +0000
-Message-ID: <292617.merged.1709331507@nixpkgs.nixlore.dev>
-In-Reply-To: <292617@nixpkgs.nixlore.dev>
-References: <292617@nixpkgs.nixlore.dev>
+Subject: Re: KDE Modules are missing in Plasma 6
+Date: Fri, 01 Mar 2024 22:19:05 +0000
+Message-ID: <292665.c1974011590@nixpkgs.nixlore.dev>
+In-Reply-To: <292665@nixpkgs.nixlore.dev>
+References: <292665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292665#issuecomment-1974011590
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 51d7d09c52d3c47b9554d9ec6c39741dabc9d59a.
+Thats True but both packages are installed if I enable
+`services.xserver.desktopManager.plasma6.enable = true;` (https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/x11/desktop-managers/plasma6.nix)
+Am I right?

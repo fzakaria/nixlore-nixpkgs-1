@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.19.2 pkg-config for protobuf-c
-Date: Fri, 01 Mar 2024 10:39:24 +0000
-Message-ID: <289979.c1972946613@nixpkgs.nixlore.dev>
-In-Reply-To: <289979@nixpkgs.nixlore.dev>
-References: <289979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dnspython: 2.4.2 -> 2.6.1
+Date: Fri, 01 Mar 2024 10:44:45 +0000
+Message-ID: <289916.merged.1709289885@nixpkgs.nixlore.dev>
+In-Reply-To: <289916@nixpkgs.nixlore.dev>
+References: <289916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289979#issuecomment-1972946613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289916
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the fix is https://github.com/NLnetLabs/unbound/commit/3f5175584b0bb9ff7d417bc195ec6e4316ae58d3
+Merged into staging-next as ce71f691341ff8f74c55bff1ef0d9e8575c99f40.

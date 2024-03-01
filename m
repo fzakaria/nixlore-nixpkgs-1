@@ -1,21 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] garage_0_8: 0.8.5 -> 0.8.6, garage: 0.9.1 -> 0.9.2
-Date: Fri, 01 Mar 2024 19:00:29 +0000
-Message-ID: <292619.r1911830801@nixpkgs.nixlore.dev>
-In-Reply-To: <292619@nixpkgs.nixlore.dev>
-References: <292619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_16.mlir: init
+Date: Fri, 01 Mar 2024 19:01:16 +0000
+Message-ID: <292633.c1973758049@nixpkgs.nixlore.dev>
+In-Reply-To: <292633@nixpkgs.nixlore.dev>
+References: <292633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292619#pullrequestreview-1911830801
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292633#issuecomment-1973758049
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Upgraded my three node cluster successfully.
-
-garage cargo:0.9.2 [features: k2v, sled, lmdb, sqlite, consul-discovery, kubernetes-discovery, metrics, telemetry-otlp, bundled-libs]
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Nit: OfBorg is secondary here.  The same mechanism happens on hydra.nixos.org as well.

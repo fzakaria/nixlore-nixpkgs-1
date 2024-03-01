@@ -1,37 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] checkov: refactor
-Date: Fri, 01 Mar 2024 07:51:54 +0000
-Message-ID: <292498.patch.09563ceac61c@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python312Packages.tencentcloud-sdk-python: 3.0.1114 -> 3.0.1115
+Date: Fri, 01 Mar 2024 07:51:55 +0000
+Message-ID: <292498.patch.0e2c118038d9@nixpkgs.nixlore.dev>
 In-Reply-To: <292498@nixpkgs.nixlore.dev>
 References: <292498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/09563ceac61c6a35ca0572b40bd85b4f70dcfc76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498/commits/0e2c118038d96eeba2128e90cde371e6c3afad17
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1114...3.0.1115
+
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1115/CHANGELOG.md
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index ee82c6667931..5e5a4a0b5a24 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -39,12 +39,12 @@ python3.pkgs.buildPythonApplication rec {
-     "pycep-parser"
-   ];
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+index 34ce22a46136..adfaddaf3215 100644
+--- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
++++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+@@ -9,7 +9,7 @@
  
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     pythonRelaxDepsHook
-     setuptools-scm
-   ];
+ buildPythonPackage rec {
+   pname = "tencentcloud-sdk-python";
+-  version = "3.0.1114";
++  version = "3.0.1115";
+   pyproject = true;
  
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     aiodns
-     aiohttp
-     aiomultiprocess
+   disabled = pythonOlder "3.9";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "TencentCloud";
+     repo = "tencentcloud-sdk-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-OqkXHnXoQE2BF2Lon9+3pPVvqXK9YQnoDewoQ13Aa1Q=";
++    hash = "sha256-3tkkLB27R4trvS3LY0tRv0+q37SfT7S6gr9i1OWaNUU=";
+   };
+ 
+   nativeBuildInputs = [

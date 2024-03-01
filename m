@@ -1,48 +1,73 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "nonetrix" <nonetrix@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yazi: add desktop file
-Date: Fri, 01 Mar 2024 23:16:41 +0000
-Message-ID: <292684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi: add desktop file
+Date: Fri, 01 Mar 2024 23:16:42 +0000
+Message-ID: <292684.patch.6e95a638d99f@nixpkgs.nixlore.dev>
+In-Reply-To: <292684@nixpkgs.nixlore.dev>
+References: <292684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292684/commits/6e95a638d99f4a72755b552de698e9422fc7accd
 X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds a .desktop file, I copied from the Yazi flake on the Yazi git, not sure if this works and wasn't able to test it couldn't figure out how to. But seems right I think
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 11 ++++++++++-
+ pkgs/by-name/ya/yazi/package.nix           | 11 ++++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292684
-base-commit: 333069e9df178feddfc2ef9a41312adb1576a3d9
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 4c2d1065fad6..1c5983e978c2 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   env.YAZI_GEN_COMPLETIONS = true;
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [ installShellFiles imagemagick ];
+   buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
+ 
+   postInstall = ''
+@@ -32,6 +32,15 @@ rustPlatform.buildRustPackage rec {
+       --bash ./yazi-config/completions/yazi.bash \
+       --fish ./yazi-config/completions/yazi.fish \
+       --zsh  ./yazi-config/completions/_yazi
++
++    # Resize logo
++    for RES in 16 24 32 48 64 128 256; do
++      mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
++      convert assets/logo.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/yazi.png
++    done
++
++    mkdir -p $out/share/applications
++    install -m644 assets/yazi.desktop $out/share/applications/
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+index 134db023edd9..7ba9869a18a2 100644
+--- a/pkgs/by-name/ya/yazi/package.nix
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -39,10 +39,19 @@ runCommand yazi-unwrapped.name
+ {
+   inherit (yazi-unwrapped) pname version meta;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper imagemagick ];
+ } ''
+   mkdir -p $out/bin
+   ln -s ${yazi-unwrapped}/share $out/share
+   makeWrapper ${yazi-unwrapped}/bin/yazi $out/bin/yazi \
+     --prefix PATH : "${lib.makeBinPath runtimePaths}"
++
++  # Resize logo
++  for RES in 16 24 32 48 64 128 256; do
++    mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
++    convert assets/logo.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/yazi.png
++  done
++
++  mkdir -p $out/share/applications
++  install -m644 assets/yazi.desktop $out/share/applications/
+ ''

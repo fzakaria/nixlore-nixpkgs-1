@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Fri, 01 Mar 2024 10:24:45 +0000
-Message-ID: <286522.c1972924013@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 10:36:26 +0000
+Message-ID: <286522.c1972942349@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1972924013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1972942349
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it should be possible to rebuild fcitx5-configtool against Qt6, let me check.
+Try https://github.com/NixOS/nixpkgs/pull/292519

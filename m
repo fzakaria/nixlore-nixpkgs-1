@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBCDrivers.mariadb: 3.1.14 -> 3.1.20
-Date: Sat, 02 Mar 2024 04:22:26 +0000
-Message-ID: <290581.merged.1709353346@nixpkgs.nixlore.dev>
-In-Reply-To: <290581@nixpkgs.nixlore.dev>
-References: <290581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popeye: install shell completion
+Date: Sat, 02 Mar 2024 04:25:50 +0000
+Message-ID: <290971.c1974286510@nixpkgs.nixlore.dev>
+In-Reply-To: <290971@nixpkgs.nixlore.dev>
+References: <290971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290581
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290971#issuecomment-1974286510
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7d6e18b9ffb079a712a1ec4e67896ecebb15fb8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3552

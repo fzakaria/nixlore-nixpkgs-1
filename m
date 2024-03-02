@@ -1,22 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.gdalcubes: fixed build
-Date: Sat, 02 Mar 2024 21:32:06 +0000
-Message-ID: <292792.rc1510080019@nixpkgs.nixlore.dev>
-In-Reply-To: <292792.rc1510078213@nixpkgs.nixlore.dev>
-References: <292792@nixpkgs.nixlore.dev> <292792.rc1510078213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.crate: 0.34.0 -> 0.35.2
+Date: Sat, 02 Mar 2024 21:32:19 +0000
+Message-ID: <292874.r1912744828@nixpkgs.nixlore.dev>
+In-Reply-To: <292874@nixpkgs.nixlore.dev>
+References: <292874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292792#discussion_r1510080019
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292874#pullrequestreview-1912744828
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -395,6 +395,7 @@ let
->      RcppZiggurat = [ pkgs.gsl ];
->      reprex = [ pkgs.which ];
->      rgdal = with pkgs; [ proj.dev gdal ];
-> +    gdalcubes = [ pkgs.pkg-config pkgs.proj pkgs.gdal pkgs.sqlite.dev pkgs.netcdf ];
+Approved.
 
-done, that is indeed cleaner!
+Tested build on x86_64-linux. Thanks!!
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>

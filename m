@@ -1,15 +1,17 @@
-From: "JonathanBrouwer" <JonathanBrouwer@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
-Date: Sat, 02 Mar 2024 08:41:46 +0000
-Message-ID: <292632.c1974729919@nixpkgs.nixlore.dev>
-In-Reply-To: <292632@nixpkgs.nixlore.dev>
-References: <292632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.8.3 -> 10.8.4
+Date: Sat, 02 Mar 2024 08:43:21 +0000
+Message-ID: <292722.r1912615803@nixpkgs.nixlore.dev>
+In-Reply-To: <292722@nixpkgs.nixlore.dev>
+References: <292722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-1974729919
-X-GitHub-Login: JonathanBrouwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292722#pullrequestreview-1912615803
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me running `xdg-desktop-menu forceupdate` fixes the problem as well, so as a workaround I added that to my rebuild script
+Approved.
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

@@ -1,35 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nextcloud26: 26.0.11 -> 26.0.12
-Date: Sat, 02 Mar 2024 06:22:52 +0000
-Message-ID: <292733.patch.cf161bf1d0b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nextcloud27: 27.1.6 -> 27.1.7
+Date: Sat, 02 Mar 2024 06:22:53 +0000
+Message-ID: <292733.patch.8d8d96eeb421@nixpkgs.nixlore.dev>
 In-Reply-To: <292733@nixpkgs.nixlore.dev>
 References: <292733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292733/commits/cf161bf1d0b00408b6a67311869b36376faf8171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292733/commits/8d8d96eeb4219c53ee2c5a06ba126ab7899d718e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://nextcloud.com/changelog/#26-0-12
-(cherry picked from commit 51f28cf7f2be2f76c09eecebded1ec432a191af9)
+Changelog: https://nextcloud.com/changelog/#27-1-7
+(cherry picked from commit 78117fb6945836ee27d82669f4b2ad810b9b2a0e)
 ---
  pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index dc5ce1cee348..de6052d3d66b 100644
+index de6052d3d66b..54f40a4a6af2 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -55,8 +55,8 @@ in {
-   '';
+@@ -61,8 +61,8 @@ in {
+   };
  
-   nextcloud26 = generic {
--    version = "26.0.11";
--    hash = "sha256-Vc0QCCy495oYeRnpWaYwc4Nf4D/ko4VsODoKcS7YADA=";
-+    version = "26.0.12";
-+    hash = "sha256-fuTAIAJB9pRfMd0Ewh19FmY0Vj4MuH1iMkkS1BiTI0w=";
-     packages = nextcloud26Packages;
+   nextcloud27 = generic {
+-    version = "27.1.6";
+-    hash = "sha256-rntyt/xSWsSXmMLeaml6TP8ls0ly1p1GmVmIXTNRvvo=";
++    version = "27.1.7";
++    hash = "sha256-hEPi0bsojcQU+q0Kb+/i41uznt0359pcXzTexsDdG+s=";
+     packages = nextcloud27Packages;
    };
  

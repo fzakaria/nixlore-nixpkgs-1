@@ -1,30 +1,17 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] CODEOWNERS: add JulienMalka to systemd-boot's NixOS tests
-Date: Sat, 02 Mar 2024 22:35:00 +0000
-Message-ID: <292900.patch.9b8a41a5eaeb@nixpkgs.nixlore.dev>
-In-Reply-To: <292900@nixpkgs.nixlore.dev>
-References: <292900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deploy-rs: unstable-2023-12-20 -> unstable-2024-02-16
+Date: Sat, 02 Mar 2024 22:46:48 +0000
+Message-ID: <292882.r1912757424@nixpkgs.nixlore.dev>
+In-Reply-To: <292882@nixpkgs.nixlore.dev>
+References: <292882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292900/commits/9b8a41a5eaebcc5b7067da3dd569d649bd04967c
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292882#pullrequestreview-1912757424
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 278e11ce6863..d203bf4845ec 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -112,6 +112,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
- 
- # Systemd-boot
- /nixos/modules/system/boot/loader/systemd-boot      @JulienMalka
-+/nixos/tests/systemd-boot.nix                       @JulienMalka
- 
- # Images and installer media
- /nixos/modules/installer/cd-dvd/            @samueldr
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

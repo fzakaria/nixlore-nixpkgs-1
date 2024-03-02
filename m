@@ -1,80 +1,87 @@
 From: "Felix Uhl" <github@mail.felix-uhl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] persepolis: 3.2.0 -> 4.0.0
-Date: Sat, 02 Mar 2024 17:49:02 +0000
-Message-ID: <292837.patch.fa188528484e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] persepolis: refactor: re-enable checkPhase
+Date: Sat, 02 Mar 2024 17:49:03 +0000
+Message-ID: <292837.patch.cc0a9478d4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <292837@nixpkgs.nixlore.dev>
 References: <292837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837/commits/fa188528484ed0b055db8d9be48453e2fa9d8b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837/commits/cc0a9478d4aae9ee0a83e091bef99282ba4703c8
 X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #288825
-
-Auto-update didn't work because one patch didn't apply.
-Additionally, I could remove one patch, as it has been merged upstream.
 ---
- ...003-Search-PATH-for-aria2c-on-darwin.patch |  2 +-
- pkgs/tools/networking/persepolis/default.nix  | 19 ++++++-------------
- 2 files changed, 7 insertions(+), 14 deletions(-)
+ .../0001-Allow-building-on-darwin.patch       |  8 -------
+ pkgs/tools/networking/persepolis/default.nix  | 22 ++++++++++++++-----
+ 2 files changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch b/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
-index ab3c957ef4b1..505961d1ce6b 100644
---- a/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
-+++ b/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
-@@ -9,7 +9,7 @@ index aaabb35..69676d3 100644
- @@ -72,16 +72,8 @@ def startAria():
+diff --git a/pkgs/tools/networking/persepolis/0001-Allow-building-on-darwin.patch b/pkgs/tools/networking/persepolis/0001-Allow-building-on-darwin.patch
+index 4ddd18bbd468..46790103f3d1 100644
+--- a/pkgs/tools/networking/persepolis/0001-Allow-building-on-darwin.patch
++++ b/pkgs/tools/networking/persepolis/0001-Allow-building-on-darwin.patch
+@@ -23,14 +23,6 @@ index 985d28d..933f3df 100755
   
-      # in macintosh
--     elif os_type == 'Darwin':
-+     elif os_type == OS.OSX:
- -        if aria2_path == "" or aria2_path == None or os.path.isfile(str(aria2_path)) == False:
- -
- -            cwd = sys.argv[0]
+  # Checking dependencies!
+  not_installed = ''
+-@@ -100,6 +96,7 @@ else:
+-     print('paplay is found!')
+- 
+- # sound-theme-freedesktop
+-+notifications_path = ''
+- if os_type == 'Linux':
+-     notifications_path = '/usr/share/sounds/freedesktop/stereo/'
+- elif os_type == 'FreeBSD' or os_type == 'OpenBSD':
+ @@ -139,7 +136,7 @@ if sys.argv[1] == "test":
+  
+  DESCRIPTION = 'Persepolis Download Manager'
 diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
-index b3b084c22596..09fbe59099d1 100644
+index 09fbe59099d1..91be1b4da498 100644
 --- a/pkgs/tools/networking/persepolis/default.nix
 +++ b/pkgs/tools/networking/persepolis/default.nix
-@@ -18,33 +18,26 @@
- 
- buildPythonApplication rec {
-   pname = "persepolis";
--  version = "3.2.0";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "persepolisdm";
-     repo = "persepolis";
--    rev = version;
--    sha256 = "1rh7q432ynbysapsd075nif975ync71icpb71x2mb4j8jx1vzs45";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-2S6s/tWhI9RBFA26jkwxYTGeaok8S8zv/bY+Zr8TOak=";
+@@ -27,11 +27,8 @@ buildPythonApplication rec {
+     sha256 = "sha256-2S6s/tWhI9RBFA26jkwxYTGeaok8S8zv/bY+Zr8TOak=";
    };
  
-   # see: https://github.com/persepolisdm/persepolis/blob/3.2.0/setup.py#L130
-   doCheck = false;
- 
--  preBuild=
+-  # see: https://github.com/persepolisdm/persepolis/blob/3.2.0/setup.py#L130
+-  doCheck = false;
+-
    # Make setup automatic
--  ''
-+  preBuild= ''
+-  preBuild= ''
++  preBuild = ''
      substituteInPlace setup.py --replace "answer = input(" "answer = 'y'#"
--  '' +
--  # Replace abandoned youtube-dl with maintained fork yt-dlp. Fixes https://github.com/persepolisdm/persepolis/issues/930,
--  # can be removed if that issue is fixed and/or https://github.com/persepolisdm/persepolis/pull/936 is merged
--  ''
--    substituteInPlace setup.py ./persepolis/scripts/video_finder_addlink.py --replace \
--        "import youtube_dl" "import yt_dlp as youtube_dl"
    '';
  
-   patches = lib.optionals stdenv.isDarwin [
--    # Upstream is abandonware, the last commit to master was on 2021-08-26.
--    # If it is forked or picked up again, consider upstreaming these patches.
-+    # Upstream does currently not allow building from source on macOS. These patches can likely
-+    # be removed if https://github.com/persepolisdm/persepolis/issues/943 is fixed upstream
-     ./0001-Allow-building-on-darwin.patch
-     ./0002-Fix-startup-crash-on-darwin.patch
-     ./0003-Search-PATH-for-aria2c-on-darwin.patch
+@@ -45,8 +42,13 @@ buildPythonApplication rec {
+   ];
+ 
+   postPatch = ''
+-    sed -i 's|/usr/share/sounds/freedesktop/stereo/|${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/|' setup.py
+     sed -i "s|'persepolis = persepolis.__main__'|'persepolis = persepolis.scripts.persepolis:main'|" setup.py
++
++    # Ensure dependencies with hard-coded FHS paths are properly detected
++    substituteInPlace setup.py --replace-fail "isdir(notifications_path)" "isdir('${sound-theme-freedesktop}/share/sounds/freedesktop')"
++
++    # Fix oversight in test script (can be removed once https://github.com/persepolisdm/persepolis/pull/942 is merged upstream)
++    substituteInPlace setup.py --replace-fail "sys.exit('0')" "sys.exit(0)"
+   '';
+ 
+   postInstall = ''
+@@ -64,6 +66,16 @@ buildPythonApplication rec {
+     "\${qtWrapperArgs[@]}"
+   ];
+ 
++  # The presence of these dependencies is checked during setuptoolsCheckPhase,
++  # but apart from that, they're not required during build, only runtime
++  nativeCheckInputs = [
++    aria2
++    libnotify
++    pulseaudio
++    sound-theme-freedesktop
++    ffmpeg
++  ];
++
+   propagatedBuildInputs = [
+     pulseaudio
+     psutil

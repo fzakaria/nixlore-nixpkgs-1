@@ -1,27 +1,36 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: refactor to reduce downstream closure size
-Date: Sat, 02 Mar 2024 01:13:34 +0000
-Message-ID: <277224.rc1509784212@nixpkgs.nixlore.dev>
-In-Reply-To: <277224.rc1509147245@nixpkgs.nixlore.dev>
-References: <277224@nixpkgs.nixlore.dev> <277224.rc1509147245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outfox: init at 0.5.0-pre042
+Date: Sat, 02 Mar 2024 18:53:04 +0000
+Message-ID: <277255.c1974877683@nixpkgs.nixlore.dev>
+In-Reply-To: <277255@nixpkgs.nixlore.dev>
+References: <277255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277224#discussion_r1509784212
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277255#issuecomment-1974877683
+X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-> @@ -85,10 +87,33 @@ stdenv.mkDerivation rec {
-> [...]
-> +    moveToOutput 'bin/' "''${!outputBin}"
->      moveToOutput 'bin/h5cc' "''${!outputDev}"
->      moveToOutput 'bin/h5c++' "''${!outputDev}"
->      moveToOutput 'bin/h5fc' "''${!outputDev}"
->      moveToOutput 'bin/h5pcc' "''${!outputDev}"
-> +    moveToOutput 'bin/h5hlcc' "''${!outputDev}"
-> +    moveToOutput 'bin/h5hlc++' "''${!outputDev}"
-> +  '' ++ lib.optionalString enableShared
+> I'll look into the issue and see if I can figure out a fix.
 
-Oops, fixed
+Looks like this is a bug in OutFox Alpha 5. The game is trying to create settings files inside the program directory, which fails on NixOS, or even on other distros if you unpack the game as root. The latest Alpha 4 version does not have this issue.
+
+I'll try to work with the developers to get this fixed for the next release, but in the meantime here's a workaround to get the game running:
+
+1. Copy the game out of the Nix store
+`cp -r $(dirname $(dirname $(realpath $(which OutFox)))) ~/OutFox`
+
+2. Mark this copy as writable
+`chmod -R +w ~/OutFox`
+
+3. Launch the copied game
+`~/OutFox/share/OutFox/OutFox`
+
+4. Select a gamemode, then exit the game
+5. Copy over the settings files into your user OutFox folder
+`cp -r  ~/OutFox/share/OutFox/Save ~/.project-outfox/`
+6. Cleanup the copied game folder, it is no longer needed
+`rm -r ~/OutFox`
+
+There still seem to be some issues with persisting settings, but the game works mostly fine otherwise. Scores are saved with no issues.

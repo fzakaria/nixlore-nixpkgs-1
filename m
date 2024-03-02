@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Sat, 02 Mar 2024 14:40:48 +0000
-Message-ID: <289587.c1974818504@nixpkgs.nixlore.dev>
-In-Reply-To: <289587@nixpkgs.nixlore.dev>
-References: <289587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.withPackages: build all outputs
+Date: Sat, 02 Mar 2024 14:42:24 +0000
+Message-ID: <289756.c1974818857@nixpkgs.nixlore.dev>
+In-Reply-To: <289756@nixpkgs.nixlore.dev>
+References: <289756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-1974818504
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289756#issuecomment-1974818857
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the commit message should be titled "llvmPackages.bolt: init at 17.0.6", since there's no "llvm-bolt" attribute at the top level.  In the commit message body you could explain that there needs to be an llvmPackages_16.bolt attribute, even if it doesn't work, referencing the commit I referred to before.
-
-BTW: what about the upstream PR @Ericson2314 suggested?
+@veprbl I made a rather embarrassing off-by-one error, the PR now builds correctly

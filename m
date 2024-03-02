@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pybrowsers: 0.5.2 -> 0.6.0
-Date: Sat, 02 Mar 2024 08:34:48 +0000
-Message-ID: <292742.r1912614955@nixpkgs.nixlore.dev>
-In-Reply-To: <292742@nixpkgs.nixlore.dev>
-References: <292742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.4.0 -> 1.5.0
+Date: Sat, 02 Mar 2024 08:35:27 +0000
+Message-ID: <292728.r1912615002@nixpkgs.nixlore.dev>
+In-Reply-To: <292728@nixpkgs.nixlore.dev>
+References: <292728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292742#pullrequestreview-1912614955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292728#pullrequestreview-1912615002
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

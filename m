@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomacs: 3.17.2287 -> 3.17.2295
-Date: Sat, 02 Mar 2024 11:30:34 +0000
-Message-ID: <292771.patch.c54a643ed667@nixpkgs.nixlore.dev>
-In-Reply-To: <292771@nixpkgs.nixlore.dev>
-References: <292771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbe: patch /tmp to ${TMPDIR:-/tmp} on tests and enable parallel building
+Date: Sat, 02 Mar 2024 11:34:32 +0000
+Message-ID: <292660.c1974771712@nixpkgs.nixlore.dev>
+In-Reply-To: <292660@nixpkgs.nixlore.dev>
+References: <292660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292771/commits/c54a643ed667f649d8d38f3694f2f8b6fbbe0145
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292660#issuecomment-1974771712
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/nomacs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 292660` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index a5898a3ac007..2deb9767563b 100644
---- a/pkgs/applications/graphics/nomacs/default.nix
-+++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nomacs";
--  version = "3.17.2287";
-+  version = "3.17.2295";
- 
-   src = fetchFromGitHub {
-     owner = "nomacs";
-     repo = "nomacs";
-     rev = version;
--    hash = "sha256-OwiMB6O4+WuAt87sRbD1Qby3U7igqgCgddiWs3a4j3k=";
-+    hash = "sha256-jHr7J0X1v2n/ZK0y3b/XPDISk7e08VWS6nicJU4fKKY=";
-   };
- 
-   setSourceRoot = ''
+  1 package marked as broken and skipped:
+
+- himitsu-firefox
+
+  16 packages built:
+
+- bonsai
+- hare
+- hare.man
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-json
+- hareThirdParty.hare-png
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- harec
+- haredo
+- haredo.man
+- himitsu
+- qbe
+- treecat
+- treecat.man

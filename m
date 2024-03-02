@@ -1,57 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.pyarrow
-Date: Sat, 02 Mar 2024 17:30:51 +0000
-Message-ID: <292832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt-6: fix meta.position
+Date: Sat, 02 Mar 2024 17:36:29 +0000
+Message-ID: <292833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292832
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292833
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `python312Packages.pyarrow` (currently on staging-next)
+Fixes nix edit .#kdePackages.qttools
 
-### Build log
-```
-pyarrow> -- Found Python3: /nix/store/dqsflsigjcxisziiynrxlbsm2y71m4bq-python3-3.12.2/bin/python3.12 (found version "3.12.2") found components: Interpreter Development.Module NumPy 
-pyarrow> CMake Error at cmake_modules/FindPython3Alt.cmake:77 (message):
-pyarrow>   Python 3 config failure:
-pyarrow> 
-pyarrow>   Traceback (most recent call last):
-pyarrow> 
-pyarrow>     File "<string>", line 1, in <module>
-pyarrow> 
-pyarrow>   ModuleNotFoundError: No module named 'distutils'
-pyarrow> 
-pyarrow> Call Stack (most recent call first):
-pyarrow>   CMakeLists.txt:262 (find_package)
-pyarrow> 
-pyarrow> 
-pyarrow> -- Configuring incomplete, errors occurred!
-pyarrow> error: command '/nix/store/9walp7knvqvmnpp9pqwjsdpnx2524ack-cmake-3.28.3/bin/cmake' failed with exit code 1
-```
-### Additional context
-Upstream provides Python 3.12 wheels on PyPi. https://pypi.org/project/pyarrow/
+Similar to #292376
 
-I need this for home-assistants Python 3.12 migration by end of March 2024 at the latest.
+## Things done
 
-### Notify maintainers
-
-@cpcloud @veprbl
-
-### Metadata
-Issue exists on c15db11bbf7f8597d7ec9f35aea4c7dea05f5b6c
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/292832
+GitHub: https://github.com/NixOS/nixpkgs/pull/292833
+base-commit: 78dc4618f5f0c7b0370e08f8066b186a4e0e255c

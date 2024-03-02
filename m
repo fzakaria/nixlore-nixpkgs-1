@@ -1,41 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.pykaleidescape: disable stuck tests
-Date: Sat, 02 Mar 2024 21:34:48 +0000
-Message-ID: <292883.patch.c8d07cbed9e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.arcan-fmj: disable stuck tests
+Date: Sat, 02 Mar 2024 21:34:49 +0000
+Message-ID: <292883.patch.610e71693b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <292883@nixpkgs.nixlore.dev>
 References: <292883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292883/commits/c8d07cbed9e08b1163b17073fa5687805a9824a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292883/commits/610e71693b7e7c79584c2c9bbe0b27b0c8a14aa6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pykaleidescape/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/arcam-fmj/default.nix            | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pykaleidescape/default.nix b/pkgs/development/python-modules/pykaleidescape/default.nix
-index b11f99b74112..af2645006e18 100644
---- a/pkgs/development/python-modules/pykaleidescape/default.nix
-+++ b/pkgs/development/python-modules/pykaleidescape/default.nix
-@@ -5,6 +5,7 @@
- , fetchFromGitHub
- , pytest-asyncio
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
+index df5bcc40836f..7e2d9aa7b92a 100644
+--- a/pkgs/development/python-modules/arcam-fmj/default.nix
++++ b/pkgs/development/python-modules/arcam-fmj/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
 +, pythonAtLeast
  , pythonOlder
- }:
- 
-@@ -39,6 +40,10 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Test requires network access
-     "test_resolve_succeeds"
-+  ] ++ lib.optionals (pythonAtLeast "3.12") [
-+    # stuck in EpollSelector.poll()
-+    "test_manual_disconnect"
-+    "test_concurrency"
+ , fetchFromGitHub
+ , aiohttp
+@@ -36,6 +37,18 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-   meta = with lib; {
++  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++    # stuck on EpollSelector.poll()
++    "test_power"
++    "test_multiple"
++    "test_invalid_command"
++    "test_state"
++    "test_silent_server_request"
++    "test_silent_server_disconnect"
++    "test_heartbeat"
++    "test_cancellation"
++  ];
++
+   pythonImportsCheck = [
+     "arcam.fmj"
+     "arcam.fmj.client"

@@ -1,204 +1,361 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] nixos/lomiri: init
-Date: Sat, 02 Mar 2024 20:46:13 +0000
-Message-ID: <292872.patch.9528502e83df@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nixos/tests/lomiri: init
+Date: Sat, 02 Mar 2024 20:46:14 +0000
+Message-ID: <292872.patch.b6fd92ab7715@nixpkgs.nixlore.dev>
 In-Reply-To: <292872@nixpkgs.nixlore.dev>
 References: <292872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872/commits/9528502e83df873f0a3880875999ffa226f3c83a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872/commits/b6fd92ab77158c7d5835a2ce234a97dc323353f9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/desktop-managers/lomiri.nix      | 165 ++++++++++++++++++
- .../services/x11/desktop-managers/default.nix |   2 +-
- 2 files changed, 166 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/desktop-managers/lomiri.nix
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/lomiri.nix                        | 281 ++++++++++++++++++
+ .../lomiri/applications/lomiri/default.nix    |   2 +
+ .../lomiri/data/lomiri-session/default.nix    |   2 +
+ 4 files changed, 286 insertions(+)
+ create mode 100644 nixos/tests/lomiri.nix
 
-diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7944952e2f4e..fd5a0186bdec 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -503,6 +503,7 @@ in {
+   lxd = pkgs.recurseIntoAttrs (handleTest ./lxd { inherit handleTestOn; });
+   lxd-image-server = handleTest ./lxd-image-server.nix {};
+   #logstash = handleTest ./logstash.nix {};
++  lomiri = handleTest ./lomiri.nix {};
+   lomiri-system-settings = handleTest ./lomiri-system-settings.nix {};
+   lorri = handleTest ./lorri/default.nix {};
+   maddy = discoverTests (import ./maddy { inherit handleTest; });
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
 new file mode 100644
-index 000000000000..469144aef4e0
+index 000000000000..c1e777873b08
 --- /dev/null
-+++ b/nixos/modules/services/desktop-managers/lomiri.nix
-@@ -0,0 +1,165 @@
-+{ config, pkgs, lib, ... }:
-+
-+let
-+  cfg = config.services.desktopManager.lomiri;
++++ b/nixos/tests/lomiri.nix
+@@ -0,0 +1,281 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: let
++  # Just to make sure everything is the same, need it for OCR & navigating greeter
++  user = "alice";
++  description = "Alice Foobar";
++  password = "foobar";
 +in {
-+  options.services.desktopManager.lomiri = {
-+    enable = lib.mkEnableOption ''
-+      the Lomiri graphical shell (formerly known as Unity8)
-+    '';
++  name = "lomiri";
++
++  meta = {
++    maintainers = lib.teams.lomiri.members;
 +  };
 +
-+  config = lib.mkIf cfg.enable {
++  nodes.machine = { config, ... }: {
++    imports = [
++      ./common/user-account.nix
++    ];
++
++    users.users.${user} = {
++      inherit description password;
++    };
++
++    services.desktopManager.lomiri.enable = lib.mkForce true;
++    services.displayManager.defaultSession = lib.mkForce "lomiri";
++
++    fonts.packages = [ pkgs.inconsolata ];
++
 +    environment = {
-+      systemPackages = (with pkgs; [
-+        glib # XDG MIME-related tools identify it as GNOME, add gio for MIME identification to work
-+        libayatana-common
-+        ubports-click
-+      ]) ++ (with pkgs.lomiri; [
-+        content-hub
-+        hfd-service
-+        history-service
-+        libusermetrics
-+        lomiri
-+        lomiri-download-manager
-+        lomiri-schemas # exposes some required dbus interfaces
-+        lomiri-session # wrappers to properly launch the session
-+        lomiri-sounds
-+        lomiri-system-settings
-+        lomiri-terminal-app
-+        lomiri-thumbnailer
-+        lomiri-url-dispatcher
-+        lomiri-wallpapers
-+        mediascanner2 # TODO possibly needs to be kicked off by graphical-session.target
-+        morph-browser
-+        qtmir # not having its desktop file for Xwayland available causes any X11 application to crash the session
-+        suru-icon-theme
-+        telephony-service
-+      ]);
-+    };
++      # Help with OCR
++      etc."xdg/alacritty/alacritty.yml".text = lib.generators.toYAML { } {
++        font = rec {
++          normal.family = "Inconsolata";
++          bold.family = normal.family;
++          italic.family = normal.family;
++          bold_italic.family = normal.family;
++          size = 16;
++        };
++        colors = rec {
++          primary = {
++            foreground = "0x000000";
++            background = "0xffffff";
++          };
++          normal = {
++            green = primary.foreground;
++          };
++        };
++      };
 +
-+    systemd.packages = with pkgs.lomiri; [
-+      hfd-service
-+      lomiri-download-manager
-+    ];
++      variables = {
++        # So we can test what content-hub is working behind the scenes
++        CONTENT_HUB_LOGGING_LEVEL = "2";
++      };
 +
-+    services.dbus.packages = with pkgs.lomiri; [
-+      hfd-service
-+      libusermetrics
-+      lomiri-download-manager
-+    ];
++      systemPackages = with pkgs; [
++        # For a convenient way of kicking off content-hub peer collection
++        lomiri.content-hub.examples
 +
-+    fonts.packages = with pkgs; [
-+      # Applications tend to default to Ubuntu font
-+      ubuntu_font_family
-+    ];
++        # Forcing alacritty to run as an X11 app when opened from the starter menu
++        (symlinkJoin {
++          name = "x11-${alacritty.name}";
 +
-+    # Copy-pasted basic stuff
-+    hardware.opengl.enable = lib.mkDefault true;
-+    fonts.enableDefaultPackages = lib.mkDefault true;
-+    programs.dconf.enable = lib.mkDefault true;
++          paths = [ alacritty ];
 +
-+    # Xwayland is partly hardcoded in Mir so it can't really be fully turned off, and it must be on PATH for X11 apps *and Lomiri's web browser* to work.
-+    # Until Mir/Lomiri can be properly used without it, force it on so everything behaves as expected.
-+    programs.xwayland.enable = lib.mkForce true;
++          nativeBuildInputs = [ makeWrapper ];
 +
-+    services.accounts-daemon.enable = true;
++          postBuild = ''
++            wrapProgram $out/bin/alacritty \
++              --set WINIT_UNIX_BACKEND x11 \
++              --set WAYLAND_DISPLAY ""
++          '';
 +
-+    services.ayatana-indicators = {
-+      enable = true;
-+      packages = (with pkgs; [
-+        ayatana-indicator-datetime
-+        ayatana-indicator-messages
-+        ayatana-indicator-session
-+      ]) ++ (with pkgs.lomiri; [
-+        telephony-service
-+      ]);
-+    };
-+
-+    services.udisks2.enable = true;
-+    services.upower.enable = true;
-+    services.geoclue2.enable = true;
-+
-+    services.gnome.evolution-data-server = {
-+      enable = true;
-+      plugins = with pkgs; [
-+        # TODO: lomiri.address-book-service
++          inherit (alacritty) meta;
++        })
 +      ];
 +    };
 +
-+    services.telepathy.enable = true;
-+
-+    services.displayManager = {
-+      defaultSession = lib.mkDefault "lomiri";
-+      sessionPackages = with pkgs.lomiri; [ lomiri-session ];
-+    };
-+
-+    services.xserver = {
-+      enable = lib.mkDefault true;
-+      displayManager.lightdm = {
-+        enable = lib.mkDefault true;
-+        greeters.lomiri.enable = lib.mkDefault true;
++    # Help with OCR
++    systemd.tmpfiles.settings = let
++      white = "255, 255, 255";
++      black = "0, 0, 0";
++      colorSection = color: {
++        Color = color;
++        Bold = true;
++        Transparency = false;
 +      };
-+    };
-+
-+    environment.pathsToLink = [
-+      # Configs for inter-app data exchange system
-+      "/share/content-hub/peers"
-+      # Configs for inter-app URL requests
-+      "/share/lomiri-url-dispatcher/urls"
-+      # Splash screens & other images for desktop apps launched via lomiri-app-launch
-+      "/share/lomiri-app-launch"
-+      # TODO Try to get maliit stuff working
-+      "/share/maliit/plugins"
-+      # Data
-+      "/share/locale" # TODO LUITK hardcoded default locale path, fix individual apps to not rely on it
-+      "/share/sounds"
-+      "/share/wallpapers"
-+    ];
-+
-+    systemd.user.services = {
-+      # Unconditionally run service that collects system-installed URL handlers before LUD
-+      # TODO also run user-installed one?
-+      "lomiri-url-dispatcher-update-system-dir" = {
-+        description = "Lomiri URL dispatcher system directory updater";
-+        wantedBy = [ "lomiri-url-dispatcher.service" ];
-+        before = [ "lomiri-url-dispatcher.service" ];
-+        serviceConfig = {
-+          Type = "oneshot";
-+          ExecStart = "${pkgs.lomiri.lomiri-url-dispatcher}/libexec/lomiri-url-dispatcher/lomiri-update-directory /run/current-system/sw/share/lomiri-url-dispatcher/urls/";
++      terminalColors = pkgs.writeText "customized.colorscheme" (lib.generators.toINI {} {
++        Background = colorSection white;
++        Foreground = colorSection black;
++        Color2 = colorSection black;
++        Color2Intense = colorSection black;
++      });
++      terminalConfig = pkgs.writeText "terminal.ubports.conf" (lib.generators.toINI {} {
++        General = {
++          colorScheme = "customized";
++          fontSize = "16";
++          fontStyle = "Inconsolata";
 +        };
++      });
++      confBase = "${config.users.users.${user}.home}/.config";
++      userDirArgs = {
++        mode = "0700";
++        user = user;
++        group = "users";
++      };
++    in {
++      "10-lomiri-test-setup" = {
++        "${confBase}".d = userDirArgs;
++        "${confBase}/terminal.ubports".d = userDirArgs;
++        "${confBase}/terminal.ubports/customized.colorscheme".L.argument = "${terminalColors}";
++        "${confBase}/terminal.ubports/terminal.ubports.conf".L.argument = "${terminalConfig}";
 +      };
 +    };
-+
-+    systemd.services = {
-+      "dbus-com.lomiri.UserMetrics" = {
-+        serviceConfig = {
-+          Type = "dbus";
-+          BusName = "com.lomiri.UserMetrics";
-+          User = "usermetrics";
-+          StandardOutput = "syslog";
-+          SyslogIdentifier = "com.lomiri.UserMetrics";
-+          ExecStart = "${pkgs.lomiri.libusermetrics}/libexec/libusermetrics/usermetricsservice";
-+        } // lib.optionalAttrs (!config.security.apparmor.enable) {
-+          # Due to https://gitlab.com/ubports/development/core/libusermetrics/-/issues/8, auth must be disabled when not using AppArmor, lest the next database usage breaks
-+          Environment = "USERMETRICS_NO_AUTH=1";
-+        };
-+      };
-+    };
-+
-+    users.users.usermetrics = {
-+      group = "usermetrics";
-+      home = "/var/lib/usermetrics";
-+      createHome = true;
-+      isSystemUser = true;
-+    };
-+
-+    users.groups.usermetrics = { };
-+
-+    # TODO content-hub cannot pass files between applications without asking AA for permissions. And alot of the Lomiri stack is designed with AA availability in mind. This might be a requirement to be closer to upstream?
-+    # But content-hub currently fails to pass files between applications even with AA enabled, and we can get away without AA in many places. Let's see how this develops before requiring this for good.
-+    # security.apparmor.enable = true;
 +  };
 +
-+  meta.maintainers = lib.teams.lomiri.members;
-+}
-diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-index 621a44ad123c..6fe606f92267 100644
---- a/nixos/modules/services/x11/desktop-managers/default.nix
-+++ b/nixos/modules/services/x11/desktop-managers/default.nix
-@@ -21,7 +21,7 @@ in
-     ./none.nix ./xterm.nix ./phosh.nix ./xfce.nix ./plasma5.nix ../../desktop-managers/plasma6.nix ./lumina.nix
-     ./lxqt.nix ./enlightenment.nix ./gnome.nix ./retroarch.nix ./kodi.nix
-     ./mate.nix ./pantheon.nix ./surf-display.nix ./cde.nix
--    ./cinnamon.nix ./budgie.nix ./deepin.nix
-+    ./cinnamon.nix ./budgie.nix ./deepin.nix ../../desktop-managers/lomiri.nix
-   ];
++  enableOCR = true;
++
++  testScript = { nodes, ... }: ''
++    def open_starter():
++        """
++        Open the starter, and ensure it's opened.
++        """
++        machine.send_key("meta_l-a")
++        # Look for any of the default apps
++        machine.wait_for_text(r"(Search|System|Settings|Morph|Browser|Terminal|Alacritty)")
++
++    def toggle_maximise():
++        """
++        Send the keybind to maximise the current window.
++        """
++        machine.send_key("ctrl-meta_l-up")
++
++        # For some reason, Lomiri in these VM tests very frequently opens the starter menu a few seconds after sending the above.
++        # Because this isn't 100% reproducible all the time, and there is no command to await when OCR doesn't pick up some text,
++        # the best we can do is send some Escape input after waiting some arbitrary time and hope that it works out fine.
++        machine.sleep(5)
++        machine.send_key("esc")
++        machine.sleep(5)
++
++    start_all()
++    machine.wait_for_unit("multi-user.target")
++
++    # Lomiri in greeter mode should work & be able to start a session
++    with subtest("lomiri greeter works"):
++        machine.wait_for_unit("display-manager.service")
++        # Start page shows current tie
++        machine.wait_for_text(r"(AM|PM)")
++        machine.screenshot("lomiri_greeter_launched")
++
++        # Advance to login part
++        machine.send_key("ret")
++        machine.wait_for_text("${description}")
++        machine.screenshot("lomiri_greeter_login")
++
++        # Login
++        machine.send_chars("${password}\n")
++        # Best way I can think of to differenciate "Lomiri in LightDM greeter mode" from "Lomiri in user shell mode"
++        machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
++
++    # The session should start, and not be stuck in i.e. a crash loop
++    with subtest("lomiri starts"):
++        # Output rendering from Lomiri has started when it starts printing performance diagnostics
++        machine.wait_for_console_text("Last frame took")
++        # Look for datetime's clock, one of the last elements to load
++        machine.wait_for_text(r"(AM|PM)")
++        machine.screenshot("lomiri_launched")
++
++    # Working terminal keybind is good
++    with subtest("terminal keybind works"):
++        machine.send_key("ctrl-alt-t")
++        machine.wait_for_text(r"(${user}|machine)")
++        machine.screenshot("terminal_opens")
++
++        # lomiri-terminal-app has a separate VM test to test its basic functionality
++
++        # for the LSS content-hub test to work reliably, we need to kick off peer collecting
++        machine.send_chars("content-hub-test-importer\n")
++        machine.wait_for_text(r"(/build/source|hub.cpp|handler.cpp|void|virtual|const)") # awaiting log messages from content-hub
++        machine.send_key("ctrl-c")
++
++        machine.send_key("alt-f4")
++
++    # We want the ability to launch applications
++    with subtest("starter menu works"):
++        open_starter()
++        machine.screenshot("starter_opens")
++
++        # Just try the terminal again, we know that it should work
++        machine.send_chars("Terminal\n")
++        machine.wait_for_text(r"(${user}|machine)")
++        machine.send_key("alt-f4")
++
++    # We want support for X11 apps
++    with subtest("xwayland support works"):
++        open_starter()
++        machine.send_chars("Alacritty\n")
++        machine.wait_for_text(r"(${user}|machine)")
++        machine.screenshot("alacritty_opens")
++        machine.send_key("alt-f4")
++
++    # LSS provides DE settings
++    with subtest("system settings open"):
++        open_starter()
++        machine.send_chars("System Settings\n")
++        machine.wait_for_text("Rotation Lock")
++        machine.screenshot("settings_open")
++
++        # lomiri-system-settings has a separate VM test, only test Lomiri-specific content-hub functionalities here
++
++        # Make fullscreen, can't navigate to Background plugin via keyboard unless window has non-phone-like aspect ratio
++        toggle_maximise()
++
++        # Load Background plugin
++        machine.send_key("tab")
++        machine.send_key("tab")
++        machine.send_key("tab")
++        machine.send_key("tab")
++        machine.send_key("tab")
++        machine.send_key("tab")
++        machine.send_key("ret")
++        machine.wait_for_text("Background image")
++
++        # Try to load custom background
++        machine.send_key("shift-tab")
++        machine.send_key("shift-tab")
++        machine.send_key("shift-tab")
++        machine.send_key("shift-tab")
++        machine.send_key("shift-tab")
++        machine.send_key("shift-tab")
++        machine.send_key("ret")
++
++        # Peers should be loaded
++        machine.wait_for_text("Morph") # or Gallery, but Morph is already packaged
++        machine.screenshot("settings_content-hub_peers")
++
++        # Sadly, it doesn't seem possible to actually select a peer and attempt a content-hub data exchange with just the keyboard
++
++        machine.send_key("alt-f4")
++
++    # Morph is how we go online
++    with subtest("morph browser works"):
++        open_starter()
++        machine.send_chars("Morph\n")
++        machine.wait_for_text(r"(Bookmarks|address|site|visited any)")
++        machine.screenshot("morph_open")
++
++        # morph-browser has a separate VM test, there isn't anything new we could test here
++
++        machine.send_key("alt-f4")
++
++    # The ayatana indicators are an important part of the experience, and they hold the only graphical way of exiting the session.
++    # Reaching them via the intended way requires wayland mouse control, but ydotool lacks a module for its daemon:
++    # https://github.com/NixOS/nixpkgs/issues/183659
++    # Luckily, there's a test app that also displays their contents, but it's abit inconsistent. Hopefully this is *good-enough*.
++    with subtest("ayatana indicators work"):
++        open_starter()
++        machine.send_chars("Indicators\n")
++        machine.wait_for_text(r"(Indicators|Client|List|datetime|session)")
++        machine.screenshot("indicators_open")
++
++        # Element tab order within the indicator menus is not fully deterministic
++        # Only check that the indicators are listed & their items load
++
++        with subtest("ayatana indicator datetime works"):
++            # Select ayatana-indicator-datetime
++            machine.send_key("tab")
++            machine.send_key("ret")
++            machine.wait_for_text("Time and Date Settings")
++            machine.screenshot("indicators_timedate")
++
++        machine.send_key("shift-tab")
++        machine.send_key("ret")
++        machine.wait_for_text(r"(Indicators|Client|List|datetime|session)")
++
++        with subtest("ayatana indicator session works"):
++            # Select ayatana-indicator-session
++            machine.send_key("tab")
++            machine.send_key("down")
++            machine.send_key("ret")
++            machine.wait_for_text("Log Out")
++            machine.screenshot("indicators_session")
++  '';
++})
+diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
+index 8c9e215aff88..2c1b64bf0ca8 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri/default.nix
+@@ -5,6 +5,7 @@
+ , fetchpatch2
+ , gitUpdater
+ , linkFarm
++, nixosTests
+ , ayatana-indicator-datetime
+ , bash
+ , biometryd
+@@ -262,6 +263,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
-   options = {
+   passthru = {
++    tests.lomiri = nixosTests.lomiri;
+     updateScript = gitUpdater { };
+     greeter = linkFarm "lomiri-greeter" [{
+       path = "${finalAttrs.finalPackage}/share/lightdm/greeters/lomiri-greeter.desktop";
+diff --git a/pkgs/desktops/lomiri/data/lomiri-session/default.nix b/pkgs/desktops/lomiri/data/lomiri-session/default.nix
+index 649e29a69670..c62e4ab572bd 100644
+--- a/pkgs/desktops/lomiri/data/lomiri-session/default.nix
++++ b/pkgs/desktops/lomiri/data/lomiri-session/default.nix
+@@ -4,6 +4,7 @@
+ , fetchpatch
+ , fetchpatch2
+ , gitUpdater
++, nixosTests
+ , bash
+ , cmake
+ , dbus
+@@ -181,6 +182,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       # not packaged/working yet
+       # "lomiri-touch"
+     ];
++    tests.lomiri = nixosTests.lomiri;
+     updateScript = gitUpdater { };
+   };
+ 

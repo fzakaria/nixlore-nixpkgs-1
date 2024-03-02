@@ -1,23 +1,20 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_opencollada:_switch_from_`disable-warnings-if-g?= =?utf-8?q?cc13`_to_removing_`-We=E2=80=A6?=
-Date: Sat, 02 Mar 2024 08:22:28 +0000
-Message-ID: <292433.r1912612097@nixpkgs.nixlore.dev>
-In-Reply-To: <292433@nixpkgs.nixlore.dev>
-References: <292433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2: 2024-02-01 -> 2024-03-01
+Date: Sat, 02 Mar 2024 08:46:19 +0000
+Message-ID: <292442.c1974732983@nixpkgs.nixlore.dev>
+In-Reply-To: <292442@nixpkgs.nixlore.dev>
+References: <292442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292433#pullrequestreview-1912612097
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292442#issuecomment-1974732983
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 292442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nice work! Thanks, @trofi 👍 
+  2 packages built:
 
-Anything in particular that needs to be done for the aarch64-darwin build failures (see nixpkgs-review comment)?
-
-Found a minor typo in a comment, see below.
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+- re2
+- re2.dev (re2.dev.dev)

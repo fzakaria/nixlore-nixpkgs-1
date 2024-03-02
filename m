@@ -1,18 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: checkPhase is very slow
-Date: Sat, 02 Mar 2024 21:31:24 +0000
-Message-ID: <285362.c1974914573@nixpkgs.nixlore.dev>
-In-Reply-To: <285362@nixpkgs.nixlore.dev>
-References: <285362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.celery: disable failing test
+Date: Sat, 02 Mar 2024 22:43:39 +0000
+Message-ID: <285554.r1912757135@nixpkgs.nixlore.dev>
+In-Reply-To: <285554@nixpkgs.nixlore.dev>
+References: <285554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285362#issuecomment-1974914573
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285554#pullrequestreview-1912757135
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But the package could also use some refactoring and cleanup. Especially, I would recommended to set subPackages to only build what is necessary (I'll add that to the docs as soon as I find the time).
+Approved.
 
-So I reduced it down to `pkg//cmd/grafana{,-{server,cli}}` and the tests are still passing which is an indicator to me that this is sufficient.
-OTOH this also means that no tests at all are executed. Any suggestions on how to still 'run the test-suite?
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

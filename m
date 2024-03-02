@@ -1,39 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.verlib2: init at 0.2.0
-Date: Sat, 02 Mar 2024 21:08:28 +0000
-Message-ID: <292874.patch.8a2ad9541320@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.pueblo: init at 0.0.8
+Date: Sat, 02 Mar 2024 21:08:29 +0000
+Message-ID: <292874.patch.7a1b97825bad@nixpkgs.nixlore.dev>
 In-Reply-To: <292874@nixpkgs.nixlore.dev>
 References: <292874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292874/commits/8a2ad95413206da58345a744b8cd3ccc868cfa6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292874/commits/7a1b97825badd102a583b4ef11c86451177859ac
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/verlib2/default.nix        | 37 +++++++++++++++++++
+ .../python-modules/pueblo/default.nix         | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/verlib2/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pueblo/default.nix
 
-diff --git a/pkgs/development/python-modules/verlib2/default.nix b/pkgs/development/python-modules/verlib2/default.nix
+diff --git a/pkgs/development/python-modules/pueblo/default.nix b/pkgs/development/python-modules/pueblo/default.nix
 new file mode 100644
-index 000000000000..41c1d95eff25
+index 000000000000..52a5a4435275
 --- /dev/null
-+++ b/pkgs/development/python-modules/verlib2/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pueblo/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools
 +, versioningit
++, platformdirs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "verlib2";
-+  version = "0.2.0";
++  pname = "pueblo";
++  version = "0.0.8";
 +  pyproject = true;
 +
 +  # This tarball doesn't include tests unfortuneatly, and the GitHub tarball
@@ -44,7 +45,7 @@ index 000000000000..41c1d95eff25
 +  # should work for us as well.
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-CrlAh8CU4nFjlI36gXyY1itr3QEibM5RiPjMPNaDRbk=";
++    hash = "sha256-iM8Ea2ym7ZM0wInkCZ76yUjvOPRF5MVbT4WhpWz70UU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -52,25 +53,31 @@ index 000000000000..41c1d95eff25
 +    versioningit
 +  ];
 +
-+  pythonImportsCheck = [ "verlib2" ];
++  propagatedBuildInputs = [
++  #  contextlib-chdir
++  #  importlib-metadata
++    platformdirs
++  ];
++
++  pythonImportsCheck = [ "pueblo" ];
 +
 +  meta = with lib; {
-+    description = "A standalone variant of packaging.version, without anything else";
-+    homepage = "https://pypi.org/project/verlib2/";
-+    license = licenses.bsd2;
++    description = "Pueblo - a Python toolbox library";
++    homepage = "https://pypi.org/project/pueblo/";
++    license = licenses.lgpl3Only;
 +    maintainers = with maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 424e7a726bf1..60b6decb5230 100644
+index 60b6decb5230..7bc514fc7e58 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16144,6 +16144,8 @@ self: super: with self; {
+@@ -1310,6 +1310,8 @@ self: super: with self; {
  
-   verboselogs = callPackage ../development/python-modules/verboselogs { };
+   paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
  
-+  verlib2 = callPackage ../development/python-modules/verlib2 { };
++  pueblo = callPackage ../development/python-modules/pueblo { };
 +
-   versioneer = callPackage ../development/python-modules/versioneer { };
+   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
  
-   versionfinder = callPackage ../development/python-modules/versionfinder { };
+   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };

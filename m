@@ -1,41 +1,29 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teams.steam: add - ref #289561
-Date: Sat, 02 Mar 2024 16:23:50 +0000
-Message-ID: <292817.patch.fc9de9a6f239@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] modules/steam: transfer maintainership to steam team
+Date: Sat, 02 Mar 2024 16:23:51 +0000
+Message-ID: <292817.patch.26c09016b900@nixpkgs.nixlore.dev>
 In-Reply-To: <292817@nixpkgs.nixlore.dev>
 References: <292817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292817/commits/fc9de9a6f2396fccb7db25f7bff61cbcbc7990ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292817/commits/26c09016b9008a566042956530c03cfb27816a7d
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ nixos/modules/programs/steam.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index e3cbcfcd99c9..000b1300ac46 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -928,6 +928,18 @@ with lib.maintainers; {
-     shortName = "Serokell employees";
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index d9fe8f54efd8..c35ba0682042 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -187,5 +187,5 @@ in {
+     ];
    };
  
-+  steam = {
-+    members = [
-+      atemu
-+      eclairevoyant
-+      jonringer
-+      k900
-+      mkg20001
-+    ];
-+    scope = "Maintain steam module and packages";
-+    shortName = "Steam";
-+  };
-+
-   systemd = {
-     members = [ ];
-     githubTeams = [
+-  meta.maintainers = with maintainers; [ mkg20001 ];
++  meta.maintainers = teams.steam;
+ }

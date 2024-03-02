@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: install shell completion
-Date: Sat, 02 Mar 2024 04:25:51 +0000
-Message-ID: <292467.c1974286530@nixpkgs.nixlore.dev>
-In-Reply-To: <292467@nixpkgs.nixlore.dev>
-References: <292467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsonpath: 0.8.6 -> 0.8.7
+Date: Sat, 02 Mar 2024 04:43:56 +0000
+Message-ID: <292443.merged.1709354636@nixpkgs.nixlore.dev>
+In-Reply-To: <292443@nixpkgs.nixlore.dev>
+References: <292443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292467#issuecomment-1974286530
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292443
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3552
+Merged into master as bf9c8701718c8964c84ea7cb5b927a07b5175ace.

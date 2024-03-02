@@ -1,37 +1,46 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zathuraPkgs.zathura_core: add passthru.updateScript
-Date: Sat, 02 Mar 2024 23:35:07 +0000
-Message-ID: <292915.patch.4b42fab6d5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <292915@nixpkgs.nixlore.dev>
-References: <292915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.rmsb: fix configure error
+Date: Sat, 02 Mar 2024 23:35:19 +0000
+Message-ID: <292916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292915/commits/4b42fab6d5eeb1b1e3fcd1314c6ddef16710f94c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292916
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/core/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index a9f8ea10b023..3b529c18f52d 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitLab, meson, ninja, wrapGAppsHook, pkg-config
-+{ lib, stdenv, fetchFromGitLab, meson, ninja, wrapGAppsHook, pkg-config, gitUpdater
- , appstream-glib, json-glib, desktop-file-utils, python3
- , gtk, girara, gettext, libxml2, check
- , sqlite, glib, texlive, libintl, libseccomp
-@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = !stdenv.isDarwin;
- 
-+  passthru.updateScript = gitUpdater { };
-+
-   meta = with lib; {
-     homepage = "https://git.pwmt.org/pwmt/zathura";
-     description = "A core component for zathura PDF viewer";
+{rsmb} needs {rstantools} for compilation only (in the configure script). Therefore, I added it to the nativebuildinputs, but it should not be required by the library itself. (hence it's been removed from the Imports?)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292916
+base-commit: af9110471a6e75d5eb30b2d625953aa18887dca5

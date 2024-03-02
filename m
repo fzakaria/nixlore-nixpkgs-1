@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] garage_0_8: 0.8.5 -> 0.8.6, garage: 0.9.1 -> 0.9.2
-Date: Sat, 02 Mar 2024 16:46:45 +0000
-Message-ID: <292807.merged.1709398005@nixpkgs.nixlore.dev>
-In-Reply-To: <292807@nixpkgs.nixlore.dev>
-References: <292807@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_xournalpp:_1.2.2_=E2=86=92_1.2.3?=
+Date: Sat, 02 Mar 2024 16:48:33 +0000
+Message-ID: <292764.rc1510003874@nixpkgs.nixlore.dev>
+In-Reply-To: <292764.rc1509951806@nixpkgs.nixlore.dev>
+References: <292764@nixpkgs.nixlore.dev> <292764.rc1509951806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292807
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292764#discussion_r1510003874
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f6665de8476acd4c1cccad8d2c3424c68d78bbc4.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36395,7 +36395,7 @@ with pkgs;
+>      inherit (gnome2) libgnomecanvas;
+>    };
+>  
+> -  xournalpp = callPackage ../applications/graphics/xournalpp {
+> +  xournalpp = darwin.apple_sdk_11_0.callPackage ../applications/graphics/xournalpp {
+
+> Doesn't the darwin build work without it?
+
+No, it's broken without it.

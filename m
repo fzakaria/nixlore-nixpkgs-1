@@ -1,50 +1,126 @@
-From: "coffeeispower" <coffeeispower@users.noreply.github.com>
+From: "Tiago Dinis" <tiagodinis33@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bombsquad: init at 1.7.33
-Date: Sat, 02 Mar 2024 01:27:53 +0000
-Message-ID: <292694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bombsquad: init at 1.7.33
+Date: Sat, 02 Mar 2024 01:27:54 +0000
+Message-ID: <292694.patch.c0fe0d98b9d7@nixpkgs.nixlore.dev>
+In-Reply-To: <292694@nixpkgs.nixlore.dev>
+References: <292694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694/commits/c0fe0d98b9d7bd3c015224861370deb9538c45ae
 X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This pull request adds the bombsquad package.
-
-Bombsquad is a party game where you can blow up your friends in mini-games ranging from capture-the-flag to hockey. Featuring 8 player local/networked multiplayer, gratuitous explosions, advanced ragdoll face-plant physics, pirates, ninjas, barbarians, insane chefs, and more.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
+ pkgs/by-name/bo/bombsquad/package.nix | 100 ++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bombsquad/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292694
-base-commit: b34af2d675b8ae33f2fa783e5786e79bd7f11902
+diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+new file mode 100644
+index 000000000000..58826f1e3194
+--- /dev/null
++++ b/pkgs/by-name/bo/bombsquad/package.nix
+@@ -0,0 +1,100 @@
++{
++  stdenv,
++  lib,
++  python3,
++  SDL2,
++  mesa,
++  libGL,
++  openal,
++  libvorbis,
++  fetchurl,
++  makeWrapper,
++  patchelf,
++  copyDesktopItems,
++  makeDesktopItem
++}:
++let
++  runtimeDependencies = [
++    python3
++    SDL2
++    libvorbis
++    mesa
++    stdenv.cc.cc.lib
++    libGL
++    openal
++  ];
++in
++stdenv.mkDerivation (finalAttrs: {
++  version = "1.7.33";
++  pname = "bombsquad";
++
++  src = fetchurl {
++    url = "http://files.ballistica.net/bombsquad/builds/BombSquad_Linux_x86_64_${finalAttrs.version}.tar.gz";
++    hash = "sha256-pfimBt1s4QP+6buPvTkSdmt5zj2NpXqJUfbxRirfz/o=";
++  };
++
++  sourceRoot = "BombSquad_Linux_x86_64_${finalAttrs.version}";
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [
++    patchelf
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Bombsquad";
++      exec = "bombsquad";
++      icon = fetchurl {
++        url = "https://www.froemling.net/wp-content/uploads/2018/02/icon_clipped-1-150x150.png";
++        hash = "sha256-x08rekyPzHe2FdQzo1EIZ3Rgg/OAcTbWCHoiKuGRBvU=";
++      };
++      comment = finalAttrs.meta.description;
++      desktopName = "Bombsquad";
++      genericName = "Bombsquad";
++      startupWMClass = ".bombsquad-wrapped";
++      categories = [ "Game" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    copyDesktopItems
++    mkdir -p $out/bin
++    cp -r ba_data $out/ba_data
++    install -Dm755 bombsquad -t $out/bin/
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    patchelf \
++      --set-rpath ${lib.makeLibraryPath runtimeDependencies} \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      $out/bin/bombsquad
++    wrapProgram $out/bin/bombsquad --chdir "$out"
++  '';
++
++  meta = with lib; {
++    homepage = "https://ballistica.net/";
++    description = "A party game to blow up your friends in various minigames from CTF to hockey";
++    longDescription = ''
++      Blow up your friends in mini-games ranging from capture-the-flag to hockey!
++      Featuring 8 player local/networked multiplayer, gratuitous explosions,
++      advanced ragdoll face-plant physics, pirates, ninjas, barbarians, insane chefs,
++      and more.
++
++      BombSquad supports touch screens as well as a variety of controllers so all
++      your friends can get in on the action. You can even use phones and tablets
++      as controllers via the free 'BombSquad Remote' app.
++
++      Bombs away!
++    '';
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ sourceTypes.binaryNativeCode ];
++    maintainers = with maintainers; [ coffeeispower ];
++    mainProgram = "bombsquad";
++  };
++})

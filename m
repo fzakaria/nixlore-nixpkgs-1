@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.withPackages: build all outputs
-Date: Sat, 02 Mar 2024 13:32:28 +0000
-Message-ID: <289756.c1974798183@nixpkgs.nixlore.dev>
-In-Reply-To: <289756@nixpkgs.nixlore.dev>
-References: <289756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
+Date: Sat, 02 Mar 2024 14:09:22 +0000
+Message-ID: <289587.c1974805952@nixpkgs.nixlore.dev>
+In-Reply-To: <289587@nixpkgs.nixlore.dev>
+References: <289587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289756#issuecomment-1974798183
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-1974805952
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tests.texlive
+Added the attribute for llvm 16 as well. It does not work because there is a large cmake file change in llvm 17, need large effort to make it work for llvm 16...

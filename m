@@ -1,47 +1,130 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binwalk: refactor
-Date: Sat, 02 Mar 2024 13:44:20 +0000
-Message-ID: <292790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binwalk: refactor
+Date: Sat, 02 Mar 2024 13:44:21 +0000
+Message-ID: <292790.patch.9ab8e8dd4c9f@nixpkgs.nixlore.dev>
+In-Reply-To: <292790@nixpkgs.nixlore.dev>
+References: <292790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292790/commits/9ab8e8dd4c9f73362730cb97c8a92eda12149103
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/binwalk/default.nix        | 69 +++++++++++++------
+ 1 file changed, 48 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292790
-base-commit: 7b907a33784d07151933e2141932a9532af255aa
+diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+index 9a83a6239867..53bd23b6a4cd 100644
+--- a/pkgs/development/python-modules/binwalk/default.nix
++++ b/pkgs/development/python-modules/binwalk/default.nix
+@@ -1,34 +1,36 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+-, fetchpatch
+-, stdenv
+-, zlib
+-, xz
+-, gzip
+ , bzip2
+-, gnutar
+-, p7zip
+ , cabextract
+ , cramfsprogs
+ , cramfsswap
+-, sasquatch
+-, squashfsTools
++, fetchFromGitHub
++, fetchpatch
++, gnutar
++, gzip
+ , matplotlib
+-, nose
++, p7zip
+ , pycrypto
++, pynose
+ , pyqtgraph
+-, visualizationSupport ? false }:
++, sasquatch
++, setuptools
++, squashfsTools
++, stdenv
++, visualizationSupport ? false
++, xz
++, zlib
++}:
+ 
+ buildPythonPackage rec {
+   pname = "binwalk${lib.optionalString visualizationSupport "-full"}";
+   version = "2.3.4";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ReFirmLabs";
+     repo = "binwalk";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-hlPbzqGRSXcIqlI+SNKq37CnnHd1IoMBNSjhyeAM1TE=";
+   };
+ 
+@@ -45,9 +47,29 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [ zlib xz gzip bzip2 gnutar p7zip cabextract squashfsTools xz pycrypto ]
+-  ++ lib.optionals visualizationSupport [ matplotlib pyqtgraph ]
+-  ++ lib.optionals (!stdenv.isDarwin) [ cramfsprogs cramfsswap sasquatch ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    bzip2
++    cabextract
++    gnutar
++    gzip
++    p7zip
++    pycrypto
++    squashfsTools
++    xz
++    xz
++    zlib
++  ] ++ lib.optionals visualizationSupport [
++    matplotlib
++    pyqtgraph
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    cramfsprogs
++    cramfsswap
++    sasquatch
++  ];
+ 
+   # setup.py only installs version.py during install, not test
+   postPatch = ''
+@@ -59,14 +81,19 @@ buildPythonPackage rec {
+     HOME=$(mktemp -d)
+   '';
+ 
+-  nativeCheckInputs = [ nose ];
++  nativeCheckInputs = [
++    pynose
++  ];
+ 
+-  pythonImportsCheck = [ "binwalk" ];
++  pythonImportsCheck = [
++    "binwalk"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/ReFirmLabs/binwalk";
+     description = "A tool for searching a given binary image for embedded files";
+-    maintainers = [ maintainers.koral ];
++    homepage = "https://github.com/ReFirmLabs/binwalk";
++    changelog = "https://github.com/ReFirmLabs/binwalk/releases/tag/v${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ koral ];
+   };
+ }

@@ -1,68 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ready-check: init at 1.2.5
-Date: Sat, 02 Mar 2024 15:01:47 +0000
-Message-ID: <292805.patch.95ae67ded0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <292805@nixpkgs.nixlore.dev>
-References: <292805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara-python: 4.4.0 -> 4.5.0
+Date: Sat, 02 Mar 2024 15:03:13 +0000
+Message-ID: <292802.c1974823713@nixpkgs.nixlore.dev>
+In-Reply-To: <292802@nixpkgs.nixlore.dev>
+References: <292802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292805/commits/95ae67ded0b6adc3bc20946ca4d2bf7e24bf7c38
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292802#issuecomment-1974823713
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to check readiness of websites
+Result of `nixpkgs-review pr 292802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/sesh/ready
----
- pkgs/by-name/re/ready-check/package.nix | 40 +++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/re/ready-check/package.nix
+  8 packages failed to build:
 
-diff --git a/pkgs/by-name/re/ready-check/package.nix b/pkgs/by-name/re/ready-check/package.nix
-new file mode 100644
-index 000000000000..410c4c188a40
---- /dev/null
-+++ b/pkgs/by-name/re/ready-check/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ready-check";
-+  version = "1.2.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sesh";
-+    repo = "ready";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-eerYxpn1f+d1PQJCDlH9kD1KKlkL/dQFUpbSRcNoXlI=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    beautifulsoup4
-+    thttp
-+    tld
-+  ];
-+
-+  pythonImportsCheck = [
-+    "ready"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool to check readiness of websites";
-+    homepage = "https://github.com/sesh/ready";
-+    changelog = "https://github.com/sesh/ready/releases/tag/v${version}";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "ready";
-+  };
-+}
+- python312Packages.acquire
+- python312Packages.acquire.dist
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
+- python312Packages.karton-config-extractor
+- python312Packages.karton-config-extractor.dist
+- python312Packages.malduck
+- python312Packages.malduck.dist
+
+  30 packages built:
+
+- acquire (python311Packages.acquire)
+- acquire.dist (python311Packages.acquire.dist)
+- apkid
+- apkid.dist
+- python311Packages.dissect
+- python311Packages.dissect-target
+- python311Packages.dissect-target.dist
+- python311Packages.dissect.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+- python311Packages.karton-yaramatcher
+- python311Packages.karton-yaramatcher.dist
+- python311Packages.malduck
+- python311Packages.malduck.dist
+- python311Packages.yara-python
+- python311Packages.yara-python.dist
+- python312Packages.dissect-target
+- python312Packages.dissect-target.dist
+- python312Packages.karton-yaramatcher
+- python312Packages.karton-yaramatcher.dist
+- python312Packages.yara-python
+- python312Packages.yara-python.dist
+- stacs
+- stacs.dist
+- volatility3
+- volatility3.dist
+- yaralyzer
+- yaralyzer.dist

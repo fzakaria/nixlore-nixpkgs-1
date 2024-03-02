@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchrl: 0.3.0 -> 0.3.1
-Date: Sat, 02 Mar 2024 17:16:17 +0000
-Message-ID: <292793.c1974855793@nixpkgs.nixlore.dev>
-In-Reply-To: <292793@nixpkgs.nixlore.dev>
-References: <292793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.26.1 -> 0.26.2
+Date: Sat, 02 Mar 2024 17:19:04 +0000
+Message-ID: <292814.r1912694743@nixpkgs.nixlore.dev>
+In-Reply-To: <292814@nixpkgs.nixlore.dev>
+References: <292814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292793#issuecomment-1974855793
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292814#pullrequestreview-1912694743
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff lgtm, but we should fix pygame first, no?
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

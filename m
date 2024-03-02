@@ -1,27 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marge-bot: init at 0.10.1
-Date: Sat, 02 Mar 2024 18:46:48 +0000
-Message-ID: <292846.rc1510019873@nixpkgs.nixlore.dev>
-In-Reply-To: <292846.rc1510018995@nixpkgs.nixlore.dev>
-References: <292846@nixpkgs.nixlore.dev> <292846.rc1510018995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ijq: 0.4.1 -> 1.0.1
+Date: Sat, 02 Mar 2024 18:47:42 +0000
+Message-ID: <292843.c1974876576@nixpkgs.nixlore.dev>
+In-Reply-To: <292843@nixpkgs.nixlore.dev>
+References: <292843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292846#discussion_r1510019873
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292843#issuecomment-1974876576
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/marge-bot/package.nix b/pkgs/by-name/ma/marge-bot/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    # test is broken when run under Nix ("unittest.mock.InvalidSpecError: Cannot spec a Mock object.")
-> +    "test_get_mr_ci_status"
-> +  ];
-> +
-> +  pythonImportsCheck = [ "marge" ];
-> +
-> +  meta = with lib; {
-> +    description = "A merge bot for GitLab.";
+Result of `nixpkgs-review pr 292843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed.
+  1 package built:
+
+- ijq

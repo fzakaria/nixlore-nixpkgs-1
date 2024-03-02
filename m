@@ -1,23 +1,36 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bombsquad: init at 1.7.33
-Date: Sat, 02 Mar 2024 02:35:17 +0000
-Message-ID: <292694.c1974222451@nixpkgs.nixlore.dev>
-In-Reply-To: <292694@nixpkgs.nixlore.dev>
-References: <292694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify-tray: 1.3.2 -> 1.3.2-unstable-2024-02-10
+Date: Sat, 02 Mar 2024 02:37:16 +0000
+Message-ID: <292692.c1974225470@nixpkgs.nixlore.dev>
+In-Reply-To: <292692@nixpkgs.nixlore.dev>
+References: <292692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694#issuecomment-1974222451
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292692#issuecomment-1974225470
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution! Please review the contributing.md and pkgs/readme.md, as currently this does not follow the contribution guidelines (e.g. license, description, commit message).
+ah for some reason the update breaks usage like this
+```nix
+{
+  lib,
+  symlinkJoin,
+  spotify,
+  makeBinaryWrapper,
+  spotify-tray,
+}:
+symlinkJoin {
+  name = "spotify";
+  paths = [ spotify ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
+  postBuild = ''
+    rm $out/bin/spotify
+    makeWrapper ${lib.getExe spotify-tray} $out/bin/spotify \
+    --prefix PATH : ${lib.makeBinPath [ spotify ]}
+  '';
+}
+```
 
-Also I find the derivation itself to not make sense nor follow common patterns in nixpkgs.
-
-I'll mark the PR as draft for now.
-
-> nixpkgs typically builds things from source, just downloading an executable isn't the same as a proper nix derivation.
-
-Downloading binaries is not preferred, but is allowed for unfree packages (and the `meta.sourceProvenance` should be marked accordingly).
+spotify-tray won't exit when spotify does

@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
-Date: Fri, 01 Mar 2024 16:03:04 +0000
-Message-ID: <282912.r1911488987@nixpkgs.nixlore.dev>
-In-Reply-To: <282912@nixpkgs.nixlore.dev>
-References: <282912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddcci-plasmoid: init at 0.1.10
+Date: Sat, 02 Mar 2024 09:20:51 +0000
+Message-ID: <283006.c1974743467@nixpkgs.nixlore.dev>
+In-Reply-To: <283006@nixpkgs.nixlore.dev>
+References: <283006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#pullrequestreview-1911488987
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283006#issuecomment-1974743467
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this looks great. Building now, will report back soon. Thank you!
+Damn, looks like I broke a branch

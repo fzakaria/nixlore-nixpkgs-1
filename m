@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.withPackages: build all outputs
-Date: Sat, 02 Mar 2024 14:42:24 +0000
-Message-ID: <289756.c1974818857@nixpkgs.nixlore.dev>
-In-Reply-To: <289756@nixpkgs.nixlore.dev>
-References: <289756@nixpkgs.nixlore.dev>
+Subject: Re: programs.steam: Maintainers wanted
+Date: Sat, 02 Mar 2024 16:26:03 +0000
+Message-ID: <289561.c1974843590@nixpkgs.nixlore.dev>
+In-Reply-To: <289561@nixpkgs.nixlore.dev>
+References: <289561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289756#issuecomment-1974818857
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289561#issuecomment-1974843590
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl I made a rather embarrassing off-by-one error, the PR now builds correctly
+@hrdinka @abbradar @tadfisher @jagajaga @jonringer you are currently listed as a maintainer for steam/steam-runtime/steamcmd. would it be ok to add you to the steam team and then set maintainers for all steam packages to `teams.steam`?

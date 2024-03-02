@@ -1,21 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: add plasma6 support option
-Date: Sat, 02 Mar 2024 02:30:58 +0000
-Message-ID: <292607.c1974213428@nixpkgs.nixlore.dev>
-In-Reply-To: <292607@nixpkgs.nixlore.dev>
-References: <292607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: init at 1.7.33
+Date: Sat, 02 Mar 2024 02:35:17 +0000
+Message-ID: <292694.c1974222451@nixpkgs.nixlore.dev>
+In-Reply-To: <292694@nixpkgs.nixlore.dev>
+References: <292694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292607#issuecomment-1974213428
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694#issuecomment-1974222451
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> According this pr, is fcitx5 with qt6 only enabled with plasma6Support in the nixos module?
+Thanks for the contribution! Please review the contributing.md and pkgs/readme.md, as currently this does not follow the contribution guidelines (e.g. license, description, commit message).
 
-This option is specifically for KCM support, unrelated to immodules.
+Also I find the derivation itself to not make sense nor follow common patterns in nixpkgs.
 
-> Can the qt5 one work with qt6 applications?
+I'll mark the PR as draft for now.
 
-We always include both qt5 and qt6 immodules, so they works regardless of plasma6Support.
+> nixpkgs typically builds things from source, just downloading an executable isn't the same as a proper nix derivation.
+
+Downloading binaries is not preferred, but is allowed for unfree packages (and the `meta.sourceProvenance` should be marked accordingly).

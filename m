@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify-tray: 1.3.2 -> 1.3.2-unstable-2024-02-10
-Date: Sat, 02 Mar 2024 02:37:16 +0000
-Message-ID: <292692.closed.1709347036@nixpkgs.nixlore.dev>
-In-Reply-To: <292692@nixpkgs.nixlore.dev>
-References: <292692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.fcitx5-qt: fix repo in fetchFromGitHub
+Date: Sat, 02 Mar 2024 02:45:54 +0000
+Message-ID: <292697.merged.1709347554@nixpkgs.nixlore.dev>
+In-Reply-To: <292697@nixpkgs.nixlore.dev>
+References: <292697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292692
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b788ebb67f4c2136568915d79734c45c944a22ae.

@@ -1,48 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.arcan-fmj: disable stuck tests
-Date: Sat, 02 Mar 2024 21:34:49 +0000
-Message-ID: <292883.patch.610e71693b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] home-assistant: migrate to python 3.12
+Date: Sat, 02 Mar 2024 21:34:50 +0000
+Message-ID: <292883.patch.0b69a2b5db10@nixpkgs.nixlore.dev>
 In-Reply-To: <292883@nixpkgs.nixlore.dev>
 References: <292883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292883/commits/610e71693b7e7c79584c2c9bbe0b27b0c8a14aa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292883/commits/0b69a2b5db1036091d3c607490bf6394ce787ed7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arcam-fmj/default.nix            | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/servers/home-assistant/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index df5bcc40836f..7e2d9aa7b92a 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, pythonAtLeast
- , pythonOlder
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 1d0809edf320..c06beb881892 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -4,7 +4,7 @@
  , fetchFromGitHub
- , aiohttp
-@@ -36,6 +37,18 @@ buildPythonPackage rec {
-     pytestCheckHook
+ , fetchPypi
+ , fetchpatch
+-, python311
++, python312
+ , substituteAll
+ , ffmpeg-headless
+ , inetutils
+@@ -375,6 +375,9 @@ let
+           inherit version;
+           hash = "sha256-6xjnunJoqIC/HM/pLlNOlqs04Dl/KNy8s/wNpPaltr0=";
+         };
++        pytestFlagsArray = [
++          "-W" "ignore::DeprecationWarning"
++        ];
+       });
+ 
+       voluptuous = super.voluptuous.overridePythonAttrs (oldAttrs: rec {
+@@ -444,7 +447,7 @@ let
+     })
    ];
  
-+  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-+    # stuck on EpollSelector.poll()
-+    "test_power"
-+    "test_multiple"
-+    "test_invalid_command"
-+    "test_state"
-+    "test_silent_server_request"
-+    "test_silent_server_disconnect"
-+    "test_heartbeat"
-+    "test_cancellation"
-+  ];
-+
-   pythonImportsCheck = [
-     "arcam.fmj"
-     "arcam.fmj.client"
+-  python = python311.override {
++  python = python312.override {
+     packageOverrides = lib.composeManyExtensions (defaultOverrides ++ [ packageOverrides ]);
+   };
+ 
+@@ -496,6 +499,7 @@ in python.pkgs.buildPythonApplication rec {
+ 
+   pythonRelaxDeps = [
+     "attrs"
++    "bcrypt"
+     "ciso8601"
+     "orjson"
+     "pyopenssl"

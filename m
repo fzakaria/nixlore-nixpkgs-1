@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GersiD" <GersiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] Sunset scripted initrd and scripted networking
-Date: Sat, 02 Mar 2024 17:22:46 +0000
-Message-ID: <287308.c1974857307@nixpkgs.nixlore.dev>
-In-Reply-To: <287308@nixpkgs.nixlore.dev>
-References: <287308@nixpkgs.nixlore.dev>
+Subject: Re: Network stopped working after switching from unstable to 23.11
+Date: Sat, 02 Mar 2024 21:45:23 +0000
+Message-ID: <287207.c1974917137@nixpkgs.nixlore.dev>
+In-Reply-To: <287207@nixpkgs.nixlore.dev>
+References: <287207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287308#issuecomment-1974857307
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287207#issuecomment-1974917137
+X-GitHub-Login: GersiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/264967 https://github.com/NixOS/nixpkgs/issues/251388
+Same exact issue. I will ping if I find a fix.

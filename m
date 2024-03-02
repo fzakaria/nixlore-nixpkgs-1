@@ -1,15 +1,17 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] macOS support for NixOS tests
-Date: Sat, 02 Mar 2024 05:41:18 +0000
-Message-ID: <282401.c1974327935@nixpkgs.nixlore.dev>
-In-Reply-To: <282401@nixpkgs.nixlore.dev>
-References: <282401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digikam: move to `pkgs/by-name`, 8.1.0 -> 8.2.0
+Date: Sat, 02 Mar 2024 10:00:06 +0000
+Message-ID: <282378.r1912635684@nixpkgs.nixlore.dev>
+In-Reply-To: <282378@nixpkgs.nixlore.dev>
+References: <282378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401#issuecomment-1974327935
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282378#pullrequestreview-1912635684
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to everybody for y'all's help!
+Approved.
+
+Reviewed-by: spacefault <spacefault@users.noreply.github.com>

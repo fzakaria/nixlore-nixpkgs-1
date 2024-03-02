@@ -1,101 +1,55 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.outlines: init at 0.0.34
-Date: Sat, 02 Mar 2024 12:08:46 +0000
-Message-ID: <292776.patch.dbb0736b87a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.vllm: 0.3.2 -> 0.3.3
+Date: Sat, 02 Mar 2024 12:08:47 +0000
+Message-ID: <292776.patch.6f6cb3206b0e@nixpkgs.nixlore.dev>
 In-Reply-To: <292776@nixpkgs.nixlore.dev>
 References: <292776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292776/commits/dbb0736b87a1d7f4280e4b3f57f18b038ad63f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292776/commits/6f6cb3206b0eac0da492deca8bcebab1bc1638a5
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/outlines/default.nix       | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/outlines/default.nix
+ pkgs/development/python-modules/vllm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
-new file mode 100644
-index 000000000000..23ee7852f43b
---- /dev/null
-+++ b/pkgs/development/python-modules/outlines/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, setuptools-scm
-+, interegular
-+, cloudpickle
-+, diskcache
-+, joblib
-+, jsonschema
-+, pydantic
-+, lark
-+, nest-asyncio
-+, numba
-+, scipy
-+, torch
-+, transformers
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "outlines";
-+  version = "0.0.34";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "outlines-dev";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-iIlthrhmCm3n0PwUSa1n7CL04sDc1Cs+rVboPY4nH78=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    interegular
-+    cloudpickle
-+    diskcache
-+    joblib
-+    jsonschema
-+    pydantic
-+    lark
-+    nest-asyncio
-+    numba
-+    scipy
-+    torch
-+    transformers
-+  ];
-+
-+  pythonImportsCheck = [
-+    "outlines"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Structured text generation";
-+    homepage = "https://github.com/outlines-dev/outlines";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ lach ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc267ce3936a..424e7a726bf1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9413,6 +9413,8 @@ self: super: with self; {
-     alembic = pkgs.alembic;
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index 4977a829d4c7..ce739e1d6dd2 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -7,6 +7,7 @@
+ , packaging
+ , setuptools
+ , torch
++, outlines
+ , wheel
+ , psutil
+ , ray
+@@ -36,14 +37,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "vllm";
+-  version = "0.3.2";
++  version = "0.3.3";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "vllm-project";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ZFwlR8Xnen7FFblwzPJm0k+3iEo2p27QhfRaDfzwbOM=";
++    hash = "sha256-LU5pCPVv+Ws9dL8oWL1sJGzwQKI1IFk2A1I6TP9gXL4=";
    };
  
-+  outlines = callPackage ../development/python-modules/outlines { };
-+
-   overly = callPackage ../development/python-modules/overly { };
- 
-   overpy = callPackage ../development/python-modules/overpy { };
+   # Otherwise it tries to enumerate host supported ROCM gfx archs, and that is not possible due to sandboxing.
+@@ -114,6 +115,7 @@ buildPythonPackage rec {
+     numpy
+     torch
+     transformers
++    outlines
+     xformers
+     fastapi
+     uvicorn

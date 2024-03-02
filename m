@@ -1,21 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megacmd: disable freeimage
-Date: Sat, 02 Mar 2024 14:24:28 +0000
-Message-ID: <292794.rc1509978464@nixpkgs.nixlore.dev>
-In-Reply-To: <292794.patch.8d8b1c398650@nixpkgs.nixlore.dev>
-References: <292794@nixpkgs.nixlore.dev> <292794.patch.8d8b1c398650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] zlog: apply patch for CVE-2024-22857
+Date: Sat, 02 Mar 2024 14:24:58 +0000
+Message-ID: <292686.r1912671185@nixpkgs.nixlore.dev>
+In-Reply-To: <292686@nixpkgs.nixlore.dev>
+References: <292686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292794#discussion_r1509978464
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292686#pullrequestreview-1912671185
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
-> @@ -8,7 +8,7 @@
->    # build fails with latest ffmpeg, see https://github.com/meganz/MEGAcmd/issues/523.
->    # to be re-enabled when patch available
->    # , ffmpeg
+Approved.
 
-Why not to use `enable_XXX` Boolean guard attrs?
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `pkgsi686Linux` & aarch64-linux versions build.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

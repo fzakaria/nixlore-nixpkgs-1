@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: SeaweedFS
-Date: Sat, 02 Mar 2024 12:56:15 +0000
-Message-ID: <289373.c1974790054@nixpkgs.nixlore.dev>
-In-Reply-To: <289373@nixpkgs.nixlore.dev>
-References: <289373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tio: add IOKit to enable custom baudrates on darwin
+Date: Sat, 02 Mar 2024 14:01:01 +0000
+Message-ID: <289508.rc1509970691@nixpkgs.nixlore.dev>
+In-Reply-To: <289508.patch.dbe6d75c3a3e@nixpkgs.nixlore.dev>
+References: <289508@nixpkgs.nixlore.dev> <289508.patch.dbe6d75c3a3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289373#issuecomment-1974790054
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289508#discussion_r1509970691
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/tio/default.nix b/pkgs/tools/misc/tio/default.nix
+> @@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+>  
+>    strictDeps = true;
+>  
+> -  buildInputs = [ inih ];
+> +  buildInputs = [ inih ]
+> +    ++ lib.optional (stdenv.hostPlatform.isDarwin) [ darwin.IOKit ];
 
-https://discourse.nixos.org/t/dreaming-about-distributed-file-system/34283/21
+```suggestion
+    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.IOKit ];
+```

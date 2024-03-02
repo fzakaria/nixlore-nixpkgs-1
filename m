@@ -1,10 +1,12 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "Felix Uhl" <github@mail.felix-uhl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] persepolis: 3.2.0 -> 4.0.1
-Date: Sat, 02 Mar 2024 17:49:01 +0000
-Message-ID: <292837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] persepolis: 3.2.0 -> 4.0.0
+Date: Sat, 02 Mar 2024 17:49:02 +0000
+Message-ID: <292837.patch.fa188528484e@nixpkgs.nixlore.dev>
+In-Reply-To: <292837@nixpkgs.nixlore.dev>
+References: <292837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837/commits/fa188528484ed0b055db8d9be48453e2fa9d8b1b
 X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Closes #288825
 
-## Description of changes
-
-Major version update from 3.2.0 to 4.0.1.
-
-Auto-update didn't work because one patch didn't apply. Additionally, I could remove two patches. One has been merged upstream, the other one addressed an issue with building from source on darwin that was also fixed upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Auto-update didn't work because one patch didn't apply.
+Additionally, I could remove one patch, as it has been merged upstream.
 ---
+ ...003-Search-PATH-for-aria2c-on-darwin.patch |  2 +-
+ pkgs/tools/networking/persepolis/default.nix  | 19 ++++++-------------
+ 2 files changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292837
-base-commit: 215d144f770a25713d82552c9543c738f819a173
+diff --git a/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch b/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
+index ab3c957ef4b1..505961d1ce6b 100644
+--- a/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
++++ b/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
+@@ -9,7 +9,7 @@ index aaabb35..69676d3 100644
+ @@ -72,16 +72,8 @@ def startAria():
+  
+      # in macintosh
+-     elif os_type == 'Darwin':
++     elif os_type == OS.OSX:
+ -        if aria2_path == "" or aria2_path == None or os.path.isfile(str(aria2_path)) == False:
+ -
+ -            cwd = sys.argv[0]
+diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
+index b3b084c22596..09fbe59099d1 100644
+--- a/pkgs/tools/networking/persepolis/default.nix
++++ b/pkgs/tools/networking/persepolis/default.nix
+@@ -18,33 +18,26 @@
+ 
+ buildPythonApplication rec {
+   pname = "persepolis";
+-  version = "3.2.0";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "persepolisdm";
+     repo = "persepolis";
+-    rev = version;
+-    sha256 = "1rh7q432ynbysapsd075nif975ync71icpb71x2mb4j8jx1vzs45";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-2S6s/tWhI9RBFA26jkwxYTGeaok8S8zv/bY+Zr8TOak=";
+   };
+ 
+   # see: https://github.com/persepolisdm/persepolis/blob/3.2.0/setup.py#L130
+   doCheck = false;
+ 
+-  preBuild=
+   # Make setup automatic
+-  ''
++  preBuild= ''
+     substituteInPlace setup.py --replace "answer = input(" "answer = 'y'#"
+-  '' +
+-  # Replace abandoned youtube-dl with maintained fork yt-dlp. Fixes https://github.com/persepolisdm/persepolis/issues/930,
+-  # can be removed if that issue is fixed and/or https://github.com/persepolisdm/persepolis/pull/936 is merged
+-  ''
+-    substituteInPlace setup.py ./persepolis/scripts/video_finder_addlink.py --replace \
+-        "import youtube_dl" "import yt_dlp as youtube_dl"
+   '';
+ 
+   patches = lib.optionals stdenv.isDarwin [
+-    # Upstream is abandonware, the last commit to master was on 2021-08-26.
+-    # If it is forked or picked up again, consider upstreaming these patches.
++    # Upstream does currently not allow building from source on macOS. These patches can likely
++    # be removed if https://github.com/persepolisdm/persepolis/issues/943 is fixed upstream
+     ./0001-Allow-building-on-darwin.patch
+     ./0002-Fix-startup-crash-on-darwin.patch
+     ./0003-Search-PATH-for-aria2c-on-darwin.patch

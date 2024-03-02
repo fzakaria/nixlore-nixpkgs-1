@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.textnets: 0.9.3 -> 0.9.4
-Date: Sat, 02 Mar 2024 00:44:17 +0000
-Message-ID: <291938.merged.1709340257@nixpkgs.nixlore.dev>
-In-Reply-To: <291938@nixpkgs.nixlore.dev>
-References: <291938@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: textnets
+Date: Sat, 02 Mar 2024 00:44:19 +0000
+Message-ID: <291937.closed.1709340259@nixpkgs.nixlore.dev>
+In-Reply-To: <291937@nixpkgs.nixlore.dev>
+References: <291937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291937
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86a3b42461d4847b19242a070ce15c5475a8aa94.
+Closed.

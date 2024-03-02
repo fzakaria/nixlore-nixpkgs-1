@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-lsp-ruff: 2.1.0 -> 2.2.0
-Date: Sat, 02 Mar 2024 15:43:06 +0000
-Message-ID: <292635.merged.1709394186@nixpkgs.nixlore.dev>
-In-Reply-To: <292635@nixpkgs.nixlore.dev>
-References: <292635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 6.6 -> 6.7
+Date: Sat, 02 Mar 2024 15:43:52 +0000
+Message-ID: <292646.c1974833388@nixpkgs.nixlore.dev>
+In-Reply-To: <292646@nixpkgs.nixlore.dev>
+References: <292646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292646#issuecomment-1974833388
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ce97c464ef15cdbfb91f9e4dfcd06b52c3c60ba.
+@ofborg build squid

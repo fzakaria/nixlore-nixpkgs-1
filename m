@@ -1,24 +1,21 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] rPackages.cartogramR: fixed build
-Date: Sat, 02 Mar 2024 22:29:35 +0000
-Message-ID: <292899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests/systemd-boot: remove secure-boot test & add JulienMalka to tests' codeowners
+Date: Sat, 02 Mar 2024 22:34:58 +0000
+Message-ID: <292900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292899
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292900
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The test was originally added in [9188bb5](https://github.com/NixOS/nixpkgs/commit/9188bb51) but did not get maintainer's approval and is maintainer-less.
+
+See #284874
+
 ## Description of changes
 
-Added dep to fix build and tested basic functionality:
-```
-library(cartogramR)
-data(usa)
-carto <- cartogramR(usa, "electors64")
-from_coord_polygon(c(-0.007, -0.348), carto)
-```
 ## Things done
 
 - Built on platform(s)
@@ -50,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/292899
-base-commit: d32f9441283ea0277d7fd580c5e8ff1bfab2c4e0
+GitHub: https://github.com/NixOS/nixpkgs/pull/292900
+base-commit: 9e2274928b2467b604cdee4d8831232f097ea7ba

@@ -1,15 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storj-uplink: 1.98.2 -> 1.99.1
-Date: Sat, 02 Mar 2024 22:08:27 +0000
-Message-ID: <292829.merged.1709417307@nixpkgs.nixlore.dev>
-In-Reply-To: <292829@nixpkgs.nixlore.dev>
-References: <292829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.26.1 -> 0.26.2
+Date: Sat, 02 Mar 2024 22:09:00 +0000
+Message-ID: <292814.merged.1709417340@nixpkgs.nixlore.dev>
+In-Reply-To: <292814@nixpkgs.nixlore.dev>
+References: <292814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292814
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6339e8e2ccd7532c9c90b1ca427edbf669eb8cbf.
+Merged into master as 1024f715b8724cc5135e4aab8cc0e7aef0424d6c.

@@ -1,51 +1,67 @@
-From: "PigeonF" <PigeonF@users.noreply.github.com>
+From: "Jonas Fierlings" <fnoegip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools: Fix changing compression method for `buildLayeredImage`
-Date: Sat, 02 Mar 2024 09:33:18 +0000
-Message-ID: <292760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools: Test changing compression of `buildLayeredImage`
+Date: Sat, 02 Mar 2024 09:33:19 +0000
+Message-ID: <292760.patch.f73a0793528c@nixpkgs.nixlore.dev>
+In-Reply-To: <292760@nixpkgs.nixlore.dev>
+References: <292760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292760/commits/f73a0793528c57c85fd7737317ee1293c336c774
 X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix a bug where changing the compression method for `buildLayeredImage` by way of the `compressor` argument fails, since `streamLayeredImage` does not expect such an argument. This worked before because if `compressor` is not changed, it is not captured in `@args`.
-
-- Introduced in https://github.com/NixOS/nixpkgs/pull/289584
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/docker-tools.nix           |  8 ++++++++
+ pkgs/build-support/docker/examples.nix | 18 +++++++++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292760
-base-commit: f514e5c53d47636e4d0e3af9f76a5d45b8410e03
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 7d91076600f9..c8a227eb2cf7 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -178,6 +178,14 @@ in {
+             "docker load --input='${examples.bashUncompressed}'",
+             "docker rmi ${examples.bashUncompressed.imageName}",
+         )
++        docker.succeed(
++            "docker load --input='${examples.bashLayeredUncompressed}'",
++            "docker rmi ${examples.bashLayeredUncompressed.imageName}",
++        )
++        docker.succeed(
++            "docker load --input='${examples.bashLayeredZstdCompressed}'",
++            "docker rmi ${examples.bashLayeredZstdCompressed.imageName}",
++        )
+ 
+     with subtest(
+         "Check if the nix store is correctly initialized by listing "
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index 72c1cbe0d410..52706ef6b21f 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -509,7 +509,23 @@ rec {
+     contents = pkgs.bashInteractive;
+   };
+ 
+-  # buildImage without explicit tag
++  # buildLayeredImage without compression
++  bashLayeredUncompressed = pkgs.dockerTools.buildLayeredImage {
++    name = "bash-layered-uncompressed";
++    tag = "latest";
++    compressor = "none";
++    contents = pkgs.bashInteractive;
++  };
++
++  # buildLayeredImage with zstd compression
++  bashLayeredZstdCompressed = pkgs.dockerTools.buildLayeredImage {
++    name = "bash-layered-zstd";
++    tag = "latest";
++    compressor = "zstd";
++    contents = pkgs.bashInteractive;
++  };
++
++  # streamLayeredImage without explicit tag
+   bashNoTagStreamLayered = pkgs.dockerTools.streamLayeredImage {
+     name = "bash-no-tag-stream-layered";
+     contents = pkgs.bashInteractive;

@@ -1,19 +1,27 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpicam-apps: init at 1.4.1
-Date: Sat, 02 Mar 2024 13:20:56 +0000
-Message-ID: <281803.c1974795766@nixpkgs.nixlore.dev>
-In-Reply-To: <281803@nixpkgs.nixlore.dev>
-References: <281803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] config.services.fwknopd: new service
+Date: Sat, 02 Mar 2024 20:17:46 +0000
+Message-ID: <281877.rc1510031764@nixpkgs.nixlore.dev>
+In-Reply-To: <281877.patch.2851bd6258e0@nixpkgs.nixlore.dev>
+References: <281877@nixpkgs.nixlore.dev> <281877.patch.2851bd6258e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281803#issuecomment-1974795766
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281877#discussion_r1510031764
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lopsided98 I know, I gave up on this [for now] as this is the second time I've hit this issue with upstream and their constant desire to use their own fork.
-> 
-> [raspberrypi/rpicam-apps#627](https://github.com/raspberrypi/rpicam-apps/issues/627)
+> diff --git a/nixos/modules/services/security/fwknopd.nix b/nixos/modules/services/security/fwknopd.nix
+> @@ -0,0 +1,268 @@
+> [...]
+> +    let renderKeyValue = k: v:
+> +          if v != null && v != [] then k + " " + renderValue v + "\n"
+> +          else "";
+> +        renderValue = v:
+> +          let err = t: v: abort
+> +            ("toFwknopd: " +
+> +             "${t} not supported: ${lib.toPretty {} v}");
+> +          in   if lib.isInt      v then toString v
 
-Yeah, I found this frustrating too. It would be great to have something like `rpicam-apps` but based on upstream `libcamera`. Insert rant about hardware vendors writing software here.
+Beautification is ugly.

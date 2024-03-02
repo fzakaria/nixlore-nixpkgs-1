@@ -1,50 +1,115 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spotify-tray: 1.3.2 -> 1.3.2-unstable-2024-02-10
-Date: Sat, 02 Mar 2024 01:21:52 +0000
-Message-ID: <292692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spotify-tray: migrate to by-name
+Date: Sat, 02 Mar 2024 01:21:53 +0000
+Message-ID: <292692.patch.6d101c0b376e@nixpkgs.nixlore.dev>
+In-Reply-To: <292692@nixpkgs.nixlore.dev>
+References: <292692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292692/commits/6d101c0b376e8e12200dc7c8b165f1f367415bcc
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated to unstable to remove the patch, there hasn't been a release in 3 years.
-Cleaned up
-migrated to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/spotify-tray/default.nix             | 34 -------------------
+ pkgs/by-name/sp/spotify-tray/package.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 34 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/applications/misc/spotify-tray/default.nix
+ create mode 100644 pkgs/by-name/sp/spotify-tray/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292692
-base-commit: 8511ae26c14aff75d1dd87ca65449ce60d599ab5
+diff --git a/pkgs/applications/misc/spotify-tray/default.nix b/pkgs/applications/misc/spotify-tray/default.nix
+deleted file mode 100644
+index 372e468487fd..000000000000
+--- a/pkgs/applications/misc/spotify-tray/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, gtk3 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "spotify-tray";
+-  version = "1.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "tsmetana";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-E86rA8cBjy/bI7sZHlT40o7i23PcONXT5GTHEfcaDf0=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-building-with-automake-1.16.5.patch";
+-      url = "https://github.com/tsmetana/spotify-tray/commit/1305f473ba4a406e907b98c8255f23154f349613.patch";
+-      sha256 = "sha256-u2IopfMzNCu2F06RZoJw3OAsRxxZYdIMnKnyb7/KBgk=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-
+-  buildInputs = [ gtk3 ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/tsmetana/spotify-tray";
+-    description = "Adds a tray icon to the Spotify Linux client application.";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ Enzime ];
+-    mainProgram = "spotify-tray";
+-  };
+-}
+diff --git a/pkgs/by-name/sp/spotify-tray/package.nix b/pkgs/by-name/sp/spotify-tray/package.nix
+new file mode 100644
+index 000000000000..372e468487fd
+--- /dev/null
++++ b/pkgs/by-name/sp/spotify-tray/package.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, gtk3 }:
++
++stdenv.mkDerivation rec {
++  pname = "spotify-tray";
++  version = "1.3.2";
++
++  src = fetchFromGitHub {
++    owner = "tsmetana";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-E86rA8cBjy/bI7sZHlT40o7i23PcONXT5GTHEfcaDf0=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "fix-building-with-automake-1.16.5.patch";
++      url = "https://github.com/tsmetana/spotify-tray/commit/1305f473ba4a406e907b98c8255f23154f349613.patch";
++      sha256 = "sha256-u2IopfMzNCu2F06RZoJw3OAsRxxZYdIMnKnyb7/KBgk=";
++    })
++  ];
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++
++  buildInputs = [ gtk3 ];
++
++  meta = with lib; {
++    homepage = "https://github.com/tsmetana/spotify-tray";
++    description = "Adds a tray icon to the Spotify Linux client application.";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ Enzime ];
++    mainProgram = "spotify-tray";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37a6bfb96058..f735b3108f3c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34977,8 +34977,6 @@ with pkgs;
+ 
+   spotify-qt = libsForQt5.callPackage ../applications/audio/spotify-qt { };
+ 
+-  spotify-tray = callPackage ../applications/misc/spotify-tray { };
+-
+   spotify-tui = callPackage ../applications/audio/spotify-tui {
+     inherit (darwin.apple_sdk.frameworks) AppKit Security;
+   };

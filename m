@@ -1,63 +1,101 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.interegular: init at 0.3.3
-Date: Sat, 02 Mar 2024 12:08:45 +0000
-Message-ID: <292776.patch.bc438f11c3a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.outlines: init at 0.0.34
+Date: Sat, 02 Mar 2024 12:08:46 +0000
+Message-ID: <292776.patch.dbb0736b87a1@nixpkgs.nixlore.dev>
 In-Reply-To: <292776@nixpkgs.nixlore.dev>
 References: <292776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292776/commits/bc438f11c3a31abe7b37dd919173d2fdcd86eb1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292776/commits/dbb0736b87a1d7f4280e4b3f57f18b038ad63f83
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/interegular/default.nix    | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/interegular/default.nix
+ .../python-modules/outlines/default.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/outlines/default.nix
 
-diff --git a/pkgs/development/python-modules/interegular/default.nix b/pkgs/development/python-modules/interegular/default.nix
+diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
 new file mode 100644
-index 000000000000..e1f0fc79c091
+index 000000000000..23ee7852f43b
 --- /dev/null
-+++ b/pkgs/development/python-modules/interegular/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/outlines/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, setuptools
++, setuptools-scm
++, interegular
++, cloudpickle
++, diskcache
++, joblib
++, jsonschema
++, pydantic
++, lark
++, nest-asyncio
++, numba
++, scipy
++, torch
++, transformers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "interegular";
-+  version = "0.3.3";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-2baXshs0iEcROZug8DdpFLgYmc5nADJIbQ0Eg0SnZgA=";
++  pname = "outlines";
++  version = "0.0.34";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "outlines-dev";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-iIlthrhmCm3n0PwUSa1n7CL04sDc1Cs+rVboPY4nH78=";
 +  };
 +
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    interegular
++    cloudpickle
++    diskcache
++    joblib
++    jsonschema
++    pydantic
++    lark
++    nest-asyncio
++    numba
++    scipy
++    torch
++    transformers
++  ];
++
 +  pythonImportsCheck = [
-+    "interegular"
++    "outlines"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A library to check a subset of python regexes for intersections";
-+    homepage = "https://github.com/MegaIng/interegular";
-+    license = licenses.mit;
++    description = "Structured text generation";
++    homepage = "https://github.com/outlines-dev/outlines";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ lach ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d2fceb9e64e6..fc267ce3936a 100644
+index fc267ce3936a..424e7a726bf1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5666,6 +5666,8 @@ self: super: with self; {
+@@ -9413,6 +9413,8 @@ self: super: with self; {
+     alembic = pkgs.alembic;
+   };
  
-   intensity-normalization = callPackage ../development/python-modules/intensity-normalization { };
- 
-+  interegular = callPackage ../development/python-modules/interegular { };
++  outlines = callPackage ../development/python-modules/outlines { };
 +
-   interface-meta = callPackage ../development/python-modules/interface-meta { };
+   overly = callPackage ../development/python-modules/overly { };
  
-   internetarchive = callPackage ../development/python-modules/internetarchive { };
+   overpy = callPackage ../development/python-modules/overpy { };

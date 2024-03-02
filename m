@@ -1,15 +1,15 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Please add popular 4K Multimedia tools:
-Date: Sat, 02 Mar 2024 14:47:29 +0000
-Message-ID: <292082.c1974820030@nixpkgs.nixlore.dev>
-In-Reply-To: <292082@nixpkgs.nixlore.dev>
-References: <292082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.62 -> 0.63
+Date: Sat, 02 Mar 2024 15:57:13 +0000
+Message-ID: <292251.merged.1709395033@nixpkgs.nixlore.dev>
+In-Reply-To: <292251@nixpkgs.nixlore.dev>
+References: <292251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292082#issuecomment-1974820030
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292251
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unfree that's true: https://www.4kdownload.com/store/22
+Merged into staging as 4208fbd039461da4c1382b9544a0ecfbad4f4be8.

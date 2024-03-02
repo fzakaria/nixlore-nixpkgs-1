@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] healthchecks: 2.10 -> 3.2
-Date: Fri, 01 Mar 2024 21:51:48 +0000
-Message-ID: <288494.closed.1709329908@nixpkgs.nixlore.dev>
-In-Reply-To: <288494@nixpkgs.nixlore.dev>
-References: <288494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: add shell completions and fix version output
+Date: Sat, 02 Mar 2024 04:25:49 +0000
+Message-ID: <288146.c1974286486@nixpkgs.nixlore.dev>
+In-Reply-To: <288146@nixpkgs.nixlore.dev>
+References: <288146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288494
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288146#issuecomment-1974286486
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3552

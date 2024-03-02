@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: refactor
-Date: Sat, 02 Mar 2024 15:40:09 +0000
-Message-ID: <292799.merged.1709394009@nixpkgs.nixlore.dev>
-In-Reply-To: <292799@nixpkgs.nixlore.dev>
-References: <292799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-lsp-ruff: 2.1.0 -> 2.2.0
+Date: Sat, 02 Mar 2024 15:43:06 +0000
+Message-ID: <292635.merged.1709394186@nixpkgs.nixlore.dev>
+In-Reply-To: <292635@nixpkgs.nixlore.dev>
+References: <292635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292799
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292635
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b178a7efa12e9052fecaa70f3d8aa44ebb793697.
+Merged into master as 2ce97c464ef15cdbfb91f9e4dfcd06b52c3c60ba.

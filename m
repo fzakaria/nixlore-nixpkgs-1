@@ -1,83 +1,76 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.pueblo: init at 0.0.8
-Date: Sat, 02 Mar 2024 21:08:29 +0000
-Message-ID: <292874.patch.7a1b97825bad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.crate: 0.34.0 -> 0.35.2
+Date: Sat, 02 Mar 2024 21:08:30 +0000
+Message-ID: <292874.patch.848f5533fa63@nixpkgs.nixlore.dev>
 In-Reply-To: <292874@nixpkgs.nixlore.dev>
 References: <292874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292874/commits/7a1b97825badd102a583b4ef11c86451177859ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292874/commits/848f5533fa638d7097ead7a9af5f5537f3721528
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pueblo/default.nix         | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pueblo/default.nix
+Changelog: https://github.com/crate/crate-python/blob/0.35.2/CHANGES.txt
 
-diff --git a/pkgs/development/python-modules/pueblo/default.nix b/pkgs/development/python-modules/pueblo/default.nix
-new file mode 100644
-index 000000000000..52a5a4435275
---- /dev/null
-+++ b/pkgs/development/python-modules/pueblo/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, versioningit
-+, platformdirs
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pueblo";
-+  version = "0.0.8";
-+  pyproject = true;
-+
-+  # This tarball doesn't include tests unfortuneatly, and the GitHub tarball
-+  # could have been an alternative, but versioningit fails to detect the
-+  # version of it correctly, even with setuptools-scm and
-+  # SETUPTOOLS_SCM_PRETEND_VERSION = version added. Since this is a pure Python
-+  # package, we can rely on upstream to run the tests before releasing, and it
-+  # should work for us as well.
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-iM8Ea2ym7ZM0wInkCZ76yUjvOPRF5MVbT4WhpWz70UU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    versioningit
+Closes #291423.
+---
+ .../python-modules/crate/default.nix          | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crate/default.nix b/pkgs/development/python-modules/crate/default.nix
+index fe60eceb93c8..a7e03d3ecad4 100644
+--- a/pkgs/development/python-modules/crate/default.nix
++++ b/pkgs/development/python-modules/crate/default.nix
+@@ -1,9 +1,12 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
++, fetchpatch
+ , dask
+ , urllib3
+ , geojson
++, verlib2
++, pueblo
+ , pandas
+ , pythonOlder
+ , sqlalchemy
+@@ -13,20 +16,35 @@
+ 
+ buildPythonPackage rec {
+   pname = "crate";
+-  version = "0.34.0";
++  version = "0.35.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nEWrfCd2MQCcIM6dLkVYc/cWT5wcT/pvYaY2V3wfuto=";
++    hash = "sha256-4hGACtsK71hvcn8L9ggID7zR+umtTwvskBxSHBpLyME=";
+   };
++  patches = [
++    # Fix a pandas issue https://github.com/crate/crate-python/commit/db7ba4d0e1f4f4087739a8f9ebe1d71946333979
++    (fetchpatch {
++      url = "https://github.com/crate/crate-python/commit/db7ba4d0e1f4f4087739a8f9ebe1d71946333979.patch";
++      hash = "sha256-20g8T0t5gPMbK6kRJ2bzc4BNbB1Dg4hvngXNUPvxi5I=";
++      name = "python-crate-fix-pandas-error.patch";
++      # Patch doesn't apply due to other changes to these files
++      excludes = [
++        "setup.py"
++        "docs/by-example/sqlalchemy/dataframe.rst"
++      ];
++    })
 +  ];
-+
-+  propagatedBuildInputs = [
-+  #  contextlib-chdir
-+  #  importlib-metadata
-+    platformdirs
-+  ];
-+
-+  pythonImportsCheck = [ "pueblo" ];
-+
-+  meta = with lib; {
-+    description = "Pueblo - a Python toolbox library";
-+    homepage = "https://pypi.org/project/pueblo/";
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60b6decb5230..7bc514fc7e58 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1310,6 +1310,8 @@ self: super: with self; {
  
-   paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
+   propagatedBuildInputs = [
+     urllib3
+     sqlalchemy
+     geojson
++    verlib2
++    pueblo
+   ];
  
-+  pueblo = callPackage ../development/python-modules/pueblo { };
-+
-   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
- 
-   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
+   nativeCheckInputs = [

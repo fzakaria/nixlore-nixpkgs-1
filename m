@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] etebase: fix runtime crash due to wrong pydantic..
-Date: Fri, 01 Mar 2024 22:31:21 +0000
-Message-ID: <283319.c1974022468@nixpkgs.nixlore.dev>
-In-Reply-To: <283319@nixpkgs.nixlore.dev>
-References: <283319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot: introduce options to set a sort-key for systemd-boot entries
+Date: Sat, 02 Mar 2024 01:21:09 +0000
+Message-ID: <283547.c1974160038@nixpkgs.nixlore.dev>
+In-Reply-To: <283547@nixpkgs.nixlore.dev>
+References: <283547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283319#issuecomment-1974022468
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283547#issuecomment-1974160038
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @r-vdp could you please rebase on master and fix the error in the `entryFilenameXbootldr` test
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1491
+Done. The test failure was introduced by an earlier rebase, thanks for catching that!

@@ -1,59 +1,49 @@
 From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara-python: 4.4.0 -> 4.5.0
-Date: Sat, 02 Mar 2024 15:03:13 +0000
-Message-ID: <292802.c1974823713@nixpkgs.nixlore.dev>
-In-Reply-To: <292802@nixpkgs.nixlore.dev>
-References: <292802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaralyzer: 0.9.0 -> 0.9.3
+Date: Sat, 02 Mar 2024 15:05:26 +0000
+Message-ID: <292806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292802#issuecomment-1974823713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292806
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages failed to build:
+https://github.com/michelcrypt4d4mus/yaralyzer/compare/v0.9.0...v0.9.3
 
-- python312Packages.acquire
-- python312Packages.acquire.dist
-- python312Packages.karton-autoit-ripper
-- python312Packages.karton-autoit-ripper.dist
-- python312Packages.karton-config-extractor
-- python312Packages.karton-config-extractor.dist
-- python312Packages.malduck
-- python312Packages.malduck.dist
+## Things done
 
-  30 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- acquire (python311Packages.acquire)
-- acquire.dist (python311Packages.acquire.dist)
-- apkid
-- apkid.dist
-- python311Packages.dissect
-- python311Packages.dissect-target
-- python311Packages.dissect-target.dist
-- python311Packages.dissect.dist
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-autoit-ripper.dist
-- python311Packages.karton-config-extractor
-- python311Packages.karton-config-extractor.dist
-- python311Packages.karton-yaramatcher
-- python311Packages.karton-yaramatcher.dist
-- python311Packages.malduck
-- python311Packages.malduck.dist
-- python311Packages.yara-python
-- python311Packages.yara-python.dist
-- python312Packages.dissect-target
-- python312Packages.dissect-target.dist
-- python312Packages.karton-yaramatcher
-- python312Packages.karton-yaramatcher.dist
-- python312Packages.yara-python
-- python312Packages.yara-python.dist
-- stacs
-- stacs.dist
-- volatility3
-- volatility3.dist
-- yaralyzer
-- yaralyzer.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292806
+base-commit: 78dc4618f5f0c7b0370e08f8066b186a4e0e255c

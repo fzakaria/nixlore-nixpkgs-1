@@ -1,27 +1,27 @@
-From: "grahamnorris" <grahamnorris@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashgbx: init at 3.37
-Date: Sat, 02 Mar 2024 09:04:59 +0000
-Message-ID: <291763.rc1509925366@nixpkgs.nixlore.dev>
-In-Reply-To: <291763.rc1508296419@nixpkgs.nixlore.dev>
-References: <291763@nixpkgs.nixlore.dev> <291763.rc1508296419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: Generate host keys if not set
+Date: Sat, 02 Mar 2024 09:51:25 +0000
+Message-ID: <292036.rc1509938097@nixpkgs.nixlore.dev>
+In-Reply-To: <292036.rc1507640436@nixpkgs.nixlore.dev>
+References: <292036@nixpkgs.nixlore.dev> <292036.rc1507640436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291763#discussion_r1509925366
-X-GitHub-Login: grahamnorris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292036#discussion_r1509938097
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashgbx/package.nix b/pkgs/by-name/fl/flashgbx/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
+> @@ -53,16 +53,9 @@ in
 > [...]
-> +      categories = [ "Utility" ];
-> +    };
-> +  in builtins.map makeDesktopItem [
-> +    common
-> +    (common // {
-> +      name = "${common.name}";
-> +      exec = "${common.exec}";
-> +    })
+> -
+> -        ```
+> -        ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
+> -        ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
+> -        ```
+> +        NixOS can automatically generate SSH host keys. This option
+> +        specifies the path, type and size of each key.See
+> +        {manpage}`ssh-keygen(1)` for supported types and sizes.
 
-Thanks for pointing this out. This was a remnant from the example I started from. I have now looked at a few other examples of `makeDesktopItem` and adapted the code, removing the mapping.
+Thanks, this is simpler

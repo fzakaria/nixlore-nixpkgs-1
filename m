@@ -1,17 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.celery: disable failing test
-Date: Sat, 02 Mar 2024 22:43:39 +0000
-Message-ID: <285554.r1912757135@nixpkgs.nixlore.dev>
-In-Reply-To: <285554@nixpkgs.nixlore.dev>
-References: <285554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lzip: 1.23 -> 1.24
+Date: Sat, 02 Mar 2024 22:45:24 +0000
+Message-ID: <285341.c1974930208@nixpkgs.nixlore.dev>
+In-Reply-To: <285341@nixpkgs.nixlore.dev>
+References: <285341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285554#pullrequestreview-1912757135
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285341#issuecomment-1974930208
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for your hard work on this, closing the issue, [r-ryantm](https://github.com/r-ryantm) fixed it!
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/284905

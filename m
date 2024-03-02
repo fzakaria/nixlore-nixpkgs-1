@@ -1,17 +1,15 @@
-From: "Kasper24" <Kasper24@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Sat, 02 Mar 2024 14:19:23 +0000
-Message-ID: <286522.c1974808088@nixpkgs.nixlore.dev>
-In-Reply-To: <286522@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-graph: init at 2.0.1
+Date: Sat, 02 Mar 2024 21:53:17 +0000
+Message-ID: <286309.merged.1709416397@nixpkgs.nixlore.dev>
+In-Reply-To: <286309@nixpkgs.nixlore.dev>
+References: <286309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1974808088
-X-GitHub-Login: Kasper24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286309
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This looks like you might be running the Qt5 version of systemsettings?
-
-Why is this happening? I don't have plasma5 enabled
+Merged into master as 551c27677d66d635004f44784d10643edfaec6db.

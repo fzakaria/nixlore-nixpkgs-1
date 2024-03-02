@@ -1,363 +1,234 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] lomiri.lomiri: init at 0.2.1
-Date: Sat, 02 Mar 2024 20:46:10 +0000
-Message-ID: <292872.patch.1850a54e5744@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] lomiri.lomiri-session: init at 0.2
+Date: Sat, 02 Mar 2024 20:46:11 +0000
+Message-ID: <292872.patch.67daa5021fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <292872@nixpkgs.nixlore.dev>
 References: <292872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872/commits/1850a54e5744c425b07a5ee781dccc52fbce6286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872/commits/67daa5021fcc4683d1f18bc191fa829db2360906
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri/9901-lomiri-Disable-Wizard.patch   |  30 ++
- .../lomiri/applications/lomiri/default.nix    | 287 ++++++++++++++++++
+ .../lomiri/data/lomiri-session/default.nix    | 196 ++++++++++++++++++
  pkgs/desktops/lomiri/default.nix              |   1 +
- 3 files changed, 318 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/applications/lomiri/9901-lomiri-Disable-Wizard.patch
- create mode 100644 pkgs/desktops/lomiri/applications/lomiri/default.nix
+ 2 files changed, 197 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/data/lomiri-session/default.nix
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri/9901-lomiri-Disable-Wizard.patch b/pkgs/desktops/lomiri/applications/lomiri/9901-lomiri-Disable-Wizard.patch
+diff --git a/pkgs/desktops/lomiri/data/lomiri-session/default.nix b/pkgs/desktops/lomiri/data/lomiri-session/default.nix
 new file mode 100644
-index 000000000000..7fe6332cadab
+index 000000000000..649e29a69670
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/applications/lomiri/9901-lomiri-Disable-Wizard.patch
-@@ -0,0 +1,30 @@
-+From b7757a71bbce18b4718474cab6a7ff7b613f8c86 Mon Sep 17 00:00:00 2001
-+From: OPNA2608 <opna2608@protonmail.com>
-+Date: Sun, 19 Nov 2023 13:25:55 +0100
-+Subject: [PATCH] lomiri: Disable Wizard
-+
-+NixOS does all of this configuration statically at generation build & setup time. For us this just ends up being series of screens
-+re-confirming abunch of things set in your configuration, so pointless.
-+---
-+ plugins/Wizard/System.cpp | 5 +----
-+ 1 file changed, 1 insertion(+), 4 deletions(-)
-+
-+diff --git a/plugins/Wizard/System.cpp b/plugins/Wizard/System.cpp
-+index aee8184a8..06c867023 100644
-+--- a/plugins/Wizard/System.cpp
-++++ b/plugins/Wizard/System.cpp
-+@@ -69,10 +69,7 @@ bool System::wizardPathExists() {
-+ 
-+ bool System::wizardEnabled() const
-+ {
-+-    if (!wizardPathExists()) {
-+-        return true;
-+-    }
-+-    return isUpdate();
-++    return false;
-+ }
-+ 
-+ QString System::readCurrentFramework()
-+-- 
-+2.40.1
-+
-diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-new file mode 100644
-index 000000000000..8c9e215aff88
---- /dev/null
-+++ b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-@@ -0,0 +1,287 @@
-+{ stdenv
++++ b/pkgs/desktops/lomiri/data/lomiri-session/default.nix
+@@ -0,0 +1,196 @@
++{ stdenvNoCC
 +, lib
 +, fetchFromGitLab
 +, fetchpatch
 +, fetchpatch2
 +, gitUpdater
-+, linkFarm
-+, ayatana-indicator-datetime
 +, bash
-+, biometryd
-+, boost
 +, cmake
-+, cmake-extras
-+, coreutils
 +, dbus
-+, dbus-test-runner
 +, deviceinfo
-+, geonames
-+, glib
-+, glm
-+, gnome-desktop
-+, gsettings-qt
-+, gtk3
-+, hfd-service
-+, libevdev
-+, libqtdbustest
-+, libqtdbusmock
-+, libusermetrics
-+, libuuid
-+, lightdm_qt
-+, lomiri-api
-+, lomiri-app-launch
-+, lomiri-download-manager
-+, lomiri-indicator-network
-+, lomiri-ui-toolkit
-+, lomiri-settings-components
-+, lomiri-system-settings-unwrapped
-+, lomiri-schemas
-+, lomiri-notifications
-+, lomiri-thumbnailer
-+, maliit-keyboard
-+, mir
-+, nixos-icons
-+, pam
++, inotify-tools
++, lomiri
++, makeWrapper
 +, pkg-config
-+, properties-cpp
-+, protobuf
-+, python3
-+, qmenumodel
-+, qtbase
-+, qtdeclarative
-+, qtmir
-+, qtmultimedia
-+, qtsvg
-+, telephony-service
-+, wrapGAppsHook
-+, wrapQtAppsHook
-+, xwayland
++, runtimeShell
++, systemd
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lomiri";
-+  version = "0.2.1";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lomiri-session";
++  version = "0.2";
 +
 +  src = fetchFromGitLab {
 +    owner = "ubports";
-+    repo = "development/core/lomiri";
++    repo = "development/core/lomiri-session";
 +    rev = finalAttrs.version;
-+    hash = "sha256-V5Lt870eHgmJ63OF8bTiNFLAFrxdgNihkd7aodSO3v8=";
++    hash = "sha256-1ZpAn1tFtlXIfeejG0TnrJBRjf3tyz7CD+riWo+sd0s=";
 +  };
 +
 +  patches = [
-+    # Remove when version > 0.2.1
++    # Properly gate of UBtouch-specific code
++    # Otherwise session won't launch, errors out on a removed Mir setting
++    # Remove when version > 0.2
 +    (fetchpatch {
-+      name = "0001-lomiri-Fix-overwriting-INCLUDE_DIRECTORIES-variable.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri/-/commit/53190bf2f03c8a35491efb26222b8d67ff6caa34.patch";
-+      hash = "sha256-sbwqOqpTf5OlEB4NZZZTFNXyKq4rTQAxJ6U8YP/DT5s=";
++      name = "0001-lomiri-session-Properly-differentiate-between-Ubuntu-Touch-and-Lomiri-Desktop-session.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/780c19d8b4f18ce24ceb64b8abfae70018579dce.patch";
++      hash = "sha256-eFiagFEpH43WpVGA6xkI1IiQ99HHizonhXYg1wYAhwU=";
 +    })
 +
-+    # fetchpatch2 for renames
-+    # Use GNUInstallDirs variables better, replace more /usr references
-+    # Remove when https://gitlab.com/ubports/development/core/lomiri/-/merge_requests/137 merged & in release
++    # Export Lomiri-prefixed stop envvar
++    # Remove when version > 0.2
++    (fetchpatch {
++      name = "0002-lomiri-session-Use-LOMIRI_MIR_EMITS_SIGSTOP.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/452e38b489b5893aac3481410d708f4397b1fa1c.patch";
++      hash = "sha256-w/kifBLfDm8+CBliVjm4o8JtjaOByHf97XyPhVk6Gho=";
++    })
++
++    # Removes broken first-time wizard check
++    # Remove when version > 0.2
++    (fetchpatch {
++      name = "0003-lomiri-session-Drop-old-wizard-has-run-check.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/c16ae87d8848f9909850072f7728c03c894b1a47.patch";
++      hash = "sha256-AIwgztFOGwG2zUsaUen/Z3Mes9m7VgbvNKWp/qYp4g4=";
++    })
++
++    # Fix quoting on ps check
++    # Remove when version > 0.2
++    (fetchpatch {
++      name = "0004-lomiri-session-Put-evaluation-of-ps-call-in-quotes.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/2d7368eae99f07200c814c840636206b9eaa485d.patch";
++      hash = "sha256-6LqurJqi/I+Qw64hWTrvA8uA/EIRZbcS6TRRXK+9s1s=";
++    })
++
++    # Check for Xwayland presense to determine X11 support
++    # Remove when version > 0.2
++    (fetchpatch {
++      name = "0005-lomiri-session-Check-for-Xwayland-presence.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/707e43d3b1a6200535b7682e63817265a8e4ee7e.patch";
++      hash = "sha256-sI00P31QVF7ZKdwNep2r+0MetNGg/bbrd2YfEzZPLFI=";
++    })
++
++    # Fix systemd service startup things, drop upstart hacks
++    # Remove when https://gitlab.com/ubports/development/core/lomiri-session/-/merge_requests/13 merged & in release
++    (fetchpatch {
++      name = "0100-lomiri-session-Drop-Before-Wants-for-App-Indicator-targets.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/ccebdc1c47d7411a9cf4ad2e529471fb0403433a.patch";
++      hash = "sha256-vGFvcCjbwcuLrAUIsL5y/QmoOR5i0560LNv01ZT9OOg=";
++    })
++    (fetchpatch {
++      name = "0101-lomiri-session-Start-lal-application-end.target-on-stop-restart.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/9a945b09feff0c1d2b3203caaf3cec5230481e80.patch";
++      hash = "sha256-1vD+I5YDEh2wF7UDn6ZxPTBRrdUvwWVXt5x5QdkIAkY=";
++    })
++    (fetchpatch {
++      name = "0102-lomiri-session-Drop-manual-Xwayland-start-logic.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/6aee0d6cfd76ab1904876f4166621f9f6d833056.patch";
++      hash = "sha256-iW/Ko+Xm2ZuJuNE7ATeuMTSHby0fXD+D5nWjX6LLLwU=";
++    })
++    (fetchpatch {
++      name = "0103-lomiri-session-Set-SyslogIdentifier.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/09d378728685411a04333040279cdaef487dedc8.patch";
++      hash = "sha256-minJSxrn2d0+FBlf7bdN3ddSvsn6YWdeH6ZuCW7qbII=";
++    })
++    (fetchpatch {
++      name = "0104-lomiri-session-Use-LOMIRI_AS_SYSTEMD_UNIT-to-launch-session.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/9bd2552c2638c139a0abff527fda99f2ef94cc42.patch";
++      hash = "sha256-7ipsGrQRJ98uVSRp2e0U4q3iTuyeUalqZIohbxXpT9k=";
++    })
++    (fetchpatch {
++      name = "0105-lomiri-session-Allow-sd_notify-calls-for-NOTIFY_SOCKET.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/2157bfc472f2d35e7c81002a924a1f6aa85f7395.patch";
++      hash = "sha256-qtArOG4gysFWGnXbz3KpXEppaZ1PGDQKEGqnJvU6/RE=";
++    })
++    (fetchpatch {
++      name = "0106-lomiri-session-Change-envvar-for-1-time-binary.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/0cd1dbd30f3d5c6e50bce79146e8511e0ee56153.patch";
++      hash = "sha256-b8/Mrs36JPJE6l6/Dc/PN+zNV8Oq37HOFx+zMQvWPBY=";
++    })
++    (fetchpatch {
++      name = "0107-lomiri-session-Drag-lomiri-process-under-umbrella-of-wrapper-script.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/d8212b1862924eb283fd1ee7ea390a144d5ee97e.patch";
++      hash = "sha256-UJzV0pYEBBrXSpYxdFoBoMRzPeIQtvtPzDW2/Ljz+uI=";
++    })
++    (fetchpatch {
++      name = "0108-lomiri-session-Dont-hide-exit-code-from-systemd.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/9ac78d736caa891a4923be8d040fe8224e335215.patch";
++      hash = "sha256-yPg1K0IfaGYKqg9536i9AFCLTcAENlsJNdHjrElSeZ4=";
++    })
++
++    # Don't require a C & C++ compiler, nothing to compile
++    # Remove when https://gitlab.com/ubports/development/core/lomiri-session/-/merge_requests/14 merged & in release
++    (fetchpatch {
++      name = "0200-lomiri-session-Dont-require-a-compiler.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/6915a5678e09e5dbcb26d29a8e5585d032a19186.patch";
++      hash = "sha256-2SWiOLDLsdTjRHaJcnZe/WKcFMFmHtpZsuj7bQCtB4A=";
++    })
++
++    # Use GNUInstallDirs for install locations, find_program() for locations of used binaries
++    # fetchpatch2 due to renames, need to resolve merge conflict manually in postPatch
++    # Remove when https://gitlab.com/ubports/development/core/lomiri-session/-/merge_requests/15 merged & in release
 +    (fetchpatch2 {
-+      name = "0002-lomiri-Make-less-FHS-assumptions.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri/-/commit/817ae1d8ed927e661fbc006851163ba99c46ae13.patch";
-+      hash = "sha256-NLvpzI2MtjKcGrgTn6PbLXSy3/Jg8KxdSvVYO9KYu9g=";
++      name = "0201-lomiri-session-Hardcode-less-locations.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-session/-/commit/d5b93ecaf08ba776a79c69e8a9dd05d0b6181947.patch";
++      excludes = [ "systemd/lomiri.service" ];
++      hash = "sha256-BICb6ZwU/sUBzmM4udsOndIgw1A03I/UEG000YvMZ9Y=";
 +    })
-+
-+    # Fix greeter & related settings
-+    # These patches are seemingly not submitted upstream yet
-+    (fetchpatch {
-+      name = "1000-lomiri-QT_IM_MODULE-maliit.patch";
-+      url = "https://salsa.debian.org/ubports-team/lomiri/-/raw/ebbe0f3f568bd145bb58a2e47f7112442328a0a5/debian/patches/2003_maliit-not-maliitphablet-as-im-module-namespace.patch";
-+      hash = "sha256-5HEMl0x1S9Hb7spxPRgu8OBebmpaLa6zko2uVEYtBmY=";
-+    })
-+    (fetchpatch {
-+      name = "1001-lomiri-QT_QPA_PLATFORM-wayland.patch";
-+      url = "https://salsa.debian.org/ubports-team/lomiri/-/raw/ebbe0f3f568bd145bb58a2e47f7112442328a0a5/debian/patches/2004_qt-qpa-platform-is-wayland.patch";
-+      hash = "sha256-4C6X2TW+yjZhqYPIcQ3GJeTKbz785i7p/DpT+vX1DSQ=";
-+    })
-+    (fetchpatch {
-+      name = "1002-lomiri-Fix-Lomiri-greeter.patch";
-+      url = "https://salsa.debian.org/ubports-team/lomiri/-/raw/ebbe0f3f568bd145bb58a2e47f7112442328a0a5/debian/patches/1008_lomiri-greeter-wayland.patch";
-+      excludes = [ "data/lomiri-greeter.desktop.in.in" ]; # conflict with GNUInstallDirs patch
-+      hash = "sha256-XSSxf06Su8PMoqYwqevN034b/li8G/cNXjrqOXyhTRg=";
-+    })
-+    (fetchpatch {
-+      name = "1003-lomiri-Hide-launcher-in-greeter-mode.patch";
-+      url = "https://salsa.debian.org/ubports-team/lomiri/-/raw/ebbe0f3f568bd145bb58a2e47f7112442328a0a5/debian/patches/0002_qml-shell-hide-and-disallow-launcher-in-greeter-only-mode.patch";
-+      hash = "sha256-R0aMlb7N7XACCthML4SQSd0LvbadADfdQJqrYFhmujk=";
-+    })
-+    (fetchpatch {
-+      name = "1004-lomiri-Dont-reset-OSK-setting.patch";
-+      url = "https://salsa.debian.org/ubports-team/lomiri/-/raw/ebbe0f3f568bd145bb58a2e47f7112442328a0a5/debian/patches/2005_dont-reset-alwaysShowOsk-to-system-defaults-on-login.patch";
-+      hash = "sha256-guq/Ykcq4WcuXxNKO1eA4sJFyGSpZo0gtyFTdeK/GeE=";
-+    })
-+
-+    ./9901-lomiri-Disable-Wizard.patch
 +  ];
 +
 +  postPatch = ''
-+    # Part of greeter fix, applies separately due to merge conflicts
-+    substituteInPlace data/lomiri-greeter.desktop.in.in \
-+      --replace-fail '@CMAKE_INSTALL_FULL_BINDIR@/lomiri-greeter-wrapper @CMAKE_INSTALL_FULL_BINDIR@/lomiri --mode=greeter' '@CMAKE_INSTALL_FULL_BINDIR@/lomiri --mode=greeter' \
-+      --replace-fail 'X-LightDM-Session-Type=mir' 'X-LightDM-Session-Type=wayland'
++    # Resolving merge conflict
++    mv systemd/lomiri.service{,.in}
++    substituteInPlace systemd/lomiri.service.in \
++      --replace-fail '/usr/bin/lomiri-session' '@CMAKE_INSTALL_FULL_BINDIR@/lomiri-session' \
++      --replace-fail '/usr/bin/dbus-update-activation-environment' '@DUAE_BIN@'
 +
-+    # Need to replace prefix
-+    substituteInPlace data/systemd-user/CMakeLists.txt \
-+      --replace-fail 'pkg_get_variable(SYSTEMD_USERUNITDIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USERUNITDIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})'
-+
-+    # Don't embed full paths into regular desktop files (but do embed them into lightdm greeter one)
-+    substituteInPlace data/{indicators-client,lomiri}.desktop.in.in \
-+      --replace-fail '@CMAKE_INSTALL_FULL_BINDIR@/' ""
-+
-+    # Exclude tests that don't compile (Mir headers these relied on were removed in mir 2.9)
-+    # fatal error: mirtest/mir/test/doubles/stub_surface.h: No such file or directory
-+    substituteInPlace tests/mocks/CMakeLists.txt \
-+      --replace-fail 'add_subdirectory(QtMir/Application)' ""
-+
-+    #substituteInPlace plugins/AccountsService/CMakeLists.txt \
-+    #  --replace-fail 'CMAKE_INSTALL_DATADIR' 'CMAKE_INSTALL_FULL_DATADIR'
-+
-+    # NixOS-ify
-+
-+    # Use Nix flake instead of Canonical's Ubuntu logo
-+    rm qml/Launcher/graphics/home.svg
-+    ln -s ${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg qml/Launcher/graphics/home.svg
-+
-+    # Look up default wallpaper in current system
-+    substituteInPlace plugins/Utils/constants.cpp \
-+      --replace-fail '/usr/share/backgrounds' '/run/current-system/sw/share/wallpapers'
-+  '' + lib.optionalString finalAttrs.finalPackage.doCheck ''
-+    patchShebangs tests/whitespace/check_whitespace.py
++    substituteInPlace lomiri-session \
++      --replace-fail '/usr/libexec/Xwayland.lomiri' '${lib.getBin lomiri}/libexec/Xwayland.lomiri'
 +  '';
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    cmake
-+    glib # populates GSETTINGS_SCHEMAS_PATH
++    makeWrapper
 +    pkg-config
-+    wrapGAppsHook # XDG_DATA_DIRS wrapper flags for schemas
-+    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    ayatana-indicator-datetime
 +    bash
-+    boost
-+    cmake-extras
-+    dbus
-+    dbus-test-runner
 +    deviceinfo
-+    geonames
-+    glib
-+    glm
-+    gnome-desktop
-+    gsettings-qt
-+    gtk3
-+    libevdev
-+    libusermetrics
-+    libuuid
-+    lightdm_qt
-+    lomiri-api
-+    lomiri-app-launch
-+    lomiri-download-manager
-+    lomiri-indicator-network
-+    lomiri-schemas
-+    lomiri-system-settings-unwrapped
-+    lomiri-ui-toolkit
-+    maliit-keyboard
-+    mir
-+    pam
-+    properties-cpp
-+    protobuf
-+    qmenumodel
-+    qtbase
-+    qtdeclarative
-+    qtmir
-+    qtsvg
-+
-+    # QML import path
-+    biometryd
-+    hfd-service
-+    lomiri-notifications
-+    lomiri-settings-components
-+    lomiri-thumbnailer
-+    qtmultimedia
-+    telephony-service
++    dbus
++    inotify-tools
++    lomiri
++    systemd
 +  ];
-+
-+  nativeCheckInputs = [
-+    (python3.withPackages (ps: with ps; [
-+      python-dbusmock
-+    ]))
-+  ];
-+
-+  checkInputs = [
-+    libqtdbustest
-+    libqtdbusmock
-+  ];
-+
-+  # Need its flags
-+  dontWrapGApps = true;
-+
-+  # Manually calling, to avoid double & unnecessary wrapping
-+  dontWrapQtApps = true;
 +
 +  cmakeFlags = [
-+    (lib.cmakeBool "NO_TESTS" (!finalAttrs.finalPackage.doCheck))
++    # Requires lomiri-system-compositor -> not ported to Mir 2.x yet
++    (lib.cmakeBool "ENABLE_TOUCH_SESSION" false)
 +  ];
 +
 +  postInstall = ''
-+    install -Dm755 ../data/lomiri-greeter-wrapper $out/bin/lomiri-greeter-wrapper
-+  '';
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  preCheck = ''
-+    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
-+    export XDG_DATA_DIRS=${libqtdbusmock}/share
-+  '';
-+
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  postFixup = ''
-+    wrapQtApp $out/bin/lomiri
-+    wrapQtApp $out/bin/indicators-client
-+    wrapQtApp $out/bin/lomiri-mock-indicator-service
-+
-+    wrapProgram $out/bin/lomiri-greeter-wrapper \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils dbus deviceinfo glib ]} \
-+      --set LOMIRI_BINARY "$out/bin/lomiri"
-+
-+    wrapProgram $out/libexec/Xwayland.lomiri \
-+      --prefix PATH : ${lib.makeBinPath [ deviceinfo ]}
-+
-+    wrapProgram $out/libexec/lomiri-systemd-wrapper \
-+      --prefix PATH : ${lib.makeBinPath [ dbus ]}
++    patchShebangs $out/bin/lomiri-session
++    wrapProgram $out/bin/lomiri-session \
++      --prefix PATH : ${lib.makeBinPath [ deviceinfo inotify-tools lomiri ]}
 +  '';
 +
 +  passthru = {
++    providedSessions = [
++      "lomiri"
++      # not packaged/working yet
++      # "lomiri-touch"
++    ];
 +    updateScript = gitUpdater { };
-+    greeter = linkFarm "lomiri-greeter" [{
-+      path = "${finalAttrs.finalPackage}/share/lightdm/greeters/lomiri-greeter.desktop";
-+      name = "lomiri-greeter.desktop";
-+    }];
 +  };
 +
 +  meta = with lib; {
-+    description = "Shell of the Lomiri Operating environment";
-+    longDescription = ''
-+      Shell of the Lomiri Operating environment optimized for touch based human-machine interaction, but also supporting
-+      convergence (i.e. switching between tablet/phone and desktop mode).
-+
-+      Lomiri is the user shell driving Ubuntu Touch based mobile devices.
-+    '';
-+    homepage = "https://lomiri.com/";
-+    changelog = "https://gitlab.com/ubports/development/core/lomiri/-/blob/${finalAttrs.version}/ChangeLog";
++    description = "Integrates Lomiri desktop/touch sessions into display / session managers";
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-session";
++    changelog = "https://gitlab.com/ubports/development/core/lomiri-session/-/blob/${finalAttrs.version}/ChangeLog";
 +    license = licenses.gpl3Only;
-+    mainProgram = "lomiri";
++    mainProgram = "lomiri-session";
 +    maintainers = teams.lomiri.members;
 +    platforms = platforms.linux;
 +  };
 +})
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 4ac9a72eb7fb..4cd8b7e9a039 100644
+index 4cd8b7e9a039..76e0351e5a07 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -8,6 +8,7 @@ let
-     inherit (self) callPackage;
-   in {
-     #### Core Apps
-+    lomiri = callPackage ./applications/lomiri { };
-     lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };
-     lomiri-system-settings-security-privacy = callPackage ./applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix { };
-     lomiri-system-settings = callPackage ./applications/lomiri-system-settings/wrapper.nix { };
+@@ -17,6 +17,7 @@ let
+ 
+     #### Data
+     lomiri-schemas = callPackage ./data/lomiri-schemas { };
++    lomiri-session = callPackage ./data/lomiri-session { };
+     lomiri-sounds = callPackage ./data/lomiri-sounds { };
+     lomiri-wallpapers = callPackage ./data/lomiri-wallpapers { };
+     suru-icon-theme = callPackage ./data/suru-icon-theme { };

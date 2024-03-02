@@ -1,15 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Entire ente.io stack
-Date: Sat, 02 Mar 2024 16:22:34 +0000
-Message-ID: <292641.c1974842754@nixpkgs.nixlore.dev>
-In-Reply-To: <292641@nixpkgs.nixlore.dev>
-References: <292641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tray: fix crash on wayland
+Date: Sat, 02 Mar 2024 16:22:53 +0000
+Message-ID: <292809.r1912687982@nixpkgs.nixlore.dev>
+In-Reply-To: <292809@nixpkgs.nixlore.dev>
+References: <292809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292641#issuecomment-1974842754
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292809#pullrequestreview-1912687982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created an initial PR for the backend https://github.com/NixOS/nixpkgs/pull/292813
+Approved.
+
+see https://github.com/tsmetana/spotify-tray/blob/master/README.md#xwayland
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,22 +1,27 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.asciicast: fix build
-Date: Sat, 02 Mar 2024 00:04:02 +0000
-Message-ID: <291604.rc1509703939@nixpkgs.nixlore.dev>
-In-Reply-To: <291604.rc1509658809@nixpkgs.nixlore.dev>
-References: <291604@nixpkgs.nixlore.dev> <291604.rc1509658809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undbx: init at 0.22-unstable-2019-02-11
+Date: Sat, 02 Mar 2024 00:04:47 +0000
+Message-ID: <291663.rc1509704313@nixpkgs.nixlore.dev>
+In-Reply-To: <291663.rc1507518730@nixpkgs.nixlore.dev>
+References: <291663@nixpkgs.nixlore.dev> <291663.rc1507518730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291604#discussion_r1509703939
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291663#discussion_r1509704313
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -309,6 +309,7 @@ let
->    };
->  
->    packagesWithNativeBuildInputs = {
-> +    asciicast = [ pkgs.lzma pkgs.bzip2 pkgs.zlib pkgs.icu ];
+> diff --git a/pkgs/by-name/un/undbx/package.nix b/pkgs/by-name/un/undbx/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-leregcv3dv/D3WvFkYyjQePdKi4BgE0aj5PY6JiSKl8=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  makeFlags = [
+> +    "CC=cc"
+> +  ];
 
-yes, that's a good point, just did it :+1:
+As agreed with the upstream developer, I applied the patch for it. What I need to understand is to check if that undbx.hta generated on bin directory is needed or not. It seems to be a Visual Basic file, maybe intended for Windows environment.

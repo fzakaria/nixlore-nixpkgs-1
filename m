@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet-sdk_8: 8.0.101 -> 8.0.201, dotnet-sdk_7: 7.0.405 -> 7.0.406, dotnet-sdk: 6.0.418 -> 6.0.419
-Date: Sat, 02 Mar 2024 19:43:56 +0000
-Message-ID: <291656.c1974890675@nixpkgs.nixlore.dev>
-In-Reply-To: <291656@nixpkgs.nixlore.dev>
-References: <291656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add assertions for migration to `extraConfig`/`configPackages`
+Date: Sat, 02 Mar 2024 20:03:50 +0000
+Message-ID: <291946.c1974894764@nixpkgs.nixlore.dev>
+In-Reply-To: <291946@nixpkgs.nixlore.dev>
+References: <291946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291656#issuecomment-1974890675
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291946#issuecomment-1974894764
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't mind merging either of these PRs, so I took the draft tag off this one.  If anyone wants to review, it would be appreciated.  I'm just running `nixpkgs-review` on linux now.  It will fail to build on darwin w/ sandbox until #290684 goes in.
+Is it possible to add this to the backwards incompatible changes section in the release notes?
+
+I ran into this issue and checked the release notes, but I was unable to figure out how to use the new option, since `man configuration.nix` did not contain the referenced option (yet), since I wasn't able to build a nixos configuration containing that option :sweat_smile: 
+
+I did find this commit, which would help others experiencing the same.

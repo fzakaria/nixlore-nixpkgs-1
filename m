@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Sat, 02 Mar 2024 12:52:47 +0000
-Message-ID: <289587.c1974789332@nixpkgs.nixlore.dev>
-In-Reply-To: <289587@nixpkgs.nixlore.dev>
-References: <289587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.withPackages: build all outputs
+Date: Sat, 02 Mar 2024 13:32:28 +0000
+Message-ID: <289756.c1974798183@nixpkgs.nixlore.dev>
+In-Reply-To: <289756@nixpkgs.nixlore.dev>
+References: <289756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-1974789332
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289756#issuecomment-1974798183
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd also be fine to have it be marked broken for LLVM 16.  The attribute just needs to exist for silly reasons.  mlir is a good example of how to have a common package definition between multiple LLVM versions, btw.
+@GrahamcOfBorg build tests.texlive

@@ -1,51 +1,31 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] ayatana-indicator-messages: Fix desktop parsing
-Date: Sat, 02 Mar 2024 20:46:20 +0000
-Message-ID: <292872.patch.93e91c150ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] doc/release-notes: mention Lomiri availability
+Date: Sat, 02 Mar 2024 20:46:21 +0000
+Message-ID: <292872.patch.d59720a71024@nixpkgs.nixlore.dev>
 In-Reply-To: <292872@nixpkgs.nixlore.dev>
 References: <292872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872/commits/93e91c150ec90232f456137ad3bee44d6a9fe4b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872/commits/d59720a710244803b2152c370736246a1d3689d6
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not *great*, but a start.
-
-MessagingMenu has a function for mapping an app to desktop file data. This relies on GLib to parse the desktop file,
-which needs the binary from the 'Exec=' entry on PATH, otherwise it bails.
-
-messaging_menu_app_set_desktop_id calls g_desktop_app_info_new:
-https://github.com/AyatanaIndicators/ayatana-indicator-messages/blob/334668ad5ad33c6bd342f34b159dbcbed8c65df1/libmessaging-menu/messaging-menu-app.c#L245-L252
-
-Which, after some jumps inbetween, ends up in g_desktop_app_info_load_from_keyfile and calls g_find_program_for_path:
-https://github.com/GNOME/glib/blob/204a76669bd46c5eb656946e21bd746685c67174/gio/gdesktopappinfo.c#L1920-L1951
-
-Which uses PATH:
-https://github.com/GNOME/glib/blob/204a76669bd46c5eb656946e21bd746685c67174/glib/gutils.c#L371
 ---
- pkgs/by-name/ay/ayatana-indicator-messages/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
-index 936c39a7fdce..c630b1b4e4ad 100644
---- a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
-@@ -119,6 +119,15 @@ stdenv.mkDerivation (finalAttrs: {
-     chmod +w doc/reference/html/*
-   '';
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 5bfdec41b683..9fcfd6defc57 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -74,6 +74,8 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
  
-+  # Indicators that talk to it may issue requests to parse desktop files, which needs binaries in Exec on PATH
-+  # messaging_menu_app_set_desktop_id -> g_desktop_app_info_new -...-> g_desktop_app_info_load_from_keyfile -> g_find_program_for_path
-+  # When launched via systemd, PATH is very narrow
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --suffix PATH : '/run/current-system/sw/bin'
-+    )
-+  '';
+ - Plasma 6 is now available and can be installed with `services.xserver.desktopManager.plasma6.enable = true;`. Plasma 5 will likely be deprecated in the next release (24.11). Note that Plasma 6 runs as Wayland by default, and the X11 session needs to be explicitly selected if necessary.
+ 
++- The desktop mode of Lomiri (formerly known as Unity8), using Mir 2.x to function as a Wayland compositor, is now available and can be installed with `services.desktopManager.lomiri.enable = true`. Note that some core applications, services and indicators have yet to be packaged, and some functions may remain incomplete, but the base experience should be there.
 +
-   passthru = {
-     ayatana-indicators = [
-       "ayatana-indicator-messages"
+ ## New Services {#sec-release-24.05-new-services}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

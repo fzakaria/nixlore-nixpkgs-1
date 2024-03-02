@@ -1,17 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.18.0 -> 7.18.1
-Date: Sat, 02 Mar 2024 08:27:25 +0000
-Message-ID: <290550.r1912614209@nixpkgs.nixlore.dev>
-In-Reply-To: <290550@nixpkgs.nixlore.dev>
-References: <290550@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `hyprlock`
+Date: Sat, 02 Mar 2024 08:46:56 +0000
+Message-ID: <290334.c1974733115@nixpkgs.nixlore.dev>
+In-Reply-To: <290334@nixpkgs.nixlore.dev>
+References: <290334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290550#pullrequestreview-1912614209
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290334#issuecomment-1974733115
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey!
 
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+It is available on `unstable`: https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=Hyprlock

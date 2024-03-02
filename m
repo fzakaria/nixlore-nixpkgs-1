@@ -1,50 +1,74 @@
-From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
+From: "Alicimo" <Alicimo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] raspberrypiWirelessFirmware: unstable-2023-11-15 -> unstable-2024-02-26
-Date: Sat, 02 Mar 2024 21:22:30 +0000
-Message-ID: <292880.patch.02b05c0d32ca@nixpkgs.nixlore.dev>
-In-Reply-To: <292880@nixpkgs.nixlore.dev>
-References: <292880@nixpkgs.nixlore.dev>
+Subject: Missing flag for ROCM llama.cpp
+Date: Sat, 02 Mar 2024 21:23:14 +0000
+Message-ID: <292881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292880/commits/02b05c0d32cae323db949c7ad700308f94cca921
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292881
+X-GitHub-Login: Alicimo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/raspberrypi-wireless/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-index 386df843971c..b2125170db14 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-@@ -2,22 +2,22 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "raspberrypi-wireless-firmware";
--  version = "unstable-2023-11-15";
-+  version = "unstable-2024-02-26";
- 
-   srcs = [
-     (fetchFromGitHub {
-       name = "bluez-firmware";
-       owner = "RPi-Distro";
-       repo = "bluez-firmware";
--      rev = "d9d4741caba7314d6500f588b1eaa5ab387a4ff5";
--      hash = "sha256-CjbZ3t3TW/iJ3+t9QKEtM9NdQU7SwcUCDYuTmFEwvhU=";
-+      rev = "78d6a07730e2d20c035899521ab67726dc028e1c";
-+      hash = "sha256-KakKnOBeWxh0exu44beZ7cbr5ni4RA9vkWYb9sGMb8Q=";
-     })
-     (fetchFromGitHub {
-       name = "firmware-nonfree";
-       owner = "RPi-Distro";
-       repo = "firmware-nonfree";
--      rev = "88aa085bfa1a4650e1ccd88896f8343c22a24055";
--      hash = "sha256-Yynww79LPPkau4YDSLI6IMOjH64nMpHUdGjnCfIR2+M=";
-+      rev = "223ccf3a3ddb11b3ea829749fbbba4d65b380897";
-+      hash = "sha256-BGq0+cr+xBRwQM/LqiQuRWuZpQsKM5jfcrNCqWMuVzM=";
-     })
-   ];
- 
+The `llama.cpp` package appears to support ROCM. However, the current build misses a key build flag (`DAMDGPU_TARGETS`) where one specifies your GPU type. Without this, it runs with a default value. The build succeeds, but at runtime, the application will fail if your GPU is not of the default type.
+
+An example error log from this "bug" is documented within the llama.cpp repo here:
+https://github.com/ggerganov/llama.cpp/issues/3320
+
+### Steps To Reproduce
+Steps to reproduce the behaviour:
+1. Install `llama.cpp` with rocm support:
+```
+environment.systemPackages = with pkgs; [
+  (llama-cpp.override { rocmSupport = true; openblasSupport=false; })
+];
+```
+2. Download a suitable model, e.g. [model](https://huggingface.co/TheBloke/CodeLlama-7B-Instruct-GGUF)
+3.  `llama-cpp-server -m codellama-7b-instruct.Q4_K_M.gguf -ngl 35`
+
+Ran on AMD Radeon RX 6900 XT
+
+### Expected behavior
+
+The server should start.
+
+### Additional context
+
+Overriding is an easy solution, but I would prefer a solution built into nix-pkgs. e.g.,
+```
+((pkgs.llama-cpp.overrideAttrs (finalAttrs: previousAttrs: {
+    cmakeFlags = (previousAttrs.cmakeFlags ++ [ "-DAMDGPU_TARGETS=gfx1030" ]);
+    })).override { rocmSupport = true; openblasSupport=false; });
+```
+Note that "gfx1030" is obtained via `rocminfo` and could be extracted at runtime when not set by the user, i.e., the user would only specify `rocmSupport = true`. e.g.,
+
+`rocminfo | grep gfx | head -1 | awk '{print $2}'`
+
+### Notify maintainers
+
+@dit7ya
+@elohmeier
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.2596.c1be43e8e837`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292881

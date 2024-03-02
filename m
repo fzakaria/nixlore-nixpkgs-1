@@ -1,19 +1,15 @@
-From: "Bruno Rodrigues" <brodriguesco@protonmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.gpg: fixed build
-Date: Sat, 02 Mar 2024 21:53:33 +0000
-Message-ID: <292887.patch.1d5782dbd425@nixpkgs.nixlore.dev>
-In-Reply-To: <292887@nixpkgs.nixlore.dev>
-References: <292887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amazon-ec2-amis: Add NixOS 23.11
+Date: Sat, 02 Mar 2024 21:54:00 +0000
+Message-ID: <292886.c1974918718@nixpkgs.nixlore.dev>
+In-Reply-To: <292886@nixpkgs.nixlore.dev>
+References: <292886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292887/commits/1d5782dbd42522172e74cb281ccd64525fff670b
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292886#issuecomment-1974918718
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 40390 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1d5782dbd42522172e74cb281ccd64525fff670b.patch
+This might warrant a release note. But how does that work with backports? Do I want to backport the release note too?

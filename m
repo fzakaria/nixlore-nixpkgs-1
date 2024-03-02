@@ -1,24 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] megacmd: disable freeimage
-Date: Sat, 02 Mar 2024 14:43:59 +0000
-Message-ID: <292794.rc1509986913@nixpkgs.nixlore.dev>
+Date: Sat, 02 Mar 2024 14:44:12 +0000
+Message-ID: <292794.rc1509986944@nixpkgs.nixlore.dev>
 In-Reply-To: <292794.patch.8d8b1c398650@nixpkgs.nixlore.dev>
 References: <292794@nixpkgs.nixlore.dev> <292794.patch.8d8b1c398650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292794#discussion_r1509986913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292794#discussion_r1509986944
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
-> @@ -8,7 +8,7 @@
->    # build fails with latest ffmpeg, see https://github.com/meganz/MEGAcmd/issues/523.
->    # to be re-enabled when patch available
->    # , ffmpeg
-> -, freeimage
-> +# , freeimage
+> @@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+>      cryptopp
+>      curl
+>      # ffmpeg
+> -    freeimage
+> +    # freeimage
 
 ```suggestion
 ```

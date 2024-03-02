@@ -1,27 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Sat, 02 Mar 2024 09:34:53 +0000
-Message-ID: <292667.rc1509936113@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.rc1509629110@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.rc1509629110@nixpkgs.nixlore.dev>
+Subject: Re: KDE Modules are missing in Plasma 6
+Date: Sat, 02 Mar 2024 09:39:14 +0000
+Message-ID: <292665.c1974747385@nixpkgs.nixlore.dev>
+In-Reply-To: <292665@nixpkgs.nixlore.dev>
+References: <292665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1509936113
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292665#issuecomment-1974747385
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -21,15 +21,17 @@
-> [...]
->  let
-> -  defaultVersion = "2023.07.02";
-> +  defaultVersion = "2024.01";
->    defaultSrc = fetchurl {
->      url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
-> -    hash = "sha256-a2pIWBwUq7D5W9h8GvTXQJIkBte4AQAqn5Ryf93gIdU=";
-> +    hash = "sha256-uZYR8e0je/NUG9yENLaMlqbgWWcGH5kkQ8swqr6+9bM=";
->    };
-
-#292757 is ready for review :)
+No its the new plasmoidviewer
+`plasmoidviewer --version` gives me version 6.0.0
+and its the viewer from "pkgs.kdePackages.plasma-sdk"

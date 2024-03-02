@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SearXNG service: Categories are always alphabetically sorted
-Date: Fri, 01 Mar 2024 23:56:04 +0000
-Message-ID: <292648.c1974097784@nixpkgs.nixlore.dev>
-In-Reply-To: <292648@nixpkgs.nixlore.dev>
-References: <292648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.7.0 -> 0.7.1
+Date: Sat, 02 Mar 2024 00:05:21 +0000
+Message-ID: <292679.r1912314772@nixpkgs.nixlore.dev>
+In-Reply-To: <292679@nixpkgs.nixlore.dev>
+References: <292679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292648#issuecomment-1974097784
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292679#pullrequestreview-1912314772
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The categories should be in the order they are specified in the config file.
+Approved.
 
-Are you sure this is the intended effect? AFAIK the objects in JSON are unordered, so it shouldn't matter in which order you write the name/value pairs.
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>

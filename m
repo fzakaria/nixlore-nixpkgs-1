@@ -1,10 +1,12 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pyp: 1.1.0 -> 1.2.0
-Date: Sat, 02 Mar 2024 01:24:50 +0000
-Message-ID: <292693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pyp: refactor
+Date: Sat, 02 Mar 2024 01:24:51 +0000
+Message-ID: <292693.patch.9f3840785bed@nixpkgs.nixlore.dev>
+In-Reply-To: <292693@nixpkgs.nixlore.dev>
+References: <292693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292693/commits/9f3840785bed83234dd27b293ad30b38e4aece29
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,41 +19,214 @@ Content-Transfer-Encoding: 8bit
 - get rid of nested with
 - set pyproject
 - set meta.mainProgram
-
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/286964 and https://github.com/NixOS/nixpkgs/pull/294107 until better idea
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/py/pyp/package.nix               |  51 ---------
+ .../python-modules/pyp/default.nix            | 104 ++++++++++--------
+ pkgs/top-level/all-packages.nix               |   3 +
+ pkgs/top-level/python-packages.nix            |   2 +-
+ 4 files changed, 62 insertions(+), 98 deletions(-)
+ delete mode 100644 pkgs/by-name/py/pyp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292693
-base-commit: 4387bbfaaac6349ff8ee884aa86624909243c514
+diff --git a/pkgs/by-name/py/pyp/package.nix b/pkgs/by-name/py/pyp/package.nix
+deleted file mode 100644
+index 1ba4629220db..000000000000
+--- a/pkgs/by-name/py/pyp/package.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
+-, bc
+-, jq
+-}:
+-
+-let
+-  version = "1.1.0";
+-in python3.pkgs.buildPythonApplication {
+-  pname = "pyp";
+-  inherit version;
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "hauntsaninja";
+-    repo = "pyp";
+-    rev = "v${version}";
+-    hash = "sha256-A1Ip41kxH17BakHEWEuymfa24eBEl5FIHAWL+iZFM4I=";
+-  };
+-
+-  nativeBuildInputs = [
+-    python3.pkgs.flit-core
+-  ];
+-
+-  nativeCheckInputs = [
+-    python3.pkgs.pytestCheckHook
+-    bc
+-    jq
+-  ];
+-
+-  # without this, the tests fail because they are unable to find the pyp tool
+-  # itself...
+-  preCheck = ''
+-     _OLD_PATH_=$PATH
+-     PATH=$out/bin:$PATH
+-  '';
+-
+-  # And a cleanup
+-  postCheck = ''
+-    PATH=$_OLD_PATH_
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/hauntsaninja/pyp";
+-    description = "Easily run Python at the shell";
+-    changelog = "https://github.com/hauntsaninja/pyp/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pyp/default.nix b/pkgs/development/python-modules/pyp/default.nix
+index 49f4c0a96577..48b49ae6ddcc 100644
+--- a/pkgs/development/python-modules/pyp/default.nix
++++ b/pkgs/development/python-modules/pyp/default.nix
+@@ -1,56 +1,68 @@
+ { lib
++, astunparse
++, bc
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pytestCheckHook
+-, coreutils
+-, pythonOlder
+-, astunparse
+ , flit-core
+ , jq
+-, bc
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+-buildPythonPackage rec {
+-  pname = "pyp";
+-  version = "1.2.0";
+-  format = "pyproject";
++let
++  finalAttrs = {
++    pname = "pyp";
++    version = "1.2.0";
+ 
+-  disabled = pythonOlder "3.6";
++    src = fetchFromGitHub {
++      owner = "hauntsaninja";
++      repo = "pyp";
++      rev = "refs/tags/v${finalAttrs.version}";
++      hash = "sha256-hnEgqWOIVj2ugOhd2aS9IulfkVnrlkhwOtrgH4qQqO8=";
++    };
+ 
+-  src = fetchFromGitHub {
+-    owner = "hauntsaninja";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-hnEgqWOIVj2ugOhd2aS9IulfkVnrlkhwOtrgH4qQqO8=";
+-  };
++    pyproject = true;
+ 
+-  nativeBuildInputs = [
+-    flit-core
+-  ];
+-
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [
+-    astunparse
+-  ];
+-
+-  preCheck = ''
+-    export PATH=$out/bin:$PATH
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    coreutils
+-    jq
+-    bc
+-  ];
+-
+-  pythonImportsCheck = [
+-    "pyp"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Easily run Python at the shell! Magical, but never mysterious";
+-    homepage = "https://github.com/hauntsaninja/pyp";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ rmcgibbo ];
+-   };
+-}
++    disabled = pythonOlder "3.6";
++
++    nativeBuildInputs = [
++      flit-core
++    ];
++
++    nativeCheckInputs = [
++      pytestCheckHook
++      bc
++      jq
++    ];
++
++    propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [
++      astunparse
++    ];
++
++    pythonImportsCheck = [
++      "pyp"
++    ];
++
++    # without this, the tests fail because they are unable to find the pyp tool
++    # itself...
++    preCheck = ''
++      _OLD_PATH_=$PATH
++      PATH=$out/bin:$PATH
++   '';
++
++    # And a cleanup!
++    postCheck = ''
++      PATH=$_OLD_PATH_
++    '';
++
++    meta = {
++      homepage = "https://github.com/hauntsaninja/pyp";
++      description = "Easily run Python at the shell";
++      changelog = "https://github.com/hauntsaninja/pyp/blob/${finalAttrs.version}/CHANGELOG.md";
++      license = with lib.licenses; [ mit ];
++      mainProgram = "pyp";
++      maintainers = with lib.maintainers; [ rmcgibbo AndersonTorres ];
++    };
++  };
++in
++buildPythonPackage finalAttrs
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bed825679f8c..839bb25e44e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12341,6 +12341,9 @@ with pkgs;
+ 
+   pywal = with python3Packages; toPythonApplication pywal;
+ 
++  # pyp: tests fail on Python 3.11 -- why?
++  pyp = with python310Packages; toPythonApplication pyp;
++
+   pystring = callPackage ../development/libraries/pystring { };
+ 
+   raysession = python3Packages.callPackage ../applications/audio/raysession {};
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 377d5e2587d1..b57def8367b5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11160,7 +11160,7 @@ self: super: with self; {
+   pyomo = callPackage ../development/python-modules/pyomo { };
+ 
+   pyp = callPackage ../development/python-modules/pyp {
+-    inherit (pkgs) jq;
++    inherit (pkgs) bc jq;
+   };
+ 
+   pypng = callPackage ../development/python-modules/pypng { };

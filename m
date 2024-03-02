@@ -1,72 +1,52 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_xournalpp:_1.2.2_=E2=86=92_1.2.3?=
-Date: Sat, 02 Mar 2024 11:00:21 +0000
-Message-ID: <292764.patch.242824fbf064@nixpkgs.nixlore.dev>
-In-Reply-To: <292764@nixpkgs.nixlore.dev>
-References: <292764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] catamaran: init at 2024-03-02
+Date: Sat, 02 Mar 2024 11:03:27 +0000
+Message-ID: <292765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292764/commits/242824fbf0648131100daa6737bf3e2b92e60560
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292765
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/xournalpp/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+## Description of changes
+I have added a new font package called catamaran which is meant to close #291875.
 
-diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
-index 923ee5deda13..7ff575acab66 100644
---- a/pkgs/applications/graphics/xournalpp/default.nix
-+++ b/pkgs/applications/graphics/xournalpp/default.nix
-@@ -7,6 +7,7 @@
- , pkg-config
- 
- , alsa-lib
-+, binutils
- , glib
- , gsettings-desktop-schemas
- , gtk3
-@@ -25,16 +26,22 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xournalpp";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "xournalpp";
--    repo = pname;
-+    repo = "xournalpp";
-     rev = "v${version}";
--    sha256 = "sha256-6ND0Y+TzdN2rRI10cusgSK1sYMC55Wn5qFCHP4hsdes=";
-+    sha256 = "sha256-8UAAX/kixqiY9zEYs5eva0G2K2vlfnYd1yyVHMSfSeY=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace src/util/Stacktrace.cpp \
-+      --replace-fail "addr2line" "${binutils}/bin/addr2line"
-+  '';
-+
-   nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
-+
-   buildInputs =
-     lib.optionals stdenv.isLinux [
-       alsa-lib
-@@ -56,8 +63,6 @@ stdenv.mkDerivation rec {
- 
-   buildFlags = [ "translations" ];
- 
--  hardeningDisable = [ "format" ];
--
-   meta = with lib; {
-     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
-     homepage    = "https://xournalpp.github.io/";
-@@ -65,5 +70,6 @@ stdenv.mkDerivation rec {
-     license     = licenses.gpl2Plus;
-     maintainers = with maintainers; [ andrew-d sikmir ];
-     platforms   = platforms.unix;
-+    mainProgram = "xournalpp";
-   };
- }
+GitHub page: https://fonts.google.com/specimen/Catamaran
+
+Source used: https://www.1001fonts.com/download/catamaran.zip
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292765
+base-commit: 99b0b9a3c2f2131c329118b5fa62de48ccb9727a

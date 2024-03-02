@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltris: 1.2.7 -> 1.2.8
-Date: Fri, 01 Mar 2024 18:44:30 +0000
-Message-ID: <290091.closed.1709318670@nixpkgs.nixlore.dev>
-In-Reply-To: <290091@nixpkgs.nixlore.dev>
-References: <290091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sopwith: init at 2.3.0
+Date: Sat, 02 Mar 2024 08:53:58 +0000
+Message-ID: <290116.merged.1709369638@nixpkgs.nixlore.dev>
+In-Reply-To: <290116@nixpkgs.nixlore.dev>
+References: <290116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290091
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290116
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7e1f7217d50441101706ddd9db20c8b8f1e40979.

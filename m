@@ -1,79 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.thttp: init at 1.3.0
-Date: Sat, 02 Mar 2024 15:01:46 +0000
-Message-ID: <292805.patch.4361e1f948bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ready-check: init at 1.2.5
+Date: Sat, 02 Mar 2024 15:01:47 +0000
+Message-ID: <292805.patch.95ae67ded0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <292805@nixpkgs.nixlore.dev>
 References: <292805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292805/commits/4361e1f948bb1df4ca951ce8912d4e61437fb5ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292805/commits/95ae67ded0b6adc3bc20946ca4d2bf7e24bf7c38
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lightweight wrapper around urllib
+Tool to check readiness of websites
 
-https://github.com/sesh/thttp
+https://github.com/sesh/ready
 ---
- .../python-modules/thttp/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/thttp/default.nix
+ pkgs/by-name/re/ready-check/package.nix | 40 +++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/re/ready-check/package.nix
 
-diff --git a/pkgs/development/python-modules/thttp/default.nix b/pkgs/development/python-modules/thttp/default.nix
+diff --git a/pkgs/by-name/re/ready-check/package.nix b/pkgs/by-name/re/ready-check/package.nix
 new file mode 100644
-index 000000000000..0e42f2a0c23a
+index 000000000000..410c4c188a40
 --- /dev/null
-+++ b/pkgs/development/python-modules/thttp/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/re/ready-check/package.nix
+@@ -0,0 +1,40 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, setuptools
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "thttp";
-+  version = "1.3.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "ready-check";
++  version = "1.2.5";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "sesh";
-+    repo = "thttp";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-e15QMRMpTcWo8TfH3tk23ybSlXFb8F4B/eqAp9oyK8g=";
++    repo = "ready";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eerYxpn1f+d1PQJCDlH9kD1KKlkL/dQFUpbSRcNoXlI=";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    setuptools
 +  ];
 +
++  propagatedBuildInputs = with python3.pkgs; [
++    beautifulsoup4
++    thttp
++    tld
++  ];
++
 +  pythonImportsCheck = [
-+    "thttp"
++    "ready"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A lightweight wrapper around urllib";
-+    homepage = "https://github.com/sesh/thttp";
-+    changelog = "https://github.com/sesh/thttp/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Tool to check readiness of websites";
++    homepage = "https://github.com/sesh/ready";
++    changelog = "https://github.com/sesh/ready/releases/tag/v${version}";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ fab ];
++    mainProgram = "ready";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d2fceb9e64e6..017e5c16f15e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14641,6 +14641,8 @@ self: super: with self; {
- 
-   throttler = callPackage ../development/python-modules/throttler { };
- 
-+  thttp = callPackage ../development/python-modules/thttp { };
-+
-   tkinter = callPackage ../development/python-modules/tkinter {
-     py = python.override { x11Support=true; };
-   };

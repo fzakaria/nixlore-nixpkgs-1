@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymatgen: 2022.3.29 -> 2024.2.23, enable tests
-Date: Sat, 02 Mar 2024 13:57:31 +0000
-Message-ID: <291386.merged.1709387851@nixpkgs.nixlore.dev>
-In-Reply-To: <291386@nixpkgs.nixlore.dev>
-References: <291386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mediafile: 0.10.1 -> 0.12.0
+Date: Sat, 02 Mar 2024 14:02:47 +0000
+Message-ID: <291184.c1974804288@nixpkgs.nixlore.dev>
+In-Reply-To: <291184@nixpkgs.nixlore.dev>
+References: <291184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291386
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291184#issuecomment-1974804288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98ecb2aed7c173d590c5599445df67b365c74fb3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3556

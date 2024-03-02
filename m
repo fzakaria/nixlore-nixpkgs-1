@@ -1,38 +1,21 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbe: patch /tmp to ${TMPDIR:-/tmp} on tests and enable parallel building
-Date: Sat, 02 Mar 2024 11:40:50 +0000
-Message-ID: <292660.c1974773008@nixpkgs.nixlore.dev>
-In-Reply-To: <292660@nixpkgs.nixlore.dev>
-References: <292660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add missing closing parens
+Date: Sat, 02 Mar 2024 11:41:37 +0000
+Message-ID: <292773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292660#issuecomment-1974773008
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292773
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292660` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://xkcd.com/859
 
-  1 package marked as broken and skipped:
+## Description of changes
 
-- himitsu-firefox
+Update documentation on `autoFormat`, adding the closing parens.
 
-  16 packages built:
-
-- bonsai
-- hare
-- hare.man
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-json
-- hareThirdParty.hare-png
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- harec
-- haredo
-- haredo.man
-- himitsu
-- qbe
-- treecat
-- treecat.man
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292773
+base-commit: d2c93188e2b954519f218cc3c4f33bc66a5804d3

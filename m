@@ -1,15 +1,17 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sdkmanager package bug: ANDROID_HOME environment variable is not set correctly
-Date: Sat, 02 Mar 2024 05:34:21 +0000
-Message-ID: <292695.c1974326005@nixpkgs.nixlore.dev>
-In-Reply-To: <292695@nixpkgs.nixlore.dev>
-References: <292695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-lsp-ruff: 2.1.0 -> 2.2.0
+Date: Sat, 02 Mar 2024 05:36:51 +0000
+Message-ID: <292635.r1912582764@nixpkgs.nixlore.dev>
+In-Reply-To: <292635@nixpkgs.nixlore.dev>
+References: <292635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292695#issuecomment-1974326005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292635#pullrequestreview-1912582764
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is expected. You need to set ANDROID_HOME to tell it where you want to install sdk.
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>

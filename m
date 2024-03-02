@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
-Date: Sat, 02 Mar 2024 08:36:49 +0000
-Message-ID: <292632.c1974719903@nixpkgs.nixlore.dev>
-In-Reply-To: <292632@nixpkgs.nixlore.dev>
-References: <292632@nixpkgs.nixlore.dev>
+Subject: Re: KDE Modules are missing in Plasma 6
+Date: Sat, 02 Mar 2024 08:37:06 +0000
+Message-ID: <292665.c1974720442@nixpkgs.nixlore.dev>
+In-Reply-To: <292665@nixpkgs.nixlore.dev>
+References: <292665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-1974719903
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292665#issuecomment-1974720442
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can people affected by this please test https://github.com/NixOS/nixpkgs/pull/292748 ?
+And what do I set in the env? Sorry this is my first try to do something with qt.

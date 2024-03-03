@@ -1,18 +1,17 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Modules are missing in Plasma 6
-Date: Sun, 03 Mar 2024 11:45:53 +0000
-Message-ID: <292665.c1975132948@nixpkgs.nixlore.dev>
-In-Reply-To: <292665@nixpkgs.nixlore.dev>
-References: <292665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdrop: 0.4.4 -> 0.5.0
+Date: Sun, 03 Mar 2024 11:48:53 +0000
+Message-ID: <292824.c1975133658@nixpkgs.nixlore.dev>
+In-Reply-To: <292824@nixpkgs.nixlore.dev>
+References: <292824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292665#issuecomment-1975132948
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292824#issuecomment-1975133658
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats the same what happened by me. This error is from the removed module "org.kde.plasma.calender" as @K900 mentioned here:
-> `org.kde.kcoreaddons` should be in `${kdePackages.kcoreaddons}/lib/qt-6/qml`, but I think you have a bigger problem here: `org.kde.plasma.calendar` is no longer a thing.
+> Oh if it's not in 23.11 at all you'll find that the auto-backport of this PR will fail (as the package's initial addition and all prior bumps will be missing) - so you'd have to put a PR together manually using `git cherry-pick -xe ...` of all these commits.
 
-The other repo I mentioned has the "kcoreaddons" problem. Maybe you can try this as well?
+Ok, then i'll remove it, thanks.

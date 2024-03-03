@@ -1,15 +1,16 @@
-From: "mahadisabot" <mahadisabot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Sun, 03 Mar 2024 14:53:40 +0000
-Message-ID: <286522.c1975187917@nixpkgs.nixlore.dev>
-In-Reply-To: <286522@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mesa: reword expression
+Date: Sun, 03 Mar 2024 15:22:16 +0000
+Message-ID: <286071.c1975195714@nixpkgs.nixlore.dev>
+In-Reply-To: <286071@nixpkgs.nixlore.dev>
+References: <286071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1975187917
-X-GitHub-Login: mahadisabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071#issuecomment-1975195714
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-where can I get the iso which includes plasma 6?
+YAY! Zero rebuilds!
+Now the argset...

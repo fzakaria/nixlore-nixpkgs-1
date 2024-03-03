@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.6.0 -> 2.6.2
-Date: Sun, 03 Mar 2024 07:50:51 +0000
-Message-ID: <292430.c1975077032@nixpkgs.nixlore.dev>
-In-Reply-To: <292430@nixpkgs.nixlore.dev>
-References: <292430@nixpkgs.nixlore.dev>
+Subject: Re: steam: tcmalloc issue in older native source games
+Date: Sun, 03 Mar 2024 10:11:48 +0000
+Message-ID: <292139.c1975111081@nixpkgs.nixlore.dev>
+In-Reply-To: <292139@nixpkgs.nixlore.dev>
+References: <292139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292430#issuecomment-1975077032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292139#issuecomment-1975111081
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Also affects SteamVR: https://github.com/ValveSoftware/SteamVR-for-Linux/issues/579#issuecomment-1907231748
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3565
+New version of Mesa uses `aligned_alloc`, which isn't implemented in TF2/SteamVR provided `tcmalloc.so`, thus this memory allocation is done using NixOS's glibc
+
+However, after Mesa finished using this allocation, it tries to free memory using `tcmalloc.so`, and `tcmalloc` has no idea about this allocation, because it was done by other allocator (`Attempt to free invalid pointer`)
+
+> Thats weird, If i use an older generation TF2 launches perfectly fine, but not on a newer generation
+
+This is caused by updated Mesa.

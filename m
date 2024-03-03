@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.iteration-utilities: 0.12.0 -> 0.12.1
-Date: Sun, 03 Mar 2024 14:49:53 +0000
-Message-ID: <292936.merged.1709477393@nixpkgs.nixlore.dev>
-In-Reply-To: <292936@nixpkgs.nixlore.dev>
-References: <292936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Sun, 03 Mar 2024 14:50:02 +0000
+Message-ID: <292993.c1975186928@nixpkgs.nixlore.dev>
+In-Reply-To: <292993@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292936
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-1975186928
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef91e68866bac0be05df0fe8c880eb5f6da463c4.
+> Hmm, try running `nix-instantiate -A postgresql --argstr system x86_64-darwin`? Or whatever attribute is affected. Then you may be able to debug the problem locally.
+> 
+> You don't need such hardware for the evaluation itself, that only gets relevant when it comes to building stuff, but the ofborg error looks like it didn't even get to that.
+
+Ah right, thanks for the hint. Both `postgresql` and `postgresql.tests` evaluate fine for `x86_64-darwin` for me locally. Thus, I assume this error is random noise and not related to this PR:
+
+```
+error: cannot connect to socket at '/nix/var/nix/gc-socket/socket': No such file or directory
+```

@@ -1,46 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: drop redundant `disable-warnings-if-gcc13`
-Date: Sun, 03 Mar 2024 15:14:07 +0000
-Message-ID: <293027.c1975193631@nixpkgs.nixlore.dev>
-In-Reply-To: <293027@nixpkgs.nixlore.dev>
-References: <293027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_xournalpp:_1.2.2_=E2=86=92_1.2.3?=
+Date: Sun, 03 Mar 2024 15:18:35 +0000
+Message-ID: <292764.rc1510296960@nixpkgs.nixlore.dev>
+In-Reply-To: <292764.rc1509951806@nixpkgs.nixlore.dev>
+References: <292764@nixpkgs.nixlore.dev> <292764.rc1509951806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293027#issuecomment-1975193631
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292764#discussion_r1510296960
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36395,7 +36395,7 @@ with pkgs;
+>      inherit (gnome2) libgnomecanvas;
+>    };
+>  
+> -  xournalpp = callPackage ../applications/graphics/xournalpp {
+> +  xournalpp = darwin.apple_sdk_11_0.callPackage ../applications/graphics/xournalpp {
 
-  28 packages built:
-
-- linuxKernel.packages.linux_4_19.virtualbox
-- linuxKernel.packages.linux_4_19_hardened.virtualbox
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_10_hardened.virtualbox
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_5_15_hardened.virtualbox
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxKernel.packages.linux_5_4_hardened.virtualbox
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_1_hardened.virtualbox
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_6_hardened.virtualbox)
-- linuxKernel.packages.linux_6_7.virtualbox
-- linuxKernel.packages.linux_6_7_hardened.virtualbox
-- linuxKernel.packages.linux_latest_libre.virtualbox
-- linuxKernel.packages.linux_libre.virtualbox
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
-- linuxKernel.packages.linux_zen.virtualbox
-- virtualbox
-- virtualbox.modsrc
-- virtualboxHardened
-- virtualboxHardened.modsrc
-- virtualboxHeadless
-- virtualboxHeadless.modsrc
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
+No, it's not caused by binutils. Darwin build is broken on master as well:
+```
+xournalpp> CMake Error at cmake/find/FindCXX17.cmake:39 (message):
+xournalpp>   optional header not found
+xournalpp> Call Stack (most recent call first):
+xournalpp>   CMakeLists.txt:80 (find_package)
+```

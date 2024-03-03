@@ -1,8 +1,8 @@
 From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Sun, 03 Mar 2024 09:37:27 +0000
-Message-ID: <287908.closed.1709458647@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 09:37:52 +0000
+Message-ID: <287908.reopened.1709458672@nixpkgs.nixlore.dev>
 In-Reply-To: <287908@nixpkgs.nixlore.dev>
 References: <287908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

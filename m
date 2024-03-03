@@ -1,51 +1,35 @@
-From: "kuznetsss" <kuznetsss@users.noreply.github.com>
+From: "Sergey" <kuzzz99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-agecrypt: init at unstable-2023-07-14
-Date: Sun, 03 Mar 2024 16:35:06 +0000
-Message-ID: <293046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer-list: add kuznetsss
+Date: Sun, 03 Mar 2024 16:35:07 +0000
+Message-ID: <293046.patch.2735157bd91b@nixpkgs.nixlore.dev>
+In-Reply-To: <293046@nixpkgs.nixlore.dev>
+References: <293046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293046/commits/2735157bd91b2caeca304ab43ac28b8682f2bfd0
 X-GitHub-Login: kuznetsss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[git-agecrypt](https://github.com/vlaci/git-agecrypt) is a tool for transparent encryption and decryption files in git repository. It is An alternative to [git-crypt](https://github.com/AGWA/git-crypt) using [age](https://age-encryption.org/) instead of GPG.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I manually checked that `git-agecrypt` from the new package works as expected.
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293046
-base-commit: b84070cc7a04110eba591c3b25aad0c4cdc854be
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 766a1985abfa..beda679ca36a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10538,6 +10538,12 @@
+     githubId = 449813;
+     name = "Roman Kuznetsov";
+   };
++  kuznetsss = {
++    email = "kuzzz99@gmail.com";
++    github = "kuznetsss";
++    githubId = 15742918;
++    name = "Sergey Kuznetsov";
++  };
+   kwohlfahrt = {
+     email = "kai.wohlfahrt@gmail.com";
+     github = "kwohlfahrt";

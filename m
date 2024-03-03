@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] persepolis: 3.2.0 -> 4.0.1
-Date: Sun, 03 Mar 2024 19:04:14 +0000
-Message-ID: <292837.c1975265427@nixpkgs.nixlore.dev>
-In-Reply-To: <292837@nixpkgs.nixlore.dev>
-References: <292837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
+Date: Sun, 03 Mar 2024 19:13:28 +0000
+Message-ID: <292873.rc1510355502@nixpkgs.nixlore.dev>
+In-Reply-To: <292873.patch.d9188fc882a4@nixpkgs.nixlore.dev>
+References: <292873@nixpkgs.nixlore.dev> <292873.patch.d9188fc882a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837#issuecomment-1975265427
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#discussion_r1510355502
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/tabby.nix b/nixos/modules/services/misc/tabby.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +        lib.mdDoc "Server for local large language models"
+> +      );
+> +
+> +      package = lib.mkPackageOption pkgs "tabby" { };
+> +
+> +      port = lib.mkOption {
+> +        type = types.port;
+> +        default = 11434;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3571
+this seems to conflict with `services.ollama`'s default

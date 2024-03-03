@@ -1,34 +1,17 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sane: fix disabling backends which are subwords of other backends
-Date: Sun, 03 Mar 2024 14:26:43 +0000
-Message-ID: <293022.patch.d5850d5c60f9@nixpkgs.nixlore.dev>
-In-Reply-To: <293022@nixpkgs.nixlore.dev>
-References: <293022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: 2023.07.02 -> 2024.01
+Date: Sun, 03 Mar 2024 14:29:23 +0000
+Message-ID: <292757.r1912998346@nixpkgs.nixlore.dev>
+In-Reply-To: <292757@nixpkgs.nixlore.dev>
+References: <292757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293022/commits/d5850d5c60f9024f852701e58f245266a471d03f
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292757#pullrequestreview-1912998346
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/292159
----
- pkgs/applications/graphics/sane/config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR triggers a mass rebuild (all Linux kernels for some reason), consider changing target branch to `staging` (using instructions at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging to not ping a lot of people).
 
-diff --git a/pkgs/applications/graphics/sane/config.nix b/pkgs/applications/graphics/sane/config.nix
-index 8c7b94faca6c..0405eeb05c2c 100644
---- a/pkgs/applications/graphics/sane/config.nix
-+++ b/pkgs/applications/graphics/sane/config.nix
-@@ -29,8 +29,8 @@ installSanePath = path: ''
-       fi
-     '';
-     disableBackend = backend: ''
--      grep -q '${backend}' $out/etc/sane.d/dll.conf || { echo '${backend} is not a default plugin in $SANE_CONFIG_DIR/dll.conf'; exit 1; }
--      substituteInPlace $out/etc/sane.d/dll.conf --replace '${backend}' '# ${backend} disabled in nixos config'
-+      grep -w -q '${backend}' $out/etc/sane.d/dll.conf || { echo '${backend} is not a default plugin in $SANE_CONFIG_DIR/dll.conf'; exit 1; }
-+      sed -i 's/\b${backend}\b/# ${backend} disabled by nixos config/' $out/etc/sane.d/dll.conf
-     '';
- in
- stdenv.mkDerivation {
+Also, rename your commit and PR to `uboot: 2023.07.02 -> 2024.01` to fit commit conventions (https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).

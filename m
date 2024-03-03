@@ -1,58 +1,101 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] krr: init at 1.7.0
-Date: Sun, 03 Mar 2024 19:04:28 +0000
-Message-ID: <293068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prometheus-api-client: init at 0.5.5
+Date: Sun, 03 Mar 2024 19:04:29 +0000
+Message-ID: <293068.patch.404595c57b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <293068@nixpkgs.nixlore.dev>
+References: <293068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293068/commits/404595c57b9c30e56792ea18f3e0c3ef3dd45407
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Robusta KRR (Kubernetes Resource Recommender) is a CLI tool for optimizing
-resource allocation in Kubernetes clusters. It gathers pod usage data from
-Prometheus and recommends requests and limits for CPU and memory. This reduces
-costs and improves performance.
-
-https://github.com/robusta-dev/krr
-
-Also add its dependencies:
-- **prometheus-api-client: init at 0.5.5**
-- **prometrix: init at unstable-2024-02-20**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../prometheus-api-client/default.nix         | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/prometheus-api-client/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293068
-base-commit: c981cb00dd1a78970addf91aa8c381a8c45fddb4
+diff --git a/pkgs/development/python-modules/prometheus-api-client/default.nix b/pkgs/development/python-modules/prometheus-api-client/default.nix
+new file mode 100644
+index 000000000000..842b4c0b22ab
+--- /dev/null
++++ b/pkgs/development/python-modules/prometheus-api-client/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, dateparser
++, httmock
++, matplotlib
++, numpy
++, pandas
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "prometheus-api-client";
++  version = "0.5.5";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "4n4nd";
++    repo = "prometheus-api-client-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-tUu0+ZUOFxBCj//lHhNm88rhFbS01j1x508+nqIkCfQ=";
++  };
++
++  propagatedBuildInputs = [
++    dateparser
++    matplotlib
++    numpy
++    pandas
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
++    httmock
++  ];
++
++  disabledTestPaths = [
++    "tests/test_prometheus_connect.py"
++  ];
++
++  pythonImportsCheck = [
++    "prometheus_api_client"
++  ];
++
++
++  meta = with lib; {
++    description = "A Python wrapper for the Prometheus HTTP API";
++    longDescription = ''
++      The prometheus-api-client library consists of multiple modules which
++      assist in connecting to a Prometheus host, fetching the required metrics
++      and performing various aggregation operations on the time series data.
++    '';
++    homepage = "https://github.com/4n4nd/prometheus-api-client-python";
++    changelog = "https://github.com/4n4nd/prometheus-api-client-python/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86faee8e0e70..a13363d608d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10035,6 +10035,8 @@ self: super: with self; {
+ 
+   progress = callPackage ../development/python-modules/progress { };
+ 
++  prometheus-api-client = callPackage ../development/python-modules/prometheus-api-client { };
++
+   prometheus-client = callPackage ../development/python-modules/prometheus-client { };
+ 
+   prometheus-flask-exporter = callPackage ../development/python-modules/prometheus-flask-exporter { };

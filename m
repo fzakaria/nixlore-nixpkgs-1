@@ -1,19 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather: 2.6.2 -> 2.6.3
-Date: Sun, 03 Mar 2024 15:16:52 +0000
-Message-ID: <292173.r1913006932@nixpkgs.nixlore.dev>
-In-Reply-To: <292173@nixpkgs.nixlore.dev>
-References: <292173@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Dlib_won=E2=80=99t_use_CUDA_without_setting_nixpkgs.config.?= =?utf-8?q?cudaSupport_to_true.?=
+Date: Sun, 03 Mar 2024 15:35:04 +0000
+Message-ID: <292532.closed.1709480104@nixpkgs.nixlore.dev>
+In-Reply-To: <292532@nixpkgs.nixlore.dev>
+References: <292532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292173#pullrequestreview-1913006932
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292532
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works fine for me
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+Closed.

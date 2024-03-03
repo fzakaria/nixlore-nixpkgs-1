@@ -1,44 +1,31 @@
 From: "Ben Kaylor" <41012641+KaylorBen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] Update default.nix metadata
-Date: Sun, 03 Mar 2024 04:01:44 +0000
-Message-ID: <292946.patch.4f12bdaa348b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] Update maintainer-list.nix
+Date: Sun, 03 Mar 2024 04:01:45 +0000
+Message-ID: <292946.patch.4f2a2ca8afbe@nixpkgs.nixlore.dev>
 In-Reply-To: <292946@nixpkgs.nixlore.dev>
 References: <292946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292946/commits/4f12bdaa348ba4772c3747eb5466e28d1ccac48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292946/commits/4f2a2ca8afbef4900b1ababe5bdb57f7a77a7ef6
 X-GitHub-Login: KaylorBen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/fflogs/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/fflogs/default.nix b/pkgs/games/fflogs/default.nix
-index 1d3edbb38d37..a80e3f3f2c5d 100644
---- a/pkgs/games/fflogs/default.nix
-+++ b/pkgs/games/fflogs/default.nix
-@@ -1,10 +1,18 @@
- let
-   version = "8.3.4";
--in { pkgs ? import <nixpkgs> {} }:
--pkgs.appimageTools.wrapType2 {
-+in { lib, appimageTools, fetchurl }:
-+appimageTools.wrapType2 {
-   name = "fflogs";
--  src = pkgs.fetchurl {
-+  src = fetchurl {
-     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
-     sha256 = "uYV2uB0rjlzBJCtAknOPXHugA5JZVxToHICtZuNY/lE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0826f43cf832..2fef82709e93 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2590,7 +2590,7 @@
+   bkaylor = {
+     email = "blkaylor@mines.edu";
+     github = "kaylorben"
+-    githubId = 41012641
++    githubId = 41012641;
+     name = "Benjamin Kaylor";
    };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/RPGLogs/Uploaders-fflogs";
-+    description = "Log uploader for fflogs.com";
-+    license = with licenses; free;
-+    platforms = with platforms; unix;
-+    maintainers = with maintainers; [ bkaylor ];
-+  };
- }
+   bkchr = {

@@ -1,27 +1,24 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "Hakim-CS" <Hakim-CS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Sun, 03 Mar 2024 18:30:30 +0000
-Message-ID: <293058.rc1510346516@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.rc1510343098@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.rc1510343098@nixpkgs.nixlore.dev>
+Subject: Inconsistency in Package Naming Rules Regarding Version Attribute
+Date: Sun, 03 Mar 2024 18:39:10 +0000
+Message-ID: <293064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1510346516
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293064
+X-GitHub-Login: Hakim-CS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wivrn.nix b/nixos/modules/programs/wivrn.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +          Whether to open the default ports in the firewall for the WiVRn server.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
+Issue Description:
 
-Sideloaded the APK and connected to the server. It appears it is just like Monado so we need to implement those service options here too
+The current package naming rules stipulate that "The version attribute must start with a digit." However, a significant number of packages deviate from this guideline. Many of these packages have a version starting with "unstable-". There have been instances where I was instructed to change a version starting with a digit to one starting with "unstable-".
+
+This inconsistency raises the question of whether common practice is incorrect or if the documentation itself needs clarification.
+
+Proposed Solution:
+
+I propose adjusting the documentation to align with common practice. Versions should either begin with a number or with the string "unstable-" followed by a YYYY-MM-DD date. This adjustment would provide clarity and consistency for package versioning.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293064

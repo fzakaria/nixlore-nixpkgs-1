@@ -1,20 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.albumentations: 1.3.1 -> 1.4.0
-Date: Sun, 03 Mar 2024 06:43:35 +0000
-Message-ID: <292961.c1975064448@nixpkgs.nixlore.dev>
-In-Reply-To: <292961@nixpkgs.nixlore.dev>
-References: <292961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: init at 469d
+Date: Sun, 03 Mar 2024 06:52:03 +0000
+Message-ID: <292888.rc1510196828@nixpkgs.nixlore.dev>
+In-Reply-To: <292888.rc1510160745@nixpkgs.nixlore.dev>
+References: <292888@nixpkgs.nixlore.dev> <292888.rc1510160745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292961#issuecomment-1975064448
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292888#discussion_r1510196828
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292961` at c5b754c9 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +  };
+> +
+> +  unpackGog = stdenv.mkDerivation {
+> +    name = "ut1999-gog";
+> +    version = "2.0.0.5";
+> +
+> +    src = requireFile rec {
+> +      name = "setup_ut_goty_2.0.0.5.exe";  # FIXME: use official name
 
-  2 packages built successfully:
-
-- python311Packages.albumentations
-- python311Packages.insightface
+@Atemu , initially I had a hardcoded name that was not the same as the vanilla one from GOG. I've fixed it before but forgot to remove the `FIXME`.

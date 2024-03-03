@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.1.26 -> 0.1.27
-Date: Sun, 03 Mar 2024 20:42:39 +0000
-Message-ID: <291748.c1975320175@nixpkgs.nixlore.dev>
-In-Reply-To: <291748@nixpkgs.nixlore.dev>
-References: <291748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onedriver: fix systemd service (closes #291608)
+Date: Sun, 03 Mar 2024 20:46:11 +0000
+Message-ID: <291642.rc1510392179@nixpkgs.nixlore.dev>
+In-Reply-To: <291642.rc1510293072@nixpkgs.nixlore.dev>
+References: <291642@nixpkgs.nixlore.dev> <291642.rc1510293072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291748#issuecomment-1975320175
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291642#discussion_r1510392179
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this have a service? Sorry for the dumb quesion, I am extremely new to this.
+> diff --git a/pkgs/by-name/on/onedriver/package.nix b/pkgs/by-name/on/onedriver/package.nix
+> @@ -40,13 +40,18 @@ buildGoModule {
+> [...]
+>  
+>      substituteInPlace $out/share/applications/onedriver.desktop \
+>        --replace "/usr/bin/onedriver-launcher" "$out/bin/onedriver-launcher" \
+>        --replace "/usr/share/icons" "$out/share/icons"
+> +
+> +    substituteInPlace $out/lib/systemd/user/onedriver@.service \
+> +      --replace "/usr/bin/onedriver" "$out/bin/onedriver" \
+> +      --replace "/usr/bin/fusermount" "${fuse}/bin/fusermount"
 
-https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=ollama
+</s>Oh my bad ! I read the systemd file, and fusermount is only used to unmount, which is not a privileged operation. That solves the mystery. You can go back to your original solution if you prefer.</s>

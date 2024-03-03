@@ -1,127 +1,51 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kuznetsss" <kuznetsss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python311Packages.opentelemetry-api: 1.22.0 -> 1.23.0; python311Packages.opentelemetry-instrumentation: 0.43b0 -> 0.44b0
-Date: Sun, 03 Mar 2024 16:33:02 +0000
-Message-ID: <293042.c1975223789@nixpkgs.nixlore.dev>
-In-Reply-To: <293042@nixpkgs.nixlore.dev>
-References: <293042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-agecrypt: init at unstable-2023-07-14
+Date: Sun, 03 Mar 2024 16:35:06 +0000
+Message-ID: <293046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042#issuecomment-1975223789
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293046
+X-GitHub-Login: kuznetsss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293042` at 91f8beb9 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+[git-agecrypt](https://github.com/vlaci/git-agecrypt) is a tool for transparent encryption and decryption files in git repository. It is An alternative to [git-crypt](https://github.com/AGWA/git-crypt) using [age](https://age-encryption.org/) instead of GPG.
 
-- python312Packages.chromadb
+## Things done
 
-  46 packages built successfully:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python311Packages.chromadb
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.opentelemetry-api
-- python311Packages.opentelemetry-exporter-otlp
-- python311Packages.opentelemetry-exporter-otlp-proto-common
-- python311Packages.opentelemetry-exporter-otlp-proto-grpc
-- python311Packages.opentelemetry-exporter-otlp-proto-http
-- python311Packages.opentelemetry-exporter-prometheus
-- python311Packages.opentelemetry-instrumentation
-- python311Packages.opentelemetry-instrumentation-aiohttp-client
-- python311Packages.opentelemetry-instrumentation-asgi
-- python311Packages.opentelemetry-instrumentation-django
-- python311Packages.opentelemetry-instrumentation-fastapi
-- python311Packages.opentelemetry-instrumentation-flask
-- python311Packages.opentelemetry-instrumentation-grpc
-- python311Packages.opentelemetry-instrumentation-wsgi
-- python311Packages.opentelemetry-proto
-- python311Packages.opentelemetry-sdk
-- python311Packages.opentelemetry-semantic-conventions
-- python311Packages.opentelemetry-test-utils
-- python311Packages.opentelemetry-util-http
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.strawberry-graphql
-- python312Packages.opentelemetry-api
-- python312Packages.opentelemetry-exporter-otlp
-- python312Packages.opentelemetry-exporter-otlp-proto-common
-- python312Packages.opentelemetry-exporter-otlp-proto-grpc
-- python312Packages.opentelemetry-exporter-otlp-proto-http
-- python312Packages.opentelemetry-exporter-prometheus
-- python312Packages.opentelemetry-instrumentation
-- python312Packages.opentelemetry-instrumentation-aiohttp-client
-- python312Packages.opentelemetry-instrumentation-asgi
-- python312Packages.opentelemetry-instrumentation-django
-- python312Packages.opentelemetry-instrumentation-fastapi
-- python312Packages.opentelemetry-instrumentation-flask
-- python312Packages.opentelemetry-instrumentation-grpc
-- python312Packages.opentelemetry-instrumentation-wsgi
-- python312Packages.opentelemetry-proto
-- python312Packages.opentelemetry-sdk
-- python312Packages.opentelemetry-semantic-conventions
-- python312Packages.opentelemetry-test-utils
-- python312Packages.opentelemetry-util-http
-- python312Packages.strawberry-graphql
+I manually checked that `git-agecrypt` from the new package works as expected.
 
---------
+---
 
-Result of `nixpkgs-review pr 293042` at 91f8beb9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add a :+1: [reaction] to [pull requests you find important].
 
-  5 packages marked as broken and skipped:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- python311Packages.bentoml
-- python311Packages.openllm
-- python312Packages.chromadb
-- python312Packages.opentelemetry-instrumentation-django
-- python312Packages.strawberry-graphql
-
-  44 packages built successfully:
-
-- python311Packages.chromadb
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.opentelemetry-api
-- python311Packages.opentelemetry-exporter-otlp
-- python311Packages.opentelemetry-exporter-otlp-proto-common
-- python311Packages.opentelemetry-exporter-otlp-proto-grpc
-- python311Packages.opentelemetry-exporter-otlp-proto-http
-- python311Packages.opentelemetry-exporter-prometheus
-- python311Packages.opentelemetry-instrumentation
-- python311Packages.opentelemetry-instrumentation-aiohttp-client
-- python311Packages.opentelemetry-instrumentation-asgi
-- python311Packages.opentelemetry-instrumentation-django
-- python311Packages.opentelemetry-instrumentation-fastapi
-- python311Packages.opentelemetry-instrumentation-flask
-- python311Packages.opentelemetry-instrumentation-grpc
-- python311Packages.opentelemetry-instrumentation-wsgi
-- python311Packages.opentelemetry-proto
-- python311Packages.opentelemetry-sdk
-- python311Packages.opentelemetry-semantic-conventions
-- python311Packages.opentelemetry-test-utils
-- python311Packages.opentelemetry-util-http
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.strawberry-graphql
-- python312Packages.opentelemetry-api
-- python312Packages.opentelemetry-exporter-otlp
-- python312Packages.opentelemetry-exporter-otlp-proto-common
-- python312Packages.opentelemetry-exporter-otlp-proto-grpc
-- python312Packages.opentelemetry-exporter-otlp-proto-http
-- python312Packages.opentelemetry-exporter-prometheus
-- python312Packages.opentelemetry-instrumentation
-- python312Packages.opentelemetry-instrumentation-aiohttp-client
-- python312Packages.opentelemetry-instrumentation-asgi
-- python312Packages.opentelemetry-instrumentation-fastapi
-- python312Packages.opentelemetry-instrumentation-flask
-- python312Packages.opentelemetry-instrumentation-grpc
-- python312Packages.opentelemetry-instrumentation-wsgi
-- python312Packages.opentelemetry-proto
-- python312Packages.opentelemetry-sdk
-- python312Packages.opentelemetry-semantic-conventions
-- python312Packages.opentelemetry-test-utils
-- python312Packages.opentelemetry-util-http
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293046
+base-commit: b84070cc7a04110eba591c3b25aad0c4cdc854be

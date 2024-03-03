@@ -1,27 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onedriver: fix systemd service (closes #291608)
-Date: Sun, 03 Mar 2024 14:57:10 +0000
-Message-ID: <291642.rc1510293072@nixpkgs.nixlore.dev>
-In-Reply-To: <291642.patch.baf6a41e9f56@nixpkgs.nixlore.dev>
-References: <291642@nixpkgs.nixlore.dev> <291642.patch.baf6a41e9f56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Sun, 03 Mar 2024 14:58:35 +0000
+Message-ID: <291897.rc1510293382@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291642#discussion_r1510293072
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1510293382
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onedriver/package.nix b/pkgs/by-name/on/onedriver/package.nix
-> @@ -40,13 +40,18 @@ buildGoModule {
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -1,49 +1,63 @@
 > [...]
->  
->      substituteInPlace $out/share/applications/onedriver.desktop \
->        --replace "/usr/bin/onedriver-launcher" "$out/bin/onedriver-launcher" \
->        --replace "/usr/share/icons" "$out/share/icons"
-> +
-> +    substituteInPlace $out/lib/systemd/user/onedriver@.service \
-> +      --replace "/usr/bin/onedriver" "$out/bin/onedriver" \
-> +      --replace "/usr/bin/fusermount" "${fuse}/bin/fusermount"
+> -  meta = with lib; {
+> +  meta = {
+>      homepage = "https://flashprog.org";
+>      description = "Utility for reading, writing, erasing and verifying flash ROM chips";
+> -    license = with licenses; [ gpl2 gpl2Plus ];
+> -    maintainers = with maintainers; [ felixsinger ];
+> -    platforms = platforms.all;
+> +    license = with lib.licenses; [ gpl2Plus ];
 
-I don't have an account to test this, but I am afraid this is incorrect: fusermount must be setuid to work, and only /run/wrappers/bin/fusermount is, not ${fuse}/bin/fusermount. So I expect this to fail.
+flashprog is mainly GPLv2 licensed. So change it back to what it was before.

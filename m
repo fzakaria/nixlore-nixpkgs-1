@@ -1,17 +1,17 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.awscrt: 0.20.4 -> 0.20.5
-Date: Sun, 03 Mar 2024 17:58:40 +0000
-Message-ID: <293055.r1913051067@nixpkgs.nixlore.dev>
-In-Reply-To: <293055@nixpkgs.nixlore.dev>
-References: <293055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix the update-lingering activation script to not fail when a user is removed
+Date: Sun, 03 Mar 2024 18:01:07 +0000
+Message-ID: <292847.c1975246105@nixpkgs.nixlore.dev>
+In-Reply-To: <292847@nixpkgs.nixlore.dev>
+References: <292847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293055#pullrequestreview-1913051067
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292847#issuecomment-1975246105
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The correct prefix is `nixos/users-groups` in this case. Thank you for the much more expanded commit message re change reasoning, looks good!
 
-Reviewed-by: davegallant <davegallant@users.noreply.github.com>
+Got it. I've updated that. Thanks for the review!

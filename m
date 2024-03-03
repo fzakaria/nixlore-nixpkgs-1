@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client not staying logged in
-Date: Sun, 03 Mar 2024 15:29:19 +0000
-Message-ID: <293019.c1975197749@nixpkgs.nixlore.dev>
-In-Reply-To: <293019@nixpkgs.nixlore.dev>
-References: <293019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rmsb: fix configure error
+Date: Sun, 03 Mar 2024 15:32:15 +0000
+Message-ID: <292916.c1975198573@nixpkgs.nixlore.dev>
+In-Reply-To: <292916@nixpkgs.nixlore.dev>
+References: <292916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293019#issuecomment-1975197749
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292916#issuecomment-1975198573
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a super flaky bug with libsecret and the keyring. Essentially you need to enable some sort of keyring (I use gnome-keyring) and see if it works, or try playing around with it (e.g. creating/deleting stores). Also attempt to have it unlock automatically on login.
+After some reading, I concluded that it should be fixed upstream, and rstantools should be included in LinkingTo. In that case, it would become a "depend" in the generate-r-packages script, and we'd be fine. Let's see [what the package authors think](https://github.com/harrelfe/rmsb/issues/9).

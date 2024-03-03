@@ -1,17 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fira-code package doesn't play nice with kitty font_features setting
-Date: Sun, 03 Mar 2024 07:04:00 +0000
-Message-ID: <292489.c1975067844@nixpkgs.nixlore.dev>
-In-Reply-To: <292489@nixpkgs.nixlore.dev>
-References: <292489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.6.0 -> 2.6.2
+Date: Sun, 03 Mar 2024 07:50:51 +0000
+Message-ID: <292430.c1975077032@nixpkgs.nixlore.dev>
+In-Reply-To: <292430@nixpkgs.nixlore.dev>
+References: <292430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292489#issuecomment-1975067844
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292430#issuecomment-1975077032
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a Linux DE handy at the moment, but I can successfully enable stylistic sets for the variable Fira Code on my Mac. So the font itself seems fine.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/assets/7343721/029d2777-cfda-4e21-ab36-09ff823b5246
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3565

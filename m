@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Implement runtime-substitution JSON format
-Date: Sun, 03 Mar 2024 16:55:09 +0000
-Message-ID: <293034.c1975229059@nixpkgs.nixlore.dev>
-In-Reply-To: <293034@nixpkgs.nixlore.dev>
-References: <293034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix the update-lingering activation script to not fail when a user is removed
+Date: Sun, 03 Mar 2024 16:55:17 +0000
+Message-ID: <292847.c1975229082@nixpkgs.nixlore.dev>
+In-Reply-To: <292847@nixpkgs.nixlore.dev>
+References: <292847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293034#issuecomment-1975229059
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292847#issuecomment-1975229082
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks a bit like @talyz's https://github.com/NixOS/nixpkgs/pull/179471, which unfortunately fell through the cracks after an initial review
+The correct prefix is `nixos/users-groups` in this case. Thank you for the much more expanded commit message re change reasoning, looks good!

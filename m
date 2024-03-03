@@ -1,48 +1,70 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] rsmangler: init at 1.5-unstable-2019-07-24
-Date: Sun, 03 Mar 2024 21:32:51 +0000
-Message-ID: <293093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsmangler: init at 1.5-unstable-2019-07-24
+Date: Sun, 03 Mar 2024 21:32:52 +0000
+Message-ID: <293093.patch.6a52cb81300e@nixpkgs.nixlore.dev>
+In-Reply-To: <293093@nixpkgs.nixlore.dev>
+References: <293093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293093/commits/6a52cb81300ef0ade35f20c10394220e4ceeac17
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-It solves https://github.com/NixOS/nixpkgs/pull/293091 by replacing `--replace-quiet` to `--replace`.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rs/rsmangler/package.nix | 45 +++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/rs/rsmangler/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293093
-base-commit: b3a5f534d8a260328c5e13bd81c19c0432afbe9f
+diff --git a/pkgs/by-name/rs/rsmangler/package.nix b/pkgs/by-name/rs/rsmangler/package.nix
+new file mode 100644
+index 000000000000..b4cf5efb8d08
+--- /dev/null
++++ b/pkgs/by-name/rs/rsmangler/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, testers
++, ruby
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rsmangler";
++  version = "1.5-unstable-2019-07-24";
++
++  src = fetchFromGitHub {
++    owner = "digininja";
++    repo = "RSMangler";
++    rev = "e85da7d4a6e6241a92389aecf376077adc7544c3";
++    hash = "sha256-DN20XzrlkunLyk4nkgytUJEtCOlFjWUUUAQ416l3Aug=";
++  };
++
++  buildInputs = [ ruby ];
++
++  postPatch = ''
++    substituteInPlace rsmangler.rb \
++      --replace ./rsmangler.rb rsmangler \
++      --replace rsmangler.rb rsmangler
++  '';
++
++  postInstall = ''
++    install -Dm555 rsmangler.rb $out/bin/rsmangler
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    command = "rsmangler --help";
++    version = "rsmangler v ${lib.versions.majorMinor finalAttrs.version}";
++  };
++
++  meta = with lib; {
++    description = "Perform various manipulations on the wordlists";
++    homepage = "https://github.com/digininja/RSMangler";
++    license = licenses.cc-by-sa-20;
++    mainProgram = "rsmangler";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = ruby.meta.platforms;
++  };
++})

@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Vesktop
-Date: Sun, 03 Mar 2024 20:43:05 +0000
-Message-ID: <293083.c1975320261@nixpkgs.nixlore.dev>
-In-Reply-To: <293083@nixpkgs.nixlore.dev>
-References: <293083@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistency in Package Naming Rules Regarding Version Attribute
+Date: Sun, 03 Mar 2024 20:51:59 +0000
+Message-ID: <293064.c1975322494@nixpkgs.nixlore.dev>
+In-Reply-To: <293064@nixpkgs.nixlore.dev>
+References: <293064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293083#issuecomment-1975320261
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293064#issuecomment-1975322494
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least on `unstable` it looks fine: https://hydra.nixos.org/job/nixpkgs/trunk/vesktop.x86_64-linux
-
-And `release-23.11` indeed started failing 2 days ago: https://hydra.nixos.org/job/nixos/release-23.11/nixpkgs.vesktop.x86_64-linux
+The rules were updated after the packages were created. All new/updated packages have to comply with the new rules.

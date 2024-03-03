@@ -1,15 +1,19 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warp-terminal: added passthru update script
-Date: Sun, 03 Mar 2024 21:09:36 +0000
-Message-ID: <292928.c1975326789@nixpkgs.nixlore.dev>
-In-Reply-To: <292928@nixpkgs.nixlore.dev>
-References: <292928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.68.3 -> 3.68.4
+Date: Sun, 03 Mar 2024 21:10:05 +0000
+Message-ID: <292831.r1913118368@nixpkgs.nixlore.dev>
+In-Reply-To: <292831@nixpkgs.nixlore.dev>
+References: <292831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292928#issuecomment-1975326789
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292831#pullrequestreview-1913118368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added myself to the maintainer list and removed my commit body - I was squashing instead of amending and forgot to remove the commit messages getting added to the body.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

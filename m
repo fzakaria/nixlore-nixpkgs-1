@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-03-01
-Date: Sun, 03 Mar 2024 21:33:28 +0000
-Message-ID: <292763.r1913125736@nixpkgs.nixlore.dev>
-In-Reply-To: <292763@nixpkgs.nixlore.dev>
-References: <292763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warp-terminal: added passthru update script
+Date: Sun, 03 Mar 2024 21:33:29 +0000
+Message-ID: <292928.c1975337534@nixpkgs.nixlore.dev>
+In-Reply-To: <292928@nixpkgs.nixlore.dev>
+References: <292928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292763#pullrequestreview-1913125736
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292928#issuecomment-1975337534
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+I'm gonna pretend it was because I didn't drink coffee today and nothing else. I think it should be good for real this time

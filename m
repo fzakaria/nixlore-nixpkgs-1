@@ -1,15 +1,31 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 8.0 -> 8.2
-Date: Sun, 03 Mar 2024 20:26:16 +0000
-Message-ID: <293073.c1975298990@nixpkgs.nixlore.dev>
-In-Reply-To: <293073@nixpkgs.nixlore.dev>
-References: <293073@nixpkgs.nixlore.dev>
+Subject: Package request: scalene
+Date: Sun, 03 Mar 2024 20:35:44 +0000
+Message-ID: <293086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293073#issuecomment-1975298990
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293086
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the version test won't work for now, as the application needs some Qt platform plugin (i.e. wayland or xcb) to run
+**Project description**
+
+Scalene is a high-performance CPU, GPU and memory profiler for Python that does a number of things that other Python profilers do not and cannot do. It runs orders of magnitude faster than many other profilers while delivering far more detailed information. It is also incorporates AI-powered optimization suggestions.
+
+**Metadata**
+
+* homepage URL: https://github.com/plasma-umass/scalene
+* source URL: https://pypi.org/project/scalene/1.5.35/
+* license: Apache 2
+* platforms: unix, linux, darwin, windows
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293086

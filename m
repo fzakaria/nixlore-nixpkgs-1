@@ -1,53 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidfuzz-cpp: 3.0.0 -> 3.0.1
-Date: Sun, 03 Mar 2024 21:34:32 +0000
-Message-ID: <293095.patch.d32ea9560f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <293095@nixpkgs.nixlore.dev>
-References: <293095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Sun, 03 Mar 2024 21:40:43 +0000
+Message-ID: <293058.rc1510405337@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.patch.14bc85cffc12@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.patch.14bc85cffc12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293095/commits/d32ea9560f5c5cc7c4ad17e2941c7dcda907b847
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1510405337
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rapidfuzz/rapidfuzz-cpp/compare/v3.0.0...v3.0.1
+> diff --git a/nixos/modules/services/video/wivrn.nix b/nixos/modules/services/video/wivrn.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +          runtime in a writable XDG_CONFIG_DIRS location like `~/.config`.
+> +        '';
+> +        default = false;
+> +        example = true;
+> +      };
+> +
+> +      highPriority = mkEnableOption "high priority capability for wivrn-server"
+> +        // mkOption { default = true; };
 
-Changelog: https://github.com/rapidfuzz/rapidfuzz-cpp/blob/v3.0.1/CHANGELOG.md
----
- pkgs/development/libraries/rapidfuzz-cpp/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-index f24da2c899f1..1544eff83621 100644
---- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rapidfuzz-cpp";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
--    owner = "maxbachmann";
-+    owner = "rapidfuzz";
-     repo = "rapidfuzz-cpp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-N9yGOxlk1+wgRXWLbDIXWQz+/pwbnYVs3ub4/16Nzws=";
-+    hash = "sha256-v/apbqRyv93PZsO397lvyIMtA1JtYrOpbWAVAbMCmP4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,8 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
--    homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
--    changelog = "https://github.com/maxbachmann/rapidfuzz-cpp/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    homepage = "https://github.com/rapidfuzz/rapidfuzz-cpp";
-+    changelog = "https://github.com/rapidfuzz/rapidfuzz-cpp/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.unix;
+I am not quite sure if WiVRn needs this. Monado uses this for asynchronous reprojection, but I *think* this would be handled by the HMD here

@@ -1,49 +1,81 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.tuya-local: init at 2024.2.1
-Date: Sun, 03 Mar 2024 12:51:37 +0000
-Message-ID: <293004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.tinytuya: init at 1.13.1
+Date: Sun, 03 Mar 2024 12:51:38 +0000
+Message-ID: <293004.patch.51941eeb8d48@nixpkgs.nixlore.dev>
+In-Reply-To: <293004@nixpkgs.nixlore.dev>
+References: <293004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293004/commits/51941eeb8d485cff88a54459a4ed55267e324591
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While there already exists a component to manage tuya devices (localtuya) both components don't support the same set of devices. In my HA setup I use both of them.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tinytuya/default.nix       | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinytuya/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293004
-base-commit: 8690687d07b6d9f8cacd2034fb8fd833107c11f2
+diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
+new file mode 100644
+index 000000000000..12681500d157
+--- /dev/null
++++ b/pkgs/development/python-modules/tinytuya/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++, colorama
++, requests
++, cryptography
++}:
++
++buildPythonPackage rec {
++  pname = "tinytuya";
++  version = "1.13.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jasonacox";
++    repo = "tinytuya";
++    rev = "v${version}";
++    hash = "sha256-3epv2z7WY1VhRLrCjxHkXjcCweJbWIWNRRwMG1xlWaA=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    colorama
++    requests
++    cryptography
++  ];
++
++  pythonImportsCheck = [ "tinytuya" ];
++
++  meta = with lib; {
++    description = "Python API for Tuya WiFi smart devices using a direct local area network (LAN) connection or the cloud (TuyaCloud API";
++    homepage = "https://github.com/jasonacox/tinytuya/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ traxys ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7bc514fc7e58..3bdc78449858 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14715,6 +14715,8 @@ self: super: with self; {
+ 
+   tinyrecord = callPackage ../development/python-modules/tinyrecord { };
+ 
++  tinytuya = callPackage ../development/python-modules/tinytuya { };
++
+   tissue = callPackage ../development/python-modules/tissue { };
+ 
+   titlecase = callPackage ../development/python-modules/titlecase { };

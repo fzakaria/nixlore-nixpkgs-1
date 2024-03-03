@@ -1,44 +1,37 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] open-music-kontrollers.mephisto: 0.16.0 -> 0.18.2, fix build
-Date: Sun, 03 Mar 2024 16:38:50 +0000
-Message-ID: <293048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] faust: pull fix for users of faust/dsp/llvm-dsp-c.h
+Date: Sun, 03 Mar 2024 16:38:51 +0000
+Message-ID: <293048.patch.a2c618a8eabe@nixpkgs.nixlore.dev>
+In-Reply-To: <293048@nixpkgs.nixlore.dev>
+References: <293048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293048/commits/a2c618a8eabecc1e924fd0c47841b073ce07573a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Due to changes in how the upstream project hosts the source code, the [generic.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/open-music-kontrollers/generic.nix) file no longer works.
-
-I had to pull a patch from an as-yet-unreleased Faust version (https://github.com/grame-cncm/faust/pull/997) to fix a build error in that dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/293048
-base-commit: e3506ff14e68fb639aaa9de5e4db217507f71319
+ pkgs/applications/audio/faust/faust2.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
+index 3e90236f872a..dc5dc477b03a 100644
+--- a/pkgs/applications/audio/faust/faust2.nix
++++ b/pkgs/applications/audio/faust/faust2.nix
+@@ -63,6 +63,14 @@ let
+         ncurses_static
+       ];
+ 
++      patches = [
++        (fetchpatch {
++          name = "fix-CsigFFun-API-declaration.patch";
++          url = "https://github.com/grame-cncm/faust/commit/10ce960e91a6237c7bff14a338e770757076ce9e.patch";
++          hash = "sha256-WMFLpLGTZpG7ni3lhI5VJHsmJViWZf4pAFuhYmFVRCE=";
++        })
++      ];
++
+       passthru = { inherit wrap wrapWithBuildEnv faust2ApplBase; };
+ 
+       preConfigure = ''

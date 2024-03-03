@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.spacy: 3.7.3 -> 3.7.4
-Date: Sun, 03 Mar 2024 01:49:31 +0000
-Message-ID: <289693.merged.1709430571@nixpkgs.nixlore.dev>
-In-Reply-To: <289693@nixpkgs.nixlore.dev>
-References: <289693@nixpkgs.nixlore.dev>
+Subject: Re: programs.steam: Maintainers wanted
+Date: Sun, 03 Mar 2024 03:50:17 +0000
+Message-ID: <289561.c1975011007@nixpkgs.nixlore.dev>
+In-Reply-To: <289561@nixpkgs.nixlore.dev>
+References: <289561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289693
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289561#issuecomment-1975011007
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c6fd1b60fc66381f08278ffacc85ab7ff961f21.
+I'll help out, still use it regularly

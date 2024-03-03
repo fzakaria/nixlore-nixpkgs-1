@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dracula-theme: unstable-2024-02-16 -> unstable-2024-03-02
-Date: Sun, 03 Mar 2024 05:38:49 +0000
-Message-ID: <292959.patch.612c8673be70@nixpkgs.nixlore.dev>
-In-Reply-To: <292959@nixpkgs.nixlore.dev>
-References: <292959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
+Date: Sun, 03 Mar 2024 05:53:36 +0000
+Message-ID: <292667.c1975051950@nixpkgs.nixlore.dev>
+In-Reply-To: <292667@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292959/commits/612c8673be7067e21d57c08af11a4ab4e2277ca6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#issuecomment-1975051950
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/dracula-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@adminy I don't quite understand what new versions you are referring to... This PR is only for introducing support for _one of the [many] Rockchip SoCs_: the RK3588 series of SoCs in particular. This was done because I own two SBCs that use an SoC from said lineup.
 
-diff --git a/pkgs/data/themes/dracula-theme/default.nix b/pkgs/data/themes/dracula-theme/default.nix
-index dec34430c097..d7e51b17dbc2 100644
---- a/pkgs/data/themes/dracula-theme/default.nix
-+++ b/pkgs/data/themes/dracula-theme/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   themeName = "Dracula";
--  version = "unstable-2024-02-16";
-+  version = "unstable-2024-03-02";
- in
- stdenvNoCC.mkDerivation {
-   pname = "dracula-theme";
-@@ -11,8 +11,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "dracula";
-     repo = "gtk";
--    rev = "0be7ae81dc1c15887146db802884aa56f3d92751";
--    hash = "sha256-PmCJg/mE4mZ7KLljH4ZQou0zsaOo80z19XSmKCjojuw=";
-+    rev = "9eb561508e481d77f2d39fbb3a6b2949e990aa4f";
-+    hash = "sha256-jsi6nMblqKDPIF10hIqubuOiaYDO+SuHGfb5yncRRHE=";
-   };
- 
-   propagatedUserEnvPkgs = [
+Maybe you are referring to supporting boards supported by the repository you listed? In which case, I'd be a bit hesitant in adding support for those **as I do not own any of those boards**. That said, I'd be happy to maintain it, _given that someone provides me with initial feedback on what's working and what isn't_.
+
+Edit: After having some coffee, I think you mean to tell me to do something similar to `ROCKCHIP_TPL_RK3588` but for BL31 and ROCKCHIP_TPL for the RK3568 SoC?

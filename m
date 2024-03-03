@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lammps-mpi: 2Aug2023_update2 -> 2Aug2023_update3
-Date: Sun, 03 Mar 2024 08:29:58 +0000
-Message-ID: <292870.merged.1709454598@nixpkgs.nixlore.dev>
-In-Reply-To: <292870@nixpkgs.nixlore.dev>
-References: <292870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.crate: 0.34.0 -> 0.35.2
+Date: Sun, 03 Mar 2024 08:30:33 +0000
+Message-ID: <292874.merged.1709454633@nixpkgs.nixlore.dev>
+In-Reply-To: <292874@nixpkgs.nixlore.dev>
+References: <292874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292874
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d33fbbedbb6f07d34df82840e7b16f5b5d1017.
+Merged into master as d420aa72bff859d06b187043a23158b2820ae538.

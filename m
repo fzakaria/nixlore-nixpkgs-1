@@ -1,48 +1,53 @@
 From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Add ondsel branding
-Date: Sun, 03 Mar 2024 11:39:47 +0000
-Message-ID: <292995.patch.cd9ec71ea791@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Add requests
+Date: Sun, 03 Mar 2024 11:39:48 +0000
+Message-ID: <292995.patch.9fb161802346@nixpkgs.nixlore.dev>
 In-Reply-To: <292995@nixpkgs.nixlore.dev>
 References: <292995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995/commits/cd9ec71ea791628a827fddc6179dc20405a073a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995/commits/9fb16180234660c738b11acffa07e55a42873bb5
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/freecad/ondsel.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/applications/graphics/freecad/ondsel.nix | 2 ++
+ pkgs/top-level/all-packages.nix               | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/graphics/freecad/ondsel.nix b/pkgs/applications/graphics/freecad/ondsel.nix
-index b2b1e1ba94ec..46706f080c28 100644
+index 46706f080c28..a2dc7912c76f 100644
 --- a/pkgs/applications/graphics/freecad/ondsel.nix
 +++ b/pkgs/applications/graphics/freecad/ondsel.nix
-@@ -36,6 +36,25 @@ let
-         --replace-fail "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@"
-     '';
+@@ -7,6 +7,7 @@
+ , ninja
+ , pkg-config
+ , yaml-cpp
++, requests
+ }:
+ let
+   ondsel = freecad.overrideAttrs (finalAttrs: previousAttrs: {
+@@ -28,6 +29,7 @@ let
+       pkg-config
+       gfortran
+       yaml-cpp
++      requests
+     ];
  
-+    postFixup =
-+      let
-+        feedstock = fetchFromGitHub {
-+          owner = "Ondsel-Development";
-+          repo = "freecad-feedstock";
-+          rev = "386fab80c8aaa3bb1b9454aee8695c959d642bac";
-+          hash = "sha256-H5LbcK5iXS+QFhMayvCDSfXk2ulc6BJXWVwv97nPH9o=";
-+          fetchSubmodules = true;
-+        };
-+      in
-+      ''
-+        cp ${feedstock}/recipe/branding/branding.xml $out/bin
-+        cp -r ${feedstock}/recipe/branding $out/share/Gui/Ondsel
-+
-+        mv $out/share/doc $out
-+        ln -s $out/bin/FreeCAD $out/bin/freecad
-+        ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
-+      '';
-+
-     meta = with lib; {
-       # mainProgram = "freecad";
-       homepage = "https://ondsel.com/";
+     postPatch = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a4d47667111..b6826ca2fb23 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31685,7 +31685,8 @@ with pkgs;
+       python
+       pyyaml
+       scipy
+-      shiboken2;
++      shiboken2
++      requests;
+   };
+ 
+   ondsel = callPackage ../applications/graphics/freecad/ondsel.nix {};

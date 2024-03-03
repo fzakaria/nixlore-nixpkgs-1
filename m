@@ -1,141 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.python-dateutil: normalize directory name
-Date: Sun, 03 Mar 2024 21:46:34 +0000
-Message-ID: <293096.patch.571f4e3f648d@nixpkgs.nixlore.dev>
-In-Reply-To: <293096@nixpkgs.nixlore.dev>
-References: <293096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adalanche: init at 2024.1.11
+Date: Sun, 03 Mar 2024 21:56:57 +0000
+Message-ID: <293097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293096/commits/571f4e3f648d40aae3470923e259e0772ca68bfe
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293097
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dateutil/default.nix       | 47 -------------------
- .../python-dateutil/default.nix               | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 48 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/development/python-modules/dateutil/default.nix
- create mode 100644 pkgs/development/python-modules/python-dateutil/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/dateutil/default.nix b/pkgs/development/python-modules/dateutil/default.nix
-deleted file mode 100644
-index dd7cc0f2ea1a..000000000000
---- a/pkgs/development/python-modules/dateutil/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, setuptools-scm
--, six
--}:
--
--buildPythonPackage rec {
--  pname = "python-dateutil";
--  version = "2.9.0.post0";
--  pyproject = true;
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-N91UII2n4c2HU4ghfV4A69QXkkn5D7ckN+kaNUWaCtM=";
--  };
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools_scm<8.0" "setuptools_scm"
--  '';
--
--  nativeBuildInputs = [ setuptools-scm ];
--
--  propagatedBuildInputs = [ six ];
--
--  # cyclic dependency: tests need freezegun, which depends on python-dateutil
--  doCheck = false;
--
--  pythonImportsCheck = [
--    "dateutil.easter"
--    "dateutil.parser"
--    "dateutil.relativedelta"
--    "dateutil.rrule"
--    "dateutil.tz"
--    "dateutil.utils"
--    "dateutil.zoneinfo"
--  ];
--
--  meta = with lib; {
--    changelog = "https://github.com/dateutil/dateutil/blob/${version}/NEWS";
--    description = "Powerful extensions to the standard datetime module";
--    homepage = "https://github.com/dateutil/dateutil/";
--    license = with licenses; [ asl20 bsd3 ];
--    maintainers = with maintainers; [ dotlambda ];
--  };
--}
-diff --git a/pkgs/development/python-modules/python-dateutil/default.nix b/pkgs/development/python-modules/python-dateutil/default.nix
-new file mode 100644
-index 000000000000..dd7cc0f2ea1a
---- /dev/null
-+++ b/pkgs/development/python-modules/python-dateutil/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools-scm
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-dateutil";
-+  version = "2.9.0.post0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-N91UII2n4c2HU4ghfV4A69QXkkn5D7ckN+kaNUWaCtM=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools_scm<8.0" "setuptools_scm"
-+  '';
-+
-+  nativeBuildInputs = [ setuptools-scm ];
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  # cyclic dependency: tests need freezegun, which depends on python-dateutil
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "dateutil.easter"
-+    "dateutil.parser"
-+    "dateutil.relativedelta"
-+    "dateutil.rrule"
-+    "dateutil.tz"
-+    "dateutil.utils"
-+    "dateutil.zoneinfo"
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/dateutil/dateutil/blob/${version}/NEWS";
-+    description = "Powerful extensions to the standard datetime module";
-+    homepage = "https://github.com/dateutil/dateutil/";
-+    license = with licenses; [ asl20 bsd3 ];
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86faee8e0e70..3c057acf3d96 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11965,7 +11965,7 @@ self: super: with self; {
- 
-   python-datemath = callPackage ../development/python-modules/python-datemath { };
- 
--  python-dateutil = callPackage ../development/python-modules/dateutil { };
-+  python-dateutil = callPackage ../development/python-modules/python-dateutil { };
- 
-   python-dbusmock = callPackage ../development/python-modules/python-dbusmock { };
- 
+Active Directory ACL Visualizer and Explorer
+
+https://github.com/lkarlslund/adalanche
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293097
+base-commit: aecc90bc824c86050f281d38d97f059e182f3b21

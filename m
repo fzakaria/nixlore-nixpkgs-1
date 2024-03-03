@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.57 -> 6.3.58
-Date: Sun, 03 Mar 2024 19:56:48 +0000
-Message-ID: <293021.merged.1709495808@nixpkgs.nixlore.dev>
-In-Reply-To: <293021@nixpkgs.nixlore.dev>
-References: <293021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
+Date: Sun, 03 Mar 2024 20:14:03 +0000
+Message-ID: <292873.r1913072965@nixpkgs.nixlore.dev>
+In-Reply-To: <292873@nixpkgs.nixlore.dev>
+References: <292873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293021
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#pullrequestreview-1913072965
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bcd0a0ba45e6d35614120c3ad92872e511429e2.
+Looks good! I built with `nix-build -E 'with import ./. {}; tabby.override { acceleration = "rocm"; }'`, and `./result/bin/tabby serve --model TabbyML/StarCoder-1B --device rocm` appeared to work fine.
+
+What's the purpose of the `modelDownload` config? I didn't explicitly run `tabby download`, it just downloaded it automatically.

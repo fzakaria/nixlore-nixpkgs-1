@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.llama-parse: 0.3.4 -> 0.3.5
-Date: Sun, 03 Mar 2024 21:11:41 +0000
-Message-ID: <293071.merged.1709500301@nixpkgs.nixlore.dev>
-In-Reply-To: <293071@nixpkgs.nixlore.dev>
-References: <293071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pylint: 3.0.3 -> 3.1.0
+Date: Sun, 03 Mar 2024 21:13:30 +0000
+Message-ID: <293087.c1975327752@nixpkgs.nixlore.dev>
+In-Reply-To: <293087@nixpkgs.nixlore.dev>
+References: <293087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293087#issuecomment-1975327752
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8718f2432b9db0af6897e4ca67bb265982f8a150.
+@GaetanLepage please review

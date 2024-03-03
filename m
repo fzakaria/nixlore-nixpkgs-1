@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Dlib_won=E2=80=99t_use_CUDA_without_setting_nixpkgs.config.?= =?utf-8?q?cudaSupport_to_true.?=
-Date: Sun, 03 Mar 2024 15:35:04 +0000
-Message-ID: <292532.closed.1709480104@nixpkgs.nixlore.dev>
-In-Reply-To: <292532@nixpkgs.nixlore.dev>
-References: <292532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] policycoreutils: 3.3 -> 3.6
+Date: Sun, 03 Mar 2024 15:37:03 +0000
+Message-ID: <292192.merged.1709480223@nixpkgs.nixlore.dev>
+In-Reply-To: <292192@nixpkgs.nixlore.dev>
+References: <292192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292192
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as eebbe8c55066d545f4bd97d625f5b54d03fac03f.

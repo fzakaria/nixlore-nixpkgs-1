@@ -1,55 +1,210 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librum: init at 0.12.1
-Date: Sun, 03 Mar 2024 14:53:55 +0000
-Message-ID: <293031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librum: init at 0.12.1
+Date: Sun, 03 Mar 2024 14:53:56 +0000
+Message-ID: <293031.patch.f29ad97367d2@nixpkgs.nixlore.dev>
+In-Reply-To: <293031@nixpkgs.nixlore.dev>
+References: <293031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293031/commits/f29ad97367d2712721d25999c9d209616526242d
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/256018
-
-@oluceps agreed to be one of maintainers.
-
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/50dcd356-c4ea-44b7-9b63-8cb4a223cdf5)
-
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/6db2ca97-1778-45d0-be59-b7fa1c3a98d0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/librum/package.nix            |  68 +++++++++++
+ .../li/librum/use_mupdf_in_nixpkgs.patch      | 109 ++++++++++++++++++
+ 2 files changed, 177 insertions(+)
+ create mode 100644 pkgs/by-name/li/librum/package.nix
+ create mode 100644 pkgs/by-name/li/librum/use_mupdf_in_nixpkgs.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293031
-base-commit: db339f1706f555794b71aa4eb26a5a240fb6a599
+diff --git a/pkgs/by-name/li/librum/package.nix b/pkgs/by-name/li/librum/package.nix
+new file mode 100644
+index 000000000000..81cd81d68019
+--- /dev/null
++++ b/pkgs/by-name/li/librum/package.nix
+@@ -0,0 +1,68 @@
++{ lib
++, mupdf
++, stdenv
++, fetchFromGitHub
++, substituteAll
++, cmake
++, qt6
++, desktopToDarwinBundle
++}:
++
++let
++  mupdf-cxx = mupdf.override { enableCxx = true; };
++in
++stdenv.mkDerivation rec {
++  pname = "librum";
++  version = "0.12.1";
++
++  src = fetchFromGitHub {
++    owner = "Librum-Reader";
++    repo = "Librum";
++    rev = "v.${version}";
++    fetchSubmodules = true;
++    hash = "sha256-/QxTWlTMoXykPe3z+mmn6eaGRJDu2IX8BJPcXi1gUqQ=";
++  };
++
++  patches = [
++    (substituteAll {
++      src = ./use_mupdf_in_nixpkgs.patch;
++      nixMupdfLibPath = "${mupdf-cxx.out}/lib";
++      nixMupdfIncludePath = "${mupdf-cxx.dev}/include";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    qt6.qttools
++    qt6.wrapQtAppsHook
++  ] ++ lib.optionals stdenv.isDarwin [
++    desktopToDarwinBundle
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtsvg
++  ] ++ lib.optionals stdenv.isLinux [
++    qt6.qtwayland
++  ];
++
++  meta = with lib; {
++    description = "An application designed to make reading enjoyable and straightforward";
++    longDescription = ''
++      Librum is an application designed to make reading enjoyable
++      and straightforward for everyone. It's not just an e-book
++      reader. With Librum, you can manage your own online library
++      and access it from any device anytime, anywhere. It has
++      features like note-taking, AI tooling, and highlighting,
++      while offering customization to make it as personal as you
++      want! Librum also provides free access to over 70,000 books
++      and personal reading statistics while being free and
++      completely open source.
++    '';
++    homepage = "https://librumreader.com";
++    license = licenses.gpl3Plus;
++    mainProgram = "librum";
++    maintainers = with maintainers; [ aleksana oluceps ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/by-name/li/librum/use_mupdf_in_nixpkgs.patch b/pkgs/by-name/li/librum/use_mupdf_in_nixpkgs.patch
+new file mode 100644
+index 000000000000..0458279b7d68
+--- /dev/null
++++ b/pkgs/by-name/li/librum/use_mupdf_in_nixpkgs.patch
+@@ -0,0 +1,109 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 191ff732..de46f35b 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -71,7 +71,7 @@ endif()
++ 
++ # Dependencies
++ add_subdirectory(libs/rapidfuzz-cpp)
++-
+++include_directories(@nixMupdfIncludePath@)
++ 
++ # Build
++ add_subdirectory(src/)
++diff --git a/src/application/CMakeLists.txt b/src/application/CMakeLists.txt
++index bf122a66..64415be3 100644
++--- a/src/application/CMakeLists.txt
+++++ b/src/application/CMakeLists.txt
++@@ -102,10 +102,9 @@ if(ANDROID)
++ endif()
++ 
++ if(UNIX)
++-    set(MUPDF_OUTPUT_DIR "${PROJECT_SOURCE_DIR}/libs/mupdf/build/$<IF:$<CONFIG:Debug>,shared-debug,shared-release>")
+++    set(MUPDF_OUTPUT_DIR "@nixMupdfLibPath@")
++     set(MUPDF_OUTPUT "${MUPDF_OUTPUT_DIR}/libmupdfcpp.so")
++     set(MUPDF_OUTPUT "${MUPDF_OUTPUT_DIR}/libmupdfcpp.so" PARENT_SCOPE)
++-    set(MUPDF_BUILD_COMMAND ./scripts/mupdfwrap.py ${VENV_OPTION} -d build/$<IF:$<CONFIG:Debug>,shared-debug,shared-release> -b --m-target libs ${EXTRA_MAKE_AGRS} -j 0 m01)
++ elseif(WIN32)
++     set(MUPDF_OUTPUT_DIR "${PROJECT_SOURCE_DIR}/libs/mupdf/platform/win32/x64/$<IF:$<CONFIG:Debug>,Debug,Release>")
++     set(MUPDF_OUTPUT "${MUPDF_OUTPUT_DIR}/mupdfcpp64.lib" PARENT_SCOPE)
++@@ -113,8 +112,6 @@ elseif(WIN32)
++     set(MUPDF_BUILD_COMMAND python scripts/mupdfwrap.py ${VENV_OPTION} -d build/$<IF:$<CONFIG:Debug>,shared-debug,shared-release> -b -j 0 m01)
++ endif()
++ 
++-message("MuPdf build command: " ${MUPDF_BUILD_COMMAND})
++-
++ 
++ set(CC_COMMAND "${CMAKE_C_COMPILER}")
++ set(CXX_COMMAND "${CMAKE_CXX_COMPILER}")
++@@ -135,18 +132,6 @@ else()
++ endif()
++ 
++ 
++-add_custom_target(mupdf
++-   COMMAND ${CMAKE_COMMAND} -E env
++-        ${ANDROID_COMPILERS}
++-        "USE_SYSTEM_LIBJPEG=${USE_SYSTEM_LIBJPEG_VALUE}"
++-        "USE_SONAME=no"
++-        ${MUPDF_BUILD_COMMAND}
++-   BYPRODUCTS ${MUPDF_OUTPUT}
++-   WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}/libs/mupdf
++-   COMMENT "Building mupdf (This takes a while) ..."
++-)
++-
++-
++ #Copy the mupdf dlls to the build directory for windows
++ if(WIN32)
++     add_custom_command(
++@@ -168,8 +153,6 @@ add_library(application
++                     interfaces/utility/i_book_getter.hpp
++ )
++ 
++-add_dependencies(application mupdf) # Ensure the mupdf target is built before the application target
++-
++ target_compile_definitions(application PRIVATE APPLICATION_LIBRARY)
++ 
++ target_include_directories(application
++@@ -188,12 +171,6 @@ target_include_directories(application
++                     ${CMAKE_CURRENT_SOURCE_DIR}/core/utils
++ )
++ 
++-# Make sure to ignore warnings from mupdf by adding it as a system include directory
++-target_include_directories(application SYSTEM PUBLIC
++-                    ${PROJECT_SOURCE_DIR}/libs/mupdf/platform/c++/include
++-                    ${PROJECT_SOURCE_DIR}/libs/mupdf/include
++-)
++-
++ target_compile_definitions(application
++                 PRIVATE
++                     $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:QT_QML_DEBUG>
++@@ -236,29 +213,10 @@ if(LINUX)
++     install(TARGETS application
++             DESTINATION lib
++             )
++-    
++-    # Install mupdf's shared libraries
++-    install(FILES ${MUPDF_OUTPUT_DIR}/libmupdfcpp.so
++-                  ${MUPDF_OUTPUT_DIR}/libmupdf.so
++-            DESTINATION lib)
++-
++-    # Install links with correct permissions
++-    if(EXISTS "${MUPDF_OUTPUT_DIR}/libmupdfcpp.so.24.0")
++-        install(FILES ${MUPDF_OUTPUT_DIR}/libmupdfcpp.so.24.0
++-                      ${MUPDF_OUTPUT_DIR}/libmupdf.so.24.0
++-                PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
++-                            GROUP_READ GROUP_EXECUTE
++-                            WORLD_READ WORLD_EXECUTE
++-                DESTINATION lib)
++-    endif()
++ 
++ elseif(APPLE)
++     install(TARGETS application
++             DESTINATION lib
++             )
++     
++-    # Install mupdf's shared libraries
++-    install(FILES ${MUPDF_OUTPUT_DIR}/libmupdfcpp.so
++-                  ${MUPDF_OUTPUT_DIR}/libmupdf.dylib
++-            DESTINATION lib)
++ endif()

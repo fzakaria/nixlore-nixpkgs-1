@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warp-terminal: added passthru update script
-Date: Sun, 03 Mar 2024 21:16:45 +0000
-Message-ID: <292928.c1975328638@nixpkgs.nixlore.dev>
-In-Reply-To: <292928@nixpkgs.nixlore.dev>
-References: <292928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nomadnet: 0.4.6 -> 0.4.7
+Date: Sun, 03 Mar 2024 21:17:49 +0000
+Message-ID: <292858.r1913122736@nixpkgs.nixlore.dev>
+In-Reply-To: <292858@nixpkgs.nixlore.dev>
+References: <292858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292928#issuecomment-1975328638
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292858#pullrequestreview-1913122736
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are some somewhat strict [rules](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)  about commit messages. the commits need to be:
-    `maintainers: add imadnyc`
-    `warp-terminal: added passthru update script`
+Approved.
 
-the maintainers needs to come first, otherwise if someone is performing a bisect the eval  will break if they land on the `warp-terminal` change because you are missing from the maintainers file. you'll need to do something like `git rebase -i HEAD~2` reorder the commits and rewrite the maintainer message.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

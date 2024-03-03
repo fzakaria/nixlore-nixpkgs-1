@@ -1,37 +1,35 @@
-From: "meutraa" <meutraa@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Sun, 03 Mar 2024 16:53:45 +0000
-Message-ID: <279789.c1975228766@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.systemd-manager outdated and crashes in Gnome 45.2 Wayland
+Date: Sun, 03 Mar 2024 19:42:25 +0000
+Message-ID: <279638.c1975275966@nixpkgs.nixlore.dev>
+In-Reply-To: <279638@nixpkgs.nixlore.dev>
+References: <279638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-1975228766
-X-GitHub-Login: meutraa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279638#issuecomment-1975275966
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I only use the edid firmware file option, not the modeline to edid generator.
->
-> Could you show me how you edid firmware option? The example provided does not work.
-```
-          hardware.display = {
-            outputs."DP-1".edid = "edid.bin";
-            edid.packages = [
-              (pkgs.runCommand "edid" { } ''
-                mkdir -p $out/lib/firmware/edid
-                base64 -d > "$out/lib/firmware/edid/edid.bin" <<'EOF'
-AP///////wBB0P8JAAAAAAAAAQMIAAB46u6Vo1RMmSYPUFQhCACBwIEAgYCVAKnAswABAQEB79wAGPE4QEAwIDoAwA4xAAAaAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAkUCAzBARJA/BAMjCQcHgwEAAOMFwwFtGgAAAgcw8AAEYAJLAuYGBQFgSgDlAYuEkAFWXgCgoKApUDAgNQCAaCEAABpvwgCgoKBVUDAgNQCAaCEAABo06YAYcTgzQGwgNQDgDhEAABpHawAY8TgfQDAgOgDADjEAABoAAAAAAAAAz3ASeQAAAwFkXvYCgP8TPwF/gB8AnwUuACAABwDCgQEA/xMXAS+AHwCfBVMAAgAJAG+7AAD/ExcBL4AfAJ8FKAACAAkAStUBAP8OFwEvgB8ANwSGAAIACQCvlAEA/wk/AX+AHwCfBToAAgAEAAAAAAAAAAAAAAAAAAAAAAAAACqQ
-                EOF
-              '')
-            ];
-          };
-```
-Also, if anyone finds this in the future, that is a edid with working 240hz for a samsung odyssey g9 oled using amdgpu.
+Okay, I figured out how to add @4JX 's code into my existing setup. 
 
-Which makes the correct kernel parameter.
-```
-initrd=\efi\nixos\gwsmjgzw4ddcmqsawk4g0v91f487dj9b-initrd-linux-6.7.6-initrd.efi init=/nix/store/w7a8isyl62gpfwa358yc7jynk7zbzwly-nixos-system-samara-24.05.20240226.d5be97c/init amdgpu.seamless=1 splash loglevel=4 drm.edid_firmware=DP-1:edid/edid.bin
-```
-dmesg doesn't show any relevant information when it loads successfully, I think. But I used to get that it failed to load (because it was compressed) before this PR.
+For all the noobs out there this is what I did it:
+
+I did NOT use the "overlay" process in NixOS as describe here: https://wiki.nixos.org/wiki/Overlays
+
+I used the `callPackage` process as described here: https://unix.stackexchange.com/questions/717168/how-to-package-my-software-in-nix-or-write-my-own-package-derivation-for-nixpkgs This is an excellent write up BTW! Save this link for future use. 
+
+With these resources in mind, this is what I did. I used @4JX 's code and named the file `systemd-manager.nix`. This naming is arbitrary. It can be anything you want as long it has `.nix` at the end. Then, move that `.nix` file into `/etc/nixos/ ` directory. Do this via terminal and you must be the `root` user.
+
+Then in my NixOS (not nix) configuration file (`/etc/nixos/configuration.nix`) I simply added `(callPackage ./systemd-manager.nix {})` into the `environment.systemPackages = with pkgs;`
+
+Then, like always, as root `nixos-rebuild switch`
+
+This is all explained in the link above. 
+
+Limitations:
+
+1. This hack does not put the new `systemd-manager` is in the official `nixpkgs` repository. This needs to be done by someone and they will become the maintainer. 
+
+2. If you use this hack you will have to update the `systemd-manager` for NixOS whenever the developers of  `systemd-manager` release a new update.

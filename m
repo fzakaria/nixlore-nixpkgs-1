@@ -1,31 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/audio/open-music-kontrollers/mephisto.nix
-Date: Sun, 03 Mar 2024 16:38:53 +0000
-Message-ID: <293048.patch.f6b8f214772e@nixpkgs.nixlore.dev>
-In-Reply-To: <293048@nixpkgs.nixlore.dev>
-References: <293048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Assorted minor perf improvements
+Date: Sun, 03 Mar 2024 16:39:21 +0000
+Message-ID: <292964.rc1510328259@nixpkgs.nixlore.dev>
+In-Reply-To: <292964.patch.fc8d5b481798@nixpkgs.nixlore.dev>
+References: <292964@nixpkgs.nixlore.dev> <292964.patch.fc8d5b481798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293048/commits/f6b8f214772e857d4084118af82e69b172e7e440
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292964#discussion_r1510328259
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/open-music-kontrollers/mephisto.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -541,9 +541,13 @@ rec {
+> [...]
+> +  escapeNixIdentifier =
+> +    let
+> +      matchIdentifier = match "[a-zA-Z_][a-zA-Z0-9_'-]*";
+> +    in
+> +    s:
+>      # Regex from https://github.com/NixOS/nix/blob/d048577909e383439c2549e849c5c2f2016c997e/src/libexpr/lexer.l#L91
+> -    if match "[a-zA-Z_][a-zA-Z0-9_'-]*" s != null
+> +    if matchIdentifier s != null
 
-diff --git a/pkgs/applications/audio/open-music-kontrollers/mephisto.nix b/pkgs/applications/audio/open-music-kontrollers/mephisto.nix
-index ae12dcdf1994..2328b9979158 100644
---- a/pkgs/applications/audio/open-music-kontrollers/mephisto.nix
-+++ b/pkgs/applications/audio/open-music-kontrollers/mephisto.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromSourcehut {
-     domain = "open-music-kontrollers.ch";
-     owner = "~hp";
--    repo = "mephisto";
-+    repo = "mephisto.lv2";
-     rev = finalAttrs.version;
-     hash = "sha256-ab6OGt1XVgynKNdszzdXwJ/jVKJSzgSmAv6j1U3/va0=";
-   };
+Non-partial applications of primops are optimized, and compiled regexes are cached. Did you measure this change?

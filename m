@@ -1,48 +1,59 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] undbx: init at 0.22-unstable-2019-02-11
-Date: Sun, 03 Mar 2024 17:19:57 +0000
-Message-ID: <293054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] undbx: init at 0.21-unstable-2019-02-11
+Date: Sun, 03 Mar 2024 17:19:58 +0000
+Message-ID: <293054.patch.6f871b9dc7ea@nixpkgs.nixlore.dev>
+In-Reply-To: <293054@nixpkgs.nixlore.dev>
+References: <293054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293054/commits/6f871b9dc7ea1a9de25cb7cad1ff99a590a5859b
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-It solves https://github.com/NixOS/nixpkgs/pull/292944
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/undbx/package.nix | 34 +++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/un/undbx/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293054
-base-commit: b8965f5d7d438ef4411dcb55ca782813e5f02ed2
+diff --git a/pkgs/by-name/un/undbx/package.nix b/pkgs/by-name/un/undbx/package.nix
+new file mode 100644
+index 000000000000..36fb23fdc63f
+--- /dev/null
++++ b/pkgs/by-name/un/undbx/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, autoreconfHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "undbx";
++  version = "0.22-unstable-2019-02-11";
++
++  src = fetchFromGitHub {
++    owner = "ZungBang";
++    repo = "undbx";
++    rev = "5e31c757e137a6409115cac0623d61d384019b7a";
++    hash = "sha256-leregcv3dv/D3WvFkYyjQePdKi4BgE0aj5PY6JiSKl8=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  postPatch = ''
++    substituteInPlace Makefile.am \
++      --replace "-Werror" "" \
++      --replace "bin_SCRIPTS" "#bin_SCRIPTS"
++  '';
++  meta = with lib; {
++    description = "Extract e-mail messages from Outlook Express DBX files";
++    homepage = "https://github.com/ZungBang/undbx";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = licenses.gpl3Plus;
++    mainProgram = "undbx";
++  };
++})

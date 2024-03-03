@@ -1,15 +1,17 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoho-mail: init
-Date: Sun, 03 Mar 2024 18:57:17 +0000
-Message-ID: <291451.c1975263679@nixpkgs.nixlore.dev>
-In-Reply-To: <291451@nixpkgs.nixlore.dev>
-References: <291451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cozy: 1.2.1 -> 1.3.0 (was: apply upstream patch to fix invalidversion issue)
+Date: Sun, 03 Mar 2024 19:02:41 +0000
+Message-ID: <291400.c1975264959@nixpkgs.nixlore.dev>
+In-Reply-To: <291400@nixpkgs.nixlore.dev>
+References: <291400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291451#issuecomment-1975263679
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291400#issuecomment-1975264959
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shad0wcrawl3r Interesting that the download is timing out for you - it looks to be the same and works for me. Also, can you try the `.deb` in the commit? The appimage commit was out of frustration of the login, but I would rather the deb for not duplicating dependencies. And I think it would be better if you left a review of my code with suggestions that change it to yours so we both can review and discuss the changes.
+since this PR, upstream has tagged [1.3.0](https://github.com/geigi/cozy/releases/tag/1.3.0) which includes this fix.
+
+my vote is to just do the whole update instead of cherry-picking, but not sure how that would impact backporting.

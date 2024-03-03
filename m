@@ -1,41 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] proj: 9.3.1 -> 9.4.0
-Date: Sun, 03 Mar 2024 23:25:11 +0000
-Message-ID: <293113.patch.540c2a657e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyproj: disable failing test due to missing proj-data grid
+Date: Sun, 03 Mar 2024 23:25:12 +0000
+Message-ID: <293113.patch.4c8831692498@nixpkgs.nixlore.dev>
 In-Reply-To: <293113@nixpkgs.nixlore.dev>
 References: <293113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293113/commits/540c2a657e53c40a28a4996bfefd7aa6acfc9a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293113/commits/4c8831692498c4c739db9d316b766def2f5edab0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OSGeo/PROJ/compare/9.3.1...9.4.0
-
-Changelog: https://github.com/OSGeo/PROJ/blob/9.4.0/NEWS
 ---
- pkgs/development/libraries/proj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyproj/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-index 326f219cddda..daab5ac2a566 100644
---- a/pkgs/development/libraries/proj/default.nix
-+++ b/pkgs/development/libraries/proj/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+index 242e80bc4a4e..11ec1ef47ad4 100644
+--- a/pkgs/development/python-modules/pyproj/default.nix
++++ b/pkgs/development/python-modules/pyproj/default.nix
+@@ -83,6 +83,9 @@ buildPythonPackage rec {
+     "test_sync_download__directory"
+     "test_sync_download__system_directory"
+     "test_transformer_group__download_grids"
++
++    # proj-data grid required
++    "test_azimuthal_equidistant"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proj";
--  version = "9.3.1";
-+  version = "9.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "PROJ";
-     rev = finalAttrs.version;
--    hash = "sha256-M8Zgy5xnmZu7mzxXXGqaIfe7o7iMf/1sOJVOBsTvtdQ=";
-+    hash = "sha256-m8u5+uWeXI2lxxsTcVJbvCiV30CQifw4reAY3GHHavA=";
-   };
- 
-   patches = [
+   pythonImportsCheck = [

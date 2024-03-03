@@ -1,15 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: extend k3s module
-Date: Sun, 03 Mar 2024 17:18:20 +0000
-Message-ID: <275180.c1975234931@nixpkgs.nixlore.dev>
-In-Reply-To: <275180@nixpkgs.nixlore.dev>
-References: <275180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep: replace custom builder with hooks
+Date: Sun, 03 Mar 2024 19:15:59 +0000
+Message-ID: <275111.rc1510355832@nixpkgs.nixlore.dev>
+In-Reply-To: <275111.rc1510029595@nixpkgs.nixlore.dev>
+References: <275111@nixpkgs.nixlore.dev> <275111.rc1510029595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275180#issuecomment-1975234931
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275111#discussion_r1510355832
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a test for the new features. Let me know if I can do anything else.
+> diff --git a/pkgs/desktops/gnustep/back/default.nix b/pkgs/desktops/gnustep/back/default.nix
+> @@ -1,26 +1,35 @@
+> [...]
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ make pkg-config wrapGNUstepAppsHook ];
+>    buildInputs = [ cairo base gui fontconfig freetype libXft libXmu ];
+> +
+>    meta = {
+>      description = "A generic backend for GNUstep";
+> +    homepage = "https://gnustep.github.org/";
+
+Oops, sorry!

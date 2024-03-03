@@ -1,27 +1,24 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/pingvin-share: init at 0.29.0
-Date: Sun, 03 Mar 2024 08:51:10 +0000
-Message-ID: <287565.rc1510216850@nixpkgs.nixlore.dev>
-In-Reply-To: <287565.rc1501863670@nixpkgs.nixlore.dev>
-References: <287565@nixpkgs.nixlore.dev> <287565.rc1501863670@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 09:30:16 +0000
+Message-ID: <287565.c1975100349@nixpkgs.nixlore.dev>
+In-Reply-To: <287565@nixpkgs.nixlore.dev>
+References: <287565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#discussion_r1510216850
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565#issuecomment-1975100349
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +        type = types.bool;
-> +        default = false;
-> +        description = mdDoc ''
-> +          Whether to open the firewall for the port in {option}`services.pingvin-share.frontend.port`.
-> +        '';
-> +      };
-> +
-> +      settings = {
+Thank you! I've tested the NixOS module as well now. 
 
-I checked other services and indeed `settings` (or `config`) does not seem necessary at all so I moved these options to the upper level
+A noticed this in the logs:
+```
+⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+```
+
+I don't really have the next.js knowhow to know if this is a big deal or not. But everything seems to be working nicely, so it's probably fine. Just mentioning.
+
+And lastly, with the default Nginx config you can easily get `413 Request Entity Too Large` when uploading a larger file. This can be fixed by setting `client_max_body_size` in the nginx location block for `/api`. Do you think it's worth setting this by default and exposing it as a config option?

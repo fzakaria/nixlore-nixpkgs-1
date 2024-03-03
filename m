@@ -1,67 +1,51 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magicrescue: init at 1.1.10-unstable-2021-09-12
-Date: Sun, 03 Mar 2024 04:55:29 +0000
-Message-ID: <292951.patch.efaf5cfb39fe@nixpkgs.nixlore.dev>
-In-Reply-To: <292951@nixpkgs.nixlore.dev>
-References: <292951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ipython: 8.20.0 -> 8.22.1
+Date: Sun, 03 Mar 2024 04:56:32 +0000
+Message-ID: <292952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292951/commits/efaf5cfb39fe5f4e11ce3a006186fb114335e866
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292952
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f26d9fd93fb3403d1fcc5372403dd2128e35dc0)
----
- pkgs/by-name/ma/magicrescue/package.nix | 41 +++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/ma/magicrescue/package.nix
+Diff: https://github.com/ipython/ipython/compare/8.20.0...8.22.1
 
-diff --git a/pkgs/by-name/ma/magicrescue/package.nix b/pkgs/by-name/ma/magicrescue/package.nix
-new file mode 100644
-index 000000000000..47aee9621ed8
---- /dev/null
-+++ b/pkgs/by-name/ma/magicrescue/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, gdbm # ndbm.h for dupemap binary
-+, perl
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "magicrescue";
-+  version = "1.1.10-unstable-2021-09-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "jbj";
-+    repo = "magicrescue";
-+    rev = "d9a57931d437674009bfd2f98451b3d71058eade";
-+    hash = "sha256-jVBzsa39TQjeDZ4zuXn3UA+4WectjNRwPNb1AkLuIbg=";
-+  };
-+
-+  patches = [
-+    # Add PERL as processor for file.
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/pkg-security-team/magicrescue/-/raw/6331d088a159ae21ad4ab5f18b9bf892ebe18ce3/debian/patches/020_add-Perl-preprocessor.patch";
-+      hash = "sha256-XX3Rlv/qKB2y/csuaPiliv4cu9KKHNpG/E88VSVP0sg=";
-+    })
-+  ];
-+
-+  buildInputs = [
-+    gdbm
-+    perl
-+  ];
-+
-+  meta = with lib; {
-+    description = "Find and recover deleted files on block devices";
-+    mainProgram = "magicrescue";
-+    homepage = "https://github.com/jbj/magicrescue";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.gpl2Plus;
-+  };
-+}
+Changelog: https://github.com/ipython/ipython/blob/8.22.1/docs/source/whatsnew/version8.rst
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292952
+base-commit: a720a52d78748fade88714dbb7f57d328e0dd7a0

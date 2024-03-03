@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] python311Packages.opentelemetry-instrumentation-flask: 0.43b0 -> 0.44b0
-Date: Sun, 03 Mar 2024 16:21:27 +0000
-Message-ID: <293042.patch.f242db71c9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] python311Packages.opentelemetry-instrumentation-grpc: 0.43b0 -> 0.44b0
+Date: Sun, 03 Mar 2024 16:21:28 +0000
+Message-ID: <293042.patch.2dba2d7c2129@nixpkgs.nixlore.dev>
 In-Reply-To: <293042@nixpkgs.nixlore.dev>
 References: <293042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/f242db71c9fd8d04e9f937f4fc860dffaf7dd9a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/2dba2d7c21297abb1300a3150426b3527fd2c4f3
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,46 +16,55 @@ Diff: open-telemetry/opentelemetry-python-contrib@refs/tags/v0.43b0...v0.44b0
 
 Changelog: https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/refs/tags/v0.44b0
 ---
- .../opentelemetry-instrumentation-flask/default.nix  | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../default.nix                                | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
-index 71860dd8fd74..0e1daa3f3a91 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
-@@ -7,6 +7,7 @@
- , opentelemetry-semantic-conventions
- , opentelemetry-test-utils
- , opentelemetry-util-http
-+, packaging
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+index ad408c3dfbaa..2a2cae6f6de4 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
  , pythonOlder
- }:
-@@ -14,21 +15,22 @@
+ , hatchling
+@@ -15,17 +16,17 @@
  buildPythonPackage {
    inherit (opentelemetry-instrumentation) version src;
-   pname = "opentelemetry-instrumentation-flask";
+   pname = "opentelemetry-instrumentation-grpc";
 -  disabled = pythonOlder "3.7";
 +  pyproject = true;
  
--  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-flask";
+-  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-grpc";
 +  disabled = pythonOlder "3.8";
  
 -  format = "pyproject";
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-flask";
++  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-grpc";
  
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+   ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     flask
      opentelemetry-api
      opentelemetry-instrumentation
-     opentelemetry-instrumentation-wsgi
-     opentelemetry-semantic-conventions
-     opentelemetry-util-http
-+    packaging
+     opentelemetry-sdk
+@@ -43,8 +44,15 @@ buildPythonPackage {
+     pytestCheckHook
    ];
  
-   nativeCheckInputs = [
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # RuntimeError: Failed to bind to address
++    "TestOpenTelemetryServerInterceptorUnix"
++  ];
++
+   pythonImportsCheck = [ "opentelemetry.instrumentation.grpc" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = opentelemetry-instrumentation.meta // {
+     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-grpc";
+     description = "OpenTelemetry Instrumentation for grpc";

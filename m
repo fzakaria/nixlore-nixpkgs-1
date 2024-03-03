@@ -1,54 +1,69 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
-Date: Sun, 03 Mar 2024 14:57:47 +0000
-Message-ID: <293032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockutil: 3.0.2 -> 3.1.3
+Date: Sun, 03 Mar 2024 14:57:48 +0000
+Message-ID: <293032.patch.1e8685d34116@nixpkgs.nixlore.dev>
+In-Reply-To: <293032@nixpkgs.nixlore.dev>
+References: <293032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032/commits/1e8685d3411639326ef6be778e6d5b06b3be7c9a
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/kcrawford/dockutil/compare/3.0.2...3.1.3
-
-## Description of changes
-
-* Update to 3.1.3
-* Refactor to build from source on aarch64 instead of extracting pre-built binary from downloaded `.pkg`
-
-❓ Is such a refactoring to build a package from source desirable from this project's point of view or less so?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/dockutil/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293032
-base-commit: 03b8fd0d9b38defb4610e2b76c4c8e3d98caf4a2
+diff --git a/pkgs/os-specific/darwin/dockutil/default.nix b/pkgs/os-specific/darwin/dockutil/default.nix
+index 5e4187f07280..5d558a2cc2e3 100644
+--- a/pkgs/os-specific/darwin/dockutil/default.nix
++++ b/pkgs/os-specific/darwin/dockutil/default.nix
+@@ -1,28 +1,25 @@
+ { lib, stdenv, fetchurl, libarchive, p7zip }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dockutil";
+-  version = "3.0.2";
++  version = "3.1.3";
+ 
+   src = fetchurl {
+     url =
+-      "https://github.com/kcrawford/dockutil/releases/download/${version}/dockutil-${version}.pkg";
+-    sha256 = "175137ea747e83ed221d60b18b712b256ed31531534cde84f679487d337668fd";
++      "https://github.com/kcrawford/dockutil/releases/download/${finalAttrs.version}/dockutil-${finalAttrs.version}.pkg";
++    hash = "sha256-9g24Jz/oDXxIJFiL7bU4pTh2dcORftsAENq59S0/JYI=";
+   };
+ 
+   dontBuild = true;
+ 
+   nativeBuildInputs = [ libarchive p7zip ];
+ 
+-  unpackPhase = ''
+-    7z x $src
+-    bsdtar -xf Payload~
+-  '';
++  unpackCmd = "7z x -so $src | bsdtar -x";
+ 
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin
+     mkdir -p $out/usr/local/bin
+-    install -Dm755 usr/local/bin/dockutil -t $out/usr/local/bin
++    install -Dm755 local/bin/dockutil -t $out/usr/local/bin
+     ln -rs $out/usr/local/bin/dockutil $out/bin/dockutil
+     runHook postInstall
+   '';
+@@ -31,7 +28,9 @@ stdenv.mkDerivation rec {
+     description = "Tool for managing dock items";
+     homepage = "https://github.com/kcrawford/dockutil";
+     license = licenses.asl20;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     maintainers = with maintainers; [ tboerger ];
++    mainProgram = "dockutil";
+     platforms = platforms.darwin;
+   };
+-}
++})

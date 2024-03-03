@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsmangler: init at 1.5-unstable-2019-07-24
-Date: Sun, 03 Mar 2024 21:27:35 +0000
-Message-ID: <290233.c1975331364@nixpkgs.nixlore.dev>
-In-Reply-To: <290233@nixpkgs.nixlore.dev>
-References: <290233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cosh: init at unstable-2024-01-27
+Date: Sun, 03 Mar 2024 23:07:38 +0000
+Message-ID: <290513.rc1510421941@nixpkgs.nixlore.dev>
+In-Reply-To: <290513.rc1509500600@nixpkgs.nixlore.dev>
+References: <290513@nixpkgs.nixlore.dev> <290513.rc1509500600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290233#issuecomment-1975331364
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290513#discussion_r1510421941
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #293091
+> diff --git a/pkgs/by-name/co/cosh/package.nix b/pkgs/by-name/co/cosh/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +, fetchFromGitHub
+> +, openssl
+> +, pkg-config
+> +, unstableGitUpdater
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cosh";
+> +  version = "unstable-2024-02-23";
+
+Please update the version as per the guidelines.

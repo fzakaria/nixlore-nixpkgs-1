@@ -1,30 +1,19 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: init at 0.10.1
-Date: Sun, 03 Mar 2024 17:52:08 +0000
-Message-ID: <278126.c1975243892@nixpkgs.nixlore.dev>
-In-Reply-To: <278126@nixpkgs.nixlore.dev>
-References: <278126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: add workaround for https://github.com/NixOS/nix/issues/9487
+Date: Sun, 03 Mar 2024 22:18:33 +0000
+Message-ID: <278064.r1913134486@nixpkgs.nixlore.dev>
+In-Reply-To: <278064@nixpkgs.nixlore.dev>
+References: <278064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278126#issuecomment-1975243892
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278064#pullrequestreview-1913134486
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MatthewCroughan https://github.com/NixOS/nixpkgs/pull/293058
+Approved.
 
-If others could test it, please do. I have only tested that the server starts without error. I do not know if it is actually functional right now.
+This is a really nasty gotcha. I ran the provided test and examined the newly generated configuration file, and it looks right to me.
 
-Import the module and enable the module in your NixOS config like so:
-```nix
-programs = {
-  wivrn = {
-    enable = true;
-    package = pkgs.callPackage ../../pkgs/wivrn { }; # Will probably need to change this depending on your configuration structure.
-    openFirewall = true;
-    highPriority = true;
-    defaultRuntime = true;
-  };
-};
-```
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

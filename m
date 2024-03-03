@@ -1,27 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatpak-builder: 1.2.3 -> 1.4.2
-Date: Sat, 02 Mar 2024 20:23:50 +0000
-Message-ID: <280152.rc1510032641@nixpkgs.nixlore.dev>
-In-Reply-To: <280152.rc1506820167@nixpkgs.nixlore.dev>
-References: <280152@nixpkgs.nixlore.dev> <280152.rc1506820167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
+Date: Sun, 03 Mar 2024 18:04:01 +0000
+Message-ID: <280501.rc1510342357@nixpkgs.nixlore.dev>
+In-Reply-To: <280501.rc1507501350@nixpkgs.nixlore.dev>
+References: <280501@nixpkgs.nixlore.dev> <280501.rc1507501350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280152#discussion_r1510032641
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#discussion_r1510342357
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/flatpak-builder/default.nix b/pkgs/development/tools/flatpak-builder/default.nix
-> @@ -76,19 +76,17 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
+> @@ -78,27 +88,51 @@ let
 > [...]
-> -    # this on our patch for Flatpak 0.99.
->      (substituteAll {
->        src = ./fix-test-paths.patch;
->        inherit glibcLocales;
-> -      # FIXME use python3 for tests that rely on python2
-> -      # inherit python2;
->      })
-> +    ./fix-test-prefix.patch
+> +                ${git}/bin/git fetch --depth="$depth" --tags
+> +                depth=$(( $depth * 2 ))
+> +            done
+> +
+> +            if [[ -z "$last_tag" ]]; then
+> +                # To be extra sure, check if full history helps with finding a tag
+> +                git fetch --tags
+> +                last_tag="$(${git}/bin/git describe --tags --abbrev=0 2> /dev/null || true)"
 
-I tried to find a solution but upstream wasn't really welcoming so I don't think it'll be possible.
+Implemented with `--match` now, and uses `--match` here.

@@ -1,15 +1,15 @@
-From: "aCeTotal" <aCeTotal@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM crashes to tty after quick login
-Date: Sun, 03 Mar 2024 17:48:42 +0000
-Message-ID: <292980.c1975243034@nixpkgs.nixlore.dev>
-In-Reply-To: <292980@nixpkgs.nixlore.dev>
-References: <292980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
+Date: Sun, 03 Mar 2024 17:53:54 +0000
+Message-ID: <293017.c1975244336@nixpkgs.nixlore.dev>
+In-Reply-To: <293017@nixpkgs.nixlore.dev>
+References: <293017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292980#issuecomment-1975243034
-X-GitHub-Login: aCeTotal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-1975244336
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem with hyprland. GDM working great.
+did some thinking and I think its best if we just rename the old module and do some adjustments to properly also integrate the tuxedo control center or something?

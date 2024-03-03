@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aerospike: 7.0.0.3 -> 7.0.0.4
-Date: Sun, 03 Mar 2024 16:37:24 +0000
-Message-ID: <293047.patch.db64e0fbf487@nixpkgs.nixlore.dev>
-In-Reply-To: <293047@nixpkgs.nixlore.dev>
-References: <293047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] open-music-kontrollers.mephisto: 0.16.0 -> 0.18.2, fix build
+Date: Sun, 03 Mar 2024 16:38:50 +0000
+Message-ID: <293048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293047/commits/db64e0fbf487a4fe7b1e79d65f81af7f48b4c3e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293048
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/aerospike/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
-index 301cb7de1aac..dc2ed8c79ec1 100644
---- a/pkgs/servers/nosql/aerospike/default.nix
-+++ b/pkgs/servers/nosql/aerospike/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aerospike-server";
--  version = "7.0.0.3";
-+  version = "7.0.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "aerospike";
-     repo = "aerospike-server";
-     rev = version;
--    hash = "sha256-qyVfoOnWIUY1np58HtpVrKNsgiXlvdgffyMGjk+G5qI=";
-+    hash = "sha256-CyDGJ0fM9mDNOG1CV/noaSDIh8x/duM3NhgLTnANNKA=";
-     fetchSubmodules = true;
-   };
- 
+Due to changes in how the upstream project hosts the source code, the [generic.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/open-music-kontrollers/generic.nix) file no longer works.
+
+I had to pull a patch from an as-yet-unreleased Faust version (https://github.com/grame-cncm/faust/pull/997) to fix a build error in that dependency.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293048
+base-commit: e3506ff14e68fb639aaa9de5e4db217507f71319

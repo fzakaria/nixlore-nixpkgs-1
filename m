@@ -1,93 +1,53 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] krr: init at 1.7.0
-Date: Sun, 03 Mar 2024 19:04:31 +0000
-Message-ID: <293068.patch.c3b8f188d873@nixpkgs.nixlore.dev>
-In-Reply-To: <293068@nixpkgs.nixlore.dev>
-References: <293068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Add workaround for Cythonized code and pytest
+Date: Sun, 03 Mar 2024 19:06:59 +0000
+Message-ID: <293069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293068/commits/c3b8f188d873df2ece23469c720647c267f79ee3
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293069
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krr/package.nix | 68 +++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/kr/krr/package.nix
+Cython is a Python compiler that emits native .so modules. By default, python derivations run tests in the wrong directory to see these modules and tests fail.
 
-diff --git a/pkgs/by-name/kr/krr/package.nix b/pkgs/by-name/kr/krr/package.nix
-new file mode 100644
-index 000000000000..d1819a749943
---- /dev/null
-+++ b/pkgs/by-name/kr/krr/package.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, testers
-+, krr
-+}:
-+
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "krr";
-+  version = "1.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "robusta-dev";
-+    repo = "krr";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-8K97v/8lsLqr88MSOT3peOy0GZp1so9GaipG/t2uR88=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'aiostream = "^0.4.5"' 'aiostream = "*"' \
-+      --replace-fail 'kubernetes = "^26.1.0"' 'kubernetes = "*"' \
-+      --replace-fail 'pydantic = "1.10.7"' 'pydantic = "*"' \
-+      --replace-fail 'typer = { extras = ["all"], version = "^0.7.0" }' 'typer = { extras = ["all"], version = "*" }'
-+  '';
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    aiostream
-+    alive-progress
-+    kubernetes
-+    numpy
-+    poetry-core
-+    prometheus-api-client
-+    prometrix
-+    pydantic_1
-+    slack-sdk
-+    typer
-+  ] ++ typer.optional-dependencies.all;
-+
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "robusta_krr"
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = krr;
-+    command = "krr version";
-+  };
-+
-+  meta = with lib; {
-+    description = "Prometheus-based Kubernetes resource recommendations";
-+    longDescription = ''
-+      Robusta KRR (Kubernetes Resource Recommender) is a CLI tool for optimizing
-+      resource allocation in Kubernetes clusters. It gathers Pod usage data from
-+      Prometheus and recommends requests and limits for CPU and memory. This
-+      reduces costs and improves performance.
-+    '';
-+    homepage = "https://github.com/robusta-dev/krr";
-+    changelog = "https://github.com/robusta-dev/krr/releases/tag/v${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with lib.maintainers; [ azahi ];
-+    mainProgram = "krr";
-+  };
-+}
+Issue #255262 documents the root cause and solution for this problem.
+
+This PR adds a description of the problem and the most common solution to the test troubleshooting list.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293069
+base-commit: 2ccf518e5933931893a5e5d19bc95fba3a958c13

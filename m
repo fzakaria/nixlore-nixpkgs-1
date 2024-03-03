@@ -1,31 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: scalene
-Date: Sun, 03 Mar 2024 20:35:44 +0000
-Message-ID: <293086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Sun, 03 Mar 2024 20:39:21 +0000
+Message-ID: <293058.rc1510390048@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1510343098@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1510343098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293086
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1510390048
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/nixos/modules/programs/wivrn.nix b/nixos/modules/programs/wivrn.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +          Whether to open the default ports in the firewall for the WiVRn server.
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
 
-Scalene is a high-performance CPU, GPU and memory profiler for Python that does a number of things that other Python profilers do not and cannot do. It runs orders of magnitude faster than many other profilers while delivering far more detailed information. It is also incorporates AI-powered optimization suggestions.
-
-**Metadata**
-
-* homepage URL: https://github.com/plasma-umass/scalene
-* source URL: https://pypi.org/project/scalene/1.5.35/
-* license: Apache 2
-* platforms: unix, linux, darwin, windows
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293086
+I've just now pushed a commit that has the Monado configuration options from your module.

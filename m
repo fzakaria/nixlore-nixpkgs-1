@@ -1,30 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: add darwin support
-Date: Sun, 03 Mar 2024 09:55:24 +0000
-Message-ID: <292984.rc1510227557@nixpkgs.nixlore.dev>
-In-Reply-To: <292984.patch.fcbd023d3cf5@nixpkgs.nixlore.dev>
-References: <292984@nixpkgs.nixlore.dev> <292984.patch.fcbd023d3cf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.unifi-discovery: 1.1.7 -> 1.1.8
+Date: Sun, 03 Mar 2024 10:06:07 +0000
+Message-ID: <292983.c1975109649@nixpkgs.nixlore.dev>
+In-Reply-To: <292983@nixpkgs.nixlore.dev>
+References: <292983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292984#discussion_r1510227557
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292983#issuecomment-1975109649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -17,139 +17,172 @@
-> [...]
-> +      runHook preInstall
-> +      mkdir -p "$out/Applications/Element.app"
-> +      cp -R . "$out/Applications/Element.app"
-> +      runHook postInstall
-> +    '';
-> +
-> +    meta = with lib; metaCommon // {
-> +      maintainers = with maintainers; [ eliandoran ];
+Result of `nixpkgs-review pr 292983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      maintainers = with maintainers; [ eliandoran ];
-      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-```
+  2 packages marked as broken and skipped:
+
+- python312Packages.unifi-discovery
+- python312Packages.unifi-discovery.dist
+
+  3 packages built:
+
+- home-assistant-component-tests.unifiprotect
+- python311Packages.unifi-discovery
+- python311Packages.unifi-discovery.dist

@@ -1,45 +1,65 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] grafana: explicitly declare subPackages
-Date: Sun, 03 Mar 2024 11:51:56 +0000
-Message-ID: <292997.patch.1fab653a3453@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] grafana: 10.3.4 -> 10.4.0
+Date: Sun, 03 Mar 2024 11:51:57 +0000
+Message-ID: <292997.patch.66dece7b0e83@nixpkgs.nixlore.dev>
 In-Reply-To: <292997@nixpkgs.nixlore.dev>
 References: <292997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292997/commits/1fab653a345363716679430494b5c9dbe96b4d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292997/commits/66dece7b0e8384ef8501e9618db386bd2f57393e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build itself is pretty quick now:
-
-    buildPhase completed in 2 minutes 46 seconds
-
-in contrast to
-
-    buildPhase completed in 5 minutes 22 seconds
-
-before on the same machine (Hetzner AX41 NVMe with
-AMD Ryzen 5 3600 6-Core Processor and 64GiB RAM).
-
-Downside of that is that no tests are now executed, but I'm inclined to
-make that sacrifice for now. Especially considering that a fix for that
-is on the horizon with #284568.
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v10.4.0
 ---
- pkgs/servers/monitoring/grafana/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/monitoring/grafana/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 20f8dcf5b113..49f5fb18befb 100644
+index 49f5fb18befb..d8b9b4d8af8f 100644
 --- a/pkgs/servers/monitoring/grafana/default.nix
 +++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -34,7 +34,7 @@ buildGoModule rec {
+@@ -32,7 +32,7 @@ let
+ in
+ buildGoModule rec {
    pname = "grafana";
-   version = "10.3.4";
+-  version = "10.3.4";
++  version = "10.4.0";
  
--  excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" "devenv" "modowners" ];
-+  subPackages = [ "pkg/cmd/grafana" "pkg/cmd/grafana-server" "pkg/cmd/grafana-cli" ];
+   subPackages = [ "pkg/cmd/grafana" "pkg/cmd/grafana-server" "pkg/cmd/grafana-cli" ];
  
-   src = fetchFromGitHub {
+@@ -40,7 +40,7 @@ buildGoModule rec {
      owner = "grafana";
+     repo = "grafana";
+     rev = "v${version}";
+-    hash = "sha256-zogjS8ywNVYF5W2/jCpBXmCu1MEqPbt2e6mCFborP7o=";
++    hash = "sha256-Rp2jGspbmqJFzSbiVy2/5oqQJnAdGG/T+VNBHVsHSwg=";
+   };
+ 
+   offlineCache = stdenv.mkDerivation {
+@@ -48,7 +48,7 @@ buildGoModule rec {
+     inherit src;
+     nativeBuildInputs = [
+       yarn nodejs cacert
+-      jq moreutils
++      jq moreutils python3
+     ];
+     postPatch = ''
+       ${patchAwayGrafanaE2E}
+@@ -67,12 +67,12 @@ buildGoModule rec {
+     dontInstall = true;
+     dontFixup = true;
+     outputHashMode = "recursive";
+-    outputHash = "sha256-70eMa8E483f/Bz7iy+4Seap1EfIdjD5krnt6W9CUows=";
++    outputHash = "sha256-QdyXSPshzugkDTJoUrJlHNuhPAyR9gae5Cbk8Q8FSl4=";
+   };
+ 
+   disallowedRequisites = [ offlineCache ];
+ 
+-  vendorHash = "sha256-PEPk3T/tCfJNZKOn3tL6p8Bnpc5wZMduNeHrv+l8mmU=";
++  vendorHash = "sha256-cNkMVLXp3hPMcW0ilOM0VlrrDX/IsZaze+/6qlTfmRs=";
+ 
+   nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 ];
+ 

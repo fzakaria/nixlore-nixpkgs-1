@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: build with-apps local
-Date: Sun, 03 Mar 2024 12:40:56 +0000
-Message-ID: <292825.c1975147655@nixpkgs.nixlore.dev>
-In-Reply-To: <292825@nixpkgs.nixlore.dev>
-References: <292825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] galaxis: 1.10 -> 1.11
+Date: Sun, 03 Mar 2024 12:41:07 +0000
+Message-ID: <292924.c1975147709@nixpkgs.nixlore.dev>
+In-Reply-To: <292924@nixpkgs.nixlore.dev>
+References: <292924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292825#issuecomment-1975147655
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292924#issuecomment-1975147709
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me know if you have some thoughts on how to better fix this.
+> What are we doing about that?
+
+I forgot that I was reading the GitLab sources instead of untarring the tarball.

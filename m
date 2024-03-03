@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhdl-ls: 0.77.0 -> 0.78.0
-Date: Sun, 03 Mar 2024 08:30:49 +0000
-Message-ID: <292905.merged.1709454649@nixpkgs.nixlore.dev>
-In-Reply-To: <292905@nixpkgs.nixlore.dev>
-References: <292905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.25.0 -> 2.26.0
+Date: Sun, 03 Mar 2024 08:37:20 +0000
+Message-ID: <292966.r1912919704@nixpkgs.nixlore.dev>
+In-Reply-To: <292966@nixpkgs.nixlore.dev>
+References: <292966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292905
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292966#pullrequestreview-1912919704
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a558b578bf9ecd673c370a80935d458f8a5c612.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

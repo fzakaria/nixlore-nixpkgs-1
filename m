@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pollymc: init at 8.0
-Date: Sat, 02 Mar 2024 18:00:10 +0000
-Message-ID: <270815.c1974865702@nixpkgs.nixlore.dev>
-In-Reply-To: <270815@nixpkgs.nixlore.dev>
-References: <270815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blahaj: enable mt by default and add static
+Date: Sun, 03 Mar 2024 11:25:38 +0000
+Message-ID: <270608.rc1510243432@nixpkgs.nixlore.dev>
+In-Reply-To: <270608.rc1507484894@nixpkgs.nixlore.dev>
+References: <270608@nixpkgs.nixlore.dev> <270608.rc1507484894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270815#issuecomment-1974865702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608#discussion_r1510243432
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/blahaj/default.nix b/pkgs/tools/misc/blahaj/default.nix
+> @@ -1,6 +1,9 @@
+>  { lib
+> +, stdenv
+>  , crystal
+>  , fetchFromGitHub
+> +, mt ? true
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3559
+This is run time multithreading as per https://crystal-lang.org/2019/09/06/parallelism-in-crystal/

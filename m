@@ -1,19 +1,15 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cemu: 2.0-65 -> 2.0-66, pin imgui 1.90.1
-Date: Sat, 02 Mar 2024 23:16:56 +0000
-Message-ID: <289867.r1912776086@nixpkgs.nixlore.dev>
-In-Reply-To: <289867@nixpkgs.nixlore.dev>
-References: <289867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bolt:_0.9.6_=E2=86=92_0.9.7?=
+Date: Sun, 03 Mar 2024 01:16:06 +0000
+Message-ID: <289989.merged.1709428566@nixpkgs.nixlore.dev>
+In-Reply-To: <289989@nixpkgs.nixlore.dev>
+References: <289989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289867#pullrequestreview-1912776086
-X-GitHub-Login: baduhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289989
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: baduhai <baduhai@users.noreply.github.com>
+Merged into master as 29d66de6f5ff7050b4e7247dd33155ad7c5ed826.

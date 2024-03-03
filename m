@@ -1,47 +1,86 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.toInt/toIntBase10: Make more efficient by hoisting up internal strings into higher scope
-Date: Sun, 03 Mar 2024 03:57:11 +0000
-Message-ID: <292945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.toInt/toIntBase10: Make more efficient by hoisting up internal strings into higher scope
+Date: Sun, 03 Mar 2024 03:57:12 +0000
+Message-ID: <292945.patch.b3cc51a20fcc@nixpkgs.nixlore.dev>
+In-Reply-To: <292945@nixpkgs.nixlore.dev>
+References: <292945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292945/commits/b3cc51a20fccb1ed3ec1de7bafd9f645fa73a8d1
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/strings.nix | 27 +++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292945
-base-commit: 268690ff59e25a06a7c782900144df92ed545584
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 47ee095f1b68..32efc9bdb70e 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -1038,30 +1038,32 @@ rec {
+        toInt "3.14"
+        => error: floating point JSON numbers are not supported
+   */
+-  toInt = str:
++  toInt =
++    let
++      matchStripInput = match "[[:space:]]*(-?[[:digit:]]+)[[:space:]]*";
++      matchLeadingZero = match "0[[:digit:]]+";
++    in
++    str:
+     let
+       # RegEx: Match any leading whitespace, possibly a '-', one or more digits,
+       # and finally match any trailing whitespace.
+-      strippedInput = match "[[:space:]]*(-?[[:digit:]]+)[[:space:]]*" str;
++      strippedInput = matchStripInput str;
+ 
+       # RegEx: Match a leading '0' then one or more digits.
+-      isLeadingZero = match "0[[:digit:]]+" (head strippedInput) == [];
++      isLeadingZero = matchLeadingZero (head strippedInput) == [];
+ 
+       # Attempt to parse input
+       parsedInput = fromJSON (head strippedInput);
+ 
+       generalError = "toInt: Could not convert ${escapeNixString str} to int.";
+ 
+-      octalAmbigError = "toInt: Ambiguity in interpretation of ${escapeNixString str}"
+-      + " between octal and zero padded integer.";
+-
+     in
+       # Error on presence of non digit characters.
+       if strippedInput == null
+       then throw generalError
+       # Error on presence of leading zero/octal ambiguity.
+       else if isLeadingZero
+-      then throw octalAmbigError
++      then throw "toInt: Ambiguity in interpretation of ${escapeNixString str} between octal and zero padded integer."
+       # Error if parse function fails.
+       else if !isInt parsedInput
+       then throw generalError
+@@ -1089,15 +1091,20 @@ rec {
+        toIntBase10 "3.14"
+        => error: floating point JSON numbers are not supported
+   */
+-  toIntBase10 = str:
++  toIntBase10 =
++    let
++      matchStripInput = match "[[:space:]]*0*(-?[[:digit:]]+)[[:space:]]*";
++      matchZero = match "0+";
++    in
++    str:
+     let
+       # RegEx: Match any leading whitespace, then match any zero padding,
+       # capture possibly a '-' followed by one or more digits,
+       # and finally match any trailing whitespace.
+-      strippedInput = match "[[:space:]]*0*(-?[[:digit:]]+)[[:space:]]*" str;
++      strippedInput = matchStripInput str;
+ 
+       # RegEx: Match at least one '0'.
+-      isZero = match "0+" (head strippedInput) == [];
++      isZero = matchZero (head strippedInput) == [];
+ 
+       # Attempt to parse input
+       parsedInput = fromJSON (head strippedInput);

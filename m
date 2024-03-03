@@ -1,32 +1,15 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ceb2txt
-Date: Sun, 03 Mar 2024 14:52:57 +0000
-Message-ID: <293030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partio: 1.17.1 -> 1.17.3
+Date: Sun, 03 Mar 2024 14:53:46 +0000
+Message-ID: <292919.merged.1709477626@nixpkgs.nixlore.dev>
+In-Reply-To: <292919@nixpkgs.nixlore.dev>
+References: <292919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293030
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292919
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conversations is an XMPP android client. it creates a chat log backup format called ceb (Conversations Encrypted Backup).
-
-ceb2txt is a small tool that can convert ceb files to simple plain text.
-
-**Metadata**
-
-* homepage URL: https://github.com/iNPUTmice/ceb2txt
-* source URL: https://github.com/iNPUTmice/ceb2txt
-* license: Apache-2.0 license
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293030
+Merged into master as c1421c36d46a37208902d7847d1cb948732365a9.

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.black: 23.11.0 -> 24.1.1
-Date: Sun, 03 Mar 2024 05:42:10 +0000
-Message-ID: <285340.merged.1709444530@nixpkgs.nixlore.dev>
-In-Reply-To: <285340@nixpkgs.nixlore.dev>
-References: <285340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Add support for an XBOOTLDR partition
+Date: Sun, 03 Mar 2024 06:12:14 +0000
+Message-ID: <285401.c1975056580@nixpkgs.nixlore.dev>
+In-Reply-To: <285401@nixpkgs.nixlore.dev>
+References: <285401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285340
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285401#issuecomment-1975056580
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 68ec33cf2cbd3e3e921d880f719502d2b884b402.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/add-windows-to-boot-menu/40675/5

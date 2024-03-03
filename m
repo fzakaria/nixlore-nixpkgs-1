@@ -1,47 +1,63 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "Haseeb Majid" <hello@haseebmajid.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugin.fifc: init at 0.1.1
-Date: Sun, 03 Mar 2024 10:13:34 +0000
-Message-ID: <292987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugin.fifc: init at 0.1.1
+Date: Sun, 03 Mar 2024 10:13:35 +0000
+Message-ID: <292987.patch.27a75df26c9c@nixpkgs.nixlore.dev>
+In-Reply-To: <292987@nixpkgs.nixlore.dev>
+References: <292987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292987/commits/27a75df26c9c9f00cb104b1e1c81482a0989ca24
 X-GitHub-Login: hmajid2301
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
+ pkgs/shells/fish/plugins/default.nix |  2 ++
+ pkgs/shells/fish/plugins/fifc.nix    | 23 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/fifc.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292987
-base-commit: 8690687d07b6d9f8cacd2034fb8fd833107c11f2
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 739e81995233..e3ccd9fb8a0f 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -19,6 +19,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   done = callPackage ./done.nix { };
+ 
++  fifc = callPackage ./fifc.nix { };
++
+   # Fishtape 2.x and 3.x aren't compatible,
+   # but both versions are used in the tests of different other plugins.
+   fishtape = callPackage ./fishtape.nix { };
+diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
+new file mode 100644
+index 000000000000..0b287d39ba2f
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/fifc.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  buildFishPlugin,
++  fetchFromGitHub,
++}:
++buildFishPlugin rec {
++  pname = "fifc";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "gazorby";
++    repo = "fifc";
++    rev = "v${version}";
++    hash = "sha256-p5E4Mx6j8hcM1bDbeftikyhfHxQ+qPDanuM1wNqGm6E=";
++  };
++
++  meta = with lib; {
++    description = "Fzf powers on top of fish completion engine and allows customizable completion rules";
++    homepage = "https://github.com/gazorby/fifc";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hmajid2301 ];
++  };
++}

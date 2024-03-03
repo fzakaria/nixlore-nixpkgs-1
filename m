@@ -1,15 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] openjpeg: 2.5.0 -> 2.5.2
-Date: Sun, 03 Mar 2024 16:09:25 +0000
-Message-ID: <292369.merged.1709482165@nixpkgs.nixlore.dev>
-In-Reply-To: <292369@nixpkgs.nixlore.dev>
-References: <292369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
+Date: Sun, 03 Mar 2024 17:32:18 +0000
+Message-ID: <292148.rc1510337203@nixpkgs.nixlore.dev>
+In-Reply-To: <292148.patch.871020cad189@nixpkgs.nixlore.dev>
+References: <292148@nixpkgs.nixlore.dev> <292148.patch.871020cad189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292369
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148#discussion_r1510337203
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 63d5b085926509dd792ae69d51891c6555887558.
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+> @@ -113,7 +115,7 @@ in stdenv.mkDerivation rec {
+>        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+
+Also add the following to accommodate gtk4 support
+```
+--add-flags --gtk-version=${lib.versions.major gtk.version}
+```

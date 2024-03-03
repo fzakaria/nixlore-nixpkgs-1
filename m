@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.folium: 0.15.1 -> 0.16.0
-Date: Sun, 03 Mar 2024 16:22:51 +0000
-Message-ID: <293044.patch.5d244758663d@nixpkgs.nixlore.dev>
-In-Reply-To: <293044@nixpkgs.nixlore.dev>
-References: <293044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix the update-lingering activation script to not fail when a user is removed
+Date: Sun, 03 Mar 2024 16:28:14 +0000
+Message-ID: <292847.c1975219900@nixpkgs.nixlore.dev>
+In-Reply-To: <292847@nixpkgs.nixlore.dev>
+References: <292847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293044/commits/5d244758663df234131dbafec7b2d072a4c9a18f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292847#issuecomment-1975219900
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/folium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thanks! I haven't tested this but the logic seems good now.
+> 
+> @jwillikers Could you please squash the commits and update the commit message to follow [nixpkgs convetions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)?
 
-diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
-index 3efaaa38cbe1..9c2df4de6322 100644
---- a/pkgs/development/python-modules/folium/default.nix
-+++ b/pkgs/development/python-modules/folium/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "folium";
--  version = "0.15.1";
-+  version = "0.16.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "python-visualization";
-     repo = "folium";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CHPHxp8xEZhEEMLvhs/xAiOr2Hw6B+5svFNY+QvQa+U=";
-+    hash = "sha256-ADDqjZUQVI4K/Bf38905g1K9TD2/e1RYvYWddvFtdrU=";
-   };
- 
-   nativeBuildInputs = [
+@amaxine How's that?

@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/sddm: allow running on wayland without xserver enabled
-Date: Sun, 03 Mar 2024 12:21:21 +0000
-Message-ID: <291913.rc1510253322@nixpkgs.nixlore.dev>
-In-Reply-To: <291913.rc1510229305@nixpkgs.nixlore.dev>
-References: <291913@nixpkgs.nixlore.dev> <291913.rc1510229305@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 12:23:37 +0000
+Message-ID: <291913.rc1510253646@nixpkgs.nixlore.dev>
+In-Reply-To: <291913.rc1510229607@nixpkgs.nixlore.dev>
+References: <291913@nixpkgs.nixlore.dev> <291913.rc1510229607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913#discussion_r1510253322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913#discussion_r1510253646
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
-> @@ -0,0 +1,129 @@
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -652,15 +653,6 @@ in
 > [...]
-> +        message = ''
-> +          services.displayManager.autoLogin.enable requires services.displayManager.autoLogin.user to be set
-> +        '';
-> +      }
-> +    ];
-> +
-> +    # so that the service won't be enabled when only startx is used
-> +    systemd.services.display-manager.enable =
+> -      let dmConf = cfg.displayManager;
+> -          noDmUsed = !(dmConf.gdm.enable
+> -                    || dmConf.sddm.enable
+> -                    || dmConf.xpra.enable
+> -                    || dmConf.lightdm.enable);
+> -      in mkIf (noDmUsed) (mkDefault false);
+> -
+>      hardware.opengl.enable = mkDefault true;
 
-Bigger refactors are out of scope of this PR. We can do this later.
+See PR description

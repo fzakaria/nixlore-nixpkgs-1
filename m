@@ -1,32 +1,17 @@
-From: "Simon Hollingshead" <me@simonhollingshead.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore: Remove 'broken' for aarch64-linux.
-Date: Sun, 03 Mar 2024 01:59:16 +0000
-Message-ID: <292930.patch.5c792c8dabc8@nixpkgs.nixlore.dev>
-In-Reply-To: <292930@nixpkgs.nixlore.dev>
-References: <292930@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_at-spi2-core:_2.50.0_=E2=86=92_2.50.1?=
+Date: Sun, 03 Mar 2024 02:04:05 +0000
+Message-ID: <292923.r1912814471@nixpkgs.nixlore.dev>
+In-Reply-To: <292923@nixpkgs.nixlore.dev>
+References: <292923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292930/commits/5c792c8dabc8dd940b1b69ec69423f4a6aa78414
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292923#pullrequestreview-1912814471
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/musescore/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index 71ae712c9f67..d6c90f896dfd 100644
---- a/pkgs/applications/audio/musescore/default.nix
-+++ b/pkgs/applications/audio/musescore/default.nix
-@@ -142,9 +142,6 @@ in stdenv'.mkDerivation (finalAttrs: {
-     homepage = "https://musescore.org/";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ vandenoever doronbehar ];
--    # on aarch64-linux:
--    # error: cannot convert '<brace-enclosed initializer list>' to 'float32x4_t' in assignment
--    broken = (stdenv.isLinux && stdenv.isAarch64);
-     mainProgram = "mscore";
-   };
- })
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,31 +1,40 @@
 From: "Ben Kaylor" <41012641+KaylorBen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] Update maintainer-list.nix
-Date: Sun, 03 Mar 2024 04:01:46 +0000
-Message-ID: <292946.patch.b93f1c23be40@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] Update all-packages.nix
+Date: Sun, 03 Mar 2024 04:01:47 +0000
+Message-ID: <292946.patch.27fa47e01f39@nixpkgs.nixlore.dev>
 In-Reply-To: <292946@nixpkgs.nixlore.dev>
 References: <292946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292946/commits/b93f1c23be40d38af7e9cf49035097fb245bca28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292946/commits/27fa47e01f39f6eb3422aa34f5312f2df5b1b3a8
 X-GitHub-Login: KaylorBen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2fef82709e93..abe0d60ccace 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2589,7 +2589,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a971c8707bef..e0a5ba919e45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8092,8 +8092,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
-   bkaylor = {
-     email = "blkaylor@mines.edu";
--    github = "kaylorben"
-+    github = "kaylorben";
-     githubId = 41012641;
-     name = "Benjamin Kaylor";
+ 
+-  fflogs = callPackage ../games/fflogs { };
+-
+   ffsend = callPackage ../tools/misc/ffsend {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit;
    };
+@@ -36955,6 +36953,8 @@ with pkgs;
+ 
+   ezquake = callPackage ../games/ezquake { };
+ 
++  fflogs = callPackage ../games/fflogs { };
++
+   freedroid = callPackage ../games/freedroid { };
+ 
+   freedroidrpg = callPackage ../games/freedroidrpg { };

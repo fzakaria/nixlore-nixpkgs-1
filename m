@@ -1,27 +1,22 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Sun, 03 Mar 2024 14:59:22 +0000
-Message-ID: <291897.rc1510293507@nixpkgs.nixlore.dev>
-In-Reply-To: <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev> <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halide: 16.0.0 -> 17.0.1
+Date: Sun, 03 Mar 2024 15:01:33 +0000
+Message-ID: <291572.rc1510293903@nixpkgs.nixlore.dev>
+In-Reply-To: <291572.patch.c44d62d24d37@nixpkgs.nixlore.dev>
+References: <291572@nixpkgs.nixlore.dev> <291572.patch.c44d62d24d37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1510293507
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291572#discussion_r1510293903
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -1,49 +1,63 @@
-> [...]
->      description = "Utility for reading, writing, erasing and verifying flash ROM chips";
-> -    license = with licenses; [ gpl2 gpl2Plus ];
-> -    maintainers = with maintainers; [ felixsinger ];
-> -    platforms = platforms.all;
-> +    license = with lib.licenses; [ gpl2Plus ];
->      mainProgram = "flashprog";
-> +    maintainers = with lib.maintainers; [ felixsinger funkeleinhorn ];
-> +    platforms = lib.platforms.all;
+> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+> @@ -84,6 +87,7 @@ stdenv.mkDerivation rec {
+>      libjpeg
+>      eigen
+>      openblas
+> +    flatbuffers
 
-Why did you move this line?
+I think flatbuffers is a code generator, in which case it should be in `nativeBuildInputs` instead. You can build with `strictDeps=true;` to be sure. (you can leave `strictDeps` in the package, that's a good thing)

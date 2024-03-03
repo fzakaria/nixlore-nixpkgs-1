@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warp-terminal: added passthru update script
-Date: Sun, 03 Mar 2024 21:41:46 +0000
-Message-ID: <292928.r1913127176@nixpkgs.nixlore.dev>
-In-Reply-To: <292928@nixpkgs.nixlore.dev>
-References: <292928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvidia-ml-py: remove hardcoded runtime path
+Date: Sun, 03 Mar 2024 21:48:27 +0000
+Message-ID: <293037.r1913128179@nixpkgs.nixlore.dev>
+In-Reply-To: <293037@nixpkgs.nixlore.dev>
+References: <293037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292928#pullrequestreview-1913127176
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293037#pullrequestreview-1913128179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. validated `curl -s https://api.github.com/users/imadnyc|jq '{name,github:.login,githubId:.id}'` matches github info in maintainers
+This is way better ! Thanks :)
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

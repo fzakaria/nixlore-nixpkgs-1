@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mahadisabot" <mahadisabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mesa: reword expression
-Date: Sun, 03 Mar 2024 13:49:16 +0000
-Message-ID: <286071.c1975170642@nixpkgs.nixlore.dev>
-In-Reply-To: <286071@nixpkgs.nixlore.dev>
-References: <286071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Sun, 03 Mar 2024 14:53:40 +0000
+Message-ID: <286522.c1975187917@nixpkgs.nixlore.dev>
+In-Reply-To: <286522@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071#issuecomment-1975170642
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1975187917
+X-GitHub-Login: mahadisabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this is now a 66-line diff. Let's see if I need to split this in 66 parts...
+where can I get the iso which includes plasma 6?

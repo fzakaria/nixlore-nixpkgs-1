@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] python311Packages.opentelemetry-instrumentation-asgi: 0.43b0 -> 0.44b0
-Date: Sun, 03 Mar 2024 16:21:24 +0000
-Message-ID: <293042.patch.f3209f125f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] python311Packages.opentelemetry-instrumentation-django: 0.43b0 -> 0.44b0
+Date: Sun, 03 Mar 2024 16:21:25 +0000
+Message-ID: <293042.patch.76d6fa55c84f@nixpkgs.nixlore.dev>
 In-Reply-To: <293042@nixpkgs.nixlore.dev>
 References: <293042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/f3209f125f3f3aaf77d8f05333a82660d5471b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/76d6fa55c84f56b007379a53f5ce63cd9191fd40
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,29 @@ Diff: open-telemetry/opentelemetry-python-contrib@refs/tags/v0.43b0...v0.44b0
 
 Changelog: https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/refs/tags/v0.44b0
 ---
- .../opentelemetry-instrumentation-asgi/default.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../default.nix                               | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
-index 952824cd1b72..7eb2a6679745 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
-@@ -14,17 +14,17 @@
- buildPythonPackage {
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
+index 39058d16e259..9e27e60e2dde 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
+@@ -13,33 +13,36 @@
+ , pytestCheckHook
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
    inherit (opentelemetry-instrumentation) version src;
-   pname = "opentelemetry-instrumentation-asgi";
+   pname = "opentelemetry-instrumentation-django";
 -  disabled = pythonOlder "3.7";
 +  pyproject = true;
  
--  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-asgi";
+-  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-django";
 +  disabled = pythonOlder "3.8";
  
 -  format = "pyproject";
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-asgi";
++  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-django";
  
 -  nativeBuildInputs = [
 +  build-system = [
@@ -43,6 +47,24 @@ index 952824cd1b72..7eb2a6679745 100644
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     asgiref
-     opentelemetry-instrumentation
+     django
      opentelemetry-api
+     opentelemetry-instrumentation
+-    opentelemetry-instrumentation-asgi
+     opentelemetry-instrumentation-wsgi
+     opentelemetry-semantic-conventions
+     opentelemetry-util-http
+   ];
+ 
++  passthru.optional-dependencies = {
++    asgi = [ opentelemetry-instrumentation-asgi ];
++  };
++
+   nativeCheckInputs = [
+     opentelemetry-test-utils
+     pytestCheckHook
+-  ];
++  ] ++ passthru.optional-dependencies.asgi;
+ 
+   pythonImportsCheck = [ "opentelemetry.instrumentation.django" ];
+ 

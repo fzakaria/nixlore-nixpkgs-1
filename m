@@ -1,20 +1,21 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fit-trackee: 0.7.29 -> 0.7.31
-Date: Sun, 03 Mar 2024 12:27:56 +0000
-Message-ID: <293000.c1975144332@nixpkgs.nixlore.dev>
-In-Reply-To: <293000@nixpkgs.nixlore.dev>
-References: <293000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rmsb: fix configure error
+Date: Sun, 03 Mar 2024 12:29:59 +0000
+Message-ID: <292916.c1975144972@nixpkgs.nixlore.dev>
+In-Reply-To: <292916@nixpkgs.nixlore.dev>
+References: <292916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293000#issuecomment-1975144332
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292916#issuecomment-1975144972
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > ```
+> >     rmsb = [ pkgs.rPackages.rstantools ];
+> > ```
+> 
+> Did this go in packagesWithNativeBuildInputs?
 
-  2 packages built:
-
-- fit-trackee
-- fit-trackee.dist
+yes, but I was under the impression that what goes under nativeBuildInputs won't be available in the env, but is only used for building. Isn't that what buildinputs are for?

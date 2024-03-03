@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Sun, 03 Mar 2024 00:24:11 +0000
-Message-ID: <292472.rc1510117734@nixpkgs.nixlore.dev>
-In-Reply-To: <292472.patch.8612ed1ee9be@nixpkgs.nixlore.dev>
-References: <292472@nixpkgs.nixlore.dev> <292472.patch.8612ed1ee9be@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 00:28:08 +0000
+Message-ID: <292472.rc1510118243@nixpkgs.nixlore.dev>
+In-Reply-To: <292472.rc1510117734@nixpkgs.nixlore.dev>
+References: <292472@nixpkgs.nixlore.dev> <292472.rc1510117734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1510117734
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1510118243
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The `services.networkmanager.extraConfig` option was changed to use the ini type instead of using a multiline string, this is a breaking change.
 
-Isn't this the type of config we call "settings" now? Any reason we're not using that name here?
+not really, would probably be the correcter thing now since settings is the name we give rfc42 compliant options. I can add a `lib.mkRemovedOptionModule` error for extraConfig and rename it to settings.

@@ -1,21 +1,26 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: fix ANGLE vulkan backend on NixOS
+Subject: Re: [PATCH 0/1] python311Packages.numpyro: 0.13.2 -> 0.14.0
 Date: Sun, 03 Mar 2024 22:55:47 +0000
-Message-ID: <293063.c1975387259@nixpkgs.nixlore.dev>
-In-Reply-To: <293063@nixpkgs.nixlore.dev>
-References: <293063@nixpkgs.nixlore.dev>
+Message-ID: <293103.c1975387262@nixpkgs.nixlore.dev>
+In-Reply-To: <293103@nixpkgs.nixlore.dev>
+References: <293103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293063#issuecomment-1975387259
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293103#issuecomment-1975387262
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks :)
-> 
-> This certainly looks like it would fix that bug (for which I haven't had time yet to look into).
-> 
-> Will try to look into your PR over the next two weeks or so (chromium does not have enough maintainers to look into this quicker, sorry).
+Result of `nixpkgs-review pr 293103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No problem. This PR is the result of me finding the time to figure out what their bundled libvulkan was doing. So it's a theme :)
+  8 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist

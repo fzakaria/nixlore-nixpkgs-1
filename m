@@ -1,19 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lv2lint: fix build and update to libelf
-Date: Sun, 03 Mar 2024 16:40:13 +0000
-Message-ID: <292904.c1975225430@nixpkgs.nixlore.dev>
-In-Reply-To: <292904@nixpkgs.nixlore.dev>
-References: <292904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.autopep8: add support for python 3.12
+Date: Sun, 03 Mar 2024 16:41:25 +0000
+Message-ID: <292563.rc1510328708@nixpkgs.nixlore.dev>
+In-Reply-To: <292563.rc1510169387@nixpkgs.nixlore.dev>
+References: <292563@nixpkgs.nixlore.dev> <292563.rc1510169387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292904#issuecomment-1975225430
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292563#discussion_r1510328708
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 292904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package failed to build:
->> open-music-kontrollers.mephisto
+> diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+> @@ -22,6 +24,19 @@ buildPythonPackage rec {
+>      hash = "sha256-TuaDnZqn9mRUsoDJkj9JK4ztvzl9JTwAk8nghIkZBvw=";
+>    };
+>  
+> +  patches = [
+> +    # patch to support python 3.12. To remove after updating autopep8 to version > 2.0.4
+> +    (fetchpatch {
+> +      name = "fix-python-3.12.patch";
+> +      url = "https://github.com/hhatto/autopep8/compare/8f12c0a..af7399d.diff";
 
-Thanks for the heads-up: I filed https://github.com/NixOS/nixpkgs/pull/293048 to fix this issue.
+very good point. Done !
+Thanks for the suggestion

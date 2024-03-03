@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: 0.43.2 -> 0.43.4
-Date: Sun, 03 Mar 2024 12:43:57 +0000
-Message-ID: <292567.merged.1709469837@nixpkgs.nixlore.dev>
-In-Reply-To: <292567@nixpkgs.nixlore.dev>
-References: <292567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirv-llvm-translator: drop redundant `disable-warnings-if-gcc13`
+Date: Sun, 03 Mar 2024 12:44:09 +0000
+Message-ID: <292781.merged.1709469849@nixpkgs.nixlore.dev>
+In-Reply-To: <292781@nixpkgs.nixlore.dev>
+References: <292781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292781
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 607a26ae78e3b96b5b31909455e1a4f30ececaca.
+Merged into staging as 290661c4888e721a4e401a04f6b99869a77e7334.

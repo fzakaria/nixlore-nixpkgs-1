@@ -1,17 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad: add wrapGAppsHook
-Date: Sun, 03 Mar 2024 13:40:08 +0000
-Message-ID: <293007.r1912988780@nixpkgs.nixlore.dev>
-In-Reply-To: <293007@nixpkgs.nixlore.dev>
-References: <293007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openai-triton: update to v2.2.0 pass compiler and libcuda paths to runtime
+Date: Sun, 03 Mar 2024 13:44:22 +0000
+Message-ID: <292996.rc1510278597@nixpkgs.nixlore.dev>
+In-Reply-To: <292996.patch.c540b19133c0@nixpkgs.nixlore.dev>
+References: <292996@nixpkgs.nixlore.dev> <292996.patch.c540b19133c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293007#pullrequestreview-1912988780
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292996#discussion_r1510278597
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -111,6 +112,11 @@ buildPythonPackage rec {
+>      # Use our linker flags
+>      substituteInPlace python/triton/common/build.py \
+>        --replace '${oldStr}' '${newStr}'
+> +    # triton/common/build.py will be called both on build, and sometimes in runtime. This is cursed.
+> +    substituteInPlace python/triton/common/build.py \
+> +      --replace 'os.getenv("TRITON_LIBCUDA_PATH")' '"${cudaPackages.cuda_cudart}/lib"'
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+The environment variable says "libcuda" (the userspace driver), not "libcudart"? Is this a confusion on upstream's side?
+
+> This is cursed.
+
+Yes and this is intentional: isn't triton literally a tool for compiling kernels on the fly from some subset of python?

@@ -1,51 +1,96 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] python311Packages.pymatgen: add patch for CVE-2024-23346
-Date: Sun, 03 Mar 2024 13:14:13 +0000
-Message-ID: <293009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pymatgen: add patch for CVE-2024-23346
+Date: Sun, 03 Mar 2024 13:14:14 +0000
+Message-ID: <293009.patch.175e3150ff26@nixpkgs.nixlore.dev>
+In-Reply-To: <293009@nixpkgs.nixlore.dev>
+References: <293009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293009/commits/175e3150ff260587ccaa6f728a5b0ee8bafa52e9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2024-23346
-
-Patch needed a little adjustment to apply to this version. I temporarily enabled the relevant tests (in a hacky way) and the patch produced no new failures.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pymatgen/2022.3.29-CVE-2024-23346.patch   | 55 +++++++++++++++++++
+ .../python-modules/pymatgen/default.nix       |  4 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymatgen/2022.3.29-CVE-2024-23346.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293009
-base-commit: 386047017bed0ea4ec985bec134b4f8c2b5bd199
+diff --git a/pkgs/development/python-modules/pymatgen/2022.3.29-CVE-2024-23346.patch b/pkgs/development/python-modules/pymatgen/2022.3.29-CVE-2024-23346.patch
+new file mode 100644
+index 000000000000..4954b633f2d8
+--- /dev/null
++++ b/pkgs/development/python-modules/pymatgen/2022.3.29-CVE-2024-23346.patch
+@@ -0,0 +1,55 @@
++Based on upstream c231cbd3d5147ee920a37b6ee9dd236b376bcf5a, adjusted to apply cleanly to 2022.3.29
++
++diff --git a/pymatgen/symmetry/settings.py b/pymatgen/symmetry/settings.py
++index 1e43ac31b..80a347cfa 100644
++--- a/pymatgen/symmetry/settings.py
+++++ b/pymatgen/symmetry/settings.py
++@@ -11,6 +11,8 @@ import re
++ from fractions import Fraction
++ 
++ import numpy as np
+++from sympy import Matrix
+++from sympy.parsing.sympy_parser import parse_expr
++ 
++ from pymatgen.core.lattice import Lattice
++ from pymatgen.core.operations import MagSymmOp, SymmOp
++@@ -105,6 +107,7 @@ class JonesFaithfulTransformation:
++             b_change, o_shift = transformation_string.split(";")
++             basis_change = b_change.split(",")
++             origin_shift = o_shift.split(",")
+++
++             # add implicit multiplication symbols
++             basis_change = [
++                 re.sub(
++@@ -115,16 +118,23 @@ class JonesFaithfulTransformation:
++                 )
++                 for x in basis_change
++             ]
++-            # should be fine to use eval here but be mindful for security
++-            # reasons
++-            # see http://lybniz2.sourceforge.net/safeeval.html
++-            # could replace with regex? or sympy expression?
++-            P = np.array([eval(x, {"__builtins__": None}, {"a": a, "b": b, "c": c}) for x in basis_change])
++-            P = P.transpose()  # by convention
+++
+++            # basic input sanitation
+++            allowed_chars = "0123456789+-*/.abc()"
+++            basis_change = ["".join([c for c in string if c in allowed_chars]) for string in basis_change]
+++
+++            # requires round-trip to sympy to evaluate
+++            # (alternatively, `numexpr` looks like a nice solution but requires an additional dependency)
+++            basis_change = [
+++                parse_expr(string).subs({"a": Matrix(a), "b": Matrix(b), "c": Matrix(c)}) for string in basis_change
+++            ]
+++            # convert back to numpy, perform transpose by convention
+++            P = np.array(basis_change, dtype=float).T[0]
+++
++             p = [float(Fraction(x)) for x in origin_shift]
++             return P, p
++-        except Exception:
++-            raise ValueError("Failed to parse transformation string.")
+++        except Exception as exc:
+++            raise ValueError(f"Failed to parse transformation string: {exc}")
++ 
++     @property
++     def P(self) -> list[list[float]]:
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+index 545310ec0ade..0e25ad643d0c 100644
+--- a/pkgs/development/python-modules/pymatgen/default.nix
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -36,6 +36,10 @@ buildPythonPackage rec {
+     hash = "sha256-B2piRWx9TfKlGTPOAAGsq2GxyfHIRBVFpk6dxES0WF0=";
+   };
+ 
++  patches = [
++    ./2022.3.29-CVE-2024-23346.patch
++  ];
++
+   nativeBuildInputs = [
+     cython
+     glibcLocales

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.clickgen: 2.2.0 -> 2.2.1
-Date: Sun, 03 Mar 2024 14:45:29 +0000
-Message-ID: <292879.merged.1709477129@nixpkgs.nixlore.dev>
-In-Reply-To: <292879@nixpkgs.nixlore.dev>
-References: <292879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Sun, 03 Mar 2024 14:46:09 +0000
+Message-ID: <292993.c1975185987@nixpkgs.nixlore.dev>
+In-Reply-To: <292993@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292879
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-1975185987
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48c17411101d8efd6abeac9daaf69c5381bd33e6.
+Hmm, try running `nix-instantiate -A postgresql --argstr system x86_64-darwin`? Or whatever attribute is affected. Then you may be able to debug the problem locally.
+
+You don't need such hardware for the evaluation itself, that only gets relevant when it comes to building stuff, but the ofborg error looks like it didn't even get to that.

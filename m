@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Enable networkd by default
-Date: Sat, 02 Mar 2024 21:19:11 +0000
-Message-ID: <264967.rc1510078597@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 13:46:53 +0000
+Message-ID: <264967.rc1510279050@nixpkgs.nixlore.dev>
 In-Reply-To: <264967.rc1382601164@nixpkgs.nixlore.dev>
 References: <264967@nixpkgs.nixlore.dev> <264967.rc1382601164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967#discussion_r1510078597
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967#discussion_r1510279050
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +- NixOS now uses [systemd-networkd](#opt-systemd.network.enable) as its default networking backend. With networkd, many network configurations which previously required use of [](#opt-networking.localCommands) can be expressed declaratively. Networkd's connection management is also significantly more reliable than the scripted networking implementation previously in use by default. If you wish to continue using scripted networking, set [](#opt-networking.useNetworkd) to `false`.
 > +- This also means that systemd-resolved is enabled by default. Its stub resolver will bind to port 53 if it is not occupied, which may result in other DNS servers failing to start.
 
-It doesn't listen on [::1]:53/127.0.0.1:53/[::]:53/0.0.0.0:53
+Huh, I've been pretty sure that this will also break (i.e. 0.0.0.0 vs any other IP). Anyways, will check that soonish.

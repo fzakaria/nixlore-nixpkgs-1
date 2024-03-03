@@ -1,17 +1,30 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
-Date: Sun, 03 Mar 2024 20:14:03 +0000
-Message-ID: <292873.r1913072965@nixpkgs.nixlore.dev>
-In-Reply-To: <292873@nixpkgs.nixlore.dev>
-References: <292873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catamaran: init at 0-unstable-2024-03-02
+Date: Sun, 03 Mar 2024 20:16:26 +0000
+Message-ID: <292990.rc1510385202@nixpkgs.nixlore.dev>
+In-Reply-To: <292990.patch.1cc164265d5a@nixpkgs.nixlore.dev>
+References: <292990@nixpkgs.nixlore.dev> <292990.patch.1cc164265d5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#pullrequestreview-1913072965
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292990#discussion_r1510385202
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! I built with `nix-build -E 'with import ./. {}; tabby.override { acceleration = "rocm"; }'`, and `./result/bin/tabby serve --model TabbyML/StarCoder-1B --device rocm` appeared to work fine.
+> diff --git a/pkgs/data/fonts/catamaran/default.nix b/pkgs/data/fonts/catamaran/default.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  stdenvNoCC,
+> +  lib,
+> +  fetchzip,
+> +}:
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "catamaran";
+> +  version = "2024-03-02";
 
-What's the purpose of the `modelDownload` config? I didn't explicitly run `tabby download`, it just downloaded it automatically.
+```suggestion
+  version = "0-unstable-2024-03-02";
+```
+
+see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming

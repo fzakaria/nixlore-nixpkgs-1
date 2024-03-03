@@ -1,47 +1,51 @@
-From: "aprilthepink" <aprl@acab.dev>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tuxedo-drivers: 4.3.0 -> 4.6.1
-Date: Sun, 03 Mar 2024 13:56:18 +0000
-Message-ID: <293017.patch.76427d3992c7@nixpkgs.nixlore.dev>
-In-Reply-To: <293017@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-web: Add LDAP dependency
+Date: Sun, 03 Mar 2024 13:56:26 +0000
+Message-ID: <293018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017/commits/76427d3992c7a2a3293485d8322b98730afd20db
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293018
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tuxedo-drivers/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
-index b1e549e1b207..509ccf49cb45 100644
---- a/pkgs/os-specific/linux/tuxedo-drivers/default.nix
-+++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
-@@ -1,14 +1,21 @@
--{ lib, stdenv, fetchFromGitLab, kernel, kmod, pahole }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  kernel,
-+  kmod,
-+  pahole,
-+}:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tuxedo-drivers-${kernel.version}";
--  version = "4.3.0";
-+  version = "4.6.1";
- 
-   src = fetchFromGitLab {
-     owner = "tuxedocomputers/development/packages";
-     repo = "tuxedo-drivers";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IZ1K7n4OrhI52u7EH0ljVkKwc/uf53sMd9qpTLjvzls=";
-+    hash = "sha256-hZ4fY6TQj4YIOzFH+iZq90VPr87KIzke4N2PiJGYeEE=";
-   };
- 
-   buildInputs = [ pahole ];
+Added for and tested in https://discourse.nixos.org/t/calibre-web-with-ldap-on-nixos/40571
+
+~Requires #293002~
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293018
+base-commit: c55e1efd2e707f4d0c2892e53ff76565ee09c943

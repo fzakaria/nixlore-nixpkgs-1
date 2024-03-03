@@ -1,32 +1,19 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sql-migrate: init at 1.6.1
-Date: Sun, 03 Mar 2024 22:27:17 +0000
-Message-ID: <292579.rc1510413866@nixpkgs.nixlore.dev>
-In-Reply-To: <292579.patch.99e38499cbb5@nixpkgs.nixlore.dev>
-References: <292579@nixpkgs.nixlore.dev> <292579.patch.99e38499cbb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-docutils: 0.20.0.20240227 -> 0.20.0.20240302
+Date: Sun, 03 Mar 2024 22:27:47 +0000
+Message-ID: <292838.r1913136368@nixpkgs.nixlore.dev>
+In-Reply-To: <292838@nixpkgs.nixlore.dev>
+References: <292838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292579#discussion_r1510413866
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292838#pullrequestreview-1913136368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sql-migrate/package.nix b/pkgs/by-name/sq/sql-migrate/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/rubenv/sql-migrate";
-> +    description = "A SQL schema migration tool for Go programs";
-> +    sourceProvenance = [ sourceTypes.fromSource ];
+Approved.
 
-[As per the manual](https://nixos.org/manual/nixpkgs/stable/#sec-meta-sourceProvenance):
+Change looks good to me.
 
-> A package with no meta.sourceProvenance set implies it has no known sourceTypes other than fromSource.
-
-```suggestion
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

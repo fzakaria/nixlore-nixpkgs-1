@@ -1,15 +1,18 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_binutils_2.40_=E2=86=92_2.41?=
-Date: Thu, 29 Feb 2024 22:57:11 +0000
-Message-ID: <262159.closed.1709247431@nixpkgs.nixlore.dev>
-In-Reply-To: <262159@nixpkgs.nixlore.dev>
-References: <262159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tinygo: 0.30.0 -> 0.31.1
+Date: Sun, 03 Mar 2024 20:16:24 +0000
+Message-ID: <262346.rc1510385181@nixpkgs.nixlore.dev>
+In-Reply-To: <262346.rc1507934910@nixpkgs.nixlore.dev>
+References: <262346@nixpkgs.nixlore.dev> <262346.rc1507934910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262159
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262346#discussion_r1510385181
+X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/tinygo/0002-buildid.patch b/pkgs/development/compilers/tinygo/0002-buildid.patch
+
+Yes, thank you! I was able to remove the buildid workaround patch with your patch.
+If I understand correctly, all it does is make sure the binary has a valid build ID? That is, it make sure the build ID isn't stripped?

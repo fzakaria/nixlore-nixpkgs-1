@@ -1,27 +1,30 @@
-From: "shad0wcrawl3r" <shad0wcrawl3r@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoho-mail: init
-Date: Sun, 03 Mar 2024 12:53:42 +0000
-Message-ID: <291451.c1975151125@nixpkgs.nixlore.dev>
-In-Reply-To: <291451@nixpkgs.nixlore.dev>
-References: <291451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic-rs: add systemd files
+Date: Sun, 03 Mar 2024 13:35:11 +0000
+Message-ID: <291353.c1975166936@nixpkgs.nixlore.dev>
+In-Reply-To: <291353@nixpkgs.nixlore.dev>
+References: <291353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291451#issuecomment-1975151125
-X-GitHub-Login: shad0wcrawl3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291353#issuecomment-1975166936
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tested this on a Arch Linux Machine with Nix installed. I will test on my NixOS machine (where my version of zoho-mail worked) on the weekend and update here after.
+> What you don't like from the [ "" approach is that it's a little obscure what is happening ?
 
-I have now tested the package on my NixOS machine and it runs fine. One thing I changed during my build process is 
+I do not like that users need to understand
+
+1. what the issue with the provided units is
+2. then have to understand how systemd works and allows to override the `ExecStart` that way
+
+I really like if a drvs output is compatible to `systemd.packages` though then it really needs to work out of the box, and should not just error.
+
+The `substituteInPlace` could look like this (not remembering exact calling convention and writing this from memory on mobile, therefore paths will be shortened).
+
+```sh
+substitituteInPlace rustic.service --replace ExecStart=/usr/bin/rustic ExecStart=$out/bin/rustic
 ```
--  src = fetchurl {
--    url = "https://downloads.zohocdn.com/zmail-desktop/linux/zoho-mail-desktop-lite-x64-v${version}.AppImage";
-+src = requireFile {
-+    name = "zoho-mail-desktop-lite-x64-v1.6.1.AppImage";
-+    url = "https://downloads.zohocdn.com/zmail-desktop/linux/zoho-mail-desktop-lite-x64-v1.6.1.AppImage";
-     hash = "sha256-dXl46ELcuQS4e9geNPUV0hB+LKOru9q5oCc8ar3/9Mo=";
-   };
-```
-This was done to skip the download phase that was timing out for me. As it builds successfully against the original PR on my work machine, I think this part can be safely skipped.
+
+I will also start the review in a minute.

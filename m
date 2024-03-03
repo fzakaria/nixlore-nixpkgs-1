@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blahaj: enable mt by default and add static
-Date: Sun, 03 Mar 2024 11:55:51 +0000
-Message-ID: <270608.r1912954065@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 11:59:41 +0000
+Message-ID: <270608.merged.1709467181@nixpkgs.nixlore.dev>
 In-Reply-To: <270608@nixpkgs.nixlore.dev>
 References: <270608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608#pullrequestreview-1912954065
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+Merged into master as 5cb92fd712e859518cd17f2e230a013ded5dabb7.

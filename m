@@ -1,31 +1,47 @@
 From: "aprilthepink" <aprl@acab.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tuxedo-rs: rename tuxedo-keyboard to tuxedo-drivers
-Date: Sun, 03 Mar 2024 13:56:17 +0000
-Message-ID: <293017.patch.fef5e837947a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tuxedo-drivers: 4.3.0 -> 4.6.1
+Date: Sun, 03 Mar 2024 13:56:18 +0000
+Message-ID: <293017.patch.76427d3992c7@nixpkgs.nixlore.dev>
 In-Reply-To: <293017@nixpkgs.nixlore.dev>
 References: <293017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017/commits/fef5e837947a357cf1acd3d2ee05cad9d3e91b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017/commits/76427d3992c7a2a3293485d8322b98730afd20db
 X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/tuxedo-rs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/tuxedo-drivers/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/tuxedo-rs.nix b/nixos/modules/services/hardware/tuxedo-rs.nix
-index 506454c1cadf..25ebfc181dc0 100644
---- a/nixos/modules/services/hardware/tuxedo-rs.nix
-+++ b/nixos/modules/services/hardware/tuxedo-rs.nix
-@@ -17,7 +17,7 @@ in
+diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+index b1e549e1b207..509ccf49cb45 100644
+--- a/pkgs/os-specific/linux/tuxedo-drivers/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+@@ -1,14 +1,21 @@
+-{ lib, stdenv, fetchFromGitLab, kernel, kmod, pahole }:
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  kernel,
++  kmod,
++  pahole,
++}:
  
-   config = mkIf cfg.enable (mkMerge [
-     {
--      hardware.tuxedo-keyboard.enable = true;
-+      hardware.tuxedo-drivers.enable = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tuxedo-drivers-${kernel.version}";
+-  version = "4.3.0";
++  version = "4.6.1";
  
-       systemd = {
-         services.tailord = {
+   src = fetchFromGitLab {
+     owner = "tuxedocomputers/development/packages";
+     repo = "tuxedo-drivers";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-IZ1K7n4OrhI52u7EH0ljVkKwc/uf53sMd9qpTLjvzls=";
++    hash = "sha256-hZ4fY6TQj4YIOzFH+iZq90VPr87KIzke4N2PiJGYeEE=";
+   };
+ 
+   buildInputs = [ pahole ];

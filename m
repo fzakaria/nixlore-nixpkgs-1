@@ -1,55 +1,32 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "Simon Hollingshead" <me@simonhollingshead.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore: Remove 'broken' for aarch64-linux.
-Date: Sun, 03 Mar 2024 01:59:15 +0000
-Message-ID: <292930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore: Remove 'broken' for aarch64-linux.
+Date: Sun, 03 Mar 2024 01:59:16 +0000
+Message-ID: <292930.patch.5c792c8dabc8@nixpkgs.nixlore.dev>
+In-Reply-To: <292930@nixpkgs.nixlore.dev>
+References: <292930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292930/commits/5c792c8dabc8dd940b1b69ec69423f4a6aa78414
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The justification for marking this package as broken on ARM (in the comment which is being removed at the same time) is that there is a compile-time issue.
-
-It looks like the issue being referred to is https://github.com/musescore/MuseScore/issues/18353.
-
-This was already fixed in https://github.com/musescore/MuseScore/pull/18575.
-
-I can confirm that musescore on aarch64-linux builds just fine on my ARM machine.  The compile completed with no issue, and the main program launched and responded just fine.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/musescore/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292930
-base-commit: 3fe65f39280c5360f00c8e7f760597708cb20920
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 71ae712c9f67..d6c90f896dfd 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -142,9 +142,6 @@ in stdenv'.mkDerivation (finalAttrs: {
+     homepage = "https://musescore.org/";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ vandenoever doronbehar ];
+-    # on aarch64-linux:
+-    # error: cannot convert '<brace-enclosed initializer list>' to 'float32x4_t' in assignment
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+     mainProgram = "mscore";
+   };
+ })

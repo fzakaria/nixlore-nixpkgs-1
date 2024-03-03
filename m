@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-cmd: init at 0.17.4
-Date: Sun, 03 Mar 2024 04:27:03 +0000
-Message-ID: <291665.c1975017308@nixpkgs.nixlore.dev>
-In-Reply-To: <291665@nixpkgs.nixlore.dev>
-References: <291665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] squirreldisk: init at 0.3.4
+Date: Sun, 03 Mar 2024 09:47:55 +0000
+Message-ID: <291785.c1975104875@nixpkgs.nixlore.dev>
+In-Reply-To: <291785@nixpkgs.nixlore.dev>
+References: <291785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291665#issuecomment-1975017308
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291785#issuecomment-1975104875
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1495
+@NickCao Thanks! I'm not sure how to merge my fix, yet. If I updated the original (merged) PR in unstable, would the automation pick up on that and update this PR as well?

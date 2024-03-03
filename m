@@ -1,27 +1,15 @@
-From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.66.0 -> 1.67.0
-Date: Sun, 03 Mar 2024 21:08:10 +0000
-Message-ID: <293059.rc1510398048@nixpkgs.nixlore.dev>
-In-Reply-To: <293059.rc1510394001@nixpkgs.nixlore.dev>
-References: <293059@nixpkgs.nixlore.dev> <293059.rc1510394001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.bluetooth-adapters: 0.17.0 -> 0.18.0, python311Packages.ibeacon-ble: 1.0.1 -> 1.2.0
+Date: Sun, 03 Mar 2024 21:11:26 +0000
+Message-ID: <293072.merged.1709500286@nixpkgs.nixlore.dev>
+In-Reply-To: <293072@nixpkgs.nixlore.dev>
+References: <293072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293059#discussion_r1510398048
-X-GitHub-Login: SpriteOvO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293072
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
-> @@ -17,12 +17,12 @@ let
-> [...]
-> -  version = "1.66.0";
-> +  version = "1.67.0";
->    src = fetchFromGitHub {
->      owner = "llvm";
->      repo = "circt";
->      rev = "firtool-${version}";
-> -    sha256 = "sha256-7O2YUZq0GBS2xvsXg0v55XZXAzqsbHjeKNgqMbNRT8E=";
-> +    sha256 = "sha256-ftKtqKIgGVqiETTsirhydjmFiozqHoMRdu+IBZc8iMI=";
-
-Done. Thanks for your review!
+Merged into master as ffe0d7343f8bd606e5d2cf5e84dd9eb19c13d58c.

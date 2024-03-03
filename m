@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] makehuman: init at 1.2.0
-Date: Sun, 03 Mar 2024 09:26:20 +0000
-Message-ID: <292827.rc1510222699@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 09:26:31 +0000
+Message-ID: <292827.rc1510222744@nixpkgs.nixlore.dev>
 In-Reply-To: <292827.patch.b9b66cf3247d@nixpkgs.nixlore.dev>
 References: <292827@nixpkgs.nixlore.dev> <292827.patch.b9b66cf3247d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292827#discussion_r1510222699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292827#discussion_r1510222744
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/makehuman/default.nix b/pkgs/applications/misc/makehuman/default.nix
 > @@ -0,0 +1,145 @@
 > [...]
-> +    cp -r $source/makehuman $finalSource
-> +    chmod u+w $finalSource --recursive
-> +    cp -r $assets/base/* $finalSource/makehuman/data
-> +    chmod u+w $finalSource --recursive
-> +    sourceRoot=$finalSource
+> +    python3 ./compile_targets.py
+> +    python3 ./compile_models.py
+> +    python3 ./compile_proxies.py
+> +    popd
+> +    runHook postConfigure
 > +  '';
 > +
-> +  configurePhase = ''
+> +  buildPhase = ''
 
 If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
 

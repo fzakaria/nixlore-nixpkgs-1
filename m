@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] python311Packages.opentelemetry-exporter-otlp-proto-common: 1.22.0 -> 1.23.0
-Date: Sun, 03 Mar 2024 16:21:14 +0000
-Message-ID: <293042.patch.65254c32c608@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] python311Packages.opentelemetry-exporter-otlp-proto-grpc: 1.22.0 -> 1.23.0
+Date: Sun, 03 Mar 2024 16:21:15 +0000
+Message-ID: <293042.patch.7f821539ac82@nixpkgs.nixlore.dev>
 In-Reply-To: <293042@nixpkgs.nixlore.dev>
 References: <293042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/65254c32c608ebda29ad0a516f9e6c52f0bf69e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/7f821539ac82c8dee431193105f420ac54bdc7f8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,42 @@ Diff: open-telemetry/opentelemetry-python@refs/tags/v1.22.0...v1.23.0
 
 Changelog: https://github.com/open-telemetry/opentelemetry-python/releases/tag/refs/tags/v1.23.0
 ---
- .../default.nix                                    | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ .../default.nix                               | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
-index 8a43e9b4cda4..bc8bbec64e97 100644
---- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
-@@ -2,10 +2,8 @@
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
+index b727d16b8e65..9f1fe62dfbb4 100644
+--- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
+@@ -1,35 +1,37 @@
+ { lib
  , buildPythonPackage
  , pythonOlder
- , hatchling
 -, backoff
++, deprecated
+ , googleapis-common-protos
+ , grpcio
+ , hatchling
  , opentelemetry-api
- , opentelemetry-proto
--, opentelemetry-sdk
- , opentelemetry-test-utils
+-, opentelemetry-test-utils
+ , opentelemetry-exporter-otlp-proto-common
+-, pytest-grpc
++, opentelemetry-proto
++, opentelemetry-test-utils
  , pytestCheckHook
  }:
-@@ -13,19 +11,17 @@
+ 
  buildPythonPackage {
    inherit (opentelemetry-api) version src;
-   pname = "opentelemetry-exporter-otlp-proto-common";
+   pname = "opentelemetry-exporter-otlp-proto-grpc";
 -  disabled = pythonOlder "3.7";
 +  pyproject = true;
  
--  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-common";
+-  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-grpc";
 +  disabled = pythonOlder "3.8";
  
 -  format = "pyproject";
-+  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-common";
++  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-grpc";
  
 -  nativeBuildInputs = [
 +  build-system = [
@@ -54,8 +60,22 @@ index 8a43e9b4cda4..bc8bbec64e97 100644
  
 -  propagatedBuildInputs = [
 -    backoff
--    opentelemetry-sdk
 +  dependencies = [
-     opentelemetry-proto
++    deprecated
+     googleapis-common-protos
+     grpcio
++    opentelemetry-api
+     opentelemetry-exporter-otlp-proto-common
++    opentelemetry-proto
    ];
  
+   nativeCheckInputs = [
+@@ -43,6 +45,8 @@ buildPythonPackage {
+ 
+   pythonImportsCheck = [ "opentelemetry.exporter.otlp.proto.grpc" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = opentelemetry-api.meta // {
+     homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-grpc";
+     description = "OpenTelemetry Collector Protobuf over gRPC Exporter";

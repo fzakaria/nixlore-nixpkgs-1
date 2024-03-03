@@ -1,54 +1,54 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib.showOption: Don't allocate specialIdentifiers for every call
-Date: Sun, 03 Mar 2024 07:33:04 +0000
-Message-ID: <292964.patch.4411b515cfc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib.mkSinkUndeclaredOptions: Only compute default attributes once, not for every call
+Date: Sun, 03 Mar 2024 07:33:05 +0000
+Message-ID: <292964.patch.baa6598edbfe@nixpkgs.nixlore.dev>
 In-Reply-To: <292964@nixpkgs.nixlore.dev>
 References: <292964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292964/commits/4411b515cfc66a9e5743ed17bc93b40a9f6b4428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292964/commits/baa6598edbfea255dc081c355462676b53a7a57b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/options.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ lib/options.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index 0d1d90efe217..968599cf882e 100644
+index 968599cf882e..190c8af6cb25 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -426,20 +426,21 @@ rec {
-        (showOption ["foo" "*" "bar"]) == "foo.*.bar"
-        (showOption ["foo" "<name>" "bar"]) == "foo.<name>.bar"
-   */
--  showOption = parts: let
-+  showOption = let
-+    # We assume that these are "special values" and not real configuration data.
-+    # If it is real configuration data, it is rendered incorrectly.
-+    specialIdentifiers = [
-+      "<name>"          # attrsOf (submodule {})
-+      "*"               # listOf (submodule {})
-+      "<function body>" # functionTo
-+    ];
-+  in parts: let
-     escapeOptionPart = part:
--      let
--        # We assume that these are "special values" and not real configuration data.
--        # If it is real configuration data, it is rendered incorrectly.
--        specialIdentifiers = [
--          "<name>"          # attrsOf (submodule {})
--          "*"               # listOf (submodule {})
--          "<function body>" # functionTo
--        ];
--      in if builtins.elem part specialIdentifiers
-+       if builtins.elem part specialIdentifiers
-          then part
-          else lib.strings.escapeNixIdentifier part;
-     in (concatStringsSep ".") (map escapeOptionPart parts);
-+
-   showFiles = files: concatStringsSep " and " (map (f: "`${f}'") files);
+@@ -230,18 +230,20 @@ rec {
+      This is useful for sharing a module across different module sets
+      without having to implement similar features as long as the
+      values of the options are not accessed. */
+-  mkSinkUndeclaredOptions = attrs: mkOption ({
+-    internal = true;
+-    visible = false;
+-    default = false;
+-    description = "Sink for option definitions.";
+-    type = mkOptionType {
+-      name = "sink";
+-      check = x: true;
+-      merge = loc: defs: false;
++  mkSinkUndeclaredOptions = let
++    defaultAttrs = {
++      internal = true;
++      visible = false;
++      default = false;
++      description = "Sink for option definitions.";
++      type = mkOptionType {
++        name = "sink";
++        check = x: true;
++        merge = loc: defs: false;
++      };
++      apply = x: throw "Option value is not readable because the option is not declared.";
+     };
+-    apply = x: throw "Option value is not readable because the option is not declared.";
+-  } // attrs);
++  in attrs: mkOption (defaultAttrs // attrs);
  
-   showDefs = defs: concatMapStrings (def:
+   mergeDefaultOption = loc: defs:
+     let list = getValues defs; in

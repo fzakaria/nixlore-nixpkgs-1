@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] python311Packages.opentelemetry-exporter-otlp: 1.22.0 -> 1.23.0
-Date: Sun, 03 Mar 2024 16:21:13 +0000
-Message-ID: <293042.patch.e6570c57c354@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] python311Packages.opentelemetry-exporter-otlp-proto-common: 1.22.0 -> 1.23.0
+Date: Sun, 03 Mar 2024 16:21:14 +0000
+Message-ID: <293042.patch.65254c32c608@nixpkgs.nixlore.dev>
 In-Reply-To: <293042@nixpkgs.nixlore.dev>
 References: <293042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/e6570c57c354d8a53ab56fe7260f9cb0245d4d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/65254c32c608ebda29ad0a516f9e6c52f0bf69e4
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,36 @@ Diff: open-telemetry/opentelemetry-python@refs/tags/v1.22.0...v1.23.0
 
 Changelog: https://github.com/open-telemetry/opentelemetry-python/releases/tag/refs/tags/v1.23.0
 ---
- .../opentelemetry-exporter-otlp/default.nix         | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../default.nix                                    | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp/default.nix
-index 7dcc282e1536..75748e3b70ac 100644
---- a/pkgs/development/python-modules/opentelemetry-exporter-otlp/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp/default.nix
-@@ -1,33 +1,34 @@
- { lib
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
+index 8a43e9b4cda4..bc8bbec64e97 100644
+--- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
+@@ -2,10 +2,8 @@
  , buildPythonPackage
  , pythonOlder
--, backoff
  , hatchling
+-, backoff
  , opentelemetry-api
- , opentelemetry-exporter-otlp-proto-grpc
- , opentelemetry-exporter-otlp-proto-http
-+, opentelemetry-test-utils
+ , opentelemetry-proto
+-, opentelemetry-sdk
+ , opentelemetry-test-utils
  , pytestCheckHook
  }:
- 
+@@ -13,19 +11,17 @@
  buildPythonPackage {
    inherit (opentelemetry-api) version src;
-   pname = "opentelemetry-exporter-otlp";
+   pname = "opentelemetry-exporter-otlp-proto-common";
 -  disabled = pythonOlder "3.7";
 +  pyproject = true;
  
--  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp";
+-  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-common";
 +  disabled = pythonOlder "3.8";
  
 -  format = "pyproject";
-+  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp";
++  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-common";
  
 -  nativeBuildInputs = [
 +  build-system = [
@@ -54,13 +53,9 @@ index 7dcc282e1536..75748e3b70ac 100644
    ];
  
 -  propagatedBuildInputs = [
+-    backoff
+-    opentelemetry-sdk
 +  dependencies = [
-     opentelemetry-exporter-otlp-proto-grpc
-     opentelemetry-exporter-otlp-proto-http
-   ];
- 
-   nativeCheckInputs = [
-+    opentelemetry-test-utils
-     pytestCheckHook
+     opentelemetry-proto
    ];
  

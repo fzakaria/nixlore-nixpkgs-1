@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Catrridges fails to create image previews for games
-Date: Sun, 03 Mar 2024 09:52:08 +0000
-Message-ID: <284608.closed.1709459528@nixpkgs.nixlore.dev>
-In-Reply-To: <284608@nixpkgs.nixlore.dev>
-References: <284608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lighthouse: add `package` option to service
+Date: Sun, 03 Mar 2024 10:43:48 +0000
+Message-ID: <285005.c1975118336@nixpkgs.nixlore.dev>
+In-Reply-To: <285005@nixpkgs.nixlore.dev>
+References: <285005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284608
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285005#issuecomment-1975118336
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can we merge this?

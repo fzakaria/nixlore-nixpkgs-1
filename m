@@ -1,28 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: 1.4.0 -> 1.5.0
-Date: Sun, 03 Mar 2024 15:39:19 +0000
-Message-ID: <291734.rc1510302477@nixpkgs.nixlore.dev>
-In-Reply-To: <291734.rc1503682205@nixpkgs.nixlore.dev>
-References: <291734@nixpkgs.nixlore.dev> <291734.rc1503682205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onedriver: fix systemd service (closes #291608)
+Date: Sun, 03 Mar 2024 16:13:41 +0000
+Message-ID: <291642.rc1510320997@nixpkgs.nixlore.dev>
+In-Reply-To: <291642.rc1510293072@nixpkgs.nixlore.dev>
+References: <291642@nixpkgs.nixlore.dev> <291642.rc1510293072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291734#discussion_r1510302477
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291642#discussion_r1510320997
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
-> @@ -55,6 +56,10 @@ buildPythonApplication rec {
->      versioneer
->      bc
->      zip
-> +    # OpenSCAD is an optional dependency (see
-> +    # https://github.com/yaqwsx/KiKit/blob/v1.5.0/docs/installation/intro.md#optional-dependencies),
-> +    # but is needed to run unit tests.
-> +    openscad
+> diff --git a/pkgs/by-name/on/onedriver/package.nix b/pkgs/by-name/on/onedriver/package.nix
+> @@ -40,13 +40,18 @@ buildGoModule {
+> [...]
+>  
+>      substituteInPlace $out/share/applications/onedriver.desktop \
+>        --replace "/usr/bin/onedriver-launcher" "$out/bin/onedriver-launcher" \
+>        --replace "/usr/share/icons" "$out/share/icons"
+> +
+> +    substituteInPlace $out/lib/systemd/user/onedriver@.service \
+> +      --replace "/usr/bin/onedriver" "$out/bin/onedriver" \
+> +      --replace "/usr/bin/fusermount" "${fuse}/bin/fusermount"
 
-i'm in favour of providing the most complete functionality by default, ~100MB extra size shouldn't interfere with that
-
-though as this is functionally equivalent to using it as a `nativeCheckInput` i wouldn't object to this being merged as-is if nothing changes soon
-as this is blocking the KiCad update
+It is not failing on my side, I have been testing locally for some days now and I can mount and unmount. Probably it's because the `fusermount` is not launched by the user but by systemd?

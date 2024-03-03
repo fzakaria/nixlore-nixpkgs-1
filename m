@@ -1,49 +1,52 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osu-lazer-bin: 2024.221.0 -> 2024.302.1
-Date: Sun, 03 Mar 2024 22:56:26 +0000
-Message-ID: <293109.patch.016cb59d2e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osu-lazer: 2024.221.0 -> 2024.302.1
+Date: Sun, 03 Mar 2024 22:56:27 +0000
+Message-ID: <293109.patch.430f004c0854@nixpkgs.nixlore.dev>
 In-Reply-To: <293109@nixpkgs.nixlore.dev>
 References: <293109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293109/commits/016cb59d2e67f25e75027226f2ceb1212c062e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293109/commits/430f004c085416befa0e89e4b21b0be089cec99c
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/osu-lazer/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/games/osu-lazer/default.nix | 4 ++--
+ pkgs/games/osu-lazer/deps.nix    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
-index 30affcd8f8ef..be46a964de88 100644
---- a/pkgs/games/osu-lazer/bin.nix
-+++ b/pkgs/games/osu-lazer/bin.nix
-@@ -7,22 +7,22 @@
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+index eb9b4a670a3d..60e372a768ec 100644
+--- a/pkgs/games/osu-lazer/default.nix
++++ b/pkgs/games/osu-lazer/default.nix
+@@ -17,13 +17,13 @@
  
- let
-   pname = "osu-lazer-bin";
+ buildDotnetModule rec {
+   pname = "osu-lazer";
 -  version = "2024.221.0";
 +  version = "2024.302.1";
  
-   src = {
-     aarch64-darwin = fetchzip {
-       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
--      hash = "sha256-R//GKMpOelPBqRQoEHrjG56xvlZvEYqG8nJSS0iwUkM=";
-+      hash = "sha256-fhjmYAgszAF0uNk94fDj1g4oi8PiHY5lgPc5SdF9L8I=";
-       stripRoot = false;
-     };
-     x86_64-darwin = fetchzip {
-       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
--      hash = "sha256-nz8zUbhv/rWy+MXLMBAoG3B0f4QVrhu6p/AAkrFvhVc=";
-+      hash = "sha256-divrIWeBWjKvWxb+BANnsrUcSP2QlicFgPFpH+H2dpA=";
-       stripRoot = false;
-     };
-     x86_64-linux = fetchurl {
-       url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
--      hash = "sha256-UY1HSOpcir9ybcxDuicklArynOFWkDtKqJe/LGeQOEM=";
-+      hash = "sha256-vYG3viY9GBtgaY8ThCSWss+zzjAyVa4fmrWrQdYcUow=";
-     };
-   }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     rev = version;
+-    hash = "sha256-isRGruIMU05/4WDI0jkgycmA0sxkBL4pu9fclTr8VtY=";
++    hash = "sha256-4+ACEWYgXvr8eoRJZHmTq74Bh159V+p2K+Pn1IPi2l4=";
+   };
  
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
+diff --git a/pkgs/games/osu-lazer/deps.nix b/pkgs/games/osu-lazer/deps.nix
+index 6045847e2777..56cd9d37db82 100644
+--- a/pkgs/games/osu-lazer/deps.nix
++++ b/pkgs/games/osu-lazer/deps.nix
+@@ -137,7 +137,7 @@
+   (fetchNuGet { pname = "ppy.ManagedBass.Fx"; version = "2022.1216.0"; sha256 = "1vw573mkligpx9qiqasw1683cqaa1kgnxhlnbdcj9c4320b1pwjm"; })
+   (fetchNuGet { pname = "ppy.ManagedBass.Mix"; version = "2022.1216.0"; sha256 = "185bpvgbnd8y20r7vxb1an4pd1aal9b7b5wvmv3knz0qg8j0chd9"; })
+   (fetchNuGet { pname = "ppy.ManagedBass.Wasapi"; version = "2022.1216.0"; sha256 = "0h2ncf59sza8whvrwwqi8b6fcrkqrnfgfhd0vnhyw0s98nj74f0z"; })
+-  (fetchNuGet { pname = "ppy.osu.Framework"; version = "2024.221.0"; sha256 = "0lwvmxssd88vir3a3199i4rasn2c1v850vzcqchkc1z7h9xl3b82"; })
++  (fetchNuGet { pname = "ppy.osu.Framework"; version = "2024.223.0"; sha256 = "0k97jd4kac3vzsyvgn7imx17lad8ibbrhfx1q8vglqy6w5mriqlw"; })
+   (fetchNuGet { pname = "ppy.osu.Framework.NativeLibs"; version = "2023.1225.0-nativelibs"; sha256 = "008kj91i9486ff2q7fcgb8mmpinskvnmfsqza2m5vafh295y3h7m"; })
+   (fetchNuGet { pname = "ppy.osu.Framework.SourceGeneration"; version = "2023.720.0"; sha256 = "001vvxyv483ibid25fdknvij77x0y983mp4psx2lbg3x2al7yxax"; })
+   (fetchNuGet { pname = "ppy.osu.Game.Resources"; version = "2024.207.0"; sha256 = "0960jg0a860f545phscimv5qw6bzijpc4pyplx126zcm1w1cpmfi"; })

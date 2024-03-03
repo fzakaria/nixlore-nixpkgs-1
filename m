@@ -1,19 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitignore: ignore tags file
-Date: Sun, 03 Mar 2024 18:53:11 +0000
-Message-ID: <292897.r1913062032@nixpkgs.nixlore.dev>
-In-Reply-To: <292897@nixpkgs.nixlore.dev>
-References: <292897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] persepolis: 3.2.0 -> 4.0.1
+Date: Sun, 03 Mar 2024 19:04:14 +0000
+Message-ID: <292837.c1975265427@nixpkgs.nixlore.dev>
+In-Reply-To: <292837@nixpkgs.nixlore.dev>
+References: <292837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292897#pullrequestreview-1913062032
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837#issuecomment-1975265427
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-yeah, sure why not. what if we reviewed and merged https://github.com/NixOS/nixpkgs/pull/252091 too which has been sitting in review purgatory and gives you even more ctags 🤔
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3571

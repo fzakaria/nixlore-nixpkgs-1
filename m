@@ -1,54 +1,54 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.uamqp: add patches for CVE-2024-25110 & CVE-2024-27099
-Date: Sun, 03 Mar 2024 15:21:48 +0000
-Message-ID: <293035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.uamqp: add patches for CVE-2024-25110 & CVE-2024-27099
+Date: Sun, 03 Mar 2024 15:21:49 +0000
+Message-ID: <293035.patch.5b1f8af2180d@nixpkgs.nixlore.dev>
+In-Reply-To: <293035@nixpkgs.nixlore.dev>
+References: <293035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293035/commits/5b1f8af2180df3a70b192352d776d769b94b7020
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2024-25110
-https://nvd.nist.gov/vuln/detail/CVE-2024-27099
-
-See also https://github.com/Azure/azure-uamqp-python/issues/380
-
-Auto-backport will certainly fail, but it's simple done manually.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/uamqp/default.nix           | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293035
-base-commit: 2c8834ad9e2b9f15d5aa484eb7ca3a5fe9dbc17e
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+index 68c72fe80fed..a868fde95be0 100644
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ b/pkgs/development/python-modules/uamqp/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , cython
+ , certifi
+ , CFNetwork
+@@ -29,6 +30,23 @@ buildPythonPackage rec {
+   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+     ./darwin-azure-c-shared-utility-corefoundation.patch
+   ] ++ [
++    (fetchpatch {
++      name = "CVE-2024-25110.patch";
++      url = "https://github.com/Azure/azure-uamqp-c/commit/30865c9ccedaa32ddb036e87a8ebb52c3f18f695.patch";
++      stripLen = 1;
++      extraPrefix = "src/vendor/azure-uamqp-c/";
++      hash = "sha256-igzZqTLUUyuNcpCUbYHI4RXmWxg+7EC/yyD4DBurR2M=";
++    })
++    (fetchpatch {
++      name = "CVE-2024-27099.patch";
++      url = "https://github.com/Azure/azure-uamqp-c/commit/2ca42b6e4e098af2d17e487814a91d05f6ae4987.patch";
++      stripLen = 1;
++      extraPrefix = "src/vendor/azure-uamqp-c/";
++      # other files are just tests which aren't run from the python
++      # builder anyway
++      includes = [ "src/vendor/azure-uamqp-c/src/link.c" ];
++      hash = "sha256-EqDfG1xAz5CG8MssSSrz8Yrje5qwF8ri1Kdw+UUu5ms=";
++    })
+     # Fix incompatible function pointer conversion error with clang 16.
+     ./clang-fix-incompatible-function-pointer-conversion.patch
+   ];

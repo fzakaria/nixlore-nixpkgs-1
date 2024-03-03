@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Sat, 02 Mar 2024 23:47:04 +0000
-Message-ID: <291897.c1974944310@nixpkgs.nixlore.dev>
-In-Reply-To: <291897@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.22 -> 24.02
+Date: Sun, 03 Mar 2024 01:25:39 +0000
+Message-ID: <291747.r1912796936@nixpkgs.nixlore.dev>
+In-Reply-To: <291747@nixpkgs.nixlore.dev>
+References: <291747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#issuecomment-1974944310
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291747#pullrequestreview-1912796936
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1493
+Reviewed-by: zebreus <zebreus@users.noreply.github.com>

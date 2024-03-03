@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Modules are missing in Plasma 6
-Date: Sun, 03 Mar 2024 17:07:00 +0000
-Message-ID: <292665.c1975232292@nixpkgs.nixlore.dev>
-In-Reply-To: <292665@nixpkgs.nixlore.dev>
-References: <292665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Implement runtime-substitution JSON format
+Date: Sun, 03 Mar 2024 17:10:03 +0000
+Message-ID: <293034.c1975233025@nixpkgs.nixlore.dev>
+In-Reply-To: <293034@nixpkgs.nixlore.dev>
+References: <293034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292665#issuecomment-1975232292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293034#issuecomment-1975233025
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So upstreams needs to do a small fix and everything works as expected or is there anything left to do on our side?
+A syntax like this seems quite feasible. Wdyt?
+
+```
+systemd.services.foo.credentialFiles.magicCookie = "/run/foo";
+systemd.services.foo.credentialFiles.authToken = "/run/bar";
+services.foo.settings = mkPlaceholders ({ magicCookie, authToken }: {
+    session.magicCookie = magicCookie;
+    defaults.auth.token = authToken;
+    # ... more configs may also use the above injected placeholders if needed ...
+  });
+```
+
+`mkPlaceholders = value: { _type = "fromPlaceholders"; inherit value; };`
+EDIT: added `mkPlaceholders`

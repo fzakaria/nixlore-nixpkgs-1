@@ -1,39 +1,59 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: init at 469d
-Date: Sun, 03 Mar 2024 07:26:54 +0000
-Message-ID: <292888.rc1510202926@nixpkgs.nixlore.dev>
-In-Reply-To: <292888.rc1510160575@nixpkgs.nixlore.dev>
-References: <292888@nixpkgs.nixlore.dev> <292888.rc1510160575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: semaphore-compat removed from `broken.yaml`
+Date: Sun, 03 Mar 2024 07:32:44 +0000
+Message-ID: <292963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292888#discussion_r1510202926
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292963
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    maintainers = with maintainers; [ eliandoran ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    mainProgram = "ut-bin";
-> +  };
-> +
-> +  dontUnpack = true;
-> +  dontBuild = true;
-> +  dontFixup = true;
+## Description of changes
 
-@Atemu , my idea was to split the package into three sub-derivations:
+Unmarked broken `semaphore-compat`
 
-1. The old-unreal patch which is downloaded from GitHub and needs ELF patching.
-2. The gog data which uses `requireFile` to obtain the data and uses `innoextract` to unpack it.
-3. The final derivation which puts the patch and the data together.
+then
+```
+./maintainers/scripts/haskell/regenerate-hackage-packages.sh
+```
+Package builds successfully now:
+```
+nix build .#haskellPackages.semaphore-compat
+```
+Closes: https://github.com/NixOS/nixpkgs/issues/292962
 
-The idea was also to detach the `gog` data from the rest of the derivation, since it's theoretically possible to use the original GOTY ISO instead of the GOG data (I might consider adding it provided there is interest for it).
+## Things done
 
-If `runCommand` would help me achieve this, it would be great. But not sure if it applies here (or maybe I don't understand how `runCommand` works).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The only problem with this approach is that in the final derivation I copy over the data so I think I create some duplication in the nix store. The upside to this is that builds are faster, since we are not extracting the gog setup for each build (takes ~30s on my machine).
+---
 
-cc. @SuperSandro2000
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292963
+base-commit: b74f04cf79daa17529e9baaadff7377f4efa205c

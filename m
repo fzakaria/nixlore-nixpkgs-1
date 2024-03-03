@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Assorted minor perf improvements
-Date: Sun, 03 Mar 2024 16:39:21 +0000
-Message-ID: <292964.rc1510328259@nixpkgs.nixlore.dev>
-In-Reply-To: <292964.patch.fc8d5b481798@nixpkgs.nixlore.dev>
-References: <292964@nixpkgs.nixlore.dev> <292964.patch.fc8d5b481798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seabird: init at 0.2.2
+Date: Sun, 03 Mar 2024 16:39:26 +0000
+Message-ID: <292581.c1975225221@nixpkgs.nixlore.dev>
+In-Reply-To: <292581@nixpkgs.nixlore.dev>
+References: <292581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292964#discussion_r1510328259
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292581#issuecomment-1975225221
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -541,9 +541,13 @@ rec {
-> [...]
-> +  escapeNixIdentifier =
-> +    let
-> +      matchIdentifier = match "[a-zA-Z_][a-zA-Z0-9_'-]*";
-> +    in
-> +    s:
->      # Regex from https://github.com/NixOS/nix/blob/d048577909e383439c2549e849c5c2f2016c997e/src/libexpr/lexer.l#L91
-> -    if match "[a-zA-Z_][a-zA-Z0-9_'-]*" s != null
-> +    if matchIdentifier s != null
+> But I have taken a look at the "About" section, but "dev" is set to the version number.
 
-Non-partial applications of primops are optimized, and compiled regexes are cached. Did you measure this change?
+Nice catch, it’s now fixed.

@@ -1,70 +1,49 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.flask-security-too: 5.4.1 -> 5.4.2
-Date: Sun, 03 Mar 2024 08:40:23 +0000
-Message-ID: <292973.patch.dd3329327d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <292973@nixpkgs.nixlore.dev>
-References: <292973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metronome: init at 1.3.0
+Date: Sun, 03 Mar 2024 08:42:50 +0000
+Message-ID: <292974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292973/commits/dd3329327d9f3ef779cf1bf15cc8bcc02e0bd412
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292974
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../python-modules/flask-security-too/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
-index ba319022e584..e2058bddc2ad 100644
---- a/pkgs/development/python-modules/flask-security-too/default.nix
-+++ b/pkgs/development/python-modules/flask-security-too/default.nix
-@@ -33,7 +33,6 @@
- , passlib
- , importlib-resources
- , wtforms
--, freezegun
- 
- # tests
- , argon2-cffi
-@@ -43,11 +42,12 @@
- , pony
- , pytestCheckHook
- , zxcvbn
-+, freezegun
- }:
- 
- buildPythonPackage rec {
-   pname = "flask-security-too";
--  version = "5.4.1";
-+  version = "5.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Flask-Security-Too";
-     inherit version;
--    hash = "sha256-Ay7+gk+zuUlXtw0LDdsnvSa22z+yE6VR1guu9QmiFvw=";
-+    hash = "sha256-dzVHHC5Lsh6rUC+cOyNEe/uHVTzkObhFffgSvFOfKoI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -71,7 +71,6 @@ buildPythonPackage rec {
-     passlib
-     importlib-resources
-     wtforms
--    freezegun
-   ];
- 
-   passthru.optional-dependencies = {
-@@ -105,6 +104,7 @@ buildPythonPackage rec {
-     pony
-     pytestCheckHook
-     zxcvbn
-+    freezegun
-   ]
-   ++ passthru.optional-dependencies.babel
-   ++ passthru.optional-dependencies.common
+Part of https://github.com/NixOS/nixpkgs/issues/195280 (But this is not in GNOME Apps anymore?)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/292974
+base-commit: 2c8834ad9e2b9f15d5aa484eb7ca3a5fe9dbc17e

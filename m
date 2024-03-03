@@ -1,39 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow: 4.14.5 -> 4.14.6
-Date: Sun, 03 Mar 2024 10:08:54 +0000
-Message-ID: <292986.patch.0c3c0fee1fab@nixpkgs.nixlore.dev>
-In-Reply-To: <292986@nixpkgs.nixlore.dev>
-References: <292986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.windows-nvim: update overrides
+Date: Sun, 03 Mar 2024 10:10:59 +0000
+Message-ID: <292970.rc1510230406@nixpkgs.nixlore.dev>
+In-Reply-To: <292970.patch.80e43df6d8f2@nixpkgs.nixlore.dev>
+References: <292970@nixpkgs.nixlore.dev> <292970.patch.80e43df6d8f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292986/commits/0c3c0fee1fabba70308f2318b13db1b36d9c1339
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292970#discussion_r1510230406
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/shadow-maint/shadow/releases/tag/4.14.6
----
- pkgs/os-specific/linux/shadow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1774,6 +1774,10 @@
+>      dependencies = with self; [ vimwiki fzf-vim ];
+>    };
+>  
+> +  windows-nvim = super.windows-nvim.overrideAttrs {
+> +    dependencies = with self; [ luajitPackages.middleclass animation-nvim ];
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index 946299366c0a..8329e9e8f966 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -17,13 +17,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "shadow";
--  version = "4.14.5";
-+  version = "4.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ogkPp6dxWHdvJvWcb5iauH81CVTH7BbonFXG1gGysUE=";
-+    hash = "sha256-+klU1a0cSgHPwZkDnbCSjKnBUKIm2Z3OGUvR/zrqQxo=";
-   };
- 
-   outputs = [ "out" "su" "dev" "man" ];
+please dont hardcode the lua interpreter (`luajitPackages`) and use lua.pkgs instead. One can build neovim with PUC lua.

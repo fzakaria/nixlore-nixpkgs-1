@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sopwith: init at 2.3.0
-Date: Sat, 02 Mar 2024 08:57:16 +0000
-Message-ID: <290116.c1974735329@nixpkgs.nixlore.dev>
-In-Reply-To: <290116@nixpkgs.nixlore.dev>
-References: <290116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release 23.11]: cargo-semver-checks: 0.28.0 -> 0.29.0
+Date: Sun, 03 Mar 2024 15:21:33 +0000
+Message-ID: <290128.c1975195512@nixpkgs.nixlore.dev>
+In-Reply-To: <290128@nixpkgs.nixlore.dev>
+References: <290128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290116#issuecomment-1974735329
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290128#issuecomment-1975195512
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evilbulgarian @a-n-n-a-l-e-e thank you for your work, I just wanted to adjust PR title to `sopwith: init at 2.3.0` so that its easier to find
+If I understand correctly this is not necessary anymore as https://github.com/NixOS/nixpkgs/pull/286757 was merged.

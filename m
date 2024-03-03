@@ -1,15 +1,17 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Sun, 03 Mar 2024 09:37:52 +0000
-Message-ID: <287908.reopened.1709458672@nixpkgs.nixlore.dev>
-In-Reply-To: <287908@nixpkgs.nixlore.dev>
-References: <287908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otpclient: 3.3.0 -> 3.5.0
+Date: Sun, 03 Mar 2024 10:36:01 +0000
+Message-ID: <287732.r1912940549@nixpkgs.nixlore.dev>
+In-Reply-To: <287732@nixpkgs.nixlore.dev>
+References: <287732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287732#pullrequestreview-1912940549
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>

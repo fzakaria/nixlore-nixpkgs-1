@@ -1,21 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Implement runtime-substitution JSON format
-Date: Sun, 03 Mar 2024 17:00:42 +0000
-Message-ID: <293034.c1975230382@nixpkgs.nixlore.dev>
-In-Reply-To: <293034@nixpkgs.nixlore.dev>
-References: <293034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bacnet-stack: 1.3.1 -> 1.3.2
+Date: Sun, 03 Mar 2024 17:05:05 +0000
+Message-ID: <293051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293034#issuecomment-1975230382
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293051
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like placeholder might be a better term than runtime substitution. Avoids other associations with runtime, such as language runtimes.
-Nix itself also has placeholders, and the concept isn't unique to it, but considering that the idea is pretty much the same, I think it's good to use the same word for it.
-The use case is different
-- replace because output path isn't known yet
-- replace because confidential value isn't known yet)
+Bot-based backport to `release-23.11`, triggered by a label in #279072.
 
-but the method is the same.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293051
+base-commit: b8965f5d7d438ef4411dcb55ca782813e5f02ed2

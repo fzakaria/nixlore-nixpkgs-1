@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] python311Packages.opentelemetry-sdk: 1.22.0 -> 1.23.0
-Date: Sun, 03 Mar 2024 16:21:19 +0000
-Message-ID: <293042.patch.b24a7f8b416a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] python311Packages.opentelemetry-semantic-conventions: 1.22.0 -> 0.44b0
+Date: Sun, 03 Mar 2024 16:21:20 +0000
+Message-ID: <293042.patch.461f3c171561@nixpkgs.nixlore.dev>
 In-Reply-To: <293042@nixpkgs.nixlore.dev>
 References: <293042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/b24a7f8b416a3d398efc5f6f7c9910f7697bad33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293042/commits/461f3c17156112e1b9b7a1f0c0da89b1ffdbb88a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,32 @@ Diff: open-telemetry/opentelemetry-python@refs/tags/v1.22.0...v1.23.0
 
 Changelog: https://github.com/open-telemetry/opentelemetry-python/releases/tag/refs/tags/v1.23.0
 ---
- .../python-modules/opentelemetry-sdk/default.nix      | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../opentelemetry-semantic-conventions/default.nix    | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-sdk/default.nix b/pkgs/development/python-modules/opentelemetry-sdk/default.nix
-index ba5e7de5db83..bee9dc01e6b0 100644
---- a/pkgs/development/python-modules/opentelemetry-sdk/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-sdk/default.nix
-@@ -15,20 +15,19 @@ let
-   self = buildPythonPackage {
-     inherit (opentelemetry-api) version src;
-     pname = "opentelemetry-sdk";
--    disabled = pythonOlder "3.7";
-+    pyproject = true;
+diff --git a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
+index d57a7f13fa53..a2a88906ec07 100644
+--- a/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-semantic-conventions/default.nix
+@@ -7,15 +7,16 @@
+ }:
  
--    sourceRoot = "${opentelemetry-api.src.name}/opentelemetry-sdk";
-+    disabled = pythonOlder "3.8";
+ buildPythonPackage {
+-  inherit (opentelemetry-api) version src;
++  inherit (opentelemetry-api) src;
+   pname = "opentelemetry-semantic-conventions";
+-  disabled = pythonOlder "3.7";
++  version = "0.44b0";
++  pyproject = true;
  
--    format = "pyproject";
-+    sourceRoot = "${opentelemetry-api.src.name}/opentelemetry-sdk";
+-  sourceRoot = "${opentelemetry-api.src.name}/opentelemetry-semantic-conventions";
++  disabled = pythonOlder "3.8";
  
--    nativeBuildInputs = [
-+    build-system = [
-       hatchling
-     ];
+-  format = "pyproject";
++  sourceRoot = "${opentelemetry-api.src.name}/opentelemetry-semantic-conventions";
  
--    propagatedBuildInputs = [
-+    dependencies = [
-       opentelemetry-api
-       opentelemetry-semantic-conventions
--      setuptools
-       typing-extensions
-     ];
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+   ];
  

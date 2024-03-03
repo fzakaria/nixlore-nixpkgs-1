@@ -1,24 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openai-triton: update to v2.2.0 pass compiler and libcuda paths to runtime
-Date: Sun, 03 Mar 2024 13:48:34 +0000
-Message-ID: <292996.rc1510279433@nixpkgs.nixlore.dev>
-In-Reply-To: <292996.rc1510278597@nixpkgs.nixlore.dev>
-References: <292996@nixpkgs.nixlore.dev> <292996.rc1510278597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makehuman: init at 1.2.0
+Date: Sun, 03 Mar 2024 13:48:41 +0000
+Message-ID: <292827.c1975170511@nixpkgs.nixlore.dev>
+In-Reply-To: <292827@nixpkgs.nixlore.dev>
+References: <292827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292996#discussion_r1510279433
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292827#issuecomment-1975170511
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -111,6 +112,11 @@ buildPythonPackage rec {
->      # Use our linker flags
->      substituteInPlace python/triton/common/build.py \
->        --replace '${oldStr}' '${newStr}'
-> +    # triton/common/build.py will be called both on build, and sometimes in runtime. This is cursed.
-> +    substituteInPlace python/triton/common/build.py \
-> +      --replace 'os.getenv("TRITON_LIBCUDA_PATH")' '"${cudaPackages.cuda_cudart}/lib"'
-
-Also, wasn't there an attempt to make CUDA stuff optional in triton? In that case we don't want to refer to backendStdenv but to the conditional stdenv (otherwise the cpu-only version pulls two different GCCs into the closure)
+Why did you remove it from `pkgs/by-name`? (New packages should be added there.)

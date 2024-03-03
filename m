@@ -1,49 +1,319 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: add darwin support
-Date: Sun, 03 Mar 2024 09:49:37 +0000
-Message-ID: <292984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: add darwin support
+Date: Sun, 03 Mar 2024 09:49:38 +0000
+Message-ID: <292984.patch.fcbd023d3cf5@nixpkgs.nixlore.dev>
+In-Reply-To: <292984@nixpkgs.nixlore.dev>
+References: <292984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292984/commits/fcbd023d3cf54451f2113210e45ec64ba3dfaee1
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Unpacks the original macOS binary from https://packages.element.io/desktop/update/macos/index.html.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../element/element-desktop.nix               | 280 ++++++++++--------
+ 1 file changed, 157 insertions(+), 123 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/292984
-base-commit: 286977c08ddf540b4c6bebd8cd96fe30070bcb46
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index 46a7f821446c..c42d8a381eb7 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -17,139 +17,173 @@
+ , CoreServices
+ , desktopToDarwinBundle
+ , useKeytar ? true
++
++# darwin dependencies
++, fetchurl
++, unzip
+ }:
+ 
+ let
++  pname = "element-desktop";
+   pinData = import ./pin.nix;
+   inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
+   executableName = "element-desktop";
+   keytar = callPackage ./keytar { inherit Security AppKit; };
+   seshat = callPackage ./seshat { inherit CoreServices; };
+-in
+-stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
+-  pname = "element-desktop";
+-  name = "${finalAttrs.pname}-${finalAttrs.version}";
+-  src = fetchFromGitHub {
+-    owner = "vector-im";
+-    repo = "element-desktop";
+-    rev = "v${finalAttrs.version}";
+-    hash = desktopSrcHash;
+-  };
+-
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = finalAttrs.src + "/yarn.lock";
+-    sha256 = desktopYarnHash;
+-  };
+ 
+-  nativeBuildInputs = [ yarn prefetch-yarn-deps nodejs makeWrapper jq ]
+-    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
+-
+-  inherit seshat;
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export HOME=$(mktemp -d)
+-    yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup-yarn-lock yarn.lock
+-    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+-    patchShebangs node_modules/
+-
+-    runHook postConfigure
+-  '';
+-
+-  # Only affects unused scripts in $out/share/element/electron/scripts. Also
+-  # breaks because there are some `node`-scripts with a `npx`-shebang and
+-  # this shouldn't be in the closure just for unused scripts.
+-  dontPatchShebangs = true;
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    yarn --offline run build:ts
+-    yarn --offline run i18n
+-    yarn --offline run build:res
+-
+-    rm -rf node_modules/matrix-seshat node_modules/keytar
+-    ${lib.optionalString useKeytar "ln -s ${keytar} node_modules/keytar"}
+-    ln -s $seshat node_modules/matrix-seshat
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    # resources
+-    mkdir -p "$out/share/element"
+-    ln -s '${element-web}' "$out/share/element/webapp"
+-    cp -r '.' "$out/share/element/electron"
+-    cp -r './res/img' "$out/share/element"
+-    rm -rf "$out/share/element/electron/node_modules"
+-    cp -r './node_modules' "$out/share/element/electron"
+-    cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
+-    ln -s $out/share/element/electron/lib/i18n/strings/en{-us,}.json
+-
+-    # icons
+-    for icon in $out/share/element/electron/build/icons/*.png; do
+-      mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
+-      ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/element.png"
+-    done
+-
+-    # desktop item
+-    mkdir -p "$out/share"
+-    ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
+-
+-    # executable wrapper
+-    # LD_PRELOAD workaround for sqlcipher not found: https://github.com/matrix-org/seshat/issues/102
+-    makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
+-      --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher.so \
+-      --add-flags "$out/share/element/electron" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+-
+-    runHook postInstall
+-  '';
+-
+-  # The desktop item properties should be kept in sync with data from upstream:
+-  # https://github.com/vector-im/element-desktop/blob/develop/package.json
+-  desktopItem = makeDesktopItem {
+-    name = "element-desktop";
+-    exec = "${executableName} %u";
+-    icon = "element";
+-    desktopName = "Element";
+-    genericName = "Matrix Client";
+-    comment = finalAttrs.meta.description;
+-    categories = [ "Network" "InstantMessaging" "Chat" ];
+-    startupWMClass = "Element";
+-    mimeTypes = [ "x-scheme-handler/element" ];
+-  };
+-
+-  postFixup = lib.optionalString stdenv.isDarwin ''
+-    cp build/icon.icns $out/Applications/Element.app/Contents/Resources/element.icns
+-  '';
+-
+-  passthru = {
+-    updateScript = ./update.sh;
+-
+-    # TL;DR: keytar is optional while seshat isn't.
+-    #
+-    # This prevents building keytar when `useKeytar` is set to `false`, because
+-    # if libsecret is unavailable (e.g. set to `null` or fails to build), then
+-    # this package wouldn't even considered for building because
+-    # "one of the dependencies failed to build",
+-    # although the dependency wouldn't even be used.
+-    #
+-    # It needs to be `passthru` anyways because other packages do depend on it.
+-    inherit keytar;
+-  };
+-
+-  meta = with lib; {
++  metaCommon = with lib; {
+     description = "A feature-rich client for Matrix.org";
+     homepage = "https://element.io/";
+-    changelog = "https://github.com/vector-im/element-desktop/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/vector-im/element-desktop/blob/v${pinData.version}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = teams.matrix.members;
+-    inherit (electron.meta) platforms;
+-    mainProgram = "element-desktop";
++    platforms = platforms.unix;
+   };
+-})
++
++  linux = stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
++    inherit pname;
++    name = "${finalAttrs.pname}-${finalAttrs.version}";
++    src = fetchFromGitHub {
++      owner = "vector-im";
++      repo = "element-desktop";
++      rev = "v${finalAttrs.version}";
++      hash = desktopSrcHash;
++    };
++
++    offlineCache = fetchYarnDeps {
++      yarnLock = finalAttrs.src + "/yarn.lock";
++      sha256 = desktopYarnHash;
++    };
++
++    nativeBuildInputs = [ yarn prefetch-yarn-deps nodejs makeWrapper jq ]
++      ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
++
++    inherit seshat;
++
++    configurePhase = ''
++      runHook preConfigure
++
++      export HOME=$(mktemp -d)
++      yarn config --offline set yarn-offline-mirror $offlineCache
++      fixup-yarn-lock yarn.lock
++      yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++      patchShebangs node_modules/
++
++      runHook postConfigure
++    '';
++
++    # Only affects unused scripts in $out/share/element/electron/scripts. Also
++    # breaks because there are some `node`-scripts with a `npx`-shebang and
++    # this shouldn't be in the closure just for unused scripts.
++    dontPatchShebangs = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      yarn --offline run build:ts
++      yarn --offline run i18n
++      yarn --offline run build:res
++
++      rm -rf node_modules/matrix-seshat node_modules/keytar
++      ${lib.optionalString useKeytar "ln -s ${keytar} node_modules/keytar"}
++      ln -s $seshat node_modules/matrix-seshat
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      # resources
++      mkdir -p "$out/share/element"
++      ln -s '${element-web}' "$out/share/element/webapp"
++      cp -r '.' "$out/share/element/electron"
++      cp -r './res/img' "$out/share/element"
++      rm -rf "$out/share/element/electron/node_modules"
++      cp -r './node_modules' "$out/share/element/electron"
++      cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
++      ln -s $out/share/element/electron/lib/i18n/strings/en{-us,}.json
++
++      # icons
++      for icon in $out/share/element/electron/build/icons/*.png; do
++        mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
++        ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/element.png"
++      done
++
++      # desktop item
++      mkdir -p "$out/share"
++      ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
++
++      # executable wrapper
++      # LD_PRELOAD workaround for sqlcipher not found: https://github.com/matrix-org/seshat/issues/102
++      makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
++        --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher.so \
++        --add-flags "$out/share/element/electron" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++
++      runHook postInstall
++    '';
++
++    # The desktop item properties should be kept in sync with data from upstream:
++    # https://github.com/vector-im/element-desktop/blob/develop/package.json
++    desktopItem = makeDesktopItem {
++      name = "element-desktop";
++      exec = "${executableName} %u";
++      icon = "element";
++      desktopName = "Element";
++      genericName = "Matrix Client";
++      comment = finalAttrs.meta.description;
++      categories = [ "Network" "InstantMessaging" "Chat" ];
++      startupWMClass = "Element";
++      mimeTypes = [ "x-scheme-handler/element" ];
++    };
++
++    postFixup = lib.optionalString stdenv.isDarwin ''
++      cp build/icon.icns $out/Applications/Element.app/Contents/Resources/element.icns
++    '';
++
++    passthru = {
++      updateScript = ./update.sh;
++
++      # TL;DR: keytar is optional while seshat isn't.
++      #
++      # This prevents building keytar when `useKeytar` is set to `false`, because
++      # if libsecret is unavailable (e.g. set to `null` or fails to build), then
++      # this package wouldn't even considered for building because
++      # "one of the dependencies failed to build",
++      # although the dependency wouldn't even be used.
++      #
++      # It needs to be `passthru` anyways because other packages do depend on it.
++      inherit keytar;
++    };
++
++    meta = with lib; metaCommon // {
++      maintainers = teams.matrix.members;
++      mainProgram = "element-desktop";
++    };
++  });
++
++  darwin = stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
++    inherit pname;
++
++    src = fetchurl {
++      url = "https://packages.element.io/desktop/update/macos/Element-${finalAttrs.version}-universal-mac.zip";
++      hash = "sha256-HoAVFXwfXmX5PziyyqEc/65ib7ouh4MozlgoCAHuDi4=";
++    };
++
++    nativeBuildInputs = [ unzip ];
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p "$out/Applications/Element.app"
++      cp -R . "$out/Applications/Element.app"
++      runHook postInstall
++    '';
++
++    meta = with lib; metaCommon // {
++      maintainers = with maintainers; [ eliandoran ];
++      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    };
++  });
++
++in
++  if stdenv.isDarwin then darwin else linux

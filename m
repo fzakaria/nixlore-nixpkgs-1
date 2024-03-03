@@ -1,32 +1,15 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyproj: disable failing test due to missing proj-data grid
-Date: Sun, 03 Mar 2024 23:25:12 +0000
-Message-ID: <293113.patch.4c8831692498@nixpkgs.nixlore.dev>
-In-Reply-To: <293113@nixpkgs.nixlore.dev>
-References: <293113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_jextract_2023-11-27_(JDK_21)_=E2=86=92_22-j?= =?utf-8?q?extract+3-13_(2024/2/21)?=
+Date: Sun, 03 Mar 2024 23:37:35 +0000
+Message-ID: <293102.c1975399318@nixpkgs.nixlore.dev>
+In-Reply-To: <293102@nixpkgs.nixlore.dev>
+References: <293102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293113/commits/4c8831692498c4c739db9d316b766def2f5edab0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293102#issuecomment-1975399318
+X-GitHub-Login: SpriteOvO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyproj/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
-index 242e80bc4a4e..11ec1ef47ad4 100644
---- a/pkgs/development/python-modules/pyproj/default.nix
-+++ b/pkgs/development/python-modules/pyproj/default.nix
-@@ -83,6 +83,9 @@ buildPythonPackage rec {
-     "test_sync_download__directory"
-     "test_sync_download__system_directory"
-     "test_transformer_group__download_grids"
-+
-+    # proj-data grid required
-+    "test_azimuthal_equidistant"
-   ];
- 
-   pythonImportsCheck = [
+It would be great if we could update `jextract` to be based on JDK 22 :+1: , and we should also keep the current JDK 21 `jextract` package as a new name (perhaps `jextract-21`?) at the same time, as some downstreams still depend on it and JDK 21 is a LTS version.

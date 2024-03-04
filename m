@@ -1,88 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/goldwarden: init
-Date: Mon, 04 Mar 2024 00:02:09 +0000
-Message-ID: <293117.patch.7ffcd69c1ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <293117@nixpkgs.nixlore.dev>
-References: <293117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plex: Harden plex service
+Date: Mon, 04 Mar 2024 00:16:04 +0000
+Message-ID: <293118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293117/commits/7ffcd69c1ff94f1e40b5767112669450afd79bbf
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293118
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix         |  1 +
- nixos/modules/programs/goldwarden.nix | 50 +++++++++++++++++++++++++++
- 2 files changed, 51 insertions(+)
- create mode 100644 nixos/modules/programs/goldwarden.nix
+## Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 41e369ac1c65..eabb22a446b0 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -193,6 +193,7 @@
-   ./programs/gnome-disks.nix
-   ./programs/gnome-terminal.nix
-   ./programs/gnupg.nix
-+  ./programs/goldwarden.nix
-   ./programs/gpaste.nix
-   ./programs/gphoto2.nix
-   ./programs/haguichi.nix
-diff --git a/nixos/modules/programs/goldwarden.nix b/nixos/modules/programs/goldwarden.nix
-new file mode 100644
-index 000000000000..26f9a87c1986
---- /dev/null
-+++ b/nixos/modules/programs/goldwarden.nix
-@@ -0,0 +1,50 @@
-+{ lib, config, pkgs, ... }:
-+let
-+  cfg = config.programs.goldwarden;
-+in
-+{
-+  options.programs.goldwarden = {
-+    enable = lib.mkEnableOption "Goldwarden";
-+    package = lib.mkPackageOption pkgs "goldwarden" {};
-+    useSshAgent = lib.mkEnableOption "Goldwarden's SSH Agent" // { default = true; };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [{
-+       assertion = cfg.useSshAgent -> !config.programs.ssh.startAgent;
-+       message = "Only one ssh-agent can be used at a time.";
-+    }];
-+
-+    environment = {
-+      etc = lib.mkIf config.programs.chromium.enable {
-+        "chromium/native-messaging-hosts/com.8bit.bitwarden.json".source = "${cfg.package}/etc/chromium/native-messaging-hosts/com.8bit.bitwarden.json";
-+        "opt/chrome/native-messaging-hosts/com.8bit.bitwarden.json".source = "${cfg.package}/etc/chrome/native-messaging-hosts/com.8bit.bitwarden.json";
-+      };
-+
-+      extraInit = lib.mkIf cfg.useSshAgent ''
-+        if [ -z "$SSH_AUTH_SOCK" -a -n "$HOME" ]; then
-+          export SSH_AUTH_SOCK="$HOME/.goldwarden-ssh-agent.sock"
-+        fi
-+      '';
-+
-+      systemPackages = [
-+        # for cli and polkit action
-+        cfg.package
-+        # binary exec's into pinentry which should match the DE
-+        config.programs.gnupg.agent.pinentryPackage
-+      ];
-+    };
-+
-+    programs.firefox.nativeMessagingHosts.packages = [ cfg.package ];
-+
-+    # see https://github.com/quexten/goldwarden/blob/main/cmd/goldwarden.service
-+    systemd.user.services.goldwarden = {
-+      description = "Goldwarden daemon";
-+      wantedBy = [ "graphical-session.target" ];
-+      after = [ "graphical-session.target" ];
-+      serviceConfig.ExecStart = "${lib.getExe cfg.package} daemonize";
-+      path = [ config.programs.gnupg.agent.pinentryPackage ];
-+      unitConfig.ConditionUser = "!@system";
-+    };
-+  };
-+}
+Added systemd hardening to plex service.
+
+The plex service should be hardened by default - it is an application most people will have port forwarded on their router exposing the service to the public net.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293118
+base-commit: ce05dc8d16c7815072738f2c2639567a45e8a71e

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocf-resource-agents: fix `pos` attribute to define source location
-Date: Mon, 04 Mar 2024 18:13:14 +0000
-Message-ID: <287051.c1977181595@nixpkgs.nixlore.dev>
-In-Reply-To: <287051@nixpkgs.nixlore.dev>
-References: <287051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1155 -> 1.1.1213
+Date: Mon, 04 Mar 2024 22:22:12 +0000
+Message-ID: <286731.r1915471105@nixpkgs.nixlore.dev>
+In-Reply-To: <286731@nixpkgs.nixlore.dev>
+References: <286731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287051#issuecomment-1977181595
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286731#pullrequestreview-1915471105
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3578
+Tested changes and it works, LGTM
+
+Reviewed-by: artemist <artemist@users.noreply.github.com>

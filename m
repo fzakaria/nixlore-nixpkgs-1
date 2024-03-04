@@ -1,29 +1,22 @@
-From: "Maximilian Knespel" <mxmlnkn@github.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] python3Packages.rapidgzip: Remove redundant platforms.all
-Date: Mon, 04 Mar 2024 12:30:53 +0000
-Message-ID: <293224.patch.00ce43467775@nixpkgs.nixlore.dev>
-In-Reply-To: <293224@nixpkgs.nixlore.dev>
-References: <293224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pex: 2.2.1 -> 2.2.2
+Date: Mon, 04 Mar 2024 12:33:02 +0000
+Message-ID: <293219.c1976483275@nixpkgs.nixlore.dev>
+In-Reply-To: <293219@nixpkgs.nixlore.dev>
+References: <293219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224/commits/00ce4346777517989dffcdad6e44f3a6b3659c26
-X-GitHub-Login: mxmlnkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293219#issuecomment-1976483275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rapidgzip/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 293219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/rapidgzip/default.nix b/pkgs/development/python-modules/rapidgzip/default.nix
-index 1c5def44eb2f..79bddb9dba74 100644
---- a/pkgs/development/python-modules/rapidgzip/default.nix
-+++ b/pkgs/development/python-modules/rapidgzip/default.nix
-@@ -33,6 +33,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/mxmlnkn/rapidgzip/blob/rapidgzip-v${version}/python/rapidgzip/CHANGELOG.md";
-     license = licenses.mit; # dual MIT and asl20, https://internals.rust-lang.org/t/rationale-of-apache-dual-licensing/8952
-     maintainers = with lib.maintainers; [ mxmlnkn ];
--    platforms = platforms.all;
-   };
- }
+  4 packages built:
+
+- python311Packages.pex
+- python311Packages.pex.dist
+- python312Packages.pex
+- python312Packages.pex.dist

@@ -1,52 +1,48 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pwm-lpss` and `pwm-lpss-platform` kernel modules missing
-Date: Mon, 04 Mar 2024 12:27:30 +0000
-Message-ID: <293223@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] python311Packages.ratarmountcore: 0.6.0 -> 0.6.3
+Date: Mon, 04 Mar 2024 12:30:39 +0000
+Message-ID: <293224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293223
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224
+X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The [`pwm-lpss`](https://www.kernelconfig.io/config_pwm_lpss) and [`pwm-lpss-platform`](https://www.kernelconfig.io/config_pwm_lpss_platform) kernel modules are missing which results in the lack of backlight control on devices such as the [GPD Pocket 1](https://nixos.wiki/wiki/GPD_Pocket), GPD Win 1 and other Tables.
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/293196
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Boot an affected device (GPD Pocket 1)
-2. Observe i915 message:
- `[    2.245244] i915 0000:00:02.0: [drm] *ERROR* [CONNECTOR:114:DSI-1] Failed to get the SoC PWM chip`
-3. Try to control backlight, it doesn't work
+## Things done
 
-### Expected behavior
-Backlight control works.
-
-### Additional context
-Add any other context about the problem here.
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.6-xanmod1, NixOS, 24.05 (Uakari), 24.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/293223
+GitHub: https://github.com/NixOS/nixpkgs/pull/293224
+base-commit: efe8ce06ca261f370d672def5b1e0be300c726e1

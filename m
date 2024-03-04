@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openllm-core: 0.4.41 -> 0.4.44
-Date: Mon, 04 Mar 2024 10:13:14 +0000
-Message-ID: <286641.closed.1709547194@nixpkgs.nixlore.dev>
-In-Reply-To: <286641@nixpkgs.nixlore.dev>
-References: <286641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocf-resource-agents: fix `pos` attribute to define source location
+Date: Mon, 04 Mar 2024 18:13:14 +0000
+Message-ID: <287051.c1977181595@nixpkgs.nixlore.dev>
+In-Reply-To: <287051@nixpkgs.nixlore.dev>
+References: <287051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286641
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287051#issuecomment-1977181595
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3578

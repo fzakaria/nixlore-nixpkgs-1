@@ -1,25 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "katrinafyi" <katrinafyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.7 -> 3.7.10
-Date: Mon, 04 Mar 2024 22:24:25 +0000
-Message-ID: <293335.c1977573307@nixpkgs.nixlore.dev>
-In-Reply-To: <293335@nixpkgs.nixlore.dev>
-References: <293335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr: symlink jar instead of copying
+Date: Mon, 04 Mar 2024 22:24:59 +0000
+Message-ID: <293178.c1977573999@nixpkgs.nixlore.dev>
+In-Reply-To: <293178@nixpkgs.nixlore.dev>
+References: <293178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293335#issuecomment-1977573307
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293178#issuecomment-1977573999
+X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@NickCao are you the right person for antlr (there's no-one in maintainers)?
 
-  7 packages built:
-
-- murmur
-- zeroc-ice
-- zeroc-ice-cpp11
-- zeroc-ice-cpp11.bin
-- zeroc-ice-cpp11.dev
-- zeroc-ice.bin
-- zeroc-ice.dev
+What do you think? The rebuilds can also be reduced if we only change jarLocation and not antlr (at the very small cost of duplicating the small jar file).

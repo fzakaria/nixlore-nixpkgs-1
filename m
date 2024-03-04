@@ -1,12 +1,12 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Move a couple build tools to nativeBuildInputs
-Date: Mon, 04 Mar 2024 17:35:59 +0000
-Message-ID: <293301.patch.f4338ceae9a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert previous changes
+Date: Mon, 04 Mar 2024 17:36:00 +0000
+Message-ID: <293301.patch.5024675c9848@nixpkgs.nixlore.dev>
 In-Reply-To: <293301@nixpkgs.nixlore.dev>
 References: <293301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293301/commits/f4338ceae9a69986153cce73d11787e4593b66fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293301/commits/5024675c984847e938ecaef8290790e75a6d3bf4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,32 +17,32 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
-index 8066982acaff..1e1b0fc12e98 100644
+index 1e1b0fc12e98..8066982acaff 100644
 --- a/pkgs/applications/graphics/monado/default.nix
 +++ b/pkgs/applications/graphics/monado/default.nix
-@@ -76,9 +76,12 @@ stdenv.mkDerivation {
+@@ -76,12 +76,9 @@ stdenv.mkDerivation {
    };
  
    nativeBuildInputs = [
-+    clang
+-    clang
      cmake
      doxygen
      glslang
-+    gradle
-+    ninja
+-    gradle
+-    ninja
      pkg-config
      python3
    ];
-@@ -149,12 +152,9 @@ stdenv.mkDerivation {
+@@ -152,9 +149,12 @@ stdenv.mkDerivation {
    ];
  
    passthru.devTools = [
--    clang
++    clang
      cmake-format
      git
--    gradle
++    gradle
      gradle-completion
--    ninja
++    ninja
    ];
  
    passthru.tests = {

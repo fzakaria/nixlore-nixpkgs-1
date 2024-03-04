@@ -1,104 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.pynvml 11.5.0
-Date: Mon, 04 Mar 2024 04:08:24 +0000
-Message-ID: <293168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-derivation: Create a singleton for internal validation valid case
+Date: Mon, 04 Mar 2024 04:08:45 +0000
+Message-ID: <293169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293168
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293169
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Build python312Packages.pynvml
+By far the most common case is the valid case. We can return the same valid attrset for all valid checks.
 
-### Build log
-```console
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/6jpp5rzkq6dyl6jbxalfpxawv4magrqs-python3.12-pynvml-11.5.0.drv^*'
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/l0cgnizcxf4k6b5r3blvw4fjywmal9mg-pynvml-11.5.0.tar.gz
-source root is pynvml-11.5.0
-setting SOURCE_DATE_EPOCH to timestamp 1676432198 of file pynvml-11.5.0/pynvml/_version.py
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-applying patch /nix/store/r9ddrnj2x0rfgic1myrvfxcp845nw6f1-0001-locate-libnvidia-ml.so.1-on-NixOS.patch
-patching file pynvml/nvml.py
-Hunk #1 succeeded at 1795 (offset 320 lines).
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-Executing setuptoolsBuildPhase
-/build/pynvml-11.5.0/versioneer.py:421: SyntaxWarning: invalid escape sequence '\s'
-  LONG_VERSION_PY['git'] = '''
-Traceback (most recent call last):
-  File "/build/pynvml-11.5.0/nix_run_setup", line 8, in <module>
-    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-  File "setup.py", line 20, in <module>
-    version=versioneer.get_version(),
-            ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/build/pynvml-11.5.0/versioneer.py", line 1480, in get_version
-    return get_versions()["version"]
-           ^^^^^^^^^^^^^^
-  File "/build/pynvml-11.5.0/versioneer.py", line 1412, in get_versions
-    cfg = get_config_from_root(root)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/build/pynvml-11.5.0/versioneer.py", line 342, in get_config_from_root
-    parser = configparser.SafeConfigParser()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: module 'configparser' has no attribute 'SafeConfigParser'. Did you mean: 'RawConfigParser'?
-/nix/store/3qnm3nwjajgqa771dmi2dnwxrw0kzq5m-stdenv-linux/setup: line 1578: pop_var_context: head of shell_variables not a function context
-```
-### Additional context
+## Things done
 
-python311Packages.pynvml builds fine by itself.
-
-This package is central to anyone using CUDA 12 (i.e. pretty much any ML projects).
-
-### Notify maintainers
-
-@bcdarwin
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.18, NixOS, 24.05 (Uakari), 24.05.20240229.1536926`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.05"`
- - channels(sec): `""`
- - nixpkgs: `/nix/store/lwyjz70qh12nq6cb7fixl85vryzxqm3c-source
- ````
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/293168
+GitHub: https://github.com/NixOS/nixpkgs/pull/293169
+base-commit: 3f5302db1d7700ffb8f2178546cd7bc50fffa186

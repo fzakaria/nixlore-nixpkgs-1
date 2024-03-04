@@ -1,43 +1,54 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.pum-vim: init at 2024-01-18
-Date: Mon, 04 Mar 2024 16:15:02 +0000
-Message-ID: <293288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.pum-vim: init at 2024-08-17
+Date: Mon, 04 Mar 2024 16:15:03 +0000
+Message-ID: <293288.patch.c9de427c1936@nixpkgs.nixlore.dev>
+In-Reply-To: <293288@nixpkgs.nixlore.dev>
+References: <293288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293288/commits/c9de427c1936bd7afabbc5c89edc79a87d0049c7
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds the [`pum.vim` plugin](https://github.com/Shougo/pum.vim).
-
-This is mostly useful in conjunction with [ddc-ui-pum](https://github.com/Shougo/ddc-ui-pum), which I'll have a PR for shortly.
-
-It's a vim plugin I use, and after a while of occasionally rebasing my own branch for this, I figured I'd see if I can put it upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/293288
-base-commit: b9459bb594782d9480a37ffbdc4952aa687341e8
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 29e087d801fe..204032206bbe 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9352,6 +9352,18 @@ final: prev:
+     meta.homepage = "https://github.com/frigoeu/psc-ide-vim/";
+   };
+ 
++  pum-vim = buildVimPlugin {
++    pname = "pum.vim";
++    version = "2024-08-17";
++    src = fetchFromGitHub {
++      owner = "Shougo";
++      repo = "pum.vim";
++      rev = "d9995c8f134ee84322d3dc6f12ea7f061dcacf3f";
++      sha256 = "19akkaqja5khb3nqcm7yj84735vzkwqlr37k18bj34ncm60z9knw";
++    };
++    meta.homepage = "https://github.com/Shougo/pum.vim/";
++  };
++
+   purescript-vim = buildVimPlugin {
+     pname = "purescript-vim";
+     version = "2023-02-06";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b2370410771a..e82bb6bc5de5 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -785,6 +785,7 @@ https://github.com/vim-scripts/prev_indent/,,
+ https://github.com/ahmedkhalf/project.nvim/,,
+ https://github.com/kevinhwang91/promise-async/,HEAD,
+ https://github.com/frigoeu/psc-ide-vim/,,
++https://github.com/Shougo/pum.vim/,HEAD,
+ https://github.com/purescript-contrib/purescript-vim/,,
+ https://github.com/python-mode/python-mode/,,
+ https://github.com/vim-python/python-syntax/,,

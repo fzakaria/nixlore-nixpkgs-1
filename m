@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: add support for wrapping
-Date: Mon, 04 Mar 2024 09:31:10 +0000
-Message-ID: <291854.c1976118574@nixpkgs.nixlore.dev>
-In-Reply-To: <291854@nixpkgs.nixlore.dev>
-References: <291854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: fix nginx options and make slskd.yml writable
+Date: Mon, 04 Mar 2024 10:18:21 +0000
+Message-ID: <291684.c1976239603@nixpkgs.nixlore.dev>
+In-Reply-To: <291684@nixpkgs.nixlore.dev>
+References: <291684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291854#issuecomment-1976118574
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291684#issuecomment-1976239603
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. I will review again and see what is the impact
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3575

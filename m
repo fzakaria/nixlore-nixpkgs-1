@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ptyxis
-Date: Mon, 04 Mar 2024 02:38:24 +0000
-Message-ID: <289792.c1975551109@nixpkgs.nixlore.dev>
-In-Reply-To: <289792@nixpkgs.nixlore.dev>
-References: <289792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
+Date: Mon, 04 Mar 2024 09:32:29 +0000
+Message-ID: <289664.c1976121041@nixpkgs.nixlore.dev>
+In-Reply-To: <289664@nixpkgs.nixlore.dev>
+References: <289664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289792#issuecomment-1975551109
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#issuecomment-1976121041
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ptyxis requires `libadwaita>=1.5` while 1.5 is still in rc. So still needing to wait a while
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3574

@@ -1,34 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-screenrec: unstable-2023-09-17 -> 0.1.3
-Date: Mon, 04 Mar 2024 07:20:44 +0000
-Message-ID: <273965.r1913523707@nixpkgs.nixlore.dev>
-In-Reply-To: <273965@nixpkgs.nixlore.dev>
-References: <273965@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: improve the handling of cuda_compat
+Date: Mon, 04 Mar 2024 19:36:53 +0000
+Message-ID: <273797.c1977321943@nixpkgs.nixlore.dev>
+In-Reply-To: <273797@nixpkgs.nixlore.dev>
+References: <273797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273965#pullrequestreview-1913523707
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273797#issuecomment-1977321943
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Actually, instead of adjust nixglhost we could just push https://github.com/NixOS/nixpkgs/pull/248547 forward. Then nixglhost saxpy becomes LD_FALLBACK_PATH=/usr/lib/aarch64-linux-gnu/tegra. I'll see if I can afford to rebase that on master and build some samples to run on jetson (not sure how long the bootstrap chain is)
 
-@Janik-Haag [The Arch wiki](https://wiki.archlinux.org/title/Hardware_video_acceleration#Configuring_VA-API) has some pointers on this; `LIBVA_DRIVER_NAME` should be set accordingly, along with having the appropriate driver configured.
-
-Also, I couldn't run it directly from a build against the PR branch (due to glibc mismatch), but instead overlaid the new expression into my config. Runs fine :+1: (swayfx 0.3.2, intel dgpu)
-
-```
-$ wl-screenrec --version
-wl-screenrec 0.1.3
-
-$ wl-screenrec
-Using output DP-4
-Opening libva device from DRM device /dev/dri/renderD128
-7 fps
-56 fps
-60 fps
-59 fps
-```
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+A working demo: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1511656740

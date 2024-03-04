@@ -1,17 +1,15 @@
-From: "blanky0230" <blanky0230@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Mon, 04 Mar 2024 00:18:48 +0000
-Message-ID: <293017.c1975427552@nixpkgs.nixlore.dev>
-In-Reply-To: <293017@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: cleanup maintainers, nixos/vaultwarden: drop aliases
+Date: Mon, 04 Mar 2024 00:36:06 +0000
+Message-ID: <292854.merged.1709512566@nixpkgs.nixlore.dev>
+In-Reply-To: <292854@nixpkgs.nixlore.dev>
+References: <292854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-1975427552
-X-GitHub-Login: blanky0230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292854
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did some thinking and I think its best if we just rename the old module and do some adjustments to properly also integrate the tuxedo control center or something?
-
-Maybe. :shrug: But I suppose a more avid nix on tuxedo user should provide their points. As I mentioned at https://github.com/NixOS/nixpkgs/issues/291669#issuecomment-1975414659 I rarely use mine anymore, so I'm also a bit out of the loop regarding their releases and changes.
+Merged into master as e67761b6f65f615ef43981b107e0a2bed054b4b4.

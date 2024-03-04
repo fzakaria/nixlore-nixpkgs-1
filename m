@@ -1,57 +1,15 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] garage_0_8: 0.8.6 -> 0.8.7
-Date: Mon, 04 Mar 2024 16:37:11 +0000
-Message-ID: <293292.patch.b125d698ed11@nixpkgs.nixlore.dev>
-In-Reply-To: <293292@nixpkgs.nixlore.dev>
-References: <293292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: 2.0.1 -> 2.0.3
+Date: Mon, 04 Mar 2024 16:40:14 +0000
+Message-ID: <293283.c1977012211@nixpkgs.nixlore.dev>
+In-Reply-To: <293283@nixpkgs.nixlore.dev>
+References: <293283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293292/commits/b125d698ed11193fa39e539b266303be2c149680
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293283#issuecomment-1977012211
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.8.7
----
- pkgs/tools/filesystems/garage/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix           |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 8d511e540791..520a6951941a 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -94,14 +94,14 @@ rec {
-   # we have to keep all the numbers in the version to handle major/minor/patch level.
-   # for <1.0.
- 
--  garage_0_8_6 = generic {
--    version = "0.8.6";
--    sha256 = "sha256-N0AOcwpuBHwTZtHcz6a2d9GOimHevhohEOzVkIt0RDE=";
--    cargoSha256 = "sha256-e72FQKL77CZOi/pa+hE7PCyc1+HSJgEsKGgWlfVw51k=";
-+  garage_0_8_7 = generic {
-+    version = "0.8.7";
-+    sha256 = "sha256-2QGbR6YvMQeMxN3n1MMJ5qfBcEJ5hjXARUOfEn+m4Jc=";
-+    cargoSha256 = "sha256-Q0QyBNPEDrlhgIHD4q7Qb1Pu3xBvzlLOSW7LSWWdoIo=";
-     broken = stdenv.isDarwin;
-   };
- 
--  garage_0_8 = garage_0_8_6;
-+  garage_0_8 = garage_0_8_7;
- 
-   garage_0_9_3 = generic {
-     version = "0.9.3";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69b86f46f681..678a744da969 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8403,7 +8403,7 @@ with pkgs;
-   })
-     garage
-       garage_0_8 garage_0_9
--      garage_0_8_6 garage_0_9_3;
-+      garage_0_8_7 garage_0_9_3;
- 
-   garmintools = callPackage ../development/libraries/garmintools { };
- 
+Due to the high number of rebuilds your changes cause it would be better to rebase this PR onto staging and set staging as the target branch.

@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
-Date: Mon, 04 Mar 2024 20:10:18 +0000
-Message-ID: <293312.c1977372196@nixpkgs.nixlore.dev>
-In-Reply-To: <293312@nixpkgs.nixlore.dev>
-References: <293312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-02-26 -> 2024-03-11
+Date: Mon, 04 Mar 2024 20:10:48 +0000
+Message-ID: <293307.c1977372945@nixpkgs.nixlore.dev>
+In-Reply-To: <293307@nixpkgs.nixlore.dev>
+References: <293307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1977372196
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293307#issuecomment-1977372945
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No one had made git clones of them?
+It seems this depends on https://github.com/NixOS/nixpkgs/pull/289940. Drafting for now.

@@ -1,12 +1,12 @@
 From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
-Date: Mon, 04 Mar 2024 20:27:58 +0000
-Message-ID: <278108.rc1511753000@nixpkgs.nixlore.dev>
-In-Reply-To: <278108.rc1458160073@nixpkgs.nixlore.dev>
-References: <278108@nixpkgs.nixlore.dev> <278108.rc1458160073@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 20:36:04 +0000
+Message-ID: <278108.rc1511760549@nixpkgs.nixlore.dev>
+In-Reply-To: <278108.rc1440506003@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev> <278108.rc1440506003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1511753000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1511760549
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        openssl
 > +      ]}
 
-@a-n-n-a-l-e-e , where did you learn all this? :)
+@a-n-n-a-l-e-e helped a lot to simplify the code. Please re-review.

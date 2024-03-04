@@ -1,48 +1,48 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "imad.nyc" <me@imad.nyc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] battery-notify: init
-Date: Mon, 04 Mar 2024 11:31:49 +0000
-Message-ID: <293211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] battery-notify: init
+Date: Mon, 04 Mar 2024 11:31:50 +0000
+Message-ID: <293211.patch.73a60f019418@nixpkgs.nixlore.dev>
+In-Reply-To: <293211@nixpkgs.nixlore.dev>
+References: <293211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293211/commits/73a60f019418151c4fe9847ccedc3cebe32e352e
 X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A simple package that sends a notification for battery status things. Nice for use on hyprland but obviously works on anything.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/battery-notify/package.nix | 23 ++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ba/battery-notify/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293211
-base-commit: 8855e303c5fa6180140e43f1a454f8b6bcb5bbdc
+diff --git a/pkgs/by-name/ba/battery-notify/package.nix b/pkgs/by-name/ba/battery-notify/package.nix
+new file mode 100644
+index 000000000000..74711a3a450e
+--- /dev/null
++++ b/pkgs/by-name/ba/battery-notify/package.nix
+@@ -0,0 +1,23 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "battery-notify";
++  version = "0.3.3";
++
++  src = fetchFromGitHub {
++    owner = "cdown";
++    repo = pname;
++    rev = version;
++    hash = "sha256-RApjIccTk4xdD9kg/Km6X2lWvBd3sfTvcSoQ2saMpqc=";
++  };
++
++  cargoHash = "sha256-2p+FMbanjIWdFgov/DKYk6GfDLZWLOun6By03WtfTeU=";
++
++  meta = with lib; {
++    description = "battery-notify is a small, Linux-only program that sends notifications on changes to system or Bluetooth battery state.";
++    homepage = "https://github.com/BurntSushi/ripgrep";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ imadnyc ];
++  };
++}

@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.4.3 -> 1.4.5
-Date: Mon, 04 Mar 2024 23:29:42 +0000
-Message-ID: <289028.r1915562700@nixpkgs.nixlore.dev>
-In-Reply-To: <289028@nixpkgs.nixlore.dev>
-References: <289028@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fido2luks
+Date: Mon, 04 Mar 2024 23:35:57 +0000
+Message-ID: <288865.c1977654835@nixpkgs.nixlore.dev>
+In-Reply-To: <288865@nixpkgs.nixlore.dev>
+References: <288865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289028#pullrequestreview-1915562700
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288865#issuecomment-1977654835
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Issue filed upstream, fix was a simple update to `libcryptsetup-rs` as well as a `cargo update` for good measure.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://github.com/shimunn/fido2luks/issues/55

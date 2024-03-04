@@ -1,30 +1,17 @@
-From: "fdietze" <fdietze@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] herbstluftwm: fix unable to be started
-Date: Sun, 03 Mar 2024 12:20:00 +0000
-Message-ID: <271198.c1975142229@nixpkgs.nixlore.dev>
-In-Reply-To: <271198@nixpkgs.nixlore.dev>
-References: <271198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: support NIX_SSL_CERT_FILE as an impureEnvVar
+Date: Mon, 04 Mar 2024 00:56:34 +0000
+Message-ID: <271161.c1975470149@nixpkgs.nixlore.dev>
+In-Reply-To: <271161@nixpkgs.nixlore.dev>
+References: <271161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271198#issuecomment-1975142229
-X-GitHub-Login: fdietze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271161#issuecomment-1975470149
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this PR fixes both use-cases. Thank you!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-desktopManager.xfce.enable = true;
-windowManager.herbstluftwm.enable = true;
-```
-
-And then try to login with those sessions:
-
-- none+herbstluftwm
-- xfce+herbstluftwm
-
-both work as expected.
-
-
-It fixes the bug introduced in: https://github.com/NixOS/nixpkgs/pull/237364
+https://discourse.nixos.org/t/nix-buildproxy-reproducible-http-https-responder-in-sandboxed-nix-builds/40081/9

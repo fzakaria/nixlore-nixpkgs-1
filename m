@@ -1,39 +1,48 @@
 From: "Maximilian Knespel" <mxmlnkn@github.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python3Packages.ratarmountcore: Disable test that uses a process pool
-Date: Mon, 04 Mar 2024 12:30:44 +0000
-Message-ID: <293224.patch.8b5f61b6c423@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python3Packages.indexed-zstd: Use pyproject instead of format argument
+Date: Mon, 04 Mar 2024 12:30:45 +0000
+Message-ID: <293224.patch.6f371a5b7d32@nixpkgs.nixlore.dev>
 In-Reply-To: <293224@nixpkgs.nixlore.dev>
 References: <293224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224/commits/8b5f61b6c423703d151958fafb4401201cee6bf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224/commits/6f371a5b7d322b4d3ed2441baeb24ea356a3fa8c
 X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ratarmountcore/default.nix          | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/indexed-zstd/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ratarmountcore/default.nix b/pkgs/development/python-modules/ratarmountcore/default.nix
-index 2dd4732e476b..844fa2c49923 100644
---- a/pkgs/development/python-modules/ratarmountcore/default.nix
-+++ b/pkgs/development/python-modules/ratarmountcore/default.nix
-@@ -38,6 +38,16 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/indexed-zstd/default.nix b/pkgs/development/python-modules/indexed-zstd/default.nix
+index f9d643c8ff49..531cec1f9212 100644
+--- a/pkgs/development/python-modules/indexed-zstd/default.nix
++++ b/pkgs/development/python-modules/indexed-zstd/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, setuptools
+ , cython
+ , zstd
+ }:
+@@ -9,7 +10,7 @@
+ buildPythonPackage rec {
+   pname = "indexed_zstd";
+   version = "1.6.0";
+-  format = "setuptools";
++  pyproject = true;
  
-   nativeCheckInputs = [ pytestCheckHook zstandard zstd ];
+   disabled = pythonOlder "3.6";
  
-+  disabledTestPaths = [
-+    # Disable this test because for arcane reasons running pytest with nix-build uses 10-100x
-+    # more virtual memory than running the test directly or inside a local development nix-shell.
-+    # This virtual memory usage caused os.fork called by Python multiprocessing to fail with
-+    # "OSError: [Errno 12] Cannot allocate memory" on a test system with 16 GB RAM. It worked fine
-+    # on a system with 96 GB RAM. In order to avoid build errors on "low"-memory systems, this
-+    # test is disabled for now.
-+    "tests/test_BlockParallelReaders.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Library for accessing archives by way of indexing";
-     homepage = "https://github.com/mxmlnkn/ratarmount/tree/master/core";
+@@ -18,7 +19,7 @@ buildPythonPackage rec {
+     hash = "sha256-icCerrv6ihBjSTS4Fsw7qhoA5ha8yegfMVRiIOhTvvY=";
+   };
+ 
+-  nativeBuildInputs = [ cython ];
++  nativeBuildInputs = [ cython setuptools ];
+ 
+   buildInputs = [ zstd.dev ];
+ 

@@ -1,41 +1,27 @@
-From: "Kait Lam" <k@rina.fyi>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antlr: symlink jar instead of copying
-Date: Mon, 04 Mar 2024 05:33:57 +0000
-Message-ID: <293178.patch.b7736a1666f3@nixpkgs.nixlore.dev>
-In-Reply-To: <293178@nixpkgs.nixlore.dev>
-References: <293178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.scalene: init at 1.5.38
+Date: Mon, 04 Mar 2024 05:38:38 +0000
+Message-ID: <293107.rc1510611053@nixpkgs.nixlore.dev>
+In-Reply-To: <293107.rc1510579768@nixpkgs.nixlore.dev>
+References: <293107@nixpkgs.nixlore.dev> <293107.rc1510579768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293178/commits/b7736a1666f33285ced1c6c8a8ef0038fd84633a
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293107#discussion_r1510611053
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also allows for using the jarLocation as a standalone file without pulling in a Java runtime from the wrapper scripts.
----
- pkgs/development/tools/parsing/antlr/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace-warn "pynvml>=11.0.0,<11.5" "pynvml~=11.5.0"
+> +    substituteInPlace requirements.txt \
+> +      --replace-warn "pynvml~=11.0.0" "pynvml~=11.5.0"
+> +  '';
+> +
 
-diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
-index a4b2034852f2..79db5301add9 100644
---- a/pkgs/development/tools/parsing/antlr/4.nix
-+++ b/pkgs/development/tools/parsing/antlr/4.nix
-@@ -38,7 +38,7 @@ let
- 
-       installPhase = ''
-         mkdir -p "$out"/{share/java,bin}
--        cp "$src" "$out/share/java/antlr-${version}-complete.jar"
-+        ln -s "$src" "$out/share/java/antlr-${version}-complete.jar"
- 
-         echo "#! ${stdenv.shell}" >> "$out/bin/antlr"
-         echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' -Xmx500M org.antlr.v4.Tool \"\$@\"" >> "$out/bin/antlr"
-@@ -58,7 +58,7 @@ let
- 
-       passthru = {
-         inherit runtime;
--        jarLocation = "${antlr}/share/java/antlr-${version}-complete.jar";
-+        jarLocation = antlr.src;
-       };
- 
-       meta = with lib; {
+Agreed. Building from the GitHub repo is tricky though as it clones three additional git repos into the main checked out sources then runs make on them. Making that work in a derivation is a bit beyond my current skills. :)

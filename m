@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neotest: fix typo in overrides
-Date: Fri, 01 Mar 2024 12:16:48 +0000
-Message-ID: <269063.c1973087325@nixpkgs.nixlore.dev>
-In-Reply-To: <269063@nixpkgs.nixlore.dev>
-References: <269063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thelounge: migrate to prefetch-yarn-deps
+Date: Mon, 04 Mar 2024 21:57:46 +0000
+Message-ID: <269310.c1977534105@nixpkgs.nixlore.dev>
+In-Reply-To: <269310@nixpkgs.nixlore.dev>
+References: <269310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269063#issuecomment-1973087325
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269310#issuecomment-1977534105
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it wont unless someone opens a PR against nixos-23.11
+ping @winterqt and @RaitoBezarius ? can I merge this one day?

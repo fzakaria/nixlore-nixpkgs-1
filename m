@@ -1,33 +1,49 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "offsetcyan" <offsetcyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues with libinput/dconf/sddm
-Date: Mon, 04 Mar 2024 16:11:19 +0000
-Message-ID: <293278.c1976938917@nixpkgs.nixlore.dev>
-In-Reply-To: <293278@nixpkgs.nixlore.dev>
-References: <293278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deepgram-sdk: init at 3.1.7
+Date: Mon, 04 Mar 2024 16:11:36 +0000
+Message-ID: <293287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293278#issuecomment-1976938917
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293287
+X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, sorry, so I did a bit more checks and tests, and:
-1. dconf is enabled on unstable but not on 23.11
-1. Indeed, you are right, SDDM is in fact a completely unrelated bug. In fact, it depends on which field you click. If you click directly on password, then it is fine, you have access to the virtual keyboard (actually, I discovered another bug: I don’t know why but I cannot directly click on it, I need first to go to TTY 1 and come back to TTY 2 to be able to do any click… no idea if this is a hardware bug on my side, or on SDDM or NixOs, but I can reproduce this quite accurately. Dell touchpads are really bad in my experience, this one keeps clicking mechanically for no reason so it might be a hardware bug, just confused why it is solved when switching to TTY…)
-2. The bug with setxkbmap is in fact not really with setxkbmap, but rather with KDE itself. To be more precise, if I type:
-```
-$ setxkbmap fr bepo
-$ setxkbmap -option ctrl:swapcaps
-```
-then everything works as expected (even the bug with shortcuts that I describe below is solved). If I type only:
-```
-$ setxkbmap -option ctrl:swapcaps
-```
-then, this command seems to do nothing at all, and keeps KDE’s setting (that’s why I was confused when I first filled this bug). But KDE’s settings are as follows:
+## Description of changes
 
-![image](https://github.com/NixOS/nixpkgs/assets/2164118/56106510-2f4e-44da-90bb-a517b84ef23f)
+Introduces the deepgram-sdk package from Pypi into Nixpkgs.
 
-![image](https://github.com/NixOS/nixpkgs/assets/2164118/cfda1ee3-01e2-4737-8b0b-377e38e5b03d)
+## Things done
 
-So I would expect ctrl and swap to be exchanged… but it is not the case as both are caps lock. So this bug in fact can be drammatically cleanned up as: *KDE’s ctrl swap with caps lock is not applied correctly*. It might be simpler to close this bug and start a new one…
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293287
+base-commit: 047bc33866bf7004d0ce9ed0af78dab5ceddaab0

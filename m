@@ -1,103 +1,51 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.40.5 -> 1.40.6
-Date: Mon, 04 Mar 2024 12:14:14 +0000
-Message-ID: <293187.c1976447876@nixpkgs.nixlore.dev>
-In-Reply-To: <293187@nixpkgs.nixlore.dev>
-References: <293187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pipdeptree: 2.15.1 -> 2.16.0
+Date: Mon, 04 Mar 2024 12:14:36 +0000
+Message-ID: <293218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293187#issuecomment-1976447876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293218
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/tox-dev/pipdeptree/compare/refs/tags/2.15.1...2.16.0
 
-  5 packages marked as broken and skipped:
+Changelog: https://github.com/tox-dev/pipdeptree/releases/tag/2.16.0
 
-- netbox_3_6
-- python312Packages.django-rq
-- python312Packages.django-rq.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
+## Description of changes
 
-  6 packages failed to build:
+## Things done
 
-- ospd-openvas
-- ospd-openvas.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- tts
-- tts.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  68 packages built:
+---
 
-- alerta-server
-- alerta-server.dist
-- authentik
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- kdePackages.drkonqi
-- kdePackages.drkonqi.debug
-- kdePackages.drkonqi.dev
-- ledfx
-- ledfx.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox (netbox_3_7)
-- notus-scanner (python311Packages.notus-scanner)
-- notus-scanner.dist (python311Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- peering-manager
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.notus-scanner
-- python312Packages.notus-scanner.dist
-- python312Packages.sentry-sdk
-- python312Packages.sentry-sdk.dist
-- skytemple
-- skytemple.dist
-- tribler
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293218
+base-commit: 7b907a33784d07151933e2141932a9532af255aa

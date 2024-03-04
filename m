@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
-Date: Mon, 04 Mar 2024 20:29:49 +0000
-Message-ID: <293312.c1977400735@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 20:34:15 +0000
+Message-ID: <293312.c1977407501@nixpkgs.nixlore.dev>
 In-Reply-To: <293312@nixpkgs.nixlore.dev>
 References: <293312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1977400735
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1977407501
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Citra can be done in a second PR? 🤔
+You can delete it here too.

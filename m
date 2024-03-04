@@ -1,21 +1,27 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to use nodejs_16 because it is EOL
-Date: Mon, 04 Mar 2024 16:00:48 +0000
-Message-ID: <293172.c1976916609@nixpkgs.nixlore.dev>
-In-Reply-To: <293172@nixpkgs.nixlore.dev>
-References: <293172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.scalene: init at 1.5.38
+Date: Mon, 04 Mar 2024 16:03:44 +0000
+Message-ID: <293107.rc1511404070@nixpkgs.nixlore.dev>
+In-Reply-To: <293107.patch.982c5169b41b@nixpkgs.nixlore.dev>
+References: <293107@nixpkgs.nixlore.dev> <293107.patch.982c5169b41b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293172#issuecomment-1976916609
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293107#discussion_r1511404070
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Allow forcing the use of EOL packages, or maybe officially state that this is not supported
+> diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "scalene" ];
+> +
+> +  meta = with lib; {
+> +    description = "Scalene: A high-resolution, low-overhead CPU, GPU, and memory profiler for Python with AI-powered optimization suggestions";
+> +    homepage = "https://pypi.org/project/scalene/1.5.35/";
+> +    changelog = "https://github.com/plasma-umass/scalene/releases";
 
-If you run: `nix-shell -p nodejs-16_x`, you'll get all the instructions on how to do this.
-
-> mark the package as broken.
-
-This has been marked as broken: https://github.com/NixOS/nixpkgs/blob/047bc33866bf7004d0ce9ed0af78dab5ceddaab0/pkgs/top-level/aliases.nix#L791
+When possible include the relevant ref e.g. "https://github.com/plasma-umass/scalene/releases/v${version}" (presumably to help automated tooling)

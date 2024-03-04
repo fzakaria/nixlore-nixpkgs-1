@@ -1,57 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.microsoft-kiota-abstractions: init at 1.2.0
-Date: Mon, 04 Mar 2024 16:04:37 +0000
-Message-ID: <293286.patch.67390d0b0fa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.microsoft-kiota-authentication-azure: init at 1.0.0
+Date: Mon, 04 Mar 2024 16:04:38 +0000
+Message-ID: <293286.patch.518839303fee@nixpkgs.nixlore.dev>
 In-Reply-To: <293286@nixpkgs.nixlore.dev>
 References: <293286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293286/commits/67390d0b0fa3c4bda9f16d52e5eb2d0bc260db07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293286/commits/518839303fee82f28fa2c1efa9db5cecbfe566b9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abstractions library for Kiota generated Python clients
+Kiota Azure authentication provider
 
-https://github.com/microsoft/kiota-abstractions-python
+https://github.com/microsoft/kiota-authentication-azure-python
 ---
- .../microsoft-kiota-abstractions/default.nix  | 55 +++++++++++++++++++
+ .../default.nix                               | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
+diff --git a/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix b/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
 new file mode 100644
-index 000000000000..c8927fb8d108
+index 000000000000..5526fab6ceae
 --- /dev/null
-+++ b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
++, aiohttp
++, azure-core
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
++, microsoft-kiota-abstractions
 +, opentelemetry-api
 +, opentelemetry-sdk
 +, pytest-asyncio
 +, pytest-mock
 +, pytestCheckHook
 +, pythonOlder
-+, std-uritemplate
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "microsoft-kiota-abstractions";
-+  version = "1.2.0";
++  pname = "microsoft-kiota-authentication-azure";
++  version = "1.0.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "microsoft";
-+    repo = "kiota-abstractions-python";
++    repo = "kiota-authentication-azure-python";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-ubDbpQhrqoyiBNne15nlO44lXg2wG+wrL8EJasMUocc=";
++    hash = "sha256-RA0BbIwDs3cXiH4tQsvCGUO1OAg+DWjEeWd7MEVIC8E=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -59,9 +61,11 @@ index 000000000000..c8927fb8d108
 +  ];
 +
 +  propagatedBuildInputs = [
++    aiohttp
++    azure-core
++    microsoft-kiota-abstractions
 +    opentelemetry-api
 +    opentelemetry-sdk
-+    std-uritemplate
 +  ];
 +
 +  nativeCheckInputs = [
@@ -71,26 +75,26 @@ index 000000000000..c8927fb8d108
 +  ];
 +
 +  pythonImportsCheck = [
-+    "kiota_abstractions"
++    "kiota_authentication_azure"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Abstractions library for Kiota generated Python clients";
-+    homepage = "https://github.com/microsoft/kiota-abstractions-python";
-+    changelog = "https://github.com/microsoft/kiota-abstractions-python/blob/${version}/CHANGELOG.md";
++    description = "Kiota Azure authentication provider";
++    homepage = "https://github.com/microsoft/kiota-authentication-azure-python";
++    changelog = "https://github.com/microsoft/kiota-authentication-azure-python/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b340aa474648..79b67c1dfacb 100644
+index 79b67c1dfacb..19dfbf727722 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7180,6 +7180,8 @@ self: super: with self; {
+@@ -7182,6 +7182,8 @@ self: super: with self; {
  
-   microdata = callPackage ../development/python-modules/microdata { };
+   microsoft-kiota-abstractions = callPackage ../development/python-modules/microsoft-kiota-abstractions { };
  
-+  microsoft-kiota-abstractions = callPackage ../development/python-modules/microsoft-kiota-abstractions { };
++  microsoft-kiota-authentication-azure = callPackage ../development/python-modules/microsoft-kiota-authentication-azure { };
 +
    midiutil = callPackage ../development/python-modules/midiutil { };
  

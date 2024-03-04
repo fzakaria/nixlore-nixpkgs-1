@@ -1,15 +1,15 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_roon-server_2.0-1272_=E2=86=92_2.0-1368?=
-Date: Mon, 04 Mar 2024 17:06:29 +0000
-Message-ID: <293281.c1977064594@nixpkgs.nixlore.dev>
-In-Reply-To: <293281@nixpkgs.nixlore.dev>
-References: <293281@nixpkgs.nixlore.dev>
+Subject: Re: Encrypted ZFS partition: very slow to boot
+Date: Mon, 04 Mar 2024 17:09:19 +0000
+Message-ID: <293294.c1977069972@nixpkgs.nixlore.dev>
+In-Reply-To: <293294@nixpkgs.nixlore.dev>
+References: <293294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293281#issuecomment-1977064594
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293294#issuecomment-1977069972
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/292253
+Note that I don’t know if it is possible to cover all use-cases… but at least maybe a way to enable/disable this phase, and/or to customize the waiting time could be nice?

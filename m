@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/60] terraform-providers.launchdarkly: 2.17.0 -> 2.18.0
-Date: Mon, 04 Mar 2024 23:50:00 +0000
-Message-ID: <293346.patch.b344d87be76c@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/60] terraform-providers.linode: 2.13.0 -> 2.16.0
+Date: Mon, 04 Mar 2024 23:50:01 +0000
+Message-ID: <293346.patch.be49a35289a5@nixpkgs.nixlore.dev>
 In-Reply-To: <293346@nixpkgs.nixlore.dev>
 References: <293346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/b344d87be76c17ebc2ecc950ceaef0edfdf27cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/be49a35289a52dd3b9723909d454cf5f0ba22f1d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 04ec8092bfa5..6bb4703b175c 100644
+index 6bb4703b175c..81407a0834bb 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -684,13 +684,13 @@
-     "vendorHash": "sha256-mVC3Uf+4zWM7lXHXOfVI+okXI8gP1W5VyZyH+qVNX7o="
+@@ -702,13 +702,13 @@
+     "vendorHash": "sha256-K/PH8DAi6Wj+isPx9xefQcLPKnrimfItZFSPfktTias="
    },
-   "launchdarkly": {
--    "hash": "sha256-AxnMBygXEkgnGfVRqpIFcGdjED3S+OryzIutFzWM+fY=",
-+    "hash": "sha256-rv/jgGrjJrUzGBpUnkc0n/x/msxAc/45n/JKCrGPWMA=",
-     "homepage": "https://registry.terraform.io/providers/launchdarkly/launchdarkly",
-     "owner": "launchdarkly",
-     "repo": "terraform-provider-launchdarkly",
--    "rev": "v2.17.0",
-+    "rev": "v2.18.0",
+   "linode": {
+-    "hash": "sha256-AGRSwQ96CNvP1QXcUW34+B6yZLhjb9Yfu/DQWM9UdkQ=",
++    "hash": "sha256-ZhZ6Y8hPLL3ZxemCgDdGNC8waxNEKLMVtv3cNZtAoic=",
+     "homepage": "https://registry.terraform.io/providers/linode/linode",
+     "owner": "linode",
+     "repo": "terraform-provider-linode",
+-    "rev": "v2.13.0",
++    "rev": "v2.16.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-hGlgqLXpVUoATd7GihX+RMoUvGkqXr5F/uwAY3n+57Y="
-+    "vendorHash": "sha256-JbrecA5pNIifikBHwqFL72hRfRFHHl29mFKE4nDdbkY="
+-    "vendorHash": "sha256-wCQ/qbM382HgN+AT4nmt0Bn8iZrmsd+ln+kkp5/4kqs="
++    "vendorHash": "sha256-rwto/tgKfmUYCNNMZpBpZ3vHyl9I8RrgLVmPogkMYe8="
    },
-   "libvirt": {
-     "hash": "sha256-yGlNBbixrQxjh7zgZoK3YXpUmr1vrLiLZhKpXvQULYg=",
+   "linuxbox": {
+     "hash": "sha256-MzasMVtXO7ZeZ+qEx2Z+7881fOIA0SFzSvXVHeEROtg=",

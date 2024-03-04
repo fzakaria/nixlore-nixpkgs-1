@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nanozuki" <nanozuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.22
-Date: Mon, 04 Mar 2024 05:11:50 +0000
-Message-ID: <290212.rc1510595879@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 05:25:38 +0000
+Message-ID: <290212.rc1510603204@nixpkgs.nixlore.dev>
 In-Reply-To: <290212.rc1497137234@nixpkgs.nixlore.dev>
 References: <290212@nixpkgs.nixlore.dev> <290212.rc1497137234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290212#discussion_r1510595879
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290212#discussion_r1510603204
+X-GitHub-Login: nanozuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildGoPackage = buildGo121Package;
 > +  go = go_1_22;
 
-I've changed go.mod to 1.22 and still working.
-
-@nanozuki  can we open separate issue for this ?
+Opening another issue is OK. But I don't think it's acceptable for a language like go, which emphasizes compatibility, to skip a major release and not upgrade it.

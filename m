@@ -1,100 +1,73 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mk-python-derivation: Refactor internal function validatePythonMatches
-Date: Mon, 04 Mar 2024 02:11:28 +0000
-Message-ID: <293151.patch.d77190aeaa37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mk-python-derivation: Precompute static lists
+Date: Mon, 04 Mar 2024 02:11:29 +0000
+Message-ID: <293151.patch.1656fe1bf622@nixpkgs.nixlore.dev>
 In-Reply-To: <293151@nixpkgs.nixlore.dev>
 References: <293151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293151/commits/d77190aeaa376052190f67ad2feaf5e2c3183488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293151/commits/1656fe1bf62224e488057b611e48d588fa8e2eb1
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can avoid recreating the same closure for every call by moving arguments around a little.
 ---
- .../python/mk-python-derivation.nix           | 45 +++++++++----------
- 1 file changed, 21 insertions(+), 24 deletions(-)
+ .../python/mk-python-derivation.nix           | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index c9465c74a5cf..ca145a9af99f 100644
+index ca145a9af99f..cb01f67de22b 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -35,6 +35,18 @@ let
-     optional optionals optionalAttrs hasSuffix escapeShellArgs
-     extendDerivation head splitString isBool;
+@@ -47,6 +47,18 @@ let
  
-+  leftPadName = name: against: let
-+      len = max (stringLength name) (stringLength against);
-+    in fixedWidthString len " " name;
+   isMismatchedPython = drv: drv.pythonModule != python;
+ 
++  withDistOutput' = lib.flip elem ["pyproject" "setuptools" "wheel"];
 +
-+  isPythonModule = drv:
-+    # all pythonModules have the pythonModule attribute
-+    (drv ? "pythonModule")
-+    # Some pythonModules are turned in to a pythonApplication by setting the field to false
-+    && (!isBool drv.pythonModule);
++  isBootstrapInstallPackage' = lib.flip elem [ "flit-core" "installer" ];
 +
-+  isMismatchedPython = drv: drv.pythonModule != python;
++  isBootstrapPackage' = lib.flip elem ([
++    "build" "packaging" "pyproject-hooks" "wheel"
++  ] ++ optionals (python.pythonOlder "3.11") [
++    "tomli"
++  ]);
++
++  isSetuptoolsDependency' = lib.flip elem [ "setuptools" "wheel" ];
 +
  in
  
  { name ? "${attrs.pname}-${attrs.version}"
-@@ -139,27 +151,13 @@ let
+@@ -149,7 +161,7 @@ let
+     else
+       "setuptools";
  
-   withDistOutput = elem format' ["pyproject" "setuptools" "wheel"];
+-  withDistOutput = elem format' ["pyproject" "setuptools" "wheel"];
++  withDistOutput = withDistOutput' format';
  
--  name_ = name;
--
--  validatePythonMatches = attrName: let
--    isPythonModule = drv:
--      # all pythonModules have the pythonModule attribute
--      (drv ? "pythonModule")
--      # Some pythonModules are turned in to a pythonApplication by setting the field to false
--      && (!isBool drv.pythonModule);
--    isMismatchedPython = drv: drv.pythonModule != python;
--
--    optionalLocation = let
--        pos = unsafeGetAttrPos (if attrs ? "pname" then "pname" else "name") attrs;
--      in optionalString (pos != null) " at ${pos.file}:${toString pos.line}:${toString pos.column}";
--
--    leftPadName = name: against: let
--        len = max (stringLength name) (stringLength against);
--      in fixedWidthString len " " name;
--
--    throwMismatch = drv: let
-+  validatePythonMatches = let
-+    throwMismatch = attrName: drv: let
-       myName = "'${namePrefix}${name}'";
-       theirName = "'${drv.name}'";
-+      optionalLocation = let
-+          pos = unsafeGetAttrPos (if attrs ? "pname" then "pname" else "name") attrs;
-+        in optionalString (pos != null) " at ${pos.file}:${toString pos.line}:${toString pos.column}";
-     in throw ''
-       Python version mismatch in ${myName}:
+   validatePythonMatches = let
+     throwMismatch = attrName: drv: let
+@@ -191,19 +203,11 @@ let
  
-@@ -187,12 +185,11 @@ let
-       ${optionalLocation}
-     '';
+     in attrName: inputs: map (checkDrv attrName) inputs;
  
--    checkDrv = drv:
--      if (isPythonModule drv) && (isMismatchedPython drv)
--      then throwMismatch drv
-+    checkDrv = attrName: drv:
-+      if (isPythonModule drv) && (isMismatchedPython drv) then throwMismatch attrName drv
-       else drv;
+-  isBootstrapInstallPackage = builtins.elem (attrs.pname or null) [
+-    "flit-core" "installer"
+-  ];
++  isBootstrapInstallPackage = isBootstrapInstallPackage' (attrs.pname or null);
  
--    in inputs: builtins.map (checkDrv) inputs;
-+    in attrName: inputs: map (checkDrv attrName) inputs;
+-  isBootstrapPackage = isBootstrapInstallPackage || builtins.elem (attrs.pname or null) ([
+-    "build" "packaging" "pyproject-hooks" "wheel"
+-  ] ++ optionals (python.pythonOlder "3.11") [
+-    "tomli"
+-  ]);
++  isBootstrapPackage = isBootstrapInstallPackage || isBootstrapPackage' (attrs.pname or null);
  
-   isBootstrapInstallPackage = builtins.elem (attrs.pname or null) [
-     "flit-core" "installer"
-@@ -232,7 +229,7 @@ let
-     "dependencies" "optional-dependencies" "build-system"
-   ]) // {
+-  isSetuptoolsDependency = builtins.elem (attrs.pname or null) [
+-    "setuptools" "wheel"
+-  ];
++  isSetuptoolsDependency = isSetuptoolsDependency' (attrs.pname or null);
  
--    name = namePrefix + name_;
-+    name = namePrefix + name;
- 
-     nativeBuildInputs = [
-       python
+   passthru =
+     attrs.passthru or { }

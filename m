@@ -1,31 +1,17 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] corretto: fix Darwin build
-Date: Mon, 04 Mar 2024 21:20:42 +0000
-Message-ID: <290808.rc1511814126@nixpkgs.nixlore.dev>
-In-Reply-To: <290808.rc1511807613@nixpkgs.nixlore.dev>
-References: <290808@nixpkgs.nixlore.dev> <290808.rc1511807613@nixpkgs.nixlore.dev>
+Subject: Re: acsccid-1.1.8 driver for 072F/9000 (ACS ACR38U) card reader only works in debian-latest distrobox container, but not in NixOS 24.05 host
+Date: Mon, 04 Mar 2024 21:25:01 +0000
+Message-ID: <290662.c1977484546@nixpkgs.nixlore.dev>
+In-Reply-To: <290662@nixpkgs.nixlore.dev>
+References: <290662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#discussion_r1511814126
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1977484546
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
-> @@ -21,14 +27,34 @@ let
-> [...]
-> +      ++
-> +      metalFrameworks
-> +    );
-> +
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +
-> +    bash configure --with-xcode-path=$(xcode-select -p)
+The issue seems to be this one, right?
 
-Maybe (guessing here):
-
-```bash
-substituteInPlace $file --replace "command += project.correttoCommonFlags" "command += project.correttoCommonFlags + ['--with-xcode-path=$(xcode-select -p)']"
-```
+`Mar 04 22:13:06 ulysses-desktop pcscd[5658]: 00008314 dyn_unix.c:105:DYN_GetAddress() IFDHCreateChannelByName: /nix/store/149bn9r4wdj26gnzrb3rgasrdiks87kv-pcscd-plugins/ACR38UDriver.bundle/Contents/Linux/ACR38UDriver: undefined symbol: IFDHCreateChannelByName`

@@ -1,58 +1,74 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cutter: 2.3.4 -> 2.3.4
-Date: Mon, 04 Mar 2024 14:30:55 +0000
-Message-ID: <293264.patch.8d5d9861bd12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rizinPlugins.jsdec: 0.6.0 -> 0.7.0
+Date: Mon, 04 Mar 2024 14:30:56 +0000
+Message-ID: <293264.patch.5d7d7957fd9d@nixpkgs.nixlore.dev>
 In-Reply-To: <293264@nixpkgs.nixlore.dev>
 References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264/commits/8d5d9861bd122476874619d1fc52d8269ccf3893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264/commits/5d7d7957fd9d469e36b17dc240935af25c21b52c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rizinorg/cutter/compare/v2.3.4...v2.3.4
 ---
- pkgs/development/tools/analysis/rizin/cutter.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../tools/analysis/rizin/jsdec.nix            | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
-index 480f20f04f49..44954c62a3c2 100644
---- a/pkgs/development/tools/analysis/rizin/cutter.nix
-+++ b/pkgs/development/tools/analysis/rizin/cutter.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitHub
--, fetchpatch
- , stdenv
- # for passthru.plugins
- , pkgs
-@@ -23,25 +22,16 @@
+diff --git a/pkgs/development/tools/analysis/rizin/jsdec.nix b/pkgs/development/tools/analysis/rizin/jsdec.nix
+index df291d169eb5..a1c0bc7ed67f 100644
+--- a/pkgs/development/tools/analysis/rizin/jsdec.nix
++++ b/pkgs/development/tools/analysis/rizin/jsdec.nix
+@@ -8,28 +8,41 @@
+ , openssl
+ }:
  
- let cutter = stdenv.mkDerivation rec {
-   pname = "cutter";
--  version = "2.3.2";
-+  version = "2.3.4";
+-stdenv.mkDerivation rec {
++let
++  libquickjs = fetchFromGitHub {
++    owner = "frida";
++    repo = "quickjs";
++    rev = "c81f05c9859cea5f83a80057416a0c7affe9b876";
++    hash = "sha256-nAws0ae9kAwvCFcw/yR7XRMwU8EbHoq7kp7iBFpZEZc=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "jsdec";
+-  version = "0.6.0";
++  version = "0.7.0";
  
    src = fetchFromGitHub {
      owner = "rizinorg";
-     repo = "cutter";
-     rev = "v${version}";
--    hash = "sha256-88yIqFYIv7o6aC2YSJwWJ46fZJBnOmifv+SirsfS4tw=";
-+    hash = "sha256-TSEi1mXVvvaGo4koo3EnN/veXPUHF747g+gifnl4IDQ=";
-     fetchSubmodules = true;
+     repo = "jsdec";
+-    rev = "v${version}";
+-    hash = "sha256-iVaxxPBIJRhZrmejAOL/Fb4k66mGsZOBs7UikgMj5WA=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-UuFA0YKH+0n4Ec3CTiSUFlKXMY4k+tooaEFJYrj6Law=";
    };
  
--  patches = [
--    # tracking: https://github.com/rizinorg/cutter/pull/3268
--    (fetchpatch {
--      name = "cutter-simplify-python-binding-include-handling.patch";
--      url = "https://github.com/rizinorg/cutter/compare/7256fbb00e92ab12a24d14a92364db482ed295cb..ca5949d9d7c907185cf3d062d9fa71c34c5960d4.diff";
--      hash = "sha256-bqV2FTA8lMNpHBDXdenNx+1cLYa7MH47XKo1YatmLV4=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+-  nativeBuildInputs = [ meson ninja pkg-config ];
+-  preConfigure = ''
+-    cd p
++  postUnpack = ''
++    cp -r --no-preserve=mode ${libquickjs} $sourceRoot/subprojects/libquickjs
++  '';
++
++  postPatch = ''
++    cp subprojects/packagefiles/libquickjs/* subprojects/libquickjs
+   '';
+-  mesonFlags = [ "-Djsc_folder=.." ];
++
++  nativeBuildInputs = [ meson ninja pkg-config ];
+   buildInputs = [ openssl rizin ];
+ 
+   meta = with lib; {
+     description = "Simple decompiler for Rizin";
+-    homepage = src.meta.homepage;
++    homepage = finalAttrs.src.meta.homepage;
++    changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.src.rev}";
+     license = with licenses; [ asl20 bsd3 mit ];
+     maintainers = with maintainers; [ chayleaf ];
+   };
+-}
++})

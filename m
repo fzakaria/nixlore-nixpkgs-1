@@ -1,17 +1,15 @@
 From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] certmonger: init at 0.79.19
-Date: Mon, 04 Mar 2024 22:14:04 +0000
-Message-ID: <290729.rc1511866914@nixpkgs.nixlore.dev>
-In-Reply-To: <290729.patch.0b856ad5ff74@nixpkgs.nixlore.dev>
-References: <290729@nixpkgs.nixlore.dev> <290729.patch.0b856ad5ff74@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 22:14:24 +0000
+Message-ID: <290729.r1915453803@nixpkgs.nixlore.dev>
+In-Reply-To: <290729@nixpkgs.nixlore.dev>
+References: <290729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290729#discussion_r1511866914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290729#pullrequestreview-1915453803
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/certmonger/package.nix b/pkgs/by-name/ce/certmonger/package.nix
-
-Could you run nixpkgs-fmt + deadnix over this file?
+Changes requested.

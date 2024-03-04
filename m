@@ -1,15 +1,19 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] corretto: fix Darwin build
-Date: Mon, 04 Mar 2024 16:50:44 +0000
-Message-ID: <290808.c1977033010@nixpkgs.nixlore.dev>
-In-Reply-To: <290808@nixpkgs.nixlore.dev>
-References: <290808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtins: Force compilation using C++14.
+Date: Mon, 04 Mar 2024 19:38:40 +0000
+Message-ID: <290931.r1915193747@nixpkgs.nixlore.dev>
+In-Reply-To: <290931@nixpkgs.nixlore.dev>
+References: <290931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1977033010
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290931#pullrequestreview-1915193747
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm focusing on getting corretto11 running as it does not seem to depend on metal. I've managed to get past the configure stage, but during the build stage it gets configured again because of a [step on the gradle definitions](https://github.com/corretto/corretto-11/blob/4bf3198659d5dae48d9143e7fc8380a9260a142d/installers/mac/tar/build.gradle#L63).
+Approved.
+
+I can confirm this patch works, and that binaries that are currently broken because they depend on libtins (such as Mathematica) function with this patch.
+
+Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>

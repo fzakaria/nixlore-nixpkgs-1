@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
-Date: Mon, 04 Mar 2024 09:32:29 +0000
-Message-ID: <289664.c1976121041@nixpkgs.nixlore.dev>
-In-Reply-To: <289664@nixpkgs.nixlore.dev>
-References: <289664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
+Date: Mon, 04 Mar 2024 13:04:33 +0000
+Message-ID: <289598.c1976539369@nixpkgs.nixlore.dev>
+In-Reply-To: <289598@nixpkgs.nixlore.dev>
+References: <289598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#issuecomment-1976121041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#issuecomment-1976539369
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3574
+Can this be merged? Many thanks.

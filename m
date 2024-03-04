@@ -1,15 +1,27 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.2.2 -> 1.2.3
-Date: Mon, 04 Mar 2024 13:34:31 +0000
-Message-ID: <293229.closed.1709559271@nixpkgs.nixlore.dev>
-In-Reply-To: <293229@nixpkgs.nixlore.dev>
-References: <293229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-dateutil: 2.8.2 -> 2.9.0.post0
+Date: Mon, 04 Mar 2024 13:37:06 +0000
+Message-ID: <293096.rc1511173771@nixpkgs.nixlore.dev>
+In-Reply-To: <293096.rc1510882371@nixpkgs.nixlore.dev>
+References: <293096@nixpkgs.nixlore.dev> <293096.rc1510882371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293229
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293096#discussion_r1511173771
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/python-dateutil/default.nix b/pkgs/development/python-modules/python-dateutil/default.nix
+> @@ -1,28 +1,24 @@
+> [...]
+> -      url = "https://github.com/dateutil/dateutil/commit/f2293200747fb03d56c6c5997bfebeabe703576f.patch";
+> -      relative = "src";
+> -      hash = "sha256-BVEFGV/WGUz9H/8q+l62jnyN9VDnoSR71DdL+LIkb0o=";
+> -    })
+> -  ];
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "setuptools_scm<8.0" "setuptools"
+
+Oops

@@ -1,22 +1,21 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.asciicast: fix build
-Date: Mon, 04 Mar 2024 11:35:08 +0000
-Message-ID: <291604.rc1511018237@nixpkgs.nixlore.dev>
-In-Reply-To: <291604.rc1510406080@nixpkgs.nixlore.dev>
-References: <291604@nixpkgs.nixlore.dev> <291604.rc1510406080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix evaluation with cudaSupport
+Date: Mon, 04 Mar 2024 11:38:04 +0000
+Message-ID: <291874.c1976385568@nixpkgs.nixlore.dev>
+In-Reply-To: <291874@nixpkgs.nixlore.dev>
+References: <291874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291604#discussion_r1511018237
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291874#issuecomment-1976385568
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -309,6 +309,7 @@ let
->    };
->  
->    packagesWithNativeBuildInputs = {
-> +    asciicast = [ pkgs.lzma.dev pkgs.bzip2.dev pkgs.zlib.dev pkgs.icu.dev ];
+Changing the base should be fairly easy.
 
-Ok, I thought that these were only needed to compile the package itself, so they’re needed at runtime as well? Where do you see that?
+1. Mark this PR as a draft
+2. Change the merge base (See https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request)
+3. If the "Reviewers" panel isn't filled with a lot of people and your PR still has just one commit, mark it as ready again
+
+You *could* rebase this commit too, but I don't think that will be needed when switching from nixos-unstable to master

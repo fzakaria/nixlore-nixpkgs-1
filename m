@@ -1,98 +1,47 @@
-From: "Emily Trau" <me@angus.ws>
+From: "ztmzzz" <ztmzzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dirbuster: init at 1.0-RC1
-Date: Mon, 04 Mar 2024 10:19:37 +0000
-Message-ID: <293202.patch.85f4c5549e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <293202@nixpkgs.nixlore.dev>
-References: <293202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] trzsz: init trzsz series
+Date: Mon, 04 Mar 2024 10:32:39 +0000
+Message-ID: <293203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293202/commits/85f4c5549e4bde7396d85d29135c29dd85e3a2ec
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293203
+X-GitHub-Login: ztmzzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a94a42444450b49a87303c974a144dd2e46674d)
----
- pkgs/by-name/di/dirbuster/package.nix | 72 +++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/di/dirbuster/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/di/dirbuster/package.nix b/pkgs/by-name/di/dirbuster/package.nix
-new file mode 100644
-index 000000000000..59b41efab6ea
---- /dev/null
-+++ b/pkgs/by-name/di/dirbuster/package.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, makeBinaryWrapper
-+, copyDesktopItems
-+, makeDesktopItem
-+, unzip
-+, jdk8
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dirbuster";
-+  version = "1.0-RC1";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/dirbuster/DirBuster%20(jar%20%2B%20lists)/${finalAttrs.version}/DirBuster-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-UoEt1NkaLsKux3lr+AB+TZCCshQs2hIo63igT39V68E=";
-+  };
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "dirbuster";
-+      desktopName = "OWASP DirBuster";
-+      exec = "dirbuster";
-+      icon = "dirbuster";
-+      comment = "Web Application Brute Forcing";
-+      categories = [ "Network" ];
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    copyDesktopItems
-+    unzip
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    export JAR=$out/share/java/dirbuster.jar
-+    install -Dm444 DirBuster-${finalAttrs.version}.jar $JAR
-+    makeWrapper ${jdk8}/bin/java $out/bin/dirbuster \
-+      --add-flags "-Duser.dir=$out/share/dirbuster/" \
-+      --add-flags "-Xmx256M" \
-+      --add-flags "-jar $JAR"
-+
-+    cp -r lib/ $out/share/java/lib/
-+
-+    # Copy wordlists
-+    mkdir -p $out/share/dirbuster
-+    for f in *.txt; do
-+      cp $f $out/share/dirbuster/
-+    done
-+
-+    # Extract embedded desktop icon
-+    mkdir -p $out/share/pixmaps
-+    unzip $JAR
-+    strings com/sittinglittleduck/DirBuster/ImageCreator.class | grep iVBORw0KG | base64 -d > $out/share/pixmaps/dirbuster.png
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Brute force directories and files names on web/application servers";
-+    homepage = "https://wiki.owasp.org/index.php/Category:OWASP_DirBuster_Project";
-+    license = lib.licenses.lgpl21Only;
-+    mainProgram = "dirbuster";
-+    maintainers = with lib.maintainers; [ emilytrau ];
-+    platforms = lib.platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293203
+base-commit: cd8e7e7fbbc9a594b4fd3337ef84dd2c6454a93b

@@ -1,15 +1,17 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't login as Admin to MediaWiki
-Date: Mon, 04 Mar 2024 04:24:37 +0000
-Message-ID: <290618.c1975675228@nixpkgs.nixlore.dev>
-In-Reply-To: <290618@nixpkgs.nixlore.dev>
-References: <290618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] corretto: fix Darwin build
+Date: Mon, 04 Mar 2024 07:53:09 +0000
+Message-ID: <290808.c1975924003@nixpkgs.nixlore.dev>
+In-Reply-To: <290808@nixpkgs.nixlore.dev>
+References: <290808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290618#issuecomment-1975675228
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1975924003
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone able to test and verify whether I'm missing a step or anything?
+@pcasaretto Thanks for your efforts! I invited you to [my fork](https://github.com/rollf/nixpkgs). Could you share your achievements so far within the `corretto-macos` branch? This way, we have a common understanding.
+
+One thing I have thought about: What about not forwarding, say, `openjdk11` from `corretto11.nix` to `mk-corretto.nix` but directely using `zulu11` if on Darwin?

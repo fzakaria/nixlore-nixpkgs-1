@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Some mainProgram entries
-Date: Mon, 04 Mar 2024 04:56:15 +0000
-Message-ID: <293020.merged.1709528175@nixpkgs.nixlore.dev>
-In-Reply-To: <293020@nixpkgs.nixlore.dev>
-References: <293020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
+Date: Mon, 04 Mar 2024 06:07:28 +0000
+Message-ID: <293032.r1913438168@nixpkgs.nixlore.dev>
+In-Reply-To: <293032@nixpkgs.nixlore.dev>
+References: <293032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293020
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#pullrequestreview-1913438168
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d58a849c9c0c6ba8102f0968aa07a64e10eca6e.
+Approved.
+
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>

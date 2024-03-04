@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/qt: minor fixes
-Date: Mon, 04 Mar 2024 07:47:08 +0000
-Message-ID: <293163.rc1510707778@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 07:47:53 +0000
+Message-ID: <293163.rc1510708558@nixpkgs.nixlore.dev>
 In-Reply-To: <293163.rc1510684605@nixpkgs.nixlore.dev>
 References: <293163@nixpkgs.nixlore.dev> <293163.rc1510684605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293163#discussion_r1510707778
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293163#discussion_r1510708558
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +The same goes for Qt5 where libraries and tools are under `libsForQt5`.
 
-This is not about the package set, this is about the wording. Upstream uses "Qt 5" and "Qt 6" to refer to versions, with a space.
+Oh, my mistake

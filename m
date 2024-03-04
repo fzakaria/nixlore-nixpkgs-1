@@ -1,29 +1,31 @@
 From: "Maximilian Knespel" <mxmlnkn@github.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] python3Packages.indexed-zstd: Remove redundant platforms.all
-Date: Mon, 04 Mar 2024 12:30:46 +0000
-Message-ID: <293224.patch.0870f17eda49@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] python3Packages.indexed-zstd: Fix compilation error with Python 3.12+
+Date: Mon, 04 Mar 2024 12:30:47 +0000
+Message-ID: <293224.patch.3ef984c5da26@nixpkgs.nixlore.dev>
 In-Reply-To: <293224@nixpkgs.nixlore.dev>
 References: <293224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224/commits/0870f17eda49bdaf11f4b8a39d05429696c03796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224/commits/3ef984c5da26ccab1831a26172bf88c81c0fbc0a
 X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/indexed-zstd/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/indexed-zstd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/indexed-zstd/default.nix b/pkgs/development/python-modules/indexed-zstd/default.nix
-index 531cec1f9212..fee2bf675cb4 100644
+index fee2bf675cb4..88cb6f05930a 100644
 --- a/pkgs/development/python-modules/indexed-zstd/default.nix
 +++ b/pkgs/development/python-modules/indexed-zstd/default.nix
-@@ -33,6 +33,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/martinellimarco/indexed_zstd";
-     license = licenses.mit;
-     maintainers = with lib.maintainers; [ mxmlnkn ];
--    platforms = platforms.all;
-   };
- }
+@@ -23,6 +23,8 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ zstd.dev ];
+ 
++  postPatch = "cython -3 --cplus indexed_zstd/indexed_zstd.pyx";
++
+   # has no tests
+   doCheck = false;
+ 

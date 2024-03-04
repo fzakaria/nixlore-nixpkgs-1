@@ -1,19 +1,15 @@
-From: "blanky0230" <blanky0230@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tuxedo-drivers
-Date: Mon, 04 Mar 2024 00:13:14 +0000
-Message-ID: <291669.c1975414659@nixpkgs.nixlore.dev>
-In-Reply-To: <291669@nixpkgs.nixlore.dev>
-References: <291669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] zfs: 2.2.2 -> 2.2.3
+Date: Mon, 04 Mar 2024 01:34:58 +0000
+Message-ID: <291820.merged.1709516098@nixpkgs.nixlore.dev>
+In-Reply-To: <291820@nixpkgs.nixlore.dev>
+References: <291820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291669#issuecomment-1975414659
-X-GitHub-Login: blanky0230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291820
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CutestNekoAqua 
-
-> @blanky0230 do you want to stay maintainer for tuxedo-drivers too? Currently working on that pkg.
-
-Feel free to set yourself as maintainer if you wanna take over. Don't really get to use my tuxedo-device often these days, last time actually just to test a PR. So feel free :)
+Merged into release-23.11 as b19ff2e6083acf7474cdd822404e37055a34c021.

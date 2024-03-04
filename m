@@ -1,22 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: expose `enableCET` as overridable argument, default `permissive`
-Date: Mon, 04 Mar 2024 00:42:41 +0000
-Message-ID: <288052.c1975462832@nixpkgs.nixlore.dev>
-In-Reply-To: <288052@nixpkgs.nixlore.dev>
-References: <288052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
+Date: Mon, 04 Mar 2024 01:19:24 +0000
+Message-ID: <287796.r1913213013@nixpkgs.nixlore.dev>
+In-Reply-To: <287796@nixpkgs.nixlore.dev>
+References: <287796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288052#issuecomment-1975462832
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#pullrequestreview-1913213013
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Does this also affect dependencies of a program where this needs to be disabled?
-> The glibc INSTALL section only mentions the opposite case when using `--enable-cet=permissive`, i.e. that a CET-enabled program must not dlopen a non-CET program, so I’m not sure
+Approved.
 
-That is a detail I had missed - I think you're right and that it's only for `dlopen`. I guess the idea is that libs you're linked against can probably be trusted, but the "immediate failure" is to protect against a program being tricked into opening a `.so` without CET support and disabling the protection.
+This is a strange package!
 
-Still, I'd argue that our preferred mode should be permissive, at least to start with.
-
-A little bit more detail on support in various components here: https://lpc.events/event/7/contributions/729/attachments/496/903/CET-LPC-2020.pdf
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

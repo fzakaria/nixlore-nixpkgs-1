@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.apprise: 1.7.2 -> 1.7.3
-Date: Mon, 04 Mar 2024 02:30:45 +0000
-Message-ID: <293155.patch.8302210c6916@nixpkgs.nixlore.dev>
-In-Reply-To: <293155@nixpkgs.nixlore.dev>
-References: <293155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: build pyzfs Python module
+Date: Mon, 04 Mar 2024 02:31:13 +0000
+Message-ID: <293135.rc1510523510@nixpkgs.nixlore.dev>
+In-Reply-To: <293135.patch.fe0f5b9b95dc@nixpkgs.nixlore.dev>
+References: <293135@nixpkgs.nixlore.dev> <293135.patch.fe0f5b9b95dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293155/commits/8302210c69164011c761fadcefcd9757e1caf4e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293135#discussion_r1510523510
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apprise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -150,6 +153,11 @@ let
+>      ];
+>  
+>      preConfigure = ''
+> +      # Otherwise, the contrib/pyzfs Makefile will attempt to install into the
+> +      # site-packages in the Python interpreter's derivation:
+> +      export PYTHON_SITE_PKG="$out/lib/${python3.libPrefix}/site-packages"
 
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 9d3f55bec283..4ada8729cba2 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "apprise";
--  version = "1.7.2";
-+  version = "1.7.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CeFZspAI5sjpPX/8PBXUGcC7rkFiBAX48tNDK3Ki6b8=";
-+    hash = "sha256-MeKmOUB7uNJmJJ/Adf8xfp00/1lRxuFr/u/dwq9f6Ew=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+      export PYTHON_SITE_PKG="$out/${python3.sitePackages}"
+```

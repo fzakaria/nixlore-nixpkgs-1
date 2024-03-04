@@ -1,15 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hardened: some packages checks fail in nix build
-Date: Mon, 04 Mar 2024 09:04:44 +0000
-Message-ID: <287194.c1976066125@nixpkgs.nixlore.dev>
-In-Reply-To: <287194@nixpkgs.nixlore.dev>
-References: <287194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] mdbook-tools: init at 0.1.2
+Date: Mon, 04 Mar 2024 10:57:01 +0000
+Message-ID: <287219.rc1510974267@nixpkgs.nixlore.dev>
+In-Reply-To: <287219.r1914012469@nixpkgs.nixlore.dev>
+References: <287219@nixpkgs.nixlore.dev> <287219.r1914012469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287194#issuecomment-1976066125
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287219#discussion_r1510974267
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reidlabwastaken could you bisect?
+> diff --git a/pkgs/by-name/md/mdbook-tools/package.nix b/pkgs/by-name/md/mdbook-tools/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "mdbook-tools";
+> +  version = "0.1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mcmah309";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-AQShxdXViRS7em9afIpxsS/pCrpXyT72p5K02sWicyw=";
+
+```suggestion
+    hash = "sha256-AQShxdXViRS7em9afIpxsS/pCrpXyT72p5K02sWicyw=";
+```

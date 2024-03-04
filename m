@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gymnasium: temporarily disable pygame-related tests
-Date: Mon, 04 Mar 2024 11:06:09 +0000
-Message-ID: <293194.c1976331275@nixpkgs.nixlore.dev>
-In-Reply-To: <293194@nixpkgs.nixlore.dev>
-References: <293194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiness: init at 0.2.0
+Date: Mon, 04 Mar 2024 11:08:27 +0000
+Message-ID: <293207.c1976335190@nixpkgs.nixlore.dev>
+In-Reply-To: <293207@nixpkgs.nixlore.dev>
+References: <293207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293194#issuecomment-1976331275
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293207#issuecomment-1976335190
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 293207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  2 packages built:
 
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-
-  4 packages built:
-
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
+- audiness
+- audiness.dist

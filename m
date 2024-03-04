@@ -1,18 +1,15 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed certipy-ad package CLI
-Date: Mon, 04 Mar 2024 01:48:40 +0000
-Message-ID: <293041.c1975513152@nixpkgs.nixlore.dev>
-In-Reply-To: <293041@nixpkgs.nixlore.dev>
-References: <293041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtree: 1.10.8 -> 1.10.9
+Date: Mon, 04 Mar 2024 01:48:48 +0000
+Message-ID: <292867.merged.1709516928@nixpkgs.nixlore.dev>
+In-Reply-To: <292867@nixpkgs.nixlore.dev>
+References: <292867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293041#issuecomment-1975513152
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292867
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please update your commit message to adhere to the commit conventions.
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-
-Since it's only 1 commit you can just amend with a new message via `git commit --amend -m "..."`
+Merged into master as 4c4d0c7cad8ed58ceb7234b7dc24411f328c4001.

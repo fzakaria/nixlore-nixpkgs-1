@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimoji: 0.7.6 -> 1.0.0
-Date: Mon, 04 Mar 2024 01:53:38 +0000
-Message-ID: <293148.patch.ec6097ae342a@nixpkgs.nixlore.dev>
-In-Reply-To: <293148@nixpkgs.nixlore.dev>
-References: <293148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: Add opencv 4.7.0 compatibility soname's
+Date: Mon, 04 Mar 2024 01:59:23 +0000
+Message-ID: <293126.r1913259907@nixpkgs.nixlore.dev>
+In-Reply-To: <293126@nixpkgs.nixlore.dev>
+References: <293126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293148/commits/ec6097ae342af9f96bdecad691fcf6129624c9fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293126#pullrequestreview-1913259907
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gimoji/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/gimoji/default.nix b/pkgs/applications/misc/gimoji/default.nix
-index 13d9a94b9873..1a039cc05307 100644
---- a/pkgs/applications/misc/gimoji/default.nix
-+++ b/pkgs/applications/misc/gimoji/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gimoji";
--  version = "0.7.6";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "zeenix";
-     repo = "gimoji";
-     rev = version;
--    hash = "sha256-ipsEFZGC3JYOeNVI4AUb2c/9tt+TTIbeXuJ15ShEH6U=";
-+    hash = "sha256-O4rIla/vpei+N2TXB2eIrFAkOyguE9gCQgVptl2mn0w=";
-   };
- 
--  cargoHash = "sha256-786OPEaIHQtgUHlkjLprKfJ7VoeSW+IzHto3XXZ6Fu8=";
-+  cargoHash = "sha256-ne7b95snaoji3mF3yN6ZvTSnQxJvLT7jOMbh5U10YgU=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.AppKit
+Seems to work with a quick
+
+```nix
+let
+  patchedPkgs =
+    import (pkgs.applyPatches {
+      src = pkgs.path;
+      patches = [
+        (pkgs.fetchpatch {
+          url = "https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/293126.patch";
+          hash = "sha256-JWgxRJKgPxNeTI0W3Ts2WDfLIHfSM90aCVXwhzP/0zY=";
+        })
+      ];
+    }) {};
+  citrixWorkspace = patchedPkgs.citrix_workspace;
+in
+  …
+```
+
+and `sudo NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch`. Thank you!
+
+Update: That is, in an X11 GNOME session I'm able to use remote desktop normally.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

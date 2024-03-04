@@ -1,22 +1,22 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 8.0 -> 8.2
-Date: Mon, 04 Mar 2024 07:47:06 +0000
-Message-ID: <293073.rc1510707734@nixpkgs.nixlore.dev>
-In-Reply-To: <293073.patch.4b3ee81a171e@nixpkgs.nixlore.dev>
-References: <293073@nixpkgs.nixlore.dev> <293073.patch.4b3ee81a171e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: minor fixes
+Date: Mon, 04 Mar 2024 07:47:08 +0000
+Message-ID: <293163.rc1510707778@nixpkgs.nixlore.dev>
+In-Reply-To: <293163.rc1510684605@nixpkgs.nixlore.dev>
+References: <293163@nixpkgs.nixlore.dev> <293163.rc1510684605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293073#discussion_r1510707734
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293163#discussion_r1510707778
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -11,6 +11,7 @@
->  , qtbase
->  , quazip
->  , extra-cmake-modules
-> +, testers
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -23,10 +23,12 @@ stdenv.mkDerivation {
+>  }
+>  ```
+>  
+> +The same goes for Qt5 where libraries and tools are under `libsForQt5`.
 
-don't want to block on this, but I guess we don't need to include testers if we're not using `testVersion` mentioned earlier... otherwise all good
+This is not about the package set, this is about the wording. Upstream uses "Qt 5" and "Qt 6" to refer to versions, with a space.

@@ -1,54 +1,46 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.pum-vim: init at 2024-08-17
-Date: Mon, 04 Mar 2024 16:15:03 +0000
-Message-ID: <293288.patch.c9de427c1936@nixpkgs.nixlore.dev>
-In-Reply-To: <293288@nixpkgs.nixlore.dev>
-References: <293288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] vimPlugins: add ddc.vim and related plugins
+Date: Mon, 04 Mar 2024 16:18:04 +0000
+Message-ID: <293289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293288/commits/c9de427c1936bd7afabbc5c89edc79a87d0049c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293289
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 29e087d801fe..204032206bbe 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -9352,6 +9352,18 @@ final: prev:
-     meta.homepage = "https://github.com/frigoeu/psc-ide-vim/";
-   };
- 
-+  pum-vim = buildVimPlugin {
-+    pname = "pum.vim";
-+    version = "2024-08-17";
-+    src = fetchFromGitHub {
-+      owner = "Shougo";
-+      repo = "pum.vim";
-+      rev = "d9995c8f134ee84322d3dc6f12ea7f061dcacf3f";
-+      sha256 = "19akkaqja5khb3nqcm7yj84735vzkwqlr37k18bj34ncm60z9knw";
-+    };
-+    meta.homepage = "https://github.com/Shougo/pum.vim/";
-+  };
-+
-   purescript-vim = buildVimPlugin {
-     pname = "purescript-vim";
-     version = "2023-02-06";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index b2370410771a..e82bb6bc5de5 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -785,6 +785,7 @@ https://github.com/vim-scripts/prev_indent/,,
- https://github.com/ahmedkhalf/project.nvim/,,
- https://github.com/kevinhwang91/promise-async/,HEAD,
- https://github.com/frigoeu/psc-ide-vim/,,
-+https://github.com/Shougo/pum.vim/,HEAD,
- https://github.com/purescript-contrib/purescript-vim/,,
- https://github.com/python-mode/python-mode/,,
- https://github.com/vim-python/python-syntax/,,
+This adds the most commonly used set of ddc.vim plugins, or at least the set I use as part of my completion setup.
+
+You can read more about ddc.vim over here: https://github.com/Shougo/ddc.vim
+
+I've manually tested that these plugins work with my vim setup, and so far I've been maintaining an overlay for them. I'm hoping to be able to upstream them so others can benefit, and to simplify my own setup.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293289
+base-commit: 87f0efcadc6089cbfd82992dd78d42f3ec2750fb

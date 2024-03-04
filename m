@@ -1,49 +1,56 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.castor: 0.11.1 -> 0.13.1
-Date: Mon, 04 Mar 2024 15:04:38 +0000
-Message-ID: <293272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.castor: 0.11.1 -> 0.13.1
+Date: Mon, 04 Mar 2024 15:04:39 +0000
+Message-ID: <293272.patch.b69d32b23ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <293272@nixpkgs.nixlore.dev>
+References: <293272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293272/commits/b69d32b23ccfe0a0d3161edfa4988d88ae32c69d
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/jolicode/castor/compare/v0.11.1...v0.13.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/php-packages/castor/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293272
-base-commit: 989bc7bc160793db55ecb07f975bcc5abd9f735e
+diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+index 70d07c1b8c70..241980e93d6f 100644
+--- a/pkgs/development/php-packages/castor/default.nix
++++ b/pkgs/development/php-packages/castor/default.nix
+@@ -8,26 +8,25 @@
+ 
+ php.buildComposerProject (finalAttrs: {
+   pname = "castor";
+-  version = "0.11.1";
++  version = "0.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jolicode";
+     repo = "castor";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-FqFCKvhOEtDERNRLB3613geEiNDOlQuLeCa5uVvoMdM=";
++    hash = "sha256-Sm6I306iKVr66sBp+ADeTZAKGToVMc+Y/BCymUdszNc=";
+   };
+ 
+-  vendorHash = "sha256-+ORwa3+tkVJ9KU+9URg+1lyHoL1swxg6DG5ex8HjigE=";
++  vendorHash = "sha256-KbmovAnejShyVclF4IcZ9ckUOWysfEz3DFqE8OxlzI0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   # install shell completions
+   postInstall = ''
+-    echo "yes" | ${php}/bin/php $out/share/php/castor/bin/castor
+     installShellCompletion --cmd castor \
+-      --bash <(${php}/bin/php $out/share/php/castor/bin/castor completion bash) \
+-      --fish <(${php}/bin/php $out/share/php/castor/bin/castor completion fish) \
+-      --zsh <(${php}/bin/php $out/share/php/castor/bin/castor completion zsh)
++      --bash <($out/bin/castor completion bash) \
++      --fish <($out/bin/castor completion fish) \
++      --zsh <($out/bin/castor completion zsh)
+   '';
+ 
+   passthru = {

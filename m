@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.s3transfer: 0.8.2 -> 0.10.0
-Date: Sat, 02 Mar 2024 02:43:46 +0000
-Message-ID: <275860.closed.1709347426@nixpkgs.nixlore.dev>
-In-Reply-To: <275860@nixpkgs.nixlore.dev>
-References: <275860@nixpkgs.nixlore.dev>
+Subject: Re: `zsh` autocompletion for `awscli2` is unable to be autoloaded
+Date: Mon, 04 Mar 2024 21:17:17 +0000
+Message-ID: <275770.c1977471765@nixpkgs.nixlore.dev>
+In-Reply-To: <275770@nixpkgs.nixlore.dev>
+References: <275770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275860
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275770#issuecomment-1977471765
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For now I add the following workaround to my _~/.zshrc_ file:
+```shell
+if command -v aws > /dev/null 2>&1; then
+  for p in ${(ps. .)NIX_PROFILES}; do
+    f="${p}/share/zsh/site-functions/_aws"
+    if [ -r "${f}" ]; then
+      source "${f}"
+      break
+    fi
+  done
+fi
+```
+I agree that this should not be necessary, though.

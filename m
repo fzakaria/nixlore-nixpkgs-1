@@ -1,53 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.azure-mgmt-datafactory: refactor
-Date: Mon, 04 Mar 2024 15:09:08 +0000
-Message-ID: <293277.patch.c3b626a3aa72@nixpkgs.nixlore.dev>
-In-Reply-To: <293277@nixpkgs.nixlore.dev>
-References: <293277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: 0.11.1 -> 0.13.1
+Date: Mon, 04 Mar 2024 15:10:44 +0000
+Message-ID: <293272.rc1511323585@nixpkgs.nixlore.dev>
+In-Reply-To: <293272.patch.b69d32b23ccf@nixpkgs.nixlore.dev>
+References: <293272@nixpkgs.nixlore.dev> <293272.patch.b69d32b23ccf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293277/commits/c3b626a3aa723d697cdd0baa3b508e208fd7b240
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293272#discussion_r1511323585
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-datafactory/default.nix    | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -8,22 +8,21 @@
+> [...]
+> -  vendorHash = "sha256-+ORwa3+tkVJ9KU+9URg+1lyHoL1swxg6DG5ex8HjigE=";
+> +  vendorHash = "sha256-KbmovAnejShyVclF4IcZ9ckUOWysfEz3DFqE8OxlzI0=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    # install shell completions
+>    postInstall = ''
+> -    echo "yes" | ${php}/bin/php $out/share/php/castor/bin/castor
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-index 6acbd6ed2b3e..748f1423e59e 100644
---- a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-@@ -5,12 +5,13 @@
- , fetchPypi
- , isodate
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-datafactory";
-   version = "6.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -19,10 +20,14 @@ buildPythonPackage rec {
-     hash = "sha256-0B+K8u9M/z3edwlc8LNR8DeqV9y6vIVCmevoUIWN0YM=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
--    isodate
-     azure-common
-     azure-mgmt-core
-+    isodate
-   ];
- 
-   # has no tests
+I guess we can move this step in `checkInstall` ?

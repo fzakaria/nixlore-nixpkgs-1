@@ -1,96 +1,43 @@
-From: "offset---cyan" <offsetcyan@proton.me>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deepgram-sdk: init at 3.1.7
-Date: Mon, 04 Mar 2024 16:11:37 +0000
-Message-ID: <293287.patch.879edfb25158@nixpkgs.nixlore.dev>
-In-Reply-To: <293287@nixpkgs.nixlore.dev>
-References: <293287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.pum-vim: init at 2024-01-18
+Date: Mon, 04 Mar 2024 16:15:02 +0000
+Message-ID: <293288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293287/commits/879edfb2515876d56de650806802c5a0b5ba023b
-X-GitHub-Login: offsetcyan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293288
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/deepgram-sdk/default.nix   | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/deepgram-sdk/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/deepgram-sdk/default.nix b/pkgs/development/python-modules/deepgram-sdk/default.nix
-new file mode 100644
-index 000000000000..a1854f7efc3b
---- /dev/null
-+++ b/pkgs/development/python-modules/deepgram-sdk/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, aiohttp
-+, dataclasses-json
-+, httpx
-+, typing-extensions
-+, verboselogs
-+, websockets
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "deepgram-sdk";
-+  version = "3.1.7";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
-+
-+  doCheck = false;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-GZmVNvXBPv4o3ssssS8IEIRlPV1II1PpkISOhwj/Vo8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    httpx
-+    websockets
-+    dataclasses-json
-+    aiohttp
-+    verboselogs
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "deepgram"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Official Python SDK for Deepgram.";
-+    homepage = "https://github.com/deepgram/deepgram-python-sdk";
-+    changelog = "https://github.com/deepgram/deepgram-python-sdk/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ offsetcyan ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b340aa474648..51b4f723692a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2802,6 +2802,8 @@ self: super: with self; {
- 
-   deepdish = callPackage ../development/python-modules/deepdish { };
- 
-+  deepgram-sdk = callPackage ../development/python-modules/deepgram-sdk { };
-+
-   deepl = callPackage ../development/python-modules/deepl { };
- 
-   deepmerge = callPackage ../development/python-modules/deepmerge { };
+This adds the [`pum.vim` plugin](https://github.com/Shougo/pum.vim).
+
+This is mostly useful in conjunction with [ddc-ui-pum](https://github.com/Shougo/ddc-ui-pum), which I'll have a PR for shortly.
+
+It's a vim plugin I use, and after a while of occasionally rebasing my own branch for this, I figured I'd see if I can put it upstream.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293288
+base-commit: b9459bb594782d9480a37ffbdc4952aa687341e8

@@ -1,17 +1,15 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 8.0 -> 8.2
-Date: Mon, 04 Mar 2024 09:00:09 +0000
-Message-ID: <293073.r1913750173@nixpkgs.nixlore.dev>
-In-Reply-To: <293073@nixpkgs.nixlore.dev>
-References: <293073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 9.3.1 -> 9.4.0
+Date: Mon, 04 Mar 2024 09:00:22 +0000
+Message-ID: <293113.c1976055655@nixpkgs.nixlore.dev>
+In-Reply-To: <293113@nixpkgs.nixlore.dev>
+References: <293113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293073#pullrequestreview-1913750173
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293113#issuecomment-1976055655
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Minion3665 <Minion3665@users.noreply.github.com>
+@dotlambda  sorry, I didn't really want to push `pyproj` change to this PR. Feel free to drop it if you don't like it. I am not going to do it again.

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kavita: 0.7.1.4 -> 0.7.13
-Date: Mon, 04 Mar 2024 16:12:04 +0000
-Message-ID: <281236.c1976940574@nixpkgs.nixlore.dev>
-In-Reply-To: <281236@nixpkgs.nixlore.dev>
-References: <281236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: use nodejs 20
+Date: Mon, 04 Mar 2024 18:20:31 +0000
+Message-ID: <281295.r1914996399@nixpkgs.nixlore.dev>
+In-Reply-To: <281295@nixpkgs.nixlore.dev>
+References: <281295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281236#issuecomment-1976940574
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281295#pullrequestreview-1914996399
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1498
+NodeJS 20 is also used by upstream.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

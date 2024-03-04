@@ -1,28 +1,15 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: init at 469d
-Date: Mon, 04 Mar 2024 20:18:47 +0000
-Message-ID: <292888.rc1511744004@nixpkgs.nixlore.dev>
-In-Reply-To: <292888.rc1510160446@nixpkgs.nixlore.dev>
-References: <292888@nixpkgs.nixlore.dev> <292888.rc1510160446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 4.7.2 -> 4.7.3
+Date: Mon, 04 Mar 2024 20:33:28 +0000
+Message-ID: <292673.merged.1709584408@nixpkgs.nixlore.dev>
+In-Reply-To: <292673@nixpkgs.nixlore.dev>
+References: <292673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292888#discussion_r1511744004
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292673
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    };
-> +
-> +    buildInputs = [
-> +      innoextract
-> +    ];
-> +
-> +    unpackPhase = ''
-> +      innoextract --extract --exclude-temp "$src"
-
-@Atemu , @peterhoeg , I would give it a try in a separate PR.
-@Atemu , do you have an example of a setup hook with optional features?
+Merged into master as 2e3de83b60e12320be547da74b0759f853ed5d08.

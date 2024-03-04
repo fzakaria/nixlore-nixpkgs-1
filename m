@@ -1,199 +1,52 @@
-From: "Nuno Alves" <nuno.alves02@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/arpwatch: create new service
-Date: Mon, 04 Mar 2024 19:34:03 +0000
-Message-ID: <293311.patch.21c9913cf8ef@nixpkgs.nixlore.dev>
-In-Reply-To: <293311@nixpkgs.nixlore.dev>
-References: <293311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {citra,yuzuPackages}: remove package
+Date: Mon, 04 Mar 2024 19:43:45 +0000
+Message-ID: <293312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293311/commits/21c9913cf8efc6e7c61754b531d8f2c3f8e35859
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2405.section.md   |   2 +
- .../modules/services/networking/arpwatch.nix  | 160 ++++++++++++++++++
- 2 files changed, 162 insertions(+)
- create mode 100644 nixos/modules/services/networking/arpwatch.nix
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index a8c735aefecc..bfd14b6f5c85 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -58,6 +58,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- [arpwatch](https://salsa.debian.org/pkg-security-team/arpwatch), maintains a database of Ethernet MAC addresses seen on the network, with their associated IP pairs. Alerts the system administrator via e-mail if any change happens, such as new station/activity, flip-flops, changed and re-used old addresses.
-+
- - [Handheld Daemon](https://github.com/hhd-dev/hhd), support for gaming handhelds like the Legion Go, ROG Ally, and GPD Win. Available as [services.handheld-daemon](#opt-services.handheld-daemon.enable).
- 
- - [Guix](https://guix.gnu.org), a functional package manager inspired by Nix. Available as [services.guix](#opt-services.guix.enable).
-diff --git a/nixos/modules/services/networking/arpwatch.nix b/nixos/modules/services/networking/arpwatch.nix
-new file mode 100644
-index 000000000000..661e1312f7f9
---- /dev/null
-+++ b/nixos/modules/services/networking/arpwatch.nix
-@@ -0,0 +1,160 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.arpwatch;
-+
-+  interfaces = filterAttrs (_: v: v.enable) cfg.interfaces;
-+  defaultUser = "arpwatch";
-+  defaultGroup = "arpwatch";
-+  capabilities = [ "CAP_NET_RAW" ];
-+
-+  interfaceOptions = { config, name, ... }: {
-+    options = {
-+      enable = mkOption {
-+        type = types.bool;
-+        description = lib.mdDoc "Whether to enable arpwatch instance.";
-+        default = cfg.enable;
-+      };
-+
-+      package = mkOption {
-+        type = types.package;
-+        description = lib.mdDoc "arpwatch package.";
-+        default = cfg.package;
-+      };
-+
-+      interface = mkOption {
-+        type = types.str;
-+        description = lib.mdDoc "Name of the interface to watch.";
-+        default = name;
-+      };
-+
-+      datafile = mkOption {
-+        type = types.path;
-+        description = lib.mdDoc "Path to the datafile.";
-+        default = cfg.stateDir + "/arpwatch.${config.interface}.dat";
-+      };
-+
-+      targetEmail = mkOption {
-+        type = types.nullOr types.str;
-+        description = lib.mdDoc "Target address to send the email reports.";
-+        default = cfg.targetEmail;
-+      };
-+
-+      fromEmail = mkOption {
-+        type = types.nullOr types.str;
-+        description = lib.mdDoc "From address to send the email reports.";
-+        default = cfg.fromEmail;
-+      };
-+
-+      flags = mkOption {
-+        type = types.listOf types.str;
-+        description = lib.mdDoc "Arguments to use for executing arpwatch.";
-+        default = [
-+          "-i '${config.interface}'"
-+          "-f '${config.datafile}'"
-+          (optionalString (config.targetEmail != null) "-w '${config.targetEmail}'")
-+          (optionalString (config.fromEmail != null) "-W '${config.fromEmail}'")
-+        ] ++ config.extraFlags;
-+      };
-+
-+      extraFlags = mkOption {
-+        type = types.listOf types.str;
-+        description = lib.mdDoc "Extra arguments to use for executing arpwatch.";
-+        default = cfg.extraFlags;
-+      };
-+    };
-+  };
-+
-+in
-+{
-+  options.services.arpwatch = {
-+    enable = mkEnableOption (lib.mdDoc "Arpwatch, keep track of ethernet/ip address pairings");
-+
-+    package = mkPackageOption pkgs "arpwatch" { };
-+
-+    interfaces = mkOption {
-+      type = types.attrsOf (types.submodule interfaceOptions);
-+      description = lib.mdDoc "Set of interfaces to monitor.";
-+      default = { };
-+    };
-+
-+    user = mkOption {
-+      type = types.str;
-+      description = lib.mdDoc "The user to run arpwatch as.";
-+      default = "arpwatch";
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      description = lib.mdDoc "The group to run arpwatch under.";
-+      default = "arpwatch";
-+    };
-+
-+    stateDir = mkOption {
-+      type = types.path;
-+      description = lib.mdDoc "The path to the arpwatch state directory.";
-+      default = "/var/lib/arpwatch";
-+    };
-+
-+    targetEmail = mkOption {
-+      type = types.nullOr types.str;
-+      description = lib.mdDoc "Target address to send the email reports.";
-+      default = null;
-+    };
-+
-+    fromEmail = mkOption {
-+      type = types.nullOr types.str;
-+      description = lib.mdDoc "From address to send the email reports.";
-+      default = "arpwatch@${config.networking.fqdn}";
-+    };
-+
-+    extraFlags = mkOption {
-+      type = types.listOf types.str;
-+      description = lib.mdDoc "Global extra arguments to use for executing arpwatch.";
-+      default = [ "-N" "-p" ];
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services = mapAttrs'
-+      (n: v: {
-+        name = "arpwatch-${v.interface}";
-+        value = {
-+          description = "Watch ARP on interface ${v.interface}";
-+          after = [ "network.target" ];
-+          serviceConfig = {
-+            Type = "forking";
-+            User = cfg.user;
-+            Group = cfg.group;
-+            WorkingDirectory = cfg.stateDir;
-+            ExecStartPre = "${pkgs.coreutils}/bin/touch ${v.datafile}";
-+            ExecStart = "${pkgs.arpwatch}/bin/arpwatch " + (concatStringsSep " " v.flags);
-+            Restart = "on-failure";
-+            RestartSec = 15;
-+            AmbientCapabilities = capabilities;
-+            CapabilityBoundingSet = capabilities;
-+          };
-+        };
-+      })
-+      interfaces;
-+
-+    systemd.tmpfiles.rules = [ "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -" ];
-+
-+    users.users = mkIf (cfg.user == defaultUser) {
-+      arpwatch = {
-+        home = "${cfg.stateDir}";
-+        isSystemUser = true;
-+        group = cfg.group;
-+      };
-+    };
-+    users.groups = mkIf (cfg.group == defaultGroup) {
-+      arpwatch = { };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ nalves599 ];
-+}
-+
-+
+Yuzu has been taken down because of Nintendo.
+![image](https://github.com/NixOS/nixpkgs/assets/6224096/5495b314-4283-40a5-8da2-88335dbd4479)
+
+The Git repos are already gone https://github.com/yuzu-emu/yuzu
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293312
+base-commit: f993df7c64be9b6b376081cd161f961e1139a248

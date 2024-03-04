@@ -1,29 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: 0.11.1 -> 0.13.1
-Date: Mon, 04 Mar 2024 20:48:18 +0000
-Message-ID: <293272.rc1511772307@nixpkgs.nixlore.dev>
-In-Reply-To: <293272.rc1511323585@nixpkgs.nixlore.dev>
-References: <293272@nixpkgs.nixlore.dev> <293272.rc1511323585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] added drivers for the Brother MFC-9130CW
+Date: Mon, 04 Mar 2024 20:49:25 +0000
+Message-ID: <293304.c1977429343@nixpkgs.nixlore.dev>
+In-Reply-To: <293304@nixpkgs.nixlore.dev>
+References: <293304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293272#discussion_r1511772307
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293304#issuecomment-1977429343
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -8,22 +8,21 @@
-> [...]
-> -  vendorHash = "sha256-+ORwa3+tkVJ9KU+9URg+1lyHoL1swxg6DG5ex8HjigE=";
-> +  vendorHash = "sha256-KbmovAnejShyVclF4IcZ9ckUOWysfEz3DFqE8OxlzI0=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
->    # install shell completions
->    postInstall = ''
-> -    echo "yes" | ${php}/bin/php $out/share/php/castor/bin/castor
+Your first commit should create a maintainer object in `maintainers/maintainer-list.nix`. Then your packages can reference your maintainer object. Currently the CI fails because it does not exist.
 
-I have no clue why it was here in the first place. It doesn't do anything...
-
-(and I saw your first message already)
+Also make sure you commits follow the CONTRIBUTING guide mentioned in the PR template.

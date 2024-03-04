@@ -1,39 +1,36 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/60] terraform-providers.mongodbatlas: 1.14.0 -> 1.15.1
-Date: Mon, 04 Mar 2024 23:50:02 +0000
-Message-ID: <293346.patch.68aee36a85ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/60] terraform-providers.namecheap: 2.1.1 -> 2.1.2
+Date: Mon, 04 Mar 2024 23:50:03 +0000
+Message-ID: <293346.patch.c9207828aa19@nixpkgs.nixlore.dev>
 In-Reply-To: <293346@nixpkgs.nixlore.dev>
 References: <293346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/68aee36a85ef765d850f8a5797186378bc7a26d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/c9207828aa195de2946beac01d158af8d2f61588
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 81407a0834bb..dc32486db27f 100644
+index dc32486db27f..e38e73cfb4e8 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -783,13 +783,13 @@
-     "vendorHash": "sha256-aIIkj0KpkIR+CsgPk4NCfhG7BMKaAQZy/49unQx4nWQ="
-   },
-   "mongodbatlas": {
--    "hash": "sha256-49DqsvrRw0Md9fJS3GVvSKJOQAMcL494fjuuOPf/u7k=",
-+    "hash": "sha256-6XLPk4UNZVQLpY44MIVXabmHtkoQQ58WNfhmhW+/4Ow=",
-     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
-     "owner": "mongodb",
-     "repo": "terraform-provider-mongodbatlas",
--    "rev": "v1.14.0",
-+    "rev": "v1.15.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-ySk+zivqynxdOIVtwzRJ31U2u8rxMJLXRxZw2rmtoaM="
-+    "vendorHash": "sha256-LBgZmVuBkeKNTPIk274owej+E4Ir0xcGkL4L05PhZUg="
+@@ -792,11 +792,11 @@
+     "vendorHash": "sha256-LBgZmVuBkeKNTPIk274owej+E4Ir0xcGkL4L05PhZUg="
    },
    "namecheap": {
-     "hash": "sha256-NqY3dELdpYahbdK7wpTJ9BMTIesUpwOvISbArDOPj/4=",
+-    "hash": "sha256-NqY3dELdpYahbdK7wpTJ9BMTIesUpwOvISbArDOPj/4=",
++    "hash": "sha256-g3i7jZBOl2umsyRk1z7Radv8a9Ry6oQ8oorv3YbY7Xo=",
+     "homepage": "https://registry.terraform.io/providers/namecheap/namecheap",
+     "owner": "namecheap",
+     "repo": "terraform-provider-namecheap",
+-    "rev": "v2.1.1",
++    "rev": "v2.1.2",
+     "spdx": "Apache-2.0",
+     "vendorHash": null
+   },

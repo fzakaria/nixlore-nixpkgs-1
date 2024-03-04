@@ -1,65 +1,78 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] make-derivation: Clean mkDerivation attributes in a separate function
-Date: Mon, 04 Mar 2024 05:51:46 +0000
-Message-ID: <293179.patch.84045f0b0e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] make-derivation: Don't dynamically compute hostSuffix & staticMarker on every call
+Date: Mon, 04 Mar 2024 05:51:47 +0000
+Message-ID: <293179.patch.4808ea102681@nixpkgs.nixlore.dev>
 In-Reply-To: <293179@nixpkgs.nixlore.dev>
 References: <293179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293179/commits/84045f0b0e93c32b893edd9b0a09d883fab10f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293179/commits/4808ea102681b069ea9efc2fff29211e0deb5c8a
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is so that we don't have to recreate lists.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 28 +++++++++++++++++--------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 37 ++++++++++++-------------
+ 1 file changed, 18 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index c750d8f9950a..832cf0b8c825 100644
+index 832cf0b8c825..dff323ee8d31 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -113,6 +113,24 @@ let
-     (if stdenv.hasCC then stdenv.cc else {}).defaultHardeningFlags or
-       # fallback safe-ish set of flags
-       (remove "pie" knownHardeningFlags);
+@@ -131,6 +131,22 @@ let
+     default = attrs: removeAttrs attrs attrs';
+   };
+ 
++  # Indicate the host platform of the derivation if cross compiling.
++  # Fixed-output derivations like source tarballs shouldn't get a host
++  # suffix. But we have some weird ones with run-time deps that are
++  # just used for their side-affects. Those might as well since the
++  # hash can't be the same. See #32986.
++  hostSuffix = optionalString
++    (stdenv.hostPlatform != stdenv.buildPlatform)
++    "-${stdenv.hostPlatform.config}";
 +
-+  # Clean up arguments
-+  cleanAttrs = let
-+    attrs' = [
-+      "meta" "passthru" "pos"
-+       "checkInputs" "installCheckInputs"
-+       "nativeCheckInputs" "nativeInstallCheckInputs"
-+       "__contentAddressed"
-+       "__darwinAllowLocalNetworking"
-+       "__impureHostDeps" "__propagatedImpureHostDeps"
-+       "sandboxProfile" "propagatedSandboxProfile"
-+    ];
-+    attrsWithEnv' = attrs' ++ [ "env" ];
-+  in {
-+    withEnv = attrs: removeAttrs attrs attrsWithEnv';
-+    default = attrs: removeAttrs attrs attrs';
-+  };
++  # Disambiguate statically built packages. This was originally
++  # introduce as a means to prevent nix-env to get confused between
++  # nix and nixStatic. This should be also achieved by moving the
++  # hostSuffix before the version, so we could contemplate removing
++  # it again.
++  staticMarker = optionalString stdenv.hostPlatform.isStatic "-static";
 +
    # Based off lib.makeExtensible, with modifications:
    makeDerivationExtensible = rattrs:
      let
-@@ -390,15 +408,7 @@ else let
-   envIsExportable = isAttrs env && !isDerivation env;
- 
-   derivationArg =
--    (removeAttrs attrs
--      (["meta" "passthru" "pos"
--       "checkInputs" "installCheckInputs"
--       "nativeCheckInputs" "nativeInstallCheckInputs"
--       "__contentAddressed"
--       "__darwinAllowLocalNetworking"
--       "__impureHostDeps" "__propagatedImpureHostDeps"
--       "sandboxProfile" "propagatedSandboxProfile"]
--       ++ optional (__structuredAttrs || envIsExportable) "env"))
-+    ((if (__structuredAttrs || envIsExportable) then cleanAttrs.withEnv else cleanAttrs.default) attrs)
+@@ -411,30 +427,13 @@ else let
+     ((if (__structuredAttrs || envIsExportable) then cleanAttrs.withEnv else cleanAttrs.default) attrs)
      // (optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
        name =
-         let
+-        let
+-          # Indicate the host platform of the derivation if cross compiling.
+-          # Fixed-output derivations like source tarballs shouldn't get a host
+-          # suffix. But we have some weird ones with run-time deps that are
+-          # just used for their side-affects. Those might as well since the
+-          # hash can't be the same. See #32986.
+-          hostSuffix = optionalString
+-            (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix)
+-            "-${stdenv.hostPlatform.config}";
+-
+-          # Disambiguate statically built packages. This was originally
+-          # introduce as a means to prevent nix-env to get confused between
+-          # nix and nixStatic. This should be also achieved by moving the
+-          # hostSuffix before the version, so we could contemplate removing
+-          # it again.
+-          staticMarker = optionalString stdenv.hostPlatform.isStatic "-static";
+-        in
+         lib.strings.sanitizeDerivationName (
+           if attrs ? name
+-          then attrs.name + hostSuffix
++          then attrs.name + optionalString (!dontAddHostSuffix) hostSuffix
+           else
+             # we cannot coerce null to a string below
+             assert assertMsg (attrs ? version && attrs.version != null) "The ‘version’ attribute cannot be null.";
+-            "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
++            "${attrs.pname}${staticMarker}${optionalString (!dontAddHostSuffix) hostSuffix}-${attrs.version}"
+         );
+     }) // optionalAttrs __structuredAttrs { env = checkedEnv; } // {
+       builder = attrs.realBuilder or stdenv.shell;

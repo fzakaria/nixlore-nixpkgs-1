@@ -1,8 +1,8 @@
 From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_threema-desktop_1.2.31=E2=86=92_1.2.40?=
-Date: Mon, 04 Mar 2024 18:31:48 +0000
-Message-ID: <290159.closed.1709577108@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 18:31:49 +0000
+Message-ID: <290159.reopened.1709577109@nixpkgs.nixlore.dev>
 In-Reply-To: <290159@nixpkgs.nixlore.dev>
 References: <290159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

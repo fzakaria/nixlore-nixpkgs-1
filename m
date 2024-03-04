@@ -1,72 +1,32 @@
-From: "FabianRig" <88741530+FabianRig@users.noreply.github.com>
+From: "thibaultmol" <thibaultmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] technitium-dns-server: init at 12.1
-Date: Mon, 04 Mar 2024 21:08:49 +0000
-Message-ID: <293326.patch.a080ce59f0bf@nixpkgs.nixlore.dev>
-In-Reply-To: <293326@nixpkgs.nixlore.dev>
-References: <293326@nixpkgs.nixlore.dev>
+Subject: Package request: ytDownloader
+Date: Mon, 04 Mar 2024 21:13:59 +0000
+Message-ID: <293327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326/commits/a080ce59f0bf07930f055f61dc6cf14949b1ec33
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293327
+X-GitHub-Login: thibaultmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../te/technitium-dns-server/package.nix      | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/te/technitium-dns-server/package.nix
+**Project description**
 
-diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-new file mode 100644
-index 000000000000..774326ae9d1f
---- /dev/null
-+++ b/pkgs/by-name/te/technitium-dns-server/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  dotnet-sdk_8,
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "technitium-dns-server";
-+  version = "12.1";
-+
-+  src = fetchurl {
-+    url = "https://download.technitium.com/dns/archive/${version}/DnsServerPortable.tar.gz";
-+    hash = "sha256-G0M2xuYBZA3XXXaPs4pLrJmzAMbVJhiqISAvuCw3iZo=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share/${pname}-${version}}
-+    cp -r * $out/share/${pname}-${version}/.
-+    rm $out/share/${pname}-${version}/start.{sh,bat}
-+    rm $out/share/${pname}-${version}/DnsServerApp.exe
-+    rm $out/share/${pname}-${version}/env-vars
-+    # Remove systemd.service in favor of a separate module (including firewall configuration).
-+    rm $out/share/${pname}-${version}/systemd.service
-+
-+    makeWrapper "${dotnet-sdk_8}/bin/dotnet" $out/bin/technitium-dns-server \
-+      --add-flags "$out/share/${pname}-${version}/DnsServerApp.dll"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md";
-+    description = "Authorative and Recursive DNS server for Privacy and Security";
-+    homepage = "https://github.com/TechnitiumSoftware/DnsServer";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "technitium-dns-server";
-+    maintainers = with lib.maintainers; [ fabianrig ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+  };
-+}
+A modern GUI video and audio downloader supporting [hundreds of sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) (using yt-dlp)
+
+**Metadata**
+
+* homepage URL: https://ytdn.netlify.app/
+* source URL: https://github.com/aandrew-me/ytDownloader
+* license:  GPL-3.0
+* platforms: (any?)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293327

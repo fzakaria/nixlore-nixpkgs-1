@@ -1,36 +1,38 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/60] terraform-providers.venafi: 0.17.2 -> 0.18.0
-Date: Mon, 04 Mar 2024 23:50:26 +0000
-Message-ID: <293346.patch.05bf47993c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/60] terraform-providers.yandex: 0.106.0 -> 0.110.0
+Date: Mon, 04 Mar 2024 23:50:27 +0000
+Message-ID: <293346.patch.54157ca16586@nixpkgs.nixlore.dev>
 In-Reply-To: <293346@nixpkgs.nixlore.dev>
 References: <293346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/05bf47993c37a8cbc94e36183383e553a4a2e72c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/54157ca16586ba35b7c3436413c54bf23eb68124
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1262dcdf45ac..41a307a712db 100644
+index 41a307a712db..fb56fa5e8741 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1280,11 +1280,11 @@
-     "vendorHash": "sha256-IqmmlLr+bwfSRJtKbK/fiBdbf2vX61+6h6rZizD1vw8="
+@@ -1343,12 +1343,12 @@
+     "vendorHash": "sha256-GRnVhGpVgFI83Lg34Zv1xgV5Kp8ioKTFV5uaqS80ATg="
    },
-   "venafi": {
--    "hash": "sha256-OQNeDmsXC1Fr9bTZ07HELZznU9n4ttSkFbNOC6ooxnk=",
-+    "hash": "sha256-GkbBD6oDtHy18utI2dsDWmVIUiU8bILg6rsXEX7gfbI=",
-     "homepage": "https://registry.terraform.io/providers/Venafi/venafi",
-     "owner": "Venafi",
-     "repo": "terraform-provider-venafi",
--    "rev": "v0.17.2",
-+    "rev": "v0.18.0",
+   "yandex": {
+-    "hash": "sha256-B0gc1PfAlwq//JvfEx4r+QUBDE1eO4ACJO6H2/TZvz8=",
++    "hash": "sha256-utRegZYS19yjd1Gnqnet+XKaLop81JrNO+Oq7Gzms1M=",
+     "homepage": "https://registry.terraform.io/providers/yandex-cloud/yandex",
+     "owner": "yandex-cloud",
+     "repo": "terraform-provider-yandex",
+-    "rev": "v0.106.0",
++    "rev": "v0.110.0",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-Afe3fzzdQi4fvliAb42sP47BYlpefu9zeeI0o814j40="
-   },
+-    "vendorHash": "sha256-6GLzXkRrDAsTxdrzz+sWf2AxkTHdyjfu72l4s0KwndY="
++    "vendorHash": "sha256-eE8gYyIGVBmw02I6j9GoEm2TiOmHGWhOs5pcqj/6PaA="
+   }
+ }

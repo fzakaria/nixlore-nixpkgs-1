@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.asciicast: fix build
-Date: Mon, 04 Mar 2024 21:01:02 +0000
-Message-ID: <291604.merged.1709586062@nixpkgs.nixlore.dev>
-In-Reply-To: <291604@nixpkgs.nixlore.dev>
-References: <291604@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
+Date: Mon, 04 Mar 2024 22:17:08 +0000
+Message-ID: <291868.c1977564018@nixpkgs.nixlore.dev>
+In-Reply-To: <291868@nixpkgs.nixlore.dev>
+References: <291868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291604
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1977564018
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 001e7946e3137882cf87aeb6e67678a44962cd40.
+Did you try setting https://search.nixos.org/options?channel=unstable&show=networking.interfaces.%3Cname%3E.useDHCP&from=0&size=200&sort=relevance&type=packages&query=useDhcp to false?

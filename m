@@ -1,49 +1,58 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpactor: add shell completion
-Date: Mon, 04 Mar 2024 19:56:43 +0000
-Message-ID: <293318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpactor: add shell completion
+Date: Mon, 04 Mar 2024 19:56:44 +0000
+Message-ID: <293318.patch.15a41f9cbb4d@nixpkgs.nixlore.dev>
+In-Reply-To: <293318@nixpkgs.nixlore.dev>
+References: <293318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293318/commits/15a41f9cbb4def7f7b15d12869242a4a465d513b
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Shell completions are only provided for bash. This means they will also work for zsh, but not for fish.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Shell completions are only provided for bash. This means they will also work for zsh, but not for fish
 ---
+ pkgs/development/tools/phpactor/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293318
-base-commit: d89fdbfc985022d183073cb52df4d35b791d42cf
+diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+index eae892a934d8..3a47d61e1904 100644
+--- a/pkgs/development/tools/phpactor/default.nix
++++ b/pkgs/development/tools/phpactor/default.nix
+@@ -1,23 +1,30 @@
+ { lib
+ , fetchFromGitHub
++, installShellFiles
+ , php
+ }:
+ 
+ php.buildComposerProject (finalAttrs: {
+   pname = "phpactor";
+-  version = "2023.12.03.0";
++  version = "2023.08.06-1";
+ 
+   src = fetchFromGitHub {
+     owner = "phpactor";
+     repo = "phpactor";
+     rev = finalAttrs.version;
+-    hash = "sha256-zLSGzaUzroWkvFNCj3uA9KdZ3K/EIQOZ7HzV6Ms5/BE=";
++    hash = "sha256-NI+CLXlflQ8zQ+0AbjhJFdV6Y2+JGy7XDj0RBJ4YRRg=";
+   };
+ 
+-  vendorHash = "sha256-0jvWbQubPXDhsXqEp8q5R0Y7rQX3UiccGDF3HDBeh7o=";
++  vendorHash = "sha256-XGVZw6t8CHcv39YHkn/mW6fdl65kFakADLOEWbXfh/g=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd phpactor \
++      --bash <($out/bin/phpactor completion bash)
++  '';
+ 
+   meta = {
+-    changelog = "https://github.com/phpactor/phpactor/releases/tag/${finalAttrs.version}";
+     description = "Mainly a PHP Language Server";
+     homepage = "https://github.com/phpactor/phpactor";
+     license = lib.licenses.mit;

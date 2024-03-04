@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boehmgc: migrate to by-name
-Date: Mon, 04 Mar 2024 01:11:22 +0000
-Message-ID: <292127.rc1510464813@nixpkgs.nixlore.dev>
-In-Reply-To: <292127.patch.b11d7881e3cd@nixpkgs.nixlore.dev>
-References: <292127@nixpkgs.nixlore.dev> <292127.patch.b11d7881e3cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 6.48.1 -> 7.0.0
+Date: Mon, 04 Mar 2024 01:34:19 +0000
+Message-ID: <292356.merged.1709516059@nixpkgs.nixlore.dev>
+In-Reply-To: <292356@nixpkgs.nixlore.dev>
+References: <292356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127#discussion_r1510464813
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292356
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-> @@ -76,10 +76,9 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        C or C++ programs, though that is not its primary goal.
->      '';
-> -    # non-copyleft, X11-style license
->      changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
-> -    license = "https://hboehm.info/gc/license.txt";
-> -    maintainers = with maintainers; [ AndersonTorres ];
-> -    platforms = platforms.all;
-> +    license = "https://hboehm.info/gc/license.txt"; # non-copyleft, X11-style license
-
-How can I create a license for this guy?
+Merged into release-23.11 as b050c34ffcbeab9735b88dc177fec54089615acf.

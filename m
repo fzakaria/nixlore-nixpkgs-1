@@ -1,65 +1,19 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ryujinx: remove gtk dependencies
-Date: Mon, 04 Mar 2024 23:23:00 +0000
-Message-ID: <293344.patch.08c835ed1282@nixpkgs.nixlore.dev>
-In-Reply-To: <293344@nixpkgs.nixlore.dev>
-References: <293344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.9.11 -> 2.10.3
+Date: Mon, 04 Mar 2024 23:39:22 +0000
+Message-ID: <293317.c1977658160@nixpkgs.nixlore.dev>
+In-Reply-To: <293317@nixpkgs.nixlore.dev>
+References: <293317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293344/commits/08c835ed12828431c16add7a154ec74bea2a820a
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293317#issuecomment-1977658160
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ry/ryujinx/package.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+Result of `nixpkgs-review pr 293317` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
-index e40960675405..9628ab9c6f3a 100644
---- a/pkgs/by-name/ry/ryujinx/package.nix
-+++ b/pkgs/by-name/ry/ryujinx/package.nix
-@@ -2,7 +2,6 @@
- , buildDotnetModule
- , dotnetCorePackages
- , fetchFromGitHub
--, wrapGAppsHook
- , libX11
- , libgdiplus
- , ffmpeg
-@@ -10,8 +9,6 @@
- , libsoundio
- , sndio
- , pulseaudio
--, gtk3
--, gdk-pixbuf
- , vulkan-loader
- , libICE
- , libSM
-@@ -42,17 +39,7 @@ buildDotnetModule rec {
- 
-   nugetDeps = ./deps.nix;
- 
--  nativeBuildInputs = [
--    wrapGAppsHook
--  ];
--
--  buildInputs = [
--    gtk3
--    gdk-pixbuf
--  ];
--
-   runtimeDeps = [
--    gtk3
-     libX11
-     libgdiplus
-     SDL2_mixer
-@@ -93,7 +80,6 @@ buildDotnetModule rec {
- 
-   makeWrapperArgs = [
-     # Without this Ryujinx fails to start on wayland. See https://github.com/Ryujinx/Ryujinx/issues/2714
--    "--set GDK_BACKEND x11"
-     "--set SDL_VIDEODRIVER x11"
-   ];
- 
+  1 package built:
+
+- stats

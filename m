@@ -1,17 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Rider128" <Rider128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: Fix libdrm dependency
-Date: Mon, 04 Mar 2024 12:45:37 +0000
-Message-ID: <293061.c1976505540@nixpkgs.nixlore.dev>
-In-Reply-To: <293061@nixpkgs.nixlore.dev>
-References: <293061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlclient: init at 4.16.0
+Date: Mon, 04 Mar 2024 12:46:08 +0000
+Message-ID: <293173.c1976506442@nixpkgs.nixlore.dev>
+In-Reply-To: <293173@nixpkgs.nixlore.dev>
+References: <293173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293061#issuecomment-1976505540
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293173#issuecomment-1976506442
+X-GitHub-Login: Rider128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Needs to be retargeted to staging.
-
-Done.
+I run the client and I have encountered 0 issue, all the functionalities were there.

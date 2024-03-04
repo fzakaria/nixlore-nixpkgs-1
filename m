@@ -1,17 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.22.0 -> 0.22.2
-Date: Mon, 04 Mar 2024 10:58:10 +0000
-Message-ID: <293198.r1914014695@nixpkgs.nixlore.dev>
-In-Reply-To: <293198@nixpkgs.nixlore.dev>
-References: <293198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] dirbuster: init at 1.0-RC1
+Date: Mon, 04 Mar 2024 10:59:45 +0000
+Message-ID: <293202.merged.1709549985@nixpkgs.nixlore.dev>
+In-Reply-To: <293202@nixpkgs.nixlore.dev>
+References: <293202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293198#pullrequestreview-1914014695
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293202
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Merged into release-23.11 as 0d9620ba0e349c594377cbad4c99fb9b122facca.

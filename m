@@ -1,19 +1,19 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fallout-ce: 1.0.0 -> 1.1.0
-Date: Mon, 04 Mar 2024 04:56:19 +0000
-Message-ID: <293147.c1975733202@nixpkgs.nixlore.dev>
-In-Reply-To: <293147@nixpkgs.nixlore.dev>
-References: <293147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.scalene: init at 1.5.38
+Date: Mon, 04 Mar 2024 05:03:48 +0000
+Message-ID: <293107.rc1510591695@nixpkgs.nixlore.dev>
+In-Reply-To: <293107.rc1510578083@nixpkgs.nixlore.dev>
+References: <293107@nixpkgs.nixlore.dev> <293107.rc1510578083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293147#issuecomment-1975733202
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293107#discussion_r1510591695
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293147` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sc/scalene/package.nix b/pkgs/by-name/sc/scalene/package.nix
+> @@ -0,0 +1,48 @@
+> +{ lib
 
-  1 package built:
-
-- fallout-ce
+It is a copy, and I didn't know I could do that! Thank you.

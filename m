@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed certipy-ad package CLI
-Date: Mon, 04 Mar 2024 07:35:34 +0000
-Message-ID: <293041.r1913544598@nixpkgs.nixlore.dev>
-In-Reply-To: <293041@nixpkgs.nixlore.dev>
-References: <293041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaralyzer: 0.9.0 -> 0.9.3
+Date: Mon, 04 Mar 2024 07:36:50 +0000
+Message-ID: <292806.c1975900848@nixpkgs.nixlore.dev>
+In-Reply-To: <292806@nixpkgs.nixlore.dev>
+References: <292806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293041#pullrequestreview-1913544598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292806#issuecomment-1975900848
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should be refeix with `python31XPackages` as it's a Python module, thus:
+Result of `nixpkgs-review pr 292806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
-python311Packages.certipy-ad: description of the change
-```
+  2 packages built:
+
+- yaralyzer
+- yaralyzer.dist

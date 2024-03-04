@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: add support for wrapping
-Date: Mon, 04 Mar 2024 08:25:47 +0000
-Message-ID: <291854.c1975987423@nixpkgs.nixlore.dev>
-In-Reply-To: <291854@nixpkgs.nixlore.dev>
-References: <291854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weaviate: 1.23.10 -> 1.24.1
+Date: Mon, 04 Mar 2024 08:55:01 +0000
+Message-ID: <291993.r1913735527@nixpkgs.nixlore.dev>
+In-Reply-To: <291993@nixpkgs.nixlore.dev>
+References: <291993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291854#issuecomment-1975987423
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291993#pullrequestreview-1913735527
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I take it as the surprise invalidating your review and not merging to `staging` yet?
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>

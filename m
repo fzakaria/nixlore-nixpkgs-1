@@ -1,15 +1,25 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin_0_6: init at 0.6
-Date: Mon, 04 Mar 2024 22:23:09 +0000
-Message-ID: <293337.c1977571677@nixpkgs.nixlore.dev>
-In-Reply-To: <293337@nixpkgs.nixlore.dev>
-References: <293337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.7 -> 3.7.10
+Date: Mon, 04 Mar 2024 22:24:25 +0000
+Message-ID: <293335.c1977573307@nixpkgs.nixlore.dev>
+In-Reply-To: <293335@nixpkgs.nixlore.dev>
+References: <293335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293337#issuecomment-1977571677
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293335#issuecomment-1977573307
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 I have added you as a maintainer of this package, as you were the one to package the latest version of pangolin. I would like to know your opinion of having this packaged, if it should be its own standalone package, or if it would be better to have it with the pangolin files, but with the modification to use the v0.6 release.
+Result of `nixpkgs-review pr 293335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- murmur
+- zeroc-ice
+- zeroc-ice-cpp11
+- zeroc-ice-cpp11.bin
+- zeroc-ice-cpp11.dev
+- zeroc-ice.bin
+- zeroc-ice.dev

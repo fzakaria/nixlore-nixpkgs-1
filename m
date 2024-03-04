@@ -1,62 +1,166 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Leon Schuermann" <leon@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zfs: build pyzfs Python module
-Date: Mon, 04 Mar 2024 01:15:55 +0000
-Message-ID: <293135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs: add enablePyzfs option to build the pyzfs Python bindings
+Date: Mon, 04 Mar 2024 01:15:56 +0000
+Message-ID: <293135.patch.fe0f5b9b95dc@nixpkgs.nixlore.dev>
+In-Reply-To: <293135@nixpkgs.nixlore.dev>
+References: <293135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293135/commits/fe0f5b9b95dcf57418b2f2c835d6831ef7041a53
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+pyzfs exposes the libzfs_core API to Python. Upstream only builds it as
+part of the main autotools build, from templated sources, so build it
+from the ZFS derivation itself when enablePyzfs is set.
 
-This changes the ZFS on Linux derivation to also build the `pyzfs` Python module, which exports the `libzfs_core` bindings. Those bindings are useful to get more direct access to ZFS primitives. For instance, I needed to use this library to resolve some issues around ZFS encryption: https://github.com/openzfs/zfs/issues/12614#issuecomment-1936932729
+The cffi bindings dlopen libzfs_core and libnvpair by bare name, which
+would not resolve when the module is used from a Python environment;
+point them at the libraries in $out instead.
 
-### Open Questions
+The option is off by default, so the zfs derivations are unchanged.
 
-I'm not sure whether this is the "correct" approach for packing `pyzfs`. I would prefer to use `buildPythonPackage`, as this currently does not set `PYTHONPATH` correctly, doesn't do import checks, needs to have its `site-packages` install prefix supplied manually, etc.
-
-However, the OpenZFS repository uses autotools to template parts of the Python source, such as the `setup.py` script: https://github.com/openzfs/zfs/blob/8f2f6cd2ac688916adb2caf979daf95365ccb48f/contrib/pyzfs/setup.py.in
-
-I see a couple of potential solutions here, each one of which I'm not sure how well it would work or integrate into the larger Nixpkgs ecosystem:
-1. Leave this as is. Its sufficient to be able to use `pyzfs`, provided the `PYTHONPATH` and `LD_LIBRARY_PATH` are amended manually.
-2. Try to hack the main ZFS package into behaving like a Python package derivation. I do not know how to do this, and its likely problematic from a maintenance perspective.
-3. Only run the `unpack` and `configure` phases of the ZFS derivation, and then use this intermediate result as the source for a new `buildPythonPackage` derivation.
-   - Is this easily possible and maintainable?
-   - Where do we put this new package? Should it be an attribute on the main ZFS package? Or located under `python3Packages`? For the latter, how do we clearly communicate that this is the `pyzfs` library built specifically for / from the same source as the main ZFS derivation?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
+ pkgs/os-specific/linux/zfs/generic.nix        | 31 ++++++++++++++++---
+ .../zfs/pyzfs-dlopen-absolute-path.patch      | 16 ++++++++++
+ 2 files changed, 42 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/zfs/pyzfs-dlopen-absolute-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293135
-base-commit: f375cde67a1eebf2b6593f8fc972e50af86a6080
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 24bf03b6da0e..e2b064493a44 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -17,7 +17,7 @@ let
+       bashNonInteractive,
+       zlib,
+       libuuid,
+-      python3,
++      python3Packages,
+       attr,
+       openssl,
+       libtirpc,
+@@ -38,6 +38,9 @@ let
+       kernel ? null,
+       kernelModuleMakeFlags ? [ ],
+       enablePython ? true,
++      # Build and install the pyzfs Python bindings for libzfs_core.
++      # Exposed as python3Packages.pyzfs_*.
++      enablePyzfs ? false,
+       ...
+     }@outerArgs:
+ 
+@@ -75,6 +78,7 @@ let
+         "user"
+         "all"
+       ];
++      buildPyzfs = buildUser && enablePython && enablePyzfs;
+       kernelIsCompatible =
+         kernel:
+         (lib.versionAtLeast kernel.version kernelMinSupportedMajorMinor)
+@@ -100,7 +104,7 @@ let
+         inherit rev hash;
+       };
+ 
+-      patches = extraPatches;
++      patches = extraPatches ++ optionals buildPyzfs [ ./pyzfs-dlopen-absolute-path.patch ];
+ 
+       postPatch =
+         optionalString buildKernel ''
+@@ -152,6 +156,9 @@ let
+             --replace-fail "bashcompletiondir=/etc/bash_completion.d" \
+               "bashcompletiondir=$out/share/bash-completion/completions"
+         ''
++        + optionalString buildPyzfs ''
++          substituteInPlace ./contrib/pyzfs/libzfs_core/bindings/__init__.py --subst-var out
++        ''
+         + lib.optionalString (lib.versionOlder version "2.4.0") ''
+           substituteInPlace ./cmd/arc_summary --replace-fail "/sbin/modinfo" "modinfo"
+         ''
+@@ -175,7 +182,8 @@ let
+       ++ optionals buildUser [
+         pkg-config
+         udevCheckHook
+-      ];
++      ]
++      ++ optionals buildPyzfs [ python3Packages.pythonImportsCheckHook ];
+       buildInputs =
+         optionals buildUser [
+           zlib
+@@ -187,7 +195,12 @@ let
+           openssl
+           curl
+         ]
+-        ++ optional (buildUser && enablePython) python3;
++        ++ optionals (buildUser && enablePython) [ python3Packages.python ]
++        ++ optionals buildPyzfs [
++          python3Packages.packaging
++          python3Packages.setuptools
++        ];
++      propagatedBuildInputs = optionals buildPyzfs [ python3Packages.cffi ];
+ 
+       # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
+       env.NIX_CFLAGS_LINK = "-lgcc_s";
+@@ -201,7 +214,7 @@ let
+       configureFlags = [
+         "--with-config=${configFile}"
+         "--with-tirpc=1"
+-        (lib.withFeatureAs (buildUser && enablePython) "python" python3.interpreter)
++        (lib.withFeatureAs (buildUser && enablePython) "python" python3Packages.python.interpreter)
+       ]
+       ++ optional enableUnsupportedExperimentalKernel "--enable-linux-experimental"
+       ++ optionals buildUser [
+@@ -217,6 +230,7 @@ let
+         "--enable-systemd"
+         "--enable-pam"
+       ]
++      ++ optionals buildPyzfs [ "--enable-pyzfs" ]
+       ++ optionals buildKernel (
+         [
+           "--with-linux=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
+@@ -233,6 +247,8 @@ let
+ 
+       doInstallCheck = true;
+ 
++      ${if buildPyzfs then "pythonImportsCheck" else null} = [ "libzfs_core" ];
++
+       installFlags = [
+         "sysconfdir=\${out}/etc"
+         "DEFAULT_INITCONF_DIR=\${out}/default"
+@@ -245,6 +261,11 @@ let
+         if [ -z "$enableParallelBuilding" ]; then
+           export TEST_JOBS=1
+         fi
++      ''
++      + optionalString buildPyzfs ''
++        # Otherwise, the contrib/pyzfs Makefile will attempt to install into the
++        # site-packages in the Python interpreter's derivation:
++        export PYTHON_SITE_PKG="$out/${python3Packages.python.sitePackages}"
+       '';
+ 
+       # Enabling BTF causes zfs to be build with debug symbols.
+diff --git a/pkgs/os-specific/linux/zfs/pyzfs-dlopen-absolute-path.patch b/pkgs/os-specific/linux/zfs/pyzfs-dlopen-absolute-path.patch
+new file mode 100644
+index 000000000000..c7b8816436c3
+--- /dev/null
++++ b/pkgs/os-specific/linux/zfs/pyzfs-dlopen-absolute-path.patch
+@@ -0,0 +1,16 @@
++The libzfs_core and libnvpair shared libraries are not copied into the Python
++package, so dlopen them from the ZFS installation by absolute path.
++
++--- a/contrib/pyzfs/libzfs_core/bindings/__init__.py
+++++ b/contrib/pyzfs/libzfs_core/bindings/__init__.py
++@@ -41,7 +41,9 @@ def _setup_cffi():
++             if self._lib is None:
++                 with self._lock:
++                     if self._lib is None:
++-                        self._lib = self._ffi.dlopen(self._libname)
+++                        self._lib = self._ffi.dlopen(
+++                            "@out@/lib/lib" + self._libname + ".so"
+++                        )
++
++             return getattr(self._lib, name)
++

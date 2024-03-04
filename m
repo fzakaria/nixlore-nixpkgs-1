@@ -1,21 +1,17 @@
 From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: Support systemd-gpt-auto-root
-Date: Mon, 04 Mar 2024 08:18:46 +0000
-Message-ID: <282022.r1913631609@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 08:21:38 +0000
+Message-ID: <282022.c1975978032@nixpkgs.nixlore.dev>
 In-Reply-To: <282022@nixpkgs.nixlore.dev>
 References: <282022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022#pullrequestreview-1913631609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022#issuecomment-1975978032
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> 2\. I had to edit the disk earlier in order to set the correct GUID (`sgdisk --typecode=2:4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709 /dev/nvme3n1`) as the type of the partition wasn't right at my initial format time. That's a sharp edge.
 
-Thanks! I think this is a good solution that can also serve as a ground for future additions, e.g. using `systemd-veritysetup-generator`. 
-
-I actually think this should work with all other systemd generators that are capable of setting up the root mounts, as even if some have other options (e.g. `roothash` for `systemd-veritysetup-generator`), all that I have looked at seem to be fine with additionally having `root`.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Yes, might not hurt to additionally document the requirement for DDI-conformance when using this, either in the release notes or the module documentation.

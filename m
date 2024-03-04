@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-dateutil: 2.8.2 -> 2.9.0.post0
-Date: Mon, 04 Mar 2024 13:37:06 +0000
-Message-ID: <293096.rc1511173771@nixpkgs.nixlore.dev>
-In-Reply-To: <293096.rc1510882371@nixpkgs.nixlore.dev>
-References: <293096@nixpkgs.nixlore.dev> <293096.rc1510882371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.40.5 -> 1.40.6
+Date: Mon, 04 Mar 2024 13:37:38 +0000
+Message-ID: <293187.merged.1709559458@nixpkgs.nixlore.dev>
+In-Reply-To: <293187@nixpkgs.nixlore.dev>
+References: <293187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293096#discussion_r1511173771
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293187
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-dateutil/default.nix b/pkgs/development/python-modules/python-dateutil/default.nix
-> @@ -1,28 +1,24 @@
-> [...]
-> -      url = "https://github.com/dateutil/dateutil/commit/f2293200747fb03d56c6c5997bfebeabe703576f.patch";
-> -      relative = "src";
-> -      hash = "sha256-BVEFGV/WGUz9H/8q+l62jnyN9VDnoSR71DdL+LIkb0o=";
-> -    })
-> -  ];
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "setuptools_scm<8.0" "setuptools"
-
-Oops
+Merged into master as 6fc2a28b94b34792e49454a0db2f686eab95ec44.

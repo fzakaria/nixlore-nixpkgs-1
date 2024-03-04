@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/60] terraform-providers.newrelic: 3.29.0 -> 3.32.0
-Date: Mon, 04 Mar 2024 23:50:04 +0000
-Message-ID: <293346.patch.e671559045cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/60] terraform-providers.nomad: 2.1.0 -> 2.1.1
+Date: Mon, 04 Mar 2024 23:50:05 +0000
+Message-ID: <293346.patch.60de9e7f961b@nixpkgs.nixlore.dev>
 In-Reply-To: <293346@nixpkgs.nixlore.dev>
 References: <293346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/e671559045cc751ac1a01559470f0fe83af25c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346/commits/60de9e7f961b638261aee39a60caa7fe3b60f993
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e38e73cfb4e8..e074b4fc7c86 100644
+index e074b4fc7c86..6be93add6c4d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -810,13 +810,13 @@
-     "vendorHash": null
-   },
-   "newrelic": {
--    "hash": "sha256-9oYJTB4GYnLqw7paELFA8MdhLa5C9+aTCbzHOqrX+Io=",
-+    "hash": "sha256-4/MFR8AJanto5OuY0J3Yce3zI62D5bx2UklrTccpvP0=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.29.0",
-+    "rev": "v3.32.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-GwvO9w1WikBseQpGMJXZ4G6E4eyTxrpNWmFWpWGC4Vs="
-+    "vendorHash": "sha256-QluXNbTBc/EXCO3PmnBOSwSERK3t5NhCS4Jnz5hU97k="
+@@ -819,13 +819,13 @@
+     "vendorHash": "sha256-QluXNbTBc/EXCO3PmnBOSwSERK3t5NhCS4Jnz5hU97k="
    },
    "nomad": {
-     "hash": "sha256-MEQK/HF9SNEKehLIUMBm2P0WdR5yISJ8DCpI0fVP/DA=",
+-    "hash": "sha256-MEQK/HF9SNEKehLIUMBm2P0WdR5yISJ8DCpI0fVP/DA=",
++    "hash": "sha256-KHbdP5kAs65Z31Fe7EjwUVlFaezgjCqECryF/hSXXXs=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/nomad",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-nomad",
+-    "rev": "v2.1.0",
++    "rev": "v2.1.1",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-vK+xErFvVj59lcSGUcMK0qdEFjC2cg77BI8EQ6Na83Y="
++    "vendorHash": "sha256-+0UAB4ZQfIyoCopQkm1hTCxDIa/J4gLDGwv4iInN4os="
+   },
+   "ns1": {
+     "hash": "sha256-UHoOVITbfwZ7tviDuZ1Tp9aVgRpB9ZnCzk5EOZeH/Eo=",

@@ -1,46 +1,29 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] scala_2_{12,13}: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:22:47 +0000
-Message-ID: <601260.patch.21a9ce29e64d@nixpkgs.nixlore.dev>
-In-Reply-To: <601260@nixpkgs.nixlore.dev>
-References: <601260@nixpkgs.nixlore.dev>
+Subject: Deprecating aioredis as it was archived
+Date: Mon, 04 Mar 2024 10:15:58 +0000
+Message-ID: <293201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601260/commits/21a9ce29e64d20b877d73d12fd4562590a8566ad
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201
+X-GitHub-Login: Huy-Ngo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scala/2.x.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Issue description
 
-diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
-index 5497b1909093..3131cb47c507 100644
---- a/pkgs/development/compilers/scala/2.x.nix
-+++ b/pkgs/development/compilers/scala/2.x.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchurl,
-   makeWrapper,
-+  bashNonInteractive,
-   jre,
-   gnugrep,
-   coreutils,
-@@ -44,10 +45,15 @@ stdenv.mkDerivation rec {
-     url = "https://www.scala-lang.org/files/archive/scala-${version}.tgz";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   propagatedBuildInputs = [ jre ];
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  buildInputs = [ bashNonInteractive ]; # Shebangs of the scripts in bin
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out
+[aioredis was archived since 2023 February](https://github.com/aio-libs-abandoned/aioredis-py) as it has been moved into redis-py since version 4.2.0 (the current version on nixpkgs stable is 5.0.0, for reference).  However, these packages still depends on aioredis:
+
+- [ ] `pkgs/applications/networking/opsdroid/default.nix`
+- [x] `pkgs/development/python-modules/aiogram/default.nix`
+- [x] `pkgs/development/python-modules/aiocache/default.nix`
+- [ ] `pkgs/development/python-modules/fastapi-mail/default.nix`
+- [ ] `pkgs/development/python-modules/automate-home/default.nix`
+- [ ] `pkgs/development/python-modules/channels-redis/default.nix`
+- [x] `pkgs/development/python-modules/fakeredis/default.nix`
+- [ ] `pkgs/development/python-modules/pyTelegramBotAPI/default.nix`
+
+Please check if it's possible to remove them and work with upstream if necessary. As I checked, some already migrated (e.g. aiocache, fakeredis)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293201

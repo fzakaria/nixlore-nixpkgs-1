@@ -1,27 +1,37 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Mon, 04 Mar 2024 14:51:36 +0000
-Message-ID: <291897.rc1511287861@nixpkgs.nixlore.dev>
-In-Reply-To: <291897.rc1511151435@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev> <291897.rc1511151435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cdi.dynamic.nvidia: expose driverLink
+Date: Mon, 04 Mar 2024 15:50:51 +0000
+Message-ID: <291828.rc1511384756@nixpkgs.nixlore.dev>
+In-Reply-To: <291828.patch.2a63db4e6f25@nixpkgs.nixlore.dev>
+References: <291828@nixpkgs.nixlore.dev> <291828.patch.2a63db4e6f25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1511287861
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291828#discussion_r1511384756
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -24,19 +26,31 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "CONFIG_LINUX_GPIO_SPI=no"
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    "CONFIG_ENABLE_LIBPCI_PROGRAMMERS=no"
-> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-> +    "CONFIG_INTERNAL_X86=no"
-> +    "CONFIG_INTERNAL_DMI=no"
-> +    "CONFIG_RAYER_SPI=no"
-> +  ];
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit-cdi-generator/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit-cdi-generator/cdi-generate.nix
 
-I also think this changes make sense as it makes the package more robust as it not assumes make defaults. I added the suggested changes to my commit. @felixsinger please have a look if you are okay with them. If not I will revert them.
+Sanity check (using this image: https://gist.github.com/SomeoneSerge/eda63ed8b51b795ab732e678da7d0e11):
+
+```
+Loaded image: localhost/docker-pytorch:ijlfl22js4p2lqr8lm1bj2a1ynv381wn
+~/Unsorted/docker-pytorch took 2m28s
+❯ podman run --rm -it --device=nvidia.com/gpu=all docker-pytorch:ijlfl22js4p2lqr8lm1bj2a1ynv381wn python
+Python 3.11.7 (main, Dec  4 2023, 18:10:11) [GCC 13.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import torch
+>>> torch.cuda.is_available()
+False
+>>>
+❯ sudo nixos-rebuild switch
+...
+❯ podman run --rm -it --device=nvidia.com/gpu=all docker-pytorch:ijlfl22js4p2lqr8lm1bj2a1ynv381wn python
+Python 3.11.7 (main, Dec  4 2023, 18:10:11) [GCC 13.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import torch
+>>> torch.cuda.is_available()
+True
+```

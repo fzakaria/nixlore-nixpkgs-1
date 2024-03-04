@@ -1,22 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Mon, 04 Mar 2024 22:54:38 +0000
-Message-ID: <292472.rc1511901303@nixpkgs.nixlore.dev>
-In-Reply-To: <292472.patch.8612ed1ee9be@nixpkgs.nixlore.dev>
-References: <292472@nixpkgs.nixlore.dev> <292472.patch.8612ed1ee9be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tana: init at 1.0.15
+Date: Mon, 04 Mar 2024 22:55:12 +0000
+Message-ID: <292527.rc1511901714@nixpkgs.nixlore.dev>
+In-Reply-To: <292527.patch.6893d06d3e80@nixpkgs.nixlore.dev>
+References: <292527@nixpkgs.nixlore.dev> <292527.patch.6893d06d3e80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1511901303
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292527#discussion_r1511901714
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -361,6 +361,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  
->  - The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
->  
-> +- The `services.networkmanager.extraConfig` was renamed to `services.networkmanager.extraConfig` and was changed to use the ini type instead of using a multiline string.
+> diff --git a/pkgs/by-name/ta/tana/package.nix b/pkgs/by-name/ta/tana/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    substituteInPlace $out/share/applications/tana.desktop \
+> +      --replace "Exec=tana" "Exec=$out/bin/tana" \
+> +      --replace "Name=tana" "Name=Tana"
+> +    makeWrapper $out/lib/tana/Tana $out/bin/tana \
+> +      --set LD_LIBRARY_PATH ${lib.makeLibraryPath buildInputs} \
 
-Both names the same.
+It shouldn't be required to set all packages into LD_LIBRARY_PATH. Please try to reduce them

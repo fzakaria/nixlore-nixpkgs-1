@@ -1,52 +1,99 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ags: init at 1.8.0
-Date: Mon, 04 Mar 2024 14:24:42 +0000
-Message-ID: <293262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ags: init at 1.8.0
+Date: Mon, 04 Mar 2024 14:24:43 +0000
+Message-ID: <293262.patch.e494174e1834@nixpkgs.nixlore.dev>
+In-Reply-To: <293262@nixpkgs.nixlore.dev>
+References: <293262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293262/commits/e494174e18345323c47227b0d457360a5df8e855
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [ags](https://github.com/Aylur/ags), a GJS library for defining widgets.
-
-cc @Alyur
-I'm aware that there is a Nix package from upstream but I would prefer to fetch it from nixpkgs repo altogether. I just want to know if the author is cool with it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ag/ags/package.nix | 74 +++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ag/ags/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293262
-base-commit: 182053a2cf203136804bdb85dc96ac4ee0c976fa
+diff --git a/pkgs/by-name/ag/ags/package.nix b/pkgs/by-name/ag/ags/package.nix
+new file mode 100644
+index 000000000000..0076e5b0ba29
+--- /dev/null
++++ b/pkgs/by-name/ag/ags/package.nix
+@@ -0,0 +1,74 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, gobject-introspection
++, gjs
++, glib-networking
++, gnome
++, gtk-layer-shell
++, libpulseaudio
++, libsoup_3
++, networkmanager
++, upower
++, typescript
++, wrapGAppsHook
++, linux-pam
++}:
++
++buildNpmPackage rec {
++  pname = "ags";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "Aylur";
++    repo = "ags";
++    rev = "v${version}";
++    hash = "sha256-+0us1/lawDXp6RXn4ev95a99VgpsVPi2A4jwNS2O1Uo=";
++    fetchSubmodules = true;
++  };
++
++  npmDepsHash = "sha256-ucWdADdMqAdLXQYKGOXHNRNM9bhjKX4vkMcQ8q/GZ20=";
++
++  mesonFlags = [
++    (lib.mesonBool "build_types" true)
++  ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gjs
++    gobject-introspection
++    typescript
++    wrapGAppsHook
++  ];
++
++  # Most of the build inputs here are basically needed for their typelibs.
++  buildInputs = [
++    gjs
++    glib-networking
++    gnome.gnome-bluetooth
++    gtk-layer-shell
++    libpulseaudio
++    libsoup_3
++    linux-pam
++    networkmanager
++    upower
++  ];
++
++  postPatch = ''
++    chmod u+x ./post_install.sh && patchShebangs ./post_install.sh
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/Aylur/ags";
++    description = "A EWW-inspired widget system as a GJS library";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ foo-dogsquared ];
++    mainProgram = "ags";
++    platforms = platforms.linux;
++  };
++}

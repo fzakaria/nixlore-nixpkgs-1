@@ -1,27 +1,17 @@
-From: "ghthor" <ghthor@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
-Date: Mon, 04 Mar 2024 09:44:29 +0000
-Message-ID: <292873.rc1510880731@nixpkgs.nixlore.dev>
-In-Reply-To: <292873.rc1510082072@nixpkgs.nixlore.dev>
-References: <292873@nixpkgs.nixlore.dev> <292873.rc1510082072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_activity: 3.4.2 -> 3.5.0
+Date: Mon, 04 Mar 2024 09:52:46 +0000
+Message-ID: <292878.r1913878024@nixpkgs.nixlore.dev>
+In-Reply-To: <292878@nixpkgs.nixlore.dev>
+References: <292878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#discussion_r1510880731
-X-GitHub-Login: ghthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292878#pullrequestreview-1913878024
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tabby.nix b/nixos/modules/services/misc/tabby.nix
-> @@ -0,0 +1,183 @@
-> [...]
-> +
-> +    systemd = let
-> +      serviceUser = {
-> +        WorkingDirectory = "/var/lib/tabby";
-> +        StateDirectory = [ "tabby" ];
-> +        ConfigurationDirectory = [ "tabby" ];
-> +        DynamicUser = true;
-> +        User = "tabby";
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/292873/commits/7cc929f28a2f1d162b92ea6ad0777ab37bd88f25
+Reviewed-by: mausch <mausch@users.noreply.github.com>

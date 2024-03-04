@@ -1,63 +1,27 @@
-From: "Nuno Alves" <nuno.alves02@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arpwatch: init at 3.6
-Date: Mon, 04 Mar 2024 11:04:32 +0000
-Message-ID: <293208.patch.56386d2dfce5@nixpkgs.nixlore.dev>
-In-Reply-To: <293208@nixpkgs.nixlore.dev>
-References: <293208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gymnasium: temporarily disable pygame-related tests
+Date: Mon, 04 Mar 2024 11:06:09 +0000
+Message-ID: <293194.c1976331275@nixpkgs.nixlore.dev>
+In-Reply-To: <293194@nixpkgs.nixlore.dev>
+References: <293194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293208/commits/56386d2dfce5fd7164df79d6fdb38bc974d0811b
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293194#issuecomment-1976331275
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arpwatch/package.nix | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ar/arpwatch/package.nix
+Result of `nixpkgs-review pr 293194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ar/arpwatch/package.nix b/pkgs/by-name/ar/arpwatch/package.nix
-new file mode 100644
-index 000000000000..6ba36d7339d8
---- /dev/null
-+++ b/pkgs/by-name/ar/arpwatch/package.nix
-@@ -0,0 +1,38 @@
-+{ fetchurl
-+, lib
-+, libpcap
-+, stdenv
-+, system-sendmail
-+, ...
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "arpwatch";
-+  version = "3.6";
-+
-+  src = fetchurl {
-+    url = "https://ee.lbl.gov/downloads/${pname}/${pname}-${version}.tar.gz";
-+    hash = "sha256-+GUp/lf9taL/VBO8E8JFBj+Zs790JCH9MTMnIXW+gVY=";
-+  };
-+
-+  patchPhase = ''
-+    sed -i '1i#include <time.h>' report.c
-+  '';
-+
-+  preInstall = ''
-+    install -d -m 0755 $out/bin
-+    install -d -m 0755 $out/etc/rc.d
-+    install -d -m 0755 $out/share/man/man8
-+  '';
-+
-+  configureFlags = [ "--sbindir=${placeholder "out"}/bin" ];
-+
-+  buildInputs = [ libpcap system-sendmail ];
-+
-+  meta = with lib; {
-+    description = "Arpwatch tracks ethernet MAC addresses with their associated IP";
-+    homepage = "https://ee.lbl.gov/";
-+    license = licenses.bsd3;
-+    mainProgram = "arpwatch";
-+    maintainers = with maintainers; [ nalves599 ];
-+  };
-+}
+  2 packages failed to build:
+
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+
+  4 packages built:
+
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist

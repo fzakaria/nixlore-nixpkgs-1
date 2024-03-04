@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: add package tests
-Date: Mon, 04 Mar 2024 12:05:31 +0000
-Message-ID: <277530.c1976432712@nixpkgs.nixlore.dev>
-In-Reply-To: <277530@nixpkgs.nixlore.dev>
-References: <277530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: refactor to reduce downstream closure size
+Date: Mon, 04 Mar 2024 13:56:04 +0000
+Message-ID: <277224.r1914373216@nixpkgs.nixlore.dev>
+In-Reply-To: <277224@nixpkgs.nixlore.dev>
+References: <277224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277530#issuecomment-1976432712
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277224#pullrequestreview-1914373216
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1497
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

@@ -1,74 +1,73 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rizinPlugins.jsdec: 0.6.0 -> 0.7.0
-Date: Mon, 04 Mar 2024 14:30:56 +0000
-Message-ID: <293264.patch.5d7d7957fd9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rizinPlugins.rz-ghidra: 0.6.0 -> 0.7.0
+Date: Mon, 04 Mar 2024 14:30:57 +0000
+Message-ID: <293264.patch.25dd89aa8fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <293264@nixpkgs.nixlore.dev>
 References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264/commits/5d7d7957fd9d469e36b17dc240935af25c21b52c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264/commits/25dd89aa8fd08103db5e6a9ca81caa2dc7cba838
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/analysis/rizin/jsdec.nix            | 33 +++++++++++++------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ .../tools/analysis/rizin/rz-ghidra.nix        | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rizin/jsdec.nix b/pkgs/development/tools/analysis/rizin/jsdec.nix
-index df291d169eb5..a1c0bc7ed67f 100644
---- a/pkgs/development/tools/analysis/rizin/jsdec.nix
-+++ b/pkgs/development/tools/analysis/rizin/jsdec.nix
-@@ -8,28 +8,41 @@
- , openssl
+diff --git a/pkgs/development/tools/analysis/rizin/rz-ghidra.nix b/pkgs/development/tools/analysis/rizin/rz-ghidra.nix
+index d2cb95f2d962..fcc014f9944d 100644
+--- a/pkgs/development/tools/analysis/rizin/rz-ghidra.nix
++++ b/pkgs/development/tools/analysis/rizin/rz-ghidra.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ # buildInputs
+ , rizin
+@@ -15,25 +14,18 @@
+ , qtsvg
  }:
  
 -stdenv.mkDerivation rec {
-+let
-+  libquickjs = fetchFromGitHub {
-+    owner = "frida";
-+    repo = "quickjs";
-+    rev = "c81f05c9859cea5f83a80057416a0c7affe9b876";
-+    hash = "sha256-nAws0ae9kAwvCFcw/yR7XRMwU8EbHoq7kp7iBFpZEZc=";
-+  };
-+in
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "jsdec";
+   pname = "rz-ghidra";
 -  version = "0.6.0";
 +  version = "0.7.0";
  
    src = fetchFromGitHub {
      owner = "rizinorg";
-     repo = "jsdec";
+     repo = "rz-ghidra";
 -    rev = "v${version}";
--    hash = "sha256-iVaxxPBIJRhZrmejAOL/Fb4k66mGsZOBs7UikgMj5WA=";
+-    hash = "sha256-tQAurouRr6fP1tbIkfd0a9UfeYcwiU1BpjOTcooXkT0=";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-UuFA0YKH+0n4Ec3CTiSUFlKXMY4k+tooaEFJYrj6Law=";
++    hash = "sha256-W9VcKrDAh7GNRbE4eyWbtHlsYLmrjBBgVvWNyMUhlDk=";
+     fetchSubmodules = true;
    };
  
--  nativeBuildInputs = [ meson ninja pkg-config ];
--  preConfigure = ''
--    cd p
-+  postUnpack = ''
-+    cp -r --no-preserve=mode ${libquickjs} $sourceRoot/subprojects/libquickjs
-+  '';
-+
-+  postPatch = ''
-+    cp subprojects/packagefiles/libquickjs/* subprojects/libquickjs
-   '';
--  mesonFlags = [ "-Djsc_folder=.." ];
-+
-+  nativeBuildInputs = [ meson ninja pkg-config ];
-   buildInputs = [ openssl rizin ];
- 
-   meta = with lib; {
-     description = "Simple decompiler for Rizin";
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/rizinorg/rz-ghidra/pull/327/commits/eba20e2c743ed3dfc5d1be090a5018f7267baa49.patch";
+-      hash = "sha256-aoXFClXZBcOnHl+6lLYrnui7sRb3cRJQhQfNDLxHtcs=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [
+     openssl
+@@ -59,9 +51,10 @@ stdenv.mkDerivation rec {
+     # errors out with undefined symbols from Cutter
+     broken = enableCutterPlugin && stdenv.isDarwin;
+     description = "Deep ghidra decompiler and sleigh disassembler integration for rizin";
 -    homepage = src.meta.homepage;
 +    homepage = finalAttrs.src.meta.homepage;
 +    changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.src.rev}";
-     license = with licenses; [ asl20 bsd3 mit ];
+     license = licenses.lgpl3;
      maintainers = with maintainers; [ chayleaf ];
+     inherit (rizin.meta) platforms;
    };
 -}
 +})

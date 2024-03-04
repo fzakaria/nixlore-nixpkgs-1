@@ -1,17 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle: add package tests
-Date: Sun, 03 Mar 2024 22:59:23 +0000
-Message-ID: <277530.r1913142807@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 12:05:31 +0000
+Message-ID: <277530.c1976432712@nixpkgs.nixlore.dev>
 In-Reply-To: <277530@nixpkgs.nixlore.dev>
 References: <277530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277530#pullrequestreview-1913142807
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277530#issuecomment-1976432712
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1497

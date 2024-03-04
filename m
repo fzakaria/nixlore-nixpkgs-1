@@ -1,15 +1,28 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.2.2 -> 0.3.0
-Date: Mon, 04 Mar 2024 15:29:07 +0000
-Message-ID: <292359.c1976845877@nixpkgs.nixlore.dev>
-In-Reply-To: <292359@nixpkgs.nixlore.dev>
-References: <292359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: lib.asserts migrate to doc-comments
+Date: Mon, 04 Mar 2024 16:07:12 +0000
+Message-ID: <292310.rc1511409176@nixpkgs.nixlore.dev>
+In-Reply-To: <292310.rc1510179046@nixpkgs.nixlore.dev>
+References: <292310@nixpkgs.nixlore.dev> <292310.rc1510179046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292359#issuecomment-1976845877
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292310#discussion_r1511409176
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building python312Packages.xsdata fails on current master too as building its dependecy python312Packages.docformatter fails building because some of its tests fail. I have a patch which disables these tests for now and gets the two packages to build again. Should I include this here or make a seperate PR? @dotlambda
+> diff --git a/lib/asserts.nix b/lib/asserts.nix
+> @@ -2,78 +2,122 @@
+> [...]
+> -       assert assertMsg ("foo" == "bar") "foo is not bar, silly"; ""
+> -       stderr> error: foo is not bar, silly
+> +    ```nix
+> +    assertMsg false "nope"
+> +    stderr> error: nope
+> +    assert assertMsg ("foo" == "bar") "foo is not bar, silly"; ""
+> +    stderr> error: foo is not bar, silly
+> +    ```
+
+No the rendering doesn't complain. Its just that the class is not part of the comment.
+And thinking of it, i think we shouldn't add those classes and let the rendering automatically assign those.

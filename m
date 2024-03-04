@@ -1,31 +1,27 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldap-auth-sh: init at unstable-2019-02-23
-Date: Mon, 04 Mar 2024 23:58:31 +0000
-Message-ID: <293008.rc1511955513@nixpkgs.nixlore.dev>
-In-Reply-To: <293008.patch.01f523d7d3fd@nixpkgs.nixlore.dev>
-References: <293008@nixpkgs.nixlore.dev> <293008.patch.01f523d7d3fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
+Date: Mon, 04 Mar 2024 23:58:32 +0000
+Message-ID: <292873.rc1511955523@nixpkgs.nixlore.dev>
+In-Reply-To: <292873.patch.d9188fc882a4@nixpkgs.nixlore.dev>
+References: <292873@nixpkgs.nixlore.dev> <292873.patch.d9188fc882a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293008#discussion_r1511955513
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#discussion_r1511955523
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ld/ldap-auth-sh/package.nix b/pkgs/by-name/ld/ldap-auth-sh/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/nixos/modules/services/misc/tabby.nix b/nixos/modules/services/misc/tabby.nix
+> @@ -0,0 +1,203 @@
 > [...]
-> +    runHook preInstall
+> +          - `metal`: supported on darwin aarch64 machines
 > +
-> +    mkdir -p $out/bin
-> +    cp ldap-auth.sh $out/bin/ldap-auth
-> +    wrapProgram $out/bin/ldap-auth \
-> +      --prefix PATH : ${lib.makeBinPath [curlFull openldap coreutils gnused gnugrep]}
+> +          Tabby will try and determine what type of acceleration that is
+> +          already enabled in your configuration when `acceleration = null`.
 > +
-> +    runHook postInstallInstall
+> +          - nixpkgs.config.cudaSupport
+> +          - nixpkgs.config.rocmSupport
+> +          - if stdenv.isDarwin && stdenv.isAarch64
 
-```suggestion
-    runHook postInstall
-```
-
-typo?
+It's unclear what this list represents.

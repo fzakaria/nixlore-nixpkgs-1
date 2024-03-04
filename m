@@ -1,47 +1,49 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roon-server cannot be connected to, missing binaries
-Date: Mon, 04 Mar 2024 15:55:28 +0000
-Message-ID: <293282.c1976904885@nixpkgs.nixlore.dev>
-In-Reply-To: <293282@nixpkgs.nixlore.dev>
-References: <293282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.docformatter: fix disable failing tests
+Date: Mon, 04 Mar 2024 15:58:10 +0000
+Message-ID: <293284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293282#issuecomment-1976904885
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293284
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok.. so I figured this would be an easy one to submit a PR for..
+## Description of changes
 
-I started out by adding
-```
-  systemd.services.roon-server = {
-...snip...
-    path = with pkgs; [
-      gnutar
-      lbzip2
-    ];
-...snip...
-```
-(I found out `lbzip2` was needed after just adding `gnutar`).
+Some tests fail on the current master. This prevents the package to build. I disabled these tests for now until they are fixed upstream.
 
-However now it won't start because of another error:
-```
-03/04 16:51:25 Error: [appupdater] While installing update: System.ComponentModel.Win32Exception (2): An error occurred trying to start process '/tmp/7c3b03d9-6907-4f59-83b8-3d43ff8f6c1b/RoonServer/start.sh' with working directory '/nix/store/2fv65fcvdwj486d2fd9yfmxg0yysvgny-roon-server-2.0-1272/Appliance'. No such file or directory
-   at System.Diagnostics.Process.ForkAndExecProcess(ProcessStartInfo startInfo, String resolvedFilename, String[] argv, String[] envp, String cwd, Boolean setCredentials, UInt32 userId, UInt32 groupId, UInt32[] groups, Int32& stdinFd, Int32& stdoutFd, Int32& stderrFd, Boolean usesTerminal, Boolean throwOnNoExec)
-   at System.Diagnostics.Process.StartCore(ProcessStartInfo startInfo)
-   at System.Diagnostics.Process.Start()
-   at Base.DotNetChildProcess.StartImp(String filename)
-   at Base.ChildProcessBase.Start()
-   at Base.ChildProcess.Start()
-   at Sooloos.Updater.<>c__DisplayClass42_0.<InstallUpdate>b__0(Object <p0>)
-```
-Edit:
-That tmp file doesn't exist, but that could be because it was cleaned up when the process exited. The working directory definitely exists.
+## Things done
 
-I managed to intercept the bzip2 file it was trying to unpack and run the `start.sh` script from, and the `start.sh` file does exist at the expected location in `/tmp`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I  expect the "No such file or directory" is because of the `#!/bin/bash` at the top of that `start.sh` file.
+---
 
-Edit 2: It occurs to me that this might be expected behavior on NixOS if we don't want roon-server to update itself?
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293284
+base-commit: a0dd9e67a72cc40db0e677b1ca2a0a1ac02f5620

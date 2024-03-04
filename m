@@ -1,18 +1,15 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_akkoma:_3.10.4_=E2=86=92_3.11.0?=
-Date: Mon, 04 Mar 2024 17:49:31 +0000
-Message-ID: <291553.c1977142236@nixpkgs.nixlore.dev>
-In-Reply-To: <291553@nixpkgs.nixlore.dev>
-References: <291553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 2.0.1 -> 2.0.3
+Date: Mon, 04 Mar 2024 18:14:35 +0000
+Message-ID: <291469.c1977183741@nixpkgs.nixlore.dev>
+In-Reply-To: <291469@nixpkgs.nixlore.dev>
+References: <291469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291553#issuecomment-1977142236
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291469#issuecomment-1977183741
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on aarch64-linux and everything is working fine!
-
-Unrelated but is it still necessary to keep the pname as "pleroma" because of mixRelease?
-I tried changing it to "akkoma", the service is starting fine and things seem to behave normal.
+Yes, happy to set that. Out of curiosity, what affect does `meta.mainProgram` have in the build process? When I build the R library, there won't be a bin with the CLI utility.

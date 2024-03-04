@@ -1,32 +1,19 @@
-From: "stuebinm" <stuebinm@disroot.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libidn2: preserve meta information in non-bootstrap version
-Date: Mon, 04 Mar 2024 23:50:41 +0000
-Message-ID: <293347.patch.99628aa20617@nixpkgs.nixlore.dev>
-In-Reply-To: <293347@nixpkgs.nixlore.dev>
-References: <293347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] VictoriaMetrics: 1.97.1 -> 1.99.0
+Date: Mon, 04 Mar 2024 23:51:05 +0000
+Message-ID: <293328.r1915587434@nixpkgs.nixlore.dev>
+In-Reply-To: <293328@nixpkgs.nixlore.dev>
+References: <293328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293347/commits/99628aa20617c739c6134c3eff96b0a8d3ad2a18
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293328#pullrequestreview-1915587434
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently, this is lost, resulting in both lib.getExe being wrong and
-missing package information on e.g. search.nixos.org.
----
- pkgs/development/libraries/libidn2/no-bootstrap-reference.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix b/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix
-index e5922073437d..216beb5c48bd 100644
---- a/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix
-+++ b/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix
-@@ -8,6 +8,7 @@ runCommandLocal
-     passthru = {
-       inherit (libidn2) out info devdoc; # no need to touch these store paths
-     };
-+    inherit (libidn2) meta;
-   }
-   ''
-     cp -r '${libidn2.bin}' "$bin"
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

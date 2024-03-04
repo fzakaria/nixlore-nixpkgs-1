@@ -1,22 +1,22 @@
-From: "twesterhout" <twesterhout@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: 16.0.0 -> 17.0.1
-Date: Mon, 04 Mar 2024 11:08:47 +0000
-Message-ID: <291572.rc1510988669@nixpkgs.nixlore.dev>
-In-Reply-To: <291572.rc1510293903@nixpkgs.nixlore.dev>
-References: <291572@nixpkgs.nixlore.dev> <291572.rc1510293903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.asciicast: fix build
+Date: Mon, 04 Mar 2024 11:35:08 +0000
+Message-ID: <291604.rc1511018237@nixpkgs.nixlore.dev>
+In-Reply-To: <291604.rc1510406080@nixpkgs.nixlore.dev>
+References: <291604@nixpkgs.nixlore.dev> <291604.rc1510406080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291572#discussion_r1510988669
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291604#discussion_r1511018237
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-> @@ -84,6 +87,7 @@ stdenv.mkDerivation rec {
->      libjpeg
->      eigen
->      openblas
-> +    flatbuffers
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -309,6 +309,7 @@ let
+>    };
+>  
+>    packagesWithNativeBuildInputs = {
+> +    asciicast = [ pkgs.lzma.dev pkgs.bzip2.dev pkgs.zlib.dev pkgs.icu.dev ];
 
-Thanks @symphorien. Moved flatbuffers to `nativeBuildInputs` and set `strictDeps=true`. Tests pass for me locally.
+Ok, I thought that these were only needed to compile the package itself, so they’re needed at runtime as well? Where do you see that?

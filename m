@@ -1,19 +1,19 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 3.97.44 -> 3.98.16
-Date: Mon, 04 Mar 2024 06:03:32 +0000
-Message-ID: <293174.r1913434430@nixpkgs.nixlore.dev>
-In-Reply-To: <293174@nixpkgs.nixlore.dev>
-References: <293174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "writers: add support for wrapping"
+Date: Mon, 04 Mar 2024 06:05:44 +0000
+Message-ID: <293181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293174#pullrequestreview-1913434430
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293181
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#291854
 
-Tested, working for me. :shipit:
+Unexplained huge rebuild merged directly to master.
 
-Reviewed-by: mjm <mjm@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293181
+base-commit: 0d58a849c9c0c6ba8102f0968aa07a64e10eca6e

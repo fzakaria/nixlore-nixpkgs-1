@@ -1,48 +1,42 @@
-From: "Patka" <patka@patka.dev>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 11.0.3 -> 11.0.4
-Date: Mon, 04 Mar 2024 14:36:31 +0000
-Message-ID: <293266.patch.8e8d1352f85d@nixpkgs.nixlore.dev>
-In-Reply-To: <293266@nixpkgs.nixlore.dev>
-References: <293266@nixpkgs.nixlore.dev>
+Subject: Documentation: top-down guide comparing the two main approaches to language-specific frameworks
+Date: Mon, 04 Mar 2024 14:44:18 +0000
+Message-ID: <293267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293266/commits/8e8d1352f85d84aca3810dfdee5bae9c7be988bc
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293267
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/sebastianbergmann/phpunit/compare/11.0.3...11.0.4
----
- pkgs/by-name/ph/phpunit/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## Problem
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 0bbe3a961896..11077d951240 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -1,17 +1,20 @@
--{ lib, fetchFromGitHub, php }:
-+{ lib
-+, fetchFromGitHub
-+, php
-+}:
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "phpunit";
--  version = "11.0.3";
-+  version = "11.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     rev = finalAttrs.version;
--    hash = "sha256-ASeALfqcDUoK2PSl88AJ3UgrLdesuH1o5UNq+ceGbxI=";
-+    hash = "sha256-ucUDeiqz8QkCsKM/SfHVjJSnfs0TRaV04CTKepSzyo0=";
-   };
- 
--  vendorHash = "sha256-2rG0ERgI5oVW3MuU8yFwgssoWX6zwUwXpro2IVkX7ac=";
-+  vendorHash = "sha256-0jbSUIT4Eh1lWu11REgE4ilGlw1zuawXeKCPBHnoxdk=";
- 
-   meta = {
-     changelog = "https://github.com/sebastianbergmann/phpunit/blob/${finalAttrs.version}/ChangeLog-${lib.versions.majorMinor finalAttrs.version}.md";
+there are two competing methods to building packages that have a language-specific list of declared dependancies:
+* run a `*2nix` command, converting each of these dependencies into a separate derivation (eg. buildRustCrate)
+* run the normal language toolchain, either relying on the language-specific dependency locking mechanism, or a fixed-output derivation (eg. buildRustPackage)
+
+there should be a section explaining the advantages and disadvantages of both, and when each should be used.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293267

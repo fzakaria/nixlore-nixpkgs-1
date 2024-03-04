@@ -1,15 +1,27 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add assertions for migration to `extraConfig`/`configPackages`
-Date: Mon, 04 Mar 2024 13:44:44 +0000
-Message-ID: <291946.c1976614024@nixpkgs.nixlore.dev>
-In-Reply-To: <291946@nixpkgs.nixlore.dev>
-References: <291946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Mon, 04 Mar 2024 14:21:04 +0000
+Message-ID: <291897.rc1511241915@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.rc1511151435@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.rc1511151435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291946#issuecomment-1976614024
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1511241915
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leonm1 created #293248 to document this breaking change in the release notes of 24.05. Thanks for bringing the release notes to my attention
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -24,19 +26,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "CONFIG_LINUX_GPIO_SPI=no"
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    "CONFIG_ENABLE_LIBPCI_PROGRAMMERS=no"
+> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+> +    "CONFIG_INTERNAL_X86=no"
+> +    "CONFIG_INTERNAL_DMI=no"
+> +    "CONFIG_RAYER_SPI=no"
+> +  ];
+
+It has the advantage of being explicit and not relying on hidden defaults - think in the hypothesis that in a future release they mark all such add-ons as "disabled by default".

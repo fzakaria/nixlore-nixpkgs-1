@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nomacs: 3.17.2287 -> 3.17.2295
-Date: Mon, 04 Mar 2024 20:07:40 +0000
-Message-ID: <292808.c1977368402@nixpkgs.nixlore.dev>
-In-Reply-To: <292808@nixpkgs.nixlore.dev>
-References: <292808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: init at 469d
+Date: Mon, 04 Mar 2024 20:14:39 +0000
+Message-ID: <292888.c1977378659@nixpkgs.nixlore.dev>
+In-Reply-To: <292888@nixpkgs.nixlore.dev>
+References: <292888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292808#issuecomment-1977368402
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292888#issuecomment-1977378659
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uploaded a fix.
+@Atemu , please re-review.

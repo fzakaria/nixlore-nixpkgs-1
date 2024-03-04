@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "OmerFarukOruc" <OmerFarukOruc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages: Enable tests in some postgres dependent packages
-Date: Sun, 03 Mar 2024 14:59:32 +0000
-Message-ID: <278926.c1975189493@nixpkgs.nixlore.dev>
-In-Reply-To: <278926@nixpkgs.nixlore.dev>
-References: <278926@nixpkgs.nixlore.dev>
+Subject: Re: Package request: realvnc-vnc-server
+Date: Mon, 04 Mar 2024 14:41:08 +0000
+Message-ID: <278897.c1976736313@nixpkgs.nixlore.dev>
+In-Reply-To: <278897@nixpkgs.nixlore.dev>
+References: <278897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278926#issuecomment-1975189493
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278897#issuecomment-1976736313
+X-GitHub-Login: OmerFarukOruc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, thank you!
+i second this.

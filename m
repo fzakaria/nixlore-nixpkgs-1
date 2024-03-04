@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2024.02.25 -> 2024.03.02
-Date: Mon, 04 Mar 2024 01:23:37 +0000
-Message-ID: <293141.patch.ac2eed444cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <293141@nixpkgs.nixlore.dev>
-References: <293141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.guidance: 0.1.6 -> 0.1.11
+Date: Mon, 04 Mar 2024 01:25:26 +0000
+Message-ID: <293140.c1975492173@nixpkgs.nixlore.dev>
+In-Reply-To: <293140@nixpkgs.nixlore.dev>
+References: <293140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293141/commits/ac2eed444cf0f954b176e943ed16a30662afdd89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293140#issuecomment-1975492173
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 293140` at 6b6eaf83 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index 15fd7b88b394..6a8d491480ea 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2024.02.25";
-+  version = "2024.03.02";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    hash = "sha256-xaVmK7q10gxN69bGsFEIc01izSbu1m6IyMJWBN6kSzA=";
-+    hash = "sha256-LWVU6OZc4hTjYY7Q8zjlR4vMqRc2Y+8QGFST543FR1I=";
-   };
- 
-   meta = with lib; {
+  1 package marked as broken and skipped:
+
+- python312Packages.guidance
+
+  1 package built successfully:
+
+- python311Packages.guidance
+
+--------
+
+Result of `nixpkgs-review pr 293140` at 6b6eaf83 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python312Packages.guidance
+
+  1 package failed to build:
+
+- python311Packages.guidance <https://gist.github.com/natsukium/a188232884e77d1403fb3d25d21df6b5>

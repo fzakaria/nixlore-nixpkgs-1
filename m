@@ -1,53 +1,30 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libidn & libidn2: add meta.mainProgram
-Date: Mon, 04 Mar 2024 23:50:38 +0000
-Message-ID: <293347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libidn: add meta.mainProgram
+Date: Mon, 04 Mar 2024 23:50:39 +0000
+Message-ID: <293347.patch.698efa940c70@nixpkgs.nixlore.dev>
+In-Reply-To: <293347@nixpkgs.nixlore.dev>
+References: <293347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293347/commits/698efa940c7082844faf2f7f33b79b7794ef099a
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds `meta.mainProgram` information to both `libidn` and `libidn2` (their executables being `idn` and `idn2`, respectively), so that `lib.getExe` will give the correct result.
-
-For `libidn2`, it also adds an `inherit` in the non-bootstrap version's wrapper script to preserve meta information, which is only set on the bootstrap version, which (apart from preventing `meta.mainProgram` to work) currently also means meta information for that package gets lost and is missing on e.g. https://search.nixos.org/packages?query=libidn2.
-
-(actual derivation-wise, this is a no-op)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libidn/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293347
-base-commit: 0bb74f147bd0adaef1b69964c451c7a1f497098f
+diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
+index da37ef781b35..59cacfc4466e 100644
+--- a/pkgs/development/libraries/libidn/default.nix
++++ b/pkgs/development/libraries/libidn/default.nix
+@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+       included.
+     '';
+ 
++    mainProgram = "idn";
+     license = lib.licenses.lgpl2Plus;
+     pkgConfigModules = [ "libidn" ];
+     platforms = lib.platforms.all;

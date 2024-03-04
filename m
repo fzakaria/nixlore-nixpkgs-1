@@ -1,21 +1,22 @@
-From: "mrjones2014" <mrjones2014@users.noreply.github.com>
+From: "tiredcisadmin" <tiredcisadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: ollama and ollama-webui as NixOS modules
-Date: Mon, 04 Mar 2024 11:44:34 +0000
-Message-ID: <273556.c1976396386@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 16:22:24 +0000
+Message-ID: <273556.c1976961973@nixpkgs.nixlore.dev>
 In-Reply-To: <273556@nixpkgs.nixlore.dev>
 References: <273556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273556#issuecomment-1976396386
-X-GitHub-Login: mrjones2014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273556#issuecomment-1976961973
+X-GitHub-Login: tiredcisadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are people still interested in having this in nixpkgs?
+I am running it in a container. I do not have a GPU, be there is GPU support, though people have reported a lot of issues getting it working. It seems to be improving, and I wish I could remember if it was on Github or in the Discord, but I'm pretty sure there was a fix for using GPU with Podman. I would recommend asking in the Discord, there are several helpful members. 
 
-I am very interested. I plan to set it up on my home server with NixOS (just haven't gotten around to fixing my server and installing NixOS on it yet).
+[For GPU Support](https://docs.openwebui.com/getting-started/#:~:text=For%20GPU%20Support%3A%20Use%20an%20additional%20Docker%20Compose%20file%3A)
 
-> Is anybody running this in a container instead?
+[Installing with Podman](https://docs.openwebui.com/getting-started/#installing-with-podman)
 
-Currently I'm running it in a Podman container. It works, however there's no GPU support for the containerized version.
+Might be useful...
+https://blog.machinezoo.com/Local_LLMs_on_linux_with_ollama

@@ -1,46 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.microsoft-kiota-serialization-json: init at 1.0.0
-Date: Mon, 04 Mar 2024 16:04:40 +0000
-Message-ID: <293286.patch.286cafa53513@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.microsoft-kiota-serialization-text: init at 1.0.0
+Date: Mon, 04 Mar 2024 16:04:41 +0000
+Message-ID: <293286.patch.6ee07b75524c@nixpkgs.nixlore.dev>
 In-Reply-To: <293286@nixpkgs.nixlore.dev>
 References: <293286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293286/commits/286cafa53513956b0544e73d0c64b415efab3505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293286/commits/6ee07b75524ca621c41cdbfca022daf7cebf78e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JSON serialization implementation for Kiota clients in Python
+Text serialization implementation for Kiota generated clients in Python
 
-https://github.com/microsoft/kiota-serialization-json-python
+https://github.com/microsoft/kiota-serialization-text-python
 ---
- .../default.nix                               | 58 +++++++++++++++++++
+ .../default.nix                               | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
+diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
 new file mode 100644
-index 000000000000..40840436fa01
+index 000000000000..64e00d477875
 --- /dev/null
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
 +, microsoft-kiota-abstractions
-+, pendulum
 +, pytest-asyncio
 +, pytest-mock
 +, pytestCheckHook
++, python-dateutil
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "kiota-serialization-json";
++  pname = "kiota-serialization-text";
 +  version = "1.0.0";
 +  pyproject = true;
 +
@@ -48,9 +48,9 @@ index 000000000000..40840436fa01
 +
 +  src = fetchFromGitHub {
 +    owner = "microsoft";
-+    repo = "kiota-serialization-json-python";
++    repo = "kiota-serialization-text-python";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-DhuDIRTm6xATnXpQ+xLpMuaBcWxZHdr8dO1Rl8OvCKQ=";
++    hash = "sha256-jPuRfvqO4n5/PjSOS5NMCawaYRhXmrZtfg6LgYFCv7o=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -59,7 +59,7 @@ index 000000000000..40840436fa01
 +
 +  propagatedBuildInputs = [
 +    microsoft-kiota-abstractions
-+    pendulum
++    python-dateutil
 +  ];
 +
 +  nativeCheckInputs = [
@@ -69,31 +69,26 @@ index 000000000000..40840436fa01
 +  ];
 +
 +  pythonImportsCheck = [
-+    "kiota_serialization_json"
-+  ];
-+
-+  disabledTests = [
-+    # Test compare an output format
-+    "test_parse_union_type_complex_property1"
++    "kiota_serialization_text"
 +  ];
 +
 +  meta = with lib; {
-+    description = "JSON serialization implementation for Kiota clients in Python";
-+    homepage = "https://github.com/microsoft/kiota-serialization-json-python";
-+    changelog = "https://github.com/microsoft/kiota-serialization-json-python/blob/${version}/CHANGELOG.md";
++    description = "Text serialization implementation for Kiota generated clients in Python";
++    homepage = "https://github.com/microsoft/kiota-serialization-text-python";
++    changelog = "https://github.com/microsoft/kiota-serialization-text-python/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4a3456fc244..8e67c569a3d8 100644
+index 8e67c569a3d8..17466cf80ae3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7186,6 +7186,8 @@ self: super: with self; {
+@@ -7188,6 +7188,8 @@ self: super: with self; {
  
-   microsoft-kiota-http = callPackage ../development/python-modules/microsoft-kiota-http { };
+   microsoft-kiota-serialization-json = callPackage ../development/python-modules/microsoft-kiota-serialization-json { };
  
-+  microsoft-kiota-serialization-json = callPackage ../development/python-modules/microsoft-kiota-serialization-json { };
++  microsoft-kiota-serialization-text = callPackage ../development/python-modules/microsoft-kiota-serialization-text { };
 +
    midiutil = callPackage ../development/python-modules/midiutil { };
  

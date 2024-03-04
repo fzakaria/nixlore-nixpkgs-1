@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: add workaround for https://github.com/NixOS/nix/issues/9487
-Date: Sun, 03 Mar 2024 22:18:33 +0000
-Message-ID: <278064.r1913134486@nixpkgs.nixlore.dev>
-In-Reply-To: <278064@nixpkgs.nixlore.dev>
-References: <278064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-fcitx5: init at 2022-10-05
+Date: Mon, 04 Mar 2024 03:07:50 +0000
+Message-ID: <278312.c1975579390@nixpkgs.nixlore.dev>
+In-Reply-To: <278312@nixpkgs.nixlore.dev>
+References: <278312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278064#pullrequestreview-1913134486
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278312#issuecomment-1975579390
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This is a really nasty gotcha. I ran the provided test and examined the newly generated configuration file, and it looks right to me.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+There was a pr here: https://github.com/NixOS/nixpkgs/pull/267341

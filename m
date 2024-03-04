@@ -1,47 +1,74 @@
-From: "ztmzzz" <ztmzzz@users.noreply.github.com>
+From: "ztmzzz" <ztmzzz@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trzsz: init trzsz series
-Date: Mon, 04 Mar 2024 10:32:39 +0000
-Message-ID: <293203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trzsz-go: init at 1.1.7
+Date: Mon, 04 Mar 2024 10:32:40 +0000
+Message-ID: <293203.patch.79c8b8b82e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <293203@nixpkgs.nixlore.dev>
+References: <293203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293203/commits/79c8b8b82e7a221aab91a6ff35edcd351f98eecb
 X-GitHub-Login: ztmzzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix      | 11 +++++++++++
+ pkgs/by-name/tr/trzsz-go/package.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trzsz-go/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293203
-base-commit: cd8e7e7fbbc9a594b4fd3337ef84dd2c6454a93b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 35e7ff665bcf..dcb2e3cd2b2f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21646,6 +21646,17 @@
+     githubId = 332534;
+     name = "Zach Shipko";
+   };
++  ztmzzz = {
++    email = "ztmzzz@163.com";
++    github = "ztmzzz";
++    githubId = 41851415;
++    name = "Tianming Zhang";
++    keys = [
++      {
++        fingerprint = "6050 2DA5 AB4A 21D0 16D6  2F9E 1767 7378 51AB 1893";
++      }
++    ];
++  };
+   ztzg = {
+     email = "dd@crosstwine.com";
+     github = "ztzg";
+diff --git a/pkgs/by-name/tr/trzsz-go/package.nix b/pkgs/by-name/tr/trzsz-go/package.nix
+new file mode 100644
+index 000000000000..ab5c5c7d408b
+--- /dev/null
++++ b/pkgs/by-name/tr/trzsz-go/package.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "trzsz-go";
++  version = "1.1.7";
++
++  src = fetchFromGitHub {
++    owner = "trzsz";
++    repo = "trzsz-go";
++    rev = "v${version}";
++    hash = "sha256-E9mp41bhBoRZCXFkLNn/ZV1XZeDf0KzbXOhVxt0bFF4=";
++  };
++
++  vendorHash = "sha256-XSVN2Qv3DXiAVZGxyCJoQoFKAPQMHp6j8f+MYfbOw/w=";
++
++  meta = with lib; {
++    description = "Makes all terminals that support local shell to support trzsz";
++    homepage = "https://github.com/trzsz/trzsz-go";
++    license = licenses.mit;
++    maintainers = [maintainers.ztmzzz];
++    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
++  };
++}

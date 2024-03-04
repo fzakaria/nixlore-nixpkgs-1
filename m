@@ -1,17 +1,17 @@
-From: "jgoux" <jgoux@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.16.10 -> 0.17.1
-Date: Mon, 04 Mar 2024 06:23:20 +0000
-Message-ID: <293111.r1913454128@nixpkgs.nixlore.dev>
-In-Reply-To: <293111@nixpkgs.nixlore.dev>
-References: <293111@nixpkgs.nixlore.dev>
+Subject: Re: `gopls` can not work in project with go mod `go 1.22`
+Date: Mon, 04 Mar 2024 06:24:56 +0000
+Message-ID: <293180.c1975816479@nixpkgs.nixlore.dev>
+In-Reply-To: <293180@nixpkgs.nixlore.dev>
+References: <293180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293111#pullrequestreview-1913454128
-X-GitHub-Login: jgoux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293180#issuecomment-1975816479
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+thoughts @SuperSandro2000 ? ( as gopls maintainer )
 
-Reviewed-by: jgoux <jgoux@users.noreply.github.com>
+EDIT, for some reason i though you were sole maintainer, but then i realised i confused `gopls` with `golangci-lint-langserver`

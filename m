@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] deploy-rs: unstable-2023-12-20 -> unstable-2024-02-16
-Date: Mon, 04 Mar 2024 16:48:47 +0000
-Message-ID: <293293.r1914813119@nixpkgs.nixlore.dev>
-In-Reply-To: <293293@nixpkgs.nixlore.dev>
-References: <293293@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KDE Connect Incompatible Version
+Date: Mon, 04 Mar 2024 16:50:26 +0000
+Message-ID: <293184.c1977032430@nixpkgs.nixlore.dev>
+In-Reply-To: <293184@nixpkgs.nixlore.dev>
+References: <293184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293293#pullrequestreview-1914813119
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293184#issuecomment-1977032430
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This fixed the issue, but there should have been a notice or warning or an error like “libsForQt5” is replaced by “kdePackages” like nix always does… Should I close the issue?
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Ideally some kind of message / warning could be given, but probably not straight forward to implement. I think issue can be closed.

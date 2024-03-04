@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 1.4.12 -> 1.4.13
-Date: Mon, 04 Mar 2024 20:51:59 +0000
-Message-ID: <293324.patch.a7683997450b@nixpkgs.nixlore.dev>
-In-Reply-To: <293324@nixpkgs.nixlore.dev>
-References: <293324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: 0.11.1 -> 0.13.1
+Date: Mon, 04 Mar 2024 20:56:40 +0000
+Message-ID: <293272.rc1511780000@nixpkgs.nixlore.dev>
+In-Reply-To: <293272.rc1511323585@nixpkgs.nixlore.dev>
+References: <293272@nixpkgs.nixlore.dev> <293272.rc1511323585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293324/commits/a7683997450b70f68cb1a60576802508ce4a1b5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293272#discussion_r1511780000
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/teams-for-linux/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -8,22 +8,21 @@
+> [...]
+> -  vendorHash = "sha256-+ORwa3+tkVJ9KU+9URg+1lyHoL1swxg6DG5ex8HjigE=";
+> +  vendorHash = "sha256-KbmovAnejShyVclF4IcZ9ckUOWysfEz3DFqE8OxlzI0=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    # install shell completions
+>    postInstall = ''
+> -    echo "yes" | ${php}/bin/php $out/share/php/castor/bin/castor
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index 2e9ed7aa78a9..67fa404adb67 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -19,18 +19,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "teams-for-linux";
--  version = "1.4.12";
-+  version = "1.4.13";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LrFF61D2b9+FWnVkb9MYxBJQxMtejuOmGTEtfSj1No4=";
-+    hash = "sha256-6e3AFfjm/ajC+StldG92FyC2C5usAOUoZSqihQC9fKw=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-Z2vnLr14F/Etuq9yWH7ygQwa54an7v99LbU3gPcEuII=";
-+    hash = "sha256-wyQi1F7TV4TQZFdqRLfo4f90pCaJeRrmNgU8UfY9FjQ=";
-   };
- 
-   nativeBuildInputs = [ yarn prefetch-yarn-deps nodejs copyDesktopItems makeWrapper ];
+Nvm, I think I'm going to close this PR since I'm not confident about it and lack the energy to debug things. If we leave it as is and just update to the new version we get an error. But with this PR the completions are empty. So that's also not working properly.
+
+it deserves more attention, which I can't give it at the moment.

@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: unstable-2024-01-05 -> unstable-2024-02-23
-Date: Mon, 04 Mar 2024 14:34:42 +0000
-Message-ID: <291272.c1976718939@nixpkgs.nixlore.dev>
-In-Reply-To: <291272@nixpkgs.nixlore.dev>
-References: <291272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/homepage-dashboard: support structured config
+Date: Mon, 04 Mar 2024 14:49:26 +0000
+Message-ID: <291554.c1976754479@nixpkgs.nixlore.dev>
+In-Reply-To: <291554@nixpkgs.nixlore.dev>
+References: <291554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291272#issuecomment-1976718939
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291554#issuecomment-1976754479
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that https://github.com/NixOS/nixpkgs/pull/291591 is mastered, it should happen automatically I suppose.
+@SuperSandro2000 I should add, I'll work on a patch upstream that will make the log file optional, which would remove the need for the patch, but in the mean time I think the patch is simple enough and shouldn't cause any issues.

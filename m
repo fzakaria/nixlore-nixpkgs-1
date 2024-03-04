@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/db-rest: init
-Date: Mon, 26 Feb 2024 11:48:26 +0000
-Message-ID: <268133.c1963959650@nixpkgs.nixlore.dev>
-In-Reply-To: <268133@nixpkgs.nixlore.dev>
-References: <268133@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_handbrake_1.6.1_=E2=86=92_1.7.3?=
+Date: Mon, 04 Mar 2024 11:37:45 +0000
+Message-ID: <268104.c1976385052@nixpkgs.nixlore.dev>
+In-Reply-To: <268104@nixpkgs.nixlore.dev>
+References: <268104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268133#issuecomment-1963959650
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268104#issuecomment-1976385052
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else missing to get this merged?
+Revised to 1.7.3

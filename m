@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: fix default configuration file paths
-Date: Mon, 04 Mar 2024 04:46:45 +0000
-Message-ID: <292992.r1913353295@nixpkgs.nixlore.dev>
-In-Reply-To: <292992@nixpkgs.nixlore.dev>
-References: <292992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynvml: remove dependency on cudatoolkit
+Date: Mon, 04 Mar 2024 04:51:07 +0000
+Message-ID: <293036.c1975718708@nixpkgs.nixlore.dev>
+In-Reply-To: <293036@nixpkgs.nixlore.dev>
+References: <293036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292992#pullrequestreview-1913353295
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293036#issuecomment-1975718708
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested, seems otherwise fine
+Without `cudatoolkit` `pynvml.nvmlInit()` throws an error due to missing `libnvidia-ml.so.1`, so I think the proposed change doesn't make sense.

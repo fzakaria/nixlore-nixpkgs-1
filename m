@@ -1,49 +1,102 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pacman: 6.0.2 -> 6.1.0
-Date: Mon, 04 Mar 2024 11:44:45 +0000
-Message-ID: <293214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pacman: 6.0.2 -> 6.1.0
+Date: Mon, 04 Mar 2024 11:44:46 +0000
+Message-ID: <293214.patch.8195cd8227b6@nixpkgs.nixlore.dev>
+In-Reply-To: <293214@nixpkgs.nixlore.dev>
+References: <293214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293214/commits/8195cd8227b62734ef632ebaa58305cf439075f3
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.archlinux.org/pacman/pacman/-/releases/v6.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package-management/pacman/default.nix     | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293214
-base-commit: 6165e21e24eb922cbb043517acf51e3ce24f7ffc
+diff --git a/pkgs/tools/package-management/pacman/default.nix b/pkgs/tools/package-management/pacman/default.nix
+index 800e392f0f24..90252dca9cb2 100644
+--- a/pkgs/tools/package-management/pacman/default.nix
++++ b/pkgs/tools/package-management/pacman/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+-, fetchpatch
+-, fetchurl
++, fetchFromGitLab
+ , asciidoc
+ , binutils
+ , coreutils
+@@ -39,19 +38,23 @@
+ , sysHookDir ? "/usr/share/libalpm/hooks/"
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (final: {
+   pname = "pacman";
+-  version = "6.0.2";
++  version = "6.1.0";
+ 
+-  src = fetchurl {
+-    url = "https://sources.archlinux.org/other/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-fY4+jFEhrsCWXfcfWb7fRgUsbPFPljZcRBHsPeCkwaU=";
++  src = fetchFromGitLab {
++    domain = "gitlab.archlinux.org";
++    owner = "pacman";
++    repo = "pacman";
++    rev = "v${final.version}";
++    hash = "sha256-uHBq1A//YSqFATlyqjC5ZgmvPkNKqp7sVew+nbmLH78=";
+   };
+ 
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+     asciidoc
++    gettext
+     installShellFiles
+     libarchive
+     makeWrapper
+@@ -71,11 +74,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./dont-create-empty-dirs.patch
+-    # Add keyringdir meson option to configure the keyring directory
+-    (fetchpatch {
+-      url = "https://gitlab.archlinux.org/pacman/pacman/-/commit/79bd512181af12ec80fd8f79486fc9508fa4a1b3.patch";
+-      hash = "sha256-ivTPwWe06Q5shn++R6EY0x3GC0P4X0SuC+F5sndfAtM=";
+-    })
+   ];
+ 
+   postPatch = let compressionTools = [
+@@ -93,16 +91,16 @@ stdenv.mkDerivation rec {
+     substituteInPlace meson.build \
+       --replace "install_dir : SYSCONFDIR" "install_dir : '$out/etc'" \
+       --replace "join_paths(DATAROOTDIR, 'libalpm/hooks/')" "'${sysHookDir}'" \
+-      --replace "join_paths(PREFIX, DATAROOTDIR, get_option('keyringdir'))" "'\$KEYRING_IMPORT_DIR'"
++      --replace "join_paths(PREFIX, DATAROOTDIR, get_option('keyringdir'))" "'\$KEYRING_IMPORT_DIR'" \
++      --replace "join_paths(SYSCONFDIR, 'makepkg.conf.d/')" "'$out/etc/makepkg.conf.d/'"
+     substituteInPlace doc/meson.build \
+       --replace "/bin/true" "${coreutils}/bin/true"
+     substituteInPlace scripts/repo-add.sh.in \
+       --replace bsdtar "${libarchive}/bin/bsdtar"
+     substituteInPlace scripts/pacman-key.sh.in \
+       --replace "local KEYRING_IMPORT_DIR='@keyringdir@'" "" \
+-      --subst-var-by keyringdir '\$KEYRING_IMPORT_DIR' \
+-      --replace "--batch --check-trustdb" "--batch --check-trustdb --allow-weak-key-signatures"
+-  ''; # the line above should be removed once Arch migrates to gnupg 2.3.x
++      --subst-var-by keyringdir '\$KEYRING_IMPORT_DIR'
++  '';
+ 
+   mesonFlags = [
+     "--sysconfdir=/etc"
+@@ -132,6 +130,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://gitlab.archlinux.org/pacman/pacman/-/raw/v${version}/NEWS";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
++    mainProgram = "pacman";
+     maintainers = with maintainers; [ samlukeyes123 ];
+   };
+-}
++})

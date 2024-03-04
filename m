@@ -1,42 +1,31 @@
 From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.shapely: alphabetical ordering of parameters
-Date: Mon, 04 Mar 2024 12:53:03 +0000
-Message-ID: <293237.patch.fdc2bb0e982d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.shapely: modernize build function configuration
+Date: Mon, 04 Mar 2024 12:53:04 +0000
+Message-ID: <293237.patch.391634c3434f@nixpkgs.nixlore.dev>
 In-Reply-To: <293237@nixpkgs.nixlore.dev>
 References: <293237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293237/commits/fdc2bb0e982d28cb73cc4f46b08251e7a9e14198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293237/commits/391634c3434fd98f708b78a9339efc6149366e86
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shapely/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/shapely/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-index 822cab758328..785cacb320ae 100644
+index 785cacb320ae..3db9ce9e2af6 100644
 --- a/pkgs/development/python-modules/shapely/default.nix
 +++ b/pkgs/development/python-modules/shapely/default.nix
-@@ -1,15 +1,16 @@
- { lib
- , stdenv
- , buildPythonPackage
--, pythonOlder
- , fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+
- , cython
- , geos
-+, numpy
- , oldest-supported-numpy
- , setuptools
- , wheel
--, numpy
--, pytestCheckHook
- }:
- 
+@@ -16,7 +16,7 @@
  buildPythonPackage rec {
+   pname = "shapely";
+   version = "2.0.3";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 

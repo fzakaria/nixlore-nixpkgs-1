@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: init at 469d
-Date: Mon, 04 Mar 2024 09:19:05 +0000
-Message-ID: <292888.rc1510838245@nixpkgs.nixlore.dev>
-In-Reply-To: <292888.patch.91797cc88085@nixpkgs.nixlore.dev>
-References: <292888@nixpkgs.nixlore.dev> <292888.patch.91797cc88085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Implement runtime-substitution JSON format
+Date: Mon, 04 Mar 2024 09:36:04 +0000
+Message-ID: <293034.rc1510867310@nixpkgs.nixlore.dev>
+In-Reply-To: <293034.patch.6ebacf82d254@nixpkgs.nixlore.dev>
+References: <293034@nixpkgs.nixlore.dev> <293034.patch.6ebacf82d254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292888#discussion_r1510838245
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293034#discussion_r1510867310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-> @@ -0,0 +1,96 @@
+> diff --git a/nixos/tests/hedgedoc.nix b/nixos/tests/hedgedoc.nix
+> @@ -45,20 +38,21 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
 > [...]
-> +  nativeBuildInputs = [
-> +    libgcc
-> +    wxGTK32
-> +    SDL2
-> +    libGL
-> +    openal
-> +    libmpg123
-> +    libxmp
+>        services = {
+>          hedgedoc = {
+>            enable = true;
+>            settings.db = {
+>              dialect = "postgres";
+>              user = "hedgedoc";
+> -            password = "$DB_PASSWORD";
+> +            password = lib.stringFromRuntimeFile "/run/secrets/hedgedoc-db-password";
 
-These don't run executables during the build, do they? `buildInputs`.
+This is not a great example as we can just set the CMD_DB_PASSWORD env and avoid this all together.

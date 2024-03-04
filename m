@@ -1,24 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openai-triton: update to v2.2.0 pass compiler and libcuda paths to runtime
-Date: Mon, 04 Mar 2024 10:38:43 +0000
-Message-ID: <292996.rc1510950830@nixpkgs.nixlore.dev>
-In-Reply-To: <292996.rc1510278597@nixpkgs.nixlore.dev>
-References: <292996@nixpkgs.nixlore.dev> <292996.rc1510278597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_universal-android-debloater_0.6.2_=E2=86=92?= =?utf-8?q?_1.0.2?=
+Date: Mon, 04 Mar 2024 11:35:53 +0000
+Message-ID: <292791.c1976382141@nixpkgs.nixlore.dev>
+In-Reply-To: <292791@nixpkgs.nixlore.dev>
+References: <292791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292996#discussion_r1510950830
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292791#issuecomment-1976382141
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -111,6 +112,11 @@ buildPythonPackage rec {
->      # Use our linker flags
->      substituteInPlace python/triton/common/build.py \
->        --replace '${oldStr}' '${newStr}'
-> +    # triton/common/build.py will be called both on build, and sometimes in runtime. This is cursed.
-> +    substituteInPlace python/triton/common/build.py \
-> +      --replace 'os.getenv("TRITON_LIBCUDA_PATH")' '"${cudaPackages.cuda_cudart}/lib"'
+> care to elab?
 
-Well we should open an issue asking for a more fine-grained support. Note they do not use the variable on `master` any more, but use `whereis` which is also platform-specific: https://github.com/feihugis/triton/blob/a9d1935e795cf28aa3c3be8ac5c14723e6805de5/python/triton/compiler.py#L1354-L1357
+Sure. Just try to run it, it'll always show "updating lists" in UI and in stdout it'll print parser errors.

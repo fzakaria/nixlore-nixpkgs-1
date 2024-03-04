@@ -1,29 +1,38 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS module request: sunshine
-Date: Mon, 04 Mar 2024 17:18:59 +0000
-Message-ID: <293298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.microsoft-kiota-http: init at 1.3.0, python311Packages.microsoft-kiota-authentication-azure: init at 1.0.0
+Date: Mon, 04 Mar 2024 17:20:57 +0000
+Message-ID: <293286.c1977091768@nixpkgs.nixlore.dev>
+In-Reply-To: <293286@nixpkgs.nixlore.dev>
+References: <293286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293298
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293286#issuecomment-1977091768
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 293286` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sunshine has already been packaged here in nixpkgs: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/sunshine/default.nix
+  20 packages built:
 
-But it doesn't come out of the box just by `nix run nixpkgs#sunshine`, according to https://www.reddit.com/r/NixOS/comments/19137rt/getting_sunshine_to_run/ and https://www.reddit.com/r/NixOS/comments/12bjfam/sunshine_error/ and https://discourse.nixos.org/t/sunshine-self-hosted-game-stream/25608 , at least it needs a `security.wrappers` and maybe `boot.kernelModules = [ "uinput" ];` . It would be better if we could add a NixOS module for it to make it availale just by sth. like `services.sunshine.enable` or `programs.sunshine.enable` .
-
-CC maintainer @devusb
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293298
+- python311Packages.microsoft-kiota-abstractions
+- python311Packages.microsoft-kiota-abstractions.dist
+- python311Packages.microsoft-kiota-authentication-azure
+- python311Packages.microsoft-kiota-authentication-azure.dist
+- python311Packages.microsoft-kiota-http
+- python311Packages.microsoft-kiota-http.dist
+- python311Packages.microsoft-kiota-serialization-json
+- python311Packages.microsoft-kiota-serialization-json.dist
+- python311Packages.microsoft-kiota-serialization-text
+- python311Packages.microsoft-kiota-serialization-text.dist
+- python312Packages.microsoft-kiota-abstractions
+- python312Packages.microsoft-kiota-abstractions.dist
+- python312Packages.microsoft-kiota-authentication-azure
+- python312Packages.microsoft-kiota-authentication-azure.dist
+- python312Packages.microsoft-kiota-http
+- python312Packages.microsoft-kiota-http.dist
+- python312Packages.microsoft-kiota-serialization-json
+- python312Packages.microsoft-kiota-serialization-json.dist
+- python312Packages.microsoft-kiota-serialization-text
+- python312Packages.microsoft-kiota-serialization-text.dist

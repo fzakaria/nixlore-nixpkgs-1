@@ -1,17 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "willswats" <willswats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to use nodejs_16 because it is EOL
-Date: Mon, 04 Mar 2024 16:05:48 +0000
-Message-ID: <293172.c1976927281@nixpkgs.nixlore.dev>
-In-Reply-To: <293172@nixpkgs.nixlore.dev>
-References: <293172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshade: 3.0.3 -> 3.1.0
+Date: Mon, 04 Mar 2024 16:08:57 +0000
+Message-ID: <293279.r1914719465@nixpkgs.nixlore.dev>
+In-Reply-To: <293279@nixpkgs.nixlore.dev>
+References: <293279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293172#issuecomment-1976927281
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293279#pullrequestreview-1914719465
+X-GitHub-Login: willswats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I was not aware that I can get instructions when doing `nix-shell -p` directly. Will do.
+Approved.
 
-For marking the package as broken, I mean `grammarly-languageserver` instead of `nodejs_16`. Sorry for the bad wording.
+Reviewed-by: willswats <willswats@users.noreply.github.com>

@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang: don't set -march for overridden target
-Date: Mon, 04 Mar 2024 20:55:07 +0000
-Message-ID: <291901.c1977437461@nixpkgs.nixlore.dev>
-In-Reply-To: <291901@nixpkgs.nixlore.dev>
-References: <291901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.asciicast: fix build
+Date: Mon, 04 Mar 2024 20:58:36 +0000
+Message-ID: <291604.rc1511782171@nixpkgs.nixlore.dev>
+In-Reply-To: <291604.rc1510406080@nixpkgs.nixlore.dev>
+References: <291604@nixpkgs.nixlore.dev> <291604.rc1510406080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291901#issuecomment-1977437461
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291604#discussion_r1511782171
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really have any capacity/ability to investigate Darwin, I'm afraid.  I see that the Swift build involves building and wrapping its own Clang.  Before, -march wasn't set on aarch64-darwin at all, because GCC and Clang's system names are incompatible.  Now it is set, but only for Clang.  We could revert to not setting it on aarch64-darwin at all, but it seems a shame to do that when it only seems to cause problems for Swift…
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -309,6 +309,7 @@ let
+>    };
+>  
+>    packagesWithNativeBuildInputs = {
+> +    asciicast = [ pkgs.lzma.dev pkgs.bzip2.dev pkgs.zlib.dev pkgs.icu.dev ];
+
+> Ok, I thought that these were only needed to compile the package itself, so they’re needed at runtime as well? Where do you see that?
+
+Dynamic libraries are needed at runtime, but it's better to think about cross-compiling and the build/target hosts rather than compile/runtime. Native build inputs are needed on the build host, for the build host architecture: this is stuff like pkg-config which the build host needs to run to configure the build, the (cross) compiler, etc. The remaining build inputs are required for the target host.

@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: add workaround for https://github.com/NixOS/nix/issues/9487
-Date: Mon, 04 Mar 2024 20:00:13 +0000
-Message-ID: <278064.c1977357212@nixpkgs.nixlore.dev>
-In-Reply-To: <278064@nixpkgs.nixlore.dev>
-References: <278064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
+Date: Mon, 04 Mar 2024 20:27:58 +0000
+Message-ID: <278108.rc1511753000@nixpkgs.nixlore.dev>
+In-Reply-To: <278108.rc1458160073@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev> <278108.rc1458160073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278064#issuecomment-1977357212
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1511753000
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a `settings` option at least.
+> diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper $out/lib/lunacy/Lunacy $out/bin/${finalAttrs.pname} \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+> +        icu
+> +        openssl
+> +      ]}
+
+@a-n-n-a-l-e-e , where did you learn all this? :)

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xercesc: 3.2.4 -> 3.2.5
-Date: Mon, 04 Mar 2024 20:39:18 +0000
-Message-ID: <293056.c1977414525@nixpkgs.nixlore.dev>
-In-Reply-To: <293056@nixpkgs.nixlore.dev>
-References: <293056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
+Date: Mon, 04 Mar 2024 20:42:25 +0000
+Message-ID: <293312.c1977419241@nixpkgs.nixlore.dev>
+In-Reply-To: <293312@nixpkgs.nixlore.dev>
+References: <293312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293056#issuecomment-1977414525
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1977419241
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really think we should try to do full `nixpkgs-review`s for stable-branch PRs where feasible.
+Better safe than sorry.

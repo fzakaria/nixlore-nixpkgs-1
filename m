@@ -1,27 +1,20 @@
-From: "kugland" <kugland@users.noreply.github.com>
+From: "LennysLounge" <LennysLounge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subtitlecomposer: init at 0.8.0
-Date: Mon, 04 Mar 2024 08:59:24 +0000
-Message-ID: <273272.rc1510803684@nixpkgs.nixlore.dev>
-In-Reply-To: <273272.rc1510569646@nixpkgs.nixlore.dev>
-References: <273272@nixpkgs.nixlore.dev> <273272.rc1510569646@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Desktop: Display bounds broken & mouse-click completely unusable, userland entirely broken on 23.11
+Date: Mon, 04 Mar 2024 13:52:56 +0000
+Message-ID: <273549.c1976629967@nixpkgs.nixlore.dev>
+In-Reply-To: <273549@nixpkgs.nixlore.dev>
+References: <273549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273272#discussion_r1510803684
-X-GitHub-Login: kugland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273549#issuecomment-1976629967
+X-GitHub-Login: LennysLounge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/subtitlecomposer/package.nix b/pkgs/by-name/su/subtitlecomposer/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +, cmake
-> +, extra-cmake-modules
-> +, ffmpeg
-> +, openal
-> +, libsForQt5
-> +}:
-> +
-> +libsForQt5.mkDerivation rec {
+Okay i think i found the solution to my problem. 
+I have two monitors and whenever i logged in i noticed that the ui was displayed one monitor but the mouse input came from the other. This made it seam like nothing was working.
 
-Done!
+What fixed it was enabling the nvidia drivers. Yeah i know, maybe that should have been obvious but hey i didnt know that would be a driver problem.
+
+Since OP seams to use wayland im gonna guess that the nvidia drivers are not going to fix ops problem.

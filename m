@@ -1,19 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
-Date: Mon, 04 Mar 2024 20:10:54 +0000
-Message-ID: <293312.r1915250765@nixpkgs.nixlore.dev>
-In-Reply-To: <293312@nixpkgs.nixlore.dev>
-References: <293312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.azure-mgmt-datafactory: 5.0.0 -> 6.0.0
+Date: Mon, 04 Mar 2024 20:12:02 +0000
+Message-ID: <293277.c1977374934@nixpkgs.nixlore.dev>
+In-Reply-To: <293277@nixpkgs.nixlore.dev>
+References: <293277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#pullrequestreview-1915250765
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293277#issuecomment-1977374934
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 293277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In my heart I am disapproving this.
+  4 packages built:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+- python311Packages.azure-mgmt-datafactory
+- python311Packages.azure-mgmt-datafactory.dist
+- python312Packages.azure-mgmt-datafactory
+- python312Packages.azure-mgmt-datafactory.dist

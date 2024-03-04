@@ -1,21 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix evaluation with cudaSupport
-Date: Mon, 04 Mar 2024 11:38:04 +0000
-Message-ID: <291874.c1976385568@nixpkgs.nixlore.dev>
-In-Reply-To: <291874@nixpkgs.nixlore.dev>
-References: <291874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Mon, 04 Mar 2024 12:28:58 +0000
+Message-ID: <291897.rc1511090209@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291874#issuecomment-1976385568
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1511090209
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the base should be fairly easy.
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -24,26 +26,38 @@ stdenv.mkDerivation rec {
+> [...]
+>      homepage = "https://flashprog.org";
+>      description = "Utility for reading, writing, erasing and verifying flash ROM chips";
+> -    license = with licenses; [ gpl2 gpl2Plus ];
+> -    maintainers = with maintainers; [ felixsinger ];
+> -    platforms = platforms.all;
+> +    license = with lib.licenses; [ gpl2 gpl2Plus ];
+> +    maintainers = with lib.maintainers; [ felixsinger ];
+> +    platforms = lib.platforms.all;
 
-1. Mark this PR as a draft
-2. Change the merge base (See https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request)
-3. If the "Reviewers" panel isn't filled with a lot of people and your PR still has just one commit, mark it as ready again
-
-You *could* rebase this commit too, but I don't think that will be needed when switching from nixos-unstable to master
+It feels like people are going back and forth with the with statement. If the change is just because of personal preference, then please change it back.

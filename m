@@ -1,40 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.langchain-community: 0.0.24 -> 0.0.25
-Date: Mon, 04 Mar 2024 08:38:37 +0000
-Message-ID: <293192.patch.aa30c9344198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages..langchain-text-splitters: init at 0.0.1
+Date: Mon, 04 Mar 2024 08:38:38 +0000
+Message-ID: <293192.patch.715eaec6ffa9@nixpkgs.nixlore.dev>
 In-Reply-To: <293192@nixpkgs.nixlore.dev>
 References: <293192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293192/commits/aa30c9344198dad92324a6e57db8fb7900c088bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293192/commits/715eaec6ffa9157c4e408065c2a0b5061d0de6eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-community/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../langchain-text-splitters/default.nix      | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langchain-text-splitters/default.nix
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 1790e26f585d..12122b8fb387 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+new file mode 100644
+index 000000000000..81cb942e5155
+--- /dev/null
++++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, poetry-core
++, langchain-core
++, lxml
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "langchain-text-splitters";
++  version = "0.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    pname = "langchain_text_splitters";
++    inherit version;
++    hash = "sha256-rEWfqYeZ9RF61UJakzCyGWEyHjC8GaKi+fdh3a3WKqE=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    langchain-core
++    lxml
++  ];
++
++  # PyPI source does not have tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "langchain_text_splitters"
++  ];
++
++  meta = with lib; {
++    description = "Build context-aware reasoning applications";
++    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/text-splitters";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e638cd4be072..e2bc88cf4236 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6298,6 +6298,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.0.24";
-+  version = "0.0.25";
-   pyproject = true;
+   langchain-core = callPackage ../development/python-modules/langchain-core { };
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_community";
-     inherit version;
--    hash = "sha256-/WCfbJYsykt7dfIVnx+/dLFP3UUBHuK+U+ldtOZ4g38=";
-+    hash = "sha256-tsjBTNbsJjXlHjl0v3io3juVm77bSvVarRZPjPOS8MU=";
-   };
++  langchain-text-splitters = callPackage ../development/python-modules/langchain-text-splitters { };
++
+   langcodes = callPackage ../development/python-modules/langcodes { };
  
-   nativeBuildInputs = [
+   langdetect = callPackage ../development/python-modules/langdetect { };

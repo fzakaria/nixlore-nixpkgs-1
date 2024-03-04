@@ -1,49 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/stdenv/linux/make-bootstrap-tools-cross: Add powerpc64 entry
-Date: Mon, 04 Mar 2024 14:05:14 +0000
-Message-ID: <293257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/stdenv/linux/make-bootstrap-tools-cross: Add powerpc64 entry
+Date: Mon, 04 Mar 2024 14:05:15 +0000
+Message-ID: <293257.patch.5f8522eeabae@nixpkgs.nixlore.dev>
+In-Reply-To: <293257@nixpkgs.nixlore.dev>
+References: <293257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293257/commits/5f8522eeabae31559e287e8426a39dd45b04a009
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Entry added based on the clarification in #288250, so we can add a bootstrapFiles entry for powerpc64 in #255451.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So Hydra can cross-compile bootstrapFiles for the platform.
 ---
+ pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293257
-base-commit: 90b30785f2015e89250fbe342ed2e5ad4f13c564
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+index fd0d3a7cd5d0..f58e807f3903 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+@@ -25,6 +25,7 @@ in lib.mapAttrs (n: make) (with lib.systems.examples; {
+   mipsel-unknown-linux-gnu = mipsel-linux-gnu;
+   mips64el-unknown-linux-gnuabin32 = mips64el-linux-gnuabin32;
+   mips64el-unknown-linux-gnuabi64 = mips64el-linux-gnuabi64;
++  powerpc64-unknown-linux-gnuabielfv2 = ppc64;
+   powerpc64le-unknown-linux-gnu = powernv;
+   riscv64-unknown-linux-gnu = riscv64;
+ 

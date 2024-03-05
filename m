@@ -1,27 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
-Date: Tue, 05 Mar 2024 11:46:36 +0000
-Message-ID: <293312.rc1512688117@nixpkgs.nixlore.dev>
-In-Reply-To: <293312@nixpkgs.nixlore.dev>
-References: <293312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
+Date: Tue, 05 Mar 2024 11:47:50 +0000
+Message-ID: <293326.rc1512689537@nixpkgs.nixlore.dev>
+In-Reply-To: <293326.rc1512612263@nixpkgs.nixlore.dev>
+References: <293326@nixpkgs.nixlore.dev> <293326.rc1512612263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#discussion_r1512688117
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1512689537
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-> @@ -317,27 +317,6 @@ in
-> [...]
-> -    # FIXME: build fail with GCC13:
-> -    # error: 'mic_device_name' has incomplete type
-> -    stdenv = gcc12Stdenv;
-> -    meta = {
-> -      description = "Port of Citra to libretro";
-> -      license = lib.licenses.gpl2Plus;
-> -    };
-> -  };
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6177,6 +6177,11 @@
+>      githubId = 303897;
+>      name = "Fabián Heredia Montiel";
+>    };
+> +  fabianrig = {
 
-As I said before, https://github.com/libretro/citra still exists so I don't see a reason for removal.
+Done, added an email.

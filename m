@@ -1,25 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reptor: 0.11 -> 0.12
-Date: Tue, 05 Mar 2024 23:22:46 +0000
-Message-ID: <293602.c1979804749@nixpkgs.nixlore.dev>
-In-Reply-To: <293602@nixpkgs.nixlore.dev>
-References: <293602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: fix build on darwin
+Date: Tue, 05 Mar 2024 23:23:51 +0000
+Message-ID: <293576.c1979805711@nixpkgs.nixlore.dev>
+In-Reply-To: <293576@nixpkgs.nixlore.dev>
+References: <293576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293602#issuecomment-1979804749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293576#issuecomment-1979805711
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 293576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  1 package failed to build:
 
-- python312Packages.reptor
-- python312Packages.reptor.dist
+- snippetexpandergui
 
-  2 packages built:
+  1 package built:
 
-- reptor (python311Packages.reptor)
-- reptor.dist (python311Packages.reptor.dist)
+- wails

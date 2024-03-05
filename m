@@ -1,20 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-resumable-media: 2.6.0 -> 2.7.0
-Date: Tue, 05 Mar 2024 10:31:21 +0000
-Message-ID: <293467.c1978444698@nixpkgs.nixlore.dev>
-In-Reply-To: <293467@nixpkgs.nixlore.dev>
-References: <293467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.google-cloud-storage: 2.14.0 -> 2.15.0
+Date: Tue, 05 Mar 2024 10:31:43 +0000
+Message-ID: <293466.c1978445353@nixpkgs.nixlore.dev>
+In-Reply-To: <293466@nixpkgs.nixlore.dev>
+References: <293466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293467#issuecomment-1978444698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293466#issuecomment-1978445353
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 293466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  32 packages marked as broken and skipped:
+  30 packages marked as broken and skipped:
 
 - python311Packages.vllm
 - python311Packages.vllm.dist
@@ -36,8 +36,6 @@ Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/
 - python312Packages.google-cloud-bigquery.dist
 - python312Packages.google-cloud-storage
 - python312Packages.google-cloud-storage.dist
-- python312Packages.google-resumable-media
-- python312Packages.google-resumable-media.dist
 - python312Packages.papermill
 - python312Packages.papermill.dist
 - python312Packages.pathy
@@ -49,10 +47,14 @@ Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/
 - python312Packages.weasel
 - python312Packages.weasel.dist
 
-  26 packages failed to build:
+  31 packages failed to build:
 
+- baserow
+- baserow.dist
 - python311Packages.dalle-mini
 - python311Packages.dalle-mini.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
 - python311Packages.ibis-framework
@@ -75,15 +77,14 @@ Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/
 - python311Packages.textnets.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
+- tandoor-recipes
 - tts
 - tts.dist
 
-  71 packages built:
+  64 packages built:
 
 - barman
 - barman.dist
-- baserow
-- baserow.dist
 - browsr
 - browsr.dist
 - dvc-with-remotes
@@ -94,8 +95,6 @@ Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/
 - python311Packages.cloudpathlib.dist
 - python311Packages.dbt-bigquery
 - python311Packages.dbt-bigquery.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
 - python311Packages.duckdb
 - python311Packages.duckdb-engine
 - python311Packages.duckdb-engine.dist
@@ -116,8 +115,6 @@ Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/
 - python311Packages.google-cloud-bigquery.dist
 - python311Packages.google-cloud-storage
 - python311Packages.google-cloud-storage.dist
-- python311Packages.google-resumable-media
-- python311Packages.google-resumable-media.dist
 - python311Packages.natasha
 - python311Packages.natasha.dist
 - python311Packages.navec
@@ -148,6 +145,5 @@ Result of `nixpkgs-review pr 293467` run on x86_64-linux [1](https://github.com/
 - python311Packages.weasel.dist
 - snakemake
 - snakemake.dist
-- tandoor-recipes
 - wal_e
 - wal_e.dist

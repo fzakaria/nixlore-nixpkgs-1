@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jaki161" <jaki161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.gmailr: fix build
-Date: Tue, 05 Mar 2024 21:37:51 +0000
-Message-ID: <291430.c1979679168@nixpkgs.nixlore.dev>
-In-Reply-To: <291430@nixpkgs.nixlore.dev>
-References: <291430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious-router: init at 1.1
+Date: Tue, 05 Mar 2024 21:46:38 +0000
+Message-ID: <291384.rc1513538393@nixpkgs.nixlore.dev>
+In-Reply-To: <291384.rc1513194322@nixpkgs.nixlore.dev>
+References: <291384@nixpkgs.nixlore.dev> <291384.rc1513194322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291430#issuecomment-1979679168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291384#discussion_r1513538393
+X-GitHub-Login: jaki161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rPackages.gmailr
+> diff --git a/pkgs/by-name/in/invidious-router/package.nix b/pkgs/by-name/in/invidious-router/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-c03vYidm8SkoesRVQZdg/bCp9LIpdTmpXdfwInlHBKk=";
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    homepage = "https://gitlab.com/gaincoder/invidious-router/";
+
+Won't change

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240227-1 -> 20240304
-Date: Tue, 05 Mar 2024 14:12:54 +0000
-Message-ID: <293314.merged.1709647974@nixpkgs.nixlore.dev>
-In-Reply-To: <293314@nixpkgs.nixlore.dev>
-References: <293314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] griffe: 0.41.0 -> 0.41.2
+Date: Tue, 05 Mar 2024 14:18:48 +0000
+Message-ID: <293295.r1917127501@nixpkgs.nixlore.dev>
+In-Reply-To: <293295@nixpkgs.nixlore.dev>
+References: <293295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293295#pullrequestreview-1917127501
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e7a6823de2163653796f4a7b2ee964177f62bb5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

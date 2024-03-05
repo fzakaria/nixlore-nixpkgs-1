@@ -1,15 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkKdeDerivation: set the expected UTF-8 locale
-Date: Tue, 05 Mar 2024 19:22:11 +0000
-Message-ID: <293507.c1979477553@nixpkgs.nixlore.dev>
-In-Reply-To: <293507@nixpkgs.nixlore.dev>
-References: <293507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
+Date: Tue, 05 Mar 2024 19:25:08 +0000
+Message-ID: <293498.c1979481953@nixpkgs.nixlore.dev>
+In-Reply-To: <293498@nixpkgs.nixlore.dev>
+References: <293498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293507#issuecomment-1979477553
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-1979481953
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know, it's 2024, we *really* should be expecting utf8 everywhere. You could also argue that this should be part of the qt6 build infra as all qt6 applications require this. But adding it here will at least shut up a lot of the builds.
+I like the abstraction made by the dynamic unpack hook for DMG and PKG. Package complexity will drop (IMO) and package's lines reduced by a good margin. 
+
+But I think we should make sure every possible option is covered. As for some specific behavior, this might even add more complexity inside the package and possibly inside the hook.
+
+If this solution is chosen, we should create a detailed documentation to avoid looking everywhere to find options, default behaviors, etc.
+
+Love it 👍

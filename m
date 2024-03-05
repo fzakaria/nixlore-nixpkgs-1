@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dm-haiku: 0.0.11 -> 0.0.12
-Date: Tue, 05 Mar 2024 14:40:57 +0000
-Message-ID: <293472.merged.1709649657@nixpkgs.nixlore.dev>
-In-Reply-To: <293472@nixpkgs.nixlore.dev>
-References: <293472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] hivelytracker: fix crash when opening file selector, set mainProgram
+Date: Tue, 05 Mar 2024 14:41:33 +0000
+Message-ID: <293462.merged.1709649693@nixpkgs.nixlore.dev>
+In-Reply-To: <293462@nixpkgs.nixlore.dev>
+References: <293462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293462
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 918fa8f8054baa06166506c75188ce23baa18a33.
+Merged into release-23.11 as 9cd07ee45d0077b16392a877f448baffe9d07c9a.

@@ -1,37 +1,27 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 KMail fails to find akonadi_control
-Date: Tue, 05 Mar 2024 08:20:02 +0000
-Message-ID: <292450.c1978192809@nixpkgs.nixlore.dev>
-In-Reply-To: <292450@nixpkgs.nixlore.dev>
-References: <292450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: lib.asserts migrate to doc-comments
+Date: Tue, 05 Mar 2024 08:34:40 +0000
+Message-ID: <292310.rc1512345912@nixpkgs.nixlore.dev>
+In-Reply-To: <292310.rc1510179869@nixpkgs.nixlore.dev>
+References: <292310@nixpkgs.nixlore.dev> <292310.rc1510179869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1978192809
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292310#discussion_r1512345912
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added them in https://github.com/pbek/nixcfg/commit/cf5363cf48c7bad90c6afa62255faa7556c47129, applied the config and rebooted. Still not working.
+> diff --git a/lib/asserts.nix b/lib/asserts.nix
+> @@ -2,78 +2,122 @@
+> [...]
+> +  /**
+> +    Throw if pred is false, else return pred.
+> +    Intended to be used to augment asserts with helpful error messages.
+>  
+> -     Example:
+> -       assertMsg false "nope"
+> -       stderr> error: nope
+> +    # Example
 
-`akonadiconsole` now says:
-
-```
-Please register the custom scheme 'cid' via QWebEngineUrlScheme::registerScheme() before installing the custom scheme handler.
-QSqlDatabase: QMYSQL driver not loaded
-QSqlDatabase: available drivers: QMARIADB QMYSQL QSQLITE QODBC QPSQL
-Connecting to deprecated signal QDBusConnectionInterface::serviceOwnerChanged(QString,QString,QString)
-org.kde.pim.akonadiserver: Starting up the Akonadi Server...
-QSqlDatabase: QMYSQL driver not loaded
-QSqlDatabase: available drivers: QMARIADB QMYSQL QSQLITE QODBC QPSQL
-org.kde.pim.akonadiserver: Invalid database object during database server startup
-org.kde.pim.akonadiserver: Shutting down AkonadiServer...
-org.kde.pim.akonadicontrol: Application '/nix/store/kf4sa2ljpz8766m2yvajv42jx4fv5lp1-akonadi-24.02.0/bin/akonadiserver' exited normally...
-org.kde.pim.akonadicore: ""
-org.kde.pim.akonadicore: Job error:  "" for collection: QList()
-QSqlQuery::prepare: database not open
-QSqlDatabasePrivate::removeDatabase: connection 'qt_sql_default_connection' is still in use, all queries will cease to work.
-QSqlDatabase: QMYSQL driver not loaded
-QSqlDatabase: available drivers: QMARIADB QMYSQL QSQLITE QODBC QPSQL
- stores  4
-```
+Looked a little bit into other documentation websites and agree that its more common to have examples at the bottom.

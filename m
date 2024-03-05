@@ -1,49 +1,67 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.smpp-pdu: rename from smpp_pdu
-Date: Tue, 05 Mar 2024 19:12:29 +0000
-Message-ID: <293565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.smpp-pdu: rename from smpp_pdu
+Date: Tue, 05 Mar 2024 19:12:30 +0000
+Message-ID: <293565.patch.99fc2fd25def@nixpkgs.nixlore.dev>
+In-Reply-To: <293565@nixpkgs.nixlore.dev>
+References: <293565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293565/commits/99fc2fd25def2615d7f77ff87a8c6b144d528737
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pysim/default.nix | 4 ++--
+ pkgs/top-level/python-aliases.nix                 | 1 +
+ pkgs/top-level/python-packages.nix                | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293565
-base-commit: e0cf8780daedd2bc39f5696a9cb5b834fe976009
+diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
+index 37e7591c3778..542b0049ccd3 100644
+--- a/pkgs/development/python-modules/pysim/default.nix
++++ b/pkgs/development/python-modules/pysim/default.nix
+@@ -5,7 +5,7 @@
+ , pytestCheckHook
+ , pytest-asyncio
+ , colorlog
+-, smpp_pdu
++, smpp-pdu
+ , pyscard
+ , packaging
+ , gsm0338
+@@ -53,7 +53,7 @@ buildPythonPackage {
+     pyserial
+     pytlv
+     pyyaml
+-    smpp_pdu
++    smpp-pdu
+     termcolor
+   ];
+ 
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index a79f097d53a4..64a86037aefa 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -469,6 +469,7 @@ mapAliases ({
+   ssh-mitm = throw "ssh-mitm was removed in favor of the top-level ssh-mitm"; # added 2023-05-09
+   smart_open = smart-open; # added 2021-03-14
+   smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
++  smpp_pdu = smpp-pdu; # added 2024-03-05
+   somecomfort = throw "somecomfort was removed because Home Assistant switched to aiosomecomfort"; # added 2023-02-01
+   sorl_thumbnail = sorl-thumbnail; # added 2023-11-12
+   SPARQLWrapper = sparqlwrapper;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86faee8e0e70..a6d8c748f178 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13652,7 +13652,7 @@ self: super: with self; {
+ 
+   smpplib = callPackage ../development/python-modules/smpplib { };
+ 
+-  smpp_pdu = callPackage ../development/python-modules/smpp.pdu { };
++  smpp-pdu = callPackage ../development/python-modules/smpp.pdu { };
+ 
+   smtpdfix = callPackage ../development/python-modules/smtpdfix { };
+ 

@@ -1,21 +1,25 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: init at 469d
-Date: Tue, 05 Mar 2024 18:07:49 +0000
-Message-ID: <292888.c1979348835@nixpkgs.nixlore.dev>
-In-Reply-To: <292888@nixpkgs.nixlore.dev>
-References: <292888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: enable cross-compilation
+Date: Tue, 05 Mar 2024 18:16:56 +0000
+Message-ID: <292608.rc1513295430@nixpkgs.nixlore.dev>
+In-Reply-To: <292608.rc1513268721@nixpkgs.nixlore.dev>
+References: <292608@nixpkgs.nixlore.dev> <292608.rc1513268721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292888#issuecomment-1979348835
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292608#discussion_r1513295430
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a Nix garbage collect first, to make sure no cached files.
+> diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
+> @@ -32,6 +33,10 @@ in
+>  
+>  let
+>    arch = stdenv.hostPlatform.uname.processor;
+> +  qbePlatform =
+> +    if arch == "x86_64" then "amd64_sysv"
+> +    else if arch == "aarch64" then "arm64"
+> +    else "rv64";
 
-Result of `nixpkgs-review pr 292888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ut1999
+Applied this patch.

@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongoc: 1.26.0 -> 1.26.1
-Date: Tue, 05 Mar 2024 16:17:34 +0000
-Message-ID: <293536.patch.8139f5f67dba@nixpkgs.nixlore.dev>
-In-Reply-To: <293536@nixpkgs.nixlore.dev>
-References: <293536@nixpkgs.nixlore.dev>
+Subject: Re: Automatic `finalAttrs` pattern migration
+Date: Tue, 05 Mar 2024 16:21:55 +0000
+Message-ID: <293452.c1979152319@nixpkgs.nixlore.dev>
+In-Reply-To: <293452@nixpkgs.nixlore.dev>
+References: <293452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293536/commits/8139f5f67dbac0947e0932fc4f96c728a5d4e402
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-1979152319
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mongoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> * @roberth: Potential problem with `rev` being set to `finalAttrs.version`: Overriding it reuses the previous source, no error
 
-diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
-index 85b41061228e..576c2e7a9ed4 100644
---- a/pkgs/development/libraries/mongoc/default.nix
-+++ b/pkgs/development/libraries/mongoc/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mongoc";
--  version = "1.26.0";
-+  version = "1.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-c-driver";
-     rev = "refs/tags/${version}";
--    hash = "sha256-uXHCd7KDnx3n6KO0opoITpf8LtUS67bc94tPHioeb4o=";
-+    hash = "sha256-LUtKOAlQVpN5Y+mHsNTlgDSeCjodG4RDleO1eXzTdMg=";
-   };
- 
-   nativeBuildInputs = [
+This isn't caused nor exacerbated by `finalAttrs` at all. If you override `version` and not `src`, even without `finalAttrs`, you'll also silently use the existing sources. That's just how FODs work.
+
+The `finalAttrs` pattern in fact makes it easier to override `src`, as you _may_ only need to set `outputHash`:
+
+```nix
+packageName.overrideAttrs (oldAttrs: {
+  version = "0.1.1";
+
+  src = oldAttrs.src.overrideAttrs {
+    outputHash = "...";
+  };
+})
+```
+
+Without `finalAttrs`, you'd still need to set `src`, and more verbosely at that:
+
+```nix
+packageName.overrideAttrs (oldAttrs: {
+  version = "0.1.1";
+
+  src = fetchFromGitHub {
+    repo = "...";
+    owner = "...";
+    rev = "...";
+    hash = "...";
+  };
+})
+```

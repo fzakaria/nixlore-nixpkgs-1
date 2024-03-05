@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [23.11] ollama: 0.1.7 -> 0.1.27
-Date: Tue, 05 Mar 2024 06:32:10 +0000
-Message-ID: <293404.r1915965570@nixpkgs.nixlore.dev>
-In-Reply-To: <293404@nixpkgs.nixlore.dev>
-References: <293404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle-pro: 3.0.11 -> 3.0.19
+Date: Tue, 05 Mar 2024 06:34:39 +0000
+Message-ID: <293316.c1978056349@nixpkgs.nixlore.dev>
+In-Reply-To: <293316@nixpkgs.nixlore.dev>
+References: <293316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293404#pullrequestreview-1915965570
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293316#issuecomment-1978056349
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Thanks for reviewing and merging, @emilytrau, much appreciated 🙂

@@ -1,35 +1,23 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.86.2 -> 1.87.0
-Date: Tue, 05 Mar 2024 15:57:37 +0000
-Message-ID: <292191.c1979098877@nixpkgs.nixlore.dev>
-In-Reply-To: <292191@nixpkgs.nixlore.dev>
-References: <292191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dcgm: 3.2.5 -> 3.3.5, etc.
+Date: Tue, 05 Mar 2024 16:16:26 +0000
+Message-ID: <292459.rc1513112395@nixpkgs.nixlore.dev>
+In-Reply-To: <292459.rc1510426800@nixpkgs.nixlore.dev>
+References: <292459@nixpkgs.nixlore.dev> <292459.rc1510426800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292191#issuecomment-1979098877
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459#discussion_r1513112395
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Кому надоело жадать (как мне :) ) Для новой версии подставить version="..."
-```
-  nixpkgs.overlays = [ 
-      (
-        final: prev: { 
-          vscode = prev.vscode.overrideAttrs (_: rec { 
-            version = "1.87.0";
-            plat = "linux-x64";
-            archive_fmt = "tar.gz";
-            pname = "vscode";
-            src = prev.fetchurl {
-              url = "https://update.code.visualstudio.com/${version}/${plat}/stable";
-              sha256 = "00izdy01d34czxfjn6rv4vg179r7f264bls5fib4caakj9bblalw";
-              name = "VSCode_${version}_${plat}.${archive_fmt}";
-            };
-          });
-        }
-      )
-    ];
-```
-![изображение](https://github.com/NixOS/nixpkgs/assets/127855981/f8ba4055-4179-46a9-8ae8-df5f8a62fdc4)
+> diff --git a/pkgs/development/libraries/yaml-cpp/default.nix b/pkgs/development/libraries/yaml-cpp/default.nix
+> @@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
+>  
+>    cmakeFlags = [
+>      "-DYAML_CPP_BUILD_TOOLS=false"
+> -    "-DYAML_BUILD_SHARED_LIBS=${lib.boolToString (!stdenv.hostPlatform.isStatic)}"
+> +    "-DYAML_BUILD_SHARED_LIBS=${lib.boolToString (!static)}"
+
+I don't mind changing it myself if that's preferred.

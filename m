@@ -1,62 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.textual-universal-directorytree: 1.0.2 -> 1.1.0
-Date: Tue, 05 Mar 2024 22:36:35 +0000
-Message-ID: <293603.patch.0e17e41a7021@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] browsr: 1.18.0 -> 1.19.0
+Date: Tue, 05 Mar 2024 22:36:36 +0000
+Message-ID: <293603.patch.c04673860963@nixpkgs.nixlore.dev>
 In-Reply-To: <293603@nixpkgs.nixlore.dev>
 References: <293603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293603/commits/0e17e41a702160f32e89e08cdbee0a6f4c3efa95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293603/commits/c04673860963501ead2b1d8cf16be3a125a0b446
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/juftin/textual-universal-directorytree/compare/refs/tags/v1.0.2...v1.1.0
+Diff: https://github.com/juftin/browsr/compare/refs/tags/v1.18.0...v1.19.0
 
-Changelog: https://github.com/juftin/textual-universal-directorytree/releases/tag/refs/tags/v1.1.0
+Changelog: https://github.com/juftin/browsr/releases/tag/refs/tags/v1.19.0
 ---
- .../textual-universal-directorytree/default.nix    | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/applications/file-managers/browsr/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual-universal-directorytree/default.nix b/pkgs/development/python-modules/textual-universal-directorytree/default.nix
-index b36ce6ed84e9..0e9e3e6d002c 100644
---- a/pkgs/development/python-modules/textual-universal-directorytree/default.nix
-+++ b/pkgs/development/python-modules/textual-universal-directorytree/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , hatchling
- , textual
- , universal-pathlib
-@@ -16,7 +15,7 @@
+diff --git a/pkgs/applications/file-managers/browsr/default.nix b/pkgs/applications/file-managers/browsr/default.nix
+index b859ab8d7e11..a772dfa71750 100644
+--- a/pkgs/applications/file-managers/browsr/default.nix
++++ b/pkgs/applications/file-managers/browsr/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "textual-universal-directorytree";
--  version = "1.0.2";
-+  version = "1.1.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "browsr";
+-  version = "1.18.0";
++  version = "1.19.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -25,18 +24,9 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "juftin";
-     repo = "textual-universal-directorytree";
+     repo = "browsr";
      rev = "refs/tags/v${version}";
--    hash = "sha256-FL2bwPGqBmDn33Rhj7+VEpuqB4znEAw+GGAODTs25oo=";
-+    hash = "sha256-ncQ3IRaZaCv1rMUWT9dkUKo6OAEC5pziMCM7adIBGWo=";
+-    hash = "sha256-Ygqoz1rNQwhU1/8NsHwQsSCqQ8gYwHEaAuIaVMCtKKA=";
++    hash = "sha256-V5B+/zfUlpF0TMTHqzyjapW93/DoJKgbJkTMX2NZyIQ=";
    };
  
--  patches = [
--    # universal-pathlib upgrade, https://github.com/juftin/textual-universal-directorytree/pull/2
--    (fetchpatch {
--      name = "universal-pathlib-upgrade.patch";
--      url = "https://github.com/juftin/textual-universal-directorytree/commit/e445aff21ddf756e3f180c8308a75c41487667c3.patch";
--      hash = "sha256-Fftx8rrLPb6lQ+HBdB5Ai55LHMWEO6XftmFfZXbXIyk=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     hatchling
+   nativeBuildInputs = with python3.pkgs; [
+@@ -27,6 +27,7 @@ python3.pkgs.buildPythonApplication rec {
+     pandas
+     pillow
+     pymupdf
++    pyperclip
+     rich
+     rich-click
+     rich-pixels
+@@ -75,6 +76,9 @@ python3.pkgs.buildPythonApplication rec {
+     "test_github_screenshot"
+     "test_github_screenshot_license"
+     "test_textual_app_context_path_github"
++    "test_mkdocs_screenshot"
++    # Different output
++    "test_textual_app_context_path"
    ];
+ 
+   meta = with lib; {

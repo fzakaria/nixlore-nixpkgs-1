@@ -1,27 +1,50 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/php: update `composer validate` steps
-Date: Tue, 05 Mar 2024 21:51:02 +0000
-Message-ID: <293582.rc1513542950@nixpkgs.nixlore.dev>
-In-Reply-To: <293582.rc1513510408@nixpkgs.nixlore.dev>
-References: <293582@nixpkgs.nixlore.dev> <293582.rc1513510408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-allauth: 0.60.0 -> 0.61.1
+Date: Tue, 05 Mar 2024 21:53:15 +0000
+Message-ID: <293593.c1979699941@nixpkgs.nixlore.dev>
+In-Reply-To: <293593@nixpkgs.nixlore.dev>
+References: <293593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293582#discussion_r1513542950
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293593#issuecomment-1979699941
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/hooks/php-script-utils.bash b/pkgs/build-support/php/hooks/php-script-utils.bash
-> @@ -13,7 +13,28 @@ setComposeRootVersion() {
-> [...]
-> +            echo -e '\e[33mMake sure that the file composer.json is valid.\e[0m'
-> +            echo
-> +            echo -e '\e[33mThis check is not blocking, but it is recommended to fix the issue.\e[0m'
-> +            echo
-> +        fi
-> +    fi
-> +
-> +    if ! composer validate --strict --no-ansi --no-interaction --quiet --check-lock; then
+Result of `nixpkgs-review pr 293593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  10 packages marked as broken and skipped:
+
+- python312Packages.dj-rest-auth
+- python312Packages.dj-rest-auth.dist
+- python312Packages.django-allauth
+- python312Packages.django-allauth-2fa
+- python312Packages.django-allauth-2fa.dist
+- python312Packages.django-allauth.dist
+- python312Packages.django-mailman3
+- python312Packages.django-mailman3.dist
+- python312Packages.drf-spectacular
+- python312Packages.drf-spectacular.dist
+
+  19 packages built:
+
+- authentik
+- baserow
+- baserow.dist
+- mailman-web
+- mailman-web.dist
+- netbox (netbox_3_7)
+- paperless-ngx
+- peering-manager
+- python311Packages.dj-rest-auth
+- python311Packages.dj-rest-auth.dist
+- python311Packages.django-allauth
+- python311Packages.django-allauth-2fa
+- python311Packages.django-allauth-2fa.dist
+- python311Packages.django-allauth.dist
+- python311Packages.django-mailman3
+- python311Packages.django-mailman3.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular.dist
+- tandoor-recipes

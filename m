@@ -1,73 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python311Packages.marshmallow-oneofschema: 3.0.2 -> 3.1.1
-Date: Tue, 05 Mar 2024 16:50:26 +0000
-Message-ID: <293538.patch.3033da814232@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python311Packages.flask-marshmallow: refactor
+Date: Tue, 05 Mar 2024 16:50:27 +0000
+Message-ID: <293538.patch.9bc7fa9d61e2@nixpkgs.nixlore.dev>
 In-Reply-To: <293538@nixpkgs.nixlore.dev>
 References: <293538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/3033da814232a63f54640ca651b70e3bf699465f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/9bc7fa9d61e2e97690dbded5848d20630e2792c2
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marshmallow-code/marshmallow-oneofschema/compare/refs/tags/3.0.2...3.1.1
-
-Changelog: https://github.com/marshmallow-code/marshmallow-oneofschema/blob/3.1.1/CHANGELOG.rst
 ---
- .../marshmallow-oneofschema/default.nix       | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../flask-marshmallow/default.nix             | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-index 3e4faf8c6031..933f5cc4c8b9 100644
---- a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-+++ b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
-@@ -4,26 +4,29 @@
- , marshmallow
- , pytestCheckHook
- , pythonOlder
--, setuptools
+diff --git a/pkgs/development/python-modules/flask-marshmallow/default.nix b/pkgs/development/python-modules/flask-marshmallow/default.nix
+index be74af2d5f9a..fdc40c244303 100644
+--- a/pkgs/development/python-modules/flask-marshmallow/default.nix
++++ b/pkgs/development/python-modules/flask-marshmallow/default.nix
+@@ -1,13 +1,13 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pythonOlder
+-, flit-core
+ , flask
+-, marshmallow
+-, pytestCheckHook
+ , flask-sqlalchemy
 +, flit-core
++, marshmallow
+ , marshmallow-sqlalchemy
++, pytestCheckHook
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "marshmallow-oneofschema";
--  version = "3.0.2";
--  format = "setuptools";
-+  version = "3.1.1";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "marshmallow-code";
--    repo = pname;
--    rev = version;
--    hash = "sha256-Em2jQmvI5IiWREeOX/JAcdOQlpwP7k+cbCirkh82sf0=";
-+    repo = "marshmallow-oneofschema";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-HXuyUxU8bT5arpUzmgv7m+X2fNT0qHY8S8Rz6klOGiA=";
-   };
- 
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-   propagatedBuildInputs = [
+@@ -33,6 +33,13 @@ buildPythonPackage rec {
      marshmallow
--    setuptools
    ];
  
++  passthru.optional-dependencies = {
++    sqlalchemy = [
++      flask-sqlalchemy
++      marshmallow-sqlalchemy
++    ];
++  };
++
    nativeCheckInputs = [
-@@ -35,8 +38,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ passthru.optional-dependencies.sqlalchemy;
+@@ -41,12 +48,10 @@ buildPythonPackage rec {
+     "flask_marshmallow"
    ];
  
-   meta = with lib; {
--    changelog = "https://github.com/marshmallow-code/marshmallow-oneofschema/blob/${src.rev}/CHANGELOG.rst";
-     description = "Marshmallow library extension that allows schema (de)multiplexing";
-+    changelog = "https://github.com/marshmallow-code/marshmallow-oneofschema/blob/${version}/CHANGELOG.rst";
-     homepage = "https://github.com/marshmallow-code/marshmallow-oneofschema";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ivan-tkatchev ];
+-  passthru.optional-dependencies = {
+-    sqlalchemy = [
+-      flask-sqlalchemy
+-      marshmallow-sqlalchemy
+-    ];
+-  };
++  pytestFlagsArray = [
++    "-W"
++    "ignore::DeprecationWarning"
++  ];
+ 
+   meta = {
+     description = "Flask + marshmallow for beautiful APIs";

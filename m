@@ -1,15 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xercesc: 3.2.4 -> 3.2.5
-Date: Sun, 03 Mar 2024 17:29:41 +0000
-Message-ID: <276628.c1975238443@nixpkgs.nixlore.dev>
-In-Reply-To: <276628@nixpkgs.nixlore.dev>
-References: <276628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: add meta.mainProgram
+Date: Tue, 05 Mar 2024 04:44:14 +0000
+Message-ID: <276705.rc1512127162@nixpkgs.nixlore.dev>
+In-Reply-To: <276705.patch.51f6fbefdce3@nixpkgs.nixlore.dev>
+References: <276705@nixpkgs.nixlore.dev> <276705.patch.51f6fbefdce3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276628#issuecomment-1975238443
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276705#discussion_r1512127162
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+> diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
+> @@ -171,6 +171,7 @@ stdenv.mkDerivation rec {
+>      description = "Sunshine is a Game stream host for Moonlight";
+
+```suggestion
+    description = "Game stream host for Moonlight";
+```
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

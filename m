@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Sun, 03 Mar 2024 18:13:35 +0000
-Message-ID: <287497.merged.1709489615@nixpkgs.nixlore.dev>
-In-Reply-To: <287497@nixpkgs.nixlore.dev>
-References: <287497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 8.2 -> 8.3
+Date: Tue, 05 Mar 2024 12:13:28 +0000
+Message-ID: <287474.c1978627562@nixpkgs.nixlore.dev>
+In-Reply-To: <287474@nixpkgs.nixlore.dev>
+References: <287474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287474#issuecomment-1978627562
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12012f534d291f28d12ba92d5826ecded0669184.
+@ofborg build pgadmin4

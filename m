@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Tue, 05 Mar 2024 11:02:46 +0000
-Message-ID: <292667.rc1512636415@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.patch.cf38d08863cf@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.patch.cf38d08863cf@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 11:03:13 +0000
+Message-ID: <292667.rc1512636962@nixpkgs.nixlore.dev>
+In-Reply-To: <292667.patch.070737c9b76b@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev> <292667.patch.070737c9b76b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512636415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512636962
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+> @@ -151,6 +151,22 @@ in {
 > [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir $out
-> +    mv bin doc $out/
-> +  '';
-> +
-> +  ROCKCHIP_TPL_RK3588 = "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2736MHz_v1.12.bin";
+>  
+> +  armTrustedFirmwareRK3588 = buildArmTrustedFirmware rec {
+> +    extraMakeFlags = [ "bl31" ];
+> +    platform = "rk3588";
+> +    extraMeta.platforms = ["aarch64-linux"];
+> +    filesToInstall = [ "build/${platform}/release/bl31/bl31.elf"];
+> +    platformCanUseHDCPBlob = true;
+> +    # TODO: remove this condition once mainline ATF has support for the rk3588 platform
 
-Do you need to compile a different rkbin, depending on the board type? Or why does this encode a specific board type here?
+Is there any upstream CL that we could link to in the comment?

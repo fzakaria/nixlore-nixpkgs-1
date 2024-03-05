@@ -1,21 +1,21 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building an ISO from a flake doesn't ensure that experimental-feature flakes is enabled, so `<nixpkgs>` does not evaluate
-Date: Tue, 05 Mar 2024 17:39:51 +0000
-Message-ID: <292465.c1979301616@nixpkgs.nixlore.dev>
-In-Reply-To: <292465@nixpkgs.nixlore.dev>
-References: <292465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.4 -> 4.5.2
+Date: Tue, 05 Mar 2024 19:24:27 +0000
+Message-ID: <292203.c1979480983@nixpkgs.nixlore.dev>
+In-Reply-To: <292203@nixpkgs.nixlore.dev>
+References: <292203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292465#issuecomment-1979301616
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292203#issuecomment-1979480983
+X-GitHub-Login: jmarmstrong1207
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, it seems strange that they cannot share the store path. Do you know off the top of your head how the channel gets set up in the installers?
+> Please let me know if this can be undrafted.
+> 
+> (And [4.5.2](https://github.com/alainm23/planify/compare/4.5...4.5.2) released).
 
-this or so aiui: https://github.com/nixos/nixpkgs/blob/94b810348a5aa74be5cdc3a1fa6787e8abbc5704/nixos/modules/installer/cd-dvd/channel.nix
+Oh yeah, thanks for the reminder, sorry about that.
 
-> I usually use [this](https://gist.github.com/tpwrules/b0ab69330ff18da1f9842837ef290740) which I suppose sets up the registry then links the same thing to /etc/nix/inputs. The new way is the flake:nixpkgs element in NIX_PATH? I'm not very familiar with the registry yet to be honest.
-
-the registry way/non registry way both have the same issue, it is because the channel has a different name and then inside the channel there is a nixpkgs dir iirc; there is also metadata in the channel.
+I'll also update it later, but if you're reviewing its fine to do it yourself if you want it to be committed quicker

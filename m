@@ -1,46 +1,46 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dnscontrol: fix version reporting (again), add version test to `passthru.tests`
-Date: Tue, 05 Mar 2024 01:10:16 +0000
-Message-ID: <293375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dnscontrol: fix version reporting (again)
+Date: Tue, 05 Mar 2024 01:10:17 +0000
+Message-ID: <293375.patch.4a843da662c4@nixpkgs.nixlore.dev>
+In-Reply-To: <293375@nixpkgs.nixlore.dev>
+References: <293375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293375/commits/4a843da662c40ef9fc9ecdf5b69057fe407a5acb
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Upstream changed the case of the `main.version` ldflag as part of
+https://github.com/StackExchange/dnscontrol/releases/tag/v4.8.1
 
-Version reporting is broken since #281826.
+This seems to have slipped through the 4.7.3 -> 4.8.1 bump in
+10faf49380cf70a145d93d9c04c8fe06793f381c
 
-This PR fixes it and adds a test, so it doesn't go unnoticed again.
+~~~
+# before
+❯ dnscontrol version
+DNSControl version dev
 
-Please check commit messages for further details.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+# after
+❯ dnscontrol version
+DNSControl version 4.8.2
+~~~
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/293375
-base-commit: 037d07f325ad1d811aa3b89e7bf2b0788f645947
+ pkgs/applications/networking/dnscontrol/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
+index ae4fc0a4e3b7..911d96212b1b 100644
+--- a/pkgs/applications/networking/dnscontrol/default.nix
++++ b/pkgs/applications/networking/dnscontrol/default.nix
+@@ -15,7 +15,7 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
+-  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++  ldflags = [ "-s" "-w" "-X=main.version=${version}" ];
+ 
+   preCheck = ''
+     # requires network

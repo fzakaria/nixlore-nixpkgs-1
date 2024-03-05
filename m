@@ -1,19 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
-Date: Mon, 04 Mar 2024 23:44:47 +0000
-Message-ID: <291346.r1915581096@nixpkgs.nixlore.dev>
-In-Reply-To: <291346@nixpkgs.nixlore.dev>
-References: <291346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-release: use buildGoModule
+Date: Tue, 05 Mar 2024 01:58:40 +0000
+Message-ID: <291358.merged.1709603920@nixpkgs.nixlore.dev>
+In-Reply-To: <291358@nixpkgs.nixlore.dev>
+References: <291358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#pullrequestreview-1915581096
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291358
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-haven't tested anything on my machine, but as long as patchShebangs is being run by the correct phases, everything should be good.
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+Merged into master as 2d1da010c790049fb815d5fc1a5703f4e3483b4b.

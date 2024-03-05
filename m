@@ -1,34 +1,39 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jasper: does not split outputs when Darwin
-Date: Tue, 05 Mar 2024 10:52:34 +0000
-Message-ID: <293480.patch.f436504b4abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jasper: cosmetic reword on meta
+Date: Tue, 05 Mar 2024 10:52:35 +0000
+Message-ID: <293480.patch.ee3d9ef0a91e@nixpkgs.nixlore.dev>
 In-Reply-To: <293480@nixpkgs.nixlore.dev>
 References: <293480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293480/commits/f436504b4abb5d25826021ee2ec4d908e713cd1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293480/commits/ee3d9ef0a91e125d05b0ec5f723ee747af72ebf1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jasper/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ja/jasper/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ja/jasper/package.nix b/pkgs/by-name/ja/jasper/package.nix
-index cd61d3b9be52..3bbaef90f536 100644
+index 3bbaef90f536..88665973596a 100644
 --- a/pkgs/by-name/ja/jasper/package.nix
 +++ b/pkgs/by-name/ja/jasper/package.nix
-@@ -23,7 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SE3zB+8zZuuT+W6QYTuQhM+dBgYuFzYK4a7QaquGB60=";
+@@ -78,12 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
+       was chosen primarily due to the availability of C development environments
+       for most computing platforms when JasPer was first developed, circa 1999.
+     '';
+-    license = lib.licenses.mit;
++    license = with lib.licenses; [ mit ];
+     mainProgram = "jasper";
+     maintainers = with lib.maintainers; [ AndersonTorres ];
+     platforms = lib.platforms.unix;
+-
+-    # The value of __STDC_VERSION__ cannot be automatically determined when cross-compiling.
++    # The value of __STDC_VERSION__ cannot be automatically determined when
++    # cross-compiling.
+     broken = stdenv.buildPlatform != stdenv.hostPlatform;
    };
- 
--  outputs = [ "out" "dev" "doc" "lib" "man" ];
-+  # Splitting outputs going bad on Darwin
-+  outputs = if stdenv.isDarwin
-+            then [ "out" ]
-+            else [ "out" "dev" "doc" "lib" "man" ];
- 
-   nativeBuildInputs = [
-     cmake
+ })
++# TODO: investigate opengl support

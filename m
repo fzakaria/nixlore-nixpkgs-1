@@ -1,52 +1,49 @@
-From: "Jener Rasmussen" <jra@netic.dk>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] operator-sdk: 1.31.0 -> 1.34.0
-Date: Tue, 05 Mar 2024 11:28:16 +0000
-Message-ID: <293483.patch.3b98c93e582a@nixpkgs.nixlore.dev>
-In-Reply-To: <293483@nixpkgs.nixlore.dev>
-References: <293483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devpi-server: 6.9.2 -> 6.10.0
+Date: Tue, 05 Mar 2024 11:31:11 +0000
+Message-ID: <293484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293483/commits/3b98c93e582aca5a5190fddd60ef8e1a1c162034
-X-GitHub-Login: jenrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293484
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest release of operator-sdk.
-changelog: https://github.com/operator-framework/operator-sdk/releases/tag/v1.34.0
----
- pkgs/development/tools/operator-sdk/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 
-diff --git a/pkgs/development/tools/operator-sdk/default.nix b/pkgs/development/tools/operator-sdk/default.nix
-index 3ba63d8440b3..dde9361926fe 100644
---- a/pkgs/development/tools/operator-sdk/default.nix
-+++ b/pkgs/development/tools/operator-sdk/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "operator-sdk";
--  version = "1.31.0";
-+  version = "1.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "operator-framework";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-v/7nqZg/lwiK2k92kQWSZCSjEZhTAQHCGBcTfxQX2r0=";
-+    hash = "sha256-7Kkx1XMWoi1P3UA2HlCsqVxr2d5jjs9JxMUvHWs1nlk=";
-   };
- 
--  vendorHash = "sha256-geKWTsDLx5drTleTnneg2JIbe5sMS5JUQxTX9Bcm+IQ=";
-+  vendorHash = "sha256-YspUrnSS6d8Ta8dmUjx9A5D/V5Bqm08DQJrRBaIGyQg=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -29,7 +29,6 @@ buildGoModule rec {
-   doCheck = false;
- 
-   subPackages = [
--    "cmd/ansible-operator"
-     "cmd/helm-operator"
-     "cmd/operator-sdk"
-   ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293484
+base-commit: 3c1f128a33e24b94021daceeb53f1d9fc77a4833

@@ -1,42 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiness: 0.2.1 -> 0.3.0
-Date: Tue, 05 Mar 2024 23:08:09 +0000
-Message-ID: <293612.patch.7f222991f585@nixpkgs.nixlore.dev>
-In-Reply-To: <293612@nixpkgs.nixlore.dev>
-References: <293612@nixpkgs.nixlore.dev>
+Subject: Build failure: dk-2.0
+Date: Tue, 05 Mar 2024 23:08:38 +0000
+Message-ID: <293613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293612/commits/7f222991f58519eee33a6d15ccc2407d91233bed
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293613
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/audiusGmbH/audiness/compare/refs/tags/0.2.1...0.3.0
+### Steps To Reproduce
 
-Changelog: https://github.com/audiusGmbH/audiness/releases/tag/0.3.0
+Steps to reproduce the behavior:
+1. build dk
+
+### Build log
+```
+error: hash mismatch in fixed-output derivation '/nix/store/h0vlpgi2hx7fv92dh880c38sv96slbdz-source.drv':
+         specified: sha256-AzvpvcH0S8WJNzYXMwvF6CIRDXnh/c6B8g2iWDQI6Qw=
+            got:    sha256-wuEsfzy4L40tL/Lb5R1jMFa8UAvAqkI3iEd//D7lxGY=
+error: 1 dependencies of derivation '/nix/store/zs30a9xl8i12ncrxy2kvybxqdjshhyy3-dk-2.0.drv' failed to build
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@3JlOy-PYCCKUi
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.18, NixOS, 24.05 (Uakari), 24.05.20240229.1536926`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/lwyjz70qh12nq6cb7fixl85vryzxqm3c-source`
+```
 ---
- pkgs/by-name/au/audiness/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiness/package.nix b/pkgs/by-name/au/audiness/package.nix
-index 3fe2b2491184..28ab75b6dd79 100644
---- a/pkgs/by-name/au/audiness/package.nix
-+++ b/pkgs/by-name/au/audiness/package.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "audiness";
--  version = "0.2.1";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "audiusGmbH";
-     repo = "audiness";
-     rev = "refs/tags/${version}";
--    hash = "sha256-QznJdm9wSmxdWxaRYgiaUqFfRs2apLuQOIr226eFIGA=";
-+    hash = "sha256-PkzYsfEhwrMoB+a2eJMmt/PRCbjASQRm38reA8PP4aI=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293613

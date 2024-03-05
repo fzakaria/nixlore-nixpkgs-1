@@ -1,60 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] browsr: 1.18.0 -> 1.19.0
-Date: Tue, 05 Mar 2024 22:36:36 +0000
-Message-ID: <293603.patch.c04673860963@nixpkgs.nixlore.dev>
-In-Reply-To: <293603@nixpkgs.nixlore.dev>
-References: <293603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.fasttext:_drop_redundant_`pkgs.disa?= =?utf-8?q?ble-warnings-if-gc=E2=80=A6?=
+Date: Tue, 05 Mar 2024 22:37:03 +0000
+Message-ID: <293604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293603/commits/c04673860963501ead2b1d8cf16be3a125a0b446
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293604
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/juftin/browsr/compare/refs/tags/v1.18.0...v1.19.0
+…c13`
 
-Changelog: https://github.com/juftin/browsr/releases/tag/refs/tags/v1.19.0
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/file-managers/browsr/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/file-managers/browsr/default.nix b/pkgs/applications/file-managers/browsr/default.nix
-index b859ab8d7e11..a772dfa71750 100644
---- a/pkgs/applications/file-managers/browsr/default.nix
-+++ b/pkgs/applications/file-managers/browsr/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "browsr";
--  version = "1.18.0";
-+  version = "1.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "juftin";
-     repo = "browsr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ygqoz1rNQwhU1/8NsHwQsSCqQ8gYwHEaAuIaVMCtKKA=";
-+    hash = "sha256-V5B+/zfUlpF0TMTHqzyjapW93/DoJKgbJkTMX2NZyIQ=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
-@@ -27,6 +27,7 @@ python3.pkgs.buildPythonApplication rec {
-     pandas
-     pillow
-     pymupdf
-+    pyperclip
-     rich
-     rich-click
-     rich-pixels
-@@ -75,6 +76,9 @@ python3.pkgs.buildPythonApplication rec {
-     "test_github_screenshot"
-     "test_github_screenshot_license"
-     "test_textual_app_context_path_github"
-+    "test_mkdocs_screenshot"
-+    # Different output
-+    "test_textual_app_context_path"
-   ];
- 
-   meta = with lib; {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293604
+base-commit: f8bfd48f1c283743db1817bfaa9c90045701ab62

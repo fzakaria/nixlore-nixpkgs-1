@@ -1,38 +1,41 @@
-From: "Jeremy Baxter" <jtbx@disroot.org>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luarocks: 3.9.2 -> 3.10.0
-Date: Tue, 05 Mar 2024 07:17:43 +0000
-Message-ID: <293418.patch.4616fa0964e7@nixpkgs.nixlore.dev>
-In-Reply-To: <293418@nixpkgs.nixlore.dev>
-References: <293418@nixpkgs.nixlore.dev>
+Subject: Re: Polonium not installing in Plasma 6
+Date: Tue, 05 Mar 2024 07:25:28 +0000
+Message-ID: <293409.c1978113914@nixpkgs.nixlore.dev>
+In-Reply-To: <293409@nixpkgs.nixlore.dev>
+References: <293409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293418/commits/4616fa0964e7e853dc8be076be8389fa48259c7f
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293409#issuecomment-1978113914
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/luarocks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Should I request a version update to the latest build?
+[image: photo]
+Carlos Echenique
+Photographer at  CE Photography
+P  305.219.2433  <305.219.2433>
+E  ***@***.***  ***@***.***>
+W ce.photography
+<https://mailtrack.io/l/dce29d1298ced17f1a7990d9fb8207a4931ea7f5?url=https%3A%2F%2Fcephotographic.com&u=3957204&signature=38a9c74908e43b18>
+<https://mailtrack.io/l/47d8d10079c153a1520a6ef39d88862cbcf959a8?url=http%3A%2F%2Finstagram.com%2Fcephotographic&u=3957204&signature=07ea563810ead936>
+<https://mailtrack.io/l/4300ae6c6548c49ccf1472d75ab41188e16eafcb?url=http%3A%2F%2Ffacebook.com%2Fcephotos&u=3957204&signature=05ff67aff59c7362>
+<https://mailtrack.io/l/ba97a24623b749f1a72fcf0ae2b86f39dc7de0e4?url=http%3A%2F%2Fwww.flickr.com%2Fphotos%2Fechenique&u=3957204&signature=fed9194ce0149cfe>
 
-diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-index 8936f4a15b57..8622ca5acd38 100644
---- a/pkgs/development/tools/misc/luarocks/default.nix
-+++ b/pkgs/development/tools/misc/luarocks/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luarocks";
--  version = "3.9.2";
-+  version = "3.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "luarocks";
-     repo = "luarocks";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-D5jH7QuPayDNskIhiPeqKzI9m33MjRjQ8ReghFIUlPo=";
-+    hash = "sha256-lM0jbKbV1fNz6AgJX6Pu6rlAzos/wEzn8wTvCBrOOe4=";
-   };
- 
-   patches = [
+On Tue, Mar 5, 2024 at 2:15 AM Leonard-Orlando Menzel <
+***@***.***> wrote:
+
+> its because the latest release 0.6.0 is not compatible with plasma 6.
+> there is a pre-release that is, but its currently not in the nixpkgs i guess
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/293409#issuecomment-1978100844>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABYBYQCJ2B3SXW2NYA7PSYTYWVWIXAVCNFSM6AAAAABEGN5VHCVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTSNZYGEYDAOBUGQ>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>

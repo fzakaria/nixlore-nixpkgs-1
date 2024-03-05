@@ -1,23 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dcgm: 3.2.5 -> 3.3.5, etc.
-Date: Tue, 05 Mar 2024 16:39:47 +0000
-Message-ID: <292459.rc1513148399@nixpkgs.nixlore.dev>
-In-Reply-To: <292459.patch.d86fc14f8bb7@nixpkgs.nixlore.dev>
-References: <292459@nixpkgs.nixlore.dev> <292459.patch.d86fc14f8bb7@nixpkgs.nixlore.dev>
+Subject: Re: Building an ISO from a flake doesn't ensure that experimental-feature flakes is enabled, so `<nixpkgs>` does not evaluate
+Date: Tue, 05 Mar 2024 17:25:51 +0000
+Message-ID: <292465.c1979277314@nixpkgs.nixlore.dev>
+In-Reply-To: <292465@nixpkgs.nixlore.dev>
+References: <292465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459#discussion_r1513148399
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292465#issuecomment-1979277314
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-> @@ -123,7 +124,7 @@ in gcc11Stdenv.mkDerivation rec {
->      fmt_9
->      jsoncpp-static
->      libevent-nossl-static
-> -    yaml-cpp
-> +    yaml-cpp-static
+Hm, it seems strange that they cannot share the store path. Do you know off the top of your head how the channel gets set up in the installers?
 
-[I don't mind, but] why force static and not conditional
+I usually use [this](https://gist.github.com/tpwrules/b0ab69330ff18da1f9842837ef290740) which I suppose sets up the registry then links the same thing to /etc/nix/inputs. The new way is the flake:nixpkgs element in NIX_PATH? I'm not very familiar with the registry yet to be honest.

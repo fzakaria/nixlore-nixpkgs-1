@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nodejs_(14|16): drop
-Date: Thu, 29 Feb 2024 14:17:01 +0000
-Message-ID: <264358.c1971239207@nixpkgs.nixlore.dev>
-In-Reply-To: <264358@nixpkgs.nixlore.dev>
-References: <264358@nixpkgs.nixlore.dev>
+Subject: Re: Function for transforming store path contents
+Date: Tue, 05 Mar 2024 22:42:42 +0000
+Message-ID: <264541.c1979761283@nixpkgs.nixlore.dev>
+In-Reply-To: <264541@nixpkgs.nixlore.dev>
+References: <264541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264358#issuecomment-1971239207
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264541#issuecomment-1979761283
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Half of the Github Actions ecosystem depends on nodejs 16 still. This  breaks a lot of things :(
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But I understand this is hard / impossible to support
+https://discourse.nixos.org/t/easy-source-filtering-with-file-sets/29117/15

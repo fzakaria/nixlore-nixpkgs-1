@@ -1,27 +1,31 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
-Date: Tue, 05 Mar 2024 11:48:17 +0000
-Message-ID: <293326.rc1512690085@nixpkgs.nixlore.dev>
-In-Reply-To: <293326.rc1512615163@nixpkgs.nixlore.dev>
-References: <293326@nixpkgs.nixlore.dev> <293326.rc1512615163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
+Date: Tue, 05 Mar 2024 11:48:31 +0000
+Message-ID: <293312.rc1512690316@nixpkgs.nixlore.dev>
+In-Reply-To: <293312.rc1512688117@nixpkgs.nixlore.dev>
+References: <293312@nixpkgs.nixlore.dev> <293312.rc1512688117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1512690085
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#discussion_r1512690316
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+> @@ -317,27 +317,6 @@ in
 > [...]
-> +    makeWrapper "${dotnet-sdk_8}/bin/dotnet" $out/bin/technitium-dns-server \
-> +      --add-flags "$out/share/${pname}-${version}/DnsServerApp.dll"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Authorative and Recursive DNS server for Privacy and Security";
+> -    # FIXME: build fail with GCC13:
+> -    # error: 'mic_device_name' has incomplete type
+> -    stdenv = gcc12Stdenv;
+> -    meta = {
+> -      description = "Port of Citra to libretro";
+> -      license = lib.licenses.gpl2Plus;
+> -    };
+> -  };
 
-Done. However, I didn't include the version because the anchor is the version without dots.
+Regardless of the decision here, can you move this deletion to another commit? Something like:
+
+```
+libretro.citra: remove package
+```

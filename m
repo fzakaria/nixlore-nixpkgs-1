@@ -1,48 +1,49 @@
-From: "savedra1" <savedra1@users.noreply.github.com>
+From: "savedram" <michael.savedra@ovo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] clipse: init at 0.0.6
-Date: Tue, 05 Mar 2024 16:49:47 +0000
-Message-ID: <293538@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Added initial release for clipse | v0.0.6 | I am looking to grow and maintain this project for a long time.
+Date: Tue, 05 Mar 2024 16:49:48 +0000
+Message-ID: <293538.patch.fcaa8c34a544@nixpkgs.nixlore.dev>
+In-Reply-To: <293538@nixpkgs.nixlore.dev>
+References: <293538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/fcaa8c34a544d2ab5df05a637d01e9f86076777c
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/clipse/default.nix | 24 +++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/misc/clipse/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293538
-base-commit: e09d2ff9da954e562d81e8cb219b871d8aff48f9
+diff --git a/pkgs/applications/misc/clipse/default.nix b/pkgs/applications/misc/clipse/default.nix
+new file mode 100644
+index 000000000000..917a2eae0561
+--- /dev/null
++++ b/pkgs/applications/misc/clipse/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule {
++  pname = "clipse";
++  version = "0.0.6";
++
++  src = fetchFromGitHub {
++    owner = "savedra1";
++    repo = "clipse";
++    rev = "v0.0.6";
++    hash = "sha256-zCsSfnZbhOYe1ysnGFO6VYZKVYCNZY0DvP2FB3EXFDM=";
++  };
++
++  vendorHash = "sha256-GIUEx4h3xvLySjBAQKajby2cdH8ioHkv8aPskHN0V+w=";
++
++  meta = with lib; {
++    description = "A useful clipboard manager TUI for Unix.";
++    homepage = "https://github.com/savedra1/clipse";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ "savedra1" ];
++    mainProgram = "clipse";
++  };
++}

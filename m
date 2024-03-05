@@ -1,91 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pykeepass: 4.0.6 -> 4.0.7
-Date: Tue, 05 Mar 2024 05:14:03 +0000
-Message-ID: <293412.patch.c4a4b9dd88a6@nixpkgs.nixlore.dev>
-In-Reply-To: <293412@nixpkgs.nixlore.dev>
-References: <293412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 20.3 -> 20.5
+Date: Tue, 05 Mar 2024 05:16:29 +0000
+Message-ID: <293145.c1977984291@nixpkgs.nixlore.dev>
+In-Reply-To: <293145@nixpkgs.nixlore.dev>
+References: <293145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293412/commits/c4a4b9dd88a6ecb0b1a86b57ba175c0a36040196
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293145#issuecomment-1977984291
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libkeepass/pykeepass/compare/v4.0.6...v4.0.7
+Result of `nixpkgs-review pr 293145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/libkeepass/pykeepass/blob/v4.0.7/CHANGELOG.rst
----
- .../python-modules/pykeepass/default.nix      | 47 +++++++++++++------
- 1 file changed, 33 insertions(+), 14 deletions(-)
+  37 packages built:
 
-diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
-index 2b482295e422..da2e8d5bc837 100644
---- a/pkgs/development/python-modules/pykeepass/default.nix
-+++ b/pkgs/development/python-modules/pykeepass/default.nix
-@@ -1,32 +1,51 @@
--{ lib, fetchFromGitHub, buildPythonPackage
--, lxml, pycryptodomex, construct
--, argon2-cffi, python-dateutil
--, python
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, argon2-cffi
-+, construct
-+, lxml
-+, pycryptodomex
-+, pyotp
-+, unittestCheckHook
- }:
- 
- buildPythonPackage rec {
--  pname   = "pykeepass";
--  version = "4.0.6";
--
--  format = "setuptools";
-+  pname = "pykeepass";
-+  version = "4.0.7";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "libkeepass";
-     repo = "pykeepass";
-     rev = "v${version}";
--    hash = "sha256-832cTVzI/MFdwiw6xWzRG35z3iwqb5Qpf6W6XYBIFWs=";
-+    hash = "sha256-qUNMjnIhQpUSQY0kN9bA4IxQx8fiFIA6p8rPqNqdjNo=";
-   };
- 
-+  postPatch = ''
-+    # https://github.com/libkeepass/pykeepass/pull/378
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'packages = ["pykeepass"]' 'packages = ["pykeepass", "pykeepass.kdbx_parsing"]'
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
--    lxml pycryptodomex construct
--    argon2-cffi python-dateutil
-+    argon2-cffi
-+    construct
-+    lxml
-+    pycryptodomex
-+    setuptools
-   ];
- 
-   propagatedNativeBuildInputs = [ argon2-cffi ];
- 
--  checkPhase = ''
--    ${python.interpreter} -m unittest tests.tests
--  '';
-+  nativeCheckInputs = [
-+    pyotp
-+    unittestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "pykeepass" ];
- 
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.pvr-vdr-vnsi
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform

@@ -1,15 +1,24 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: acsccid-1.1.8 driver for 072F/9000 (ACS ACR38U) card reader only works in debian-latest distrobox container, but not in NixOS 24.05 host
-Date: Tue, 05 Mar 2024 09:18:49 +0000
-Message-ID: <290662.c1978296092@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 09:24:01 +0000
+Message-ID: <290662.c1978305954@nixpkgs.nixlore.dev>
 In-Reply-To: <290662@nixpkgs.nixlore.dev>
 References: <290662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1978296092
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1978305954
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure if https://github.com/radareorg/acr is even the correct repo to use anymore. Have you tested the driver in https://github.com/acshk/acsccid ?
+acsccid is already mentioned in my NixOS configuration:
+
+NixOS configuration:
+Following lines are enabled in my flake configuration:
+
+services.pcscd.enable = true;
+services.pcscd.plugins = [ pkgs.acsccid pkgs.ccid pkgs.libacr38u pkgs.scmccid ];
+
+https://github.com/radareorg/acr is not the right repo, as acr refers to  "ACR: Auto Conf Replacement"  
+See https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1977534684

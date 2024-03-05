@@ -1,60 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.marshmallow: 3.20.0 -> 3.21.1
-Date: Tue, 05 Mar 2024 11:22:48 +0000
-Message-ID: <293482.patch.e5e6a178b738@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.marshmallow-oneofschema: 3.0.2 -> 3.1.1
+Date: Tue, 05 Mar 2024 11:22:49 +0000
+Message-ID: <293482.patch.a61e8e9af7a5@nixpkgs.nixlore.dev>
 In-Reply-To: <293482@nixpkgs.nixlore.dev>
 References: <293482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293482/commits/e5e6a178b73886cb3371e231964267a353ca4177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293482/commits/a61e8e9af7a5ede03fc3dee676ecab504e49c724
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marshmallow-code/marshmallow/compare/refs/tags/3.20.0...3.21.1
+Diff: https://github.com/marshmallow-code/marshmallow-oneofschema/compare/refs/tags/3.0.2...3.1.1
 
-Changelog: https://github.com/marshmallow-code/marshmallow/blob/3.21.1/CHANGELOG.rst
+Changelog: https://github.com/marshmallow-code/marshmallow-oneofschema/blob/3.1.1/CHANGELOG.rst
 ---
- .../development/python-modules/marshmallow/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../marshmallow-oneofschema/default.nix       | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
-index 880e3c869aab..bbb336884c19 100644
---- a/pkgs/development/python-modules/marshmallow/default.nix
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
-@@ -1,17 +1,17 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, flit-core
-+, packaging
+diff --git a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
+index 3e4faf8c6031..933f5cc4c8b9 100644
+--- a/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
++++ b/pkgs/development/python-modules/marshmallow-oneofschema/default.nix
+@@ -4,26 +4,29 @@
+ , marshmallow
  , pytestCheckHook
  , pythonOlder
- , pytz
- , simplejson
--, packaging
 -, setuptools
++, flit-core
  }:
  
  buildPythonPackage rec {
-   pname = "marshmallow";
--  version = "3.20.2";
-+  version = "3.21.1";
-   pyproject = true;
+   pname = "marshmallow-oneofschema";
+-  version = "3.0.2";
+-  format = "setuptools";
++  version = "3.1.1";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -20,11 +20,11 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "marshmallow-code";
-     repo = "marshmallow";
-     rev = "refs/tags/${version}";
--    hash = "sha256-z6Quf6uTelGwB/uYayVXtVmculwaoI5LL8I0kKiM/e8=";
-+    hash = "sha256-KhXasYKooZRokRoFlWKOaQzSUe6tXDtUlrf65eGGUi8=";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-Em2jQmvI5IiWREeOX/JAcdOQlpwP7k+cbCirkh82sf0=";
++    repo = "marshmallow-oneofschema";
++    rev = "refs/tags/${version}";
++    hash = "sha256-HXuyUxU8bT5arpUzmgv7m+X2fNT0qHY8S8Rz6klOGiA=";
    };
  
-   nativeBuildInputs = [
--    setuptools
++  nativeBuildInputs = [
 +    flit-core
++  ];
++
+   propagatedBuildInputs = [
+     marshmallow
+-    setuptools
    ];
  
-   propagatedBuildInputs = [
+   nativeCheckInputs = [
+@@ -35,8 +38,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/marshmallow-code/marshmallow-oneofschema/blob/${src.rev}/CHANGELOG.rst";
+     description = "Marshmallow library extension that allows schema (de)multiplexing";
++    changelog = "https://github.com/marshmallow-code/marshmallow-oneofschema/blob/${version}/CHANGELOG.rst";
+     homepage = "https://github.com/marshmallow-code/marshmallow-oneofschema";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ivan-tkatchev ];

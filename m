@@ -1,32 +1,17 @@
-From: "peterjc" <peterjc@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build Failure: `biopython`
-Date: Tue, 05 Mar 2024 11:20:14 +0000
-Message-ID: <292138.c1978532939@nixpkgs.nixlore.dev>
-In-Reply-To: <292138@nixpkgs.nixlore.dev>
-References: <292138@nixpkgs.nixlore.dev>
+Subject: Re: Package request: robotframework-browserlibrary
+Date: Tue, 05 Mar 2024 12:57:36 +0000
+Message-ID: <292321.c1978722414@nixpkgs.nixlore.dev>
+In-Reply-To: <292321@nixpkgs.nixlore.dev>
+References: <292321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292138#issuecomment-1978532939
-X-GitHub-Login: peterjc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292321#issuecomment-1978722414
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per the Biopython issue linked, Debian sid is failing in the same way. Specifically, converting two annotated sequence files (one in EMBL format, one in Genbank format) into SeqXML format and then attempting to read this XML file back fails. Narrower tests from that issue:
+I did try on unstable, with different packages being the problem. I think playwright itself is already packaged, so the browsers shouldn't be the problem. I asked for help on matrix, but the python discussion room was unable to help. I feel like I've exhausted the options available to me. I have written some nix and packages, but python seems to be too much of a jungle to overcome.
 
-```
-$ python -c "from Bio import SeqIO; SeqIO.convert('Tests/EMBL/SC10H5.embl', 'embl', 'check_me.xml', 'seqxml')"
-$ md5sum check_me.xml
-12e128f5a5449a076d790be5c624d9e4  check_me.xml
-```
-
-File expected is here (with .txt added to the filename): [check_me.xml.txt](https://github.com/NixOS/nixpkgs/files/14494416/check_me.xml.txt)
-
-This seems to fail (but shouldn't):
-
-```
-$ python -c "from Bio import SeqIO; print(SeqIO.read('check_me.xml', 'seqxml').id)"
-AL031232
-```
-
-This appears to be something breaking via the XML SAX expat parser. Can you see anything relevant which has changed on your platform to help narrow this down?
+Maybe there's some cleanish way to just sidestep this and use a venv with light integration to nix?

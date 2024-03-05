@@ -1,19 +1,21 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa: init at 1.2.35
-Date: Mon, 04 Mar 2024 19:36:53 +0000
-Message-ID: <279891.c1977321962@nixpkgs.nixlore.dev>
-In-Reply-To: <279891@nixpkgs.nixlore.dev>
-References: <279891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Tue, 05 Mar 2024 08:13:39 +0000
+Message-ID: <279789.c1978182430@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279891#issuecomment-1977321962
-X-GitHub-Login: jfchevrette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-1978182430
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279891` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> I believe I have narrowed down the issue. I think it has to deal with having a LUKS partition. I boot my system, load nouveau, black screen, unplug monitor and plug it back in, enter password to decrypt LUKS, Screen comes back on boot. I have to unplug my monitor before entering the password or it does not work. Do you guys have LUKS partitions?
 
-  1 package built:
+I am running from ZFS on top of LUKS and it works just fine and should not interfere with setting up displays. The configuration is part of initrd/unencrypted boot partition and kernel boot parameters, so it is activated long before decrypting disks
 
-- rosa
+1. Are you sure you have 2014 batch of Asus PG278Q monitor?
+2. The one issue I have is that sometimes after sleep/suspend I need to unplug the monitor from power (not just turn off with a button, luckily I have smart power socket, so I do that with an app instead of physically unplugging) and plug back in.
+3. You seem to have nvidia card, the specific configuration I have works for AMD GPU. For AMD forcing `e` skips the failing code path in the driver as per [the linked issue](https://gitlab.freedesktop.org/drm/amd/-/issues/615#note_1987392), but you might have to locate and tweak something else for nvidia (or even noveau specifically).

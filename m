@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] syncthingtray: 1.4.13 -> 1.5.0
-Date: Tue, 05 Mar 2024 17:53:39 +0000
-Message-ID: <293550.patch.43fdeb06f405@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] syncthingtray.src: use hash instead of sha256
+Date: Tue, 05 Mar 2024 17:53:40 +0000
+Message-ID: <293550.patch.825ff0dcd3d4@nixpkgs.nixlore.dev>
 In-Reply-To: <293550@nixpkgs.nixlore.dev>
 References: <293550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293550/commits/43fdeb06f405f1e59fa273c5664fbc17c00e004d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293550/commits/825ff0dcd3d45465380e966088d419d04dd4c2e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/syncthingtray/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index 0badd7997603..c51f4aa861d5 100644
+index c51f4aa861d5..e98e3bdbfa6f 100644
 --- a/pkgs/applications/misc/syncthingtray/default.nix
 +++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -33,14 +33,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.4.13";
-+  version = "1.5.0";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "Martchus";
      repo = "syncthingtray";
      rev = "v${finalAttrs.version}";
--    sha256 = "sha256-RysX2IAzhGz/L65nDEL2UQLXIjdkQRmMs7bqNQIR+eA=";
-+    sha256 = "sha256-O8FLjse2gY8KNWGXpUeZ83cNk0ZuRAZJJ3Am33/ABVw=";
+-    sha256 = "sha256-O8FLjse2gY8KNWGXpUeZ83cNk0ZuRAZJJ3Am33/ABVw=";
++    hash = "sha256-O8FLjse2gY8KNWGXpUeZ83cNk0ZuRAZJJ3Am33/ABVw=";
    };
  
    buildInputs = [

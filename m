@@ -1,31 +1,41 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hivelytracker: set mainProgram
+Subject: [PATCH 1/1] python311Packages.azure-core: 1.30.0 -> 1.30.1
 Date: Tue, 05 Mar 2024 09:21:20 +0000
-Message-ID: <293462.patch.75906f652c15@nixpkgs.nixlore.dev>
-In-Reply-To: <293462@nixpkgs.nixlore.dev>
-References: <293462@nixpkgs.nixlore.dev>
+Message-ID: <293463.patch.ba64a22b29a7@nixpkgs.nixlore.dev>
+In-Reply-To: <293463@nixpkgs.nixlore.dev>
+References: <293463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293462/commits/75906f652c1595954f0f6e03205091c03e118853
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293463/commits/ba64a22b29a76588cd50a6268e80ffe0cc1dad38
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42b1f8416babc91f3c664956dd83a67e49a2f32e)
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-core_1.30.1/sdk/core/azure-core/CHANGELOG.md
 ---
- pkgs/applications/audio/hivelytracker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/azure-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
-index b8d624bd296b..1cb17c40a1ce 100644
---- a/pkgs/applications/audio/hivelytracker/default.nix
-+++ b/pkgs/applications/audio/hivelytracker/default.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.bsd3;
-     platforms = platforms.all;
-+    mainProgram = "hivelytracker";
-     maintainers = with maintainers; [ fgaz ];
-     broken = stdenv.isDarwin; # TODO: try to use xcbuild
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
+index b376126432b5..90a16ee09820 100644
+--- a/pkgs/development/python-modules/azure-core/default.nix
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -19,7 +19,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.30.0";
++  version = "1.30.1";
+   pname = "azure-core";
+   pyproject = true;
+ 
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-bzp4g+8YRyL2vZlyYu3a+Az+fls+DKqvjbFpVpWJPTU=";
++    hash = "sha256-Jic6JUEx+EJp6OpEZPNWDHMfKcDB9prJkBCEXyOcGo8=";
    };
+ 
+   nativeBuildInputs = [

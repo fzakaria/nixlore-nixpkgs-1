@@ -1,27 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "knownasred" <knownasred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Tue, 05 Mar 2024 12:20:46 +0000
-Message-ID: <292667.rc1512733667@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.rc1512636962@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.rc1512636962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sql-migrate: init at 1.6.1
+Date: Tue, 05 Mar 2024 12:41:05 +0000
+Message-ID: <292579.c1978691630@nixpkgs.nixlore.dev>
+In-Reply-To: <292579@nixpkgs.nixlore.dev>
+References: <292579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512733667
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292579#issuecomment-1978691630
+X-GitHub-Login: knownasred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-> @@ -151,6 +151,22 @@ in {
-> [...]
->  
-> +  armTrustedFirmwareRK3588 = buildArmTrustedFirmware rec {
-> +    extraMakeFlags = [ "bl31" ];
-> +    platform = "rk3588";
-> +    extraMeta.platforms = ["aarch64-linux"];
-> +    filesToInstall = [ "build/${platform}/release/bl31/bl31.elf"];
-> +    platformCanUseHDCPBlob = true;
-> +    # TODO: remove this condition once mainline ATF has support for the rk3588 platform
-
-What's a CL? 😅
+@SuperSandro2000's reviews have been addressed in the last commits. In addition, I've split the PR in two, with the maintainer addition in one, and the package in the other (I have totally missed that section on my first read '^^)

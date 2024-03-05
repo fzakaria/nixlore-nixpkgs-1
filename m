@@ -1,40 +1,55 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keep-sorted: add update script
-Date: Tue, 05 Mar 2024 19:21:10 +0000
-Message-ID: <293568.patch.ac3b8fd1170f@nixpkgs.nixlore.dev>
-In-Reply-To: <293568@nixpkgs.nixlore.dev>
-References: <293568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcehut: add override for python3 flask dependency
+Date: Tue, 05 Mar 2024 19:22:56 +0000
+Message-ID: <293569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293568/commits/ac3b8fd1170fcf04113163a23ea7ca45866e8440
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293569
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- pkgs/by-name/ke/keep-sorted/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/by-name/ke/keep-sorted/package.nix b/pkgs/by-name/ke/keep-sorted/package.nix
-index e88b70668afe..1ee3c5bcf608 100644
---- a/pkgs/by-name/ke/keep-sorted/package.nix
-+++ b/pkgs/by-name/ke/keep-sorted/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, nix-update-script
- }:
- 
- buildGoModule rec {
-@@ -25,6 +26,8 @@ buildGoModule rec {
-     "-skip=^TestGoldens"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/google/keep-sorted/releases/tag/v${version}";
-     description = "Language-agnostic formatter that sorts lines between two markers in a larger file";
+`flask` was recently updated to it's latest version 3.0.1 (a24d9a6a54fb), which in turn breaks the override for `flask-sqlalchemy` 2.5.1, as this requires `flask` 2.x.
+
+At the end, this then breaks (building) sourcehut.
+
+As `flask` 2.x also requires `werkzeug` 2.x, a override for that package is also needed.
+
+The testsuite for sourcehut runs through again without hiccup with this applied.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293569
+base-commit: f993df7c64be9b6b376081cd161f961e1139a248

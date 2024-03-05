@@ -1,36 +1,28 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 KMail fails to find akonadi_control
-Date: Tue, 05 Mar 2024 09:49:38 +0000
-Message-ID: <292450.c1978355329@nixpkgs.nixlore.dev>
-In-Reply-To: <292450@nixpkgs.nixlore.dev>
-References: <292450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boehmgc: migrate to by-name
+Date: Tue, 05 Mar 2024 11:14:28 +0000
+Message-ID: <292127.rc1512650949@nixpkgs.nixlore.dev>
+In-Reply-To: <292127.rc1510464813@nixpkgs.nixlore.dev>
+References: <292127@nixpkgs.nixlore.dev> <292127.rc1510464813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1978355329
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292127#discussion_r1512650949
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I moved away the folder, but neither kmail nor akonadikonsole started:
+> diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
+> @@ -76,10 +76,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        C or C++ programs, though that is not its primary goal.
+>      '';
+> -    # non-copyleft, X11-style license
+>      changelog = "https://github.com/ivmai/bdwgc/blob/v${finalAttrs.version}/ChangeLog";
+> -    license = "https://hboehm.info/gc/license.txt";
+> -    maintainers = with maintainers; [ AndersonTorres ];
+> -    platforms = platforms.all;
+> +    license = "https://hboehm.info/gc/license.txt"; # non-copyleft, X11-style license
 
-## kmail
-
-```
-qt.dbus.integration: Could not connect "org.freedesktop.NetworkManager" to "stateChanged" : Type not registered with QtDBus in parameter list: QNetworkManagerInterface::NMState
-qt.dbus.integration: Could not connect "org.freedesktop.NetworkManager" to "connectivityChanged" : Type not registered with QtDBus in parameter list: QNetworkManagerInterface::NMConnectivityState
-qt.dbus.integration: Could not connect "org.freedesktop.NetworkManager" to "deviceTypeChanged" : Type not registered with QtDBus in parameter list: QNetworkManagerInterface::NMDeviceType
-qt.dbus.integration: Could not connect "org.freedesktop.NetworkManager" to "meteredChanged" : Type not registered with QtDBus in parameter list: QNetworkManagerInterface::NMMetered
-Connecting to deprecated signal QDBusConnectionInterface::serviceOwnerChanged(QString,QString,QString)
-org.kde.pim.akonadiserver: Starting up the Akonadi Server...
-QSqlDatabase: QMYSQL driver not loaded
-QSqlDatabase: available drivers: QMARIADB QMYSQL QSQLITE QODBC QPSQL
-org.kde.pim.akonadiserver: Invalid database object during database server startup
-org.kde.pim.akonadiserver: Shutting down AkonadiServer...
-org.kde.pim.akonadicontrol: Application '/nix/store/kf4sa2ljpz8766m2yvajv42jx4fv5lp1-akonadi-24.02.0/bin/akonadiserver' exited normally...
-org.kde.pim.akonadicore: Job error:  "" for collection: QList()
-org.kde.pim.akonadicore: Job error:  "" for collection: QList()
-org.kde.pim.messagelist: Failed to load tags  ""
-org.kde.pim.kmail: ""
-org.kde.pim.mailcommon: failed to retrieve tags  ""
-```
+My memory is bad today to catch links.
+I remember an issue about those license links. Since they do not have a full structure like the ones in licenses file, they were being treated as "free by default".

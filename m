@@ -1,12 +1,12 @@
 From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
-Date: Tue, 05 Mar 2024 11:47:55 +0000
-Message-ID: <293326.rc1512689645@nixpkgs.nixlore.dev>
-In-Reply-To: <293326.rc1512612601@nixpkgs.nixlore.dev>
-References: <293326@nixpkgs.nixlore.dev> <293326.rc1512612601@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 11:48:17 +0000
+Message-ID: <293326.rc1512690085@nixpkgs.nixlore.dev>
+In-Reply-To: <293326.rc1512615163@nixpkgs.nixlore.dev>
+References: <293326@nixpkgs.nixlore.dev> <293326.rc1512615163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1512689645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1512690085
 X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "technitium-dns-server";
-> +  version = "12.0.1";
+> +    makeWrapper "${dotnet-sdk_8}/bin/dotnet" $out/bin/technitium-dns-server \
+> +      --add-flags "$out/share/${pname}-${version}/DnsServerApp.dll"
 > +
-> +  src = fetchurl {
-> +    url = "https://download.technitium.com/dns/archive/${version}/DnsServerPortable.tar.gz";
-> +    sha256 = "sha256-QGeuWVvE/eVZImUOUj3nP4b0sBSz55h1PTUMq5lCvIE=";
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Authorative and Recursive DNS server for Privacy and Security";
 
-Done.
+Done. However, I didn't include the version because the anchor is the version without dots.

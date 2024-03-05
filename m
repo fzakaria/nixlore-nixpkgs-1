@@ -1,51 +1,65 @@
-From: "hex3562" <hex3562@users.noreply.github.com>
+From: "Nymana" <andre.nyman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/maunium-stickerpicker: Init at master-2022-11-15
-Date: Tue, 05 Mar 2024 15:06:32 +0000
-Message-ID: <293520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] maunium-stickerpicker: init at master-2022-11-15
+Date: Tue, 05 Mar 2024 15:06:33 +0000
+Message-ID: <293520.patch.261a43b2f6ea@nixpkgs.nixlore.dev>
+In-Reply-To: <293520@nixpkgs.nixlore.dev>
+References: <293520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293520/commits/261a43b2f6ea3f54b9645ac52bd7bf00737898ad
 X-GitHub-Login: hex3562
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR implements a nixos module for a Matrix sticker picker widget. The module supports importing and updating telegram sticker packs and provides functionality for periodically updating already imported sticker packs.
-
-Widget homepage: https://github.com/maunium/stickerpicker
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../servers/maunium-stickerpicker/default.nix | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/servers/maunium-stickerpicker/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293520
-base-commit: 466c47a52a21a366570b2bfca048a0cdcdce3f13
+diff --git a/pkgs/servers/maunium-stickerpicker/default.nix b/pkgs/servers/maunium-stickerpicker/default.nix
+new file mode 100644
+index 000000000000..6a126ca3d51f
+--- /dev/null
++++ b/pkgs/servers/maunium-stickerpicker/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "maunium-stickerpicker";
++  version = "master-2022-11-15";
++
++  src = fetchFromGitHub {
++    owner = "maunium";
++    repo = "stickerpicker";
++    rev = "f59406a47a6778cd402e656ffb64f667335f665a";
++    sha256 = "sha256-5Kbok9vJIlOti+ikpJXv2skdADhQQTjX5mVmBTM0wGU=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    python-magic
++    cryptg
++    telethon
++    pillow
++    yarl
++    aiohttp
++  ];
++
++  doCheck = false; # Upstream has no tests
++
++  postInstall = ''
++    cp -r web $out/web
++    cp packs/* $out/web/packs
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/maunium/stickerpicker";
++    description = "A fast and simple Matrix sticker picker widget. Tested on Element Web, Android & iOS.";
++    license = licenses.agpl3;
++    platforms = platforms.linux;
++  };
++}
++

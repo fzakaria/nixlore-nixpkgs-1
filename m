@@ -1,17 +1,27 @@
 From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unrar: 6.2.12 -> 7.0.7
-Date: Tue, 05 Mar 2024 01:07:47 +0000
-Message-ID: <292396.c1977759607@nixpkgs.nixlore.dev>
-In-Reply-To: <292396@nixpkgs.nixlore.dev>
-References: <292396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kana: init at 1.4
+Date: Tue, 05 Mar 2024 01:18:11 +0000
+Message-ID: <292120.rc1512003917@nixpkgs.nixlore.dev>
+In-Reply-To: <292120.rc1506374838@nixpkgs.nixlore.dev>
+References: <292120@nixpkgs.nixlore.dev> <292120.rc1506374838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292396#issuecomment-1977759607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#discussion_r1512003917
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is a major versioned release of a somewhat common command, are there any breaking changes to the cli or just the library?
+> diff --git a/pkgs/by-name/ka/kana/package.nix b/pkgs/by-name/ka/kana/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    gst-plugins-bad
+> +    gst-plugins-good
+> +  ]);
+> +
+> +  meta = with lib; {
+> +    description = "Learn Japanese hiragana and katakana characters";
+> +    homepage = "https://gitlab.gnome.org/fkinoshita/kana";
+> +    license = licenses.gpl3Plus;
 
-maybe this deserves an entry in the release notes?
+this seems unnecessary, i doubt this is going to become dual-licensed anytime soon

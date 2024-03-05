@@ -1,27 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lazyDerivation: Support multi-output derivations
-Date: Tue, 05 Mar 2024 16:31:23 +0000
-Message-ID: <292209.rc1513135872@nixpkgs.nixlore.dev>
-In-Reply-To: <292209.rc1506924594@nixpkgs.nixlore.dev>
-References: <292209@nixpkgs.nixlore.dev> <292209.rc1506924594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dcgm: 3.2.5 -> 3.3.5, etc.
+Date: Tue, 05 Mar 2024 16:39:47 +0000
+Message-ID: <292459.rc1513148399@nixpkgs.nixlore.dev>
+In-Reply-To: <292459.patch.d86fc14f8bb7@nixpkgs.nixlore.dev>
+References: <292459@nixpkgs.nixlore.dev> <292459.patch.d86fc14f8bb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292209#discussion_r1513135872
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459#discussion_r1513148399
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/derivations.nix b/lib/derivations.nix
-> @@ -64,18 +77,44 @@ in
-> [...]
->          throwIfNot (derivation.type or null == "derivation")
-> -          "lazySimpleDerivation: input must be a derivation."
-> +          "lazyDerivation: input must be a derivation."
->            throwIfNot
-> -          (derivation.outputs == [ "out" ])
-> -          # Supporting multiple outputs should be a matter of inheriting more attrs.
-> -          "The derivation ${derivation.name or "<unknown>"} has multiple outputs. This is not supported by lazySimpleDerivation yet. Support could be added, and be useful as long as the set of outputs is known in advance, without evaluating the actual derivation."
-> +          (derivation.outputs == outputs)
+> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
+> @@ -123,7 +124,7 @@ in gcc11Stdenv.mkDerivation rec {
+>      fmt_9
+>      jsoncpp-static
+>      libevent-nossl-static
+> -    yaml-cpp
+> +    yaml-cpp-static
 
-I've added an explanatory comment in the code.
+[I don't mind, but] why force static and not conditional

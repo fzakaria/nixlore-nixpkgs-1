@@ -1,95 +1,49 @@
 From: "Jeremy Baxter" <jeremy@baxters.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ldc: merge into single file
-Date: Tue, 05 Mar 2024 07:12:42 +0000
-Message-ID: <293417.patch.095ba4fdc3fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ldc: migrate to pkgs/by-name
+Date: Tue, 05 Mar 2024 07:12:43 +0000
+Message-ID: <293417.patch.ad4a42b2ce50@nixpkgs.nixlore.dev>
 In-Reply-To: <293417@nixpkgs.nixlore.dev>
 References: <293417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293417/commits/095ba4fdc3fe7dd5894833cd1446a2ad348ff39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293417/commits/ad4a42b2ce5089d39c3a1fd11b027dec2da73f17
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ldc/binary.nix    |  43 ------
- pkgs/development/compilers/ldc/bootstrap.nix |  43 +++++-
- pkgs/development/compilers/ldc/default.nix   | 136 +++++++++++++++++-
- pkgs/development/compilers/ldc/generic.nix   | 137 -------------------
- 4 files changed, 175 insertions(+), 184 deletions(-)
- delete mode 100644 pkgs/development/compilers/ldc/binary.nix
- delete mode 100644 pkgs/development/compilers/ldc/generic.nix
+ pkgs/by-name/ld/ldc/bootstrap.nix            |  50 +++++++
+ pkgs/by-name/ld/ldc/package.nix              | 136 +++++++++++++++++++
+ pkgs/development/compilers/ldc/bootstrap.nix |  50 -------
+ pkgs/development/compilers/ldc/default.nix   | 136 -------------------
+ pkgs/top-level/all-packages.nix              |   2 -
+ 5 files changed, 186 insertions(+), 188 deletions(-)
+ create mode 100644 pkgs/by-name/ld/ldc/bootstrap.nix
+ create mode 100644 pkgs/by-name/ld/ldc/package.nix
+ delete mode 100644 pkgs/development/compilers/ldc/bootstrap.nix
+ delete mode 100644 pkgs/development/compilers/ldc/default.nix
 
-diff --git a/pkgs/development/compilers/ldc/binary.nix b/pkgs/development/compilers/ldc/binary.nix
-deleted file mode 100644
-index ca7fb4f04de3..000000000000
---- a/pkgs/development/compilers/ldc/binary.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ lib, stdenv, fetchurl, curl, tzdata, autoPatchelfHook, fixDarwinDylibNames, libxml2
--, version, hashes }:
--
--let
--  inherit (stdenv) hostPlatform;
--  OS = if hostPlatform.isDarwin then "osx" else hostPlatform.parsed.kernel.name;
--  ARCH = if hostPlatform.isDarwin && hostPlatform.isAarch64 then "arm64" else hostPlatform.parsed.cpu.name;
--in stdenv.mkDerivation {
--  pname = "ldc-bootstrap";
--  inherit version;
--
--  src = fetchurl rec {
--    name = "ldc2-${version}-${OS}-${ARCH}.tar.xz";
--    url = "https://github.com/ldc-developers/ldc/releases/download/v${version}/${name}";
--    sha256 = hashes."${OS}-${ARCH}" or (throw "missing bootstrap sha256 for ${OS}-${ARCH}");
--  };
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  nativeBuildInputs = lib.optionals hostPlatform.isLinux [
--    autoPatchelfHook
--  ] ++ lib.optional hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libxml2 stdenv.cc.cc ];
--
--  propagatedBuildInputs = [ curl tzdata ];
--
--  installPhase = ''
--    mkdir -p $out
--
--    mv bin etc import lib LICENSE README $out/
--  '';
--
--  meta = with lib; {
--    description = "The LLVM-based D Compiler";
--    homepage = "https://github.com/ldc-developers/ldc";
--    # from https://github.com/ldc-developers/ldc/blob/master/LICENSE
--    license = with licenses; [ bsd3 boost mit ncsa gpl2Plus ];
--    maintainers = with maintainers; [ lionello ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
--  };
--}
-diff --git a/pkgs/development/compilers/ldc/bootstrap.nix b/pkgs/development/compilers/ldc/bootstrap.nix
-index aa25fb77fc52..0325eada2982 100644
---- a/pkgs/development/compilers/ldc/bootstrap.nix
-+++ b/pkgs/development/compilers/ldc/bootstrap.nix
-@@ -1,5 +1,9 @@
--{ callPackage }:
--callPackage ./binary.nix {
+diff --git a/pkgs/by-name/ld/ldc/bootstrap.nix b/pkgs/by-name/ld/ldc/bootstrap.nix
+new file mode 100644
+index 000000000000..0325eada2982
+--- /dev/null
++++ b/pkgs/by-name/ld/ldc/bootstrap.nix
+@@ -0,0 +1,50 @@
 +{ lib, stdenv, fetchurl, curl, tzdata, autoPatchelfHook, fixDarwinDylibNames, libxml2 }:
 +
 +let
 +  inherit (stdenv) hostPlatform;
 +  OS = if hostPlatform.isDarwin then "osx" else hostPlatform.parsed.kernel.name;
 +  ARCH = if hostPlatform.isDarwin && hostPlatform.isAarch64 then "arm64" else hostPlatform.parsed.cpu.name;
-   version = "1.30.0";
-   hashes = {
-     # Get these from `nix store prefetch-file https://github.com/ldc-developers/ldc/releases/download/v1.19.0/ldc2-1.19.0-osx-x86_64.tar.xz` etc..
-@@ -8,4 +12,39 @@ callPackage ./binary.nix {
-     linux-aarch64  = "sha256-kTeglub75iv/jWWNPCn15aCGAbmck0RQl6L7bFOUu7Y=";
-     osx-arm64  = "sha256-Nb/owBdIeroB9jLMDvwjo8bvsTC9vFyJPLMTOMsSAd4=";
-   };
++  version = "1.30.0";
++  hashes = {
++    # Get these from `nix store prefetch-file https://github.com/ldc-developers/ldc/releases/download/v1.19.0/ldc2-1.19.0-osx-x86_64.tar.xz` etc..
++    osx-x86_64 = "sha256-AAWZvxuZC82xvrW6fpYm783TY+H8k3DvqE94ZF1yjmk=";
++    linux-x86_64 = "sha256-V4TUzEfQhFrwiX07dHOgjdAoGkzausCkhnQIQNAU/eE=";
++    linux-aarch64  = "sha256-kTeglub75iv/jWWNPCn15aCGAbmck0RQl6L7bFOUu7Y=";
++    osx-arm64  = "sha256-Nb/owBdIeroB9jLMDvwjo8bvsTC9vFyJPLMTOMsSAd4=";
++  };
 +in stdenv.mkDerivation {
 +  pname = "ldc-bootstrap";
 +  inherit version;
@@ -125,13 +79,13 @@ index aa25fb77fc52..0325eada2982 100644
 +    maintainers = with maintainers; [ lionello ];
 +    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
 +  };
- }
-diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
-index 6b0761217703..490e52a9a813 100644
---- a/pkgs/development/compilers/ldc/default.nix
-+++ b/pkgs/development/compilers/ldc/default.nix
-@@ -1,4 +1,136 @@
--import ./generic.nix {
++}
+diff --git a/pkgs/by-name/ld/ldc/package.nix b/pkgs/by-name/ld/ldc/package.nix
+new file mode 100644
+index 000000000000..490e52a9a813
+--- /dev/null
++++ b/pkgs/by-name/ld/ldc/package.nix
+@@ -0,0 +1,136 @@
 +{ lib, stdenv, fetchurl, cmake, ninja, llvm_17, curl, tzdata
 +, libconfig, lit, gdb, unzip, darwin, bash
 +, callPackage, makeWrapper, runCommand, targetPackages
@@ -149,8 +103,7 @@ index 6b0761217703..490e52a9a813 100644
 +
 +stdenv.mkDerivation rec {
 +  pname = "ldc";
-   version = "1.36.0";
--  sha256 = "sha256-oAx5BzEjqIfBf0Rsd4KklVajUSo9Natna31Trhu41u8=";
++  version = "1.36.0";
 +
 +  src = fetchurl {
 +    url = "https://github.com/ldc-developers/ldc/releases/download/v${version}/ldc-${version}-src.tar.gz";
@@ -268,14 +221,69 @@ index 6b0761217703..490e52a9a813 100644
 +    maintainers = with maintainers; [ lionello jtbx ];
 +    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
 +  };
- }
-diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
++}
+diff --git a/pkgs/development/compilers/ldc/bootstrap.nix b/pkgs/development/compilers/ldc/bootstrap.nix
 deleted file mode 100644
-index 07b6986189c0..000000000000
---- a/pkgs/development/compilers/ldc/generic.nix
+index 0325eada2982..000000000000
+--- a/pkgs/development/compilers/ldc/bootstrap.nix
 +++ /dev/null
-@@ -1,137 +0,0 @@
--{ version, sha256 }:
+@@ -1,50 +0,0 @@
+-{ lib, stdenv, fetchurl, curl, tzdata, autoPatchelfHook, fixDarwinDylibNames, libxml2 }:
+-
+-let
+-  inherit (stdenv) hostPlatform;
+-  OS = if hostPlatform.isDarwin then "osx" else hostPlatform.parsed.kernel.name;
+-  ARCH = if hostPlatform.isDarwin && hostPlatform.isAarch64 then "arm64" else hostPlatform.parsed.cpu.name;
+-  version = "1.30.0";
+-  hashes = {
+-    # Get these from `nix store prefetch-file https://github.com/ldc-developers/ldc/releases/download/v1.19.0/ldc2-1.19.0-osx-x86_64.tar.xz` etc..
+-    osx-x86_64 = "sha256-AAWZvxuZC82xvrW6fpYm783TY+H8k3DvqE94ZF1yjmk=";
+-    linux-x86_64 = "sha256-V4TUzEfQhFrwiX07dHOgjdAoGkzausCkhnQIQNAU/eE=";
+-    linux-aarch64  = "sha256-kTeglub75iv/jWWNPCn15aCGAbmck0RQl6L7bFOUu7Y=";
+-    osx-arm64  = "sha256-Nb/owBdIeroB9jLMDvwjo8bvsTC9vFyJPLMTOMsSAd4=";
+-  };
+-in stdenv.mkDerivation {
+-  pname = "ldc-bootstrap";
+-  inherit version;
+-
+-  src = fetchurl rec {
+-    name = "ldc2-${version}-${OS}-${ARCH}.tar.xz";
+-    url = "https://github.com/ldc-developers/ldc/releases/download/v${version}/${name}";
+-    sha256 = hashes."${OS}-${ARCH}" or (throw "missing bootstrap sha256 for ${OS}-${ARCH}");
+-  };
+-
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  nativeBuildInputs = lib.optionals hostPlatform.isLinux [
+-    autoPatchelfHook
+-  ] ++ lib.optional hostPlatform.isDarwin fixDarwinDylibNames;
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libxml2 stdenv.cc.cc ];
+-
+-  propagatedBuildInputs = [ curl tzdata ];
+-
+-  installPhase = ''
+-    mkdir -p $out
+-
+-    mv bin etc import lib LICENSE README $out/
+-  '';
+-
+-  meta = with lib; {
+-    description = "The LLVM-based D Compiler";
+-    homepage = "https://github.com/ldc-developers/ldc";
+-    # from https://github.com/ldc-developers/ldc/blob/master/LICENSE
+-    license = with licenses; [ bsd3 boost mit ncsa gpl2Plus ];
+-    maintainers = with maintainers; [ lionello ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
+-  };
+-}
+diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+deleted file mode 100644
+index 490e52a9a813..000000000000
+--- a/pkgs/development/compilers/ldc/default.nix
++++ /dev/null
+@@ -1,136 +0,0 @@
 -{ lib, stdenv, fetchurl, cmake, ninja, llvm_17, curl, tzdata
 -, libconfig, lit, gdb, unzip, darwin, bash
 -, callPackage, makeWrapper, runCommand, targetPackages
@@ -293,11 +301,11 @@ index 07b6986189c0..000000000000
 -
 -stdenv.mkDerivation rec {
 -  pname = "ldc";
--  inherit version;
+-  version = "1.36.0";
 -
 -  src = fetchurl {
 -    url = "https://github.com/ldc-developers/ldc/releases/download/v${version}/ldc-${version}-src.tar.gz";
--    inherit sha256;
+-    sha256 = "sha256-oAx5BzEjqIfBf0Rsd4KklVajUSo9Natna31Trhu41u8=";
 -  };
 -
 -  # https://issues.dlang.org/show_bug.cgi?id=19553
@@ -412,3 +420,16 @@ index 07b6986189c0..000000000000
 -    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
 -  };
 -}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1ad8d6d20c1c..97c7e0b44b29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9620,8 +9620,6 @@ with pkgs;
+ 
+   last-resort = callPackage ../data/fonts/last-resort { };
+ 
+-  ldc = callPackage ../development/compilers/ldc { };
+-
+   ligo =
+     let ocaml_p = ocaml-ng.ocamlPackages_4_14_janeStreet_0_15; in
+     callPackage ../development/compilers/ligo {

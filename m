@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] virtualboxKvm: init
-Date: Tue, 05 Mar 2024 05:58:57 +0000
-Message-ID: <288579.merged.1709618337@nixpkgs.nixlore.dev>
-In-Reply-To: <288579@nixpkgs.nixlore.dev>
-References: <288579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rizin: add patch to build with tree-sitter 0.20.9
+Date: Tue, 05 Mar 2024 06:34:40 +0000
+Message-ID: <289002.c1978056376@nixpkgs.nixlore.dev>
+In-Reply-To: <289002@nixpkgs.nixlore.dev>
+References: <289002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288579
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289002#issuecomment-1978056376
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cdb38bb16c6d0a38779db14fcc766bc1b2394d6.
+The bump is here: https://github.com/NixOS/nixpkgs/pull/293264

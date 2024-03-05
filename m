@@ -1,407 +1,356 @@
 From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yuzuPackages: remove
-Date: Tue, 05 Mar 2024 21:33:00 +0000
-Message-ID: <293590.patch.605088c0bc0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] citra: remove package
+Date: Tue, 05 Mar 2024 21:33:01 +0000
+Message-ID: <293590.patch.bd85a9591c09@nixpkgs.nixlore.dev>
 In-Reply-To: <293590@nixpkgs.nixlore.dev>
 References: <293590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293590/commits/605088c0bc0f7f6e49599bd35fd39c02440f6f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293590/commits/bd85a9591c0997c5131800a8a0a82b74b8595c8a
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef72e8b3a9b9743544b3ca6bca9da5770e20f51f)
+(cherry picked from commit 9b90f685e58c1483cbdea6388069e1ed8f57edae)
 ---
- pkgs/applications/emulators/yuzu/default.nix |  68 -------
- pkgs/applications/emulators/yuzu/generic.nix | 188 -------------------
- pkgs/applications/emulators/yuzu/update.sh   |  66 -------
- pkgs/top-level/aliases.nix                   |   7 +-
- pkgs/top-level/all-packages.nix              |  12 --
- 5 files changed, 5 insertions(+), 336 deletions(-)
- delete mode 100644 pkgs/applications/emulators/yuzu/default.nix
- delete mode 100644 pkgs/applications/emulators/yuzu/generic.nix
- delete mode 100755 pkgs/applications/emulators/yuzu/update.sh
+ pkgs/applications/emulators/citra/default.nix |  45 -------
+ pkgs/applications/emulators/citra/generic.nix | 122 ------------------
+ pkgs/applications/emulators/citra/update.sh   |  84 ------------
+ pkgs/applications/emulators/yuzu/sources.nix  |  19 ---
+ pkgs/top-level/aliases.nix                    |   4 +-
+ pkgs/top-level/all-packages.nix               |   8 --
+ 6 files changed, 3 insertions(+), 279 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/citra/default.nix
+ delete mode 100644 pkgs/applications/emulators/citra/generic.nix
+ delete mode 100755 pkgs/applications/emulators/citra/update.sh
+ delete mode 100644 pkgs/applications/emulators/yuzu/sources.nix
 
-diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
+diff --git a/pkgs/applications/emulators/citra/default.nix b/pkgs/applications/emulators/citra/default.nix
 deleted file mode 100644
-index ef9c12703f24..000000000000
---- a/pkgs/applications/emulators/yuzu/default.nix
+index 41a018d9ea92..000000000000
+--- a/pkgs/applications/emulators/citra/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
--{ branch ? "mainline"
+@@ -1,45 +0,0 @@
+-{ branch
 -, qt6Packages
 -, fetchFromGitHub
--, fetchgit
 -, fetchurl
--, fetchzip
--, runCommand
--, gnutar
 -}:
 -
 -let
--  sources = import ./sources.nix;
--
+-  # Fetched from https://api.citra-emu.org/gamedb
+-  # Please make sure to update this when updating citra!
 -  compat-list = fetchurl {
--    name = "yuzu-compat-list";
--    url = "https://raw.githubusercontent.com/flathub/org.yuzu_emu.yuzu/${sources.compatList.rev}/compatibility_list.json";
--    hash = sources.compatList.hash;
+-    name = "citra-compat-list";
+-    url = "https://web.archive.org/web/20230807103651/https://api.citra-emu.org/gamedb/";
+-    hash = "sha256-J+zqtWde5NgK2QROvGewtXGRAWUTNSKHNMG6iu9m1fU=";
 -  };
--
--  mainlineSrc = fetchFromGitHub {
--    owner = "yuzu-emu";
--    repo = "yuzu-mainline";
--    rev = "mainline-0-${sources.mainline.version}";
--    hash = sources.mainline.hash;
--    fetchSubmodules = true;
--  };
--
--  # The mirror repo for early access builds is missing submodule info,
--  # but the Windows distributions include a source tarball, which in turn
--  # includes the full git metadata. So, grab that and rehydrate it.
--  # This has the unfortunate side effect of requiring two FODs, one
--  # for the Windows download and one for the full repo with submodules.
--  eaZip = fetchzip {
--    name = "yuzu-ea-windows-dist";
--    url = "https://github.com/pineappleEA/pineapple-src/releases/download/EA-${sources.ea.version}/Windows-Yuzu-EA-${sources.ea.version}.zip";
--    hash = sources.ea.distHash;
--  };
--
--  eaGitSrc = runCommand "yuzu-ea-dist-unpacked" {
--    src = eaZip;
--    nativeBuildInputs = [ gnutar ];
--  }
--  ''
--    mkdir $out
--    tar xf $src/*.tar.xz --directory=$out --strip-components=1
--  '';
--
--  eaSrcRehydrated = fetchgit {
--    url = eaGitSrc;
--    fetchSubmodules = true;
--    hash = sources.ea.fullHash;
--  };
--
 -in {
--  mainline = qt6Packages.callPackage ./generic.nix {
--    branch = "mainline";
--    version = sources.mainline.version;
--    src = mainlineSrc;
--    inherit compat-list;
+-  nightly = qt6Packages.callPackage ./generic.nix rec {
+-    pname = "citra-nightly";
+-    version = "1963";
+-
+-    src = fetchFromGitHub {
+-      owner = "citra-emu";
+-      repo = "citra-nightly";
+-      rev = "nightly-${version}";
+-      sha256 = "0ggi1l8327s43xaxs616g0s9vmal6q7vsv69bn07gp71gchhcmyi";
+-      fetchSubmodules = true;
+-    };
+-
+-    inherit branch compat-list;
 -  };
 -
--  early-access = qt6Packages.callPackage ./generic.nix {
--    branch = "early-access";
--    version = sources.ea.version;
--    src = eaSrcRehydrated;
--    inherit compat-list;
+-  canary = qt6Packages.callPackage ./generic.nix rec {
+-    pname = "citra-canary";
+-    version = "2573";
+-
+-    src = fetchFromGitHub {
+-      owner = "citra-emu";
+-      repo = "citra-canary";
+-      rev = "canary-${version}";
+-      sha256 = "sha256-tQJ3WcqGcnW9dOiwDrBgL0n3UNp1DGQ/FjCR28Xjdpc=";
+-      fetchSubmodules = true;
+-    };
+-
+-    inherit branch compat-list;
 -  };
 -}.${branch}
-diff --git a/pkgs/applications/emulators/yuzu/generic.nix b/pkgs/applications/emulators/yuzu/generic.nix
+diff --git a/pkgs/applications/emulators/citra/generic.nix b/pkgs/applications/emulators/citra/generic.nix
 deleted file mode 100644
-index a24ded852531..000000000000
---- a/pkgs/applications/emulators/yuzu/generic.nix
+index 8df720e60b79..000000000000
+--- a/pkgs/applications/emulators/citra/generic.nix
 +++ /dev/null
-@@ -1,188 +0,0 @@
--{ version
+@@ -1,122 +0,0 @@
+-{ pname
+-, version
 -, src
 -, branch
 -, compat-list
 -
 -, lib
 -, stdenv
--, wrapQtAppsHook
--, alsa-lib
--, boost
--, catch2_3
+-, fetchFromGitHub
 -, cmake
--, cpp-jwt
--, cubeb
--, discord-rpc
--, doxygen
--, enet
--, fetchurl
--, ffmpeg
--, fmt
--, glslang
--, httplib
--, inih
--, libjack2
--, libopus
--, libpulseaudio
--, libusb1
--, libva
--, libzip
--, lz4
--, nlohmann_json
--, perl
+-, boost
 -, pkg-config
--, python3
--, qtbase
--, qtmultimedia
--, qttools
--, qtwayland
--, qtwebengine
--, rapidjson
--, SDL2
--, sndio
--, speexdsp
--, udev
--, vulkan-headers
--, vulkan-loader
--, zlib
+-, libusb1
+-, glslang
 -, zstd
+-, libressl
+-, enableSdl2 ? true, SDL2
+-, enableQt ? true, qtbase, qtmultimedia, wrapQtAppsHook
+-, enableQtTranslation ? enableQt, qttools
+-, enableWebService ? true
+-, enableCubeb ? true, cubeb
+-, enableFfmpegAudioDecoder ? true
+-, enableFfmpegVideoDumper ? true
+-, ffmpeg_4
+-, useDiscordRichPresence ? true, rapidjson
+-, enableFdk ? false, fdk_aac
 -}:
+-assert lib.assertMsg (!enableFfmpegAudioDecoder || !enableFdk) "Can't enable both enableFfmpegAudioDecoder and enableFdk";
 -
--let
--  tzinfoVersion = "221202";
--  tzinfo = fetchurl {
--    url = "https://github.com/lat9nq/tzdb_to_nx/releases/download/${tzinfoVersion}/${tzinfoVersion}.zip";
--    hash = "sha256-mRzW+iIwrU1zsxHmf+0RArU8BShAoEMvCz+McXFFK3c=";
--  };
--in stdenv.mkDerivation {
--  pname = "yuzu-${branch}";
--
--  inherit version src;
+-stdenv.mkDerivation rec {
+-  inherit pname version src;
 -
 -  nativeBuildInputs = [
 -    cmake
--    doxygen
--    perl
+-    glslang
 -    pkg-config
--    python3
--    wrapQtAppsHook
--  ];
+-  ] ++ lib.optionals enableQt [ wrapQtAppsHook ];
 -
 -  buildInputs = [
--    alsa-lib
 -    boost
--    catch2_3
--    cpp-jwt
--    cubeb
--    discord-rpc
--    # intentionally omitted: dynarmic - prefer vendored version for compatibility
--    enet
--    ffmpeg
--    fmt
--    glslang
--    httplib
--    inih
--    libjack2
--    libopus
--    libpulseaudio
 -    libusb1
--    libva
--    libzip
--    # intentionally omitted: LLVM - heavy, only used for stack traces in the debugger
--    lz4
--    nlohmann_json
--    qtbase
--    qtmultimedia
--    qttools
--    qtwayland
--    qtwebengine
--    rapidjson
--    SDL2
--    sndio
--    speexdsp
--    udev
--    vulkan-headers
--    # intentionally omitted: xbyak - prefer vendored version for compatibility
--    zlib
--    zstd
--  ];
--
--  # This changes `ir/opt` to `ir/var/empty` in `externals/dynarmic/src/dynarmic/CMakeLists.txt`
--  # making the build fail, as that path does not exist
--  dontFixCmake = true;
+-  ] ++ lib.optionals enableQt [ qtbase qtmultimedia ]
+-    ++ lib.optional enableSdl2 SDL2
+-    ++ lib.optional enableQtTranslation qttools
+-    ++ lib.optionals enableCubeb cubeb.passthru.backendLibs
+-    ++ lib.optional (enableFfmpegAudioDecoder || enableFfmpegVideoDumper) ffmpeg_4
+-    ++ lib.optional useDiscordRichPresence rapidjson
+-    ++ lib.optional enableFdk fdk_aac;
 -
 -  cmakeFlags = [
--    # actually has a noticeable performance impact
--    "-DYUZU_ENABLE_LTO=ON"
--
--    # build with qt6
--    "-DENABLE_QT6=ON"
--    "-DENABLE_QT_TRANSLATION=ON"
--
--    # use system libraries
--    "-DYUZU_USE_EXTERNAL_SDL2=OFF"
--    "-DYUZU_USE_EXTERNAL_VULKAN_HEADERS=OFF"
--
--    # don't check for missing submodules
--    "-DYUZU_CHECK_SUBMODULES=OFF"
--
--    # enable some optional features
--    "-DYUZU_USE_QT_WEB_ENGINE=ON"
--    "-DYUZU_USE_QT_MULTIMEDIA=ON"
--    "-DUSE_DISCORD_PRESENCE=ON"
+-    "-DUSE_SYSTEM_BOOST=ON"
+-    "-DCITRA_WARNINGS_AS_ERRORS=OFF"
+-    "-DCITRA_USE_BUNDLED_FFMPEG=OFF"
+-    "-DCITRA_USE_BUNDLED_QT=OFF"
+-    "-DUSE_SYSTEM_SDL2=ON"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
 -
 -    # We dont want to bother upstream with potentially outdated compat reports
--    "-DYUZU_ENABLE_COMPATIBILITY_REPORTING=OFF"
+-    "-DCITRA_ENABLE_COMPATIBILITY_REPORTING=ON"
 -    "-DENABLE_COMPATIBILITY_LIST_DOWNLOAD=OFF" # We provide this deterministically
--  ];
+-  ] ++ lib.optional (!enableSdl2) "-DENABLE_SDL2=OFF"
+-    ++ lib.optional (!enableQt) "-DENABLE_QT=OFF"
+-    ++ lib.optional enableQtTranslation "-DENABLE_QT_TRANSLATION=ON"
+-    ++ lib.optional (!enableWebService) "-DENABLE_WEB_SERVICE=OFF"
+-    ++ lib.optional (!enableCubeb) "-DENABLE_CUBEB=OFF"
+-    ++ lib.optional enableFfmpegAudioDecoder "-DENABLE_FFMPEG_AUDIO_DECODER=ON"
+-    ++ lib.optional enableFfmpegVideoDumper "-DENABLE_FFMPEG_VIDEO_DUMPER=ON"
+-    ++ lib.optional useDiscordRichPresence "-DUSE_DISCORD_PRESENCE=ON"
+-    ++ lib.optional enableFdk "-DENABLE_FDK=ON";
 -
--  # Fixes vulkan detection.
--  # FIXME: patchelf --add-rpath corrupts the binary for some reason, investigate
--  qtWrapperArgs = [
--    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
--  ];
+-  postPatch = with lib; let
+-    branchCaptialized = (lib.toUpper (lib.substring 0 1 branch) + lib.substring 1 (-1) branch);
+-  in ''
+-    # Fix file not found when looking in var/empty instead of opt
+-    mkdir externals/dynarmic/src/dynarmic/ir/var
+-    ln -s ../opt externals/dynarmic/src/dynarmic/ir/var/empty
 -
--  preConfigure = ''
--    # see https://github.com/NixOS/nixpkgs/issues/114044, setting this through cmakeFlags does not work.
--    cmakeFlagsArray+=(
--      "-DTITLE_BAR_FORMAT_IDLE=yuzu | ${branch} ${version} (nixpkgs) {}"
--      "-DTITLE_BAR_FORMAT_RUNNING=yuzu | ${branch} ${version} (nixpkgs) | {}"
--    )
+-    # Prep compatibilitylist
+-    ln -s ${compat-list} ./dist/compatibility_list/compatibility_list.json
 -
--    # provide pre-downloaded tz data
--    mkdir -p build/externals/nx_tzdb
--    ln -sf ${tzinfo} build/externals/nx_tzdb/${tzinfoVersion}.zip
+-    # We already know the submodules are present
+-    substituteInPlace CMakeLists.txt \
+-      --replace "check_submodules_present()" ""
+-
+-    # Add versions
+-    echo 'set(BUILD_FULLNAME "${branchCaptialized} ${version}")' >> CMakeModules/GenerateBuildInfo.cmake
+-
+-    # Devendoring
+-    rm -rf externals/zstd externals/libressl
+-    cp -r ${zstd.src} externals/zstd
+-    tar xf ${libressl.src} -C externals/
+-    mv externals/${libressl.name} externals/libressl
+-    chmod -R a+w externals/zstd
 -  '';
 -
--  # This must be done after cmake finishes as it overwrites the file
--  postConfigure = ''
--    ln -sf ${compat-list} ./dist/compatibility_list/compatibility_list.json
+-  # Fixes https://github.com/NixOS/nixpkgs/issues/171173
+-  postInstall = lib.optionalString (enableCubeb && enableSdl2) ''
+-    wrapProgram "$out/bin/citra" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath cubeb.passthru.backendLibs}
 -  '';
--
--  passthru.updateScript = ./update.sh;
 -
 -  meta = with lib; {
--    homepage = "https://yuzu-emu.org";
--    changelog = "https://yuzu-emu.org/entry";
--    description = "The ${branch} branch of an experimental Nintendo Switch emulator written in C++";
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+-    homepage = "https://citra-emu.org";
+-    description = "The ${branch} branch of an open-source emulator for the Ninteno 3DS";
 -    longDescription = ''
--      An experimental Nintendo Switch emulator written in C++.
--      Using the mainline branch is recommended for general usage.
--      Using the early-access branch is recommended if you would like to try out experimental features, with a cost of stability.
+-      A Nintendo 3DS Emulator written in C++
+-      Using the nightly branch is recommended for general usage.
+-      Using the canary branch is recommended if you would like to try out
+-      experimental features, with a cost of stability.
 -    '';
--    mainProgram = "yuzu";
--    platforms = [ "x86_64-linux" ];
--    license = with licenses; [
--      gpl3Plus
--      # Icons
--      asl20 mit cc0
--    ];
+-    mainProgram = if enableQt then "citra-qt" else "citra";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2Plus;
 -    maintainers = with maintainers; [
+-      abbradar
 -      ashley
 -      ivar
--      joshuafern
--      sbruder
--      k900
 -    ];
 -  };
 -}
-diff --git a/pkgs/applications/emulators/yuzu/update.sh b/pkgs/applications/emulators/yuzu/update.sh
+diff --git a/pkgs/applications/emulators/citra/update.sh b/pkgs/applications/emulators/citra/update.sh
 deleted file mode 100755
-index ad34bfee3d6b..000000000000
---- a/pkgs/applications/emulators/yuzu/update.sh
+index e76121dac6ee..000000000000
+--- a/pkgs/applications/emulators/citra/update.sh
 +++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,84 +0,0 @@
 -#! /usr/bin/env nix-shell
--#! nix-shell -i bash -p nix nix-prefetch-git gnutar curl jq unzip
+-#! nix-shell -i bash -p nix nix-prefetch-git coreutils curl jq gnused
 -
 -set -euo pipefail
 -
--cd "$(dirname "$(readlink -f "$0")")"
+-# Will be replaced with the actual branch when running this from passthru.updateScript
+-BRANCH="@branch@"
 -
--log() {
--    tput bold
--    echo "#" "$@"
--    tput sgr0
+-if [[ ! "$(basename $PWD)" = "citra" ]]; then
+-    echo "error: Script must be ran from citra's directory!"
+-    exit 1
+-fi
+-
+-getLocalVersion() {
+-    pushd ../../../.. >/dev/null
+-    nix eval --raw -f default.nix "$1".version
+-    popd >/dev/null
 -}
 -
--alias curl='curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"}'
+-getLocalHash() {
+-    pushd ../../../.. >/dev/null
+-    nix eval --raw -f default.nix "$1".src.drvAttrs.outputHash
+-    popd >/dev/null
+-}
 -
--log "Updating compatibility list..."
--compatListRev="$(curl "https://api.github.com/repos/flathub/org.yuzu_emu.yuzu/commits/master" | jq -r '.sha')"
+-updateNightly() {
+-    OLD_NIGHTLY_VERSION="$(getLocalVersion "citra-nightly")"
+-    OLD_NIGHTLY_HASH="$(getLocalHash "citra-nightly")"
 -
--log "Downloading rev: ${compatListRev}"
--compatListHash="$(nix-prefetch-url "https://raw.githubusercontent.com/flathub/org.yuzu_emu.yuzu/${compatListRev}/compatibility_list.json")"
+-    NEW_NIGHTLY_VERSION="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+-        "https://api.github.com/repos/citra-emu/citra-nightly/releases?per_page=1" | jq -r '.[0].name' | cut -d"-" -f2 | cut -d" " -f2)"
 -
--log "Updating mainline..."
--mainlineVersion="$(curl "https://api.github.com/repos/yuzu-emu/yuzu-mainline/releases?per_page=1" | jq -r '.[0].name' | cut -d" " -f2)"
+-    if [[ "${OLD_NIGHTLY_VERSION}" = "${NEW_NIGHTLY_VERSION}" ]]; then
+-        echo "citra-nightly is already up to date!"
 -
--log "Downloading version: ${mainlineVersion}"
--mainlineHash="$(nix-prefetch-git --fetch-submodules --rev "mainline-0-${mainlineVersion}" "https://github.com/yuzu-emu/yuzu-mainline" | jq -r '.sha256')"
+-        [ "$KEEP_GOING" ] && return || exit
+-    else
+-        echo "citra-nightly: ${OLD_NIGHTLY_VERSION} -> ${NEW_NIGHTLY_VERSION}"
+-    fi
 -
--log "Updating early access..."
--eaVersion="$(curl "https://api.github.com/repos/pineappleEA/pineapple-src/releases?per_page=1" | jq -r '.[0].tag_name' | cut -d"-" -f2)"
+-    echo "  Fetching source code..."
 -
--log "Downloading dist version: ${eaVersion}"
--fetched="$(nix-prefetch-url --unpack --print-path "https://github.com/pineappleEA/pineapple-src/releases/download/EA-${eaVersion}/Windows-Yuzu-EA-${eaVersion}.zip")"
+-    NEW_NIGHTLY_HASH="$(nix-prefetch-git --quiet --fetch-submodules --rev "nightly-${NEW_NIGHTLY_VERSION}" "https://github.com/citra-emu/citra-nightly" | jq -r '.sha256')"
 -
--eaDistHash="$(echo "${fetched}" | head -n1)"
--eaDist="$(echo "${fetched}" | tail -n1)"
+-    echo "  Successfully fetched. hash: ${NEW_NIGHTLY_HASH}"
 -
--eaDistUnpacked="$(mktemp -d)"
--trap 'rm -rf "$eaDistUnpacked"' EXIT
+-    sed -i "s|${OLD_NIGHTLY_VERSION}|${NEW_NIGHTLY_VERSION}|" ./default.nix
+-    sed -i "s|${OLD_NIGHTLY_HASH}|${NEW_NIGHTLY_HASH}|" ./default.nix
+-}
 -
--log "Unpacking dist..."
--tar xf "$eaDist"/*.tar.xz --directory="$eaDistUnpacked" --strip-components=1
+-updateCanary() {
+-    OLD_CANARY_VERSION="$(getLocalVersion "citra-canary")"
+-    OLD_CANARY_HASH="$(getLocalHash "citra-canary")"
 -
--log "Rehydrating..."
--eaFullHash="$(nix-prefetch-git --fetch-submodules "$eaDistUnpacked" | jq -r '.sha256')"
+-    NEW_CANARY_VERSION="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+-        "https://api.github.com/repos/citra-emu/citra-canary/releases?per_page=1" | jq -r '.[0].name' | cut -d"-" -f2 | cut -d" " -f1)"
 -
--cat >sources.nix <<EOF
+-    if [[ "${OLD_CANARY_VERSION}" = "${NEW_CANARY_VERSION}" ]]; then
+-        echo "citra-canary is already up to date!"
+-
+-        [ "$KEEP_GOING" ] && return || exit
+-    else
+-        echo "citra-canary: ${OLD_CANARY_VERSION} -> ${NEW_CANARY_VERSION}"
+-    fi
+-
+-    echo "  Fetching source code..."
+-
+-    NEW_CANARY_HASH="$(nix-prefetch-git --quiet --fetch-submodules --rev "canary-${NEW_CANARY_VERSION}" "https://github.com/citra-emu/citra-canary" | jq -r '.sha256')"
+-
+-    echo "  Successfully fetched. hash: ${NEW_CANARY_HASH}"
+-
+-    sed -i "s|${OLD_CANARY_VERSION}|${NEW_CANARY_VERSION}|" ./default.nix
+-    sed -i "s|${OLD_CANARY_HASH}|${NEW_CANARY_HASH}|" ./default.nix
+-}
+-
+-if [[ "$BRANCH" = "nightly" ]]; then
+-    updateNightly
+-elif [[ "$BRANCH" = "early-access" ]]; then
+-    updateCanary
+-else
+-    KEEP_GOING=1
+-    updateNightly
+-    updateCanary
+-fi
+diff --git a/pkgs/applications/emulators/yuzu/sources.nix b/pkgs/applications/emulators/yuzu/sources.nix
+deleted file mode 100644
+index 24997cbdcdc4..000000000000
+--- a/pkgs/applications/emulators/yuzu/sources.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
 -# Generated by ./update.sh - do not update manually!
--# Last updated: $(date +%F)
+-# Last updated: 2023-11-05
 -{
 -  compatList = {
--    rev = "$compatListRev";
--    hash = "sha256:$compatListHash";
+-    rev = "e9c4e5da6e5e88e889c87582dfd826d204ca8782";
+-    hash = "sha256:1hdsza3wf9a0yvj6h55gsl7xqvhafvbz1i8paz9kg7l49b0gnlh1";
 -  };
 -
 -  mainline = {
--    version = "$mainlineVersion";
--    hash = "sha256:$mainlineHash";
+-    version = "1611";
+-    hash = "sha256:18rrw63j2zjwakbn99wbzprb1rpmlznl6gb09ay9sq8brxy7zjsv";
 -  };
 -
 -  ea = {
--    version = "$eaVersion";
--    distHash = "sha256:$eaDistHash";
--    fullHash = "sha256:$eaFullHash";
+-    version = "3966";
+-    distHash = "sha256:1p60455s0h3dwigxm2lxdfgxgv4l2ibwybisja1khcy4i8lgss03";
+-    fullHash = "sha256:1jq2bfbv9a6i3dlqsdgmi87rccvks45iyybxwf8p6rxdjqh4bvl2";
 -  };
 -}
--EOF
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 09cf30781686..9c21b346daef 100644
+index 9c21b346daef..0f69d4bdad20 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1011,8 +1011,11 @@ mapAliases ({
-   yacc = bison; # moved from top-level 2021-03-14
-   yafaray-core = libyafaray; # Added 2022-09-23
-   yarn2nix-moretea-openssl_1_1 = throw "'yarn2nix-moretea-openssl_1_1' has been removed."; # Added 2023-02-04
--  yuzu-ea = yuzu-early-access; # Added 2022-08-18
--  yuzu = yuzu-mainline; # Added 2021-01-25
-+  yuzu-ea = throw "yuzu-ea has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-03-04
-+  yuzu-early-access = throw "yuzu-early-access has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-03-04
-+  yuzu = throw "yuzu has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-03-04
-+  yuzu-mainline = throw "yuzu-mainline has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-03-04
-+  yuzuPackages = throw "yuzuPackages has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-03-04
- 
-   ### Z ###
- 
+@@ -142,7 +142,9 @@ mapAliases ({
+   chrome-gnome-shell = gnome-browser-connector; # Added 2022-07-27
+   chromiumBeta = throw "'chromiumBeta' has been removed due to the lack of maintenance in nixpkgs. Consider using 'chromium' instead."; # Added 2023-10-18
+   chromiumDev = throw "'chromiumDev' has been removed due to the lack of maintenance in nixpkgs. Consider using 'chromium' instead."; # Added 2023-10-18
+-  citra = citra-nightly; # added 2022-05-17
++  citra = throw "citra has been removed from nixpkgs, as it has been taken down upstream"; # added 2024-03-04
++  citra-nightly = throw "citra-nightly has been removed from nixpkgs, as it has been taken down upstream"; # added 2024-03-04
++  citra-canary = throw "citra-canary has been removed from nixpkgs, as it has been taken down upstream"; # added 2024-03-04
+   clang-ocl = throw "'clang-ocl' has been replaced with 'rocmPackages.clang-ocl'"; # Added 2023-10-08
+   inherit (libsForQt5.mauiPackages) clip; # added 2022-05-17
+   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89a0c3157f84..e1b8f63094ce 100644
+index e1b8f63094ce..a5d4fd4847d2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2913,18 +2913,6 @@ with pkgs;
-   kodi-retroarch-advanced-launchers =
-     callPackage ../applications/emulators/retroarch/kodi-advanced-launchers.nix { };
+@@ -2628,14 +2628,6 @@ with pkgs;
  
--  ### APPLICATIONS/EMULATORS/YUZU
--
--  yuzu-mainline = import ../applications/emulators/yuzu {
--    inherit qt6Packages fetchFromGitHub fetchgit fetchurl fetchzip runCommand gnutar;
--    branch = "mainline";
+   webfontkitgenerator = callPackage ../applications/misc/webfontkitgenerator { };
+ 
+-  citra-canary = callPackage ../applications/emulators/citra {
+-    branch = "canary";
 -  };
 -
--  yuzu-early-access = import ../applications/emulators/yuzu {
--    inherit qt6Packages fetchFromGitHub fetchgit fetchurl fetchzip runCommand gnutar;
--    branch = "early-access";
+-  citra-nightly = callPackage ../applications/emulators/citra {
+-    branch = "nightly";
 -  };
 -
-   ### APPLICATIONS/EMULATORS/COMMANDERX16
+   collapseos-cvm = callPackage ../applications/emulators/collapseos-cvm { };
  
-   x16-emulator = callPackage ../applications/emulators/commanderx16/emulator.nix { };
+   coltrane = callPackage ../applications/misc/coltrane { };

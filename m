@@ -1,23 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "janvotava" <janvotava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
-Date: Mon, 04 Mar 2024 10:04:48 +0000
-Message-ID: <282912.rc1510908186@nixpkgs.nixlore.dev>
-In-Reply-To: <282912.rc1510451269@nixpkgs.nixlore.dev>
-References: <282912@nixpkgs.nixlore.dev> <282912.rc1510451269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timoni: 0.17.0 -> 0.19.0
+Date: Tue, 05 Mar 2024 12:43:11 +0000
+Message-ID: <282833.c1978696599@nixpkgs.nixlore.dev>
+In-Reply-To: <282833@nixpkgs.nixlore.dev>
+References: <282833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#discussion_r1510908186
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282833#issuecomment-1978696599
+X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -214,7 +214,7 @@ in
->              ${pkg}/opt/healthchecks/manage.py collectstatic --no-input
->              ${pkg}/opt/healthchecks/manage.py remove_stale_contenttypes --no-input
->              ${pkg}/opt/healthchecks/manage.py compress
-> -          '';
-> +          '' + lib.optionalString (cfg.settings.DEBUG != "True") "${pkg}/opt/healthchecks/manage.py compress";
-
-Right, thanks for catching. Should be fixed now.
+https://github.com/NixOS/nixpkgs/pull/293496

@@ -1,31 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ecos: drop redundant `disable-warnings-if-gcc13`
-Date: Tue, 05 Mar 2024 22:33:12 +0000
-Message-ID: <293601.patch.e9228b248350@nixpkgs.nixlore.dev>
-In-Reply-To: <293601@nixpkgs.nixlore.dev>
-References: <293601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-allauth: 0.60.0 -> 0.61.1
+Date: Tue, 05 Mar 2024 22:33:13 +0000
+Message-ID: <293593.r1918258979@nixpkgs.nixlore.dev>
+In-Reply-To: <293593@nixpkgs.nixlore.dev>
+References: <293593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293601/commits/e9228b248350939ac86eb497dbc3bab04a6cb52f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293593#pullrequestreview-1918258979
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 05759673e9c7..618b0b8ea57b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3601,7 +3601,7 @@ self: super: with self; {
- 
-   ecoaliface = callPackage ../development/python-modules/ecoaliface { };
- 
--  ecos = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/ecos { });
-+  ecos = callPackage ../development/python-modules/ecos { };
- 
-   ecpy = callPackage ../development/python-modules/ecpy { };
- 
+lgtm, besides that one bit
+
+Reviewed-by: DerDennisOP <DerDennisOP@users.noreply.github.com>

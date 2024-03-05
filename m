@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: enable 802.11s mesh networking
-Date: Tue, 05 Mar 2024 05:50:25 +0000
-Message-ID: <291049.c1978014049@nixpkgs.nixlore.dev>
-In-Reply-To: <291049@nixpkgs.nixlore.dev>
-References: <291049@nixpkgs.nixlore.dev>
+Subject: Re: acsccid-1.1.8 driver for 072F/9000 (ACS ACR38U) card reader only works in debian-latest distrobox container, but not in NixOS 24.05 host
+Date: Tue, 05 Mar 2024 08:28:37 +0000
+Message-ID: <290662.c1978206690@nixpkgs.nixlore.dev>
+In-Reply-To: <290662@nixpkgs.nixlore.dev>
+References: <290662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291049#issuecomment-1978014049
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1978206690
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1499
+Well, https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/libacr38u/default.nix#L8  is trying to perform a fetchURL from http://http.debian.net/debian/pool/main/a/acr38/acr38_1.7.11.orig.tar.bz2     That URL does not exist anymore, so libacr38u must be broken. I am very surprised no one else has reported this. It seems like I am the only one still using an ACR38U eid card reader on NixOS..... Maybe support for ACR38U has been deprecated on NixOS, because nobody is willing to maintain it on NixOS? The whole section http://http.debian.net/debian/pool/main/a/acr38  does not exist anymore....

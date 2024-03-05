@@ -1,19 +1,15 @@
-From: "XVilka" <XVilka@users.noreply.github.com>
+From: "khionu" <khionu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rizin: add patch to build with tree-sitter 0.20.9
-Date: Tue, 05 Mar 2024 00:32:32 +0000
-Message-ID: <289002.c1977729599@nixpkgs.nixlore.dev>
-In-Reply-To: <289002@nixpkgs.nixlore.dev>
-References: <289002@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fido2luks
+Date: Tue, 05 Mar 2024 00:34:41 +0000
+Message-ID: <288865.c1977731455@nixpkgs.nixlore.dev>
+In-Reply-To: <288865@nixpkgs.nixlore.dev>
+References: <288865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289002#issuecomment-1977729599
-X-GitHub-Login: XVilka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288865#issuecomment-1977731455
+X-GitHub-Login: khionu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, just to let you know, Rizin 0.7.1 version was released with many quality of life changes, along with corresponding Cutter 2.3.4 release:
-- https://github.com/rizinorg/rizin/releases/tag/v0.7.1
-- https://github.com/rizinorg/rizin/releases/tag/v0.7.0
-- https://github.com/rizinorg/cutter/releases/tag/v2.3.4
--  https://github.com/rizinorg/cutter/releases/tag/v2.3.3
+(I kinda figured the reference as rendered by GitHub immediately above my comment would be sufficient)

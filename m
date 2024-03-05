@@ -1,49 +1,132 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.flask-pymongo: refactor
-Date: Tue, 05 Mar 2024 19:28:52 +0000
-Message-ID: <293570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.flask-pymongo: refactor
+Date: Tue, 05 Mar 2024 19:28:53 +0000
+Message-ID: <293570.patch.186dfe1829c2@nixpkgs.nixlore.dev>
+In-Reply-To: <293570@nixpkgs.nixlore.dev>
+References: <293570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293570/commits/186dfe1829c29d5a4f1a6228dc688bcd006f50c0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-cc https://github.com/NixOS/nixpkgs/issues/245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/Flask-PyMongo/default.nix  | 36 --------------
+ .../python-modules/flask-pymongo/default.nix  | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 50 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/Flask-PyMongo/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-pymongo/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293570
-base-commit: 6dc8cbe3cc1520315d85c3e4490b50a73c7c7381
+diff --git a/pkgs/development/python-modules/Flask-PyMongo/default.nix b/pkgs/development/python-modules/Flask-PyMongo/default.nix
+deleted file mode 100644
+index bbbdc29d45f1..000000000000
+--- a/pkgs/development/python-modules/Flask-PyMongo/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ buildPythonPackage
+-, fetchPypi
+-, flask
+-, pymongo
+-, vcversioner
+-, lib
+-, pytest
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "flask-pymongo";
+-  version = "2.3.0";
+-
+-  src = fetchPypi {
+-    pname = "Flask-PyMongo";
+-    inherit version;
+-    sha256 = "051kwdk07y4xm4yawcjhn6bz8swxp9nanv7jj35mz2l0r0nv03k2";
+-  };
+-
+-  nativeCheckInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+-  # Tests seem to hang
+-  doCheck = false;
+-
+-  propagatedBuildInputs = [ flask pymongo vcversioner ];
+-
+-  meta = {
+-    homepage = "https://flask-pymongo.readthedocs.org/";
+-    description = "PyMongo support for Flask applications";
+-    license = lib.licenses.bsd2;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/flask-pymongo/default.nix b/pkgs/development/python-modules/flask-pymongo/default.nix
+new file mode 100644
+index 000000000000..721de186417f
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-pymongo/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, vcversioner
++, flask
++, pymongo
++, six
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "flask-pymongo";
++  version = "2.3.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "Flask-PyMongo";
++    inherit version;
++    hash = "sha256-Yg6wLciAil/LkPJsq2y6nWv0l7FQMq48qZ34A2bjMxQ=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    vcversioner
++  ];
++
++  propagatedBuildInputs = [
++    flask
++    pymongo
++    six
++  ];
++
++  pythonImportsCheck = [ "flask_pymongo" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # requires running MongoDB
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/dcrosta/flask-pymongo";
++    description = "PyMongo support for Flask applications";
++    license = lib.licenses.bsd2;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05759673e9c7..8da35f6c0ddd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4213,7 +4213,7 @@ self: super: with self; {
+ 
+   flask-principal = callPackage ../development/python-modules/flask-principal { };
+ 
+-  flask-pymongo = callPackage ../development/python-modules/Flask-PyMongo { };
++  flask-pymongo = callPackage ../development/python-modules/flask-pymongo { };
+ 
+   flask-restful = callPackage ../development/python-modules/flask-restful { };
+ 

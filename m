@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pest: 2.33.4 -> 2.34.1
-Date: Tue, 05 Mar 2024 07:15:47 +0000
-Message-ID: <293333.merged.1709622947@nixpkgs.nixlore.dev>
-In-Reply-To: <293333@nixpkgs.nixlore.dev>
-References: <293333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.4.12 -> 1.4.13
+Date: Tue, 05 Mar 2024 07:16:53 +0000
+Message-ID: <293324.r1916028248@nixpkgs.nixlore.dev>
+In-Reply-To: <293324@nixpkgs.nixlore.dev>
+References: <293324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293333
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293324#pullrequestreview-1916028248
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e189c16f695f9be4fbc58491ac835c6aaf681de0.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>

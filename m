@@ -1,17 +1,20 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: fix build on darwin
-Date: Tue, 05 Mar 2024 23:39:49 +0000
-Message-ID: <293576.c1979819452@nixpkgs.nixlore.dev>
-In-Reply-To: <293576@nixpkgs.nixlore.dev>
-References: <293576@nixpkgs.nixlore.dev>
+Subject: JProfiler build broken
+Date: Tue, 05 Mar 2024 23:54:58 +0000
+Message-ID: <293615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293576#issuecomment-1979819452
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293615
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing on linux, @ianmjones, much appreciated! Unfortunately I do not have access to a linux machine at the moment and the passthru tests on here on GitHub were successful.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/nsyqyq4xqb5pp2dg7cifk29nhgnzdg8r-header-product-jprofiler-2x-24bc4d84bd2a4eb641a5c8531758ff7c.png.drv':
+         specified: sha256-XUmuqhnNv7mZ3Gb4A0HLSlfiJd5xbCExVsw3hmXHeVE=
+            got:    sha256-4T0j2ctHmgWOSCmFG2PZCLJS57nIa5MxmJBpMYzy9FI=
+```
 
-Could you share some details or logs from your `nixpkgs-review` run?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293615

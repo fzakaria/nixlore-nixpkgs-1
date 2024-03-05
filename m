@@ -1,27 +1,26 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "pawsen" <pawsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] persepolis: 3.2.0 -> 4.0.1
-Date: Tue, 05 Mar 2024 15:57:46 +0000
-Message-ID: <292837.rc1513080216@nixpkgs.nixlore.dev>
-In-Reply-To: <292837.rc1510478460@nixpkgs.nixlore.dev>
-References: <292837@nixpkgs.nixlore.dev> <292837.rc1510478460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad: add wrapGAppsHook
+Date: Tue, 05 Mar 2024 15:59:29 +0000
+Message-ID: <293007.rc1513083140@nixpkgs.nixlore.dev>
+In-Reply-To: <293007.rc1511820185@nixpkgs.nixlore.dev>
+References: <293007@nixpkgs.nixlore.dev> <293007.rc1511820185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837#discussion_r1513080216
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293007#discussion_r1513083140
+X-GitHub-Login: pawsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
-> @@ -18,33 +18,26 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "persepolisdm";
->      repo = "persepolis";
-> -    rev = version;
-> -    sha256 = "1rh7q432ynbysapsd075nif975ync71icpb71x2mb4j8jx1vzs45";
-> +    rev = "refs/tags/${version}";
-> +    sha256 = "sha256-2S6s/tWhI9RBFA26jkwxYTGeaok8S8zv/bY+Zr8TOak=";
+> diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+> @@ -95,6 +96,7 @@ clangStdenv.mkDerivation rec {
+>      python3
+>      libsForQt5.qt5.wrapQtAppsHook
+>      llvmPackages.bintools
+> +    wrapGAppsHook
 
-Ah yes, makes sense. Done!
+Good question. Tbh, I don't know.
+`wrapQtAppsHook` seems to be required for packaging Qt apps, https://nixos.wiki/wiki/Qt#Packaging.
+`wrapGAppsHook` is only for `GLib`/`GSettings`, https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks
+
+I do not know how the hooks actually works or affects the different `preFix`- phases or `fixupOutputHooks`. Maybe you can help me figure that out?

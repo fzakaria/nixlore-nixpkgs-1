@@ -1,48 +1,49 @@
-From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <frederic.christ@secunet.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/make-options-doc: add option enableDiscardBuiltinOptions
-Date: Tue, 05 Mar 2024 12:37:26 +0000
-Message-ID: <293494.patch.324a535dde4b@nixpkgs.nixlore.dev>
-In-Reply-To: <293494@nixpkgs.nixlore.dev>
-References: <293494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/udisks2: add package option
+Date: Tue, 05 Mar 2024 12:42:00 +0000
+Message-ID: <293495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293494/commits/324a535dde4bd30a690aadb4c63bbbb876c530c5
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293495
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option allows disabling the generation of documentation for
-built-in module system options like `_module.args`.
+## Description of changes
 
-Those are generated since https://github.com/NixOS/nixpkgs/commit/b9756b4de176bbf2086702050d24f8f90fd0f4d9
+Allows using a custom udisks2 without an overlay.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/lib/make-options-doc/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-index 284934a7608e..b4c6af25ff8c 100644
---- a/nixos/lib/make-options-doc/default.nix
-+++ b/nixos/lib/make-options-doc/default.nix
-@@ -28,6 +28,8 @@
- , variablelistId ? "configuration-variable-list"
-   # String to prefix to the option XML/HTML id attributes.
- , optionIdPrefix ? "opt-"
-+/** Dont include internal options prefixed with `_` e.g. `_module.args` into the generated documentation. */
-+, discardInternalOptions ? false
- , revision ? "" # Specify revision for the options
- # a set of options the docs we are generating will be merged into, as if by recursiveUpdate.
- # used to split the options doc build into a static part (nixos/modules) and a dynamic part
-@@ -53,7 +55,11 @@ assert markdownByDefault && ! allowDocBook;
- let
-   rawOpts = lib.optionAttrSetToDocList options;
-   transformedOpts = map transformOptions rawOpts;
--  filteredOpts = lib.filter (opt: opt.visible && !opt.internal) transformedOpts;
-+  filteredOpts = lib.filter (
-+    opt: opt.visible
-+    && !opt.internal
-+    && (!discardInternalOptions || !lib.hasPrefix "_" opt.name)
-+  ) transformedOpts;
-   optionsList = lib.flip map filteredOpts
-    (opt: opt
-     // lib.optionalAttrs (opt ? relatedPackages && opt.relatedPackages != []) { relatedPackages = genRelatedPackages opt.relatedPackages opt.name; }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293495
+base-commit: f5a1e79a38c3dc47ddb4c7e341122fca1cd45f0f

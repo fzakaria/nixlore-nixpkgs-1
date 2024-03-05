@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-rapidjson: 1.14 -> 1.16
-Date: Tue, 05 Mar 2024 04:38:34 +0000
-Message-ID: <292160.merged.1709613514@nixpkgs.nixlore.dev>
-In-Reply-To: <292160@nixpkgs.nixlore.dev>
-References: <292160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
+Date: Tue, 05 Mar 2024 06:50:42 +0000
+Message-ID: <292115.c1978072467@nixpkgs.nixlore.dev>
+In-Reply-To: <292115@nixpkgs.nixlore.dev>
+References: <292115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292160
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#issuecomment-1978072467
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 594b160961aeeec3730604f3338da20644b765cc.
+I'll ask.

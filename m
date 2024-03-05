@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad: add wrapGAppsHook
-Date: Tue, 05 Mar 2024 18:27:28 +0000
-Message-ID: <293007.rc1513311231@nixpkgs.nixlore.dev>
-In-Reply-To: <293007.rc1511820185@nixpkgs.nixlore.dev>
-References: <293007@nixpkgs.nixlore.dev> <293007.rc1511820185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
+Date: Tue, 05 Mar 2024 19:28:11 +0000
+Message-ID: <292873.rc1513384181@nixpkgs.nixlore.dev>
+In-Reply-To: <292873.rc1511954371@nixpkgs.nixlore.dev>
+References: <292873@nixpkgs.nixlore.dev> <292873.rc1511954371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293007#discussion_r1513311231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#discussion_r1513384181
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-> @@ -95,6 +96,7 @@ clangStdenv.mkDerivation rec {
->      python3
->      libsForQt5.qt5.wrapQtAppsHook
->      llvmPackages.bintools
-> +    wrapGAppsHook
+> diff --git a/nixos/modules/services/misc/tabby.nix b/nixos/modules/services/misc/tabby.nix
+> @@ -0,0 +1,203 @@
+> [...]
+> +          use a DyanmicUser the service will need to have been started at least
+> +          once before you can move the locally existing model into
+> +          `/var/lib/tabby`. You can set the model to 'none' and tabby will
+> +          startup and fail to download a model, but will have created the
+> +          `/var/lib/tabby` directory. You can then copy over the model manually
+> +          into `/var/lib/tabby`, update the model option to the name you just
+> +          downloaded and copied over then `nixos-rebuild switch` to start using
+> +          it.
 
-See https://github.com/NixOS/nixpkgs/blob/0cfd293af3249b214085553e0ef053141f32099a/doc/languages-frameworks/gnome.section.md#when-using-wrapgappshook-with-special-derivers-you-can-end-up-with-double-wrapped-binaries-ssec-gnome-common-issues-double-wrapped on how to do that
+I wouldn't consider it blocking. That's fine.

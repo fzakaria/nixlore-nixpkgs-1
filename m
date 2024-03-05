@@ -1,38 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.8.5 -> 3.8.6
-Date: Tue, 05 Mar 2024 19:14:45 +0000
-Message-ID: <293566.patch.dd524ff40ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <293566@nixpkgs.nixlore.dev>
-References: <293566@nixpkgs.nixlore.dev>
+Subject: Package request: portproton
+Date: Tue, 05 Mar 2024 19:19:44 +0000
+Message-ID: <293567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293566/commits/dd524ff40ae62c1b179fda2889f1d1ffb4c3e8dd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293567
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.postfix.org/announcements/postfix-3.8.6.html
----
- pkgs/servers/mail/postfix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 61b69359d3c8..e40c30ff79fa 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -25,11 +25,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "postfix";
--  version = "3.8.5";
-+  version = "3.8.6";
- 
-   src = fetchurl {
--    url = "https://de.postfix.org/ftpmirror/official/${pname}-${version}.tar.gz";
--    hash = "sha256-8+gnorLkEDWa0l0xNBlwQ0qwfjYTn5ou+TmBsOxWTIU=";
-+    url = "https://de.postfix.org/ftpmirror/official/postfix-${version}.tar.gz";
-+    hash = "sha256-S24XyCbMQ4zDAWqcClXqfnfGy6+6fdVyQdgbaQsOl3Q=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+Project designed to make it easy and convenient to run Windows games on Linux for both beginners and advanced users.
+
+**Metadata**
+
+* homepage URL: https://linux-gaming.ru
+* source URL: https://github.com/Castro-Fidel/PortWINE
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293567

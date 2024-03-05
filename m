@@ -1,50 +1,40 @@
-From: "offsetcyan" <offsetcyan@users.noreply.github.com>
+From: "offset---cyan" <offsetcyan@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.typing-extensions: 4.8.0 -> 4.10.0
-Date: Tue, 05 Mar 2024 11:55:03 +0000
-Message-ID: <293488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.typing-extensions: 4.8.0 -> 4.10.0
+Date: Tue, 05 Mar 2024 11:55:04 +0000
+Message-ID: <293488.patch.f316f9afbd15@nixpkgs.nixlore.dev>
+In-Reply-To: <293488@nixpkgs.nixlore.dev>
+References: <293488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293488/commits/f316f9afbd1551978481d1c3fe57eef204fff607
 X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/python/typing_extensions/compare/4.8.0...4.10.0
-
-Changelog: https://github.com/python/typing_extensions/blob/4.10.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/typing-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293488
-base-commit: 3c1f128a33e24b94021daceeb53f1d9fc77a4833
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 6a908dfd8e54..eb1c9c58d690 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "typing-extensions";
+-  version = "4.8.0";
++  version = "4.10.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "typing_extensions";
+     inherit version;
+-    hash = "sha256-345DOenLdzV1WMvbzsozwwNxTPhh0e7xXhBwBVrot+8=";
++    hash = "sha256-sKvXyJ6PuW+Y2xjYYQb/HZCraSAE63Rs9u2iaC+Rs8s=";
+   };
+ 
+   nativeBuildInputs = [

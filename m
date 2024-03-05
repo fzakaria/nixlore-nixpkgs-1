@@ -1,23 +1,15 @@
-From: "PerchunPak" <git@perchun.it>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Tue, 05 Mar 2024 14:02:57 +0000
-Message-ID: <293511.patch.9f6b151ddf88@nixpkgs.nixlore.dev>
-In-Reply-To: <293511@nixpkgs.nixlore.dev>
-References: <293511@nixpkgs.nixlore.dev>
+Subject: Re: `gamescope`: `bwrap: Can't chdir to /etc/nixos/desktop: No such file or directory`
+Date: Tue, 05 Mar 2024 14:08:11 +0000
+Message-ID: <293339.c1978853460@nixpkgs.nixlore.dev>
+In-Reply-To: <293339@nixpkgs.nixlore.dev>
+References: <293339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293511/commits/9f6b151ddf88a3a2267aee2bc39c738f87415169
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293339#issuecomment-1978853460
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/extensions.json | 393 +++++++++++-------
- 1 file changed, 242 insertions(+), 151 deletions(-)
-
-[nixlore: this patch is 664776 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9f6b151ddf88a3a2267aee2bc39c738f87415169.patch
+This is very odd. `bwrap` just uses `pwd` here. https://github.com/NixOS/nixpkgs/blob/b8697e57f10292a6165a20f03d2f42920dfaf973/pkgs/build-support/build-fhsenv-bubblewrap/default.nix#L214

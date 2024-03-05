@@ -1,41 +1,43 @@
-From: "etrigan63" <etrigan63@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polonium not installing in Plasma 6
-Date: Tue, 05 Mar 2024 07:25:28 +0000
-Message-ID: <293409.c1978113914@nixpkgs.nixlore.dev>
-In-Reply-To: <293409@nixpkgs.nixlore.dev>
-References: <293409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.urwid: 2.6.2 -> 2.6.8
+Date: Tue, 05 Mar 2024 07:25:32 +0000
+Message-ID: <293419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293409#issuecomment-1978113914
-X-GitHub-Login: etrigan63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293419
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I request a version update to the latest build?
-[image: photo]
-Carlos Echenique
-Photographer at  CE Photography
-P  305.219.2433  <305.219.2433>
-E  ***@***.***  ***@***.***>
-W ce.photography
-<https://mailtrack.io/l/dce29d1298ced17f1a7990d9fb8207a4931ea7f5?url=https%3A%2F%2Fcephotographic.com&u=3957204&signature=38a9c74908e43b18>
-<https://mailtrack.io/l/47d8d10079c153a1520a6ef39d88862cbcf959a8?url=http%3A%2F%2Finstagram.com%2Fcephotographic&u=3957204&signature=07ea563810ead936>
-<https://mailtrack.io/l/4300ae6c6548c49ccf1472d75ab41188e16eafcb?url=http%3A%2F%2Ffacebook.com%2Fcephotos&u=3957204&signature=05ff67aff59c7362>
-<https://mailtrack.io/l/ba97a24623b749f1a72fcf0ae2b86f39dc7de0e4?url=http%3A%2F%2Fwww.flickr.com%2Fphotos%2Fechenique&u=3957204&signature=fed9194ce0149cfe>
+## Description of changes
 
-On Tue, Mar 5, 2024 at 2:15 AM Leonard-Orlando Menzel <
-***@***.***> wrote:
+Diff: https://github.com/urwid/urwid/compare/refs/tags/2.6.2...2.6.8
+Changelog: https://github.com/urwid/urwid/releases/tag/2.6.8
 
-> its because the latest release 0.6.0 is not compatible with plasma 6.
-> there is a pre-release that is, but its currently not in the nixpkgs i guess
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/293409#issuecomment-1978100844>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABYBYQCJ2B3SXW2NYA7PSYTYWVWIXAVCNFSM6AAAAABEGN5VHCVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTSNZYGEYDAOBUGQ>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293419
+base-commit: e189c16f695f9be4fbc58491ac835c6aaf681de0

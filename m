@@ -1,227 +1,53 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] darwin.installBinaryPackage: Refactor unpack-dmg-pkg hook into fetchdmg and fetchpkg
-Date: Tue, 05 Mar 2024 13:05:11 +0000
-Message-ID: <293498.patch.e47abdbbf6ed@nixpkgs.nixlore.dev>
-In-Reply-To: <293498@nixpkgs.nixlore.dev>
-References: <293498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mvapich: 2.3.7 -> 3.0
+Date: Tue, 05 Mar 2024 13:06:02 +0000
+Message-ID: <293499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498/commits/e47abdbbf6ed8eeb1e167e596e6ab612e8acee7d
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293499
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchdmg/default.nix       | 28 +++++++++++++
- pkgs/build-support/fetchpkg/default.nix       | 27 +++++++++++++
- .../darwin/install-binary-package/default.nix | 40 ++++++-------------
- .../install-binary-package/unpack-dmg-pkg.sh  | 31 --------------
- pkgs/top-level/all-packages.nix               |  4 ++
- 5 files changed, 71 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/build-support/fetchdmg/default.nix
- create mode 100644 pkgs/build-support/fetchpkg/default.nix
- delete mode 100644 pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
+## Description of changes
+* Changelog: https://mvapich.cse.ohio-state.edu/static/media/mvapich/MVP-3.0-CHANGELOG.txt
+* See [build instructions](https://mvapich.cse.ohio-state.edu/static/media/mvapich/quick.html) for new IB/OmniPath builds
 
-diff --git a/pkgs/build-support/fetchdmg/default.nix b/pkgs/build-support/fetchdmg/default.nix
-new file mode 100644
-index 000000000000..4a53cdbeb7f1
---- /dev/null
-+++ b/pkgs/build-support/fetchdmg/default.nix
-@@ -0,0 +1,28 @@
-+# This function downloads and unpacks a Darwin disk image.
-+# This is primarily useful for binary applications distributed as
-+# a dmg file.
-+
-+{
-+  fetchzip,
-+  _7zz,
-+}:
-+
-+{
-+  nativeBuildInputs ? [ ],
-+  ...
-+}@args:
-+
-+fetchzip (
-+  args
-+  // {
-+    nativeBuildInputs = [ _7zz ] ++ nativeBuildInputs;
-+
-+    # Exclude */Applications files from extraction as they may
-+    # contain a dangerous link path, causing 7zz to error.
-+    # Exclude *com.apple.provenance xattr files from extraction
-+    # as they may break an application's signature and notarization.
-+    unpackCmd = ''
-+      7zz x -bd -xr'!*/Applications' -xr'!*com.apple.provenance' "$curSrc"
-+    '';
-+  }
-+)
-diff --git a/pkgs/build-support/fetchpkg/default.nix b/pkgs/build-support/fetchpkg/default.nix
-new file mode 100644
-index 000000000000..2f85e0637bd8
---- /dev/null
-+++ b/pkgs/build-support/fetchpkg/default.nix
-@@ -0,0 +1,27 @@
-+# This function downloads and unpacks a Darwin package file.
-+# This is primarily useful for binary applications distributed as
-+# a pkg file.
-+
-+{
-+  fetchdmg,
-+  libarchive,
-+}:
-+
-+{
-+  ...
-+}@args:
-+
-+fetchdmg (
-+  args
-+  // {
-+    nativeBuildInputs = [ libarchive ];
-+
-+    # Extract files from Payload or Payload~ file contained in given pkg if any.
-+    # N.B.: Depending on how apps are packaged maxdepth might need to be adjusted
-+    # or made adjustable
-+    postFetch = ''
-+      find . -name 'Payload*' -maxdepth 2 -print0 \
-+        | xargs -0 -t -I % bsdtar -xf %
-+    '';
-+  }
-+)
-diff --git a/pkgs/os-specific/darwin/install-binary-package/default.nix b/pkgs/os-specific/darwin/install-binary-package/default.nix
-index a97d25d8acad..31b307bc582c 100644
---- a/pkgs/os-specific/darwin/install-binary-package/default.nix
-+++ b/pkgs/os-specific/darwin/install-binary-package/default.nix
-@@ -1,9 +1,6 @@
- {
-   lib,
-   stdenvNoCC,
--  makeSetupHook,
--  _7zz,
--  libarchive,
- }:
- 
- lib.extendMkDerivation {
-@@ -11,7 +8,6 @@ lib.extendMkDerivation {
- 
-   excludeDrvArgNames = [
-     "appName"
--    "sourceRoot"
-   ];
- 
-   extendDrvArgs =
-@@ -19,35 +15,23 @@ lib.extendMkDerivation {
-     {
-       appName ? ".",
-       nativeBuildInputs ? [ ],
--      sourceRoot ? ".",
-       ...
--    }@attrs:
-+    }@args:
-     let
--      unpackDmgPkg = makeSetupHook {
--        name = "unpack-dmg-pkg";
--        propagatedBuildInputs = [
--          _7zz
--          libarchive
--        ];
--      } ./unpack-dmg-pkg.sh;
-       hasPhase = args: phase: if args ? "${phase}" then false else true;
-     in
-     {
--      dontMakeSourcesWritable = attrs.dontMakeSourcesWritable or true;
--      dontPatch = attrs.dontPatch or hasPhase attrs "patchPhase";
--      dontConfigure = attrs.dontConfigure or hasPhase attrs "configurePhase";
--      dontBuild = attrs.dontBuild or hasPhase attrs "buildPhase";
--      dontStrip = attrs.dontStrip or hasPhase attrs "stringPhase";
--      dontFixup = attrs.dontFixup or hasPhase attrs "fixupPhase";
--      dontCheck = attrs.dontCheck or hasPhase attrs "checkPhase";
--      doInstallCheck = attrs.doInstallCheck or false;
--
--      sourceRoot = if sourceRoot == "" then "" else "${attrs.pname}/${sourceRoot}";
--
--      nativeBuildInputs = [ unpackDmgPkg ] ++ nativeBuildInputs;
-+      dontMakeSourcesWritable = args.dontMakeSourcesWritable or true;
-+      dontPatch = args.dontPatch or hasPhase args "patchPhase";
-+      dontConfigure = args.dontConfigure or hasPhase args "configurePhase";
-+      dontBuild = args.dontBuild or hasPhase args "buildPhase";
-+      dontStrip = args.dontStrip or hasPhase args "stringPhase";
-+      dontFixup = args.dontFixup or hasPhase args "fixupPhase";
-+      dontCheck = args.dontCheck or hasPhase args "checkPhase";
-+      doInstallCheck = args.doInstallCheck or false;
- 
-       installPhase =
--        attrs.installPhase or ''
-+        args.installPhase or ''
-           runHook preInstall
- 
-           mkdir -p $out/Applications
-@@ -57,12 +41,12 @@ lib.extendMkDerivation {
-           runHook postInstall
-         '';
- 
--      installCheckPhase = attrs.installCheckPhase or null;
-+      installCheckPhase = args.installCheckPhase or null;
- 
-       meta = {
-         sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-         platforms = lib.platforms.darwin;
-       }
--      // (attrs.meta or { });
-+      // (args.meta or { });
-     };
- }
-diff --git a/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh b/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
-deleted file mode 100644
-index 9ed3cc6ba483..000000000000
---- a/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
-+++ /dev/null
-@@ -1,31 +0,0 @@
--# shellcheck shell=bash
--unpackCmdHooks+=(unpackDmgPkg)
--unpackDmgPkg() {
--    case "$curSrc" in
--        *.dmg) unpackDmg "$curSrc";;
--        *.pkg) unpackPkg "$curSrc";;
--        *) return 1
--    esac
--}
--
--unpackDmg() {
--    _unpack "$1" "${2:-$pname}"
--}
--
--unpackPkg() {
--    # Extract files from Payload or Payload~ file contained in given pkg if any.
--    # Depending on how apps are packaged maxdepth might need to be adjusted
--    # or made adjustable
--    _unpack "$1" "${2:-$pname}"
--    ( cd "${2:-$pname}"; \
--      find . -name 'Payload*' -maxdepth 2 -print0 | xargs -0 -t -I % bsdtar -xf % \
--    )
--}
--
--_unpack() {
--    # Exclude */Applications files from extraction as they may
--    # contain a dangerous link path, causing 7zz to error.
--    # Exclude *com.apple.provenance xattr files from extraction as they
--    # break an application's signature and notarization.
--    7zz x -bd -o"$2" -xr'!*/Applications' -xr'!*com.apple.provenance' "$1"
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0aa6e787e188..f5e84af2e544 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -667,6 +667,10 @@ with pkgs;
-     tests = pkgs.tests.fetchzip;
-   };
- 
-+  fetchdmg = callPackage ../build-support/fetchdmg { };
-+
-+  fetchpkg = callPackage ../build-support/fetchpkg { };
-+
-   fetchDebianPatch = callPackage ../build-support/fetchdebianpatch { } // {
-     tests = pkgs.tests.fetchDebianPatch;
-   };
+## Things done
+* Cleanup inputs
+* Fix download URL
+* Update config parameters to new CH4 interface parameters
+* Remove fix, which are not needed anymore
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293499
+base-commit: bfa8b30043892dc2b660d403faa159bab7b65898

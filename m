@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.prometheus-client: 0.19.0 -> 0.20.0
-Date: Tue, 05 Mar 2024 08:16:46 +0000
-Message-ID: <289963.c1978187671@nixpkgs.nixlore.dev>
-In-Reply-To: <289963@nixpkgs.nixlore.dev>
-References: <289963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] treewide: use finalAttrs in packages maintained by @fgaz
+Date: Tue, 05 Mar 2024 08:52:19 +0000
+Message-ID: <289980.c1978246050@nixpkgs.nixlore.dev>
+In-Reply-To: <289980@nixpkgs.nixlore.dev>
+References: <289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289963#issuecomment-1978187671
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289980#issuecomment-1978246050
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for failure:
-
-- nikola: https://github.com/NixOS/nixpkgs/pull/293428
-- pandas-stubs: https://github.com/NixOS/nixpkgs/pull/293429
-- libretranslate: https://github.com/NixOS/nixpkgs/pull/282824
+I fixed the conflicts, changed the commit messages, and will merge once CI is green. I applied what I learned here in #293452

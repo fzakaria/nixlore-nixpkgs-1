@@ -1,151 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.google-cloud-storage: 2.14.0 -> 2.15.0
-Date: Tue, 05 Mar 2024 11:15:50 +0000
-Message-ID: <293466.c1978525419@nixpkgs.nixlore.dev>
-In-Reply-To: <293466@nixpkgs.nixlore.dev>
-References: <293466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polonium: 0.6.0 -> 1.0b1
+Date: Tue, 05 Mar 2024 11:17:25 +0000
+Message-ID: <293465.c1978528087@nixpkgs.nixlore.dev>
+In-Reply-To: <293465@nixpkgs.nixlore.dev>
+References: <293465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293466#issuecomment-1978525419
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293465#issuecomment-1978528087
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+this still builds it against plasma5 and building against plasma6 will fail as we need to invoke kpackagetool.
 
-  30 packages marked as broken and skipped:
+I have been using a local package here (just for reference):
 
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.cloudpathlib
-- python312Packages.cloudpathlib.dist
-- python312Packages.django-storages
-- python312Packages.django-storages.dist
-- python312Packages.duckdb
-- python312Packages.duckdb.dist
-- python312Packages.dvc-gs
-- python312Packages.dvc-gs.dist
-- python312Packages.filedepot
-- python312Packages.filedepot.dist
-- python312Packages.gcsfs
-- python312Packages.gcsfs.dist
-- python312Packages.google-cloud-automl
-- python312Packages.google-cloud-automl.dist
-- python312Packages.google-cloud-bigquery
-- python312Packages.google-cloud-bigquery.dist
-- python312Packages.google-cloud-storage
-- python312Packages.google-cloud-storage.dist
-- python312Packages.papermill
-- python312Packages.papermill.dist
-- python312Packages.pathy
-- python312Packages.pathy.dist
-- python312Packages.smart-open
-- python312Packages.smart-open.dist
-- python312Packages.sqlglot
-- python312Packages.sqlglot.dist
-- python312Packages.weasel
-- python312Packages.weasel.dist
+```nix
+{ lib
+, fetchFromGitHub
+, buildNpmPackage
+, qtbase
+, plasma5Packages ? null
+, kdePackages ? null
+}:
 
-  6 packages failed to build:
+# how to update:
+# 1. check out the tag for the version in question
+# 2. run `prefetch-npm-deps package-lock.json`
+# 3. update npmDepsHash with the output of the previous step
 
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- tts
-- tts.dist
+let
+  isQt5 = (lib.versions.major qtbase.version) == "5";
 
-  91 packages built:
+in
+buildNpmPackage {
+  pname = "polonium-git";
+  version = "1.0.0.beta1";
 
-- barman
-- barman.dist
-- baserow
-- baserow.dist
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- mycli
-- mycli.dist
-- python311Packages.cloudpathlib
-- python311Packages.cloudpathlib.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.filedepot
-- python311Packages.filedepot.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gcsfs
-- python311Packages.gcsfs.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery.dist
-- python311Packages.google-cloud-storage
-- python311Packages.google-cloud-storage.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.papermill
-- python311Packages.papermill.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.pins
-- python311Packages.pins.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- snakemake
-- snakemake.dist
-- tandoor-recipes
-- wal_e
-- wal_e.dist
+  src = fetchFromGitHub {
+    owner = "zeroxoneafour";
+    repo = "polonium";
+    rev =
+      if isQt5
+      then "dbb86e5e829d8ae57caf78cd3ef0606fdc1fbca5"
+      else "32b8af8a65242e2f213c268ac4be9101321b0130";
+    hash =
+      if isQt5
+      then "sha256-MKG255AtybzXLHaxaBjk6HhcMbgGUMPiNn5tjQDaLMQ="
+      else "sha256-2uthjNhQm+hkRCPXGQm2LZunTj+J0SUuUfZL0PeRd4s=";
+  };
+
+  npmDepsHash =
+    if isQt5
+    then "sha256-NBEkn4wNV34YWyADtjWdhnUXEfe/xomeCoiWAmin4+M="
+    else "sha256-kaT3Uyq+/JkmebakG9xQuR4Kjo7vk6BzI1/LffOj/eo=";
+
+  # the installer does a bunch of stuff that fails in our sandbox, so just build here and then we
+  # manually do the install
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail "build install cleanall" "res src"
+  '';
+
+  nativeBuildInputs = [ (if isQt5 then plasma5Packages else kdePackages).kpackage ];
+
+  dontNpmBuild = true;
+
+  dontWrapQtApps = true;
+
+  installPhase = ''
+    runHook preInstall
+
+    kpackagetool${if isQt5 then "5" else "6"} --install pkg --packageroot $out/share/kwin/scripts
+
+    runHook postInstall
+  '';
+
+  env.LANG = "C.UTF-8";
+
+  meta = with lib; {
+    description = "Auto-tiler that uses KWin ${if isQt5 then "5.27" else "6"}+ tiling functionality";
+    license = licenses.mit;
+    maintainers = with maintainers; [ peterhoeg ];
+    inherit (kdePackages.kpackage.meta) platforms;
+  };
+}
+```

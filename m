@@ -2,14 +2,14 @@ From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: Add missing dependency on linuxHeaders
 Date: Tue, 05 Mar 2024 16:54:14 +0000
-Message-ID: <293533.c1979216929@nixpkgs.nixlore.dev>
+Message-ID: <293533.closed.1709657654@nixpkgs.nixlore.dev>
 In-Reply-To: <293533@nixpkgs.nixlore.dev>
 References: <293533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293533#issuecomment-1979216929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293533
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are propagated by one of the other dependencies, possibly even glibc.
+Closed without merging.

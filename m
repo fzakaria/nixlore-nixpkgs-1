@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gamescope`: `bwrap: Can't chdir to /etc/nixos/desktop: No such file or directory`
-Date: Tue, 05 Mar 2024 14:08:11 +0000
-Message-ID: <293339.c1978853460@nixpkgs.nixlore.dev>
-In-Reply-To: <293339@nixpkgs.nixlore.dev>
-References: <293339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] garage_0_8: 0.8.6 -> 0.8.7, garage: 0.9.2 -> 0.9.3
+Date: Tue, 05 Mar 2024 14:08:24 +0000
+Message-ID: <293485.merged.1709647704@nixpkgs.nixlore.dev>
+In-Reply-To: <293485@nixpkgs.nixlore.dev>
+References: <293485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293339#issuecomment-1978853460
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293485
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is very odd. `bwrap` just uses `pwd` here. https://github.com/NixOS/nixpkgs/blob/b8697e57f10292a6165a20f03d2f42920dfaf973/pkgs/build-support/build-fhsenv-bubblewrap/default.nix#L214
+Merged into release-23.11 as 9f8c0b92b99fc83ec138cba994685621a1db83a2.

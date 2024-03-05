@@ -1,25 +1,15 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
-Date: Tue, 05 Mar 2024 11:48:33 +0000
-Message-ID: <293326.rc1512690361@nixpkgs.nixlore.dev>
-In-Reply-To: <293326.rc1512616973@nixpkgs.nixlore.dev>
-References: <293326@nixpkgs.nixlore.dev> <293326.rc1512616973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rizin: 0.6.3 -> 0.7.2, cutter: 2.3.4 -> 2.3.4
+Date: Tue, 05 Mar 2024 11:52:16 +0000
+Message-ID: <293264.c1978587310@nixpkgs.nixlore.dev>
+In-Reply-To: <293264@nixpkgs.nixlore.dev>
+References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1512690361
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264#issuecomment-1978587310
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-> @@ -0,0 +1,40 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  makeWrapper,
-> +  dotnet-sdk_8,
-> +  ...
-
-Done. Removed the , after the last package as well.
+But's in jasper from the looks of it.

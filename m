@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtcoolen" <jtcoolen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.nbxmpp:_4.5.3_=E2=86=92_4.5.4?=
-Date: Tue, 05 Mar 2024 15:54:22 +0000
-Message-ID: <291664.c1979091801@nixpkgs.nixlore.dev>
-In-Reply-To: <291664@nixpkgs.nixlore.dev>
-References: <291664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-cli_2: 2.2.11 -> 2.2.12
+Date: Tue, 05 Mar 2024 16:12:21 +0000
+Message-ID: <291861.r1917490259@nixpkgs.nixlore.dev>
+In-Reply-To: <291861@nixpkgs.nixlore.dev>
+References: <291861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291664#issuecomment-1979091801
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291861#pullrequestreview-1917490259
+X-GitHub-Login: jtcoolen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #293529
+Approved.
+
+LGTM!
+
+Reviewed-by: jtcoolen <jtcoolen@users.noreply.github.com>

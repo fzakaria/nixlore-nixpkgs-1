@@ -1,27 +1,20 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: lib.asserts migrate to doc-comments
-Date: Tue, 05 Mar 2024 00:10:00 +0000
-Message-ID: <292310.rc1511963450@nixpkgs.nixlore.dev>
-In-Reply-To: <292310.rc1510195071@nixpkgs.nixlore.dev>
-References: <292310@nixpkgs.nixlore.dev> <292310.rc1510195071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.amaranth: 0.4.dev197+g11d5bb1 -> 0.4.3 (and co)
+Date: Tue, 05 Mar 2024 00:13:11 +0000
+Message-ID: <292102.c1977710234@nixpkgs.nixlore.dev>
+In-Reply-To: <292102@nixpkgs.nixlore.dev>
+References: <292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292310#discussion_r1511963450
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292102#issuecomment-1977710234
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/asserts.nix b/lib/asserts.nix
-> @@ -2,78 +2,122 @@
-> [...]
->  
-> -       assert assertMsg ("foo" == "bar") "foo is not bar, silly"; ""
-> -       stderr> error: foo is not bar, silly
-> +    ```nix
-> +    assertMsg false "nope"
-> +    stderr> error: nope
-> +    assert assertMsg ("foo" == "bar") "foo is not bar, silly"; ""
-> +    stderr> error: foo is not bar, silly
+Hash mismatch in amaranth-boards:
 
-Yeah, I'm aware this isn't possible to be done automatically and will need someone to manually adjust all the code, which is why I mentioned it's optional and we can do a pass to improve the contents later.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/7476cjkgniw6k8vyv87grg21mqzy02yc-source.drv':
+         specified: sha256-9ZyzD4hOGW2sG24ISNwYBY6NiDe5q0rwDeMdYtzjwDA=
+            got:    sha256-dwZCKMJnEY9RjzkcJ9r3TEC7W+Wfi/P7Hjl4/d60/qo=

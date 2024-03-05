@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.imread (missing 1 required positional argument: 'filename')
-Date: Tue, 05 Mar 2024 07:38:17 +0000
-Message-ID: <293191.closed.1709624297@nixpkgs.nixlore.dev>
-In-Reply-To: <293191@nixpkgs.nixlore.dev>
-References: <293191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq_8_19: 8.19.0 -> 8.19.1
+Date: Tue, 05 Mar 2024 07:39:22 +0000
+Message-ID: <293367.r1916069254@nixpkgs.nixlore.dev>
+In-Reply-To: <293367@nixpkgs.nixlore.dev>
+References: <293367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293191
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293367#pullrequestreview-1916069254
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+The hash for `8.19.0` should be kept.

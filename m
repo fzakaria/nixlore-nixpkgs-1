@@ -1,36 +1,39 @@
 From: "savedra1" <savedra1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] terraform-providers.azurerm: 3.89.0 -> 3.94.0
-Date: Tue, 05 Mar 2024 16:50:52 +0000
-Message-ID: <293538.patch.6e0a1e5cffae@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] terraform-providers.baiducloud: 1.19.31 -> 1.19.37
+Date: Tue, 05 Mar 2024 16:50:53 +0000
+Message-ID: <293538.patch.4cfc274a4404@nixpkgs.nixlore.dev>
 In-Reply-To: <293538@nixpkgs.nixlore.dev>
 References: <293538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/6e0a1e5cffaec0e75054cddab570f9056805f9c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/4cfc274a440417a63b54d5c7ef7436bbf5fba570
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 5259487cbf23..027647ec7816 100644
+index 027647ec7816..e47d2badad78 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -136,11 +136,11 @@
-     "vendorHash": null
+@@ -155,13 +155,13 @@
    },
-   "azurerm": {
--    "hash": "sha256-QNaTyyz7H5jf7znPOv6ZTUnaI2zPNHnfZXp2ns3Nv00=",
-+    "hash": "sha256-HPbEbFw99HM6+a+EAbkwE6hvzh4/FU/cAbl6DT1dbp0=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azurerm",
--    "rev": "v3.89.0",
-+    "rev": "v3.94.0",
+   "baiducloud": {
+     "deleteVendor": true,
+-    "hash": "sha256-+/QLVhVzT80IYwoXvRoxHok3PAw+ZPQhH+b5YARFFLU=",
++    "hash": "sha256-wPfWcc4OD3KXEfe9IsK/4NPdX/4bQNKTiGBsKL0OZC8=",
+     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
+     "owner": "baidubce",
+     "repo": "terraform-provider-baiducloud",
+-    "rev": "v1.19.31",
++    "rev": "v1.19.37",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-7FA5bhb22C/OUhcHrcZK2D4esj+su/HLB7pTyX7ot44="
++    "vendorHash": "sha256-puTQKvIvyBRgdZZTZCXEAdc8HYNgtoSmzjpqHCIEAKk="
    },
+   "bigip": {
+     "hash": "sha256-itRFSpaso9AJpjsXNpVxUgoG13Ys7dSuG5XCcuCkuMk=",

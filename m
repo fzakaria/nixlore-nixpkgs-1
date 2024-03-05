@@ -1,40 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python311Packages.google-cloud-securitycenter: 1.27.0 -> 1.28.0
-Date: Tue, 05 Mar 2024 16:49:59 +0000
-Message-ID: <293538.patch.fda7d088f453@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] dnf5: 5.1.13 -> 5.1.14
+Date: Tue, 05 Mar 2024 16:50:00 +0000
+Message-ID: <293538.patch.a0cbe0fc1f86@nixpkgs.nixlore.dev>
 In-Reply-To: <293538@nixpkgs.nixlore.dev>
 References: <293538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/fda7d088f453cbc92fdf4a5d319b916945743744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/a0cbe0fc1f86dd2309405ce88a57f19eab0d0452
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-securitycenter-v1.28.0/packages/google-cloud-securitycenter/CHANGELOG.md
 ---
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
+ pkgs/tools/package-management/dnf5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 83634833d4cb..d27b35b56b1e 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
+index 129b98867cb0..fc22001a5192 100644
+--- a/pkgs/tools/package-management/dnf5/default.nix
++++ b/pkgs/tools/package-management/dnf5/default.nix
+@@ -30,7 +30,7 @@
  
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.27.0";
-+  version = "1.28.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.1.13";
++  version = "5.1.14";
  
-   disabled = pythonOlder "3.7";
+   outputs = [ "out" "man" ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ALdAT+C5LBTrSAXk6ko9KidutN5Tub+ufDAxfZsSGtk=";
-+    hash = "sha256-80syqWoK2J+CjsBFO6LJEuF+pimJGpufgRLObHSKcAw=";
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rpm-software-management";
+     repo = "dnf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-6fgQA9L6yBDdtCzxPg+EyxERr/dzW1PWVaT1+lRCXmo=";
++    hash = "sha256-LVemkL3Ysv2hS0/c+ZTqzEKq3kFu+T1rEBwZpjssE2k=";
    };
  
    nativeBuildInputs = [

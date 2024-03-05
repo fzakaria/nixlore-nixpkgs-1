@@ -1,37 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Mon, 04 Mar 2024 17:43:43 +0000
-Message-ID: <289865.c1977132586@nixpkgs.nixlore.dev>
-In-Reply-To: <289865@nixpkgs.nixlore.dev>
-References: <289865@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build flutter app with flutter 3.19 new Gradle structure
+Date: Tue, 05 Mar 2024 01:38:19 +0000
+Message-ID: <289936.c1977785719@nixpkgs.nixlore.dev>
+In-Reply-To: <289936@nixpkgs.nixlore.dev>
+References: <289936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1977132586
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289936#issuecomment-1977785719
+X-GitHub-Login: jmarmstrong1207
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 289865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@jtojnar @hedning @amaxine @bobby285271 @dasj19 (Not sure who to @ exactly, sorry if I @'d the wrong people!!)
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.pynitrokey
-- python311Packages.pynitrokey.dist
-- python311Packages.spsdk
-- python311Packages.spsdk.dist
-
-  12 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey
-- pynitrokey.dist
-- python311Packages.jupyterlab-git
-- python311Packages.jupyterlab-git.dist
-- python311Packages.nbdime
-- python311Packages.nbdime.dist
-- python311Packages.pyocd-pemicro
-- python311Packages.pyocd-pemicro.dist
-- python311Packages.pytest-notebook
-- python311Packages.pytest-notebook.dist
+This issue is also in NixOS 23.11 Stable. Should the flutter package version be reverted to an older one until this is fixed?

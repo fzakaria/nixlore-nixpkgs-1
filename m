@@ -1,15 +1,17 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acsccid-1.1.8 driver for 072F/9000 (ACS ACR38U) card reader only works in debian-latest distrobox container, but not in NixOS 24.05 host
-Date: Mon, 04 Mar 2024 23:38:43 +0000
-Message-ID: <290662.c1977657514@nixpkgs.nixlore.dev>
-In-Reply-To: <290662@nixpkgs.nixlore.dev>
-References: <290662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: enable 802.11s mesh networking
+Date: Tue, 05 Mar 2024 05:50:25 +0000
+Message-ID: <291049.c1978014049@nixpkgs.nixlore.dev>
+In-Reply-To: <291049@nixpkgs.nixlore.dev>
+References: <291049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290662#issuecomment-1977657514
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291049#issuecomment-1978014049
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was referring to the package description at https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/libacr38u/default.nix#L4 , which still points to the 1.7.11 sources.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1499

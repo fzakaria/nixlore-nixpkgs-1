@@ -1,67 +1,47 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "janvotava" <janvotava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/udisks2: add package option
-Date: Tue, 05 Mar 2024 12:42:01 +0000
-Message-ID: <293495.patch.3b12ef2f6fdf@nixpkgs.nixlore.dev>
-In-Reply-To: <293495@nixpkgs.nixlore.dev>
-References: <293495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timoni: 0.17.0 -> 0.20.0
+Date: Tue, 05 Mar 2024 12:43:01 +0000
+Message-ID: <293496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293495/commits/3b12ef2f6fdf1822e403a26737c2c229cb7571d7
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293496
+X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/udisks2.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/hardware/udisks2.nix b/nixos/modules/services/hardware/udisks2.nix
-index e52aa5a58df2..1cdb70c24ee3 100644
---- a/nixos/modules/services/hardware/udisks2.nix
-+++ b/nixos/modules/services/hardware/udisks2.nix
-@@ -18,6 +18,8 @@ in
- 
-       enable = lib.mkEnableOption "udisks2, a DBus service that allows applications to query and manipulate storage devices";
- 
-+      package = lib.mkPackageOption pkgs "udisks2" {};
-+
-       mountOnMedia = lib.mkOption {
-         type = lib.types.bool;
-         default = false;
-@@ -67,11 +69,11 @@ in
- 
-   config = lib.mkIf config.services.udisks2.enable {
- 
--    environment.systemPackages = [ pkgs.udisks2 ];
-+    environment.systemPackages = [ cfg.package ];
- 
-     environment.etc = (lib.mapAttrs' (name: value: lib.nameValuePair "udisks2/${name}" { source = value; } ) configFiles) // (
-     let
--      libblockdev = pkgs.udisks2.libblockdev;
-+      libblockdev = cfg.package.libblockdev;
-       majorVer = lib.versions.major libblockdev.version;
-     in {
-       # We need to make sure /etc/libblockdev/@major_ver@/conf.d is populated to avoid
-@@ -82,18 +84,18 @@ in
- 
-     security.polkit.enable = true;
- 
--    services.dbus.packages = [ pkgs.udisks2 ];
-+    services.dbus.packages = [ cfg.package ];
- 
-     systemd.tmpfiles.rules = [ "d /var/lib/udisks2 0755 root root -" ]
-       ++ lib.optional cfg.mountOnMedia "D! /media 0755 root root -";
- 
--    services.udev.packages = [ pkgs.udisks2 ];
-+    services.udev.packages = [ cfg.package ];
- 
-     services.udev.extraRules = lib.optionalString cfg.mountOnMedia ''
-       ENV{ID_FS_USAGE}=="filesystem", ENV{UDISKS_FILESYSTEM_SHARED}="1"
-     '';
- 
--    systemd.packages = [ pkgs.udisks2 ];
-+    systemd.packages = [ cfg.package ];
-   };
- 
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293496
+base-commit: bfa8b30043892dc2b660d403faa159bab7b65898

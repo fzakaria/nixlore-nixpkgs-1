@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.2.2 -> 0.3.0
-Date: Tue, 05 Mar 2024 21:20:18 +0000
-Message-ID: <292359.r1918155303@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 21:21:05 +0000
+Message-ID: <292359.c1979655476@nixpkgs.nixlore.dev>
 In-Reply-To: <292359@nixpkgs.nixlore.dev>
 References: <292359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292359#pullrequestreview-1918155303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292359#issuecomment-1979655476
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Failures are already on master

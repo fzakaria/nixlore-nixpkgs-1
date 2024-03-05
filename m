@@ -1,31 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "madsmtm" <madsmtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fasttext: drop redundant `pkgs.disable-warnings-if-gcc13`
-Date: Tue, 05 Mar 2024 22:37:04 +0000
-Message-ID: <293604.patch.da6a1c50e214@nixpkgs.nixlore.dev>
-In-Reply-To: <293604@nixpkgs.nixlore.dev>
-References: <293604@nixpkgs.nixlore.dev>
+Subject: Request: Support building `aflplusplus` on macOS
+Date: Tue, 05 Mar 2024 22:38:36 +0000
+Message-ID: <293605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293604/commits/da6a1c50e214b84bb688d44817b71db356f967dc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293605
+X-GitHub-Login: madsmtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Description of problem
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 05759673e9c7..c66fb6029b79 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4027,7 +4027,7 @@ self: super: with self; {
- 
-   fastrlock = callPackage ../development/python-modules/fastrlock { };
- 
--  fasttext = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/fasttext { });
-+  fasttext = callPackage ../development/python-modules/fasttext { };
- 
-   fasttext-predict = callPackage ../development/python-modules/fasttext-predict { };
- 
+AFL++ is supported on macOS, but it seems like the build steps have not yet been tweaked to work on macOS in Nixpkgs.
+
+Is this something that would be doable?
+
+### Notify maintainers
+
+@ris
+@mindavi
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.2.0, macOS 14.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293605

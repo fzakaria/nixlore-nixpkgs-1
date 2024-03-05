@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: check validity of config file
-Date: Tue, 05 Mar 2024 07:42:12 +0000
-Message-ID: <287299.c1978136293@nixpkgs.nixlore.dev>
-In-Reply-To: <287299@nixpkgs.nixlore.dev>
-References: <287299@nixpkgs.nixlore.dev>
+Subject: Re: scala-cli fails to build projects when using the --jvm argument
+Date: Tue, 05 Mar 2024 16:32:40 +0000
+Message-ID: <287268.c1979173197@nixpkgs.nixlore.dev>
+In-Reply-To: <287268@nixpkgs.nixlore.dev>
+References: <287268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287299#issuecomment-1978136293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287268#issuecomment-1979173197
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we can easily check that. I would suggest to just turn the config check off in this cases.
+Did you set java.enbale java.package?
+another way is enable nix-ld
+I dont think that downloading jdks is good way by using non-SystemPackageManager

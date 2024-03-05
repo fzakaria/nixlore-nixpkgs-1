@@ -1,137 +1,70 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] lsd2dsl: migrate to by-name
-Date: Tue, 05 Mar 2024 16:50:08 +0000
-Message-ID: <293538.patch.3839a07c19d3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_lsd2dsl:_0.5.4_=E2=86=92_0.6.0?=
+Date: Tue, 05 Mar 2024 16:50:09 +0000
+Message-ID: <293538.patch.fcea5d91651e@nixpkgs.nixlore.dev>
 In-Reply-To: <293538@nixpkgs.nixlore.dev>
 References: <293538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/3839a07c19d34398b6dad8c08e218ffd08e4ad8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/fcea5d91651e808fdb12f9497c7df93ad866dc62
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lsd2dsl/default.nix | 45 ----------------------
- pkgs/by-name/ls/lsd2dsl/package.nix        | 45 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 45 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/applications/misc/lsd2dsl/default.nix
- create mode 100644 pkgs/by-name/ls/lsd2dsl/package.nix
+ pkgs/by-name/ls/lsd2dsl/package.nix | 31 ++++++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/lsd2dsl/default.nix b/pkgs/applications/misc/lsd2dsl/default.nix
-deleted file mode 100644
-index b46c6ea2afa3..000000000000
---- a/pkgs/applications/misc/lsd2dsl/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib, stdenv, mkDerivation, fetchFromGitHub
--, makeDesktopItem, copyDesktopItems, cmake
--, boost, libvorbis, libsndfile, minizip, gtest, qtwebkit }:
--
--mkDerivation rec {
--  pname = "lsd2dsl";
--  version = "0.5.4";
--
--  src = fetchFromGitHub {
--    owner = "nongeneric";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-PLgfsVVrNBTxI4J0ukEOFRoBkbmB55/sLNn5KyiHeAc=";
--  };
--
--  nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.isLinux copyDesktopItems;
--
--  buildInputs = [ boost libvorbis libsndfile minizip gtest qtwebkit ];
--
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=missing-braces";
--
--  desktopItems = lib.singleton (makeDesktopItem {
--    name = "lsd2dsl";
--    exec = "lsd2dsl-qtgui";
--    desktopName = "lsd2dsl";
--    genericName = "lsd2dsl";
--    comment = meta.description;
--    categories = [ "Dictionary" "FileTools" "Qt" ];
--  });
--
--  installPhase = ''
--    install -Dm755 console/lsd2dsl gui/lsd2dsl-qtgui -t $out/bin
--  '';
--
--  meta = with lib; {
--    homepage = "https://rcebits.com/lsd2dsl/";
--    description = "Lingvo dictionaries decompiler";
--    longDescription = ''
--      A decompiler for ABBYY Lingvo’s proprietary dictionaries.
--    '';
--    license = licenses.mit;
--    maintainers = with maintainers; [ sikmir ];
--    platforms = platforms.unix;
--  };
--}
 diff --git a/pkgs/by-name/ls/lsd2dsl/package.nix b/pkgs/by-name/ls/lsd2dsl/package.nix
-new file mode 100644
-index 000000000000..40907c2c0e9d
---- /dev/null
+index 40907c2c0e9d..4ab26b40a7c2 100644
+--- a/pkgs/by-name/ls/lsd2dsl/package.nix
 +++ b/pkgs/by-name/ls/lsd2dsl/package.nix
-@@ -0,0 +1,45 @@
-+{ lib, stdenv, fetchFromGitHub
-+, makeDesktopItem, copyDesktopItems, cmake
-+, boost, libvorbis, libsndfile, minizip, gtest, qt5 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "lsd2dsl";
-+  version = "0.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "nongeneric";
-+    repo = "lsd2dsl";
-+    rev = "v${version}";
-+    sha256 = "sha256-PLgfsVVrNBTxI4J0ukEOFRoBkbmB55/sLNn5KyiHeAc=";
-+  };
-+
-+  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ] ++ lib.optional stdenv.isLinux copyDesktopItems;
-+
-+  buildInputs = [ boost libvorbis libsndfile minizip gtest qt5.qtwebkit ];
-+
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=missing-braces";
-+
-+  desktopItems = lib.singleton (makeDesktopItem {
-+    name = "lsd2dsl";
-+    exec = "lsd2dsl-qtgui";
-+    desktopName = "lsd2dsl";
-+    genericName = "lsd2dsl";
-+    comment = meta.description;
-+    categories = [ "Dictionary" "FileTools" "Qt" ];
-+  });
-+
-+  installPhase = ''
-+    install -Dm755 console/lsd2dsl gui/lsd2dsl-qtgui -t $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://rcebits.com/lsd2dsl/";
-+    description = "Lingvo dictionaries decompiler";
-+    longDescription = ''
-+      A decompiler for ABBYY Lingvo’s proprietary dictionaries.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sikmir ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5529efaa7844..d2bd6eb1e261 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33110,8 +33110,6 @@ with pkgs;
+@@ -1,23 +1,40 @@
+ { lib, stdenv, fetchFromGitHub
+ , makeDesktopItem, copyDesktopItems, cmake
+-, boost, libvorbis, libsndfile, minizip, gtest, qt5 }:
++, boost, cups, fmt, libvorbis, libsndfile, minizip, gtest, qt6 }:
  
-   loxodo = callPackage ../applications/misc/loxodo { };
+ stdenv.mkDerivation rec {
+   pname = "lsd2dsl";
+-  version = "0.5.4";
++  version = "0.6.0";
  
--  lsd2dsl = libsForQt5.callPackage ../applications/misc/lsd2dsl { };
+   src = fetchFromGitHub {
+     owner = "nongeneric";
+     repo = "lsd2dsl";
+     rev = "v${version}";
+-    sha256 = "sha256-PLgfsVVrNBTxI4J0ukEOFRoBkbmB55/sLNn5KyiHeAc=";
++    hash = "sha256-0UsxDNpuWpBrfjh4q3JhZnOyXhHatSa3t/cApiG2JzM=";
+   };
+ 
+-  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ] ++ lib.optional stdenv.isLinux copyDesktopItems;
 -
-   lrzsz = callPackage ../tools/misc/lrzsz { };
+-  buildInputs = [ boost libvorbis libsndfile minizip gtest qt5.qtwebkit ];
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace "-Werror" ""
++  '';
  
-   lsp-plugins = callPackage ../applications/audio/lsp-plugins { php = php81; };
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=missing-braces";
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ] ++ lib.optional stdenv.isLinux copyDesktopItems;
++
++  buildInputs = [
++    boost
++    cups
++    fmt
++    libvorbis
++    libsndfile
++    minizip
++    gtest
++    qt6.qt5compat
++    qt6.qtwebengine
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-int-conversion";
+ 
+   desktopItems = lib.singleton (makeDesktopItem {
+     name = "lsd2dsl";

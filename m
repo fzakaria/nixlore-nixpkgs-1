@@ -1,55 +1,71 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "landam" <landam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rizinPlugins.sigdb: 2023-02-13 -> 2023-08-13
-Date: Tue, 05 Mar 2024 08:43:01 +0000
-Message-ID: <293450.patch.cd0c51531e38@nixpkgs.nixlore.dev>
-In-Reply-To: <293450@nixpkgs.nixlore.dev>
-References: <293450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GRASS GIS: remove default options
+Date: Tue, 05 Mar 2024 08:47:31 +0000
+Message-ID: <293451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293450/commits/cd0c51531e38e3b48b4a2981f5ab5d6612273c6d
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293451
+X-GitHub-Login: landam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/rizin/sigdb.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/analysis/rizin/sigdb.nix b/pkgs/development/tools/analysis/rizin/sigdb.nix
-index 2c4bdaebbaba..c4d83a1b126b 100644
---- a/pkgs/development/tools/analysis/rizin/sigdb.nix
-+++ b/pkgs/development/tools/analysis/rizin/sigdb.nix
-@@ -3,17 +3,17 @@
- , stdenvNoCC
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rizin-sigdb";
--  version = "unstable-2023-02-13";
-+  version = "unstable-2023-08-13";
- 
-   src = fetchFromGitHub {
-     owner = "rizinorg";
-     # sigdb-source: source files (.pat and etc), around 2.5gb total
-     # sigdb: built and deflated .sig files, around 50mb total
-     repo = "sigdb";
--    rev = "829baf835e3515923266898fd597f7f75046ebd2";
--    hash = "sha256-zvGna2CEsDctc9P7hWTaz7kdtxAtPsXHNWOrRQ9ocdc=";
-+    rev = "4addbed50cd3b50eeef5a41d72533d079ebbfbf8";
-+    hash = "sha256-Fy92MTuLswEgQ/XEUExqdU1Z4a5MP2Ahzi/gGxd5BtA=";
-   };
- 
-   buildPhase = ''
-@@ -29,8 +29,8 @@ stdenvNoCC.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Rizin FLIRT Signature Database";
--    homepage = src.meta.homepage;
-+    homepage = finalAttrs.src.meta.homepage;
-     license = licenses.lgpl3;
-     maintainers = with lib.maintainers; [ chayleaf ];
-   };
--}
-+})
+This PR removes configure options which are default for GRASS GIS:
+
+### --with-fftw
+```
+  --with-fftw             support FFTW functionality (default: yes)
+```
+### --with-zstd
+```
+  --with-zstd             support Zstandard functionality (default: yes)
+```
+### --with-pdal
+```
+  --with-pdal             support PDAL functionality (default: yes)
+```
+### Result
+
+Result is expected, default options are enabled.
+```
+GRASS is now configured for:  x86_64-pc-linux-gnu
+...
+  FFTW support:               yes
+  PDAL support:               yes
+  Zstandard support:          yes
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293451
+base-commit: 3c1f128a33e24b94021daceeb53f1d9fc77a4833

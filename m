@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.24.6 -> 5.24.7
+Subject: [PATCH 1/1] python312Packages.libarchive-c: 5.0 -> 5.1
 Date: Tue, 05 Mar 2024 15:37:15 +0000
-Message-ID: <293526.patch.a8f26bea8c42@nixpkgs.nixlore.dev>
-In-Reply-To: <293526@nixpkgs.nixlore.dev>
-References: <293526@nixpkgs.nixlore.dev>
+Message-ID: <293527.patch.3034110d4464@nixpkgs.nixlore.dev>
+In-Reply-To: <293527@nixpkgs.nixlore.dev>
+References: <293527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293526/commits/a8f26bea8c42e5a3401189148df6e03010cdf078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293527/commits/3034110d446465919ab77cdcb36cbb84c4b19457
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
+ pkgs/development/python-modules/libarchive-c/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index 54a8637ebe21..49ebc34fbcf2 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/libarchive-c/default.nix b/pkgs/development/python-modules/libarchive-c/default.nix
+index 43f2e11ef3df..da2f4525e3d6 100644
+--- a/pkgs/development/python-modules/libarchive-c/default.nix
++++ b/pkgs/development/python-modules/libarchive-c/default.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpp-utilities";
--  version = "5.24.6";
-+  version = "5.24.7";
+ buildPythonPackage rec {
+   pname = "libarchive-c";
+-  version = "5.0";
++  version = "5.1";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "cpp-utilities";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Lzt/lINfYvzabBbEUdNbF4Ta767WgMre2dxBkMbQnp0=";
-+    sha256 = "sha256-gfyvWnvUXgjocid0nvp3lWhdPb7MYm+1GJRP5RYInEY=";
+     owner = "Changaco";
+     repo = "python-${pname}";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-8e3Tnek5q5NJneSVIrbFNTQPjHZ7Ieb14uiKjQwufTE=";
++    sha256 = "sha256-CO9llPIbVTuE74AeohrMAu5ICkuT/MorRlYEEFne6Uk=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   LC_ALL="en_US.UTF-8";

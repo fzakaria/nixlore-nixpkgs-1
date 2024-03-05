@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: update to nix 2.18
-Date: Tue, 05 Mar 2024 17:27:04 +0000
-Message-ID: <293542.merged.1709659624@nixpkgs.nixlore.dev>
-In-Reply-To: <293542@nixpkgs.nixlore.dev>
-References: <293542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-unstable: 1.14.0+20240226git732d357b4 -> 1.14.0+20240305gitcec51e561
+Date: Tue, 05 Mar 2024 17:27:16 +0000
+Message-ID: <293537.r1917677567@nixpkgs.nixlore.dev>
+In-Reply-To: <293537@nixpkgs.nixlore.dev>
+References: <293537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293542
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293537#pullrequestreview-1917677567
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cfd293af3249b214085553e0ef053141f32099a.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

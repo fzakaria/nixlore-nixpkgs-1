@@ -1,25 +1,18 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-catppuccin: Init at 2022-10-05
-Date: Mon, 04 Mar 2024 14:00:09 +0000
-Message-ID: <267341.rc1511205285@nixpkgs.nixlore.dev>
-In-Reply-To: <267341.rc1510722869@nixpkgs.nixlore.dev>
-References: <267341@nixpkgs.nixlore.dev> <267341.rc1510722869@nixpkgs.nixlore.dev>
+Subject: Re: Android Emulator not working on NixOS unstable
+Date: Tue, 05 Mar 2024 19:06:29 +0000
+Message-ID: <267176.c1979454538@nixpkgs.nixlore.dev>
+In-Reply-To: <267176@nixpkgs.nixlore.dev>
+References: <267176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267341#discussion_r1511205285
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-1979454538
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-catppuccin/package.nix b/pkgs/by-name/fc/fcitx5-catppuccin/package.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenvNoCC
-> +, fetchFromGitHub
-> +, lib
-> +}:
-> +
-> +stdenvNoCC.mkDerivation {
-> +  pname = "fcitx5-catppuccin";
+android studio was recently updated and emulator worked ( at least for me )
+https://github.com/NixOS/nixpkgs/pull/292501#pullrequestreview-1910729547
 
-Thank you for your review!
+feel free to reopen if there are issues

@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] php81Packages.php-cs-fixer: fix the build
-Date: Tue, 05 Mar 2024 20:01:15 +0000
-Message-ID: <293574.patch.e2204b54bab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] php81Packages.psalm: fix the build
+Date: Tue, 05 Mar 2024 20:01:16 +0000
+Message-ID: <293574.patch.fe498b9a5d62@nixpkgs.nixlore.dev>
 In-Reply-To: <293574@nixpkgs.nixlore.dev>
 References: <293574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293574/commits/e2204b54bab67475bb232776bb3507acf12cf56f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293574/commits/fe498b9a5d627143ad80f4733d4ca055a18c84d0
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,326 +15,322 @@ Content-Transfer-Encoding: 8bit
 Re-generated the `composer.lock` with PHP 8.1 so it does not pick
 up dependencies not compatible with it.
 
-(cherry picked from commit 62bd6ea4b451e0c8c6904eeab2e5f0c99c84d8a3)
+(cherry picked from commit 2e2b5b10d5b6f2b3acf0b304648b2c3715b35664)
 ---
- .../php-packages/php-cs-fixer/composer.lock   | 96 +++++++++----------
- .../php-packages/php-cs-fixer/default.nix     |  2 +-
- 2 files changed, 49 insertions(+), 49 deletions(-)
+ .../php-packages/psalm/composer.lock          | 160 +++++++++++++-----
+ .../php-packages/psalm/default.nix            |   2 +-
+ 2 files changed, 115 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/development/php-packages/php-cs-fixer/composer.lock b/pkgs/development/php-packages/php-cs-fixer/composer.lock
-index a9d5505e1378..240b714f8fed 100644
---- a/pkgs/development/php-packages/php-cs-fixer/composer.lock
-+++ b/pkgs/development/php-packages/php-cs-fixer/composer.lock
-@@ -446,16 +446,16 @@
+diff --git a/pkgs/development/php-packages/psalm/composer.lock b/pkgs/development/php-packages/psalm/composer.lock
+index 32838e6eb725..782901f11bd0 100644
+--- a/pkgs/development/php-packages/psalm/composer.lock
++++ b/pkgs/development/php-packages/psalm/composer.lock
+@@ -1192,46 +1192,47 @@
          },
          {
              "name": "symfony/console",
--            "version": "v6.4.3",
+-            "version": "v7.0.3",
 +            "version": "v6.4.4",
              "source": {
                  "type": "git",
                  "url": "https://github.com/symfony/console.git",
--                "reference": "2aaf83b4de5b9d43b93e4aec6f2f8b676f7c567e"
+-                "reference": "c5010d50f1ee4b25cfa0201d9915cf1b14071456"
 +                "reference": "0d9e4eb5ad413075624378f474c4167ea202de78"
              },
              "dist": {
                  "type": "zip",
--                "url": "https://api.github.com/repos/symfony/console/zipball/2aaf83b4de5b9d43b93e4aec6f2f8b676f7c567e",
--                "reference": "2aaf83b4de5b9d43b93e4aec6f2f8b676f7c567e",
+-                "url": "https://api.github.com/repos/symfony/console/zipball/c5010d50f1ee4b25cfa0201d9915cf1b14071456",
+-                "reference": "c5010d50f1ee4b25cfa0201d9915cf1b14071456",
 +                "url": "https://api.github.com/repos/symfony/console/zipball/0d9e4eb5ad413075624378f474c4167ea202de78",
 +                "reference": "0d9e4eb5ad413075624378f474c4167ea202de78",
                  "shasum": ""
              },
              "require": {
-@@ -520,7 +520,7 @@
+-                "php": ">=8.2",
++                "php": ">=8.1",
++                "symfony/deprecation-contracts": "^2.5|^3",
+                 "symfony/polyfill-mbstring": "~1.0",
+                 "symfony/service-contracts": "^2.5|^3",
+-                "symfony/string": "^6.4|^7.0"
++                "symfony/string": "^5.4|^6.0|^7.0"
+             },
+             "conflict": {
+-                "symfony/dependency-injection": "<6.4",
+-                "symfony/dotenv": "<6.4",
+-                "symfony/event-dispatcher": "<6.4",
+-                "symfony/lock": "<6.4",
+-                "symfony/process": "<6.4"
++                "symfony/dependency-injection": "<5.4",
++                "symfony/dotenv": "<5.4",
++                "symfony/event-dispatcher": "<5.4",
++                "symfony/lock": "<5.4",
++                "symfony/process": "<5.4"
+             },
+             "provide": {
+                 "psr/log-implementation": "1.0|2.0|3.0"
+             },
+             "require-dev": {
+                 "psr/log": "^1|^2|^3",
+-                "symfony/config": "^6.4|^7.0",
+-                "symfony/dependency-injection": "^6.4|^7.0",
+-                "symfony/event-dispatcher": "^6.4|^7.0",
++                "symfony/config": "^5.4|^6.0|^7.0",
++                "symfony/dependency-injection": "^5.4|^6.0|^7.0",
++                "symfony/event-dispatcher": "^5.4|^6.0|^7.0",
+                 "symfony/http-foundation": "^6.4|^7.0",
+                 "symfony/http-kernel": "^6.4|^7.0",
+-                "symfony/lock": "^6.4|^7.0",
+-                "symfony/messenger": "^6.4|^7.0",
+-                "symfony/process": "^6.4|^7.0",
+-                "symfony/stopwatch": "^6.4|^7.0",
+-                "symfony/var-dumper": "^6.4|^7.0"
++                "symfony/lock": "^5.4|^6.0|^7.0",
++                "symfony/messenger": "^5.4|^6.0|^7.0",
++                "symfony/process": "^5.4|^6.0|^7.0",
++                "symfony/stopwatch": "^5.4|^6.0|^7.0",
++                "symfony/var-dumper": "^5.4|^6.0|^7.0"
+             },
+             "type": "library",
+             "autoload": {
+@@ -1265,7 +1266,7 @@
                  "terminal"
              ],
              "support": {
--                "source": "https://github.com/symfony/console/tree/v6.4.3"
+-                "source": "https://github.com/symfony/console/tree/v7.0.3"
 +                "source": "https://github.com/symfony/console/tree/v6.4.4"
              },
              "funding": [
                  {
-@@ -536,7 +536,7 @@
+@@ -1281,24 +1282,91 @@
                      "type": "tidelift"
                  }
              ],
--            "time": "2024-01-23T14:51:35+00:00"
+-            "time": "2024-01-23T15:02:46+00:00"
 +            "time": "2024-02-22T20:27:10+00:00"
++        },
++        {
++            "name": "symfony/deprecation-contracts",
++            "version": "v3.4.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/deprecation-contracts.git",
++                "reference": "7c3aff79d10325257a001fcf92d991f24fc967cf"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/7c3aff79d10325257a001fcf92d991f24fc967cf",
++                "reference": "7c3aff79d10325257a001fcf92d991f24fc967cf",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=8.1"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-main": "3.4-dev"
++                },
++                "thanks": {
++                    "name": "symfony/contracts",
++                    "url": "https://github.com/symfony/contracts"
++                }
++            },
++            "autoload": {
++                "files": [
++                    "function.php"
++                ]
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Nicolas Grekas",
++                    "email": "p@tchwork.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "A generic function and convention to trigger deprecation notices",
++            "homepage": "https://symfony.com",
++            "support": {
++                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.4.0"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2023-05-23T14:45:45+00:00"
          },
          {
-             "name": "symfony/deprecation-contracts",
-@@ -1431,16 +1431,16 @@
-         },
-         {
-             "name": "symfony/process",
--            "version": "v6.4.3",
-+            "version": "v6.4.4",
+             "name": "symfony/filesystem",
+-            "version": "v7.0.3",
++            "version": "v6.4.3",
              "source": {
                  "type": "git",
-                 "url": "https://github.com/symfony/process.git",
--                "reference": "31642b0818bfcff85930344ef93193f8c607e0a3"
-+                "reference": "710e27879e9be3395de2b98da3f52a946039f297"
+                 "url": "https://github.com/symfony/filesystem.git",
+-                "reference": "2890e3a825bc0c0558526c04499c13f83e1b6b12"
++                "reference": "7f3b1755eb49297a0827a7575d5d2b2fd11cc9fb"
              },
              "dist": {
                  "type": "zip",
--                "url": "https://api.github.com/repos/symfony/process/zipball/31642b0818bfcff85930344ef93193f8c607e0a3",
--                "reference": "31642b0818bfcff85930344ef93193f8c607e0a3",
-+                "url": "https://api.github.com/repos/symfony/process/zipball/710e27879e9be3395de2b98da3f52a946039f297",
-+                "reference": "710e27879e9be3395de2b98da3f52a946039f297",
+-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/2890e3a825bc0c0558526c04499c13f83e1b6b12",
+-                "reference": "2890e3a825bc0c0558526c04499c13f83e1b6b12",
++                "url": "https://api.github.com/repos/symfony/filesystem/zipball/7f3b1755eb49297a0827a7575d5d2b2fd11cc9fb",
++                "reference": "7f3b1755eb49297a0827a7575d5d2b2fd11cc9fb",
                  "shasum": ""
              },
              "require": {
-@@ -1472,7 +1472,7 @@
-             "description": "Executes commands in sub-processes",
+-                "php": ">=8.2",
++                "php": ">=8.1",
+                 "symfony/polyfill-ctype": "~1.8",
+                 "symfony/polyfill-mbstring": "~1.8"
+             },
+@@ -1328,7 +1396,7 @@
+             "description": "Provides basic utilities for the filesystem",
              "homepage": "https://symfony.com",
              "support": {
--                "source": "https://github.com/symfony/process/tree/v6.4.3"
-+                "source": "https://github.com/symfony/process/tree/v6.4.4"
+-                "source": "https://github.com/symfony/filesystem/tree/v7.0.3"
++                "source": "https://github.com/symfony/filesystem/tree/v6.4.3"
              },
              "funding": [
                  {
-@@ -1488,7 +1488,7 @@
+@@ -1344,7 +1412,7 @@
                      "type": "tidelift"
                  }
              ],
--            "time": "2024-01-23T14:51:35+00:00"
-+            "time": "2024-02-20T12:31:00+00:00"
+-            "time": "2024-01-23T15:02:46+00:00"
++            "time": "2024-01-23T14:51:35+00:00"
          },
          {
-             "name": "symfony/service-contracts",
-@@ -1636,16 +1636,16 @@
+             "name": "symfony/polyfill-ctype",
+@@ -1748,20 +1816,20 @@
          },
          {
              "name": "symfony/string",
--            "version": "v6.4.3",
+-            "version": "v7.0.3",
 +            "version": "v6.4.4",
              "source": {
                  "type": "git",
                  "url": "https://github.com/symfony/string.git",
--                "reference": "7a14736fb179876575464e4658fce0c304e8c15b"
+-                "reference": "524aac4a280b90a4420d8d6a040718d0586505ac"
 +                "reference": "4e465a95bdc32f49cf4c7f07f751b843bbd6dcd9"
              },
              "dist": {
                  "type": "zip",
--                "url": "https://api.github.com/repos/symfony/string/zipball/7a14736fb179876575464e4658fce0c304e8c15b",
--                "reference": "7a14736fb179876575464e4658fce0c304e8c15b",
+-                "url": "https://api.github.com/repos/symfony/string/zipball/524aac4a280b90a4420d8d6a040718d0586505ac",
+-                "reference": "524aac4a280b90a4420d8d6a040718d0586505ac",
 +                "url": "https://api.github.com/repos/symfony/string/zipball/4e465a95bdc32f49cf4c7f07f751b843bbd6dcd9",
 +                "reference": "4e465a95bdc32f49cf4c7f07f751b843bbd6dcd9",
                  "shasum": ""
              },
              "require": {
-@@ -1702,7 +1702,7 @@
+-                "php": ">=8.2",
++                "php": ">=8.1",
+                 "symfony/polyfill-ctype": "~1.8",
+                 "symfony/polyfill-intl-grapheme": "~1.0",
+                 "symfony/polyfill-intl-normalizer": "~1.0",
+@@ -1771,11 +1839,11 @@
+                 "symfony/translation-contracts": "<2.5"
+             },
+             "require-dev": {
+-                "symfony/error-handler": "^6.4|^7.0",
+-                "symfony/http-client": "^6.4|^7.0",
+-                "symfony/intl": "^6.4|^7.0",
++                "symfony/error-handler": "^5.4|^6.0|^7.0",
++                "symfony/http-client": "^5.4|^6.0|^7.0",
++                "symfony/intl": "^6.2|^7.0",
+                 "symfony/translation-contracts": "^2.5|^3.0",
+-                "symfony/var-exporter": "^6.4|^7.0"
++                "symfony/var-exporter": "^5.4|^6.0|^7.0"
+             },
+             "type": "library",
+             "autoload": {
+@@ -1814,7 +1882,7 @@
                  "utf8"
              ],
              "support": {
--                "source": "https://github.com/symfony/string/tree/v6.4.3"
+-                "source": "https://github.com/symfony/string/tree/v7.0.3"
 +                "source": "https://github.com/symfony/string/tree/v6.4.4"
              },
              "funding": [
                  {
-@@ -1718,7 +1718,7 @@
+@@ -1830,7 +1898,7 @@
                      "type": "tidelift"
                  }
              ],
--            "time": "2024-01-25T09:26:29+00:00"
+-            "time": "2024-01-29T15:41:16+00:00"
 +            "time": "2024-02-01T13:16:41+00:00"
-         }
-     ],
-     "packages-dev": [
-@@ -3141,16 +3141,16 @@
          },
          {
-             "name": "phpunit/phpunit",
--            "version": "10.5.10",
-+            "version": "10.5.11",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/sebastianbergmann/phpunit.git",
--                "reference": "50b8e314b6d0dd06521dc31d1abffa73f25f850c"
-+                "reference": "0d968f6323deb3dbfeba5bfd4929b9415eb7a9a4"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/50b8e314b6d0dd06521dc31d1abffa73f25f850c",
--                "reference": "50b8e314b6d0dd06521dc31d1abffa73f25f850c",
-+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/0d968f6323deb3dbfeba5bfd4929b9415eb7a9a4",
-+                "reference": "0d968f6323deb3dbfeba5bfd4929b9415eb7a9a4",
-                 "shasum": ""
-             },
-             "require": {
-@@ -3222,7 +3222,7 @@
-             "support": {
-                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
-                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
--                "source": "https://github.com/sebastianbergmann/phpunit/tree/10.5.10"
-+                "source": "https://github.com/sebastianbergmann/phpunit/tree/10.5.11"
-             },
-             "funding": [
-                 {
-@@ -3238,7 +3238,7 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-02-04T09:07:51+00:00"
-+            "time": "2024-02-25T14:05:00+00:00"
+             "name": "webmozart/assert",
+@@ -4448,20 +4516,20 @@
          },
          {
-             "name": "psr/http-client",
-@@ -4294,16 +4294,16 @@
-         },
-         {
-             "name": "symfony/config",
--            "version": "v6.4.3",
+             "name": "symfony/process",
+-            "version": "v7.0.3",
 +            "version": "v6.4.4",
              "source": {
                  "type": "git",
-                 "url": "https://github.com/symfony/config.git",
--                "reference": "206482ff3ed450495b1d5b7bad1bc3a852def96f"
-+                "reference": "6ea4affc27f2086c9d16b92ab5429ce1e3c38047"
+                 "url": "https://github.com/symfony/process.git",
+-                "reference": "937a195147e0c27b2759ade834169ed006d0bc74"
++                "reference": "710e27879e9be3395de2b98da3f52a946039f297"
              },
              "dist": {
                  "type": "zip",
--                "url": "https://api.github.com/repos/symfony/config/zipball/206482ff3ed450495b1d5b7bad1bc3a852def96f",
--                "reference": "206482ff3ed450495b1d5b7bad1bc3a852def96f",
-+                "url": "https://api.github.com/repos/symfony/config/zipball/6ea4affc27f2086c9d16b92ab5429ce1e3c38047",
-+                "reference": "6ea4affc27f2086c9d16b92ab5429ce1e3c38047",
+-                "url": "https://api.github.com/repos/symfony/process/zipball/937a195147e0c27b2759ade834169ed006d0bc74",
+-                "reference": "937a195147e0c27b2759ade834169ed006d0bc74",
++                "url": "https://api.github.com/repos/symfony/process/zipball/710e27879e9be3395de2b98da3f52a946039f297",
++                "reference": "710e27879e9be3395de2b98da3f52a946039f297",
                  "shasum": ""
              },
              "require": {
-@@ -4349,7 +4349,7 @@
-             "description": "Helps you find, load, combine, autofill and validate configuration values of any kind",
+-                "php": ">=8.2"
++                "php": ">=8.1"
+             },
+             "type": "library",
+             "autoload": {
+@@ -4489,7 +4557,7 @@
+             "description": "Executes commands in sub-processes",
              "homepage": "https://symfony.com",
              "support": {
--                "source": "https://github.com/symfony/config/tree/v6.4.3"
-+                "source": "https://github.com/symfony/config/tree/v6.4.4"
+-                "source": "https://github.com/symfony/process/tree/v7.0.3"
++                "source": "https://github.com/symfony/process/tree/v6.4.4"
              },
              "funding": [
                  {
-@@ -4365,20 +4365,20 @@
+@@ -4505,7 +4573,7 @@
                      "type": "tidelift"
                  }
              ],
--            "time": "2024-01-29T13:26:27+00:00"
-+            "time": "2024-02-26T07:52:26+00:00"
+-            "time": "2024-01-23T15:02:46+00:00"
++            "time": "2024-02-20T12:31:00+00:00"
          },
          {
-             "name": "symfony/dependency-injection",
--            "version": "v6.4.3",
-+            "version": "v6.4.4",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/symfony/dependency-injection.git",
--                "reference": "6871811c5a5c5e180244ddb689746446db02c05b"
-+                "reference": "6236e5e843cb763e9d0f74245678b994afea5363"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/6871811c5a5c5e180244ddb689746446db02c05b",
--                "reference": "6871811c5a5c5e180244ddb689746446db02c05b",
-+                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/6236e5e843cb763e9d0f74245678b994afea5363",
-+                "reference": "6236e5e843cb763e9d0f74245678b994afea5363",
-                 "shasum": ""
-             },
-             "require": {
-@@ -4430,7 +4430,7 @@
-             "description": "Allows you to standardize and centralize the way objects are constructed in your application",
-             "homepage": "https://symfony.com",
-             "support": {
--                "source": "https://github.com/symfony/dependency-injection/tree/v6.4.3"
-+                "source": "https://github.com/symfony/dependency-injection/tree/v6.4.4"
-             },
-             "funding": [
-                 {
-@@ -4446,20 +4446,20 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-01-30T08:32:12+00:00"
-+            "time": "2024-02-22T20:27:10+00:00"
-         },
-         {
-             "name": "symfony/var-dumper",
--            "version": "v6.4.3",
-+            "version": "v6.4.4",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/symfony/var-dumper.git",
--                "reference": "0435a08f69125535336177c29d56af3abc1f69da"
-+                "reference": "b439823f04c98b84d4366c79507e9da6230944b1"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/0435a08f69125535336177c29d56af3abc1f69da",
--                "reference": "0435a08f69125535336177c29d56af3abc1f69da",
-+                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/b439823f04c98b84d4366c79507e9da6230944b1",
-+                "reference": "b439823f04c98b84d4366c79507e9da6230944b1",
-                 "shasum": ""
-             },
-             "require": {
-@@ -4515,7 +4515,7 @@
-                 "dump"
-             ],
-             "support": {
--                "source": "https://github.com/symfony/var-dumper/tree/v6.4.3"
-+                "source": "https://github.com/symfony/var-dumper/tree/v6.4.4"
-             },
-             "funding": [
-                 {
-@@ -4531,20 +4531,20 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-01-23T14:53:30+00:00"
-+            "time": "2024-02-15T11:23:52+00:00"
-         },
-         {
-             "name": "symfony/var-exporter",
--            "version": "v6.4.3",
-+            "version": "v6.4.4",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/symfony/var-exporter.git",
--                "reference": "a8c12b5448a5ac685347f5eeb2abf6a571ec16b8"
-+                "reference": "0bd342e24aef49fc82a21bd4eedd3e665d177e5b"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/symfony/var-exporter/zipball/a8c12b5448a5ac685347f5eeb2abf6a571ec16b8",
--                "reference": "a8c12b5448a5ac685347f5eeb2abf6a571ec16b8",
-+                "url": "https://api.github.com/repos/symfony/var-exporter/zipball/0bd342e24aef49fc82a21bd4eedd3e665d177e5b",
-+                "reference": "0bd342e24aef49fc82a21bd4eedd3e665d177e5b",
-                 "shasum": ""
-             },
-             "require": {
-@@ -4590,7 +4590,7 @@
-                 "serialize"
-             ],
-             "support": {
--                "source": "https://github.com/symfony/var-exporter/tree/v6.4.3"
-+                "source": "https://github.com/symfony/var-exporter/tree/v6.4.4"
-             },
-             "funding": [
-                 {
-@@ -4606,7 +4606,7 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-01-23T14:51:35+00:00"
-+            "time": "2024-02-26T08:37:45+00:00"
-         },
-         {
-             "name": "symfony/yaml",
-diff --git a/pkgs/development/php-packages/php-cs-fixer/default.nix b/pkgs/development/php-packages/php-cs-fixer/default.nix
-index 2aa3841c98b2..169f1c931bf3 100644
---- a/pkgs/development/php-packages/php-cs-fixer/default.nix
-+++ b/pkgs/development/php-packages/php-cs-fixer/default.nix
+             "name": "theseer/tokenizer",
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index 4dc74494b453..a4ec7b926494 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
 @@ -17,7 +17,7 @@ php.buildComposerProject (finalAttrs: {
-   # TODO: Open a PR against https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
    # Missing `composer.lock` from the repository.
+   # Issue open at https://github.com/vimeo/psalm/issues/10446
    composerLock = ./composer.lock;
--  vendorHash = "sha256-kcEB7UZ++ZY5vhaoPGjaC3q1fpxYcZ/yZeMP3AdQBEk=";
-+  vendorHash = "sha256-b0vrjv0dqQTD3nuo6nqpUtF4JkD8mj4OnNKKqp6hcvU=";
+-  vendorHash = "sha256-URPyV1V/8BP8fbJqyYLf+XKG786hY2BbAzUphzPyPCs=";
++  vendorHash = "sha256-AgvAaHcCYosS3yRrp9EFdqTjg6NzQRCr8ELSza9DvZ8=";
  
    meta = {
-     changelog = "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/tag/${finalAttrs.version}";
+     changelog = "https://github.com/vimeo/psalm/releases/tag/${finalAttrs.version}";

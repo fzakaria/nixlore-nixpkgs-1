@@ -1,13 +1,13 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Tue, 05 Mar 2024 12:53:04 +0000
-Message-ID: <292667.rc1512780239@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 14:33:29 +0000
+Message-ID: <292667.rc1512931771@nixpkgs.nixlore.dev>
 In-Reply-To: <292667.rc1512636962@nixpkgs.nixlore.dev>
 References: <292667@nixpkgs.nixlore.dev> <292667.rc1512636962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512780239
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512931771
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platformCanUseHDCPBlob = true;
 > +    # TODO: remove this condition once mainline ATF has support for the rk3588 platform
 
-I'm aware of that, though I still don't know what the term "CL" is
+It means "changelist". See https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-cl.html for a reference to it.

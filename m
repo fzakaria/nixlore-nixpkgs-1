@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orange3: fix ModuleNotFoundError pkg_resources
-Date: Tue, 05 Mar 2024 20:06:59 +0000
-Message-ID: <292201.rc1513424270@nixpkgs.nixlore.dev>
-In-Reply-To: <292201.patch.5e00e168e2dc@nixpkgs.nixlore.dev>
-References: <292201@nixpkgs.nixlore.dev> <292201.patch.5e00e168e2dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rPackages.arrow: fix build v14.0.0.2
+Date: Tue, 05 Mar 2024 20:25:20 +0000
+Message-ID: <292149.c1979579228@nixpkgs.nixlore.dev>
+In-Reply-To: <292149@nixpkgs.nixlore.dev>
+References: <292149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292201#discussion_r1513424270
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292149#issuecomment-1979579228
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
-> @@ -69,7 +69,6 @@ let
->        oldest-supported-numpy
->        qt5.wrapQtAppsHook
->        recommonmark
-> -      setuptools
-
-We should change `format = "setuptools"` to `pyproject = true` and add this line back
+No worries, we can't FOSS all the time :) What's important is that we make progress, because arrow is a central package in R, and many others depend on it. So hopefully we can get it right ;-)

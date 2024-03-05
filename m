@@ -1,53 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: dk-2.0
-Date: Tue, 05 Mar 2024 23:08:38 +0000
-Message-ID: <293613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.universal-pathlib: 0.1.4 -> 0.2.2, python311Packages.textual-universal-directorytree: 1.0.2 -> 1.1.0, browsr: 1.18.0 -> 1.19.0
+Date: Tue, 05 Mar 2024 23:12:44 +0000
+Message-ID: <293603.c1979795780@nixpkgs.nixlore.dev>
+In-Reply-To: <293603@nixpkgs.nixlore.dev>
+References: <293603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293613
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293603#issuecomment-1979795780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 293603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. build dk
+  2 packages failed to build:
 
-### Build log
-```
-error: hash mismatch in fixed-output derivation '/nix/store/h0vlpgi2hx7fv92dh880c38sv96slbdz-source.drv':
-         specified: sha256-AzvpvcH0S8WJNzYXMwvF6CIRDXnh/c6B8g2iWDQI6Qw=
-            got:    sha256-wuEsfzy4L40tL/Lb5R1jMFa8UAvAqkI3iEd//D7lxGY=
-error: 1 dependencies of derivation '/nix/store/zs30a9xl8i12ncrxy2kvybxqdjshhyy3-dk-2.0.drv' failed to build
-```
-### Additional context
+- browsr
+- browsr.dist
 
-Add any other context about the problem here.
+  8 packages built:
 
-### Notify maintainers
-
-@3JlOy-PYCCKUi
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.18, NixOS, 24.05 (Uakari), 24.05.20240229.1536926`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/lwyjz70qh12nq6cb7fixl85vryzxqm3c-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293613
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.universal-pathlib
+- python311Packages.universal-pathlib.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.universal-pathlib
+- python312Packages.universal-pathlib.dist

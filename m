@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.spsdk: 2.0.1 -> 2.1.0
-Date: Tue, 05 Mar 2024 17:11:26 +0000
-Message-ID: <289865.c1979250873@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 17:14:27 +0000
+Message-ID: <289865.c1979256585@nixpkgs.nixlore.dev>
 In-Reply-To: <289865@nixpkgs.nixlore.dev>
 References: <289865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1979250873
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289865#issuecomment-1979256585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure this should've been merged yet as the build still hangs on the tests in `debugpy`. Maybe if we could make sure all the free packages (i.e. everything except `pypemicro` I think) are actually built by hydra this would've been okay.
+Before this PR spsdk was broken so this definitely doesn't make the situation worse.

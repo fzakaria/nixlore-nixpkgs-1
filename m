@@ -1,40 +1,244 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 23.11.3.1 -> 23.11.4.1
-Date: Tue, 05 Mar 2024 13:33:09 +0000
-Message-ID: <293501.patch.d4ea94737925@nixpkgs.nixlore.dev>
-In-Reply-To: <293501@nixpkgs.nixlore.dev>
-References: <293501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.marshmallow: 3.20.0 -> 3.21.1, python311Packages.marshmallow-oneofschema: 3.0.2 -> 3.1.1
+Date: Tue, 05 Mar 2024 13:35:47 +0000
+Message-ID: <293482.c1978791430@nixpkgs.nixlore.dev>
+In-Reply-To: <293482@nixpkgs.nixlore.dev>
+References: <293482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293501/commits/d4ea94737925e734e62bc733bf664a03cd0aa7c1
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293482#issuecomment-1978791430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 293482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index d3ef5324db86..6a1afcf4adda 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "23.11.3.1";
-+  version = "23.11.4.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    hash = "sha256-fSw7LaIEyExsdVgJ9pfWEBhnBUsczdJl0coEPDdKVzA=";
-+    hash = "sha256-oUkFLw1vgPubsA2htzsJ5SfsL7UA6J0ufwjl7vWoX+s=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  32 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python311Packages.hug
+- python311Packages.hug.dist
+- python312Packages.aiohttp-apispec
+- python312Packages.aiohttp-apispec.dist
+- python312Packages.deal
+- python312Packages.deal.dist
+- python312Packages.deezer-python
+- python312Packages.deezer-python.dist
+- python312Packages.environs
+- python312Packages.environs.dist
+- python312Packages.hug
+- python312Packages.hug.dist
+- python312Packages.icontract
+- python312Packages.icontract.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.localstack
+- python312Packages.localstack.dist
+- python312Packages.pyipv8
+- python312Packages.pyipv8.dist
+- python312Packages.pylddwrap
+- python312Packages.pylddwrap.dist
+- python312Packages.python-youtube
+- python312Packages.python-youtube.dist
+- python312Packages.vaa
+- python312Packages.vaa.dist
+- python312Packages.webargs
+- python312Packages.webargs.dist
+
+  10 packages failed to build:
+
+- khoj
+- khoj.dist
+- localstack (python311Packages.localstack)
+- localstack.dist (python311Packages.localstack.dist)
+- python311Packages.flask-marshmallow
+- python311Packages.flask-marshmallow.dist
+- python312Packages.flask-marshmallow
+- python312Packages.flask-marshmallow.dist
+- python312Packages.netapp-ontap
+- python312Packages.netapp-ontap.dist
+
+  178 packages built:
+
+- ansible-doctor
+- ansible-doctor.dist
+- audiness
+- audiness.dist
+- aws-gate
+- aws-gate.dist
+- esphome
+- esphome.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- flashfocus
+- flashfocus.dist
+- ggshield
+- ggshield.dist
+- home-assistant-component-tests.discovergy
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.sia
+- json-schema-for-humans (python311Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python311Packages.json-schema-for-humans.dist)
+- lektor
+- lektor.dist
+- pentestgpt
+- pentestgpt.dist
+- platformio
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev
+- python311Packages.aiohttp-apispec
+- python311Packages.aiohttp-apispec.dist
+- python311Packages.aiomysensors
+- python311Packages.aiomysensors.dist
+- python311Packages.apispec
+- python311Packages.apispec-webframeworks
+- python311Packages.apispec-webframeworks.dist
+- python311Packages.apispec.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.dataclasses-json
+- python311Packages.dataclasses-json.dist
+- python311Packages.dataprep-ml
+- python311Packages.dataprep-ml.dist
+- python311Packages.deal
+- python311Packages.deal.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.faraday-agent-parameters-types
+- python311Packages.faraday-agent-parameters-types.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.marshmallow
+- python311Packages.marshmallow-dataclass
+- python311Packages.marshmallow-dataclass.dist
+- python311Packages.marshmallow-enum
+- python311Packages.marshmallow-enum.dist
+- python311Packages.marshmallow-oneofschema
+- python311Packages.marshmallow-oneofschema.dist
+- python311Packages.marshmallow-polyfield
+- python311Packages.marshmallow-polyfield.dist
+- python311Packages.marshmallow-sqlalchemy
+- python311Packages.marshmallow-sqlalchemy.dist
+- python311Packages.marshmallow.dist
+- python311Packages.mindsdb-evaluator
+- python311Packages.mindsdb-evaluator.dist
+- python311Packages.netapp-ontap
+- python311Packages.netapp-ontap.dist
+- python311Packages.pydiscovergy
+- python311Packages.pydiscovergy.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist
+- python311Packages.pygltflib
+- python311Packages.pygltflib.dist
+- python311Packages.pyipv8
+- python311Packages.pyipv8.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist
+- python311Packages.pysiaalarm
+- python311Packages.pysiaalarm.dist
+- python311Packages.pytenable
+- python311Packages.pytenable.dist
+- python311Packages.python-youtube
+- python311Packages.python-youtube.dist
+- python311Packages.renault-api
+- python311Packages.renault-api.dist
+- python311Packages.spyse-python
+- python311Packages.spyse-python.dist
+- python311Packages.type-infer
+- python311Packages.type-infer.dist
+- python311Packages.vaa
+- python311Packages.vaa.dist
+- python311Packages.webargs
+- python311Packages.webargs.dist
+- python312Packages.aiomysensors
+- python312Packages.aiomysensors.dist
+- python312Packages.apispec
+- python312Packages.apispec-webframeworks
+- python312Packages.apispec-webframeworks.dist
+- python312Packages.apispec.dist
+- python312Packages.dataclasses-json
+- python312Packages.dataclasses-json.dist
+- python312Packages.faraday-agent-parameters-types
+- python312Packages.faraday-agent-parameters-types.dist
+- python312Packages.json-schema-for-humans
+- python312Packages.json-schema-for-humans.dist
+- python312Packages.marshmallow
+- python312Packages.marshmallow-dataclass
+- python312Packages.marshmallow-dataclass.dist
+- python312Packages.marshmallow-enum
+- python312Packages.marshmallow-enum.dist
+- python312Packages.marshmallow-oneofschema
+- python312Packages.marshmallow-oneofschema.dist
+- python312Packages.marshmallow-polyfield
+- python312Packages.marshmallow-polyfield.dist
+- python312Packages.marshmallow-sqlalchemy
+- python312Packages.marshmallow-sqlalchemy.dist
+- python312Packages.marshmallow.dist
+- python312Packages.pydiscovergy
+- python312Packages.pydiscovergy.dist
+- python312Packages.pygitguardian
+- python312Packages.pygitguardian.dist
+- python312Packages.pygltflib
+- python312Packages.pygltflib.dist
+- python312Packages.pysiaalarm
+- python312Packages.pysiaalarm.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist
+- python312Packages.spyse-python
+- python312Packages.spyse-python.dist
+- sublime-music
+- sublime-music.dist
+- tribler

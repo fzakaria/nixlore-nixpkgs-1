@@ -1,27 +1,27 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Tue, 05 Mar 2024 12:20:17 +0000
-Message-ID: <292667.rc1512732624@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.rc1512635392@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.rc1512635392@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 12:20:46 +0000
+Message-ID: <292667.rc1512733667@nixpkgs.nixlore.dev>
+In-Reply-To: <292667.rc1512636962@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev> <292667.rc1512636962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512732624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1512733667
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+> @@ -151,6 +151,22 @@ in {
 > [...]
-> +, fetchFromGitHub
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "rkbin";
-> +  version = "2023.07.26-${gitShort}";
-> +
-> +  gitCommit = "b4558da0860ca48bf1a571dd33ccba580b9abe23";
+>  
+> +  armTrustedFirmwareRK3588 = buildArmTrustedFirmware rec {
+> +    extraMakeFlags = [ "bl31" ];
+> +    platform = "rk3588";
+> +    extraMeta.platforms = ["aarch64-linux"];
+> +    filesToInstall = [ "build/${platform}/release/bl31/bl31.elf"];
+> +    platformCanUseHDCPBlob = true;
+> +    # TODO: remove this condition once mainline ATF has support for the rk3588 platform
 
-Sure, I can move them in a let binding outside since those don't actually need to be in the build itself.
+What's a CL? 😅

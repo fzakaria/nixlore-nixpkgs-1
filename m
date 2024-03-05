@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Tue, 05 Mar 2024 20:29:16 +0000
-Message-ID: <291897.rc1513465877@nixpkgs.nixlore.dev>
-In-Reply-To: <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev> <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: split outputs
+Date: Tue, 05 Mar 2024 20:30:49 +0000
+Message-ID: <291591.c1979586658@nixpkgs.nixlore.dev>
+In-Reply-To: <291591@nixpkgs.nixlore.dev>
+References: <291591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1513465877
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291591#issuecomment-1979586658
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -24,19 +26,29 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "libinstall"
-> +    "PREFIX=$(out)"
-> +    "CONFIG_JLINK_SPI=${yesNo with_jlink}"
-> +    "CONFIG_LINUX_GPIO_SPI=${yesNo (stdenv.isLinux && with_gpio)}"
-> +    "CONFIG_ENABLE_LIBPCI_PROGRAMMERS=${yesNo (!stdenv.isDarwin)}"
-> +    "CONFIG_INTERNAL_X86=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
-> +    "CONFIG_INTERNAL_DMI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
-> +    "CONFIG_RAYER_SPI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
-
-Aren't the outer () optional?
+Hmm my bad. Thank you for the prompt fix.

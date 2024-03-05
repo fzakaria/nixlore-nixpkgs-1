@@ -1,21 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
-Date: Tue, 05 Mar 2024 20:34:47 +0000
-Message-ID: <293312.c1979592129@nixpkgs.nixlore.dev>
-In-Reply-To: <293312@nixpkgs.nixlore.dev>
-References: <293312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-wayland-unwrapped: 1.7.5+wayland2 -> 1.7.5+wayland3
+Date: Tue, 05 Mar 2024 20:35:08 +0000
+Message-ID: <293547.c1979592635@nixpkgs.nixlore.dev>
+In-Reply-To: <293547@nixpkgs.nixlore.dev>
+References: <293547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1979592129
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293547#issuecomment-1979592635
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### 
-
-> Can't we remove mainline only and keep EA that is fetched from another repo? If it starts failing to compile at some point and there is no new upstream, then remove it.
-
-My main issue with it is that the name itself is confusing: it should have been called `pineapple-ea` or something. Calling it `yuzu-early-access` does look like the upstream is still `yuzu` itself.
-
-This is also why I think we need to wait until the situation stabilises: it may as well that pineappleEA becomes the new upstream, but I think this is still too soon to say.
+It seems to have some problems with images: 
+```
+Helpers.IconFetcher-WARNING **: 21:33:30.502: Failed to load image: |/run/current-system/sw/share/icons/hicolor/scalable/apps/foot.svg|
+ 40 40 Couldn’t recognize the image file format for file “/run/current-system/sw/share/icons/hicolor/scalable/apps/foot.svg” ((nil))
+```

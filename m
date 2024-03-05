@@ -1,29 +1,23 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "ghthor" <ghthor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kana: init at 1.4
-Date: Tue, 05 Mar 2024 01:24:49 +0000
-Message-ID: <292120.rc1512007927@nixpkgs.nixlore.dev>
-In-Reply-To: <292120.rc1506373401@nixpkgs.nixlore.dev>
-References: <292120@nixpkgs.nixlore.dev> <292120.rc1506373401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dcgm: 3.2.5 -> 3.3.5, etc.
+Date: Tue, 05 Mar 2024 02:25:29 +0000
+Message-ID: <292459.rc1512049618@nixpkgs.nixlore.dev>
+In-Reply-To: <292459.rc1510426800@nixpkgs.nixlore.dev>
+References: <292459@nixpkgs.nixlore.dev> <292459.rc1510426800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#discussion_r1512007927
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459#discussion_r1512049618
+X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kana/package.nix b/pkgs/by-name/ka/kana/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  pname = "kana";
-> +  version = "1.4";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.gnome.org";
-> +    owner = "fkinoshita";
-> +    repo = "Kana";
-> +    rev = "v${version}";
+> diff --git a/pkgs/development/libraries/yaml-cpp/default.nix b/pkgs/development/libraries/yaml-cpp/default.nix
+> @@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
+>  
+>    cmakeFlags = [
+>      "-DYAML_CPP_BUILD_TOOLS=false"
+> -    "-DYAML_BUILD_SHARED_LIBS=${lib.boolToString (!stdenv.hostPlatform.isStatic)}"
+> +    "-DYAML_BUILD_SHARED_LIBS=${lib.boolToString (!static)}"
 
-what is the actual advantage of this? it's not like overriding `version` will work properly, since all the fetchers are fixed-output
-
-in fact, this could even cause a derivation to build fine on one system, but fail on another (i've had this happen when updating packages and forgetting to invalidate the source hash, this could be extremely confusing to less technical users who haven't touched the inside of nixpkgs)
+Yeah, all those flags should use `(lib.cmakeBool )` IMO; but the others are literal strings so it's fine to leave that work for someone else

@@ -1,17 +1,17 @@
-From: "ptman" <ptman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: robotframework-browserlibrary
-Date: Tue, 05 Mar 2024 12:57:36 +0000
-Message-ID: <292321.c1978722414@nixpkgs.nixlore.dev>
-In-Reply-To: <292321@nixpkgs.nixlore.dev>
-References: <292321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name: recommendations for multi-versioned packages
+Date: Tue, 05 Mar 2024 13:36:03 +0000
+Message-ID: <292214.c1978791922@nixpkgs.nixlore.dev>
+In-Reply-To: <292214@nixpkgs.nixlore.dev>
+References: <292214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292321#issuecomment-1978722414
-X-GitHub-Login: ptman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292214#issuecomment-1978791922
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try on unstable, with different packages being the problem. I think playwright itself is already packaged, so the browsers shouldn't be the problem. I asked for help on matrix, but the python discussion room was unable to help. I feel like I've exhausted the options available to me. I have written some nix and packages, but python seems to be too much of a jungle to overcome.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe there's some cleanish way to just sidestep this and use a venv with light integration to nix?
+https://discourse.nixos.org/t/how-to-deal-with-two-versions-of-a-package-in-by-name/40841/2

@@ -1,56 +1,61 @@
-From: "paholg" <paholg@users.noreply.github.com>
+From: "Paho Lurie-Gregg" <paho@paholg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taplo: 0.8.1 -> 0.9.0
-Date: Tue, 05 Mar 2024 06:02:51 +0000
-Message-ID: <293414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taplo: 0.8.1 -> 0.9.0
+Date: Tue, 05 Mar 2024 06:02:52 +0000
+Message-ID: <293414.patch.1c85d220c969@nixpkgs.nixlore.dev>
+In-Reply-To: <293414@nixpkgs.nixlore.dev>
+References: <293414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293414/commits/1c85d220c969285865ac14f69d671d4b813979ec
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://diff.rs/taplo-cli/0.8.1/0.9.0/CHANGELOG.md
-
-From the changelog (0.8.0 -> 0.9.0):
-- add ENV variable support ([#427](https://github.com/tamasfe/taplo/pull/427))
-- Support adding custom CA ([#454](https://github.com/tamasfe/taplo/pull/454))
-- Toggle off default clap dependency for prettydiff ([#521](https://github.com/tamasfe/taplo/pull/521))
-
-In addition, I have noticed that diff ordering has changed slightly (`.` vs `-` ordering has swapped).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/taplo/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293414
-base-commit: e09d2ff9da954e562d81e8cb219b871d8aff48f9
+diff --git a/pkgs/development/tools/taplo/default.nix b/pkgs/development/tools/taplo/default.nix
+index 43026331f5c7..2f497d6eb931 100644
+--- a/pkgs/development/tools/taplo/default.nix
++++ b/pkgs/development/tools/taplo/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , rustPlatform
+ , fetchCrate
++, pkg-config
++, openssl
+ , stdenv
+ , Security
+ , withLsp ? true
+@@ -8,17 +10,25 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "taplo";
+-  version = "0.8.1";
++  version = "0.9.0";
+ 
+   src = fetchCrate {
+     inherit version;
+     pname = "taplo-cli";
+-    sha256 = "sha256-evNW6OA7rArj0TvOaQgktcQy0tWnel3ZL+ic78e6lOk=";
++    hash = "sha256-vvb00a6rppx9kKx+pzObT/hW/IsG6RyYFEDp9M5gvqc=";
+   };
+ 
+-  cargoSha256 = "sha256-jeLjoqEieR96mUZQmQtv7P78lmOaF18ruVhZLi/TieQ=";
++  cargoHash = "sha256-oT7U9htu7J22MqLZb+YXohlB1CVGxHGQvHJu18PeLf8=";
+ 
+-  buildInputs = lib.optional stdenv.isDarwin Security;
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
++  ];
+ 
+   buildFeatures = lib.optional withLsp "lsp";
+ 

@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-support/php: update `composer validate` steps
-Date: Tue, 05 Mar 2024 21:50:29 +0000
-Message-ID: <293582.rc1513542416@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 21:51:02 +0000
+Message-ID: <293582.rc1513542950@nixpkgs.nixlore.dev>
 In-Reply-To: <293582.rc1513510408@nixpkgs.nixlore.dev>
 References: <293582@nixpkgs.nixlore.dev> <293582.rc1513510408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293582#discussion_r1513542416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293582#discussion_r1513542950
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    if ! composer validate --strict --no-ansi --no-interaction --quiet --check-lock; then
 
-Make total sense. Going to add it now. Thanks for watching this :)
+Done.

@@ -1,15 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ldc: 1.36.0 -> 1.38.0, clean up
-Date: Tue, 05 Mar 2024 20:52:50 +0000
-Message-ID: <293417.c1979617304@nixpkgs.nixlore.dev>
-In-Reply-To: <293417@nixpkgs.nixlore.dev>
-References: <293417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidfuzz-cpp: 3.0.0 -> 3.0.1
+Date: Tue, 05 Mar 2024 20:53:35 +0000
+Message-ID: <293095.merged.1709672015@nixpkgs.nixlore.dev>
+In-Reply-To: <293095@nixpkgs.nixlore.dev>
+References: <293095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293417#issuecomment-1979617304
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293095
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting on ~~#288841~~ #299618 (adds meta.mainProgram)
+Merged into master as b84070cc7a04110eba591c3b25aad0c4cdc854be.

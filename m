@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.14.0+20240226git732d357b4 -> 1.14.0+20240305gitcec51e561
-Date: Tue, 05 Mar 2024 16:43:16 +0000
-Message-ID: <293537.patch.bdfb4c03f35a@nixpkgs.nixlore.dev>
-In-Reply-To: <293537@nixpkgs.nixlore.dev>
-References: <293537@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_pythonPackages.nbxmpp:?= =?utf-8?q?_4.5.3_=E2=86=92_4.5.4?=
+Date: Tue, 05 Mar 2024 16:45:31 +0000
+Message-ID: <293529.merged.1709657131@nixpkgs.nixlore.dev>
+In-Reply-To: <293529@nixpkgs.nixlore.dev>
+References: <293529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293537/commits/bdfb4c03f35a6a857935db64ba4a2ea264b469df
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293529
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a8979c1d4169cbaae26b1bad5e97482899eb703b)
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index 6f53c1c45045..cf31a1208b22 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,10 +7,10 @@
-   inherit buildUnstable;
- }).overrideAttrs (finalAttrs: _: {
-   pname = "renode-unstable";
--  version = "1.14.0+20240226git732d357b4";
-+  version = "1.14.0+20240305gitcec51e561";
- 
-   src = fetchurl {
-     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
--    hash = "sha256-08xV/6ch6dWA4pwg8tuDywYhQ4ZIFRD5zegojDZtAHE=";
-+    hash = "sha256-dXT4C/s7Aygqhq0U6MiPsQL8ZvjPfTzKYuhA6aRQKlI=";
-   };
- })
+Merged into release-23.11 as 9142226ecebbede9f4ee332896b46bf2bd10a624.

@@ -1,12 +1,12 @@
 From: "ghthor" <ghthor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
-Date: Tue, 05 Mar 2024 02:19:16 +0000
-Message-ID: <292873.rc1512045332@nixpkgs.nixlore.dev>
-In-Reply-To: <292873.rc1511958052@nixpkgs.nixlore.dev>
-References: <292873@nixpkgs.nixlore.dev> <292873.rc1511958052@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 02:19:49 +0000
+Message-ID: <292873.rc1512045798@nixpkgs.nixlore.dev>
+In-Reply-To: <292873.rc1511959056@nixpkgs.nixlore.dev>
+References: <292873@nixpkgs.nixlore.dev> <292873.rc1511959056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#discussion_r1512045332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#discussion_r1512045798
 X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ta/tabby/package.nix b/pkgs/by-name/ta/tabby/package.nix
 > @@ -1,36 +1,141 @@
 > [...]
-> +    (optional metalSupport "metal")
-> +  ];
 > +
-> +  warnIfMultipleAccelerationMethods = configured: (let
-> +    len = builtins.length configured;
-> +    result = if len == 0 then "cpu" else (builtins.head configured);
-> +  in
-> +    # lib.warnIf (len > 1) "multiple acceleration methods available: ${toString availableAccelerations}" "cpu"
+> +      1. configure a package override
+> +      2. set `services.tabby.acceleration`
+> +
+> +      For example:
+> +        services.tabby.acceleration = "cuda";
+> +      Or:
+> +        services.tabby.acceleration = "rocm";
 
-Nope, will remove
+Yeah that makes sense, I'll move this around

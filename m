@@ -1,20 +1,46 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "yassineibr" <yassineibr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
-Date: Tue, 05 Mar 2024 21:40:20 +0000
-Message-ID: <292995.c1979682620@nixpkgs.nixlore.dev>
-In-Reply-To: <292995@nixpkgs.nixlore.dev>
-References: <292995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vagrant: 2.3.7 -> 2.4.1; adopt orphaned package
+Date: Tue, 05 Mar 2024 22:24:50 +0000
+Message-ID: <292672.c1979739519@nixpkgs.nixlore.dev>
+In-Reply-To: <292672@nixpkgs.nixlore.dev>
+References: <292672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-1979682620
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292672#issuecomment-1979739519
+X-GitHub-Login: yassineibr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how do you expect to distinguish freecad and ondsel?
+```nix
+{
+  # Override nixpkgs to use the latest set of node packages
+  inputs.nixpkgs.url = "github:tylerjl/nixpkgs/vagrant-2-4";
+  inputs.flake-utils.url = "github:numtide/flake-utils";
 
-The ui looks completely different and also freecad shows a "FREECAD" as ascii art in the terminal when starting and ondsel shows ONDSEL
-
-
-See here for an example of the ascii art shown: https://github.com/NixOS/nixpkgs/pull/284996#issuecomment-1962961798
+  outputs = {
+    self,
+    nixpkgs,
+    flake-utils,
+  }:
+    flake-utils.lib.eachDefaultSystem
+    (system: let
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [(final: prev: {
+          vagrant = prev.vagrant.overrideAttrs (old: {
+            buildInputs = [prev.pkgs.openssl_legacy];
+          });
+        })];
+      };
+    in {
+      devShells.default = pkgs.mkShell {
+        buildInputs = with pkgs; [
+          vagrant
+        ];
+      };
+    });
+}
+```
+using this flake I solved the problem.

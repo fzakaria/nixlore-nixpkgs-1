@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
-Date: Tue, 05 Mar 2024 10:49:20 +0000
-Message-ID: <293326.rc1512617738@nixpkgs.nixlore.dev>
-In-Reply-To: <293326.patch.a080ce59f0bf@nixpkgs.nixlore.dev>
-References: <293326@nixpkgs.nixlore.dev> <293326.patch.a080ce59f0bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.26.0 -> 0.27.0
+Date: Tue, 05 Mar 2024 10:49:21 +0000
+Message-ID: <293241.merged.1709635761@nixpkgs.nixlore.dev>
+In-Reply-To: <293241@nixpkgs.nixlore.dev>
+References: <293241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1512617738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293241
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ...
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "technitium-dns-server";
-> +  version = "12.0.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.technitium.com/dns/archive/${version}/DnsServerPortable.tar.gz";
-
-Why not build from source?
+Merged into master as 9eeaf0fcbd361dd084d1fecd20137d419c150188.

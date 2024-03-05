@@ -1,15 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] rPackages.arrow: fix build v14.0.0.2
-Date: Tue, 05 Mar 2024 20:25:20 +0000
-Message-ID: <292149.c1979579228@nixpkgs.nixlore.dev>
-In-Reply-To: <292149@nixpkgs.nixlore.dev>
-References: <292149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.2.2 -> 0.3.0
+Date: Tue, 05 Mar 2024 21:20:18 +0000
+Message-ID: <292359.r1918155303@nixpkgs.nixlore.dev>
+In-Reply-To: <292359@nixpkgs.nixlore.dev>
+References: <292359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292149#issuecomment-1979579228
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292359#pullrequestreview-1918155303
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, we can't FOSS all the time :) What's important is that we make progress, because arrow is a central package in R, and many others depend on it. So hopefully we can get it right ;-)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

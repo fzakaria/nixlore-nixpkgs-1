@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Tue, 05 Mar 2024 14:41:19 +0000
-Message-ID: <288644.rc1512944699@nixpkgs.nixlore.dev>
-In-Reply-To: <288644.patch.9f27b3505322@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev> <288644.patch.9f27b3505322@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 14:41:39 +0000
+Message-ID: <288644.rc1512945326@nixpkgs.nixlore.dev>
+In-Reply-To: <288644.rc1512944699@nixpkgs.nixlore.dev>
+References: <288644@nixpkgs.nixlore.dev> <288644.rc1512944699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1512944699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1512945326
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +  env.VERGEN_GIT_SHA = "1b9ba2b2333746c5e2b05a2bf24fa6ec3828dcdf-nix";
 
-Where is this hash from
+Can't we just make them all zeros

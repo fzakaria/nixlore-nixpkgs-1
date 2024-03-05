@@ -1,42 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] audiness: 0.2.0 -> 0.2.1
-Date: Tue, 05 Mar 2024 16:50:28 +0000
-Message-ID: <293538.patch.68648da281fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python311Packages.google-cloud-bigquery: 3.17.1 -> 3.18.0
+Date: Tue, 05 Mar 2024 16:50:29 +0000
+Message-ID: <293538.patch.f488f16cb0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <293538@nixpkgs.nixlore.dev>
 References: <293538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/68648da281fcf9db80213e0d185114c0f05fff98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293538/commits/f488f16cb0cf0523b1398f28f0cf29dd442dbe6b
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/audiusGmbH/audiness/compare/refs/tags/0.2.0...0.2.1
-
-Changelog: https://github.com/audiusGmbH/audiness/releases/tag/0.2.1
+Changelog: https://github.com/googleapis/python-bigquery/blob/v3.18.0/CHANGELOG.md
 ---
- pkgs/by-name/au/audiness/package.nix | 4 ++--
+ .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiness/package.nix b/pkgs/by-name/au/audiness/package.nix
-index adff57321ee8..3fe2b2491184 100644
---- a/pkgs/by-name/au/audiness/package.nix
-+++ b/pkgs/by-name/au/audiness/package.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+index b59372f294a0..0a7c67ec7aa7 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+@@ -28,14 +28,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "audiness";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "google-cloud-bigquery";
+-  version = "3.17.1";
++  version = "3.18.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "audiusGmbH";
-     repo = "audiness";
-     rev = "refs/tags/${version}";
--    hash = "sha256-FSZ3EyLGtTCmeIRg2aHB/U14yPa5CpTLdqIZ6eyRtXQ=";
-+    hash = "sha256-QznJdm9wSmxdWxaRYgiaUqFfRs2apLuQOIr226eFIGA=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-CuB7kNUFK6OilqIhCiFEwoRpMA1x9vRViB+Uwt9UMFc=";
++    hash = "sha256-dPD8bwupR3+AjSWSTcigUsVffKkQZOg+FtPuX7fKd6s=";
    };
  
-   nativeBuildInputs = with python3.pkgs; [
+   propagatedBuildInputs = [

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 3.5.2 -> 3.5.3
-Date: Tue, 05 Mar 2024 21:13:18 +0000
-Message-ID: <293577.merged.1709673198@nixpkgs.nixlore.dev>
-In-Reply-To: <293577@nixpkgs.nixlore.dev>
-References: <293577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: 0.2.4 -> 0.2.12
+Date: Tue, 05 Mar 2024 21:14:21 +0000
+Message-ID: <293571.r1918146431@nixpkgs.nixlore.dev>
+In-Reply-To: <293571@nixpkgs.nixlore.dev>
+References: <293571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293577
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293571#pullrequestreview-1918146431
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef4222e1a382e71cbfe24727c80761382a8a6d96.
+Approved.
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keep-sorted: 0.3.1 -> 0.4.0
-Date: Tue, 05 Mar 2024 19:21:09 +0000
-Message-ID: <293568.patch.d597b3c3eeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] keep-sorted: add update script
+Date: Tue, 05 Mar 2024 19:21:10 +0000
+Message-ID: <293568.patch.ac3b8fd1170f@nixpkgs.nixlore.dev>
 In-Reply-To: <293568@nixpkgs.nixlore.dev>
 References: <293568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293568/commits/d597b3c3eeff999ec3eef23dafc600f3e0061d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293568/commits/ac3b8fd1170fcf04113163a23ea7ca45866e8440
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/by-name/ke/keep-sorted/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ke/keep-sorted/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ke/keep-sorted/package.nix b/pkgs/by-name/ke/keep-sorted/package.nix
-index c103e77dd0fc..e88b70668afe 100644
+index e88b70668afe..1ee3c5bcf608 100644
 --- a/pkgs/by-name/ke/keep-sorted/package.nix
 +++ b/pkgs/by-name/ke/keep-sorted/package.nix
-@@ -5,13 +5,13 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, nix-update-script
+ }:
  
  buildGoModule rec {
-   pname = "keep-sorted";
--  version = "0.3.1";
-+  version = "0.4.0";
+@@ -25,6 +26,8 @@ buildGoModule rec {
+     "-skip=^TestGoldens"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "keep-sorted";
-     rev = "v${version}";
--    hash = "sha256-wXR471Iuo+4oZUNa2MN4N5q0n7vEpYtoTaJHvdGIDHw=";
-+    hash = "sha256-yeps+StUA7h12Jlra24Po2zNzjIPNIQCOyWLazC8F8M=";
-   };
- 
-   vendorHash = "sha256-tPTWWvr+/8wWUnQcI4Ycco2OEgA2mDQt15OGCk/ZjrQ=";
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     changelog = "https://github.com/google/keep-sorted/releases/tag/v${version}";
+     description = "Language-agnostic formatter that sorts lines between two markers in a larger file";

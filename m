@@ -1,48 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.google-cloud-storage: 2.14.0 -> 2.15.0
-Date: Tue, 05 Mar 2024 09:29:25 +0000
-Message-ID: <293466.patch.36ab4385d2d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.django-storages: refactor
+Date: Tue, 05 Mar 2024 09:29:26 +0000
+Message-ID: <293466.patch.0bf175376ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <293466@nixpkgs.nixlore.dev>
 References: <293466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293466/commits/36ab4385d2d13e81e487379e835799dcc6860dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293466/commits/0bf175376ee260ab04653525e6121c32ea68cc7a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-storage/blob/v2.15.0/CHANGELOG.md
 ---
- .../python-modules/google-cloud-storage/default.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../django-storages/default.nix               | 27 ++++++++-----------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index 525af0451f1c..b999d28147f8 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/django-storages/default.nix b/pkgs/development/python-modules/django-storages/default.nix
+index 1bce8c0d751e..9db23751d484 100644
+--- a/pkgs/development/python-modules/django-storages/default.nix
++++ b/pkgs/development/python-modules/django-storages/default.nix
+@@ -1,32 +1,27 @@
+ { lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-
+-# build-system
+-, setuptools
+-
+-# dependencies
+-, django
+-
+-# optional-dependencies
+ , azure-storage-blob
+ , boto3
++, buildPythonPackage
++, cryptography
++, django
+ , dropbox
++, fetchFromGitHub
+ , google-cloud-storage
+ , libcloud
+-, paramiko
+-
+-# tests
+-, cryptography
+ , moto
++, paramiko
+ , pytestCheckHook
++, pythonOlder
+ , rsa
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "google-cloud-storage";
--  version = "2.14.0";
-+  version = "2.15.0";
-   pyproject = true;
+   pname = "django-storages";
+   version = "1.14";
+-  format = "pyproject";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
+   src = fetchFromGitHub {
+     owner = "jschneier";
+@@ -81,8 +76,8 @@ buildPythonPackage rec {
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LSP89ZtV57RTNnKcFIuxxGRGjGnV77ruMPcgHdkOuX4=";
-+    hash = "sha256-dWCjxIoD1mxVPcVSFdNYg8aA/gq0TCOqSDKADMyFXHQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -72,6 +72,7 @@ buildPythonPackage rec {
-     "test_open"
-     "test_anonymous_client_access_to_public_bucket"
-     "test_ctor_w_custom_endpoint_use_auth"
-+    "test_ctor_w_api_endpoint_override"
-   ];
- 
-   disabledTestPaths = [
+   meta = with lib; {
+-    changelog = "https://github.com/jschneier/django-storages/blob/${version}/CHANGELOG.rst";
+     description = "Collection of custom storage backends for Django";
++    changelog = "https://github.com/jschneier/django-storages/blob/${version}/CHANGELOG.rst";
+     downloadPage = "https://github.com/jschneier/django-storages/";
+     homepage = "https://django-storages.readthedocs.io";
+     license = licenses.bsd3;

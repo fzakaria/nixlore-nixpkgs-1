@@ -1,50 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.google-api-python-client: refactor
-Date: Tue, 05 Mar 2024 09:33:33 +0000
-Message-ID: <293471.patch.627c8778f9bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gam: add mising inputs
+Date: Tue, 05 Mar 2024 09:33:34 +0000
+Message-ID: <293471.patch.38f8a71d80a3@nixpkgs.nixlore.dev>
 In-Reply-To: <293471@nixpkgs.nixlore.dev>
 References: <293471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293471/commits/627c8778f9bba2a561b31a26c7d84977dcc0b8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293471/commits/38f8a71d80a3b991a4099b0dfa8d8c005ec8120d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-api-python-client/default.nix    | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/gam/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
-index f2800aba2cf4..fa7086b7719d 100644
---- a/pkgs/development/python-modules/google-api-python-client/default.nix
-+++ b/pkgs/development/python-modules/google-api-python-client/default.nix
-@@ -14,7 +14,7 @@
- buildPythonPackage rec {
-   pname = "google-api-python-client";
-   version = "2.120.0";
--  format = "setuptools";
-+  pyproject = true;
+diff --git a/pkgs/tools/admin/gam/default.nix b/pkgs/tools/admin/gam/default.nix
+index 6cf340150ffb..5847bcf00d51 100644
+--- a/pkgs/tools/admin/gam/default.nix
++++ b/pkgs/tools/admin/gam/default.nix
+@@ -5,29 +5,28 @@
  
-   disabled = pythonOlder "3.7";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gam";
+-  version = "6.25";
++  version = "6.58";
+   format = "other";
  
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
-     hash = "sha256-oMh2nK2VdnaLyzGRyx9VD2qzKQy6BCutsPsXu6A/cMw=";
+   src = fetchFromGitHub {
+     owner = "GAM-team";
+-    repo = "gam";
++    repo = "GAM";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-/VmBFMjCkd1xhudlcjYGGv+6tgEsyY/xqQoGdupJvOg=";
++    sha256 = "sha256-AIaPzYavbBlJyi9arZN8HTmUXM7Tef0SIfE07PmV9Oo=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     google-auth
-     google-auth-httplib2
-@@ -30,7 +34,6 @@ buildPythonPackage rec {
-     httplib2
-     uritemplate
-     oauth2client
--    setuptools
-   ];
+   sourceRoot = "${src.name}/src";
  
-   # No tests included in archive
+-  patches = [
+-    # Also disables update check
+-    ./signal_files_as_env_vars.patch
+-  ];
+-
+   propagatedBuildInputs = with python3.pkgs; [
++    chardet
++    cryptography
+     distro
+     filelock
+     google-api-python-client
+     google-auth
+     google-auth-oauthlib
++    httplib2
++    lxml
+     passlib
+     pathvalidate
+     python-dateutil
+@@ -66,6 +65,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Command line management for Google Workspace";
+     homepage = "https://github.com/GAM-team/GAM/wiki";
++    changelog = "https://github.com/GAM-team/GAM/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ thanegill ];
+   };

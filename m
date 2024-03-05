@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.13.52 -> 1.14.13
-Date: Tue, 05 Mar 2024 08:26:03 +0000
-Message-ID: <289598.c1978202552@nixpkgs.nixlore.dev>
-In-Reply-To: <289598@nixpkgs.nixlore.dev>
-References: <289598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitversion: init at 5.12.0
+Date: Tue, 05 Mar 2024 19:13:24 +0000
+Message-ID: <289799.c1979465062@nixpkgs.nixlore.dev>
+In-Reply-To: <289799@nixpkgs.nixlore.dev>
+References: <289799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289598#issuecomment-1978202552
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289799#issuecomment-1979465062
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #293434
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3582

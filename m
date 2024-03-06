@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.31 -> 3.2.32
-Date: Wed, 06 Mar 2024 21:08:00 +0000
-Message-ID: <293836.merged.1709759280@nixpkgs.nixlore.dev>
-In-Reply-To: <293836@nixpkgs.nixlore.dev>
-References: <293836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] vkdt: 0.6.0 -> 0.7.0
+Date: Wed, 06 Mar 2024 21:12:44 +0000
+Message-ID: <293847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293836
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293847
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b933470fd49d3615c22ed29dce58a445adf67c3.
+Bot-based backport to `release-23.11`, triggered by a label in #263949.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293847
+base-commit: 138868d7b9ab0741f483f8dc7a8dbad400ce7991

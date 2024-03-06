@@ -1,39 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] prometheus-knot-exporter: 3.3.4 -> 3.3.5
-Date: Wed, 06 Mar 2024 14:40:52 +0000
-Message-ID: <293785.patch.47c614244867@nixpkgs.nixlore.dev>
-In-Reply-To: <293785@nixpkgs.nixlore.dev>
-References: <293785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthingtray: install app bundle in `/Applications`
+Date: Wed, 06 Mar 2024 14:47:29 +0000
+Message-ID: <293766.rc1514611316@nixpkgs.nixlore.dev>
+In-Reply-To: <293766.patch.5e4af1995e61@nixpkgs.nixlore.dev>
+References: <293766@nixpkgs.nixlore.dev> <293766.patch.5e4af1995e61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293785/commits/47c614244867c3932fd5c64afff9cd81cdb165a9
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293766#discussion_r1514611316
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34d1238e34650f1db15b64a55e50a3cd1020e1d5)
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35239,18 +35239,18 @@ with pkgs;
+> [...]
+>      plasmoidSupport = false;
+>      systemdSupport = true;
+>    };
+> -  syncthingtray-qt6 = kdePackages.callPackage ../applications/misc/syncthingtray {
+> -    # renamed in KF5 -> KF6
+> -    plasma-framework = kdePackages.libplasma;
+> -  };
+> +  syncthingtray-qt5 = libsForQt5.callPackage ../applications/misc/syncthingtray { };
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index d51d9bd3f79c..f15dc626e59f 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.3.4";
-+  version = "3.3.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-jZNNJiJxq3pNSZFwu2UEHhrA0odIDY0UO+d4PJII1ZI=";
-+    hash = "sha256-7r4zXqomiszDrplMedEyw2ZQ2NwDTf54EOwnsLc5RJ0=";
-   };
- 
-   nativeBuildInputs = [
+Is this really needed?

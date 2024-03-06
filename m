@@ -1,68 +1,20 @@
-From: "savedram" <michael.savedra@ovo.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clipse: init at 0.0.6
-Date: Wed, 06 Mar 2024 10:16:30 +0000
-Message-ID: <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
-In-Reply-To: <293722@nixpkgs.nixlore.dev>
-References: <293722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] phpunit: 10.4.2 -> 10.5.0
+Date: Wed, 06 Mar 2024 10:16:34 +0000
+Message-ID: <293723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722/commits/9e570d09eb38fee56645ffbfb27dcce34c2e158a
-X-GitHub-Login: savedra1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293723
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clipse: removed trailing whitespace from package.nix
+Bot-based backport to `release-23.11`, triggered by a label in #271382.
 
-clipse: refactored nix package
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-clipse: updated maintainer and license in package.nix
-
-clipse: removed trailing whitespace from package.nix
-
-clipse: updated application hash in package.nix
-
-clipse: reformatted package.nix
-
-clipse: reformatted package.nix maintainer
-
-clipse: reformatted package.nix maintainer
-
-clipse: removed superflous line from package.nix and reworded description
 ---
- pkgs/by-name/cl/clipse/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/cl/clipse/package.nix
-
-diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
-new file mode 100644
-index 000000000000..af4b96385d16
---- /dev/null
-+++ b/pkgs/by-name/cl/clipse/package.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "clipse";
-+  version = "0.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "savedra1";
-+    repo = "clipse";
-+    rev = "v${version}";
-+    hash = "sha256-DLvYTPlLkp98zCzmbeL68B7mHl7RY3ee9rL30vYm5Ow=";
-+  };
-+
-+  vendorHash = "sha256-GIUEx4h3xvLySjBAQKajby2cdH8ioHkv8aPskHN0V+w=";
-+
-+  meta = {
-+    description = "Useful clipboard manager TUI for Unix";
-+    homepage = "https://github.com/savedra1/clipse";
-+    license = lib.licenses.mit;
-+    mainProgram = "clipse";
-+    maintainers = [ lib.maintainers.savedra1 ];
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/293723
+base-commit: 89b29dca4a66e91d07ebd7a1f9ec824a54c56be9

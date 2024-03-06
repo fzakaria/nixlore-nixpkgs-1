@@ -1,57 +1,50 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] Avoid `with lib;` at the top level in pkgs/top-level/unixtools.nix
-Date: Wed, 06 Mar 2024 19:51:38 +0000
-Message-ID: <293835.patch.11bf7021af12@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] Avoid `with lib;` at the top level in pkgs/top-level/release-python.nix
+Date: Wed, 06 Mar 2024 19:51:39 +0000
+Message-ID: <293835.patch.f5f26f0bbc1d@nixpkgs.nixlore.dev>
 In-Reply-To: <293835@nixpkgs.nixlore.dev>
 References: <293835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835/commits/11bf7021af1224bdde92453ff4490aa9d2aa5f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835/commits/f5f26f0bbc1d344e2849a267349d30c7e0ae2c1a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/unixtools.nix | 13 +++++++++----
+ pkgs/top-level/release-python.nix | 13 +++++++++----
  1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
-index bcbbd6799d88..454c4802dc91 100644
---- a/pkgs/top-level/unixtools.nix
-+++ b/pkgs/top-level/unixtools.nix
-@@ -10,9 +10,14 @@
- # instance, if your program needs to use "ps", just list it as a build
- # input, not "procps" which requires Linux.
+diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
+index bc54860d45f6..81ea4d3403a7 100644
+--- a/pkgs/top-level/release-python.nix
++++ b/pkgs/top-level/release-python.nix
+@@ -21,10 +21,15 @@
+   }; }
+ }:
  
+-with import ./release-lib.nix {inherit supportedSystems nixpkgsArgs; };
 -with lib;
 -
  let
-+  inherit (lib)
-+    getBin
-+    getOutput
-+    mapAttrs
-+    platforms
-+    ;
++  release-lib = import ./release-lib.nix {
++    inherit supportedSystems nixpkgsArgs;
++  };
 +
-   version = "1003.1-2008";
++  inherit (release-lib) mapTestOn pkgs;
++
++  inherit (release-lib.lib) isDerivation mapAttrs optionals;
++
+   packagePython = mapAttrs (name: value:
+     let res = builtins.tryEval (
+       if isDerivation value then
+@@ -33,7 +38,7 @@ let
+         packagePython value
+       else
+         []);
+-    in lib.optionals res.success res.value
++    in optionals res.success res.value
+     );
  
-   singleBinary = cmd: providers: let
-@@ -23,7 +28,7 @@ let
-       meta = {
-         mainProgram = cmd;
-         priority = 10;
--        platforms = lib.platforms.${stdenv.hostPlatform.parsed.kernel.name} or lib.platforms.all;
-+        platforms = platforms.${stdenv.hostPlatform.parsed.kernel.name} or platforms.all;
-       };
-       passthru = { inherit provider; };
-       preferLocalBuild = true;
-@@ -187,7 +192,7 @@ let
- 
-   # Compatibility derivations
-   # Provided for old usage of these commands.
--  compat = with bins; lib.mapAttrs makeCompat {
-+  compat = with bins; mapAttrs makeCompat {
-     procps = [ ps sysctl top watch ];
-     util-linux = [ fsck fdisk getopt hexdump mount
-                   script umount whereis write col column ];
+   jobs = {

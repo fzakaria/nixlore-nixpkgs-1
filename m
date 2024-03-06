@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-asset: 3.24.2 -> 3.24.3
-Date: Wed, 06 Mar 2024 21:31:16 +0000
-Message-ID: <293851.patch.e57a1b2d0ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <293851@nixpkgs.nixlore.dev>
-References: <293851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove top level `with lib;` in docs
+Date: Wed, 06 Mar 2024 21:35:43 +0000
+Message-ID: <293829.merged.1709760943@nixpkgs.nixlore.dev>
+In-Reply-To: <293829@nixpkgs.nixlore.dev>
+References: <293829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293851/commits/e57a1b2d0ebe01f41b69c9b4f328b9f629f22cdf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-asset-v3.24.3/packages/google-cloud-asset/CHANGELOG.md
----
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index 86cfdb0f7076..3fa39efec8d5 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "3.24.2";
-+  version = "3.24.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/sRsJZDbwTxFXGQI/s8fKwWPGTdS5vSQ+bl8znKp7fI=";
-+    hash = "sha256-owRdxr4Kr6VehuHl/mZuZo7XqixX2glWwJ3F/tq82bc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 86ae7a6243810da69ee04483a48cac17a9e49448.

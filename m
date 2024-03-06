@@ -1,27 +1,21 @@
 From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Wed, 06 Mar 2024 20:00:56 +0000
-Message-ID: <291897.rc1515086363@nixpkgs.nixlore.dev>
-In-Reply-To: <291897.rc1513464633@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev> <291897.rc1513464633@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 20:03:56 +0000
+Message-ID: <291897.r1920709407@nixpkgs.nixlore.dev>
+In-Reply-To: <291897@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1515086363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#pullrequestreview-1920709407
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -2,12 +2,14 @@
-> [...]
-> +, libgpiod
->  , libjaylink
->  , libusb1
->  , pciutils
->  , pkg-config
->  , stdenv
-> +, with_jlink ? true
-> +, with_gpio ? true
+Changes requested.
 
-Though, as long as the RFC is not approved yet, we should go with camel case. Please change that.
+Sorry for responding a bit late. I've commented on the open threads. I think it comes down to 2 minor issues / nits. So just removing two brackets and moving snake case to camel case.
+
+Otherwise it looks good!
+
+Edit: When changes are suggested, I would appreciate if they are discussed first before they get applied. I feel like it otherwise has lots of potential for creating mess. So please only apply changes when people, and especially the maintainer(s), agree on these.

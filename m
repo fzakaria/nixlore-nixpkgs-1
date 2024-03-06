@@ -1,38 +1,17 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: 0.24.0 -> 0.25.0
-Date: Wed, 06 Mar 2024 09:40:35 +0000
-Message-ID: <293711.patch.3d726897d2c4@nixpkgs.nixlore.dev>
-In-Reply-To: <293711@nixpkgs.nixlore.dev>
-References: <293711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.bsnes: unstable-2024-02-09 -> unstable-2024-03-01
+Date: Wed, 06 Mar 2024 09:42:08 +0000
+Message-ID: <293695.r1919245017@nixpkgs.nixlore.dev>
+In-Reply-To: <293695@nixpkgs.nixlore.dev>
+References: <293695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293711/commits/3d726897d2c44dbf58e86e0e9c6b76bc68b0bfc3
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293695#pullrequestreview-1919245017
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/opensc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index 856921edbf18..6edc9a7da55c 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensc";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "OpenSC";
-     rev = version;
--    sha256 = "sha256-1mm0b4AAtX0AgjShpU1FR6e7pUkea5TOJdIGkNQgjuE=";
-+    sha256 = "sha256-pNorJiZzLGpxtlkog2d3E9xePMy9ASoHeWduqVZiBiA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

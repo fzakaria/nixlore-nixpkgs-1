@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyvlx: 0.2.22 -> 0.2.23
-Date: Wed, 06 Mar 2024 03:51:43 +0000
-Message-ID: <293655.patch.d04d07dbc616@nixpkgs.nixlore.dev>
-In-Reply-To: <293655@nixpkgs.nixlore.dev>
-References: <293655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_8.sdk: remove `updateScript` to fix eval
+Date: Wed, 06 Mar 2024 03:52:11 +0000
+Message-ID: <293646.c1980042105@nixpkgs.nixlore.dev>
+In-Reply-To: <293646@nixpkgs.nixlore.dev>
+References: <293646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293655/commits/d04d07dbc61653a1c44d0618cad5204e74d131f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293646#issuecomment-1980042105
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvlx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyvlx/default.nix b/pkgs/development/python-modules/pyvlx/default.nix
-index 59fb541503e0..263971e93321 100644
---- a/pkgs/development/python-modules/pyvlx/default.nix
-+++ b/pkgs/development/python-modules/pyvlx/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvlx";
--  version = "0.2.22";
-+  version = "0.2.23";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Julius2342";
-     repo = "pyvlx";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Ne/mEgvD2ANb5ER0y3eSW4TsPmrqDX1Pvki+0cb+t7w=";
-+    hash = "sha256-J+oJQHsULrJQNdZqYsl2hufNubMwV1KtG10jZH0jbU4=";
-   };
- 
-   nativeBuildInputs = [
+@zowoq sorry about this.  Even with this change, the update script should be available on `dotnetCorePackages.dotnet_8.vmr.updateScript`.

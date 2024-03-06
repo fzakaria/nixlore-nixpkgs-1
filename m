@@ -1,17 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rar: 6.24 -> 7.00
-Date: Wed, 06 Mar 2024 12:15:23 +0000
-Message-ID: <293743.r1919580556@nixpkgs.nixlore.dev>
-In-Reply-To: <293743@nixpkgs.nixlore.dev>
-References: <293743@nixpkgs.nixlore.dev>
+Subject: Package request: apparmor.d
+Date: Wed, 06 Mar 2024 12:15:26 +0000
+Message-ID: <293754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293743#pullrequestreview-1919580556
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293754
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Full set of AppArmor profiles (~ 1500 profiles)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://apparmor.pujol.io/
+* source URL: https://github.com/roddhjav/apparmor.d
+* license: GPL2
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293754

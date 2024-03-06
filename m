@@ -1,21 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipse: init at 0.0.6
-Date: Wed, 06 Mar 2024 12:06:50 +0000
-Message-ID: <293722.c1980727310@nixpkgs.nixlore.dev>
-In-Reply-To: <293722@nixpkgs.nixlore.dev>
-References: <293722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bumps: 0.9.1 -> 0.9.2
+Date: Wed, 06 Mar 2024 12:07:23 +0000
+Message-ID: <293727.r1919565090@nixpkgs.nixlore.dev>
+In-Reply-To: <293727@nixpkgs.nixlore.dev>
+References: <293727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722#issuecomment-1980727310
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293727#pullrequestreview-1919565090
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [Checking EditorConfig / tests (pull_request_target)](https://github.com/NixOS/nixpkgs/actions/runs/8171665286/job/22340391010?pr=293722) still fails due to:
-```
-maintainers/maintainer-list.nix:
-	Wrong line endings or new final newline
-pkgs/by-name/cl/clipse/package.nix:
-	Wrong line endings or new final newline
-```
+Approved.
+
+simple version bump.
+
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>

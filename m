@@ -1,15 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Wed, 06 Mar 2024 22:21:06 +0000
-Message-ID: <293017.c1981928348@nixpkgs.nixlore.dev>
-In-Reply-To: <293017@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.gpg: fixed build
+Date: Wed, 06 Mar 2024 22:47:05 +0000
+Message-ID: <292887.c1981986432@nixpkgs.nixlore.dev>
+In-Reply-To: <292887@nixpkgs.nixlore.dev>
+References: <292887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-1981928348
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292887#issuecomment-1981986432
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So do I understand this correctly and TCC is not required anymore, if you use these drivers?
+> How pedantic do you want to be? gpgme goes in BuildInputs ;)
+
+Ah yes, thanks :)

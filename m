@@ -1,15 +1,15 @@
 From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygame: skip failing tests
-Date: Wed, 06 Mar 2024 00:52:44 +0000
-Message-ID: <293361.merged.1709686364@nixpkgs.nixlore.dev>
-In-Reply-To: <293361@nixpkgs.nixlore.dev>
-References: <293361@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.pygame
+Date: Wed, 06 Mar 2024 00:52:45 +0000
+Message-ID: <293186.closed.1709686365@nixpkgs.nixlore.dev>
+In-Reply-To: <293186@nixpkgs.nixlore.dev>
+References: <293186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293186
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e70f14cfd75ad908005e559e1da71f352c1af81.
+Closed.

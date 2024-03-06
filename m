@@ -1,31 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] photonvision: init at 2024.2.3
-Date: Wed, 06 Mar 2024 12:32:16 +0000
-Message-ID: <286685.rc1514390146@nixpkgs.nixlore.dev>
-In-Reply-To: <286685.patch.3609e216a438@nixpkgs.nixlore.dev>
-References: <286685@nixpkgs.nixlore.dev> <286685.patch.3609e216a438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
+Date: Wed, 06 Mar 2024 18:41:59 +0000
+Message-ID: <286822.c1981551075@nixpkgs.nixlore.dev>
+In-Reply-To: <286822@nixpkgs.nixlore.dev>
+References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286685#discussion_r1514390146
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#issuecomment-1981551075
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/photonvision.nix b/nixos/modules/services/video/photonvision.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  cfg = config.services.photonvision;
-> +in
-> +{
-> +  options = {
-> +    services.photonvision = {
-> +      enable = lib.mkEnableOption (lib.mdDoc "Enable PhotonVision");
-> +
-> +      package = lib.mkPackageOption pkgs "PhotonVision" { default = [ "photonvision" ]; };
-
-```suggestion
-      package = lib.mkPackageOption pkgs "photonvision" { };
+I havent pushed my latest changes so not to override the CI but turns out we had almost every LUA_PATH wrong.
+I found a better way to generate a valid default LUA_PATH, aka patch LUA_ROOT instead of patching all the rests. It's much simpler and robust and revelead our values were quite bad ^^'' . 
+My last problem is that now that I include `./?.lua` in the pattern, the setup hook includes every derivation in LUA_PATH because of
 ```
+local topDir="${absPattern%%\?*}" 
+```
+Once this is fixed we are good to go.
 
-This should be enough
+@lolbinarycat unrelated to this PR but mentioning this in case you haven't noticed but the propagatedBuildInputs are not added to LUA_PATH as it should. loadFromPropagatedInputs is never called pkgs/development/interpreters/lua-5/wrap.sh . This will be my next task since it's now hitting me when developing  https://github.com/nvim-neorocks/rocks.nvim/

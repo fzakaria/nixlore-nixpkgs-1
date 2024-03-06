@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kana: init at 1.4
-Date: Wed, 06 Mar 2024 13:22:02 +0000
-Message-ID: <292120.rc1514476306@nixpkgs.nixlore.dev>
-In-Reply-To: <292120.rc1506374838@nixpkgs.nixlore.dev>
-References: <292120@nixpkgs.nixlore.dev> <292120.rc1506374838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik,authentik-outposts.ldap: 2023.10.7 -> 2024.2.2
+Date: Wed, 06 Mar 2024 13:23:33 +0000
+Message-ID: <292109.c1980866026@nixpkgs.nixlore.dev>
+In-Reply-To: <292109@nixpkgs.nixlore.dev>
+References: <292109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#discussion_r1514476306
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292109#issuecomment-1980866026
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kana/package.nix b/pkgs/by-name/ka/kana/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    gst-plugins-bad
-> +    gst-plugins-good
-> +  ]);
-> +
-> +  meta = with lib; {
-> +    description = "Learn Japanese hiragana and katakana characters";
-> +    homepage = "https://gitlab.gnome.org/fkinoshita/kana";
-> +    license = licenses.gpl3Plus;
-
-True.
+Updated to 2024.2.2

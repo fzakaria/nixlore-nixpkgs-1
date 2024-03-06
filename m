@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Vesktop
-Date: Wed, 06 Mar 2024 12:06:06 +0000
-Message-ID: <293083.c1980725971@nixpkgs.nixlore.dev>
-In-Reply-To: <293083@nixpkgs.nixlore.dev>
-References: <293083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks: 3.9.2 -> 3.10.0
+Date: Wed, 06 Mar 2024 12:11:23 +0000
+Message-ID: <293418.c1980735240@nixpkgs.nixlore.dev>
+In-Reply-To: <293418@nixpkgs.nixlore.dev>
+References: <293418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293083#issuecomment-1980725971
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293418#issuecomment-1980735240
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We would have to patch the 1.4.x series with tsx 4.6.1+ then... we should maybe then make a PR specific to 23.11 for that
+Hydra + written down doesn't always happen yeah… Here it is rather a couple thousand than 5000, but apparently things that are an hour or two on a laptop (trivial builds are trivial) can be actually pretty costly on Hydra because of per-job overhead. Or at least that's what I gathered from discussions in Hydra Matrix room.

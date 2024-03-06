@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-ttf: init at 0.5
-Date: Wed, 06 Mar 2024 16:54:01 +0000
-Message-ID: <289512.c1981346161@nixpkgs.nixlore.dev>
-In-Reply-To: <289512@nixpkgs.nixlore.dev>
-References: <289512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Wed, 06 Mar 2024 18:34:05 +0000
+Message-ID: <289135.c1981538794@nixpkgs.nixlore.dev>
+In-Reply-To: <289135@nixpkgs.nixlore.dev>
+References: <289135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289512#issuecomment-1981346161
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289135#issuecomment-1981538794
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@vcunat these errors look related to an invalid luarocks config. I've submitted some changes in that area so I'll have a look. 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3588
+EDIT still it's weird, I usually run in my fork whatever I submitted to staging and have no issue..

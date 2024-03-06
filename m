@@ -1,12 +1,12 @@
 From: "shad0wcrawl3r" <shad0wcrawl3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoho-mail: init
-Date: Wed, 06 Mar 2024 14:55:39 +0000
-Message-ID: <291451.rc1514625962@nixpkgs.nixlore.dev>
-In-Reply-To: <291451.rc1511298923@nixpkgs.nixlore.dev>
-References: <291451@nixpkgs.nixlore.dev> <291451.rc1511298923@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 14:57:00 +0000
+Message-ID: <291451.rc1514629071@nixpkgs.nixlore.dev>
+In-Reply-To: <291451.rc1511311318@nixpkgs.nixlore.dev>
+References: <291451@nixpkgs.nixlore.dev> <291451.rc1511311318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291451#discussion_r1514625962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291451#discussion_r1514629071
 X-GitHub-Login: shad0wcrawl3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,5 +16,8 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,22 @@
 > +{ lib
 > +, appimageTools
+> +, fetchurl
+> +
+> +}:
 
-This was for the build to work with stuff further down. `pkgs` and `stdenv` both are used in my `package.nix`.
+I always assumed this section was kept to notify `nix` that the package is only available for the specified platform.

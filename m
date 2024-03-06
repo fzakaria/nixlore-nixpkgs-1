@@ -1,52 +1,141 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "Siddhartha" <dev@sdht.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xorg.*: update, add update script
-Date: Wed, 06 Mar 2024 08:39:02 +0000
-Message-ID: <293704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xorg: add update script
+Date: Wed, 06 Mar 2024 08:39:03 +0000
+Message-ID: <293704.patch.242a3a2f3070@nixpkgs.nixlore.dev>
+In-Reply-To: <293704@nixpkgs.nixlore.dev>
+References: <293704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704/commits/242a3a2f30709c5f0712d207d81ed1c2fe48db63
 X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Added an update script. Looks for updated versions and commits any changes. Reuses the existing perl script to regenerate nix expressions. Adapted from https://gist.github.com/NickCao/fa592237f768c32ff26688d99b20f81f by @NickCao.
-* Updated packages to latest available versions using the script.
-* Successfully built all packages.
-* xf86videosavage now builds so removed the broken flag.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/update.py | 116 ++++++++++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100755 pkgs/servers/x11/xorg/update.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293704
-base-commit: 3aa8ef1d54f4910c8bf22a420374b8145cc60cfa
+diff --git a/pkgs/servers/x11/xorg/update.py b/pkgs/servers/x11/xorg/update.py
+new file mode 100755
+index 000000000000..6928837c76fa
+--- /dev/null
++++ b/pkgs/servers/x11/xorg/update.py
+@@ -0,0 +1,116 @@
++#!/usr/bin/env nix-shell
++#!nix-shell --pure --keep NIX_PATH -i python3 -p nix git "python3.withPackages (ps: [ ps. packaging ps.beautifulsoup4 ps.requests ])"
++
++# Usage: Run ./update.py from the directory containing tarballs.list. The script checks for the
++# latest versions of all packages, updates the expressions if any update is found, and commits
++# any changes.
++
++import subprocess
++
++import requests
++from bs4 import BeautifulSoup
++from packaging import version
++
++mirror = "mirror://xorg/"
++allversions = {}
++
++print("Downloading latest version info...")
++
++# xorg packages
++for component in [
++    "individual/app",
++    "individual/data",
++    "individual/data/xkeyboard-config",
++    "individual/doc",
++    "individual/driver",
++    "individual/font",
++    "individual/lib",
++    "individual/proto",
++    "individual/util",
++    "individual/xcb",
++    "individual/xserver",
++]:
++    url = "https://xorg.freedesktop.org/releases/{}/".format(component)
++    r = requests.get(url)
++    soup = BeautifulSoup(r.text, "html.parser")
++    for a in soup.table.find_all("a"):
++        href = a["href"]
++        if not href.endswith((".tar.bz2", ".tar.gz", ".tar.xz")):
++            continue
++
++        pname, rem = href.rsplit("-", 1)
++        ver, _, ext = rem.rsplit(".", 2)
++
++        if "rc" in ver:
++            continue
++
++        entry = allversions.setdefault(f"{mirror}{component}/{pname}", ([], {}))
++        entry[0].append(version.parse(ver))
++        entry[1][ver] = f"{mirror}{component}/{href}"
++
++# luit
++lurl = "https://invisible-mirror.net/archives/luit/"
++r = requests.get(lurl)
++soup = BeautifulSoup(r.text, "html.parser")
++for a in soup.find_all("a"):
++    href = a["href"]
++
++    if not href.endswith(".tgz"):
++        continue
++
++    pname, rem = href.rsplit("-", 1)
++    ver, _ = rem.rsplit(".", 1)
++
++    entry = allversions.setdefault(f"{lurl}{pname}", ([], {}))
++    entry[0].append(version.parse(ver))
++    entry[1][ver] = f"{lurl}{href}"
++
++print("Finding updated versions...")
++
++with open("./tarballs.list") as f:
++    lines_tarballs = f.readlines()
++
++updated_tarballs = []
++changes = {}
++changes_text = []
++for line in lines_tarballs:
++    line = line.rstrip("\n")
++
++    if any(line.startswith(frag) for frag in [mirror, lurl]):
++        pname, rem = line.rsplit("-", 1)
++        if line.startswith(mirror):
++            ver, _, _ = rem.rsplit(".", 2)
++        else:
++            ver, _ = rem.rsplit(".", 1)
++
++        if pname not in allversions:
++            print("# WARNING: no version found for {}".format(pname))
++            continue
++
++        highest = max(allversions[pname][0])
++        if highest > version.parse(ver):
++            line = allversions[pname][1][str(highest)]
++            text = f"{pname.split('/')[-1]}: {ver} -> {str(highest)}"
++            print(f"    Updating {text}")
++            changes[pname] = line
++            changes_text.append(text)
++
++    updated_tarballs.append(line)
++
++if len(changes) == 0:
++    print("No updates found")
++    exit()
++
++print("Updating tarballs.list...")
++
++with open("./tarballs.list", "w") as f:
++    f.writelines(f'{tarball}\n' for tarball in updated_tarballs)
++
++print("Generating updated expr (slow)...")
++
++subprocess.run(["./generate-expr-from-tarballs.pl", "tarballs.list"], check=True)
++
++print("Committing...")
++
++subprocess.run(["git", "add", "default.nix", "tarballs.list"], check=True)
++subprocess.run(["git", "commit", "-mxorg.*: update\n\n%s" % "\n".join(changes_text)], check=True)

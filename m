@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfuse: 0.5.0 -> 0.5.2
-Date: Wed, 06 Mar 2024 21:28:18 +0000
-Message-ID: <290829.merged.1709760498@nixpkgs.nixlore.dev>
-In-Reply-To: <290829@nixpkgs.nixlore.dev>
-References: <290829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sosreport: 4.6.1 -> 4.7.0
+Date: Wed, 06 Mar 2024 21:29:27 +0000
+Message-ID: <290789.merged.1709760567@nixpkgs.nixlore.dev>
+In-Reply-To: <290789@nixpkgs.nixlore.dev>
+References: <290789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290789
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 061cfed2b6416225515ab4a5816e9cb2f05bad68.
+Merged into master as 50dac1e167517e427fe326c6249d8fe16b961bfe.

@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rar: 6.24 -> 7.00
-Date: Wed, 06 Mar 2024 12:01:13 +0000
-Message-ID: <293743.c1980717165@nixpkgs.nixlore.dev>
-In-Reply-To: <293743@nixpkgs.nixlore.dev>
-References: <293743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disko: 1.3.0 -> 1.4.0
+Date: Wed, 06 Mar 2024 12:01:43 +0000
+Message-ID: <293740.r1919554246@nixpkgs.nixlore.dev>
+In-Reply-To: <293740@nixpkgs.nixlore.dev>
+References: <293740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293743#issuecomment-1980717165
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293740#pullrequestreview-1919554246
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres merge not permitted: 
-pkgs/tools/archivers/rar/default.nix is not in pkgs/by-name/
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

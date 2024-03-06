@@ -1,30 +1,30 @@
-From: "GGG KILLER" <gggkiller2@gmail.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add GGG to dotnet team
-Date: Wed, 06 Mar 2024 11:40:49 +0000
-Message-ID: <293747.patch.b86245bb1cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <293747@nixpkgs.nixlore.dev>
-References: <293747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipse: init at 0.0.6
+Date: Wed, 06 Mar 2024 11:40:57 +0000
+Message-ID: <293722.rc1514323343@nixpkgs.nixlore.dev>
+In-Reply-To: <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
+References: <293722@nixpkgs.nixlore.dev> <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293747/commits/b86245bb1cb1eb0d2f6c247253b57b15d9d70a92
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722#discussion_r1514323343
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-GIUEx4h3xvLySjBAQKajby2cdH8ioHkv8aPskHN0V+w=";
+> +
+> +  meta = with lib; {
+> +    description = "A useful clipboard manager TUI for Unix";
+> +    homepage = "https://github.com/savedra1/clipse";
+> +    license = licenses.gpl3Only;
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index e359fdc63dec..b60063417d8e 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -188,6 +188,7 @@ with lib.maintainers; {
-       ivar
-       mdarocha
-       corngood
-+      ggg
-       raphaelr
-       jamiemagee
-       anpin
+According to the upstream repo's [`LICENCE`](https://github.com/savedra1/clipse/blob/main/LICENSE) the code is licensed under MIT.
+```suggestion
+    license = licenses.mit;
+```

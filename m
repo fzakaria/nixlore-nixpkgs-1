@@ -1,15 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_9: init at 9.0.0-preview.1
-Date: Wed, 06 Mar 2024 11:10:51 +0000
-Message-ID: <290636.c1980628630@nixpkgs.nixlore.dev>
-In-Reply-To: <290636@nixpkgs.nixlore.dev>
-References: <290636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.7.1 -> 4.8.0
+Date: Wed, 06 Mar 2024 12:43:25 +0000
+Message-ID: <290559.c1980788538@nixpkgs.nixlore.dev>
+In-Reply-To: <290559@nixpkgs.nixlore.dev>
+References: <290559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290636#issuecomment-1980628630
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290559#issuecomment-1980788538
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me @corngood, can't exactly test it right now, but the code looks fine
+Still waiting on someone to add electron 29. I made an attempt at that myself, but unfortunately it wasn’t as simple as just adding the new version so I bailed.

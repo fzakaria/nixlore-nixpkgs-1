@@ -1,17 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daytona-bin: init at 0.9.0
-Date: Wed, 06 Mar 2024 18:59:31 +0000
-Message-ID: <293826.c1981578236@nixpkgs.nixlore.dev>
-In-Reply-To: <293826@nixpkgs.nixlore.dev>
-References: <293826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: hardening flags, package option, dataDir option
+Date: Wed, 06 Mar 2024 19:02:10 +0000
+Message-ID: <293830.c1981582604@nixpkgs.nixlore.dev>
+In-Reply-To: <293830@nixpkgs.nixlore.dev>
+References: <293830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293826#issuecomment-1981578236
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293830#issuecomment-1981582604
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tpuljak I can't specify the `Version` while building the app.
+@pacien Sorry that my today took a bit longer than today normally takes. :D 
+@Vskilet 
 
-I currently use `-X internal.Version=0.1.0` but that doesn't seem to have any effect. Do you have any clue?
+I have tried to do my best with the configurable dataDir, but the database is now configured a bit strangely. If you have idea on how to improve it I will implement it or If you think that's a problem I can get rid of it.

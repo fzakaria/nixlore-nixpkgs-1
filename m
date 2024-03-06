@@ -1,57 +1,53 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phpPackages.phpstan: 1.10.37 -> 1.10.59
-Date: Wed, 06 Mar 2024 09:48:11 +0000
-Message-ID: <293712.patch.c54018c75e03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support/php: update `composer validate` steps
+Date: Wed, 06 Mar 2024 09:48:12 +0000
+Message-ID: <293712.patch.adab75b8d1e5@nixpkgs.nixlore.dev>
 In-Reply-To: <293712@nixpkgs.nixlore.dev>
 References: <293712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293712/commits/c54018c75e0381cc0fe29e51cd686559e9266e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293712/commits/adab75b8d1e58956fc26d3f1558590b5f8a9b0b6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit b2af238d31a267e93c20238161104858455aa9e1)
 ---
- pkgs/development/php-packages/phpstan/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../php/hooks/php-script-utils.bash           | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index 63b223b888c1..63ced11f2351 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -2,20 +2,22 @@
+diff --git a/pkgs/build-support/php/hooks/php-script-utils.bash b/pkgs/build-support/php/hooks/php-script-utils.bash
+index 60afacbed0af..9b5978865634 100644
+--- a/pkgs/build-support/php/hooks/php-script-utils.bash
++++ b/pkgs/build-support/php/hooks/php-script-utils.bash
+@@ -13,7 +13,28 @@ setComposeRootVersion() {
+ }
  
- php.buildComposerProject (finalAttrs: {
-   pname = "phpstan";
--  version = "1.10.37";
-+  version = "1.10.59";
- 
-   src = fetchFromGitHub {
-     owner = "phpstan";
-     repo = "phpstan-src";
-     rev = finalAttrs.version;
--    hash = "sha256-y55bfwE3H/oDCwDq3wrClyX8dhk0p6vEl/CMhqN6LkA=";
-+    hash = "sha256-2+CQtpmh2r2+87zLhx7UkYlZ7sDQdDh4S8v67PGNjLM=";
-   };
- 
--  vendorHash = "sha256-hjCfrmpn2rYgApenZkHX8fXqPXukh7BVKENkvwIk8Dk=";
-+  vendorHash = "sha256-6Wea4iUSFq0xSWFq4er4lzFn2mgeoYBXG1zMGM3Y390=";
-+  composerStrictValidation = false;
- 
-   meta = {
-     changelog = "https://github.com/phpstan/phpstan/releases/tag/${finalAttrs.version}";
-     description = "PHP Static Analysis Tool";
-+    homepage = "https://github.com/phpstan/phpstan";
-     longDescription = ''
-       PHPStan focuses on finding errors in your code without actually
-       running it. It catches whole classes of bugs even before you write
-@@ -24,7 +26,7 @@ php.buildComposerProject (finalAttrs: {
-       before you run the actual line.
-     '';
-     license = lib.licenses.mit;
--    homepage = "https://github.com/phpstan/phpstan";
-+    mainProgram = "phpstan";
-     maintainers = lib.teams.php.members;
-   };
- })
+ checkComposerValidate() {
+-    if ! composer validate --strict --no-ansi --no-interaction; then
++    if ! composer validate --strict --no-ansi --no-interaction --quiet --no-check-all --no-check-lock; then
++        if [ "1" == "${composerStrictValidation-}" ]; then
++            echo
++            echo -e "\e[31mERROR: composer files validation failed\e[0m"
++            echo
++            echo -e '\e[31mThe validation of the composer.json failed.\e[0m'
++            echo -e '\e[31mMake sure that the file composer.json is valid.\e[0m'
++            echo
++            exit 1
++        else
++            echo
++            echo -e "\e[33mWARNING: composer files validation failed\e[0m"
++            echo
++            echo -e '\e[33mThe validation of the composer.json failed.\e[0m'
++            echo -e '\e[33mMake sure that the file composer.json is valid.\e[0m'
++            echo
++            echo -e '\e[33mThis check is not blocking, but it is recommended to fix the issue.\e[0m'
++            echo
++        fi
++    fi
++
++    if ! composer validate --strict --no-ansi --no-interaction --quiet --no-check-all --check-lock; then
+         if [ "1" == "${composerStrictValidation-}" ]; then
+             echo
+             echo -e "\e[31mERROR: composer files validation failed\e[0m"

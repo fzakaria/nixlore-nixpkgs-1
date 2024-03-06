@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: 1.21.7 -> 1.21.8
-Date: Wed, 06 Mar 2024 02:08:34 +0000
-Message-ID: <293563.r1918606582@nixpkgs.nixlore.dev>
-In-Reply-To: <293563@nixpkgs.nixlore.dev>
-References: <293563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-allauth: 0.60.0 -> 0.61.1
+Date: Wed, 06 Mar 2024 02:09:01 +0000
+Message-ID: <293593.merged.1709690941@nixpkgs.nixlore.dev>
+In-Reply-To: <293593@nixpkgs.nixlore.dev>
+References: <293593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293563#pullrequestreview-1918606582
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293593
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Merged into master as 9052a2666b6292fced270a2264776c203442fbe1.

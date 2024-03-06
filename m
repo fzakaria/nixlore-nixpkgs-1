@@ -1,21 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gamescope`: `bwrap: Can't chdir to /etc/nixos/desktop: No such file or directory`
-Date: Wed, 06 Mar 2024 00:11:04 +0000
-Message-ID: <293339.c1979847265@nixpkgs.nixlore.dev>
-In-Reply-To: <293339@nixpkgs.nixlore.dev>
-References: <293339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] terraform-providers: update 2024-03-04
+Date: Wed, 06 Mar 2024 00:25:32 +0000
+Message-ID: <293346.merged.1709684732@nixpkgs.nixlore.dev>
+In-Reply-To: <293346@nixpkgs.nixlore.dev>
+References: <293346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293339#issuecomment-1979847265
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293346
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > what's PWD? are you running this command from your home dir?
-> 
-> Yes, from my home
-
-There's no reason `/etc/nixos/desktop` should be involved in the error then :thinking: 
-
-Can you post your config?
+Merged into master as 75b569f0a1bf5a6686bf1a4eca234b75e18d67a3.

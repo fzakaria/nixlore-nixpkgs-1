@@ -1,37 +1,33 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Avoid top-level `with lib;` in the code example contained in `doc/languages-frameworks/coq.section.md`
-Date: Wed, 06 Mar 2024 18:38:39 +0000
-Message-ID: <293829.patch.9f8a58026b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Avoid top-level `with lib;` in the code example contained in `doc/functions/generators.section.md`
+Date: Wed, 06 Mar 2024 18:38:40 +0000
+Message-ID: <293829.patch.ceb134d2eafb@nixpkgs.nixlore.dev>
 In-Reply-To: <293829@nixpkgs.nixlore.dev>
 References: <293829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829/commits/9f8a58026b4a82bdaf24cdeffcbf8e98ce354984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829/commits/ceb134d2eafb8c863d9cab0cdbe0f8f3fe040c26
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/coq.section.md | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ doc/functions/generators.section.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
-index 6ca199708377..db3724773345 100644
---- a/doc/languages-frameworks/coq.section.md
-+++ b/doc/languages-frameworks/coq.section.md
-@@ -55,7 +55,13 @@ Here is a simple package example. It is a pure Coq library, thus it depends on C
+diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
+index 8b3ae6843a22..dbfc302a3abf 100644
+--- a/doc/functions/generators.section.md
++++ b/doc/functions/generators.section.md
+@@ -6,8 +6,9 @@ All generators follow a similar call interface: `generatorName configFunctions d
+ Generators can be fine-tuned to produce exactly the file format required by your application/service. One example is an INI-file format which uses `: ` as separator, the strings `"yes"`/`"no"` as boolean values and requires all string values to be quoted:
+ 
  ```nix
- { lib, mkCoqDerivation, version ? null
- , coq, mathcomp, mathcomp-finmap, mathcomp-bigenough }:
--with lib; mkCoqDerivation {
+-with lib;
+ let
++  inherit (lib) generators isString;
 +
-+let
-+  inherit (lib) licenses maintainers switch;
-+  inherit (lib.versions) range;
-+in
-+
-+mkCoqDerivation {
-   /* namePrefix leads to e.g. `name = coq8.11-mathcomp1.11-multinomials-1.5.2` */
-   namePrefix = [ "coq" "mathcomp" ];
-   pname = "multinomials";
+   customToINI = generators.toINI {
+     # specifies how to format a key/value pair
+     mkKeyValue = generators.mkKeyValueDefault {

@@ -1,27 +1,27 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] Avoid `with lib;` at the top level in pkgs/top-level/release-python.nix
-Date: Wed, 06 Mar 2024 19:51:39 +0000
-Message-ID: <293835.patch.f5f26f0bbc1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] Avoid `with lib;` at the top level in pkgs/top-level/release-cuda.nix
+Date: Wed, 06 Mar 2024 19:51:40 +0000
+Message-ID: <293835.patch.f23c28ca41f7@nixpkgs.nixlore.dev>
 In-Reply-To: <293835@nixpkgs.nixlore.dev>
 References: <293835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835/commits/f5f26f0bbc1d344e2849a267349d30c7e0ae2c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835/commits/f23c28ca41f7b2e4843e5b4ba1d6f2fb9ea2f105
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-python.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/top-level/release-cuda.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
-index bc54860d45f6..81ea4d3403a7 100644
---- a/pkgs/top-level/release-python.nix
-+++ b/pkgs/top-level/release-python.nix
-@@ -21,10 +21,15 @@
-   }; }
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index c96f08af41bf..f9577b9b72c7 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -18,10 +18,15 @@
+   nixpkgsArgs ? { config = { allowUnfree = true; inHydra = true; }; }
  }:
  
 -with import ./release-lib.nix {inherit supportedSystems nixpkgsArgs; };
@@ -32,19 +32,10 @@ index bc54860d45f6..81ea4d3403a7 100644
 +    inherit supportedSystems nixpkgsArgs;
 +  };
 +
-+  inherit (release-lib) mapTestOn pkgs;
++  inherit (release-lib) linux mapTestOn packagePlatforms pkgs;
 +
-+  inherit (release-lib.lib) isDerivation mapAttrs optionals;
++  inherit (release-lib.lib) genAttrs;
 +
-   packagePython = mapAttrs (name: value:
-     let res = builtins.tryEval (
-       if isDerivation value then
-@@ -33,7 +38,7 @@ let
-         packagePython value
-       else
-         []);
--    in lib.optionals res.success res.value
-+    in optionals res.success res.value
-     );
- 
-   jobs = {
+   # Package sets to evaluate
+   packageSets = [
+     "cudaPackages_10_0"

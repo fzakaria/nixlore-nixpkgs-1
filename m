@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add geospatial team to maintainers for geospatial packages where I'm a maintainer
-Date: Wed, 06 Mar 2024 09:28:40 +0000
-Message-ID: <288107.c1980439675@nixpkgs.nixlore.dev>
-In-Reply-To: <288107@nixpkgs.nixlore.dev>
-References: <288107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rl_json: 0.14 -> 0.15.1, set platforms to tcl platforms, use finalAttrs
+Date: Wed, 06 Mar 2024 11:39:08 +0000
+Message-ID: <288505.merged.1709725148@nixpkgs.nixlore.dev>
+In-Reply-To: <288505@nixpkgs.nixlore.dev>
+References: <288505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288107#issuecomment-1980439675
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288505
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/8
+Merged into master as 45dd476c54d95a26b1c8e8751171f35fc54c3752.

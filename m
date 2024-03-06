@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.xmlschema: 3.0.1 -> 3.0.2
-Date: Wed, 06 Mar 2024 21:33:25 +0000
-Message-ID: <290578.merged.1709760805@nixpkgs.nixlore.dev>
-In-Reply-To: <290578@nixpkgs.nixlore.dev>
-References: <290578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 0.1.2 -> 0.2.12
+Date: Wed, 06 Mar 2024 21:34:11 +0000
+Message-ID: <290558.merged.1709760851@nixpkgs.nixlore.dev>
+In-Reply-To: <290558@nixpkgs.nixlore.dev>
+References: <290558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290558
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca5817669d7049c7d122084c6e3ad7d1d68307b0.
+Merged into master as f3c6c3666bc35a593880487ec9b52db72a8ad207.

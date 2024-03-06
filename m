@@ -1,127 +1,46 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.2.1 -> 8.2.2
-Date: Wed, 06 Mar 2024 08:44:51 +0000
-Message-ID: <293594.r1919098192@nixpkgs.nixlore.dev>
-In-Reply-To: <293594@nixpkgs.nixlore.dev>
-References: <293594@nixpkgs.nixlore.dev>
+Subject: Build failure: tzdata
+Date: Wed, 06 Mar 2024 08:45:30 +0000
+Message-ID: <293705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293594#pullrequestreview-1919098192
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293705
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  12 packages marked as broken and skipped:
+Steps to reproduce the behavior:
+1. `nix build -L --rebuild --no-link github:nixos/nixpkgs/6c8f89faa9d1dbcae853a218c783fbe06d447507#tzdata`
 
-- qemu_xen
-- qemu_xen-light
-- qemu_xen-light.debug
-- qemu_xen-light.ga
-- qemu_xen.debug
-- qemu_xen.ga
-- qemu_xen_4_15
-- qemu_xen_4_15-light
-- qemu_xen_4_15-light.debug
-- qemu_xen_4_15-light.ga
-- qemu_xen_4_15.debug
-- qemu_xen_4_15.ga
+### Build log
 
-  5 packages failed to build:
+[tzdata.log](https://github.com/NixOS/nixpkgs/files/14507061/tzdata.log)
 
-- python312Packages.cot
-- python312Packages.cot.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
+### Additional context
 
-  86 packages built:
+Breakage seems to be introduced by 6c8f89faa9d1dbcae853a218c783fbe06d447507
 
-- OVMFFull
-- OVMFFull.fd
-- alpine-make-vm-image
-- cloud-init
-- cloud-init.dist
-- cloud-utils
-- cloud-utils.guest
-- colima
-- cot (python311Packages.cot)
-- cot.dist (python311Packages.cot.dist)
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- gnome.gnome-boxes
-- guestfs-tools
-- incus
-- libguestfs
-- lima
-- lima-bin
-- linuxKernel.packages.linux_4_19.virtualbox
-- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxPackages_5_15_hardened.virtualbox (linuxKernel.packages.linux_5_15_hardened.virtualbox)
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxPackages_5_4_hardened.virtualbox (linuxKernel.packages.linux_5_4_hardened.virtualbox)
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxPackages_6_1_hardened.virtualbox (linuxKernel.packages.linux_6_1_hardened.virtualbox)
-- linuxPackages.virtualbox (linuxKernel.packages.linux_6_6.virtualbox)
-- linuxPackages_hardened.virtualbox (linuxPackages_6_6_hardened.virtualbox)
-- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_7.virtualbox)
-- linuxPackages_6_7_hardened.virtualbox (linuxKernel.packages.linux_6_7_hardened.virtualbox)
-- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
-- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
-- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
-- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
-- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox ,linuxPackages_xanmod_stable.virtualbox)
-- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
-- lxd
-- mkosi-full
-- mkosi-full.dist
-- mkosi-full.man
-- multipass
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- out-of-tree
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- python311Packages.qemu
-- python311Packages.qemu.dist
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python312Packages.qemu
-- python312Packages.qemu.dist
-- qemu
-- qemu-python-utils
-- qemu-python-utils.dist
-- qemu-utils
-- qemu-utils.debug
-- qemu.debug
-- qemu.ga
-- qemu_kvm
-- qemu_kvm.debug
-- qemu_kvm.ga
-- qemu_test
-- qemu_test.debug
-- qemu_test.ga
-- qtemu
-- quickemu
-- solo5
-- solo5.debug
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vagrant
-- virtualbox
-- virtualbox.modsrc
-- virtualboxHardened
-- virtualboxHardened.modsrc
-- virtualboxHeadless
-- virtualboxHeadless.modsrc
-- virtualboxKvm
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-- zpool-auto-expand-partitions
+### Notify maintainers
+
+@ajs124 @fpletz 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.79, NixOS, 23.11 (Tapir), 23.11.20240301.79baff8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(endgame): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293705

@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
-Date: Wed, 06 Mar 2024 14:51:41 +0000
-Message-ID: <291346.rc1514618540@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 14:52:28 +0000
+Message-ID: <291346.rc1514619844@nixpkgs.nixlore.dev>
 In-Reply-To: <291346.patch.7238c4766920@nixpkgs.nixlore.dev>
 References: <291346@nixpkgs.nixlore.dev> <291346.patch.7238c4766920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#discussion_r1514618540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#discussion_r1514619844
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/si/silverbullet/package.nix b/pkgs/by-name/si/silverbullet/package.nix
 > @@ -0,0 +1,40 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, deno
-> +}:
-> +stdenv.mkDerivation (
-> +  finalAttrs: {
+> [...]
+> +      homepage = "https://silverbullet.md";
+> +      license = licenses.mit;
+> +      maintainers = with lib.maintainers; [ aorith ];
+> +      mainProgram = "silverbullet";
+> +      platforms = platforms.unix;
+> +    };
+> +  }
+> +)
 
 ```suggestion
-
-stdenv.mkDerivation (finalAttrs: {
+  })
 ```
-
-And reindent the code (it will be way shorter!).

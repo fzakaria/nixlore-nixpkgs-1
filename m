@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenki: init at 1.4.0
-Date: Wed, 06 Mar 2024 12:31:32 +0000
-Message-ID: <293674.c1980768613@nixpkgs.nixlore.dev>
-In-Reply-To: <293674@nixpkgs.nixlore.dev>
-References: <293674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keycloak: 23.0.7 -> 24.0.1
+Date: Wed, 06 Mar 2024 12:31:43 +0000
+Message-ID: <293644.r1919615022@nixpkgs.nixlore.dev>
+In-Reply-To: <293644@nixpkgs.nixlore.dev>
+References: <293644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293674#issuecomment-1980768613
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293644#pullrequestreview-1919615022
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1504
+LGTM, thanks!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

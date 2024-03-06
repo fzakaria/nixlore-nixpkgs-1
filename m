@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jasper: does not split outputs when Darwin
-Date: Wed, 06 Mar 2024 07:24:31 +0000
-Message-ID: <293480.merged.1709709871@nixpkgs.nixlore.dev>
-In-Reply-To: <293480@nixpkgs.nixlore.dev>
-References: <293480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gymnasium: temporarily disable pygame-related tests
+Date: Wed, 06 Mar 2024 07:35:50 +0000
+Message-ID: <293194.c1980253150@nixpkgs.nixlore.dev>
+In-Reply-To: <293194@nixpkgs.nixlore.dev>
+References: <293194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293480
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293194#issuecomment-1980253150
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5e040aa62efa8c1af9de9e01fe52af0449a65ac.
+> pygame build should be fixed with #293361
+
+Indeed ! This PR is not needed anymore then. Thanks :)

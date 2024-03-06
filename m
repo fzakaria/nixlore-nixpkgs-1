@@ -1,17 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.vapour: fix build
-Date: Wed, 06 Mar 2024 21:32:12 +0000
-Message-ID: <292892.r1920865828@nixpkgs.nixlore.dev>
-In-Reply-To: <292892@nixpkgs.nixlore.dev>
-References: <292892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
+Date: Wed, 06 Mar 2024 21:47:19 +0000
+Message-ID: <292873.c1981859026@nixpkgs.nixlore.dev>
+In-Reply-To: <292873@nixpkgs.nixlore.dev>
+References: <292873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292892#pullrequestreview-1920865828
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#issuecomment-1981859026
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+I just noticed the darwin x86_64 build is broken. Would you mind marking the build as broken for that platform ?

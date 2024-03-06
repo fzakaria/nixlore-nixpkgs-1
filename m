@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kcolorpicker: 0.3.0 -> 0.3.1
-Date: Wed, 06 Mar 2024 15:25:26 +0000
-Message-ID: <293790.patch.6f13817214de@nixpkgs.nixlore.dev>
-In-Reply-To: <293790@nixpkgs.nixlore.dev>
-References: <293790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hpp-fcl: 2.4.1 -> 2.4.2
+Date: Wed, 06 Mar 2024 15:27:41 +0000
+Message-ID: <293784.closed.1709738861@nixpkgs.nixlore.dev>
+In-Reply-To: <293784@nixpkgs.nixlore.dev>
+References: <293784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293790/commits/6f13817214debb628c374c4914a17a1ade908b4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293784
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kcolorpicker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/kcolorpicker/default.nix b/pkgs/development/libraries/kcolorpicker/default.nix
-index 9a96b92c1258..4af3a77a50e6 100644
---- a/pkgs/development/libraries/kcolorpicker/default.nix
-+++ b/pkgs/development/libraries/kcolorpicker/default.nix
-@@ -4,13 +4,13 @@ let
-   isQt6 = lib.versions.major qtbase.version == "6";
- in stdenv.mkDerivation rec {
-   pname = "kcolorpicker";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "ksnip";
-     repo = "kColorPicker";
-     rev = "v${version}";
--    hash = "sha256-gkjlIiLB3/074EEFrQUa0djvVt/C44O3afqqNis64P0=";
-+    hash = "sha256-FG/A4pDNuhGPOeJNZlsnX3paEy4ibJVWKxn8rVUGpN8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Closed without merging.

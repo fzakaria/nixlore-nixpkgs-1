@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.references: use `runNixOSTest` instead of `nixosTest`
-Date: Wed, 06 Mar 2024 21:23:35 +0000
-Message-ID: <292759.c1981809634@nixpkgs.nixlore.dev>
-In-Reply-To: <292759@nixpkgs.nixlore.dev>
-References: <292759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.vapour: fix build
+Date: Wed, 06 Mar 2024 21:31:54 +0000
+Message-ID: <292892.c1981823064@nixpkgs.nixlore.dev>
+In-Reply-To: <292892@nixpkgs.nixlore.dev>
+References: <292892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292759#issuecomment-1981809634
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292892#issuecomment-1981823064
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.trivial-builders.references
+Seems to be working sttill, but I can't find which example I ran before :)

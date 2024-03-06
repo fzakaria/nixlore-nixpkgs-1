@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix evaluation with cudaSupport
-Date: Wed, 06 Mar 2024 13:50:35 +0000
-Message-ID: <291874.r1919817683@nixpkgs.nixlore.dev>
-In-Reply-To: <291874@nixpkgs.nixlore.dev>
-References: <291874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Wed, 06 Mar 2024 14:25:53 +0000
+Message-ID: <291897.rc1514575268@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.rc1513464633@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.rc1513464633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291874#pullrequestreview-1919817683
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1514575268
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -2,12 +2,14 @@
+> [...]
+> +, libgpiod
+>  , libjaylink
+>  , libusb1
+>  , pciutils
+>  , pkg-config
+>  , stdenv
+> +, with_jlink ? true
+> +, with_gpio ? true
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+camelCase will be deprecated by RFC 169.

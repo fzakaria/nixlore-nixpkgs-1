@@ -1,59 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] percona-server_8_0: 8.0.35-27 -> 8.0.36-28
-Date: Wed, 06 Mar 2024 19:13:24 +0000
-Message-ID: <293831.patch.a2f96c785d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <293831@nixpkgs.nixlore.dev>
-References: <293831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.avidtools: 0.1.1.2 -> 0.1.2
+Date: Wed, 06 Mar 2024 19:16:43 +0000
+Message-ID: <293819.c1981604282@nixpkgs.nixlore.dev>
+In-Reply-To: <293819@nixpkgs.nixlore.dev>
+References: <293819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293831/commits/a2f96c785d2fdc32e3662ed0a12af235528bdf3f
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293819#issuecomment-1981604282
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expected to fix the same set of issues than MySQL 8.0.36 (#284127).
+Result of `nixpkgs-review pr 293819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* CVE-2024-20961
-* CVE-2024-20962
-* CVE-2024-20973
-* CVE-2024-20975
-* CVE-2024-20977
-* CVE-2024-20960
-* CVE-2024-20963
-* CVE-2024-20985
-* CVE-2024-20969
-* CVE-2024-20967
-* CVE-2024-20964
-* CVE-2024-20981
-* CVE-2024-20966
-* CVE-2024-20970
-* CVE-2024-20971
-* CVE-2024-20972
-* CVE-2024-20974
-* CVE-2024-20976
-* CVE-2024-20978
-* CVE-2024-20982
-* CVE-2024-20965
----
- pkgs/servers/sql/percona-server/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  4 packages built:
 
-diff --git a/pkgs/servers/sql/percona-server/8.0.x.nix b/pkgs/servers/sql/percona-server/8.0.x.nix
-index a868c9cff22a..a2f4dd1c04e0 100644
---- a/pkgs/servers/sql/percona-server/8.0.x.nix
-+++ b/pkgs/servers/sql/percona-server/8.0.x.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "percona-server";
--  version = "8.0.35-27";
-+  version = "8.0.36-28";
- 
-   src = fetchurl {
-     url = "https://www.percona.com/downloads/Percona-Server-8.0/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-YxrZBj8SNe55OjW2AucSR2Yot7DMcTXdVIVtu1i0HUU";
-+    hash = "sha256-iktEvZz3mjjmJ16PX51OjSwwiFS3H9W/XRco//Q6aEQ=";
-   };
- 
-   nativeBuildInputs = [ bison cmake pkg-config ]
+- python311Packages.avidtools
+- python311Packages.avidtools.dist
+- python312Packages.avidtools
+- python312Packages.avidtools.dist

@@ -1,19 +1,17 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "tanneberger" <tanneberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mysqlclient: 2.2.1 -> 2.2.3
-Date: Wed, 06 Mar 2024 11:48:26 +0000
-Message-ID: <286413.r1919528671@nixpkgs.nixlore.dev>
-In-Reply-To: <286413@nixpkgs.nixlore.dev>
-References: <286413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] listmonk: 2.5.1 -> 3.0.0
+Date: Wed, 06 Mar 2024 12:59:32 +0000
+Message-ID: <286523.r1919673731@nixpkgs.nixlore.dev>
+In-Reply-To: <286523@nixpkgs.nixlore.dev>
+References: <286523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286413#pullrequestreview-1919528671
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286523#pullrequestreview-1919673731
+X-GitHub-Login: tanneberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-simple version bump.
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Reviewed-by: tanneberger <tanneberger@users.noreply.github.com>

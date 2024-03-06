@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsync: fix build with clang + migrate to by-name
-Date: Wed, 06 Mar 2024 00:47:12 +0000
-Message-ID: <293617.c1979879086@nixpkgs.nixlore.dev>
-In-Reply-To: <293617@nixpkgs.nixlore.dev>
-References: <293617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squirreldisk: add missing desktop item
+Date: Wed, 06 Mar 2024 00:47:33 +0000
+Message-ID: <293620.c1979879358@nixpkgs.nixlore.dev>
+In-Reply-To: <293620@nixpkgs.nixlore.dev>
+References: <293620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293617#issuecomment-1979879086
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293620#issuecomment-1979879358
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3584
+@eclairevoyant Thank you for the hint! I amended the commit

@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.derivationOf: init
-Date: Wed, 06 Mar 2024 18:29:02 +0000
-Message-ID: <281536.rc1514965279@nixpkgs.nixlore.dev>
-In-Reply-To: <281536.rc1459865827@nixpkgs.nixlore.dev>
-References: <281536@nixpkgs.nixlore.dev> <281536.rc1459865827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
+Date: Wed, 06 Mar 2024 20:06:56 +0000
+Message-ID: <281192.c1981694567@nixpkgs.nixlore.dev>
+In-Reply-To: <281192@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281536#discussion_r1514965279
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#issuecomment-1981694567
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -1320,4 +1355,44 @@ rec {
-> [...]
-> +      ctx = builtins.getContext outputString;
-> +      items = attrsToList ctx;
-> +      drv = (head items).name;
-> +      group = (head items).value;
-> +      drvAsSource = builtins.appendContext drv { ${drv} = { path = true; }; };
-> +    in
-> +      throwIf (! hasPrefix builtins.storeDir outputString)
-> +        "lib.derivationOf: To retrieve the derivation of an output, the passed string must reference a store path. The passed string does not reference a store path."
+@marsam Thank you for your reply, I understand that handling so many PRs can be overwhelming :sweat_smile: Thanks for all the work :)
+I will for sure keep contributing to nixpkgs :rocket: 
 
-I see, that doesn't sound terrible. It is a bit odd for `outPath` to not necessarily be an output's path anymore, but I guess part of the reason of doing this is to make derivations more of an implementation detail.
+Onto more practical matters: if you think this PR is in a better state than the other one (i.e., it is basically ready to merge), I don't mind updating it to 0.2.1 so that we can get it merged :) -- it is completely fine if you prefer to keep working on the other one.
+And obviously, I can add @esclear as a maintainer as well, if they so desire.

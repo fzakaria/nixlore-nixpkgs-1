@@ -1,26 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: assert coreCompression -> !purgeNixReferences
-Date: Wed, 06 Mar 2024 12:13:45 +0000
-Message-ID: <292691.rc1514363121@nixpkgs.nixlore.dev>
-In-Reply-To: <292691.rc1513583530@nixpkgs.nixlore.dev>
-References: <292691@nixpkgs.nixlore.dev> <292691.rc1513583530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Wed, 06 Mar 2024 12:29:16 +0000
+Message-ID: <292601.c1980764780@nixpkgs.nixlore.dev>
+In-Reply-To: <292601@nixpkgs.nixlore.dev>
+References: <292601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292691#discussion_r1514363121
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292601#issuecomment-1980764780
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-> @@ -94,7 +94,14 @@ stdenv.mkDerivation (self: rec {
->        strace
->      ]
->    );
-> -  buildInputs = lib.optionals coreCompression [ zstd ];
-> +  buildInputs = lib.optionals coreCompression (
-> +    # Declare at the point of actual use in case the caller wants to override
-> +    # buildInputs to sidestep this.
-> +    assert lib.assertMsg (!purgeNixReferences) ''
+> I am still inexperienced with nix, so I am sorry I can't help you with anything but requests, is it possible to make some packages excludable (e.g. cosmic-edit, files, ... ) like the gnome module?
 
-As you prefer / as is simpler — if we use dynamic `zstd` here and thus defeat the entire point of avoiding Nix references, I think it is fine to fail.
+This is implemented now in https://github.com/lilyinstarlight/nixos-cosmic (which is the repo we are using for testing these modules and packages)

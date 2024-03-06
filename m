@@ -1,31 +1,16 @@
-From: "binarycat" <binarycat@envs.net>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lua: fix whitespace
-Date: Wed, 06 Mar 2024 21:52:43 +0000
-Message-ID: <293865.patch.a1c48698e6a7@nixpkgs.nixlore.dev>
-In-Reply-To: <293865@nixpkgs.nixlore.dev>
-References: <293865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.cartogramR: added geos
+Date: Wed, 06 Mar 2024 21:53:23 +0000
+Message-ID: <293839.c1981868390@nixpkgs.nixlore.dev>
+In-Reply-To: <293839@nixpkgs.nixlore.dev>
+References: <293839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293865/commits/a1c48698e6a73ff3a9f3908555c5404df4bc269e
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293839#issuecomment-1981868390
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lua-5/interpreter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-index ec9da0cb11b5..6ff672c8d466 100644
---- a/pkgs/development/interpreters/lua-5/interpreter.nix
-+++ b/pkgs/development/interpreters/lua-5/interpreter.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs:
- 
-   # we can't pass flags to the lua makefile because for portability, everything is hardcoded
-   postPatch = ''
--    sed -e '/#define LUA_ROOT/c #define LUA_ROOT "${placeholder "out"}/"' -i src/luaconf.h  
-+    sed -e '/#define LUA_ROOT/c #define LUA_ROOT "${placeholder "out"}/"' -i src/luaconf.h
-   '' + lib.optionalString (!stdenv.isDarwin && !staticOnly) ''
-     # Add a target for a shared library to the Makefile.
-     sed -e '1s/^/LUA_SO = liblua.so/' \
+lwgeom is in the Suggests of the original package. It's not needed for all functionality, but when I add it, there's no error. No explicit geos is needed (maybe lwgeom brings it with it?
+`Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.3.1; sf_use_s2() is TRUE`

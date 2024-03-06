@@ -1,27 +1,17 @@
-From: "savedra1" <savedra1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipse: init at 0.0.6
-Date: Wed, 06 Mar 2024 11:56:32 +0000
-Message-ID: <293722.rc1514342254@nixpkgs.nixlore.dev>
-In-Reply-To: <293722.rc1514323343@nixpkgs.nixlore.dev>
-References: <293722@nixpkgs.nixlore.dev> <293722.rc1514323343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rar: 6.24 -> 7.00
+Date: Wed, 06 Mar 2024 12:00:38 +0000
+Message-ID: <293743.c1980716218@nixpkgs.nixlore.dev>
+In-Reply-To: <293743@nixpkgs.nixlore.dev>
+References: <293743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722#discussion_r1514342254
-X-GitHub-Login: savedra1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293743#issuecomment-1980716218
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-GIUEx4h3xvLySjBAQKajby2cdH8ioHkv8aPskHN0V+w=";
-> +
-> +  meta = with lib; {
-> +    description = "A useful clipboard manager TUI for Unix";
-> +    homepage = "https://github.com/savedra1/clipse";
-> +    license = licenses.gpl3Only;
+@thiagokokada just a tip: it would be nice to migrate this to by-name hierarchy, so that the merge bot can merge this in the future.
 
-Thanks again! this is now updated also @afh.
+For now the bot merges code from ryanbot that is on by-name.

@@ -1,53 +1,48 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] testers.nixosTest: Deprecate
-Date: Wed, 06 Mar 2024 23:42:04 +0000
-Message-ID: <293891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] testers.nixosTest: Deprecate
+Date: Wed, 06 Mar 2024 23:42:05 +0000
+Message-ID: <293891.patch.43bb838689f7@nixpkgs.nixlore.dev>
+In-Reply-To: <293891@nixpkgs.nixlore.dev>
+References: <293891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293891/commits/43bb838689f7ad86369a37cf3c56471adecf38e0
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It's time to migrate.
-`runNixOSTest` is a better alternative, that supports modules properly, as well as running on macOS.
-At this point, the existence of `nixosTest` leads to uncertainty, and its users are missing out on the new features.
-
-:rocket:
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/build-helpers/testers.chapter.md   | 6 ++++++
+ pkgs/build-support/testers/default.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293891
-base-commit: 42af289ca04bf82de0f6ceb52a5c47064cc46c41
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+index b734cbbbd4e2..2e5e8ce7a26c 100644
+--- a/doc/build-helpers/testers.chapter.md
++++ b/doc/build-helpers/testers.chapter.md
+@@ -239,6 +239,12 @@ pkgs.testers.runNixOSTest ({ lib, ... }: {
+ 
+ ## `nixosTest` {#tester-nixosTest}
+ 
++This function is deprecated in favor of [`runNixOSTest`](#tester-runNixOSTest). The reason why it's bad is that when you pass it a function, it is invoked via `callPackage`. This is somewhat incompatible with the module system and running cross-platform:
++  - The choice of packages is ambiguous when the VM host platform is not Linux. `nixosTest` could in theory pick either:
++    - `hostPkgs` for packages to run on the VM host
++    - or `config.node.pkgs` for packages that run in one of the VMs
++  - The return value of the passed function should have been a module, but `nixosTest` does not actually allow that.
++
+ Run a NixOS VM network test using this evaluation of Nixpkgs.
+ 
+ NOTE: This function is primarily for external use. NixOS itself uses `make-test-python.nix` directly. Packages defined in Nixpkgs [reuse NixOS tests via `nixosTests`, plural](#ssec-nixos-tests-linking).
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index 362622d9b7ee..c2eda4e716ed 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -118,6 +118,7 @@
+        * make sense for this evaluation of Nixpkgs.
+        */
+       nixosTesting =
++        lib.warn "testers.nixosTest is deprecated. Use testers.runNixOSTest instead."
+         (import ../../../nixos/lib/testing-python.nix {
+           inherit (stdenv.hostPlatform) system;
+           inherit pkgs;

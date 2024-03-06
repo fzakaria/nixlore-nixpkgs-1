@@ -1,57 +1,55 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbox: 3.7.1 -> 3.7.3
-Date: Wed, 06 Mar 2024 20:54:28 +0000
-Message-ID: <293844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbox: 3.7.1 -> 3.7.3
+Date: Wed, 06 Mar 2024 20:54:29 +0000
+Message-ID: <293844.patch.98b22e376484@nixpkgs.nixlore.dev>
+In-Reply-To: <293844@nixpkgs.nixlore.dev>
+References: <293844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293844/commits/98b22e3764842621fafc0b3f077600b74579a5f1
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-    - netbox_3_7
-    - netbox-upgrade
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @n0emis & @RaitoBezarius
-
 ---
+ pkgs/servers/web-apps/netbox/default.nix        |  5 ++---
+ pkgs/servers/web-apps/netbox/fix-doc-link.patch | 10 ----------
+ 2 files changed, 2 insertions(+), 13 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/netbox/fix-doc-link.patch
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- netbox (netbox_3_7)
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293844
-base-commit: 4cf949bd6345ac7e188fe7cee865364d52b926c4
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index ea2981597496..494513648c9b 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -22,12 +22,11 @@ lib.fix (self: {
+   };
+ 
+   netbox_3_7 = callPackage generic {
+-    version = "3.7.1";
+-    hash = "sha256-hAwkrrjrV+XVIYe3C8f/342SPlllXUhiFuaAp+TLMUw=";
++    version = "3.7.3";
++    hash = "sha256-8apjw3mO3RKT/IgJOG1+2GSjNwFhddZ9rIChdP26leE=";
+     extraPatches = [
+       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
+       ./config.patch
+-      ./fix-doc-link.patch
+     ];
+     tests = {
+       netbox = nixosTests.netbox_3_7;
+diff --git a/pkgs/servers/web-apps/netbox/fix-doc-link.patch b/pkgs/servers/web-apps/netbox/fix-doc-link.patch
+deleted file mode 100644
+index 0be5aee957f3..000000000000
+--- a/pkgs/servers/web-apps/netbox/fix-doc-link.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/docs/plugins/development/data-backends.md b/docs/plugins/development/data-backends.md
+-index feffa5bed..8b7226a41 100644
+---- a/docs/plugins/development/data-backends.md
+-+++ b/docs/plugins/development/data-backends.md
+-@@ -20,4 +20,4 @@ backends = [MyDataBackend]
+- !!! tip
+-     The path to the list of search indexes can be modified by setting `data_backends` in the PluginConfig instance.
+- 
+--::: core.data_backends.DataBackend
+-+::: netbox.data_backends.DataBackend

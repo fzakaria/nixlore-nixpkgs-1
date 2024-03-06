@@ -1,19 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenki: init at 1.4.0
-Date: Wed, 06 Mar 2024 12:28:03 +0000
-Message-ID: <293674.c1980762701@nixpkgs.nixlore.dev>
-In-Reply-To: <293674@nixpkgs.nixlore.dev>
-References: <293674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.62.5 -> 0.63.3
+Date: Wed, 06 Mar 2024 12:28:11 +0000
+Message-ID: <293748.r1919608144@nixpkgs.nixlore.dev>
+In-Reply-To: <293748@nixpkgs.nixlore.dev>
+References: <293748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293674#issuecomment-1980762701
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293748#pullrequestreview-1919608144
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293674` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- tenki
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

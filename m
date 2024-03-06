@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 3.4.2 -> 3.5.0
-Date: Wed, 06 Mar 2024 00:36:58 +0000
-Message-ID: <293597.merged.1709685418@nixpkgs.nixlore.dev>
-In-Reply-To: <293597@nixpkgs.nixlore.dev>
-References: <293597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsync: fix build with clang + migrate to by-name
+Date: Wed, 06 Mar 2024 00:47:12 +0000
+Message-ID: <293617.c1979879086@nixpkgs.nixlore.dev>
+In-Reply-To: <293617@nixpkgs.nixlore.dev>
+References: <293617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293597
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293617#issuecomment-1979879086
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e388b9c249f1536351fb2d9369642178ab60569.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3584

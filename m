@@ -1,27 +1,29 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotify-backup: init at 0-unstable-2023-02-24
-Date: Wed, 06 Mar 2024 22:08:25 +0000
-Message-ID: <293368.rc1515219420@nixpkgs.nixlore.dev>
-In-Reply-To: <293368.rc1515215478@nixpkgs.nixlore.dev>
-References: <293368@nixpkgs.nixlore.dev> <293368.rc1515215478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Wed, 06 Mar 2024 22:08:44 +0000
+Message-ID: <293058.rc1515219749@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1515176244@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1515176244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293368#discussion_r1515219420
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1515219749
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotify-backup/package.nix b/pkgs/by-name/sp/spotify-backup/package.nix
-> @@ -14,14 +15,12 @@ python3.pkgs.buildPythonPackage {
+> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+> @@ -0,0 +1,122 @@
 > [...]
-> +    python3
-> +  ];
-> 
-> -  postInstall = ''
-> -    mv -v $out/bin/spotify-backup.py $out/bin/spotify-backup
-> +  installPhase = ''
-> +    install -Dm755 spotify-backup.py $out/bin/spotify-backup
->    '';
+> +  buildInputs = [
+> +    avahi
+> +    boost
+> +    cudaPackages.cuda_cudart
+> +    eigen
+> +    ffmpeg
+> +    freetype
+> +    git
 
-alternatively, you could move this back to postInstall if you want to keep the nix expression small.
+Not quite accurate. `nativeBuildInputs` and `buildInputs` is more related to cross compilation use-cases. For example, if you want to compile an aarch64 package on an x86_64 machine, you will need build-tools that are native to the build platform (hence `nativeBuildInputs`), while the build itself is going to need libraries and other dependencies of the host platform (host platform being the platform we are building for).
+
+A lot more detail is provided in the Nixpkgs manual: https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-dependencies-reference

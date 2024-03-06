@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.resend: 0.7.2 -> 0.8.0
-Date: Wed, 06 Mar 2024 16:01:56 +0000
-Message-ID: <293781.merged.1709740916@nixpkgs.nixlore.dev>
-In-Reply-To: <293781@nixpkgs.nixlore.dev>
-References: <293781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nix docs: remove `with lib;` from example code
+Date: Wed, 06 Mar 2024 16:02:37 +0000
+Message-ID: <293767.rc1514747304@nixpkgs.nixlore.dev>
+In-Reply-To: <293767.rc1514661595@nixpkgs.nixlore.dev>
+References: <293767@nixpkgs.nixlore.dev> <293767.rc1514661595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293781
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293767#discussion_r1514747304
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afb6024584f130076d00eac4808a2db3be857a13.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -130,12 +130,12 @@ buildPythonPackage rec {
+> [...]
+>      description = "Framework for writing tests";
+>      homepage = "https://github.com/pytest-dev/pytest";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ domenkozar lovek323 madjar lsix ];
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ domenkozar lovek323 madjar lsix ];
+>    };
+>  }
+
+Because it makes meta simpler, and there is no danger of getting things from lib, when they are part of the build function. E.g. `version` will not be pulled from `lib`.

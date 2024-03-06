@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipass: revert change from OVMF.fd -> OVMF.firmware
-Date: Wed, 06 Mar 2024 09:51:34 +0000
-Message-ID: <293714.merged.1709718694@nixpkgs.nixlore.dev>
-In-Reply-To: <293714@nixpkgs.nixlore.dev>
-References: <293714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushell: 0.90.1 -> 0.91.0
+Date: Wed, 06 Mar 2024 09:52:07 +0000
+Message-ID: <293614.merged.1709718727@nixpkgs.nixlore.dev>
+In-Reply-To: <293614@nixpkgs.nixlore.dev>
+References: <293614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293714
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293614
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a85303aef29c6a9000a259ed21c9c14a1aa3859e.
+Merged into master as 38e554ef2cf160148f0429a607c5b574659723b7.

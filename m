@@ -1,40 +1,38 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/9]_gnome.gnome-terminal:_3.50.1_=E2=86=92_3.51.91?=
-Date: Wed, 06 Mar 2024 07:11:53 +0000
-Message-ID: <293682.patch.be8ce7e1614d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/9]_gnome.gnome-tweaks:_45.1_=E2=86=92_46.beta?=
+Date: Wed, 06 Mar 2024 07:11:54 +0000
+Message-ID: <293682.patch.0f87e906d567@nixpkgs.nixlore.dev>
 In-Reply-To: <293682@nixpkgs.nixlore.dev>
 References: <293682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293682/commits/be8ce7e1614dc7d229bb6e5696a0fd333697ad02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293682/commits/0f87e906d567fb8271377873023e767fa619ab5a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.50.1...3.51.91
+https://gitlab.gnome.org/GNOME/gnome-tweaks/-/compare/45.1...46.beta
 ---
- pkgs/desktops/gnome/core/gnome-terminal/default.nix | 4 ++--
+ pkgs/desktops/gnome/misc/gnome-tweaks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-terminal/default.nix b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
-index bc524bc800db..56b548723e32 100644
---- a/pkgs/desktops/gnome/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
-@@ -30,14 +30,14 @@
+diff --git a/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix b/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix
+index 54c0a89d30a8..bcd94c7b451a 100644
+--- a/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix
++++ b/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix
+@@ -20,12 +20,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-terminal";
--  version = "3.50.1";
-+  version = "3.51.91";
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-tweaks";
+-  version = "45.1";
++  version = "46.beta";
+   format = "other";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "gnome-terminal";
-     rev = version;
--    sha256 = "sha256-lJAzmz8tvEbr371VtYjlV4+z3cSy4QrmP0vmD5WiJD4=";
-+    sha256 = "sha256-wYCbXqVBgXvYr5TBxxu5oqnta+bCrGqxMOu88JOfHI4=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "lf+n842bHf1eTOvvt1JBn+ohzUBwITla3J8RKFRBbU8=";
++    sha256 = "sha256-uvsXEca24YHqPdujihyqmQckCXLKMVBxrp6UFd5lGFE=";
    };
  
    nativeBuildInputs = [

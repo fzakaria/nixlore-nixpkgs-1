@@ -1,46 +1,37 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Remove top level `with lib;` in docs
-Date: Wed, 06 Mar 2024 18:38:38 +0000
-Message-ID: <293829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Avoid top-level `with lib;` in the code example contained in `doc/languages-frameworks/coq.section.md`
+Date: Wed, 06 Mar 2024 18:38:39 +0000
+Message-ID: <293829.patch.9f8a58026b4a@nixpkgs.nixlore.dev>
+In-Reply-To: <293829@nixpkgs.nixlore.dev>
+References: <293829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829/commits/9f8a58026b4a82bdaf24cdeffcbf8e98ce354984
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242.
-
-This PR changes the examples that promoted those patterns in `doc/` and `nixos/doc/`.
-
-~I also re-styled the examples using the newly-accepted [RFC 166](https://github.com/NixOS/rfcs/pull/166).~ Undone at @drupol's request.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/293829
-base-commit: 1071755417d280fef5f9c2b5bf7cfc1da1853799
+ doc/languages-frameworks/coq.section.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+index 6ca199708377..db3724773345 100644
+--- a/doc/languages-frameworks/coq.section.md
++++ b/doc/languages-frameworks/coq.section.md
+@@ -55,7 +55,13 @@ Here is a simple package example. It is a pure Coq library, thus it depends on C
+ ```nix
+ { lib, mkCoqDerivation, version ? null
+ , coq, mathcomp, mathcomp-finmap, mathcomp-bigenough }:
+-with lib; mkCoqDerivation {
++
++let
++  inherit (lib) licenses maintainers switch;
++  inherit (lib.versions) range;
++in
++
++mkCoqDerivation {
+   /* namePrefix leads to e.g. `name = coq8.11-mathcomp1.11-multinomials-1.5.2` */
+   namePrefix = [ "coq" "mathcomp" ];
+   pname = "multinomials";

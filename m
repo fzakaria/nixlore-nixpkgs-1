@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qtutilities: 6.13.4 -> 6.13.5
-Date: Wed, 06 Mar 2024 01:46:09 +0000
-Message-ID: <293532.c1979930778@nixpkgs.nixlore.dev>
-In-Reply-To: <293532@nixpkgs.nixlore.dev>
-References: <293532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray-qt6: 1.4.13 -> 1.5.0
+Date: Wed, 06 Mar 2024 01:47:38 +0000
+Message-ID: <293551.c1979932145@nixpkgs.nixlore.dev>
+In-Reply-To: <293551@nixpkgs.nixlore.dev>
+References: <293551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293532#issuecomment-1979930778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293551#issuecomment-1979932145
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of https://github.com/NixOS/nixpkgs/pull/293534
+duplicate of https://github.com/NixOS/nixpkgs/pull/293550

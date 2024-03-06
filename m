@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages: add dschrempf as maintainer
-Date: Wed, 06 Mar 2024 20:35:38 +0000
-Message-ID: <289568.merged.1709757338@nixpkgs.nixlore.dev>
-In-Reply-To: <289568@nixpkgs.nixlore.dev>
-References: <289568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: add platforms metadata
+Date: Wed, 06 Mar 2024 20:48:04 +0000
+Message-ID: <289772.c1981754749@nixpkgs.nixlore.dev>
+In-Reply-To: <289772@nixpkgs.nixlore.dev>
+References: <289772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289568
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289772#issuecomment-1981754749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 067eb74ff82da2fb33a22a51a949e1f387b7ff06.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3590

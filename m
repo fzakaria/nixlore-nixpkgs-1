@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-translate: 3.15.2 -> 3.15.3
-Date: Wed, 06 Mar 2024 05:14:01 +0000
-Message-ID: <293670.patch.d11f3df7788e@nixpkgs.nixlore.dev>
-In-Reply-To: <293670@nixpkgs.nixlore.dev>
-References: <293670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_22: 1.22.0 -> 1.22.1
+Date: Wed, 06 Mar 2024 05:25:20 +0000
+Message-ID: <293580.merged.1709702720@nixpkgs.nixlore.dev>
+In-Reply-To: <293580@nixpkgs.nixlore.dev>
+References: <293580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293670/commits/d11f3df7788e53d4e8bd90c560175bc1a58a77ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293580
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index 4f9eb02b5606..2eb65c2a61a2 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.15.2";
-+  version = "3.15.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bUwkR7wviOxeDTpneMPYX6s22iFLk4SxBlmyno259ZQ=";
-+    hash = "sha256-7Vh6HmDPhHw7Gt1rKCVuLRci+nOkKFM09excqTPmFvI=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 0d3d44dbdfb96440c17e11ebafd6d3ec2bd703c2.

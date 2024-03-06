@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dmenu-rs: 5.5.2 -> 5.5.3
-Date: Wed, 06 Mar 2024 03:33:23 +0000
-Message-ID: <268547.c1980016390@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 11:42:01 +0000
+Message-ID: <268547.r1919517083@nixpkgs.nixlore.dev>
 In-Reply-To: <268547@nixpkgs.nixlore.dev>
 References: <268547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268547#issuecomment-1980016390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268547#pullrequestreview-1919517083
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash and mark ready for review when you're done.
+Is this still broken on ARM Linux?

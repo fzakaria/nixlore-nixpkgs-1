@@ -1,25 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-bigquery-datatransfer: 3.15.0 -> 3.15.1
-Date: Wed, 06 Mar 2024 21:44:21 +0000
-Message-ID: <293852.c1981850580@nixpkgs.nixlore.dev>
-In-Reply-To: <293852@nixpkgs.nixlore.dev>
-References: <293852@nixpkgs.nixlore.dev>
+Subject: nvidia-podman: contaminates PATH with a fake "docker" executable; breaks docker-compose
+Date: Wed, 06 Mar 2024 21:45:05 +0000
+Message-ID: <293857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293852#issuecomment-1981850580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293857
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+I've had errors such as 
+```
+$ docker compose
+No help topic for 'compose'
+$ docker-compose 
+...works
+```
+I thought it was this https://stackoverflow.com/questions/66514436/difference-between-docker-compose-and-docker-compose when I found about it but that was a red herring, nixpkgs spelunking showed we have been using the go extension for a while now.
 
-  2 packages marked as broken and skipped:
+Investigating further, I realized that it was because I had the nvidia-podman program installed, which contains a `docker` executable serge that is nothing like pkgs.docker. This is confusing and I suppose a mistake. Can we rename it to something else ?
+cc @SomeoneSerge 
 
-- python312Packages.google-cloud-bigquery-datatransfer
-- python312Packages.google-cloud-bigquery-datatransfer.dist
+On nixos-unstable.
 
-  2 packages built:
-
-- python311Packages.google-cloud-bigquery-datatransfer
-- python311Packages.google-cloud-bigquery-datatransfer.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293857

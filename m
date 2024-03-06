@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kore: unpin openssl_1_1
-Date: Wed, 06 Mar 2024 03:48:32 +0000
-Message-ID: <292644.c1980039652@nixpkgs.nixlore.dev>
-In-Reply-To: <292644@nixpkgs.nixlore.dev>
-References: <292644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynvml: remove dependency on cudatoolkit
+Date: Wed, 06 Mar 2024 04:53:55 +0000
+Message-ID: <293036.merged.1709700835@nixpkgs.nixlore.dev>
+In-Reply-To: <293036@nixpkgs.nixlore.dev>
+References: <293036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292644#issuecomment-1980039652
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293036
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @JohnMH
+Merged into master as 25d314da9abb9ff5f288bab84cd3abdbd5763968.

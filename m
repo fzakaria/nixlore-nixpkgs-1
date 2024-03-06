@@ -1,76 +1,148 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Remove top level `with lib;` and `with import ...` in `pkgs/top-level/`
-Date: Wed, 06 Mar 2024 19:51:36 +0000
-Message-ID: <293835@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] Avoid `with lib;` at the top level in pkgs/top-level/release-lib.nix
+Date: Wed, 06 Mar 2024 19:51:37 +0000
+Message-ID: <293835.patch.a7cdb7f2b12c@nixpkgs.nixlore.dev>
+In-Reply-To: <293835@nixpkgs.nixlore.dev>
+References: <293835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835/commits/a7cdb7f2b12c6f14facdef2cd9a10efd1f407918
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This drops the following attributes:
 
-Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is, or ought to be, no functional change contained in this PR, even though https://github.com/NixOS/nixpkgs/pull/293835/commits/83339e48d0fdabc4590507329600195f01e4dcb1 drops a few internal names from `release-lib.nix`.
+1. _mapTestOnHelper
+2. crossMaintainers
+3. mkPkgsFor
 
-This PR changes the files that used top-level `with lib;` and `with import ...;` in the `pkgs/top-level/` directory.
-
-Here's what remains:
-
-```
-$ rg --sort=path '^with' pkgs/top-level/
-pkgs/top-level/aliases.nix
-20:with self;
-
-pkgs/top-level/all-packages.nix
-11:with pkgs;
-
-pkgs/top-level/emscripten-packages.nix
-3:with pkgs;
-
-pkgs/top-level/java-packages.nix
-3:with pkgs;
-
-pkgs/top-level/linux-kernels.nix
-22:with linuxKernel;
-
-pkgs/top-level/metrics.nix
-3:with pkgs;
-
-pkgs/top-level/perl-packages.nix
-23:with self; {
-
-pkgs/top-level/python-aliases.nix
-3:with self;
-
-pkgs/top-level/python2-packages.nix
-7:with self; with super; {
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As they were only used in this file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/293835
-base-commit: 69ac79b3ffd2d8c2e8ab053ab11a8311649f35e8
+ pkgs/top-level/release-lib.nix | 65 ++++++++++++++++++++++++++--------
+ 1 file changed, 50 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index 38e6f8072776..9f2886895689 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -7,13 +7,33 @@
+ 
+ let
+   lib = import ../../lib;
+-in with lib;
+-
+-rec {
+-
+-  pkgs = packageSet (lib.recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+-  inherit lib;
+ 
++  inherit (lib)
++    addMetaAttrs
++    any
++    derivations
++    filter
++    flip
++    genAttrs
++    getAttrFromPath
++    hydraJob
++    id
++    isDerivation
++    lists
++    maintainers
++    mapAttrs
++    mapAttrs'
++    mapAttrsRecursive
++    matchAttrs
++    meta
++    nameValuePair
++    platforms
++    recursiveUpdate
++    subtractLists
++    systems
++    ;
++
++  pkgs = packageSet (recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+ 
+   hydraJob' = if scrubJobs then hydraJob else id;
+ 
+@@ -57,8 +77,8 @@ rec {
+ 
+   # More poor man's memoisation
+   pkgsForCross = let
+-    examplesByConfig = lib.flip lib.mapAttrs'
+-      lib.systems.examples
++    examplesByConfig = flip mapAttrs'
++      systems.examples
+       (_: crossSystem: nameValuePair crossSystem.config {
+         inherit crossSystem;
+         pkgsFor = mkPkgsFor crossSystem;
+@@ -68,7 +88,7 @@ rec {
+     candidate = examplesByConfig.${crossSystem.config} or null;
+   in if crossSystem == null
+       then native
+-    else if candidate != null && lib.matchAttrs crossSystem candidate.crossSystem
++    else if candidate != null && matchAttrs crossSystem candidate.crossSystem
+       then candidate.pkgsFor
+     else mkPkgsFor crossSystem; # uncached fallback
+ 
+@@ -80,12 +100,12 @@ rec {
+   # This is written in a funny way so that we only elaborate the systems once.
+   supportedMatches = let
+       supportedPlatforms = map
+-        (system: lib.systems.elaborate { inherit system; })
++        (system: systems.elaborate { inherit system; })
+         supportedSystems;
+     in metaPatterns: let
+       anyMatch = platform:
+-        lib.any (lib.meta.platformMatch platform) metaPatterns;
+-      matchingPlatforms = lib.filter anyMatch supportedPlatforms;
++        any (meta.platformMatch platform) metaPatterns;
++      matchingPlatforms = filter anyMatch supportedPlatforms;
+     in map ({ system, ...}: system) matchingPlatforms;
+ 
+ 
+@@ -135,7 +155,6 @@ rec {
+     (path: metaPatterns: testOnCross crossSystem metaPatterns
+       (pkgs: f (getAttrFromPath path pkgs)));
+ 
+-
+   /* Similar to the testOn function, but with an additional 'crossSystem'
+    * parameter for packageSet', defining the target platform for cross builds,
+    * and triggering the build of the host derivation. */
+@@ -148,7 +167,7 @@ rec {
+   packagePlatforms = mapAttrs (name: value:
+       if isDerivation value then
+         value.meta.hydraPlatforms
+-          or (lib.subtractLists (value.meta.badPlatforms or [])
++          or (subtractLists (value.meta.badPlatforms or [])
+                (value.meta.platforms or [ "x86_64-linux" ]))
+       else if value.recurseForDerivations or false || value.recurseForRelease or false then
+         packagePlatforms value
+@@ -156,8 +175,24 @@ rec {
+         []
+     );
+ 
+-
++in {
+   /* Common platform groups on which to test packages. */
+   inherit (platforms) unix linux darwin cygwin all mesaPlatforms;
+ 
++  inherit
++    assertTrue
++    forAllSystems
++    forMatchingSystems
++    hydraJob'
++    lib
++    mapTestOn
++    mapTestOnCross
++    packagePlatforms
++    pkgs
++    pkgsFor
++    pkgsForCross
++    supportedMatches
++    testOn
++    testOnCross
++    ;
+ }

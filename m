@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dmenu-rs: 5.5.2 -> 5.5.3
-Date: Wed, 06 Mar 2024 02:56:48 +0000
-Message-ID: <268547.rc1513751023@nixpkgs.nixlore.dev>
-In-Reply-To: <268547.patch.3fae0e206d53@nixpkgs.nixlore.dev>
-References: <268547@nixpkgs.nixlore.dev> <268547.patch.3fae0e206d53@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 03:20:12 +0000
+Message-ID: <268547.rc1513763795@nixpkgs.nixlore.dev>
+In-Reply-To: <268547.rc1513751023@nixpkgs.nixlore.dev>
+References: <268547@nixpkgs.nixlore.dev> <268547.rc1513751023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268547#discussion_r1513751023
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268547#discussion_r1513763795
+X-GitHub-Login: benjaminedwardwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      owner = "Shizcow";
 >      repo = pname;
 
-```suggestion
-    repo = "dmenu-rs";
-```
-#277994
+Thanks for including the justification! Committing ...

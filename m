@@ -1,53 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rar: 6.24 -> 7.00
-Date: Wed, 06 Mar 2024 11:24:01 +0000
-Message-ID: <293743.patch.a2ce8e0d8acd@nixpkgs.nixlore.dev>
-In-Reply-To: <293743@nixpkgs.nixlore.dev>
-References: <293743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotosocial: 0.13.3 -> 0.14.0
+Date: Wed, 06 Mar 2024 11:24:47 +0000
+Message-ID: <293744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293743/commits/a2ce8e0d8acdeace3f9f9a7254dcea9730cb330b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293744
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/rar/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/archivers/rar/default.nix b/pkgs/tools/archivers/rar/default.nix
-index 168316813f76..3799afd736ef 100644
---- a/pkgs/tools/archivers/rar/default.nix
-+++ b/pkgs/tools/archivers/rar/default.nix
-@@ -6,25 +6,25 @@
- }:
- 
- let
--  version = "6.24";
-+  version = "7.00";
-   downloadVersion = lib.replaceStrings [ "." ] [ "" ] version;
-   # Use `./update.sh` to generate the entries below
-   srcs = {
-     i686-linux = {
-       url = "https://www.rarlab.com/rar/rarlinux-x32-${downloadVersion}.tar.gz";
--      hash = "sha256-aacgJH0iJLRNEaZuVyzl/FxZgSnW3dIZFUfaqt0l88M=";
-+      hash = "sha256-5y2BaclEKLUpZayqzilaLPcYi0dZkKpn99n5E+Z5lOo=";
-     };
-     x86_64-linux = {
-       url = "https://www.rarlab.com/rar/rarlinux-x64-${downloadVersion}.tar.gz";
--      hash = "sha256-iOIqjoQSXJR2N7vyjHRuM4oKYyedgPn51zc2A4ddses=";
-+      hash = "sha256-Hbv68alpeCbuHFLP36EGZ/9nE1ANlpJjg6h3Gz7u4iI=";
-     };
-     aarch64-darwin = {
-       url = "https://www.rarlab.com/rar/rarmacos-arm-${downloadVersion}.tar.gz";
--      hash = "sha256-2r4zWDT7Xw/CNvA7oNEsGfrXJDzFa5gNthIB/5TYR5U=";
-+      hash = "sha256-icfpbU/UkysY4Z2wHDMWy1FnuqYkDJeDkF8yUrZuMUM=";
-     };
-     x86_64-darwin = {
-       url = "https://www.rarlab.com/rar/rarmacos-x64-${downloadVersion}.tar.gz";
--      hash = "sha256-4vENPNfMpQstsm9+8+glHPK9fAlDmnHWbCHW+HUwSX4=";
-+      hash = "sha256-/ImdlFyCCKU1/1XluAxCz11lge7+EoIE1zjBL9c2IQc=";
-     };
-   };
-   manSrc = fetchurl {
+Update `gotosocial` to latest 0.14.0 release (Spoiled Sloth). [See changelog](https://github.com/superseriousbusiness/gotosocial/releases/tag/v0.14.0).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293744
+base-commit: fcb58d12a84794d45640a466f3cac9e85a19214e

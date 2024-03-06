@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: drop obsolete configure option
-Date: Wed, 06 Mar 2024 09:28:42 +0000
-Message-ID: <289948.c1980439723@nixpkgs.nixlore.dev>
-In-Reply-To: <289948@nixpkgs.nixlore.dev>
-References: <289948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: 3.0.0 -> 3.1.0
+Date: Wed, 06 Mar 2024 12:37:13 +0000
+Message-ID: <289941.c1980778358@nixpkgs.nixlore.dev>
+In-Reply-To: <289941@nixpkgs.nixlore.dev>
+References: <289941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289948#issuecomment-1980439723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289941#issuecomment-1980778358
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/8
+Unfortunately this update broke stuff due to https://github.com/leanprover/elan/pull/121 interacting badly with the generated wrapper: https://leanprover.zulipchat.com/#narrow/stream/270676-lean4/topic/elan.203.2E1.2E0.2F3.2E1.2E1.20on.20Nixpkgs

@@ -1,58 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aliyun-python-sdk-core: 2.14.0 -> 2.15.0
-Date: Wed, 06 Mar 2024 17:38:46 +0000
-Message-ID: <293820.c1981438282@nixpkgs.nixlore.dev>
-In-Reply-To: <293820@nixpkgs.nixlore.dev>
-References: <293820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.knot: test zone transfer over quic
+Date: Wed, 06 Mar 2024 17:40:32 +0000
+Message-ID: <293821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293820#issuecomment-1981438282
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293821
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+https://github.com/NixOS/nixpkgs/pull/293693#issuecomment-1981080978
 
-  40 packages built:
+## Things done
 
-- python311Packages.aiooss2
-- python311Packages.aiooss2.dist
-- python311Packages.aliyun-python-sdk-cdn
-- python311Packages.aliyun-python-sdk-cdn.dist
-- python311Packages.aliyun-python-sdk-config
-- python311Packages.aliyun-python-sdk-config.dist
-- python311Packages.aliyun-python-sdk-core
-- python311Packages.aliyun-python-sdk-core.dist
-- python311Packages.aliyun-python-sdk-dbfs
-- python311Packages.aliyun-python-sdk-dbfs.dist
-- python311Packages.aliyun-python-sdk-iot
-- python311Packages.aliyun-python-sdk-iot.dist
-- python311Packages.aliyun-python-sdk-kms
-- python311Packages.aliyun-python-sdk-kms.dist
-- python311Packages.aliyun-python-sdk-sts
-- python311Packages.aliyun-python-sdk-sts.dist
-- python311Packages.oss2
-- python311Packages.oss2.dist
-- python311Packages.ossfs
-- python311Packages.ossfs.dist
-- python312Packages.aiooss2
-- python312Packages.aiooss2.dist
-- python312Packages.aliyun-python-sdk-cdn
-- python312Packages.aliyun-python-sdk-cdn.dist
-- python312Packages.aliyun-python-sdk-config
-- python312Packages.aliyun-python-sdk-config.dist
-- python312Packages.aliyun-python-sdk-core
-- python312Packages.aliyun-python-sdk-core.dist
-- python312Packages.aliyun-python-sdk-dbfs
-- python312Packages.aliyun-python-sdk-dbfs.dist
-- python312Packages.aliyun-python-sdk-iot
-- python312Packages.aliyun-python-sdk-iot.dist
-- python312Packages.aliyun-python-sdk-kms
-- python312Packages.aliyun-python-sdk-kms.dist
-- python312Packages.aliyun-python-sdk-sts
-- python312Packages.aliyun-python-sdk-sts.dist
-- python312Packages.oss2
-- python312Packages.oss2.dist
-- python312Packages.ossfs
-- python312Packages.ossfs.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293821
+base-commit: 012faf046f49d342a31a05cbf15f7ab0af769b70

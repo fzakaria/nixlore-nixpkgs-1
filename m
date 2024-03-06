@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_9: init at 9.0.0-preview.1
-Date: Wed, 06 Mar 2024 00:36:10 +0000
-Message-ID: <290636.c1979870051@nixpkgs.nixlore.dev>
-In-Reply-To: <290636@nixpkgs.nixlore.dev>
-References: <290636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] goimapnotify: 2.3.9 -> 2.3.11
+Date: Wed, 06 Mar 2024 02:07:09 +0000
+Message-ID: <290567.c1979949043@nixpkgs.nixlore.dev>
+In-Reply-To: <290567@nixpkgs.nixlore.dev>
+References: <290567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290636#issuecomment-1979870051
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290567#issuecomment-1979949043
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be ready to go now.  FYI @GGG-KILLER
+Thanks for the scrutiny and feedback!

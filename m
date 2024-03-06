@@ -1,18 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: bundle treesitter parser for wrapper
-Date: Wed, 06 Mar 2024 17:45:56 +0000
-Message-ID: <291678.c1981458057@nixpkgs.nixlore.dev>
-In-Reply-To: <291678@nixpkgs.nixlore.dev>
-References: <291678@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tuxedo-drivers
+Date: Wed, 06 Mar 2024 19:05:59 +0000
+Message-ID: <291669.c1981588433@nixpkgs.nixlore.dev>
+In-Reply-To: <291669@nixpkgs.nixlore.dev>
+References: <291669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291678#issuecomment-1981458057
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291669#issuecomment-1981588433
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's because nvim-treesitter brings more recent queries than the grammars installed by neovim-unwrapped so if you use nvim-treesitter, you must also install the grammars specified by nvim-treesitter that match the queries else you use the stable grammars with unstable queries, which results in the errors you see.
-Treesitter support is experimental, we should not deteriorate the stable package for the sake of advanced users.
+> @CutestNekoAqua
+> 
+> > @blanky0230 do you want to stay maintainer for tuxedo-drivers too? Currently working on that pkg.
+> 
+> Feel free to set yourself as maintainer if you wanna take over. Don't really get to use my tuxedo-device often these days, last time actually just to test a PR. So feel free :)
 
-Are you sure you need nvim-treesitter anyway ? the goal for it is to become a lspconfig-like, aka just a list of grammars without any code. You should be able to have a working setup with neovim unstable. If you insist on keeping nvim-treesitter, install up-to-date grammars (either via `:TSInstall` or           via nix with `pkgs.vimPlugins.nvim-treesitter.grammarPlugins.FILETYPE`)/
+Oki, I will take over :)

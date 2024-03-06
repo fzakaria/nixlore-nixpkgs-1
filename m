@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: 1.21.7 -> 1.21.8
-Date: Wed, 06 Mar 2024 08:48:58 +0000
-Message-ID: <293563.c1980363872@nixpkgs.nixlore.dev>
-In-Reply-To: <293563@nixpkgs.nixlore.dev>
-References: <293563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellFull: 0.90.1 -> 0.91.0
+Date: Wed, 06 Mar 2024 08:49:09 +0000
+Message-ID: <293663.c1980364173@nixpkgs.nixlore.dev>
+In-Reply-To: <293663@nixpkgs.nixlore.dev>
+References: <293663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293563#issuecomment-1980363872
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293663#issuecomment-1980364173
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+@happysalada Can you please work your magic? :)

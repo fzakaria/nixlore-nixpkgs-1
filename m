@@ -1,15 +1,15 @@
-From: "mkacer" <mkacer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazarus 2.2.2 -> 3.2
-Date: Wed, 06 Mar 2024 15:59:25 +0000
-Message-ID: <293623.reopened.1709740765@nixpkgs.nixlore.dev>
-In-Reply-To: <293623@nixpkgs.nixlore.dev>
-References: <293623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disko: 1.3.0 -> 1.4.0
+Date: Wed, 06 Mar 2024 15:59:45 +0000
+Message-ID: <293740.merged.1709740785@nixpkgs.nixlore.dev>
+In-Reply-To: <293740@nixpkgs.nixlore.dev>
+References: <293740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293623
-X-GitHub-Login: mkacer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293740
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 6077b9c13d73f301a4225a909d2bc6bd060b407c.

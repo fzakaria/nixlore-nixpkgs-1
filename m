@@ -1,50 +1,32 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 13.0.10 -> 13.0.11
-Date: Wed, 06 Mar 2024 16:06:47 +0000
-Message-ID: <293810.patch.a1f2dbfacd97@nixpkgs.nixlore.dev>
-In-Reply-To: <293810@nixpkgs.nixlore.dev>
-References: <293810@nixpkgs.nixlore.dev>
+Subject: Package request: suyu
+Date: Wed, 06 Mar 2024 16:15:09 +0000
+Message-ID: <293811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293810/commits/a1f2dbfacd97e8f8abf4c5c16d3934ac9275f93b
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293811
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-13011/
----
- .../networking/browsers/tor-browser/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
-index c453113394ca..41d22dc39aa3 100644
---- a/pkgs/applications/networking/browsers/tor-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser/default.nix
-@@ -101,7 +101,7 @@ lib.warnIf (useHardenedMalloc != null)
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "13.0.10";
-+  version = "13.0.11";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -111,7 +111,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-/Lpz8R2NvMuV+3NzBy7gC/vWheHliNm9thQQw/9bkuw=";
-+      hash = "sha256-a8BAesBp85oaHJrkQYcYufH9cy7OrFrfnljZZrFPlGE=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -121,7 +121,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-zDiXXNRik/R3DBQEWBuXD31MI+Kg4UL1KK6em+JtyCs=";
-+      hash = "sha256-cyZnLcJmXNjBJhBLwBoW09K6dsT6Og+h0ufc4/6zxac=";
-     };
-   };
- 
+Suyu (pronounced "Sue You" *wink wink*) is written in C++ with portability in mind, and we actively maintain builds for Windows, Linux and Android.
+
+**Metadata**
+
+* homepage URL: https://suyu.dev/
+* source URL: https://git.suyu.dev/suyu/suyu/src/branch/dev
+* license: GPLv3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/293811

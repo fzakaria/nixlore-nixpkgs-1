@@ -1,15 +1,24 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opensc: 0.24.0 -> 0.25.0
-Date: Wed, 06 Mar 2024 15:25:23 +0000
-Message-ID: <293711.c1981127746@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 15:25:36 +0000
+Message-ID: <293711.c1981128401@nixpkgs.nixlore.dev>
 In-Reply-To: <293711@nixpkgs.nixlore.dev>
 References: <293711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293711#issuecomment-1981127746
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293711#issuecomment-1981128401
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the backport: https://github.com/NixOS/nixpkgs/pull/293788
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-293711-to-release-23.11 origin/release-23.11
+cd .worktree/backport-293711-to-release-23.11
+git switch --create backport-293711-to-release-23.11
+git cherry-pick -x 3d726897d2c44dbf58e86e0e9c6b76bc68b0bfc3
+```

@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: 0.9.0 -> 0.9.1
-Date: Wed, 06 Mar 2024 22:34:26 +0000
-Message-ID: <293805.merged.1709764466@nixpkgs.nixlore.dev>
-In-Reply-To: <293805@nixpkgs.nixlore.dev>
-References: <293805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.1.1 -> 4.1.2
+Date: Wed, 06 Mar 2024 22:34:31 +0000
+Message-ID: <293787.c1981970699@nixpkgs.nixlore.dev>
+In-Reply-To: <293787@nixpkgs.nixlore.dev>
+References: <293787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293805
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293787#issuecomment-1981970699
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cb63d96165aca51025721acc199ef19cab9d768.
+> > Can we mark it as broken for that arch?
+> 
+> The breakage seems to be caused by `vmTools`, which is only used to build images for `passthru.tests`.
+> 
+> The breakage of a `passthru.tests` test case doesn't sound sufficient to mark a package as broken.
+
+Is there an open issue for that?

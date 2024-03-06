@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: remove obsolete proj-datumgrid dependency
-Date: Wed, 06 Mar 2024 09:28:46 +0000
-Message-ID: <290654.c1980439846@nixpkgs.nixlore.dev>
-In-Reply-To: <290654@nixpkgs.nixlore.dev>
-References: <290654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_9: init at 9.0.0-preview.1
+Date: Wed, 06 Mar 2024 11:10:31 +0000
+Message-ID: <290636.r1919447291@nixpkgs.nixlore.dev>
+In-Reply-To: <290636@nixpkgs.nixlore.dev>
+References: <290636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290654#issuecomment-1980439846
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290636#pullrequestreview-1919447291
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/8
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>

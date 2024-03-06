@@ -1,17 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_[gnome-46]_fixup!_glib:_2.78.4_=E2=86=92_2.80.0?=
-Date: Wed, 06 Mar 2024 07:13:17 +0000
-Message-ID: <293682.c1980225748@nixpkgs.nixlore.dev>
-In-Reply-To: <293682@nixpkgs.nixlore.dev>
-References: <293682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiness: 0.2.1 -> 0.3.0
+Date: Wed, 06 Mar 2024 07:13:18 +0000
+Message-ID: <293612.merged.1709709198@nixpkgs.nixlore.dev>
+In-Reply-To: <293612@nixpkgs.nixlore.dev>
+References: <293612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293682#issuecomment-1980225748
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293612
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build glib
-@ofborg build glib.passthru.tests
-@ofborg build gtk3
+Merged into master as bf547c0ca7db79ed3a7ede19664016eac210099a.

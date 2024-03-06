@@ -1,21 +1,29 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cilium-cli: 0.15.22 -> 0.15.23
-Date: Tue, 05 Mar 2024 16:44:30 +0000
-Message-ID: <290219.r1917568948@nixpkgs.nixlore.dev>
-In-Reply-To: <290219@nixpkgs.nixlore.dev>
-References: <290219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: wrap with x11 libraries
+Date: Wed, 06 Mar 2024 01:46:02 +0000
+Message-ID: <290409.rc1513706704@nixpkgs.nixlore.dev>
+In-Reply-To: <290409.rc1511992420@nixpkgs.nixlore.dev>
+References: <290409@nixpkgs.nixlore.dev> <290409.rc1511992420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290219#pullrequestreview-1917568948
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290409#discussion_r1513706704
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/onagre/default.nix b/pkgs/applications/misc/onagre/default.nix
+> @@ -5,31 +5,40 @@
+> [...]
+> -  nativeBuildInputs = [ cmake pkgconf ];
+> +  nativeBuildInputs = [ cmake pkgconf makeWrapper ];
+>    buildInputs = [ freetype expat ];
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/onagre \
+> +      --prefix LD_LIBRARY_PATH ":" ${lib.makeLibraryPath [ libX11 libXcursor libXi libXrandr ]} \
+> +      --prefix PATH : ${pop-launcher}/bin
 
-Sorry for the delay.
+Therefore it deserves a fixup on pop-launcher!
 
-Diff and ofborg LGTM. Thanks!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+But let's ignore this for now.

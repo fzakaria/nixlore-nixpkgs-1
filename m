@@ -1,27 +1,29 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Wed, 06 Mar 2024 14:45:42 +0000
-Message-ID: <288644.rc1514608308@nixpkgs.nixlore.dev>
-In-Reply-To: <288644.rc1512944699@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev> <288644.rc1512944699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halloy: run under wayland, if available
+Date: Wed, 06 Mar 2024 19:01:47 +0000
+Message-ID: <289013.c1981582046@nixpkgs.nixlore.dev>
+In-Reply-To: <289013@nixpkgs.nixlore.dev>
+References: <289013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1514608308
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289013#issuecomment-1981582046
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zluda/package.nix b/pkgs/by-name/zl/zluda/package.nix
-> @@ -40,16 +40,28 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> +  # vergen panics if the .git directory isn't present
-> +  # Disable vergen and manually set env
-> +  postPatch = ''
-> +    substituteInPlace zluda/build.rs \
-> +      --replace-fail 'vergen(Config::default())' 'Some(())'
-> +    '';
-> +  env.VERGEN_GIT_SHA = "1b9ba2b2333746c5e2b05a2bf24fa6ec3828dcdf-nix";
+Result of `nixpkgs-review pr 289013` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@SomeoneSerge opinions about the above? Is it risky cache-wise to use all zeroes or would it be ok idea to use non-SHA custom version string?
+  1 package failed to build:
+
+- halloy
+
+Compilation failed due to:
+```
+  warning: mac-notification-sys@0.5.6: In file included from objc/notify.m:1:
+  warning: mac-notification-sys@0.5.6: objc/notify.h:1:9: fatal error: 'Cocoa/Cocoa.h' file not found
+  warning: mac-notification-sys@0.5.6: #import <Cocoa/Cocoa.h>
+  warning: mac-notification-sys@0.5.6:         ^~~~~~~~~~~~~~~
+  warning: mac-notification-sys@0.5.6: 1 error generated.
+```
+It seems `darwin.apple_sdk.frameworks.Cocoa` is missing from `buildInputs` for darwin…

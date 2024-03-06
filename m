@@ -1,50 +1,48 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "Viktor Kleen" <viktor@kleen.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: Only include systemd-boot-random-seed if the unit exists
-Date: Wed, 06 Mar 2024 10:11:06 +0000
-Message-ID: <293720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: Only include systemd-boot-random-seed if the unit exists
+Date: Wed, 06 Mar 2024 10:11:07 +0000
+Message-ID: <293720.patch.0aed32b9dd2a@nixpkgs.nixlore.dev>
+In-Reply-To: <293720@nixpkgs.nixlore.dev>
+References: <293720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293720/commits/0aed32b9dd2a4118336c31742fed0262bd381d0b
 X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The unit file is only present if systemd was built with bootloader support.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] powerpc64le-linux
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix      | 2 +-
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293720
-base-commit: a988b0af08d59f193a1104a146b732b5293f06a2
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 49090423e078..a8885aee78f2 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -97,7 +97,7 @@ let
+ 
+       # Maintaining state across reboots.
+       "systemd-random-seed.service"
+-      "systemd-boot-random-seed.service"
++      ] ++ (optional cfg.package.withBootloader "systemd-boot-random-seed.service") ++ [
+       "systemd-backlight@.service"
+       "systemd-rfkill.service"
+       "systemd-rfkill.socket"
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 064c465bd6e3..6660bbb521fc 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -851,8 +851,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # needed - and therefore `interfaceVersion` should be incremented.
+     interfaceVersion = 2;
+ 
+-    inherit withCryptsetup withHostnamed withImportd withKmod withLocaled
+-      withMachined withPortabled withTimedated withUtmp util-linux kmod kbd;
++    inherit withBootloader withCryptsetup withHostnamed withImportd withKmod
++      withLocaled withMachined withPortabled withTimedated withUtmp util-linux kmod kbd;
+ 
+     tests = {
+       inherit (nixosTests)

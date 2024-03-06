@@ -1,15 +1,22 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/your_spotify: init at 1.10.1
-Date: Wed, 06 Mar 2024 17:06:25 +0000
-Message-ID: <293817.c1981369589@nixpkgs.nixlore.dev>
-In-Reply-To: <293817@nixpkgs.nixlore.dev>
-References: <293817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dask-awkward: 2024.2.0 -> 2024.3.0
+Date: Wed, 06 Mar 2024 17:07:30 +0000
+Message-ID: <293806.c1981371711@nixpkgs.nixlore.dev>
+In-Reply-To: <293806@nixpkgs.nixlore.dev>
+References: <293806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293817#issuecomment-1981369589
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293806#issuecomment-1981371711
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly the upstream mongo does not compile currently. I've tested it with a binary mongodb using the prebuild debian packages but this probably can't  be upstreamed and since the package depends on mongodb this means it can't be tested using current nixpkgs.
+Result of `nixpkgs-review pr 293806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist

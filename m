@@ -1,89 +1,119 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.google-api-python-client: 2.109.0 -> 2.120.0
-Date: Wed, 06 Mar 2024 17:38:54 +0000
-Message-ID: <293471.c1981438675@nixpkgs.nixlore.dev>
-In-Reply-To: <293471@nixpkgs.nixlore.dev>
-References: <293471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chromium: add the ability to set initial preferences
+Date: Wed, 06 Mar 2024 18:00:41 +0000
+Message-ID: <293251.c1981482495@nixpkgs.nixlore.dev>
+In-Reply-To: <293251@nixpkgs.nixlore.dev>
+References: <293251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293471#issuecomment-1981438675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293251#issuecomment-1981482495
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`nixpkgs-review` is happy :)
 
-  14 packages marked as broken and skipped:
+Just one more thing:
+You need to squash/rebase your last commit into your first commit.
+As per our [commit conventions](https://github.com/NixOS/nixpkgs/blob/58ae79ea707579c40102ddf62d84b902a987c58b/CONTRIBUTING.md#commit-conventions) we don't have "fix up" commits but rather just rebase and force push all the time.
 
-- python312Packages.beancount
-- python312Packages.beancount-docverif
-- python312Packages.beancount-docverif.dist
-- python312Packages.beancount.dist
-- python312Packages.certbot-dns-google
-- python312Packages.certbot-dns-google.dist
-- python312Packages.gcsa
-- python312Packages.gcsa.dist
-- python312Packages.goobook
-- python312Packages.goobook.dist
-- python312Packages.google-api-python-client
-- python312Packages.google-api-python-client.dist
-- python312Packages.pydrive2
-- python312Packages.pydrive2.dist
+I'll mark your PR as draft until that's done, so if the rebase goes sideways (happens from time to time), GitHub won't mass-ping all codeowners.
 
-  2 packages failed to build:
+If you need help or have questions let me know.
 
-- gam
-- gyb
+PS: Do you want this change to be backported to `23.11` stable as well?
 
-  49 packages built:
+---
 
-- beancount (python311Packages.beancount)
-- beancount.dist (python311Packages.beancount.dist)
-- certbot-full
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- fava
-- fava.dist
-- gcalcli
-- gcalcli.dist
-- gcp-scanner
-- gcp-scanner.dist
-- git-annex-remote-googledrive
-- git-annex-remote-googledrive.dist
-- goobook (python311Packages.goobook)
-- goobook.dist (python311Packages.goobook.dist)
-- home-assistant-component-tests.google_mail
-- home-assistant-component-tests.google_tasks
-- lbdb
-- ledger2beancount
-- lieer
-- lieer.dist
-- parsedmarc (python311Packages.parsedmarc)
-- parsedmarc.dist (python311Packages.parsedmarc.dist)
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- prowler
-- prowler.dist
-- python311Packages.beancount-docverif
-- python311Packages.beancount-docverif.dist
-- python311Packages.certbot-dns-google
-- python311Packages.certbot-dns-google.dist
-- python311Packages.drivelib
-- python311Packages.drivelib.dist
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.gcsa
-- python311Packages.gcsa.dist
-- python311Packages.google-api-python-client
-- python311Packages.google-api-python-client.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.pydrive2
-- python311Packages.pydrive2.dist
-- python311Packages.weboob
-- python311Packages.weboob.dist
+Result of `nixpkgs-review pr 293251` run on x86_64-linux [1]([github.com/Mic92/nixpkgs-review](https://github.com/Mic92/nixpkgs-review))
+
+  2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package failed to build:
+
+- redisinsight
+
+  73 packages built:
+
+- authy
+- aws-azure-login
+- bilibili
+- bitwarden-desktop
+- bitwarden-directory-connector
+- bruno
+- camunda-modeler
+- chromium
+- chromium.sandbox
+- deltachat-desktop
+- drawio
+- drawio-headless
+- electron (electron_28)
+- electron_26
+- electron_27
+- element-desktop
+- element-desktop-wayland
+- fast-cli
+- freetube
+- headset
+- heroic
+- heroic-unwrapped
+- itch
+- jitsi-meet-electron
+- logseq
+- mattermost-desktop
+- mermaid-cli
+- mermaid-filter
+- micropad
+- morgen
+- nix-tour
+- obsidian
+- open-stage-control
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- percollate
+- playwright-test
+- pocket-casts
+- podman-desktop
+- pritunl-client
+- puppeteer-cli
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- r2modman
+- revolt-desktop
+- sharedown
+- sitespeed-io
+- standardnotes
+- stretchly
+- super-productivity
+- teams-for-linux
+- terra-station
+- thedesk
+- threema-desktop
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vesktop
+- vhs
+- vieb
+- wayback
+- webcord
+- webcord-vencord
+- webtorrent_desktop
+- youtube-music

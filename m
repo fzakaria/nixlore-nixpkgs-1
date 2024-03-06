@@ -1,31 +1,23 @@
-From: "HaskellHegemonie" <HaskellHegemonie@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: emojicode
-Date: Wed, 06 Mar 2024 19:36:18 +0000
-Message-ID: <293834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: 3.67 -> 4.13
+Date: Wed, 06 Mar 2024 19:36:28 +0000
+Message-ID: <293828.rc1515060027@nixpkgs.nixlore.dev>
+In-Reply-To: <293828.patch.0d1ecdafe58e@nixpkgs.nixlore.dev>
+References: <293828@nixpkgs.nixlore.dev> <293828.patch.0d1ecdafe58e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293834
-X-GitHub-Login: HaskellHegemonie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293828#discussion_r1515060027
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Emojicode is an open source, high-level, multi-paradigm programming language consisting of emojis. It features Object-Orientation, Optionals, Generics and Closures.
+> diff --git a/pkgs/applications/networking/instant-messengers/nchat/default.nix b/pkgs/applications/networking/instant-messengers/nchat/default.nix
+> @@ -30,10 +32,6 @@ stdenv.mkDerivation rec {
+>      zlib
+>    ] ++ lib.optionals stdenv.isDarwin [ AppKit Cocoa Foundation ];
+>  
+> -  cmakeFlags = [
+> -    "-DHAS_WHATSAPP=OFF" # go module build required
 
-**Metadata**
-
-* homepage URL: <https://www.emojicode.org>
-* source URL: <https://github.com/emojicode/emojicode>
-* license: Artistic License 2.0
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293834
+Why? It's still ON by default https://github.com/d99kris/nchat/blob/15b08991bfd8ac10440934691a036bd4a959f4dd/CMakeLists.txt#L46

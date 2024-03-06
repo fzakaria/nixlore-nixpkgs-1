@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Wed, 06 Mar 2024 22:56:52 +0000
-Message-ID: <293058.rc1515260281@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.rc1515176244@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.rc1515176244@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 22:57:44 +0000
+Message-ID: <293058.rc1515260978@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1512969975@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1512969975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1515260281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1515260978
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
 > @@ -0,0 +1,122 @@
 > [...]
-> +  buildInputs = [
-> +    avahi
-> +    boost
-> +    cudaPackages.cuda_cudart
-> +    eigen
-> +    ffmpeg
-> +    freetype
-> +    git
+> +
+> +  meta = with lib; {
+> +    description = "An OpenXR streaming application to a standalone headset";
+> +    homepage = "https://github.com/Meumeu/WiVRn/";
+> +    changelog = "https://github.com/Meumeu/WiVRn/releases/tag/v${version}";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ passivelemon ];
+> +    platforms = [ "x86_64-linux" ];
 
-I think we're saying the same thing:)
+Pretty much, I guess. Users and hydra

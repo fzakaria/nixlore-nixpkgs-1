@@ -1,17 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] med: init at 3.10.1
-Date: Tue, 05 Mar 2024 18:37:53 +0000
-Message-ID: <279618.r1917845569@nixpkgs.nixlore.dev>
-In-Reply-To: <279618@nixpkgs.nixlore.dev>
-References: <279618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: init at 1.2.35
+Date: Wed, 06 Mar 2024 14:28:38 +0000
+Message-ID: <279891.r1919910695@nixpkgs.nixlore.dev>
+In-Reply-To: <279891@nixpkgs.nixlore.dev>
+References: <279891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279618#pullrequestreview-1917845569
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279891#pullrequestreview-1919910695
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Now squash the commits.
+
+Besides LGTM.
+
+Result of `nixpkgs-review pr 279891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rosa

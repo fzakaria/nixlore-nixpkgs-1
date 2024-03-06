@@ -1,33 +1,44 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Avoid top-level `with lib;` in the code example contained in `doc/functions/generators.section.md`
-Date: Wed, 06 Mar 2024 18:38:40 +0000
-Message-ID: <293829.patch.ceb134d2eafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Avoid top-level `with lib;` in code examples in `nixos/doc/manual/development/writing-modules.chapter.md`
+Date: Wed, 06 Mar 2024 18:38:41 +0000
+Message-ID: <293829.patch.a343542058d8@nixpkgs.nixlore.dev>
 In-Reply-To: <293829@nixpkgs.nixlore.dev>
 References: <293829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829/commits/ceb134d2eafb8c863d9cab0cdbe0f8f3fe040c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293829/commits/a343542058d8f74b1a5b0423153e8ac3a98063a7
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/functions/generators.section.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/doc/manual/development/writing-modules.chapter.md | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
-index 8b3ae6843a22..dbfc302a3abf 100644
---- a/doc/functions/generators.section.md
-+++ b/doc/functions/generators.section.md
-@@ -6,8 +6,9 @@ All generators follow a similar call interface: `generatorName configFunctions d
- Generators can be fine-tuned to produce exactly the file format required by your application/service. One example is an INI-file format which uses `: ` as separator, the strings `"yes"`/`"no"` as boolean values and requires all string values to be quoted:
- 
+diff --git a/nixos/doc/manual/development/writing-modules.chapter.md b/nixos/doc/manual/development/writing-modules.chapter.md
+index e07b899e6df7..20157a21e890 100644
+--- a/nixos/doc/manual/development/writing-modules.chapter.md
++++ b/nixos/doc/manual/development/writing-modules.chapter.md
+@@ -104,9 +104,8 @@ functions system environment substitution should *not* be disabled explicitly.
  ```nix
+ { config, lib, pkgs, ... }:
+ 
 -with lib;
+-
  let
-+  inherit (lib) generators isString;
-+
-   customToINI = generators.toINI {
-     # specifies how to format a key/value pair
-     mkKeyValue = generators.mkKeyValueDefault {
++  inherit (lib) concatStringsSep mkIf mkOption optionalString types;
+   cfg = config.services.locate;
+ in {
+   options.services.locate = {
+@@ -163,9 +162,7 @@ in {
+ ::: {#exec-escaping-example .example}
+ ### Escaping in Exec directives
+ ```nix
+-{ config, lib, pkgs, utils, ... }:
+-
+-with lib;
++{ config, pkgs, utils, ... }:
+ 
+ let
+   cfg = config.services.echo;

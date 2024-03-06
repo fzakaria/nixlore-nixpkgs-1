@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.6.9 -> 1.7.0
-Date: Wed, 06 Mar 2024 22:25:34 +0000
-Message-ID: <289574.merged.1709763934@nixpkgs.nixlore.dev>
-In-Reply-To: <289574@nixpkgs.nixlore.dev>
-References: <289574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plexapi: 4.15.9 -> 4.15.10
+Date: Wed, 06 Mar 2024 22:29:00 +0000
+Message-ID: <289679.c1981952905@nixpkgs.nixlore.dev>
+In-Reply-To: <289679@nixpkgs.nixlore.dev>
+References: <289679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289679#issuecomment-1981952905
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 341b3eb3ec5f5585074d0fd06f9f15556c828238.
+Already on master.

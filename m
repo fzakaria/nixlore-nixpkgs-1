@@ -1,21 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.1.1 -> 4.1.2
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-pubsub: 2.19.7 -> 2.20.1
 Date: Wed, 06 Mar 2024 22:34:31 +0000
-Message-ID: <293787.c1981970699@nixpkgs.nixlore.dev>
-In-Reply-To: <293787@nixpkgs.nixlore.dev>
-References: <293787@nixpkgs.nixlore.dev>
+Message-ID: <293868.c1981970727@nixpkgs.nixlore.dev>
+In-Reply-To: <293868@nixpkgs.nixlore.dev>
+References: <293868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293787#issuecomment-1981970699
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293868#issuecomment-1981970727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can we mark it as broken for that arch?
-> 
-> The breakage seems to be caused by `vmTools`, which is only used to build images for `passthru.tests`.
-> 
-> The breakage of a `passthru.tests` test case doesn't sound sufficient to mark a package as broken.
+Result of `nixpkgs-review pr 293868` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there an open issue for that?
+  4 packages marked as broken and skipped:
+
+- python312Packages.google-cloud-pubsub
+- python312Packages.google-cloud-pubsub.dist
+- python312Packages.google-nest-sdm
+- python312Packages.google-nest-sdm.dist
+
+  6 packages built:
+
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist

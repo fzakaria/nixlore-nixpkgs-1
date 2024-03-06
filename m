@@ -1,62 +1,49 @@
-From: "filipdutescu" <filipdutescu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build tools: Add more arguments to `pkgs.ociTools.buildContainer`
-Date: Wed, 06 Mar 2024 21:27:47 +0000
-Message-ID: <293849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-artifact-registry: 1.11.2 -> 1.11.3
+Date: Wed, 06 Mar 2024 21:27:57 +0000
+Message-ID: <293850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293849
-X-GitHub-Login: filipdutescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-artifact-registry-v1.11.3/packages/google-cloud-artifact-registry/CHANGELOG.md
 
-I want to use the helper from `pkgs.ociTools.buildContainer` to build my OCI images, but I am missing various features that the `pkgs.dockerTools` have, without which it is very difficult to customise the final image. Ideally, but maybe it is more complex to be done at the moment, an `pkgs.ociTools.buildLayeredContainer` would be very great to have. 
+## Description of changes
 
-## Proposal
+## Things done
 
-I would really appreciate it if it would be possible to add some of the `pkgs.dockerTools.buildImage` or `pkgs.dockerTools.buildLayeredImage` function has, such as:
-
-`name` (String)
-
-: The name of the generated image.
-
-`tag` (String or Null; _optional_)
-
-: Tag of the generated image.
-  If `null`, the hash of the nix derivation will be used as the tag.
-
- _Default value:_ `null`.
-
-`fromImage` (Path or Null; _optional_)
-
-: The repository tarball of an image to be used as the base for the generated image.
-  It must be a valid OCI image, such as one exported by `podman image save`, or another image built with the `ociTools` utility functions.
-  This can be seen as an equivalent of `FROM fromImage` in a `Containerfile`.
-  A value of `null` can be seen as an equivalent of `FROM scratch`.
-
-`extraCommands` (String; _optional_)
-
-: A bash script that will run before the layer created by `buildContainer` is finalised.
-  The script will be run on some (opaque) working directory which will become `/` once the layer is created.
-  This is similar to `runAsRoot`, but the script specified in `extraCommands` is **not** run as root, and does not involve creating a VM.
-  It is simply run as part of building the derivation that outputs the layer created by `buildContainer`.
-
-  _Default value:_ `""`.
-
-`config` (Attribute Set or Null; _optional_)
-
-: Used to specify the configuration of the containers that will be started off the generated image.
-  Must be an attribute set, with each attribute as listed in the OCI Specification.
-
- _Default value:_ `null`.
-
-All options where taken from [doc/build-helpers/images/dockertools.section.md](https://github.com/NixOS/nixpkgs/blob/d38d9a37f4cc311e13b2787f7e52a06f55a85da7/doc/build-helpers/images/dockertools.section.md).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/293849
+GitHub: https://github.com/NixOS/nixpkgs/pull/293850
+base-commit: 03ad566731c99f6b87fce4407664892e42e837a8

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve error messages by removing `checkDependencyList` in `stdenv.mkDerivation`
-Date: Wed, 06 Mar 2024 21:43:21 +0000
-Message-ID: <293560.c1981847601@nixpkgs.nixlore.dev>
-In-Reply-To: <293560@nixpkgs.nixlore.dev>
-References: <293560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.15.0 -> 0.15.1
+Date: Wed, 06 Mar 2024 22:23:44 +0000
+Message-ID: <293667.merged.1709763824@nixpkgs.nixlore.dev>
+In-Reply-To: <293667@nixpkgs.nixlore.dev>
+References: <293667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293560#issuecomment-1981847601
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293667
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil ignoring the pict-rs changr, there is a proposition of a fix to stdenv, what do you think ?
+Merged into master as 1557df9301b212271ab8d5797d0345e6dc29b17d.

@@ -1,19 +1,19 @@
-From: "hacklschorsch" <hacklschorsch@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.49.0 -> 2.49.1
-Date: Wed, 06 Mar 2024 12:09:25 +0000
-Message-ID: <288817.c1980731667@nixpkgs.nixlore.dev>
-In-Reply-To: <288817@nixpkgs.nixlore.dev>
-References: <288817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dict2xml: 1.7.4 -> 1.7.5
+Date: Wed, 06 Mar 2024 12:11:09 +0000
+Message-ID: <288945.r1919572087@nixpkgs.nixlore.dev>
+In-Reply-To: <288945@nixpkgs.nixlore.dev>
+References: <288945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288817#issuecomment-1980731667
-X-GitHub-Login: hacklschorsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288945#pullrequestreview-1919572087
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I expedite this fix's way into stable?
+Approved.
 
-IIUC I can't issue a request for automated backporting, right?  I'd have to add the `backport 23.11` label IIANM?
+simple version bump.
 
-Can someone add the label to get this fix ported to current stable 23.11?  This is blocking me from updating our servers.
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>

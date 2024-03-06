@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gymnasium: temporarily disable pygame-related tests
-Date: Wed, 06 Mar 2024 07:35:50 +0000
-Message-ID: <293194.closed.1709710550@nixpkgs.nixlore.dev>
-In-Reply-To: <293194@nixpkgs.nixlore.dev>
-References: <293194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: add details on `mapAttrsRecursive[Cond]`
+Date: Wed, 06 Mar 2024 07:45:00 +0000
+Message-ID: <293509.rc1513972503@nixpkgs.nixlore.dev>
+In-Reply-To: <293509.rc1513884593@nixpkgs.nixlore.dev>
+References: <293509@nixpkgs.nixlore.dev> <293509.rc1513884593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293194
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293509#discussion_r1513972503
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -680,52 +680,50 @@ rec {
+> [...]
+> -     see `mapAttrsRecursiveCond`.
+> +    For a function that gives you control over what counts as a leaf, see `mapAttrsRecursiveCond`.
+>  
+> -     Example:
+> -       mapAttrsRecursive (path: value: concatStringsSep "-" (path ++ [value]))
+> -         { n = { a = "A"; m = { b = "B"; c = "C"; }; }; d = "D"; }
+> -       => { n = { a = "n-a-A"; m = { b = "n-m-b-B"; c = "n-m-c-C"; }; }; d = "d-D"; }
+> +    Example:
+
+Done

@@ -1,36 +1,55 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtrack: 2023.3.24329 -> 2024.1.25893
-Date: Wed, 06 Mar 2024 21:52:29 +0000
-Message-ID: <293864.patch.91ae595ff875@nixpkgs.nixlore.dev>
-In-Reply-To: <293864@nixpkgs.nixlore.dev>
-References: <293864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rework luajit and lua postPatch
+Date: Wed, 06 Mar 2024 21:52:41 +0000
+Message-ID: <293865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293864/commits/91ae595ff875ae0106e5d375acbc809daaf03115
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293865
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/youtrack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/yo/youtrack/package.nix b/pkgs/by-name/yo/youtrack/package.nix
-index a3897a2a5de9..96cefb69ffc8 100644
---- a/pkgs/by-name/yo/youtrack/package.nix
-+++ b/pkgs/by-name/yo/youtrack/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "youtrack";
--  version = "2023.3.24329";
-+  version = "2024.1.25893";
- 
-   src = fetchzip {
-     url = "https://download.jetbrains.com/charisma/youtrack-${finalAttrs.version}.zip";
--    hash = "sha256-YIqRTCON8S/emj2AChrxhY4dfwtCnXtbiAQCTQ9k54Q=";
-+    hash = "sha256-YH+SC2kc4jfW3Tn9pnhROoUHID1JAWF86As5rrU4xlY=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+previously, we were completely overriding LUA_PATH_DEFAULT and LUA_CPATH_DEFAULT (even though luajit explictly says not to).
+
+this caused several problems, such as #290721 and #293832
+
+this PR changes simplifies how these variables are overridden, only changing PREFIX or LUA_ROOT
+
+this will need much testing to see if it breaks anything in luaPackages
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (NOTE: i tested nix-build before rebasing to staging)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293865
+base-commit: 9ba68d192ccc13e7af38849f4b69f9b1c4274788

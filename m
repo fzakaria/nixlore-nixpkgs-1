@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.pynvml: refactor
-Date: Wed, 06 Mar 2024 06:28:58 +0000
-Message-ID: <293631.r1918854089@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 06:31:41 +0000
+Message-ID: <293631.c1980174648@nixpkgs.nixlore.dev>
 In-Reply-To: <293631@nixpkgs.nixlore.dev>
 References: <293631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293631#pullrequestreview-1918854089
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293631#issuecomment-1980174648
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+@bcdarwin Did you test before I force-pushed? The tests can't possibly have worked inside of the sandbox, right?

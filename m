@@ -1,48 +1,77 @@
-From: "peret" <peret@users.noreply.github.com>
+From: "Peter Retzlaff" <pe.retzlaff@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squirreldisk: add missing desktop item
-Date: Wed, 06 Mar 2024 00:17:59 +0000
-Message-ID: <293620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squirreldisk: add missing desktop item
+Date: Wed, 06 Mar 2024 00:18:00 +0000
+Message-ID: <293620.patch.bb4f1f0422ef@nixpkgs.nixlore.dev>
+In-Reply-To: <293620@nixpkgs.nixlore.dev>
+References: <293620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293620/commits/bb4f1f0422ef43ddc7221ceb47f6a2a8324c4d4a
 X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add a Desktop Item for squirreldisk
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/squirreldisk/package.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293620
-base-commit: 1e388b9c249f1536351fb2d9369642178ab60569
+diff --git a/pkgs/by-name/sq/squirreldisk/package.nix b/pkgs/by-name/sq/squirreldisk/package.nix
+index 6a0f2a639e56..d274abae5e35 100644
+--- a/pkgs/by-name/sq/squirreldisk/package.nix
++++ b/pkgs/by-name/sq/squirreldisk/package.nix
+@@ -13,6 +13,8 @@
+   rustPlatform,
+   lib,
+   stdenv,
++  copyDesktopItems,
++  makeDesktopItem,
+ }: let
+   pname = "squirreldisk";
+   version = "0.3.4";
+@@ -37,7 +39,7 @@
+     dontInstall = true;
+   };
+ in
+-  rustPlatform.buildRustPackage {
++  rustPlatform.buildRustPackage rec {
+     inherit version src pname;
+ 
+     sourceRoot = "${src.name}/src-tauri";
+@@ -63,7 +65,7 @@ in
+       cp ${parallel-disk-usage}/bin/pdu bin/pdu-${stdenv.hostPlatform.config}
+     '';
+ 
+-    nativeBuildInputs = [pkg-config wrapGAppsHook];
++    nativeBuildInputs = [pkg-config wrapGAppsHook copyDesktopItems];
+     buildInputs = [dbus openssl freetype libsoup gtk3 webkitgtk];
+ 
+     # Disable checkPhase, since the project doesn't contain tests
+@@ -71,6 +73,10 @@ in
+ 
+     postInstall = ''
+       mv $out/bin/squirreldisk-tauri $out/bin/squirreldisk
++      install -DT icons/256x256.png $out/share/icons/hicolor/256x256/apps/squirrel-disk.png
++      install -DT icons/128x128@2x.png $out/share/icons/hicolor/128x128@2/apps/squirrel-disk.png
++      install -DT icons/128x128.png $out/share/icons/hicolor/128x128/apps/squirrel-disk.png
++      install -DT icons/32x32.png $out/share/icons/hicolor/32x32/apps/squirrel-disk.png
+     '';
+ 
+     # WEBKIT_DISABLE_COMPOSITING_MODE essential in NVIDIA + compositor https://github.com/NixOS/nixpkgs/issues/212064#issuecomment-1400202079
+@@ -79,6 +85,16 @@ in
+         --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+     '';
+ 
++    desktopItems = [
++      (makeDesktopItem {
++        name = "SquirrelDisk";
++        exec = "squirreldisk";
++        icon = "squirrel-disk";
++        desktopName = "SquirrelDisk";
++        comment = meta.description;
++      })
++    ];
++
+     meta = with lib; {
+       description = "Cross-platform disk usage analysis tool";
+       homepage = "https://www.squirreldisk.com/";

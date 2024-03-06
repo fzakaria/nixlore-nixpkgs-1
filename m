@@ -1,51 +1,21 @@
-From: "ljuzig" <ljuzig@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Tue, 05 Mar 2024 14:48:13 +0000
-Message-ID: <284085.c1978942217@nixpkgs.nixlore.dev>
-In-Reply-To: <284085@nixpkgs.nixlore.dev>
-References: <284085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mautrix-discord: init
+Date: Wed, 06 Mar 2024 06:18:50 +0000
+Message-ID: <284421.c1980162485@nixpkgs.nixlore.dev>
+In-Reply-To: <284421@nixpkgs.nixlore.dev>
+References: <284421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-1978942217
-X-GitHub-Login: ljuzig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284421#issuecomment-1980162485
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OEvgeny I can confirm that GPU acceleration is __unavailable__. I'm also on a Gnome / Wayland session.
+Hello, I have a few notes, 
 
-I tested a custom nix script I made that installs thorium through its .appimage and there it's working:
-![image](https://github.com/NixOS/nixpkgs/assets/11982322/d08a00ea-098c-4fc2-b94b-a14c6291f87b)
+1. It seems that there is mkIf cfg.enable twice in the code, that looks unnecessary to me.
 
-Here's my test script:
-```nix
-{ pkgs ? import <nixpkgs> {} }:
-let
-  thoriumVersion = "121.0.6167.204";
-  thoriumSrc = {
-    x86_64-linux = "https://github.com/Alex313031/thorium/releases/download/M${thoriumVersion}/Thorium_Browser_${thoriumVersion}_SSE3.AppImage";
-    aarch64-linux = "https://github.com/Alex313031/Thorium-Raspi/releases/download/M${thoriumVersion}/Thorium_Browser_${thoriumVersion}_arm64.AppImage";
-  };
-  
-  makeThorium = system: let
-    name = "thorium";
-    version = thoriumVersion;
-    src = pkgs.fetchurl {
-      url = thoriumSrc.${system};
-      sha256 = "1be67ce70edded84ffd37b6a707d553091a87a7a1e81cb6d6f1cf7f2ed0959c2";
-    };
-    appimageContents = pkgs.appimageTools.extractType2 { inherit name src; };
-  in pkgs.appimageTools.wrapType2 {
-    inherit name version src;
-    extraInstallCommands = ''
-      install -Dm444 ${appimageContents}/thorium-browser.desktop $out/share/applications/thorium-browser.desktop
-      install -Dm444 ${appimageContents}/thorium.png $out/share/icons/hicolor/512x512/apps/thorium.png
-    '';
-  };
-in
-{
-  thorium_x86_64-linux = makeThorium "x86_64-linux";
-  thorium_aarch64-linux = makeThorium "aarch64-linux";
-}
-```
-note: the script installs version 121 but with version 120 the result is the same on my end.
+2. Notice for example the mautrix whatsapp bridge service copies the config first to data dir via envsubst. This allows to pass in secrets via the environment file. That can be useful for the login shared secrets etc. Also thanks to it being before registration generation you can pass something else to the config for generation of registration. The way its in this service it looks like this won't be possible.
+
+3. Also, would it make sense to make the dataDir configurable?

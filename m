@@ -1,15 +1,22 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rework luajit and lua postPatch
-Date: Wed, 06 Mar 2024 23:35:12 +0000
-Message-ID: <293865.c1982037664@nixpkgs.nixlore.dev>
-In-Reply-To: <293865@nixpkgs.nixlore.dev>
-References: <293865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.0 -> 0.13.1
+Date: Wed, 06 Mar 2024 23:40:10 +0000
+Message-ID: <293888.c1982047921@nixpkgs.nixlore.dev>
+In-Reply-To: <293888@nixpkgs.nixlore.dev>
+References: <293888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293865#issuecomment-1982037664
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293888#issuecomment-1982047921
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if anyone is willing to run nixpkgs-review on this it would be greatly appreciated, the command is too much for my poor little laptop.
+Result of `nixpkgs-review pr 293888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist

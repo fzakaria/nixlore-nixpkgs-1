@@ -1,33 +1,238 @@
-From: "nesteroff" <nesteroff@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chromium: add the ability to set initial preferences
-Date: Wed, 06 Mar 2024 19:51:23 +0000
-Message-ID: <293251.c1981671853@nixpkgs.nixlore.dev>
-In-Reply-To: <293251@nixpkgs.nixlore.dev>
-References: <293251@nixpkgs.nixlore.dev>
+Subject: Re: `gamescope`: `bwrap: Can't chdir to /etc/nixos/desktop: No such file or directory`
+Date: Wed, 06 Mar 2024 19:56:17 +0000
+Message-ID: <293339.c1981678732@nixpkgs.nixlore.dev>
+In-Reply-To: <293339@nixpkgs.nixlore.dev>
+References: <293339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293251#issuecomment-1981671853
-X-GitHub-Login: nesteroff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293339#issuecomment-1981678732
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixpkgs-review` is happy :)
-> 
-> Just one more thing: You need to squash/rebase your last commit into your first commit. As per our [commit conventions](https://github.com/NixOS/nixpkgs/blob/58ae79ea707579c40102ddf62d84b902a987c58b/CONTRIBUTING.md#commit-conventions) we don't have "fix up" commits but rather just rebase and force push all the time.
-> 
-> I'll mark your PR as draft until that's done, so if the rebase goes sideways (happens from time to time), GitHub won't mass-ping all codeowners.
-> 
-> If you need help or have questions let me know.
-> 
-> PS: Do you want this change to be backported to `23.11` stable as well?
-> 
-> Result of `nixpkgs-review pr 293251` run on x86_64-linux [1](%5Bgithub.com/Mic92/nixpkgs-review%5D(https://github.com/Mic92/nixpkgs-review))
-> 
-> 2 packages marked as broken and skipped:
-> 2 packages blacklisted:
-> 1 package failed to build:
-> 73 packages built:
+> Can you post your config?
 
-Ah, ok, I amended the commit and rebased on top of master. Thanks for testing it!
-I guess it would be nice to backport it to 23.11 if you think it meets the criteria.
+`configuration.nix`
+```
+{ config, pkgs, ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+    ./desktop/configuration.nix
+    ./desktop/unstable.nix
+  ];
+
+  boot.loader = {
+    efi.canTouchEfiVariables = true;
+    systemd-boot.enable = true;
+  };
+
+  environment = {
+    sessionVariables.NIXOS_OZONE_WL = "1";
+
+    systemPackages = with pkgs; [
+      discord
+      ffmpeg
+      jetbrains.idea-ultimate
+      # r2modman
+      webcord
+      xivlauncher
+
+      gnomeExtensions.alphabetical-app-grid
+      gnomeExtensions.appindicator
+      gnomeExtensions.dash-to-dock
+      gnomeExtensions.gamemode-indicator-in-system-settings
+
+      (wrapOBS {
+        plugins = with obs-studio-plugins; [
+          obs-pipewire-audio-capture
+          obs-vkcapture
+        ];
+      })
+    ];
+  };
+
+  hardware.opengl.driSupport32Bit = true;
+
+  programs = {
+    _1password-gui.enable = true;
+
+    gamemode = {
+      enable = true;
+
+      settings.general = {
+        renice = 20;
+      };
+    };
+
+    steam = { 
+      enable = true;
+      gamescopeSession.enable = true;
+    };
+  };
+
+  # services.openssh.enable = true;
+
+  users.users.adamc = {
+    description = "Adam Chance";
+    extraGroups = [ "gamemode" "networkmanager" "wheel" ];
+    isNormalUser = true;
+  };
+}
+```
+`desktop/configuration.nix`
+```
+{ config, lib, pkgs, ... }:
+
+{
+  networking.hostName = "nixos";
+
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Europe/London";
+
+  i18n.defaultLocale = "en_GB.UTF-8";
+
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "en_GB.UTF-8";
+    LC_IDENTIFICATION = "en_GB.UTF-8";
+    LC_MEASUREMENT = "en_GB.UTF-8";
+    LC_MONETARY = "en_GB.UTF-8";
+    LC_NAME = "en_GB.UTF-8";
+    LC_NUMERIC = "en_GB.UTF-8";
+    LC_PAPER = "en_GB.UTF-8";
+    LC_TELEPHONE = "en_GB.UTF-8";
+    LC_TIME = "en_GB.UTF-8";
+  };
+
+  services.xserver.enable = true;
+
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
+
+  services.xserver = {
+    layout = "gb";
+    xkbVariant = "";
+  };
+
+  console.keyMap = "uk";
+
+  sound.enable = true;
+  hardware.pulseaudio.enable = lib.mkForce false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  nixpkgs.config.allowUnfree = true;
+
+  system.stateVersion = "23.11";
+
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+    supportedFilesystems = [ "bcachefs" ];
+  };
+
+  documentation.nixos.enable = false;
+
+  environment = {
+    gnome.excludePackages = with pkgs; [
+      epiphany
+      gnome.geary
+      gnome.gnome-calendar
+      gnome.gnome-characters
+      gnome.gnome-clocks
+      gnome.gnome-contacts
+      gnome.gnome-font-viewer
+      gnome.gnome-maps
+      gnome.gnome-music
+      gnome.simple-scan
+      gnome-connections
+      gnome-tour
+      gnome.yelp
+      snapshot
+    ];
+
+    systemPackages = with pkgs; [
+      firefox
+      vim
+    ];
+  };
+
+  hardware.nvidia.modesetting.enable = true;
+
+  nixpkgs.overlays = [(final: super: {
+    zfs = super.zfs.overrideAttrs(_: {
+      meta.platforms = [];
+    });
+  })];
+
+  services.xserver = {
+    excludePackages = [ pkgs.xterm ];
+    videoDrivers = [ "nvidia" ];
+  };
+}
+```
+`desktop/unstable.nix`
+```
+{ config, pkgs, ... }:
+
+let
+  unstable = import
+    (builtins.fetchTarball https://github.com/nixos/nixpkgs/tarball/nixos-unstable)
+    { config = config.nixpkgs.config; };
+in
+{
+  environment.systemPackages = with pkgs; [
+    unstable.r2modman
+    unstable.webcord
+  ];
+}
+```
+`hardware-configuration.nix`
+```
+# Do not modify this file!  It was generated by ‘nixos-generate-config’
+# and may be overwritten by future invocations.  Please make changes
+# to /etc/nixos/configuration.nix instead.
+{ config, lib, pkgs, modulesPath, ... }:
+
+{
+  imports =
+    [ (modulesPath + "/installer/scan/not-detected.nix")
+    ];
+
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "UUID=70335a84-bdcb-4a88-a2ca-46c49e508946";
+      fsType = "bcachefs";
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/9921-36F9";
+      fsType = "vfat";
+    };
+
+  swapDevices = [ ];
+
+  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+  # (the default) this is the recommended approach. When using systemd-networkd it's
+  # still possible to use this option, but it's recommended to use it in conjunction
+  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+  networking.useDHCP = lib.mkDefault true;
+  # networking.interfaces.enp6s0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.wlp5s0.useDHCP = lib.mkDefault true;
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+}
+```

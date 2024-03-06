@@ -1,17 +1,17 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] s2n-tls: 1.3.56 -> 1.4.5
-Date: Wed, 06 Mar 2024 15:58:32 +0000
-Message-ID: <289328.c1981201914@nixpkgs.nixlore.dev>
-In-Reply-To: <289328@nixpkgs.nixlore.dev>
-References: <289328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd-ttf: init at 0.5
+Date: Wed, 06 Mar 2024 16:54:01 +0000
+Message-ID: <289512.c1981346161@nixpkgs.nixlore.dev>
+In-Reply-To: <289512@nixpkgs.nixlore.dev>
+References: <289512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289328#issuecomment-1981201914
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289512#issuecomment-1981346161
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have successfully built s2n-tls and s2n-tls.passthru.tests (nix) for all default systems (for Darwin it required building rustc and cargo without sandboxing, everything else was built with sandbox).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm running nixpkgs-review on this PR now, not sure I'll finish it in reasonable time for review, but I do not see any massive breakages.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3588

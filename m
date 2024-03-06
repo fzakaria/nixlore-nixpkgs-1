@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-datacatalog: 3.18.2 -> 3.18.3
-Date: Wed, 06 Mar 2024 21:46:14 +0000
-Message-ID: <290912.merged.1709761574@nixpkgs.nixlore.dev>
-In-Reply-To: <290912@nixpkgs.nixlore.dev>
-References: <290912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: 2.14.12 -> 2.14.13
+Date: Wed, 06 Mar 2024 21:47:40 +0000
+Message-ID: <290916.merged.1709761660@nixpkgs.nixlore.dev>
+In-Reply-To: <290916@nixpkgs.nixlore.dev>
+References: <290916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290916
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ae9d44ede7b948c65132ca60b4ce2bb09858a7f.
+Merged into master as 407f89d5f8e446a43fe4ae07ef8caf6bc82acb30.

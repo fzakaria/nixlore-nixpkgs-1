@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rifiuti: init at 20040505_1
-Date: Wed, 06 Mar 2024 20:49:28 +0000
-Message-ID: <289762.c1981756696@nixpkgs.nixlore.dev>
-In-Reply-To: <289762@nixpkgs.nixlore.dev>
-References: <289762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: add platforms metadata
+Date: Wed, 06 Mar 2024 22:08:52 +0000
+Message-ID: <289772.merged.1709762932@nixpkgs.nixlore.dev>
+In-Reply-To: <289772@nixpkgs.nixlore.dev>
+References: <289772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289762#issuecomment-1981756696
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289772
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3591
+Merged into master as b2d91ff9fea40ff8e7bbb83210546b455d020b71.

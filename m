@@ -1,30 +1,22 @@
-From: "Siddhartha" <dev@sdht.in>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xorg.xf86videosavage: mark as not broken anymore after update
-Date: Wed, 06 Mar 2024 08:39:05 +0000
-Message-ID: <293704.patch.34090efe1885@nixpkgs.nixlore.dev>
-In-Reply-To: <293704@nixpkgs.nixlore.dev>
-References: <293704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jprofiler: update icon hash
+Date: Wed, 06 Mar 2024 08:41:43 +0000
+Message-ID: <293628.c1980349510@nixpkgs.nixlore.dev>
+In-Reply-To: <293628@nixpkgs.nixlore.dev>
+References: <293628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704/commits/34090efe1885d110108ff5d0150da87673e3ed4c
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293628#issuecomment-1980349510
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 1 -
- 1 file changed, 1 deletion(-)
+i get new(old) hash again
+```
+error: hash mismatch in fixed-output derivation '/nix/store/xai8fcj700jlgps3pkjdlzq15rd6sj6k-header-product-jprofiler-2x-24bc4d84bd2a4eb641a5c8531758ff7c.png.drv':
+         specified: sha256-4T0j2ctHmgWOSCmFG2PZCLJS57nIa5MxmJBpMYzy9FI=
+            got:    sha256-XUmuqhnNv7mZ3Gb4A0HLSlfiJd5xbCExVsw3hmXHeVE=
+```
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 6cc04f1490c6..246709dd1c1c 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -557,7 +557,6 @@ self: super:
-   xf86videoi128    = super.xf86videoi128.overrideAttrs    (attrs: { meta = attrs.meta // { broken = true; }; });
-   xf86videonewport = super.xf86videonewport.overrideAttrs (attrs: { meta = attrs.meta // { broken = true; }; });
-   xf86videos3virge = super.xf86videos3virge.overrideAttrs (attrs: { meta = attrs.meta // { broken = true; }; });
--  xf86videosavage  = super.xf86videosavage.overrideAttrs  (attrs: { meta = attrs.meta // { broken = true; }; });
-   xf86videotga     = super.xf86videotga.overrideAttrs     (attrs: { meta = attrs.meta // { broken = true; }; });
-   xf86videov4l     = super.xf86videov4l.overrideAttrs     (attrs: { meta = attrs.meta // { broken = true; }; });
-   xf86videovoodoo  = super.xf86videovoodoo.overrideAttrs  (attrs: { meta = attrs.meta // { broken = true; }; });
+edit: this is on x86-64-linux

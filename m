@@ -1,43 +1,43 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] keycloak.plugins.keycloak-restrict-client-auth: 23.0.0 -> 24.0.0
-Date: Wed, 06 Mar 2024 03:21:30 +0000
-Message-ID: <293644.patch.809eb566f6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] keycloak.plugins.keycloak-metrics-spi: 4.0.0 -> 5.0.0
+Date: Wed, 06 Mar 2024 03:21:31 +0000
+Message-ID: <293644.patch.ac12e7ffbd78@nixpkgs.nixlore.dev>
 In-Reply-To: <293644@nixpkgs.nixlore.dev>
 References: <293644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293644/commits/809eb566f6dfbf17bb22d1a436b81352fce92315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293644/commits/ac12e7ffbd785ee645b2be3ad933827cfab40307
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/sventorben/keycloak-restrict-client-auth/releases/tag/v24.0.0
+Diff: https://github.com/aerogear/keycloak-metrics-spi/compare/refs/tags/4.0.0...5.0.0
 ---
- .../keycloak/keycloak-restrict-client-auth/default.nix      | 6 +++---
+ pkgs/servers/keycloak/keycloak-metrics-spi/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/keycloak/keycloak-restrict-client-auth/default.nix b/pkgs/servers/keycloak/keycloak-restrict-client-auth/default.nix
-index bf5d38bca013..16d37617336c 100644
---- a/pkgs/servers/keycloak/keycloak-restrict-client-auth/default.nix
-+++ b/pkgs/servers/keycloak/keycloak-restrict-client-auth/default.nix
+diff --git a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+index 4752e5fe08c9..3e2b6049b187 100644
+--- a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
++++ b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
 @@ -2,16 +2,16 @@
  
  maven.buildMavenPackage rec {
-   pname = "keycloak-restrict-client-auth";
--  version = "23.0.0";
-+  version = "24.0.0";
+   pname = "keycloak-metrics-spi";
+-  version = "4.0.0";
++  version = "5.0.0";
  
    src = fetchFromGitHub {
-     owner = "sventorben";
-     repo = "keycloak-restrict-client-auth";
-     rev = "v${version}";
--    hash = "sha256-JA3DvLdBKyn2VE1pYSCcRV9Cl7ZAWsRG5MAp548Rl+g=";
-+    hash = "sha256-Pk0tj8cTHSBwVIzINE7GLA5b/eI97wuOTvO7UoXBStM=";
+     owner = "aerogear";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-pacmx5w1VVWz3HmHO6sc2friNUpzo4zyJI1/TQgCXlc=";
++    hash = "sha256-iagXbsKsU4vNP9eg05bwXEo67iij3N2FF0BW50MjRGE=";
    };
  
--  mvnHash = "sha256-W1YvX1P/mshGYoTUO5XMlOcpu2KiujwLludaC3miak4=";
-+  mvnHash = "sha256-Pk2yYuBqGs4k1KwaU06RQe1LpohZu0VI1pHEUBU3EUE=";
+-  mvnHash = "sha256-RjERY434UL9z/gNZFV+wMTITCmTPGanwu61L8sEGaKY=";
++  mvnHash = "sha256-+ySBrQ9yQ5ZxuVUh/mnHNEmugru3n8x5VR/RYEDCLAo=";
  
    installPhase = ''
      runHook preInstall

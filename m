@@ -1,48 +1,97 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/9]_[gnome-46]_fixup!_glib:_2.78.4_=E2=86=92_2.80.0?=
-Date: Wed, 06 Mar 2024 07:11:48 +0000
-Message-ID: <293682@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/9]_glycin-loaders:_0.1.2_=E2=86=92_1.0.rc?=
+Date: Wed, 06 Mar 2024 07:11:49 +0000
+Message-ID: <293682.patch.df9603bab12d@nixpkgs.nixlore.dev>
+In-Reply-To: <293682@nixpkgs.nixlore.dev>
+References: <293682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293682/commits/df9603bab12d8cb3baf3e39f1ba974b4b496f638
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an initial fixup.
-
-From https://gitlab.gnome.org/Teams/Websites/release.gnome.org/-/issues/37#note_1965340:
-
-> - GLib now includes libgirepository from gobject-introspection as a new library; the library has a new version so it can be installed in parallel with libgirepository from gobject-introspection until bindings like pygobject and gjs are ported to it
-> - GLib generates its own introspection data, instead of deferring it to gobject-introspection. This change introduces a cyclic dependency between GLib and gobject-introspection that can be solved with a 2-phase build; for more information, see this topic on Discourse: https://discourse.gnome.org/t/dealing-with-glib-and-gobject-introspection-circular-dependency/18701
-> - The introspection data is used to generate the API references for GLib using gi-docgen instead of gtk-doc, for faster build times, and publishing on docs.gtk.org: [GNOME/glib#3037 (closed)](https://gitlab.gnome.org/GNOME/glib/-/issues/3037)
-
-Doing some early testing here...
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/sophie-h/glycin/-/compare/0.1.2...1.0.rc
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/293682
-base-commit: d14dcb5b29e7dfa6e0bd4d8c9d1e9afa87f687b1
+ .../gl/glycin-loaders/fix-glycin-paths.patch  | 24 +++++++++----------
+ pkgs/by-name/gl/glycin-loaders/package.nix    | 10 ++++++--
+ 2 files changed, 20 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+index 87a6e4cab176..8f9f753f5eed 100644
+--- a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
++++ b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+@@ -1,13 +1,13 @@
+-diff --git a/vendor/glycin/src/dbus.rs b/vendor/glycin/src/dbus.rs
+-index aa5a876..4f37420 100644
+---- a/vendor/glycin/src/dbus.rs
+-+++ b/vendor/glycin/src/dbus.rs
+-@@ -43,7 +43,7 @@ impl<'a> DecoderProcess<'a> {
++diff --git a/vendor/glycin/src/sandbox.rs b/vendor/glycin/src/sandbox.rs
++index 7d00b36..83d97e7 100644
++--- a/vendor/glycin/src/sandbox.rs
+++++ b/vendor/glycin/src/sandbox.rs
++@@ -165,7 +165,7 @@ impl Sandbox {
+  
+-         let (bin, args, final_arg) = match sandbox_mechanism {
+-             SandboxMechanism::Bwrap => (
+--                "bwrap".into(),
+-+                "@bwrap@".into(),
+-                 vec![
+-                     "--unshare-all",
+-                     "--die-with-parent",
++                 args.push(self.command);
++ 
++-                ("bwrap".into(), args, Some(seccomp_memfd))
+++                ("@bwrap@".into(), args, Some(seccomp_memfd))
++             }
++             SandboxMechanism::FlatpakSpawn => {
++                 let memory_limit = Self::memory_limit();
+diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
+index 6509f4c66e2f..3fcc86bb3e7d 100644
+--- a/pkgs/by-name/gl/glycin-loaders/package.nix
++++ b/pkgs/by-name/gl/glycin-loaders/package.nix
+@@ -9,20 +9,23 @@
+ , ninja
+ , pkg-config
+ , rustc
++, rustPlatform
+ , gtk4
+ , cairo
+ , libheif
+ , libxml2
++, libseccomp
++, libjxl
+ , gnome
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glycin-loaders";
+-  version = "0.1.2";
++  version = "1.0.rc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glycin-loaders/${lib.versions.majorMinor finalAttrs.version}/glycin-loaders-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-x2wBklq9BwF0WJzLkWpEpXOrZbHp1JPxVOQnVkMebdc=";
++    hash = "sha256-VMTppj8hvSWtwkJCAD0ppdKH2aNqUrETwNMuxeN9KDk=";
+   };
+ 
+   patches = [
+@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     rustc
++    rustPlatform.bindgenHook # for libheif-sys
+   ];
+ 
+   buildInputs = [
+@@ -47,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cairo
+     libheif
+     libxml2 # for librsvg crate
++    libseccomp
++    libjxl
+   ];
+ 
+   passthru = {

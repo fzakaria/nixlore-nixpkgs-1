@@ -1,18 +1,17 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: hardening flags, package option, dataDir option
-Date: Wed, 06 Mar 2024 19:02:10 +0000
-Message-ID: <293830.c1981582604@nixpkgs.nixlore.dev>
-In-Reply-To: <293830@nixpkgs.nixlore.dev>
-References: <293830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.8.2 -> 2.9.0
+Date: Wed, 06 Mar 2024 19:02:28 +0000
+Message-ID: <293825.r1920566995@nixpkgs.nixlore.dev>
+In-Reply-To: <293825@nixpkgs.nixlore.dev>
+References: <293825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293830#issuecomment-1981582604
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293825#pullrequestreview-1920566995
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pacien Sorry that my today took a bit longer than today normally takes. :D 
-@Vskilet 
+Approved.
 
-I have tried to do my best with the configurable dataDir, but the database is now configured a bit strangely. If you have idea on how to improve it I will implement it or If you think that's a problem I can get rid of it.
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>

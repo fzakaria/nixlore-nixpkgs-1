@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-dns: 3.3.4 -> 3.3.5
-Date: Wed, 06 Mar 2024 08:27:20 +0000
-Message-ID: <293693.c1980324529@nixpkgs.nixlore.dev>
-In-Reply-To: <293693@nixpkgs.nixlore.dev>
-References: <293693@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: surge-XT
+Date: Wed, 06 Mar 2024 08:37:30 +0000
+Message-ID: <293558.c1980342080@nixpkgs.nixlore.dev>
+In-Reply-To: <293558@nixpkgs.nixlore.dev>
+References: <293558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293693#issuecomment-1980324529
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293558#issuecomment-1980342080
+X-GitHub-Login: jmarmstrong1207
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(no pressure, just thought you might be interested)
+Tested this myself and indeed the hash is different for me vs yours as you stated before in #286967

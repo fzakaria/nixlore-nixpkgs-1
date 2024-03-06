@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: 0.11.1 -> 0.13.1
-Date: Wed, 06 Mar 2024 11:01:48 +0000
-Message-ID: <293272.c1980612825@nixpkgs.nixlore.dev>
-In-Reply-To: <293272@nixpkgs.nixlore.dev>
-References: <293272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rizin: 0.6.3 -> 0.7.2, cutter: 2.3.4 -> 2.3.4
+Date: Wed, 06 Mar 2024 11:03:26 +0000
+Message-ID: <293264.r1919422625@nixpkgs.nixlore.dev>
+In-Reply-To: <293264@nixpkgs.nixlore.dev>
+References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293272#issuecomment-1980612825
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264#pullrequestreview-1919422625
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-293272-to-release-23.11 origin/release-23.11
-cd .worktree/backport-293272-to-release-23.11
-git switch --create backport-293272-to-release-23.11
-git cherry-pick -x b69d32b23ccfe0a0d3161edfa4988d88ae32c69d
-```
+[Rizin v0.7.2](https://github.com/rizinorg/rizin/releases/tag/v0.7.2) is available

@@ -1,29 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Wed, 06 Mar 2024 17:25:23 +0000
-Message-ID: <291897.rc1514891025@nixpkgs.nixlore.dev>
-In-Reply-To: <291897.rc1513464633@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev> <291897.rc1513464633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: bundle treesitter parser for wrapper
+Date: Wed, 06 Mar 2024 17:45:56 +0000
+Message-ID: <291678.c1981458057@nixpkgs.nixlore.dev>
+In-Reply-To: <291678@nixpkgs.nixlore.dev>
+References: <291678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1514891025
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291678#issuecomment-1981458057
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -2,12 +2,14 @@
-> [...]
-> +, libgpiod
->  , libjaylink
->  , libusb1
->  , pciutils
->  , pkg-config
->  , stdenv
-> +, with_jlink ? true
-> +, with_gpio ? true
+that's because nvim-treesitter brings more recent queries than the grammars installed by neovim-unwrapped so if you use nvim-treesitter, you must also install the grammars specified by nvim-treesitter that match the queries else you use the stable grammars with unstable queries, which results in the errors you see.
+Treesitter support is experimental, we should not deteriorate the stable package for the sake of advanced users.
 
-> Why do we need those options?
-
-It is very typical on Nixpkgs.
+Are you sure you need nvim-treesitter anyway ? the goal for it is to become a lspconfig-like, aka just a list of grammars without any code. You should be able to have a working setup with neovim unstable. If you insist on keeping nvim-treesitter, install up-to-date grammars (either via `:TSInstall` or           via nix with `pkgs.vimPlugins.nvim-treesitter.grammarPlugins.FILETYPE`)/

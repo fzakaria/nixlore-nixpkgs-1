@@ -1,19 +1,16 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.31.9 -> 0.32.2
-Date: Wed, 06 Mar 2024 02:54:34 +0000
-Message-ID: <292947.c1979986301@nixpkgs.nixlore.dev>
-In-Reply-To: <292947@nixpkgs.nixlore.dev>
-References: <292947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: 2023.07.02 -> 2024.01
+Date: Wed, 06 Mar 2024 03:20:07 +0000
+Message-ID: <292757.c1980005334@nixpkgs.nixlore.dev>
+In-Reply-To: <292757@nixpkgs.nixlore.dev>
+References: <292757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292947#issuecomment-1979986301
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292757#issuecomment-1980005334
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- k9s
+sorry for the mass review ping... 🙃 
+also, @matshch, rebased my commit, does it look good now?

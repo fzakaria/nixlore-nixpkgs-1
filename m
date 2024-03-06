@@ -1,19 +1,25 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] container-diff: init at 0.19.0
-Date: Wed, 06 Mar 2024 12:40:33 +0000
-Message-ID: <293497.c1980783947@nixpkgs.nixlore.dev>
-In-Reply-To: <293497@nixpkgs.nixlore.dev>
-References: <293497@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 12:42:30 +0000
+Message-ID: <293497.rc1514402701@nixpkgs.nixlore.dev>
+In-Reply-To: <293497.rc1514397922@nixpkgs.nixlore.dev>
+References: <293497@nixpkgs.nixlore.dev> <293497.rc1514397922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293497#issuecomment-1980783947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293497#discussion_r1514402701
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/co/container-diff/package.nix b/pkgs/by-name/co/container-diff/package.nix
+> @@ -0,0 +1,52 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, buildGoModule
+> +, installShellFiles
+> +, testers
+> +, container-diff
 
-  1 package built:
-
-- container-diff
+Ah, I see. Cancel!

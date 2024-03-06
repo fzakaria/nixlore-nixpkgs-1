@@ -1,49 +1,55 @@
-From: "mkacer" <mkacer@users.noreply.github.com>
+From: "Michael" <mkacer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazarus 2.2.2 -> 3.2
-Date: Wed, 06 Mar 2024 01:20:42 +0000
-Message-ID: <293623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazarus 2.2.2 -> 3.2
+Date: Wed, 06 Mar 2024 01:20:43 +0000
+Message-ID: <293623.patch.2f2851dcdd59@nixpkgs.nixlore.dev>
+In-Reply-To: <293623@nixpkgs.nixlore.dev>
+References: <293623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293623/commits/2f2851dcdd59eda126fb6a4ec8f22b81548484f5
 X-GitHub-Login: mkacer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://wiki.lazarus.freepascal.org/Lazarus_3.0_release_notes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/fpc/lazarus.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293623
-base-commit: 5f4a3408de64672268ca35d497e2c467d05e5fdf
+diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+index 54b81b80e994..ba2eeada5e46 100644
+--- a/pkgs/development/compilers/fpc/lazarus.nix
++++ b/pkgs/development/compilers/fpc/lazarus.nix
+@@ -9,12 +9,12 @@
+ #  1. the build date is embedded in the binary through `$I %DATE%` - we should dump that
+ 
+ let
+-  version = "2.2.2-0";
++  version = "3.2-0";
+ 
+   # as of 2.0.10 a suffix is being added. That may or may not disappear and then
+   # come back, so just leave this here.
+   majorMinorPatch = v:
+-    builtins.concatStringsSep "." (lib.take 3 (lib.splitVersion v));
++    builtins.concatStringsSep "." (lib.take 2 (lib.splitVersion v));
+ 
+   overrides = writeText "revision.inc" (lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v:
+     "const ${k} = '${v}';") {
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/lazarus/Lazarus%20Zip%20_%20GZip/Lazarus%20${majorMinorPatch version}/lazarus-${version}.tar.gz";
+-    sha256 = "a9832004cffec8aca69de87290441d54772bf95d5d04372249d5a5491fb674c4";
++    sha256 = "69f43f0a10b9e09deea5f35094c73b84464b82d3f40d8a2fcfcb5a5ab03c6edf";
+   };
+ 
+   postPatch = ''
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+   preBuild = ''
+     mkdir -p $out/share "$out/lazarus"
+     tar xf ${fpc.src} --strip-components=1 -C $out/share -m
+-    substituteInPlace ide/include/unix/lazbaseconf.inc \
++    substituteInPlace ide/packages/ideconfig/include/unix/lazbaseconf.inc \
+       --replace '/usr/fpcsrc' "$out/share/fpcsrc"
+   '';
+ 

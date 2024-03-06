@@ -1,50 +1,57 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tg: fix sending message and desktop notification
-Date: Wed, 06 Mar 2024 16:38:01 +0000
-Message-ID: <293815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tg: fix sending message and desktop notification
+Date: Wed, 06 Mar 2024 16:38:02 +0000
+Message-ID: <293815.patch.210e0193bf7b@nixpkgs.nixlore.dev>
+In-Reply-To: <293815@nixpkgs.nixlore.dev>
+References: <293815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293815/commits/210e0193bf7b01d166722f6f7646d57e2b39d257
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed unable to send messages in any group
-Fixed throwing terminal-notifier not found on linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../telegram/tg/default.nix                   | 24 ++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293815
-base-commit: 58ae79ea707579c40102ddf62d84b902a987c58b
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix
+index 0918bfee91e2..f0c054fd7a90 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, pythonOlder, python-telegram }:
++{ lib
++, buildPythonApplication
++, fetchFromGitHub
++, pythonOlder
++, fetchpatch
++, stdenv
++, libnotify
++, python-telegram
++}:
+ 
+ buildPythonApplication rec {
+   pname = "tg";
+@@ -12,6 +20,20 @@ buildPythonApplication rec {
+     hash = "sha256-apHd26XnOz5nak+Kz8PJPsonQfTWDyPz7Mi/tWf7zwM=";
+   };
+ 
++  patches = [
++    # Fix sending messages
++    # https://github.com/paul-nameless/tg/pull/306
++    (fetchpatch {
++      url = "https://github.com/mindtheegab/tg/commit/13e2b266989d2d757a394b0fb8cb7fd6ccc2b70c.patch";
++      hash = "sha256-Wja6xBOlPuACzhbT8Yl3F8qSh3Kd9G1lnr9VarbPrfM=";
++    })
++  ];
++
++  # Fix notifications on platforms other than darwin by providing notify-send
++  postPatch = lib.optionalString (!stdenv.isDarwin) ''
++    sed -i 's|^NOTIFY_CMD = .*|NOTIFY_CMD = "${libnotify}/bin/notify-send {title} {message} -i {icon_path}"|' tg/config.py
++  '';
++
+   propagatedBuildInputs = [ python-telegram ];
+ 
+   doCheck = false; # No tests

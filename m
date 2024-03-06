@@ -1,17 +1,33 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.scalene: init at 1.5.38
-Date: Wed, 06 Mar 2024 03:31:35 +0000
-Message-ID: <293107.c1980013268@nixpkgs.nixlore.dev>
-In-Reply-To: <293107@nixpkgs.nixlore.dev>
-References: <293107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] blender: cleanup
+Date: Wed, 06 Mar 2024 03:33:06 +0000
+Message-ID: <293514.rc1513771095@nixpkgs.nixlore.dev>
+In-Reply-To: <293514.rc1513125284@nixpkgs.nixlore.dev>
+References: <293514@nixpkgs.nixlore.dev> <293514.rc1513125284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293107#issuecomment-1980013268
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293514#discussion_r1513771095
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Thank you. I'll squash commits appropriately before this is done.
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -1,47 +1,108 @@
+> [...]
+> -, embree, gmp, libharu
+> -, openpgl
+> -, mesa
+> -, runCommand
+> -, callPackage
+> +{
+> +  Cocoa,
+> +  CoreGraphics,
 
-I'm working on switching it to a build from source w/ tests; that's going to take a bit.
+> This is not how we format argument lists.
+
+As indicated in the commit message, this is intended to adhere to [the new, official style](https://github.com/NixOS/rfcs/blob/5d5eef7078284e5632d4eb11a06517681fff9aaf/rfcs/0166-nix-formatting.md) that is already used in some parts of nixpkgs (search for e.g. `  lib,` (two leading spaces)), and was formatted with the (at the time latest) nixfmt-rfc-style tool.
+
+> The ordering is not just alphabetical either.
+
+Could you elaborate?

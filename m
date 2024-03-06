@@ -1,28 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 3.11.0 -> 3.11.1
-Date: Wed, 06 Mar 2024 02:08:29 +0000
-Message-ID: <293531.rc1513722267@nixpkgs.nixlore.dev>
-In-Reply-To: <293531.patch.8f7f11daef2b@nixpkgs.nixlore.dev>
-References: <293531@nixpkgs.nixlore.dev> <293531.patch.8f7f11daef2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python311Packages.ratarmountcore: 0.6.0 -> 0.6.3
+Date: Wed, 06 Mar 2024 02:21:13 +0000
+Message-ID: <293224.rc1513730043@nixpkgs.nixlore.dev>
+In-Reply-To: <293224.patch.8b5f61b6c423@nixpkgs.nixlore.dev>
+References: <293224@nixpkgs.nixlore.dev> <293224.patch.8b5f61b6c423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293531#discussion_r1513722267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224#discussion_r1513730043
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/buildbot/master.nix b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-> @@ -70,14 +70,14 @@ let
+> diff --git a/pkgs/development/python-modules/ratarmountcore/default.nix b/pkgs/development/python-modules/ratarmountcore/default.nix
+> @@ -15,19 +15,15 @@
 >  
->    package = buildPythonApplication rec {
->      pname = "buildbot";
-> -    version = "3.11.0";
-> +    version = "3.11.1";
->      format = "pyproject";
+>  buildPythonPackage rec {
+>    pname = "ratarmountcore";
+> -  version = "0.6.0";
+> +  version = "0.6.3";
+>    format = "setuptools";
 
-For the next PR:
 ```suggestion
-    pyproject = true;
+  pyproject = true;
 ```
-The same should also be done for all plugins.
+and add setuptools to nativeBuildInputs.

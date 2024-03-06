@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 23.0.7 -> 24.0.0
-Date: Wed, 06 Mar 2024 03:07:53 +0000
-Message-ID: <293242.c1979996477@nixpkgs.nixlore.dev>
-In-Reply-To: <293242@nixpkgs.nixlore.dev>
-References: <293242@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Vesktop
+Date: Wed, 06 Mar 2024 03:15:40 +0000
+Message-ID: <293083.c1980002079@nixpkgs.nixlore.dev>
+In-Reply-To: <293083@nixpkgs.nixlore.dev>
+References: <293083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293242#issuecomment-1979996477
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293083#issuecomment-1980002079
+X-GitHub-Login: jmarmstrong1207
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem is many keycloak plugins has to be updated together? I'd open a combined PR for that.
+I dont understand how this build failure could've been missed when updating 23.11

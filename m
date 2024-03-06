@@ -1,13 +1,13 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mongodb-6_0: add patch to fix broken build
-Date: Wed, 06 Mar 2024 22:42:17 +0000
-Message-ID: <293556.rc1515248480@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 23:07:52 +0000
+Message-ID: <293556.rc1515268320@nixpkgs.nixlore.dev>
 In-Reply-To: <293556.rc1515147080@nixpkgs.nixlore.dev>
 References: <293556@nixpkgs.nixlore.dev> <293556.rc1515147080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293556#discussion_r1515248480
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293556#discussion_r1515268320
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    patches = [
 > +    ./fix-gcc-13-ctype-6_0.patch
 
-Have you had a look on any of the other patches in MongoDB?
+Are you trying to tell me that the reason why you don't want to do it is because it was not done correctly somewhere else?

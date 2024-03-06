@@ -1,15 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Add feature flags
-Date: Wed, 06 Mar 2024 01:32:04 +0000
-Message-ID: <293050.c1979918737@nixpkgs.nixlore.dev>
-In-Reply-To: <293050@nixpkgs.nixlore.dev>
-References: <293050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.31.9 -> 0.32.2
+Date: Wed, 06 Mar 2024 01:58:22 +0000
+Message-ID: <292947.c1979940441@nixpkgs.nixlore.dev>
+In-Reply-To: <292947@nixpkgs.nixlore.dev>
+References: <292947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293050#issuecomment-1979918737
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292947#issuecomment-1979940441
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add the `--with-foo` compiler flags explicitly?
+Result of `nixpkgs-review pr 292947` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- k9s

@@ -1,19 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peft: 0.7.1 -> 0.9.0
-Date: Tue, 05 Mar 2024 15:04:15 +0000
-Message-ID: <285006.r1917298413@nixpkgs.nixlore.dev>
-In-Reply-To: <285006@nixpkgs.nixlore.dev>
-References: <285006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: 0.8.12 -> 0.9.1
+Date: Wed, 06 Mar 2024 11:21:52 +0000
+Message-ID: <284601.c1980652045@nixpkgs.nixlore.dev>
+In-Reply-To: <284601@nixpkgs.nixlore.dev>
+References: <284601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285006#pullrequestreview-1917298413
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284601#issuecomment-1980652045
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3586

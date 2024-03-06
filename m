@@ -1,72 +1,48 @@
-From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 8.10.26 - 8.10.27 + Refactor
-Date: Wed, 06 Mar 2024 18:11:53 +0000
-Message-ID: <293824.patch.dc67db0f3b26@nixpkgs.nixlore.dev>
-In-Reply-To: <293824@nixpkgs.nixlore.dev>
-References: <293824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sql-proxy: 2.8.2 -> 2.9.0
+Date: Wed, 06 Mar 2024 18:16:41 +0000
+Message-ID: <293825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293824/commits/dc67db0f3b262b016c347fd16ad807da7f817826
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293825
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to a version update, I've removed patchelf instructions for
-1Password-HIDHelper. This tool has been deprecated for some time and we
-have removed it from the latest releases.
----
- pkgs/applications/misc/1password-gui/default.nix | 10 +++++-----
- pkgs/applications/misc/1password-gui/linux.nix   |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index 2caeb5f44c78..21b445944abf 100644
---- a/pkgs/applications/misc/1password-gui/default.nix
-+++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -9,25 +9,25 @@
- let
- 
-   pname = "1password";
--  version = if channel == "stable" then "8.10.26" else "8.10.28-11.BETA";
-+  version = if channel == "stable" then "8.10.27" else "8.10.28-11.BETA";
- 
-   sources = {
-     stable = {
-       x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
--        hash = "sha256-w2Msl8eSQGX6euRcNJY4rET2yJpLWyfWzqvf0veFDU0=";
-+        hash = "sha256-xQQXPDC8mvQyC+z3y0n5KpRpLjrBeslwXPf28wfKVSM=";
-       };
-       aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-${version}.arm64.tar.gz";
--        hash = "sha256-3Hq202h2BOUnk1XiAgeW2Tc2BBq3ZCN0EXTh8u3OQ6o=";
-+        hash = "sha256-c26G/Zp+1Y6ZzGYeybFBJOB2gDx3k+4/Uu7sMlXHYjM=";
-       };
-       x86_64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        hash = "sha256-PXlmJfcMiTHdUoXfnk2Za86xUHozQF8cpKMJ75SmCjg=";
-+        hash = "sha256-9LrSJ9PLRXFbA7xkBbqFIZVtAuy7UrDBh7e6rlLqrM0=";
-       };
-       aarch64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        hash = "sha256-Wd5rsln8itagb/F5ZaDenBiBjJc8SlRxtlWD+JCDrVY=";
-+        hash = "sha256-4oqpsRZ10y2uh2gp4QyHfUdKER8v8n8mjNFVwKRYkpo=";
-       };
-     };
-     beta = {
-diff --git a/pkgs/applications/misc/1password-gui/linux.nix b/pkgs/applications/misc/1password-gui/linux.nix
-index 751e94c38f7f..1bb980203b1d 100644
---- a/pkgs/applications/misc/1password-gui/linux.nix
-+++ b/pkgs/applications/misc/1password-gui/linux.nix
-@@ -110,8 +110,8 @@ in stdenv.mkDerivation {
-       cp -a resources/icons $out/share
- 
-       interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
--      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-HIDHelper,1Password-KeyringHelper,1Password-LastPass-Exporter,op-ssh-sign}
--      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-HIDHelper,1Password-KeyringHelper,1Password-LastPass-Exporter,op-ssh-sign}
-+      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper,1Password-LastPass-Exporter,op-ssh-sign}
-+      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper,1Password-LastPass-Exporter,op-ssh-sign}
-       for file in $(find $out -type f -name \*.so\* ); do
-         patchelf --set-rpath ${rpath}:$out/share/1password $file
-       done
+- Update package `google-cloud-sql-proxy` from version 2.8.2 to 2.9.0.
+
+Until https://github.com/NixOS/nixpkgs/pull/290212 gets merged, we have to use `buildGo122Module` as [go.mod of cloud-sql-proxy](https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/ee52f0759a84bad9d8cec4a3cd1f8ff536c2e982/go.mod#L3) now requires Go version 1.22.
+
+Ping @nicknovitski
+
+**Changelog**
+This version adds support for debug logging.
+https://github.com/GoogleCloudPlatform/cloud-sql-proxy/releases/tag/v2.9.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.11 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293825
+base-commit: 58ae79ea707579c40102ddf62d84b902a987c58b

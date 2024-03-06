@@ -1,20 +1,22 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2Packages.buildIdris: propagate idris libraries
-Date: Wed, 06 Mar 2024 16:35:00 +0000
-Message-ID: <293813.c1981285657@nixpkgs.nixlore.dev>
-In-Reply-To: <293813@nixpkgs.nixlore.dev>
-References: <293813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dask-awkward: 2024.2.0 -> 2024.3.0
+Date: Wed, 06 Mar 2024 16:36:15 +0000
+Message-ID: <293806.c1981290375@nixpkgs.nixlore.dev>
+In-Reply-To: <293806@nixpkgs.nixlore.dev>
+References: <293806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293813#issuecomment-1981285657
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293806#issuecomment-1981290375
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per `nixpkgs-review`:
-> Nothing to be built.
+Result of `nixpkgs-review pr 293806` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This makes sense because `buildIdris` is only used for `idris2Api` (no dependencies) and `idris2Lsp` (one direct dependency, no indirect dependencies). Essentially, I didn't break anything.
+  4 packages built:
 
-I checked that the resulting `IDRIS2_PACKAGE_PATH` on derivations was as expected in projects of mine where there _are_ indirect dependencies.
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist

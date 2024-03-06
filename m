@@ -1,49 +1,76 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Plasma 6.0.1.1
-Date: Wed, 06 Mar 2024 10:05:21 +0000
-Message-ID: <293717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "kde/plasma: apply hacks to fix build"
+Date: Wed, 06 Mar 2024 10:05:22 +0000
+Message-ID: <293717.patch.516bd5c9279f@nixpkgs.nixlore.dev>
+In-Reply-To: <293717@nixpkgs.nixlore.dev>
+References: <293717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293717/commits/516bd5c9279f4be737567348eb5486f577656ea9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tarball respins from upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 35f59cc7a5022d33fc23e14ca29ae9684db8ee3e.
 ---
+ pkgs/kde/plasma/breeze-gtk/default.nix      | 5 -----
+ pkgs/kde/plasma/breeze-plymouth/default.nix | 3 ---
+ pkgs/kde/plasma/kpipewire/default.nix       | 9 ---------
+ 3 files changed, 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293717
-base-commit: 0840b18847053e4441341d2bd1a90fffa47703c7
+diff --git a/pkgs/kde/plasma/breeze-gtk/default.nix b/pkgs/kde/plasma/breeze-gtk/default.nix
+index 621ae4f88aae..fc0bc4759d48 100644
+--- a/pkgs/kde/plasma/breeze-gtk/default.nix
++++ b/pkgs/kde/plasma/breeze-gtk/default.nix
+@@ -10,10 +10,5 @@ mkKdeDerivation {
+   # FIXME(later): upstream
+   patches = [./0001-fix-add-executable-bit.patch];
+ 
+-  # FIXME: hack to fix build, remove for 6.0.2
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt --replace-fail "ECM 6.0.1" "ECM 6.0.0"
+-  '';
+-
+   extraNativeBuildInputs = [sass python3 python3Packages.pycairo];
+ }
+diff --git a/pkgs/kde/plasma/breeze-plymouth/default.nix b/pkgs/kde/plasma/breeze-plymouth/default.nix
+index b69ff3601a56..7551eca94e3a 100644
+--- a/pkgs/kde/plasma/breeze-plymouth/default.nix
++++ b/pkgs/kde/plasma/breeze-plymouth/default.nix
+@@ -41,9 +41,6 @@ in
+       postPatch =
+         ''
+           substituteInPlace cmake/FindPlymouth.cmake --subst-var out
+-
+-          # FIXME: hack to fix build, remove for 6.0.2
+-          substituteInPlace CMakeLists.txt --replace-fail "ECM 6.0.1" "ECM 6.0.0"
+         ''
+         + lib.optionalString (logoFile != null) ''
+           cp ${logoFile} breeze/images/${resolvedLogoName}.logo.png
+diff --git a/pkgs/kde/plasma/kpipewire/default.nix b/pkgs/kde/plasma/kpipewire/default.nix
+index 18e595f39e16..c79bfc792d51 100644
+--- a/pkgs/kde/plasma/kpipewire/default.nix
++++ b/pkgs/kde/plasma/kpipewire/default.nix
+@@ -1,6 +1,5 @@
+ {
+   mkKdeDerivation,
+-  fetchpatch,
+   qtquick3d,
+   pkg-config,
+   pipewire,
+@@ -11,14 +10,6 @@
+ mkKdeDerivation {
+   pname = "kpipewire";
+ 
+-  # FIXME: backport to fix build, remove for 6.0.2
+-  patches = [
+-    (fetchpatch {
+-      url = "https://invent.kde.org/plasma/kpipewire/-/commit/df052bfa3c66d24109f40f18266ee057d1838b9b.patch";
+-      hash = "sha256-69ftUUz5cvG/CmCw3hHFeU8XKhZPJjnx1raJCCay38g=";
+-    })
+-  ];
+-
+   extraNativeBuildInputs = [pkg-config];
+   extraBuildInputs = [qtquick3d pipewire ffmpeg mesa libva];
+ }

@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.forgit: 24.03.0 -> 24.03.1
-Date: Wed, 06 Mar 2024 17:57:40 +0000
-Message-ID: <293757.merged.1709747860@nixpkgs.nixlore.dev>
-In-Reply-To: <293757@nixpkgs.nixlore.dev>
-References: <293757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/your_spotify: init at 1.10.1
+Date: Wed, 06 Mar 2024 17:57:51 +0000
+Message-ID: <293817.rc1514930008@nixpkgs.nixlore.dev>
+In-Reply-To: <293817.patch.86feff1d442f@nixpkgs.nixlore.dev>
+References: <293817@nixpkgs.nixlore.dev> <293817.patch.86feff1d442f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293757
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293817#discussion_r1514930008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58ae79ea707579c40102ddf62d84b902a987c58b.
+> diff --git a/pkgs/by-name/yo/your_spotify/client.nix b/pkgs/by-name/yo/your_spotify/client.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  prefetch-yarn-deps,
+> +  src,
+> +  version,
+> +  yarn,
+> +}:
+> +mkYarnPackage rec {
+> +  inherit version src;
+> +  name = "your_spotify_client-${version}";
+
+Please use pname+version

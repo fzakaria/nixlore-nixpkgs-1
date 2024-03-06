@@ -1,8 +1,8 @@
 From: "mkacer" <mkacer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lazarus 2.2.2 -> 3.2
-Date: Wed, 06 Mar 2024 15:56:14 +0000
-Message-ID: <293623.closed.1709740574@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2024 15:59:25 +0000
+Message-ID: <293623.reopened.1709740765@nixpkgs.nixlore.dev>
 In-Reply-To: <293623@nixpkgs.nixlore.dev>
 References: <293623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

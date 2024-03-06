@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] listmonk: 2.5.1 -> 3.0.0
-Date: Wed, 06 Mar 2024 17:49:20 +0000
-Message-ID: <286523.merged.1709747360@nixpkgs.nixlore.dev>
-In-Reply-To: <286523@nixpkgs.nixlore.dev>
-References: <286523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avisynthplus: init at 3.7.3
+Date: Wed, 06 Mar 2024 19:29:21 +0000
+Message-ID: <286292.merged.1709753361@nixpkgs.nixlore.dev>
+In-Reply-To: <286292@nixpkgs.nixlore.dev>
+References: <286292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286292
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e656679228f3f65b637b49b721b59eb6d7d7abd0.
+Merged into master as d17f8e069a676a1c3af4c218622f0c7cd28bb040.

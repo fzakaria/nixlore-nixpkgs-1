@@ -1,19 +1,19 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add details on `mapAttrsRecursive[Cond]`
-Date: Wed, 06 Mar 2024 08:45:29 +0000
-Message-ID: <293509.r1919096890@nixpkgs.nixlore.dev>
-In-Reply-To: <293509@nixpkgs.nixlore.dev>
-References: <293509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.31.0 -> 1.34.0
+Date: Wed, 06 Mar 2024 08:56:22 +0000
+Message-ID: <293483.r1919124858@nixpkgs.nixlore.dev>
+In-Reply-To: <293483@nixpkgs.nixlore.dev>
+References: <293483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293509#pullrequestreview-1919096890
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293483#pullrequestreview-1919124858
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Only very minor comments.
+LGTM
 
-Reviewed-by: DanielSidhion <DanielSidhion@users.noreply.github.com>
+Reviewed-by: arnarg <arnarg@users.noreply.github.com>

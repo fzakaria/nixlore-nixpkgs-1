@@ -1,17 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add ggg and assign to dotnet team
-Date: Wed, 06 Mar 2024 11:45:16 +0000
-Message-ID: <293747.r1919522876@nixpkgs.nixlore.dev>
-In-Reply-To: <293747@nixpkgs.nixlore.dev>
-References: <293747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jprofiler: update icon hash
+Date: Wed, 06 Mar 2024 11:45:30 +0000
+Message-ID: <293628.r1919523290@nixpkgs.nixlore.dev>
+In-Reply-To: <293628@nixpkgs.nixlore.dev>
+References: <293628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293747#pullrequestreview-1919522876
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293628#pullrequestreview-1919523290
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Reviewed-by: pshirshov <pshirshov@users.noreply.github.com>

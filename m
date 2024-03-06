@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.8.0 -> 1.8.5
-Date: Wed, 06 Mar 2024 23:05:14 +0000
-Message-ID: <293343.c1982005559@nixpkgs.nixlore.dev>
-In-Reply-To: <293343@nixpkgs.nixlore.dev>
-References: <293343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-wayland-unwrapped: 1.7.5+wayland2 -> 1.7.5+wayland3
+Date: Wed, 06 Mar 2024 23:07:13 +0000
+Message-ID: <293547.c1982007672@nixpkgs.nixlore.dev>
+In-Reply-To: <293547@nixpkgs.nixlore.dev>
+References: <293547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293343#issuecomment-1982005559
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293547#issuecomment-1982007672
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- codeium
-- emacsPackages.codeium
+@bew It looks like that issue was caused by me accidentally running rofi-unwrapped instead of rofi :). Using normal rofi works just fine.

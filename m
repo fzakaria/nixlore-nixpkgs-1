@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bear: fix
-Date: Tue, 27 Feb 2024 12:28:42 +0000
-Message-ID: <279035.c1966438993@nixpkgs.nixlore.dev>
-In-Reply-To: <279035@nixpkgs.nixlore.dev>
-References: <279035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: fixed ExecStartPre of systemd-unit
+Date: Wed, 06 Mar 2024 17:50:42 +0000
+Message-ID: <279033.c1981465770@nixpkgs.nixlore.dev>
+In-Reply-To: <279033@nixpkgs.nixlore.dev>
+References: <279033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279035#issuecomment-1966438993
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279033#issuecomment-1981465770
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #291814
+Linked PR got merged

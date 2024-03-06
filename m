@@ -1,20 +1,27 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-local: init at 4.46.1
-Date: Wed, 06 Mar 2024 13:08:57 +0000
-Message-ID: <293719.rc1514458463@nixpkgs.nixlore.dev>
-In-Reply-To: <293719.rc1514404658@nixpkgs.nixlore.dev>
-References: <293719@nixpkgs.nixlore.dev> <293719.rc1514404658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disko: 1.3.0 -> 1.4.0
+Date: Wed, 06 Mar 2024 13:11:11 +0000
+Message-ID: <293740.rc1514461584@nixpkgs.nixlore.dev>
+In-Reply-To: <293740.patch.7a5803847756@nixpkgs.nixlore.dev>
+References: <293740@nixpkgs.nixlore.dev> <293740.patch.7a5803847756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293719#discussion_r1514458463
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293740#discussion_r1514461584
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-> @@ -0,0 +1,36 @@
-> +{ buildNpmPackage, fetchFromGitHub, lib, nix-update-script }:
+> diff --git a/pkgs/by-name/di/disko/package.nix b/pkgs/by-name/di/disko/package.nix
+> @@ -4,29 +4,34 @@
+> [...]
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-wOIJwAsnZhM0NlFRwYJRgO4Lldh8j9viyzwQXtrbNtM=";
+> +    hash = "sha256-71S/64RbyADT6FUVJq4WLiNbmcxFvgMsSihf/C2Hgno=";
+>    };
+>    nativeBuildInputs = [ makeWrapper ];
+>    buildInputs = [ bash ];
+>    installPhase = ''
+>      mkdir -p $out/bin $out/share/disko
 
-Thanks!
-Fixed it.
+Pedantry: add `runHook`s.

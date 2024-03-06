@@ -1,16 +1,24 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 KMail fails to find akonadi_control
-Date: Wed, 06 Mar 2024 09:46:58 +0000
-Message-ID: <292450.c1980472873@nixpkgs.nixlore.dev>
-In-Reply-To: <292450@nixpkgs.nixlore.dev>
-References: <292450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.php-cs-fixer: 3.50.0 -> 3.51.0
+Date: Wed, 06 Mar 2024 10:23:39 +0000
+Message-ID: <292438.c1980544150@nixpkgs.nixlore.dev>
+In-Reply-To: <292438@nixpkgs.nixlore.dev>
+References: <292438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1980472873
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292438#issuecomment-1980544150
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I switch back to Plasma5 with X11 on that machine, Akonadi works again with that database.
-The Machine has an NVIDIA graphic card with two 4k screens. Plasma6 is pretty much broken on both X11 and Wayland there. E.g. when I lock my screen I can't unlock it again, just a black screen with a mouse cursor is shown. 😞
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-292438-to-release-23.11 origin/release-23.11
+cd .worktree/backport-292438-to-release-23.11
+git switch --create backport-292438-to-release-23.11
+git cherry-pick -x 1e6fae27c5275f7086768956f871899a59f841cd
+```

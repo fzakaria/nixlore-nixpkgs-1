@@ -1,29 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kana: init at 1.4
-Date: Wed, 06 Mar 2024 18:23:28 +0000
-Message-ID: <292120.rc1514959038@nixpkgs.nixlore.dev>
-In-Reply-To: <292120.rc1506373401@nixpkgs.nixlore.dev>
-References: <292120@nixpkgs.nixlore.dev> <292120.rc1506373401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: set NIX_SSL_CERT_FILE in image
+Date: Wed, 06 Mar 2024 18:38:56 +0000
+Message-ID: <292259.c1981546344@nixpkgs.nixlore.dev>
+In-Reply-To: <292259@nixpkgs.nixlore.dev>
+References: <292259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#discussion_r1514959038
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292259#issuecomment-1981546344
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kana/package.nix b/pkgs/by-name/ka/kana/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  pname = "kana";
-> +  version = "1.4";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.gnome.org";
-> +    owner = "fkinoshita";
-> +    repo = "Kana";
-> +    rev = "v${version}";
-
-but the only problem with `rec` that page mentions is the possibility for infinite recursion, which is equally possible with the finalAttrs pattern.
-
-i asked what the advantage of getting rid of `rec` is, and you gave me quite a recursive answer.
+@7FM Since you reported the issue, could you just double-check that this PR fixes it? :)

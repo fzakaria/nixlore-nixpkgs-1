@@ -1,15 +1,20 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "jooooscha" <jooooscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam/u2f: implement RFC0042
-Date: Wed, 06 Mar 2024 17:06:56 +0000
-Message-ID: <276106.c1981370650@nixpkgs.nixlore.dev>
-In-Reply-To: <276106@nixpkgs.nixlore.dev>
-References: <276106@nixpkgs.nixlore.dev>
+Subject: Re: Keyboard layout not set after updating to 23.11
+Date: Wed, 06 Mar 2024 18:37:21 +0000
+Message-ID: <276086.c1981543905@nixpkgs.nixlore.dev>
+In-Reply-To: <276086@nixpkgs.nixlore.dev>
+References: <276086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276106#issuecomment-1981370650
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276086#issuecomment-1981543905
+X-GitHub-Login: jooooscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased again. I still can't test against a real config since I run stable, but the test passes. The diff looks pretty much identical to the pre-rebase version (and not much has changed in pam.nix anyway) so I have no reason to believe anything's wrong.
+In case anyone else does have the same problem:
+
+It was caused by the pantheon greeter update to 7.0.0, which I had enabled for lightdm.
+Disabling pantheon fixed the issue.
+
+I did not investigate, why the update caused this issue.

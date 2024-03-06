@@ -1,59 +1,29 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: lib.asserts migrate to doc-comments
-Date: Wed, 06 Mar 2024 11:04:45 +0000
-Message-ID: <292310.rc1514272225@nixpkgs.nixlore.dev>
-In-Reply-To: <292310.rc1510181607@nixpkgs.nixlore.dev>
-References: <292310@nixpkgs.nixlore.dev> <292310.rc1510181607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik,authentik-outposts.ldap: 2023.10.7 -> 2024.2.2
+Date: Wed, 06 Mar 2024 11:53:22 +0000
+Message-ID: <292109.rc1514338505@nixpkgs.nixlore.dev>
+In-Reply-To: <292109.patch.1c6325cb744a@nixpkgs.nixlore.dev>
+References: <292109@nixpkgs.nixlore.dev> <292109.patch.1c6325cb744a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292310#discussion_r1514272225
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292109#discussion_r1514338505
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/asserts.nix b/lib/asserts.nix
-> @@ -2,78 +2,122 @@
-> [...]
-> +
-> +    `pred`
-> +
-> +    : Predicate that needs to succeed, otherwise `msg` is thrown
-> +
-> +    `msg`
-> +
-> +    : Message to throw in case `pred` fails
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -11,13 +11,13 @@
+>  , makeWrapper }:
+>  
+>  let
+> -  version = "2023.10.7";
+> +  version = "2024.2.1";
 
-I think ideally `argument` documentation must happen by the user inside the doc-comment. 
-As of RFC145 it is okay to document structured attributes outside of the doc-comment, such as:
-
-```nix
-/** Doc comment*/
-{
-  /** Doc for attribute 'foo' */
-  foo
-}:
- foo
+```suggestion
+  version = "2024.2.2";
 ```
 
-We should come up with a nice convention, i think it could also make sense to have everything at one place; in the doc-comment. 
+Version `2024.2.2` is already out with some fixes: [2024.2.1...version/2024.2.2](https://github.com/goauthentik/authentik/compare/version/2024.2.1...version/2024.2.2)
 
-Less magic, keep it simple.
-
-```nix
-/** 
-Doc comment
-
-# Inputs
-
-...some nice convention to document foo?
-
-*/
-{
-  foo
-}:
- foo
-```
-
-
-Yes this has pros / cons, but one of the big pro is that it reduces technical complexity by a lot.
+There are no dependency changes, so only the source hash needs to be updated.

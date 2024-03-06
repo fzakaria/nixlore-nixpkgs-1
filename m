@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RGBCube" <RGBCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.8.0 -> 1.8.5
-Date: Wed, 06 Mar 2024 07:00:19 +0000
-Message-ID: <293343.c1980211040@nixpkgs.nixlore.dev>
-In-Reply-To: <293343@nixpkgs.nixlore.dev>
-References: <293343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
+Date: Wed, 06 Mar 2024 07:01:54 +0000
+Message-ID: <293312.c1980212857@nixpkgs.nixlore.dev>
+In-Reply-To: <293312@nixpkgs.nixlore.dev>
+References: <293312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293343#issuecomment-1980211040
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1980212857
+X-GitHub-Login: RGBCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- codeium
-- emacsPackages.codeium
+Could it be re-added under suyu https://gitlab.com/suyu-emu/suyu ?

@@ -1,29 +1,29 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
-Date: Thu, 07 Mar 2024 20:11:09 +0000
-Message-ID: <286125.rc1516761521@nixpkgs.nixlore.dev>
-In-Reply-To: <286125.rc1497293533@nixpkgs.nixlore.dev>
-References: <286125@nixpkgs.nixlore.dev> <286125.rc1497293533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
+Date: Thu, 07 Mar 2024 21:05:50 +0000
+Message-ID: <286134.rc1516822517@nixpkgs.nixlore.dev>
+In-Reply-To: <286134.patch.af3f6302b04f@nixpkgs.nixlore.dev>
+References: <286134@nixpkgs.nixlore.dev> <286134.patch.af3f6302b04f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1516761521
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1516822517
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1277,4 +1277,43 @@ mapAliases ({
 > [...]
-> +  pyproject = true;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "wjakob";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-MkbdjUL9ZC/JVBCSCgNLqTObISczPhJtDKKOSa85gmA=";
-> +    fetchSubmodules = true;
+> +  dotnet-aspnetcore_6 = dotnetCorePackages.aspnetcore_6_0;
+> +  dotnet-aspnetcore_7 = dotnetCorePackages.aspnetcore_7_0;
+> +  dotnet-aspnetcore_8 = dotnetCorePackages.aspnetcore_8_0;
+> +
+> +  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+> +  dotnet-runtime = dotnetCorePackages.runtime_6_0;
+> +  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_6_0;
 
-Sorry for the late response. As you have correctly figured out, the build system of nanobind expects `robin_map` to be located within `ext/`. If you put it somewhere else, the build will fail. From my perspective, this makes sense. Could you maybe clarify your question?
+Should we add warnings for people to move on from these to the correct attributes?
 
-From my perspective, this discussion does not block merging this pull request.
+I believe our wish long-term is to remove these (e.g. when .NET 6 becomes EOL).

@@ -1,39 +1,49 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Audio support for Dell XPS 13 (9320)
-Date: Thu, 07 Mar 2024 12:56:39 +0000
-Message-ID: <294048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hercules-ci-cnix-store: nix_2_16 -> nix_2_18
+Date: Thu, 07 Mar 2024 12:57:56 +0000
+Message-ID: <294049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294048
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294049
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I was very surprised to see that while the sound of a Dell XPS 13 (9320) works without any issue, the microphone records nothing (either volume is set to 0, or it records white noise… not sure why sometimes it is doing one or the other). I tried with 23.11, unstable, kernel 6.1, 6.6, 6.7 (latest_linux), pulseaudio, pipewire… can't find any setting that works. I tried to upgrade the firmwares, the BIOS, change settings in alsamixer… nothing. Note that some other people reported success on this computer, so not sure what is wrong.
+Doesn't work.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install basic NixOs (say 23.11, commit 617579a78725, with pipewire… but I tried many other settings) and pavucontrol. I tried to use https://gist.github.com/notgne2/41ec4ce08982d42d803aac2dc485e27d?permalink_comment_id=4974254 to also get webcam (partially work, only firefox recognises it while cheeses does not… but it is a different question)
-2. Open pavucontrol
-3. Go to input devices : see that either no noise is reported, or white noise independent of the room noise.
+## Things done
 
-### Additional context
-
-See also my post here https://discourse.nixos.org/t/dell-xps-13-9320-microphone-not-working/40932/1 and https://discourse.nixos.org/t/blacklisted-module-does-not-work-goal-change-driver/40947 where I described other things I tried.
-
-Seems like people also got some troubles back then https://github.com/NixOS/nixpkgs/issues/130882
-
-https://gist.github.com/notgne2/41ec4ce08982d42d803aac2dc485e27d?permalink_comment_id=4974254
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/294048
+GitHub: https://github.com/NixOS/nixpkgs/pull/294049
+base-commit: 97f8759acbdd4ea6d6be721c543dd7e09f6391e7

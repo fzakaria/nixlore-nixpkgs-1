@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tg: fix sending message and desktop notification
-Date: Thu, 07 Mar 2024 22:53:49 +0000
-Message-ID: <293815.r1923728193@nixpkgs.nixlore.dev>
-In-Reply-To: <293815@nixpkgs.nixlore.dev>
-References: <293815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.14.0 -> 0.15.1
+Date: Thu, 07 Mar 2024 23:16:23 +0000
+Message-ID: <293881.c1984763753@nixpkgs.nixlore.dev>
+In-Reply-To: <293881@nixpkgs.nixlore.dev>
+References: <293881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293815#pullrequestreview-1923728193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293881#issuecomment-1984763753
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is it accurate to say that this PR could come out of draft once https://nixpk.gs/pr-tracker.html?pr=289940 reflects that the change in #289940 has reached `master`?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Indeed! I'll rebase once that hits master.

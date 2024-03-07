@@ -1,68 +1,179 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] treewide: refactor to use darwin.installBinaryPackage (hoppscotch)
-Date: Thu, 07 Mar 2024 05:14:51 +0000
-Message-ID: <293961.patch.0b89a4babb3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] treewide: refactor to use darwin.installBinaryPackage (zoom-us)
+Date: Thu, 07 Mar 2024 05:14:52 +0000
+Message-ID: <293961.patch.0961514c8e64@nixpkgs.nixlore.dev>
 In-Reply-To: <293961@nixpkgs.nixlore.dev>
 References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/0b89a4babb3ed60028b769df308d2e7de691a6cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/0961514c8e6433a1a5f9f47de5ddaca7ec5acfec
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/hoppscotch/package.nix | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+ .../instant-messengers/zoom-us/default.nix    | 136 ++++++++----------
+ 1 file changed, 61 insertions(+), 75 deletions(-)
 
-diff --git a/pkgs/by-name/ho/hoppscotch/package.nix b/pkgs/by-name/ho/hoppscotch/package.nix
-index 3e6bf1ac190c..54035a39686a 100644
---- a/pkgs/by-name/ho/hoppscotch/package.nix
-+++ b/pkgs/by-name/ho/hoppscotch/package.nix
-@@ -1,8 +1,8 @@
- { lib
--, stdenv
-+, stdenvNoCC
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index dcd573e69d30..8adeaab19ec3 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -3,8 +3,7 @@
  , fetchurl
- , appimageTools
--, undmg
+ , pipewire
+ , makeWrapper
+-, xar
+-, cpio
 +, darwin
- , nix-update-script
- }:
+   # Dynamic libraries
+ , alsa-lib
+ , atk
+@@ -112,81 +111,10 @@ let
+     libkrb5
+   ] ++ lib.optional (pulseaudioSupport) libpulseaudio);
  
-@@ -23,7 +23,7 @@ let
-       url = "https://github.com/hoppscotch/releases/releases/download/v${version}-1/Hoppscotch_linux_x64.AppImage";
-       hash = "sha256-MYQ7SRm+CUPIXROZxejbbZ0/wH+U5DQO4YGbE/HQAj8=";
-     };
--  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-+  }.${stdenvNoCC.system} or (throw "Unsupported system: ${stdenvNoCC.system}");
- 
-   meta = {
-     description = "Open source API development ecosystem";
-@@ -34,22 +34,12 @@ let
-     maintainers = with lib.maintainers; [ DataHearth ];
-   };
- in
--if stdenv.isDarwin then stdenv.mkDerivation
-+if stdenvNoCC.isDarwin then darwin.installBinaryPackage
- {
-   inherit pname version src meta;
- 
--  sourceRoot = ".";
+-in
+-stdenv.mkDerivation rec {
+   pname = "zoom";
+   version = versions.${system} or throwSystem;
 -
--  nativeBuildInputs = [ undmg ];
+   src = srcs.${system} or throwSystem;
+-
+-  dontUnpack = stdenv.isLinux;
+-  unpackPhase = lib.optionalString stdenv.isDarwin ''
+-    xar -xf $src
+-    zcat < zoomus.pkg/Payload | cpio -i
+-  '';
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ]
+-  ++ lib.optionals stdenv.isDarwin [
+-    xar
+-    cpio
+-  ];
 -
 -  installPhase = ''
 -    runHook preInstall
--
--    mkdir -p "$out/Applications"
--    mv Hoppscotch.app $out/Applications/
--
+-    ${rec {
+-      aarch64-darwin = ''
+-        mkdir -p $out/Applications
+-        cp -R zoom.us.app $out/Applications/
+-      '';
+-      # darwin steps same on both architectures
+-      x86_64-darwin = aarch64-darwin;
+-      x86_64-linux = ''
+-        mkdir $out
+-        tar -C $out -xf $src
+-        mv $out/usr/* $out/
+-      '';
+-    }.${system} or throwSystem}
 -    runHook postInstall
 -  '';
-+  sourceRoot = "Hoppscotch";
-+  appName = "Hoppscotch.app";
- }
- else appimageTools.wrapType2 {
-   inherit pname version src meta;
+-
+-  postFixup = lib.optionalString stdenv.isLinux ''
+-    # Desktop File
+-    substituteInPlace $out/share/applications/Zoom.desktop \
+-        --replace "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
+-
+-    for i in aomhost zopen zoom ZoomLauncher; do
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
+-    done
+-
+-    # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
+-    # IPC breaks if the executable name does not end in 'zoom'
+-    mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
+-    makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
+-      --prefix LD_LIBRARY_PATH ":" ${libs}
+-
+-    rm $out/bin/zoom
+-    # Zoom expects "zopen" executable (needed for web login) to be present in CWD. Or does it expect
+-    # everybody runs Zoom only after cd to Zoom package directory? Anyway, :facepalm:
+-    # Clear Qt paths to prevent tripping over "foreign" Qt resources.
+-    # Clear Qt screen scaling settings to prevent over-scaling.
+-    makeWrapper $out/opt/zoom/ZoomLauncher $out/bin/zoom \
+-      --chdir "$out/opt/zoom" \
+-      --unset QML2_IMPORT_PATH \
+-      --unset QT_PLUGIN_PATH \
+-      --unset QT_SCREEN_SCALE_FACTORS \
+-      --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
+-      --prefix LD_LIBRARY_PATH ":" ${libs}
+-
+-    # Backwards compatiblity: we used to call it zoom-us
+-    ln -s $out/bin/{zoom,zoom-us}
+-  '';
+-
+-  # already done
+-  dontPatchELF = true;
+-
+-  passthru.updateScript = ./update.sh;
++  updateScript = ./update.sh;
+ 
+   meta = with lib; {
+     homepage = "https://zoom.us/";
+@@ -197,4 +125,62 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ danbst tadfisher ];
+     mainProgram = "zoom";
+   };
+-}
++
++  linux = stdenv.mkDerivation {
++    dontUnpack = true;
++    dontPatchELF = true; # already done
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    installPhase = ''
++      runHook preInstall
++      mkdir $out
++      tar -C $out -xf $src
++      mv $out/usr/* $out/
++      runHook postInstall
++    '';
++
++    postFixup = lib.optionalString stdenv.isLinux ''
++      # Desktop File
++      substituteInPlace $out/share/applications/Zoom.desktop \
++          --replace "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
++
++      for i in aomhost zopen zoom ZoomLauncher; do
++        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
++      done
++
++      # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
++      # IPC breaks if the executable name does not end in 'zoom'
++      mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
++      makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
++        --prefix LD_LIBRARY_PATH ":" ${libs}
++
++      rm $out/bin/zoom
++      # Zoom expects "zopen" executable (needed for web login) to be present in CWD. Or does it expect
++      # everybody runs Zoom only after cd to Zoom package directory? Anyway, :facepalm:
++      # Clear Qt paths to prevent tripping over "foreign" Qt resources.
++      # Clear Qt screen scaling settings to prevent over-scaling.
++      makeWrapper $out/opt/zoom/ZoomLauncher $out/bin/zoom \
++        --chdir "$out/opt/zoom" \
++        --unset QML2_IMPORT_PATH \
++        --unset QT_PLUGIN_PATH \
++        --unset QT_SCREEN_SCALE_FACTORS \
++        --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
++        --prefix LD_LIBRARY_PATH ":" ${libs}
++
++      # Backwards compatiblity: we used to call it zoom-us
++      ln -s $out/bin/{zoom,zoom-us}
++    '';
++
++    passthru.updateScript = updateScript;
++  };
++
++  darwin' = darwin.installBinaryPackage {
++    inherit pname version src meta;
++    appName = "zoom.us.app";
++    passthru.updateScript = updateScript;
++  };
++in
++if stdenv.isDarwin
++then darwin'
++else linux

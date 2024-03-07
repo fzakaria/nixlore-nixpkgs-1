@@ -1,21 +1,15 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hoogle: add extraOptions
-Date: Thu, 07 Mar 2024 06:05:21 +0000
-Message-ID: <293950.r1921512390@nixpkgs.nixlore.dev>
-In-Reply-To: <293950@nixpkgs.nixlore.dev>
-References: <293950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal: 1.22.5 -> 1.22.6
+Date: Thu, 07 Mar 2024 06:06:18 +0000
+Message-ID: <293942.merged.1709791578@nixpkgs.nixlore.dev>
+In-Reply-To: <293942@nixpkgs.nixlore.dev>
+References: <293942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293950#pullrequestreview-1921512390
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293942
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Would lib.strings.escapeShellArgs be better instead of concatStringsSep? Just in case unexpected strings are passed.
-
-This is just an optional suggestion, diff lgtm.
-
-Reviewed-by: katrinafyi <katrinafyi@users.noreply.github.com>
+Merged into master as 9916658cb3b7107b07ecd5f7ea1801345e99e30d.

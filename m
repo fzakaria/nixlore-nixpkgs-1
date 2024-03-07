@@ -1,15 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.opencv: fixed build
-Date: Thu, 07 Mar 2024 14:34:39 +0000
-Message-ID: <293081.r1922605145@nixpkgs.nixlore.dev>
-In-Reply-To: <293081@nixpkgs.nixlore.dev>
-References: <293081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: drop redundant `disable-warnings-if-gcc13`
+Date: Thu, 07 Mar 2024 14:37:21 +0000
+Message-ID: <293200.r1922612339@nixpkgs.nixlore.dev>
+In-Reply-To: <293200@nixpkgs.nixlore.dev>
+References: <293200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293081#pullrequestreview-1922605145
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293200#pullrequestreview-1922612339
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

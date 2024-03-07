@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: 1.20.0 -> 1.21.0
-Date: Thu, 07 Mar 2024 11:46:05 +0000
-Message-ID: <293965.merged.1709811965@nixpkgs.nixlore.dev>
-In-Reply-To: <293965@nixpkgs.nixlore.dev>
-References: <293965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixVersions.nix_2_{3,18,19}: address CVE-2024-27297
+Date: Thu, 07 Mar 2024 11:50:45 +0000
+Message-ID: <294031.merged.1709812245@nixpkgs.nixlore.dev>
+In-Reply-To: <294031@nixpkgs.nixlore.dev>
+References: <294031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293965
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294031
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d64529d1fa0aeff511300c34905c33116ddc48a.
+Merged into master as 413506a7ca983170cc8c7bc47f0845a2e6e03e95.

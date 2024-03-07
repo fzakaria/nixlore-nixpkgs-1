@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mayersj1" <mayersj1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svg2pdf: 0.9.1 -> 0.10.0
-Date: Thu, 07 Mar 2024 15:13:42 +0000
-Message-ID: <294066.patch.28b735d287f1@nixpkgs.nixlore.dev>
-In-Reply-To: <294066@nixpkgs.nixlore.dev>
-References: <294066@nixpkgs.nixlore.dev>
+Subject: Build failure: jasper 4.2.1 (unstable)
+Date: Thu, 07 Mar 2024 15:17:05 +0000
+Message-ID: <294067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294066/commits/28b735d287f1f866a530e099ca74ad934ee07aa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294067
+X-GitHub-Login: mayersj1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/svg2pdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/graphics/svg2pdf/default.nix b/pkgs/tools/graphics/svg2pdf/default.nix
-index 24065574ddcc..851f359fdf80 100644
---- a/pkgs/tools/graphics/svg2pdf/default.nix
-+++ b/pkgs/tools/graphics/svg2pdf/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svg2pdf";
--  version = "0.9.1";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "typst";
-     repo = "svg2pdf";
-     rev = "v${version}";
--    hash = "sha256-mWj9zWxqcJ+5VFYSaeNLxClWdOGd34JboZBwT8E75Ew=";
-+    hash = "sha256-4gCEm/E7lzd6pLyJnEEswtpZ45cCxAaHMxOWMY0I2Y8=";
-   };
- 
--  cargoHash = "sha256-zP448dFnkoPca/GJA2kT5ht1fVGkWN0XdaKEePJaloQ=";
-+  cargoHash = "sha256-PBnOGXV9Q9BMxhzx/xs2hXsy0wzcCvrspee6M4WxqX0=";
- 
-   cargoBuildFlags = [
-     "-p=svg2pdf-cli"
+Steps to reproduce the behavior:
+1. nix flake update
+2. home-manager --flake <myFlake> switch
+
+### Build log
+```
+building '/nix/store/xxqxfjrskz4zqlngql8hf8ffldga6mbs-jasper-4.2.1.drv'...                                                 │
+error: cycle detected in build of '/nix/store/xxqxfjrskz4zqlngql8hf8ffldga6mbs-jasper-4.2.1.drv' in the references of outpu│
+t 'lib' from output 'out'  
+```
+### Additional context
+
+Platform: aarch64-darwin
+Nix: Unstable
+Japser version: 4.2.1
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ nix-shell -p nix-info --run "nix-info -m"                                                                                │
+these 2 paths will be fetched (0.01 MiB download, 0.11 MiB unpacked):                                                      │
+  /nix/store/xkkpiw8wj0cglvkzpp8gd2h5mgsq1kik-DarwinTools-1                                                                │
+  /nix/store/highid3c54gk59sxhibjhkyq2s2yvrch-nix-info                                                                     │
+copying path '/nix/store/xkkpiw8wj0cglvkzpp8gd2h5mgsq1kik-DarwinTools-1' from 'https://cache.nixos.org'...                 │
+copying path '/nix/store/highid3c54gk59sxhibjhkyq2s2yvrch-nix-info' from 'https://cache.nixos.org'...                      │
+ - system: `"aarch64-darwin"`                                                                                              │
+ - host os: `Darwin 23.3.0, macOS 14.3.1`                                                                                  │
+ - multi-user?: `yes`                                                                                                      │
+ - sandbox: `no`                                                                                                           │
+ - version: `nix-env (Nix) 2.20.3`                                                                                         │
+ - channels(root): `""`                                                                                                    │
+ - nixpkgs: `/nix/store/8ny3r3jvj17ljzc89h9rpfr56a7nyn8c-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294067

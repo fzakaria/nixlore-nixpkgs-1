@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5; nixVersions.unstable: 2.19 -> 2.20
-Date: Thu, 07 Mar 2024 17:43:00 +0000
-Message-ID: <285264.rc1516577181@nixpkgs.nixlore.dev>
-In-Reply-To: <285264.patch.9080c3655bf8@nixpkgs.nixlore.dev>
-References: <285264@nixpkgs.nixlore.dev> <285264.patch.9080c3655bf8@nixpkgs.nixlore.dev>
+Date: Thu, 07 Mar 2024 17:44:42 +0000
+Message-ID: <285264.rc1516579860@nixpkgs.nixlore.dev>
+In-Reply-To: <285264.rc1516577181@nixpkgs.nixlore.dev>
+References: <285264@nixpkgs.nixlore.dev> <285264.rc1516577181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#discussion_r1516577181
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#discussion_r1516579860
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    patches = [
 > +      ./2_20/CVE-2024-27297.patch
 
-Should be `./patches/2_20`, right? DOesn't evaluate for me at least.
+or update to 2.20.5

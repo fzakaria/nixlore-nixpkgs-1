@@ -1,32 +1,22 @@
-From: "officialrajdeepsingh" <officialrajdeepsingh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: JSR
-Date: Thu, 07 Mar 2024 07:19:58 +0000
-Message-ID: <293980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.0 -> 0.13.1
+Date: Thu, 07 Mar 2024 07:20:15 +0000
+Message-ID: <293888.c1982710816@nixpkgs.nixlore.dev>
+In-Reply-To: <293888@nixpkgs.nixlore.dev>
+References: <293888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293980
-X-GitHub-Login: officialrajdeepsingh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293888#issuecomment-1982710816
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 293888` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The open-source package registry for modern JavaScript and TypeScript
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: https://jsr.io
-* source URL: https://github.com/jsr-io/jsr
-* license: MIT
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293980
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist

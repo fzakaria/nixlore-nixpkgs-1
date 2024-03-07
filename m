@@ -1,17 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Add `types.attrTag`
-Date: Wed, 06 Mar 2024 20:56:04 +0000
-Message-ID: <284551.c1981767237@nixpkgs.nixlore.dev>
+Date: Thu, 07 Mar 2024 00:54:49 +0000
+Message-ID: <284551.c1982142309@nixpkgs.nixlore.dev>
 In-Reply-To: <284551@nixpkgs.nixlore.dev>
 References: <284551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551#issuecomment-1981767237
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551#issuecomment-1982142309
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's fair. Maybe it could be this instead:
-
-My use case needs the "attrTag" syntax though. This thread is a little distracted; can we focus on the chosen syntax instead? Changing it is not a possibility for me, because it's for a service-specific type.
+Since we seem to plan to implement multiple sum-types. Does it make sense to categorize them somehow beforehand? Like having them in something like lib.types.sumTypes.attrTag?
+Otherwise the changes look good to me and I would build upon them by implementing the next sum-type if this pr is merged.

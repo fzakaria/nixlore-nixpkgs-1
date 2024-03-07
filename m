@@ -1,31 +1,34 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] haskellPackages.hercules-ci-cnix-*: nix_2_16 -> nix_2_19
-Date: Thu, 07 Mar 2024 14:21:42 +0000
-Message-ID: <294055.patch.773cc4941318@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] hci: runc -> crun
+Date: Thu, 07 Mar 2024 14:21:43 +0000
+Message-ID: <294055.patch.9bcf319a8014@nixpkgs.nixlore.dev>
 In-Reply-To: <294055@nixpkgs.nixlore.dev>
 References: <294055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294055/commits/773cc494131802cc93e59a19f009f8aa22789e84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294055/commits/9bcf319a8014035ece633357e5eb186f1c804209
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 9b74bc0a266e17dda38253ecd3721525fce7fcc1)
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/continuous-integration/hci/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index abfd6ad38a5b..6c53c2b61ed2 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1097,7 +1097,7 @@ self: super: builtins.intersectAttrs super {
-   hercules-ci-cnix-store = overrideCabal
-     (old: {
-       passthru = old.passthru or { } // {
--        nixPackage = pkgs.nixVersions.nix_2_16;
-+        nixPackage = pkgs.nixVersions.nix_2_19;
-       };
-     })
-     (super.hercules-ci-cnix-store.override {
+diff --git a/pkgs/development/tools/continuous-integration/hci/default.nix b/pkgs/development/tools/continuous-integration/hci/default.nix
+index 1acafb10eabc..0fac1dfc04c6 100644
+--- a/pkgs/development/tools/continuous-integration/hci/default.nix
++++ b/pkgs/development/tools/continuous-integration/hci/default.nix
+@@ -1,8 +1,8 @@
+-{ haskell, haskellPackages, lib, makeWrapper, runc, stdenv, emptyDirectory }:
++{ crun, haskell, haskellPackages, lib, makeWrapper, stdenv, emptyDirectory }:
+ let
+   inherit (haskell.lib.compose) overrideCabal addBuildTools justStaticExecutables appendConfigureFlags;
+   inherit (lib) makeBinPath;
+-  bundledBins = lib.optional stdenv.isLinux runc;
++  bundledBins = lib.optional stdenv.isLinux crun;
+ 
+   overrides = old: {
+     hercules-ci-agent =

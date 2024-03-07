@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rose-pine-cursor: init at 1.1.0
-Date: Wed, 06 Mar 2024 22:00:31 +0000
-Message-ID: <287612.c1981877690@nixpkgs.nixlore.dev>
-In-Reply-To: <287612@nixpkgs.nixlore.dev>
-References: <287612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: drop ensurePermissions option
+Date: Thu, 07 Mar 2024 19:50:44 +0000
+Message-ID: <287602.merged.1709841044@nixpkgs.nixlore.dev>
+In-Reply-To: <287602@nixpkgs.nixlore.dev>
+References: <287602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287612#issuecomment-1981877690
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287602
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1509
+Merged into master as 3c8f4e06e671594d175f93526bf323123f82c9fa.

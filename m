@@ -1,50 +1,128 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] treewide: Refactor packages to use darwin install binary package
-Date: Thu, 07 Mar 2024 05:14:43 +0000
-Message-ID: <293961@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] darwin.installBinaryPackage: init
+Date: Thu, 07 Mar 2024 05:14:44 +0000
+Message-ID: <293961.patch.2fd27b119f37@nixpkgs.nixlore.dev>
+In-Reply-To: <293961@nixpkgs.nixlore.dev>
+References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/2fd27b119f37b5b2eec1c2e41024792b9ba12e4f
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ℹ️ This is a companion PR that builds upon #293498.
-Because this PR targets master as the base branch the changes from #293498 as also included in this PR. Here's the [diff to what changes to #293498](https://github.com/NixOS/nixpkgs/compare/c42449435d1d5a753f892475e54437144bf9ec67..8b89c2cbbd1de539370cfd02b08ef3d019ba7523).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../darwin/install-binary-package/default.nix | 52 +++++++++++++++++++
+ .../install-binary-package/unpack-dmg-pkg.sh  | 29 +++++++++++
+ pkgs/top-level/darwin-packages.nix            |  2 +
+ 3 files changed, 83 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/install-binary-package/default.nix
+ create mode 100644 pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293961
-base-commit: f945939fd679284d736112d3d5410eb867f3b31c
+diff --git a/pkgs/os-specific/darwin/install-binary-package/default.nix b/pkgs/os-specific/darwin/install-binary-package/default.nix
+new file mode 100644
+index 000000000000..4e8d45f5bfbc
+--- /dev/null
++++ b/pkgs/os-specific/darwin/install-binary-package/default.nix
+@@ -0,0 +1,52 @@
++{ lib, stdenvNoCC, makeSetupHook, _7zz, libarchive }:
++
++{ pname
++, version
++, src
++, buildInputs ? []
++, nativeBuildInputs ? []
++, propagatedBuildInputs ? []
++, postInstall ? null
++, appName ? "."
++, sourceRoot ? "."
++, ...
++}@args:
++
++let
++  unpackDmgPkg = makeSetupHook {
++    name = "unpack-dmg-pkg";
++    propagatedBuildInputs = [ _7zz libarchive ];
++  } ./unpack-dmg-pkg.sh;
++in
++stdenvNoCC.mkDerivation (args // {
++  inherit pname appName src buildInputs propagatedBuildInputs postInstall;
++
++  dontMakeSourcesWritable = args.dontMakeSourcesWritable or true;
++  dontPatch = args.dontPatch or true;
++  dontConfigure = args.dontConfigure or true;
++  dontBuild = args.dontBuild or true;
++  dontStrip = args.dontStrip or true;
++  dontFixup = args.dontFixup or true;
++  dontCheck = args.dontCheck or true;
++  doInstallCheck = args.doInstallCheck or false;
++
++  sourceRoot = "${pname}/${sourceRoot}";
++
++  nativeBuildInputs = [ unpackDmgPkg ] ++ nativeBuildInputs;
++
++  installPhase = (args.installPhase or ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -R "${appName}" $out/Applications
++
++    runHook postInstall
++  '');
++
++  installCheckPhase = args.installCheckPhase or null;
++
++  meta = {
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = lib.platforms.darwin;
++  } // ( args.meta or {} );
++})
+diff --git a/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh b/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
+new file mode 100644
+index 000000000000..4479fd6d1a2b
+--- /dev/null
++++ b/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
+@@ -0,0 +1,29 @@
++# shellcheck shell=bash
++unpackCmdHooks+=(unpackDmgPkg)
++unpackDmgPkg() {
++    case "$curSrc" in
++        *.dmg) unpackDmg "$curSrc";;
++        *.pkg) unpackPkg "$curSrc";;
++        *) return 1
++    esac
++}
++
++unpackDmg() {
++    _unpack "$1" "${2:-$pname}"
++}
++
++unpackPkg() {
++    _unpack "$1" "${2:-$pname}"
++    pushd "${2:-$pname}"
++    # Extract files from Payload or Payload~ file contained in given pkg if any
++    find . -name 'Payload*' -maxdepth 1 -print0 | xargs -0 -t -I % bsdtar -xf %
++    popd
++}
++
++_unpack() {
++    # Exclude */Applications files from extraction as they may
++    # contain a dangerous link path, causing 7zz to error.
++    # Exclude *com.apple.provenance xattr files from extraction as they
++    # break the an application's signature and notarization.
++    7zz x -bd -o"$2" -xr'!*/Applications' -xr'!*com.apple.provenance' "$1"
++}
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 78ad4434f1c3..f76dead02397 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -142,6 +142,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+     propagatedBuildInputs = [ pkgs.darwin.print-reexports ];
+   } ../os-specific/darwin/print-reexports/setup-hook.sh;
+ 
++  installBinaryPackage = callPackage ../os-specific/darwin/install-binary-package { };
++
+   sigtool = callPackage ../os-specific/darwin/sigtool { };
+ 
+   signingUtils = callPackage ../os-specific/darwin/signing-utils { };

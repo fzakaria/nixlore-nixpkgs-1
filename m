@@ -1,13 +1,13 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Wed, 06 Mar 2024 18:07:08 +0000
-Message-ID: <264621.rc1514941304@nixpkgs.nixlore.dev>
+Date: Thu, 07 Mar 2024 09:11:59 +0000
+Message-ID: <264621.rc1515803494@nixpkgs.nixlore.dev>
 In-Reply-To: <264621.rc1502576216@nixpkgs.nixlore.dev>
 References: <264621@nixpkgs.nixlore.dev> <264621.rc1502576216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#discussion_r1514941304
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#discussion_r1515803494
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,13 +22,14 @@ Content-Transfer-Encoding: 8bit
 > +  # See https://github.com/Intel-Media-SDK/MediaSDK#media-sdk-support-matrix
 > +  runtimeInputs = [ libvpl ];
 
-I keep coming back to this, hoping more of staging is present in cache.nixos.org, otherwise dependencies are failing to build for me... today it's progressing farther.
+Staging is intentionally not cached or even built for the most part.
 
-my change looks like this, removing runtimeInputs:
-```nix
+My recommendation always is to base your staging PRs on the merge-base between master and staging. That way you can test things with the cache of master for everything but the thing you're touching and it should still apply cleanly to staging.
+
+I don't remember the exact flag name but I think this would technically be better as it'd allow grafting:
+
+```Nix
   postFixup = ''
-    patchelf --add-needed ${libvpl}/lib/libvpl.so
+    patchelf --add-needed libvpl.so --add-rpath ${libvpl}/lib/libvpl.so
   '';
 ```
-
-I don't remember where I found runtimeInputs, and it doesn't seem documented. What is the actual difference between runtimeInputs and patchelf?

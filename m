@@ -1,20 +1,26 @@
-From: "tvpdt" <tvpdt@users.noreply.github.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pytorch: pytorch uses unsupported versions of cuDNN
-Date: Thu, 07 Mar 2024 18:43:14 +0000
-Message-ID: <294111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.clickhouse-driver: 0.2.5 -> 0.2.7, add support for python 3.12
+Date: Thu, 07 Mar 2024 18:44:29 +0000
+Message-ID: <294106.c1984201997@nixpkgs.nixlore.dev>
+In-Reply-To: <294106@nixpkgs.nixlore.dev>
+References: <294106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294111
-X-GitHub-Login: tvpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294106#issuecomment-1984201997
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pytorch only supports very specific versions of `cudatoolkit` and `cuDNN` (cf: [currently-supported-cuda-and-cudnn-libraries](https://github.com/pytorch/builder/blob/main/CUDA_UPGRADE_GUIDE.MD#a-currently-supported-cuda-and-cudnn-libraries)).
+Result of `nixpkgs-review pr 294106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you build `cudatoolkit 11.8` on an `x86_64`, you will use `cuDNN 8.9.7.29`. Pytorch only supports `cuDNN 8.7.0.24` for `cudatoolkit 11.8`.
+  8 packages built:
 
-Nixpkgs uses the [nvidia support matrix](https://docs.nvidia.com/deeplearning/cudnn/archives/index.html) to build the latest supported `cuDNN` for a given version of `cudatoolkit` (the matrix is encoded in [cudnn/releases.nix](https://github.com/NixOS/nixpkgs/blob/8421b4c5339ce0950b5904f9660998e29fd32544/pkgs/development/cuda-modules/cudnn/releases.nix)). This does not match what is expected by pytorch. We've experienced pytorch crashes that were resolved by pegging cuDNN to the version supported by pytorch.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/294111
+- python311Packages.clickhouse-cityhash
+- python311Packages.clickhouse-cityhash.dist
+- python311Packages.clickhouse-driver
+- python311Packages.clickhouse-driver.dist
+- python312Packages.clickhouse-cityhash
+- python312Packages.clickhouse-cityhash.dist
+- python312Packages.clickhouse-driver
+- python312Packages.clickhouse-driver.dist

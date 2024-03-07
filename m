@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidd: 1.27.1 -> 1.28.1
-Date: Thu, 07 Mar 2024 08:26:41 +0000
-Message-ID: <287690.merged.1709800001@nixpkgs.nixlore.dev>
-In-Reply-To: <287690@nixpkgs.nixlore.dev>
-References: <287690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igv: 2.17.1 -> 2.17.2
+Date: Thu, 07 Mar 2024 08:28:59 +0000
+Message-ID: <287668.c1982919060@nixpkgs.nixlore.dev>
+In-Reply-To: <287668@nixpkgs.nixlore.dev>
+References: <287668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287668#issuecomment-1982919060
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44bc3258467a2934b913c7995eef8bc4f75b6858.
+Result of `nixpkgs-review pr 287668` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- igv

@@ -1,46 +1,54 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] hercules-ci-agent: runc -> crun
-Date: Thu, 07 Mar 2024 16:22:19 +0000
-Message-ID: <294085.patch.08548a8e7cf3@nixpkgs.nixlore.dev>
-In-Reply-To: <294085@nixpkgs.nixlore.dev>
-References: <294085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysql-workbench: fix build
+Date: Thu, 07 Mar 2024 16:23:42 +0000
+Message-ID: <294086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294085/commits/08548a8e7cf35ce4f03423e252a68c8f4610ad64
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294086
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e0bfec0a710ead9c235c1f234dca2d976030e1f)
-(cherry picked from commit c05ed91d330347bd40cfdf07e8f41bc193ab9489)
----
- .../continuous-integration/hercules-ci-agent/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix b/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix
-index c5c52d29d3aa..8d4805341d55 100644
---- a/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix
-@@ -1,4 +1,5 @@
- {
-+  crun,
-   git,
-   gnutar,
-   gzip,
-@@ -8,14 +9,13 @@
-   makeBinaryWrapper,
-   nixos,
-   openssh,
--  runc,
-   stdenv,
-   testers,
- }:
- let
-   inherit (haskell.lib.compose) overrideCabal addBuildTools justStaticExecutables;
-   inherit (lib) makeBinPath;
--  bundledBins = [ gnutar gzip git openssh ] ++ lib.optional stdenv.isLinux runc;
-+  bundledBins = [ gnutar gzip git openssh ] ++ lib.optional stdenv.isLinux crun;
- 
-   pkg =
-     # justStaticExecutables is needed due to https://github.com/NixOS/nix/issues/2990
+Closes https://github.com/NixOS/nixpkgs/issues/294060
+
+Because of a recent change to how `antlr4_12.jarLocation` is set we can no longer assume the filename for the jar file (it's now a store path).
+To fix this I disabled the directory search logic, and hardcoded a different cmake variable instead. This is much more robust than before.
+
+Another small change I made was that I merged `preConfigure` into `postPatch`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294086
+base-commit: defacb7566d52555954cea1fdd6b11d0ed0658be

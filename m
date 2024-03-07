@@ -1,75 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.cryptography: 42.0.2 -> 42.0.5
+Subject: [PATCH 1/1] ctlptl: 0.8.27 -> 0.8.28
 Date: Thu, 07 Mar 2024 01:45:21 +0000
-Message-ID: <293922.patch.d6b47c36feae@nixpkgs.nixlore.dev>
-In-Reply-To: <293922@nixpkgs.nixlore.dev>
-References: <293922@nixpkgs.nixlore.dev>
+Message-ID: <293923.patch.ea564a2d70de@nixpkgs.nixlore.dev>
+In-Reply-To: <293923@nixpkgs.nixlore.dev>
+References: <293923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293922/commits/d6b47c36feae64b20250df20429f685c28388d65
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293923/commits/ea564a2d70deb4f3568e7c151dde5ccba60e44b5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://cryptography.io/en/latest/changelog/#v42-0-5
-
-Fixes: CVE-2024-26130
 ---
- .../python-modules/cryptography/default.nix            | 10 +++-------
- .../python-modules/cryptography/vectors.nix            |  2 +-
- 2 files changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/tools/ctlptl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 4ae2e77de6ac..838ae389d38f 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -25,21 +25,21 @@
+diff --git a/pkgs/development/tools/ctlptl/default.nix b/pkgs/development/tools/ctlptl/default.nix
+index 307167b9a2d8..3c2abdd45497 100644
+--- a/pkgs/development/tools/ctlptl/default.nix
++++ b/pkgs/development/tools/ctlptl/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "42.0.2"; # Also update the hash in vectors.nix
-+  version = "42.0.5"; # Also update the hash in vectors.nix
-   pyproject = true;
+ buildGoModule rec {
+   pname = "ctlptl";
+-  version = "0.8.27";
++  version = "0.8.28";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4OxSujx/G32BPNUmSaWz7x/A1DMhncjJOCfFfqts+Ig=";
-+    hash = "sha256-b+B+7JXf1HfrlTCu9b6tNP7IGbOq9sW9bSBWXaYHv+E=";
+   src = fetchFromGitHub {
+     owner = "tilt-dev";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-4g5QfeAtPEUW7vwOwkJd8W3V6z1DxAmZngbrroCFr5M=";
++    hash = "sha256-GFCyFJrhl6VEnIuZNpIIYgdTHYxeBmaukpJ72xspwFM=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${pname}-${version}/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256-jw/FC5rQO77h6omtBp0Nc2oitkVbNElbkBUduyprTIc=";
-+    hash = "sha256-Pw3ftpcDMfZr/w6US5fnnyPVsFSB9+BuIKazDocYjTU=";
-   };
- 
-   patches = [
-@@ -95,10 +95,6 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # save compute time by not running benchmarks
-     "tests/bench"
--  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
--    # aarch64-darwin forbids W+X memory, but this tests depends on it:
--    # * https://cffi.readthedocs.io/en/latest/using.html#callbacks
--    "tests/hazmat/backends/test_openssl_memleak.py"
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index a5654de86cbb..a19ab7579d1f 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "cryptography_vectors";
-     inherit version;
--    hash = "sha256-rc3M9dnuZhqWAq0h0lJfZ4ugem52jOeYNZlOIIurDhY=";
-+    hash = "sha256-UFzV47DLMtoVJvBwQrf8OKS2w1ZxDLc9K192sDejjtE=";
-   };
- 
-   nativeBuildInputs = [
+   vendorHash = "sha256-DEUZbqHHYfjD5jGT5nn3UbWT1aODRsLailSorI/W6w4=";

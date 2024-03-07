@@ -1,66 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioelectricitymaps: 0.4.0 -> 1.0.0
-Date: Thu, 07 Mar 2024 08:28:14 +0000
-Message-ID: <293991.patch.1ce22fcfa045@nixpkgs.nixlore.dev>
-In-Reply-To: <293991@nixpkgs.nixlore.dev>
-References: <293991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2024-03-06 -> 2024-03-07
+Date: Thu, 07 Mar 2024 08:28:22 +0000
+Message-ID: <293992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293991/commits/1ce22fcfa0453fd907506dd9d7747a833e34b9f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293992
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpbede/aioelectricitymaps/compare/refs/tags/v0.4.0...v1.0.0
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2024-03-06...2024-03-07
 
-Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v1.0.0
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/aioelectricitymaps/default.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-index fe16afab2258..61053e8cc050 100644
---- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
-+++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , aiohttp
--, aresponses
-+, aioresponses
- , buildPythonPackage
- , fetchFromGitHub
- , mashumaro
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioelectricitymaps";
--  version = "0.4.0";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-     owner = "jpbede";
-     repo = "aioelectricitymaps";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-q06B40c0uvSuzH/3YCoxg4p9aNIOPrphsoESktF+B14=";
-+    hash = "sha256-l6D5Cr2d89n+Ac5V5geBUY0sOiEO3sci9244K0MI+dc=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-warn "--cov" ""
-+      --replace-fail "--cov" ""
-   '';
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    aresponses
-+    aioresponses
-     pytest-asyncio
-     pytestCheckHook
-     syrupy
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/293992
+base-commit: 44bc3258467a2934b913c7995eef8bc4f75b6858

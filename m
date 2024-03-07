@@ -1,25 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.1.2 -> 3.1.3
-Date: Thu, 07 Mar 2024 15:27:20 +0000
-Message-ID: <293773.c1983756609@nixpkgs.nixlore.dev>
-In-Reply-To: <293773@nixpkgs.nixlore.dev>
-References: <293773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ungoogled-,}chromium: 122.0.6261.94 -> 122.0.6261.111
+Date: Thu, 07 Mar 2024 15:31:48 +0000
+Message-ID: <293845.c1983766474@nixpkgs.nixlore.dev>
+In-Reply-To: <293845@nixpkgs.nixlore.dev>
+References: <293845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293773#issuecomment-1983756609
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293845#issuecomment-1983766474
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Video decoding/playback seems to be CPU instead of GPU 🤔
 
-  7 packages built:
+I believe this isn't specific to this bump.
 
-- mujoco
-- python311Packages.mujoco
-- python311Packages.mujoco.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.mujoco
-- python312Packages.mujoco.dist
+Merging (and will look into #293063 the coming days)

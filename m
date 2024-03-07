@@ -1,71 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/30] python311Packages.pychromecast: 13.1.0 -> 14.0.0
-Date: Thu, 07 Mar 2024 02:09:46 +0000
-Message-ID: <293931.patch.63f977ddb883@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/30] catt: pin pychromecast at 13.1.0
+Date: Thu, 07 Mar 2024 02:09:47 +0000
+Message-ID: <293931.patch.6603af69dadd@nixpkgs.nixlore.dev>
 In-Reply-To: <293931@nixpkgs.nixlore.dev>
 References: <293931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/63f977ddb883d32cc102c93b4531d2c7e8f3da48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/6603af69daddf22507c62858184f68b6c70f9337
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/14.0.0
 ---
- .../python-modules/pychromecast/default.nix   | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ pkgs/applications/video/catt/default.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 2abbe4a4e770..f5e6029e8560 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -4,32 +4,39 @@
- , fetchPypi
- , pythonOlder
- , protobuf
--, requests
-+, setuptools
-+, wheel
- , zeroconf
+diff --git a/pkgs/applications/video/catt/default.nix b/pkgs/applications/video/catt/default.nix
+index 8b1c74ee66cc..608236d68830 100644
+--- a/pkgs/applications/video/catt/default.nix
++++ b/pkgs/applications/video/catt/default.nix
+@@ -4,7 +4,25 @@
+ , python3
  }:
  
- buildPythonPackage rec {
-   pname = "pychromecast";
--  version = "13.1.0";
--  format = "setuptools";
-+  version = "14.0.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     pname = "PyChromecast";
-     inherit version;
--    hash = "sha256-COYai1S9IRnTyasewBNtPYVjqpfgo7V4QViLm+YMJnY=";
-+    hash = "sha256-3E+LBS52CpeNqbJWi3kCDLea9gigJkZfB1RM/+Q5c88=";
-   };
- 
-   postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "protobuf>=3.19.1,<4" "protobuf>=3.19.1"
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools~=65.6" "setuptools" \
-+      --replace-fail "wheel~=0.37.1" "wheel" \
-+      --replace-fail "protobuf>=4.25.1" "protobuf"
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
+-python3.pkgs.buildPythonApplication rec {
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      pychromecast = super.pychromecast.overridePythonAttrs (_: rec {
++        version = "13.1.0";
 +
-   propagatedBuildInputs = [
-     casttube
-     protobuf
--    requests
-     zeroconf
++        src = fetchPypi {
++          pname = "PyChromecast";
++          inherit version;
++          hash = "sha256-COYai1S9IRnTyasewBNtPYVjqpfgo7V4QViLm+YMJnY=";
++        };
++
++        postPatch = "";
++      });
++    };
++  };
++in
++
++python.pkgs.buildPythonApplication rec {
+   pname = "catt";
+   version = "0.12.11";
+   format = "pyproject";
+@@ -22,11 +40,11 @@ python3.pkgs.buildPythonApplication rec {
+     })
    ];
  
+-  nativeBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with python.pkgs; [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python.pkgs; [
+     click
+     ifaddr
+     pychromecast

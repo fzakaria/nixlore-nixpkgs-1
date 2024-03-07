@@ -1,49 +1,112 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/llama-cpp: fix ExecStart process name
-Date: Thu, 07 Mar 2024 19:48:28 +0000
-Message-ID: <294118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pan-bindings: init at unstable-2024-01-19
+Date: Thu, 07 Mar 2024 19:48:29 +0000
+Message-ID: <294118.patch.9feee8dbe7cd@nixpkgs.nixlore.dev>
+In-Reply-To: <294118@nixpkgs.nixlore.dev>
+References: <294118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294118/commits/9feee8dbe7cd5625eb5ac00d768b821a2329dddf
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`llama-cpp-server` is not the name of the executable produced by the llama-cpp package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/pan-bindings/default.nix        | 73 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/libraries/pan-bindings/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294118
-base-commit: e7416be2eee80eb529da486e35bb37c1b3ff8e07
+diff --git a/pkgs/development/libraries/pan-bindings/default.nix b/pkgs/development/libraries/pan-bindings/default.nix
+new file mode 100644
+index 000000000000..227446ebc13d
+--- /dev/null
++++ b/pkgs/development/libraries/pan-bindings/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildGoModule
++, cmake
++, ncurses
++, go
++, cargo
++, rustPlatform
++, asio
++}:
++
++let
++  version = "unstable-2024-01-19";
++  src = fetchFromGitHub {
++    owner = "amdfxlucas";
++    repo = "pan-bindings";
++    rev = "83ddafdd96e86dacce29f0d49902664e0a86c650";
++    hash = "sha256-H1gP8s9tYEczu4OxrrMt1RJyuykRoCF89pl/ndGV8wQ=";
++  };
++  goDeps = (buildGoModule {
++    name = "pan-bindings-goDeps";
++    inherit src version;
++    modRoot = "go";
++    vendorHash = "sha256-GRqv3Sht4i7JnLnOXAEP6J0D1QeHiua7u8sI5ymYfhQ=";
++  }).goModules;
++#  cargoDeps = rustPlatform.fetchCargoTarball {
++#    inherit src;
++#    name = "pan-bindings-cargoDeps";
++#    hash = "sha256-NNfVuS7nNzXy5JbaU4LLU7kAkXMwHo62i/Y/qhZ/JXo=";
++#  };
++in
++
++stdenv.mkDerivation {
++  name = "pan-bindings";
++
++  preBuild = "ls -lah ${goDeps}";
++  inherit src;
++
++#  inherit cargoDeps;
++
++  cmakeFlags = [
++    "-DBUILD_RUST=0"
++  ];
++
++  patchPhase = ''
++    runHook prePatch
++    export HOME=$TMP
++    cp -r --reflink=auto ${goDeps} go/vendor
++    runHook postPatch
++  '';
++
++  buildInputs = [
++    ncurses
++    asio
++  ];
++
++  nativeBuildInputs = [
++#    rustPlatform.cargoSetupHook
++    cargo
++    cmake
++    go
++  ];
++
++  meta = with lib; {
++    description = "SCION PAN Bindings for C, C++, and Python";
++    homepage = "https://github.com/lschulz/pan-bindings";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ matthewcroughan ];
++    mainProgram = "pan-bindings";
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23635987506e..03603d904eaf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11238,6 +11238,8 @@ with pkgs;
+ 
+   pa_applet = callPackage ../tools/audio/pa-applet { };
+ 
++  pan-bindings = callPackage ../development/libraries/pan-bindings { };
++
+   pandoc-acro = python3Packages.callPackage ../tools/misc/pandoc-acro { };
+ 
+   pandoc-imagine = python3Packages.callPackage ../tools/misc/pandoc-imagine { };

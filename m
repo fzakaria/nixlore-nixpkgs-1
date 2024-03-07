@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.0.0 -> 7.1.1, -beta: 7.0.0-beta.2 -> 7.2.0-beta.1
-Date: Thu, 07 Mar 2024 18:59:53 +0000
-Message-ID: <293952.c1984227456@nixpkgs.nixlore.dev>
-In-Reply-To: <293952@nixpkgs.nixlore.dev>
-References: <293952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/your_spotify: init at 1.10.1
+Date: Thu, 07 Mar 2024 19:00:53 +0000
+Message-ID: <293817.rc1516670178@nixpkgs.nixlore.dev>
+In-Reply-To: <293817.rc1514925984@nixpkgs.nixlore.dev>
+References: <293817@nixpkgs.nixlore.dev> <293817.rc1514925984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293952#issuecomment-1984227456
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293817#discussion_r1516670178
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-apps/your_spotify.nix b/nixos/modules/services/web-apps/your_spotify.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +        Restart = "always";
+> +
+> +        LoadCredential = ["SPOTIFY_PUBLIC:${cfg.spotifyPublicFile}" "SPOTIFY_SECRET:${cfg.spotifySecretFile}"];
+> +
+> +        # Hardening
+> +        CapabilityBoundingSet = "";
+> +        LockPersonality = true;
+> +        #MemoryDenyWriteExecute = true;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-293952-to-release-23.11 origin/release-23.11
-cd .worktree/backport-293952-to-release-23.11
-git switch --create backport-293952-to-release-23.11
-git cherry-pick -x 4b878ee7f2638b178fc0dfa87dcc5970ef345631
-```
+I added a comment that this is disabled due to V8 JIT.

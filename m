@@ -1,50 +1,130 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "Jussi Kuokkanen" <jussi.kuokkanen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: document makeDesktopItem
-Date: Thu, 07 Mar 2024 10:01:21 +0000
-Message-ID: <294019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: document makeDesktopItem
+Date: Thu, 07 Mar 2024 10:01:22 +0000
+Message-ID: <294019.patch.7d61bb198f71@nixpkgs.nixlore.dev>
+In-Reply-To: <294019@nixpkgs.nixlore.dev>
+References: <294019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294019/commits/7d61bb198f715c133e5221b6307b2b569a0f06b2
 X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added documentation for `makeDesktopItem` in the trivial builder section
-
-Not sure how much, if at all we should duplicate information about the fields from the linked XDG spec page in the docs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../trivial-build-helpers.chapter.md          | 101 ++++++++++++++++++
+ 1 file changed, 101 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294019
-base-commit: 33ce57dd42d82127d231ca728d9012fb3fae85d6
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+index 384e25035060..855f6304b8db 100644
+--- a/doc/build-helpers/trivial-build-helpers.chapter.md
++++ b/doc/build-helpers/trivial-build-helpers.chapter.md
+@@ -92,6 +92,107 @@ writeShellScript "evaluate-my-file.sh" ''
+ ```
+ ::::
+ 
++### `makeDesktopItem` {#trivial-builder-makeDesktopItem}
++
++Write an [XDG desktop file](https://specifications.freedesktop.org/desktop-entry-spec/1.4/) to the Nix store.
++
++This function is usually used to add desktop items to a package through the `copyDesktopItems` hook.
++
++`makeDesktopItem` adheres to version 1.4 of the specification.
++
++#### Inputs {#trivial-builder-makeDesktopItem-inputs}
++
++`makeDesktopItem` takes an attribute set that accepts most values from the [XDG specification](https://specifications.freedesktop.org/desktop-entry-spec/1.4/ar01s06.html).
++
++All recognised keys from the specification are supported with the exception of the "Hidden" field. The keys are converted into camelCase format, but correspond 1:1 to their equivalent in the specification: `genericName`, `noDisplay`, `comment`, `icon`, `onlyShowIn`, `notShowIn`, `dbusActivatable`, `tryExec`, `exec`, `path`, `terminal`, `mimeTypes`, `categories`, `implements`, `keywords`, `startupNotify`, `startupWMClass`, `url`, `prefersNonDefaultGPU`.
++
++The "Version" field is hardcoded to the version `makeDesktopItem` currently adheres to.
++
++The following fields are either required, are of a different type than in the specification, carry specific default values, or are additional fields supported by `makeDesktopItem`:
++
++`name` (String)
++
++: The name of the desktop file in the Nix store.
++
++`type` (String; _optional_)
++
++: Default value: `"Application"`
++
++`desktopName` (String)
++
++: Corresponds to the "Name" field of the specification.
++
++`actions` (List of Attribute set; _optional_)
++
++: A list of attribute sets {name, exec?, icon?}
++
++`extraConfig` (Attribute set; _optional_)
++
++: Additional key/value pairs to be added verbatim to the desktop file. Attributes need to be prefixed with 'X-'.
++
++#### Examples {#trivial-builder-makeDesktopItem-examples}
++
++::: {.example #ex-makeDesktopItem}
++# Usage 1 of `makeDesktopItem`
++
++Write a desktop file `/nix/store/<store path>/my-program.desktop` to the Nix store.
++
++```nix
++{makeDesktopItem}:
++makeDesktopItem {
++  name = "my-program";
++  desktopName = "My Program";
++  genericName = "Video Player";
++  noDisplay = false;
++  comment = "Cool video player";
++  icon = "/path/to/icon";
++  onlyShowIn = [ "KDE" ];
++  dbusActivatable = true;
++  tryExec = "my-program";
++  exec = "my-program --someflag";
++  path = "/some/working/path";
++  terminal = false;
++  actions.example = {
++    name = "New Window";
++    exec = "my-program --new-window";
++    icon = "/some/icon";
++  };
++  mimeTypes = [ "video/mp4" ];
++  categories = [ "Utility" ];
++  implements = [ "org.my-program" ];
++  keywords = [ "Video" "Player" ];
++  startupNotify = false;
++  startupWMClass = "MyProgram";
++  prefersNonDefaultGPU = false;
++  extraConfig.X-SomeExtension = "somevalue";
++}
++```
++
++:::
++
++::: {.example #ex2-makeDesktopItem}
++# Usage 2 of `makeDesktopItem`
++
++Override the `hello` package to add a desktop item.
++
++```nix
++{ copyDesktopItems
++, hello
++, makeDesktopItem }:
++
++hello.overrideAttrs {
++  nativeBuildInputs = [ copyDesktopItems ];
++
++  desktopItems = [(makeDesktopItem {
++    name = "hello";
++    desktopName = "Hello";
++    exec = "hello";
++  })];
++}
++```
++
++:::
++
+ ### `writeTextFile` {#trivial-builder-writeTextFile}
+ 
+ Write a text file to the Nix store.

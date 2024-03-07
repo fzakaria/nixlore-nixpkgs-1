@@ -1,27 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: add extraCompatPackages
-Date: Thu, 07 Mar 2024 08:55:42 +0000
-Message-ID: <293564.rc1515779707@nixpkgs.nixlore.dev>
-In-Reply-To: <293564.rc1513881886@nixpkgs.nixlore.dev>
-References: <293564@nixpkgs.nixlore.dev> <293564.rc1513881886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipse: init at 0.0.6
+Date: Thu, 07 Mar 2024 08:59:37 +0000
+Message-ID: <293722.rc1515785601@nixpkgs.nixlore.dev>
+In-Reply-To: <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
+References: <293722@nixpkgs.nixlore.dev> <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293564#discussion_r1515779707
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722#discussion_r1515785601
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -68,6 +71,23 @@ in {
+> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +      defaultText = literalExpression "[]";
-> +      example = literalExpression ''
-> +        with pkgs; [
-> +          luxtorpeda
-> +          proton-ge
-> +        ]
-> +      '';
-> +      description = mdDoc ''
+> +  vendorHash = "sha256-GIUEx4h3xvLySjBAQKajby2cdH8ioHkv8aPskHN0V+w=";
+> +
+> +  meta = {
+> +    description = "A useful clipboard manager TUI for Unix";
+> +    homepage = "https://github.com/savedra1/clipse";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "clipse";
+> +    maintainers = [ savedra1 ];
 
-Yeah, it's the default nowadays AFAIK.
+```suggestion
+    maintainers = [ lib.maintainers.savedra1 ];
+```

@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5; nixVersions.unstable: 2.19 -> 2.20
-Date: Thu, 07 Mar 2024 18:02:10 +0000
-Message-ID: <285264.rc1516602085@nixpkgs.nixlore.dev>
+Date: Thu, 07 Mar 2024 20:01:03 +0000
+Message-ID: <285264.rc1516750910@nixpkgs.nixlore.dev>
 In-Reply-To: <285264.rc1516577181@nixpkgs.nixlore.dev>
 References: <285264@nixpkgs.nixlore.dev> <285264.rc1516577181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#discussion_r1516602085
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285264#discussion_r1516750910
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    patches = [
 > +      ./2_20/CVE-2024-27297.patch
 
-feel free to update to 2.20.5 otherwise
+Dropped the patch by updating to 2.20.5

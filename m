@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchaudio: 2.1.2 -> 2.2.0
-Date: Thu, 07 Mar 2024 11:33:09 +0000
-Message-ID: <285616.closed.1709811189@nixpkgs.nixlore.dev>
-In-Reply-To: <285616@nixpkgs.nixlore.dev>
-References: <285616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acme-client: 1.3.2 -> 1.3.3
+Date: Thu, 07 Mar 2024 14:40:15 +0000
+Message-ID: <285973.merged.1709822415@nixpkgs.nixlore.dev>
+In-Reply-To: <285973@nixpkgs.nixlore.dev>
+References: <285973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285616
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285973
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 019c78f93d25ea44239997015293bfabcebd837f.

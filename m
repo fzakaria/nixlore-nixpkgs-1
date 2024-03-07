@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.resampy: 0.4.2 -> 0.4.3
-Date: Thu, 07 Mar 2024 17:25:15 +0000
-Message-ID: <294095.patch.4b1d65246b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <294095@nixpkgs.nixlore.dev>
-References: <294095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] systemd-repart: improve overridability of image builder
+Date: Thu, 07 Mar 2024 17:35:46 +0000
+Message-ID: <294096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294095/commits/4b1d65246b9a46f67ce4b1d4f157d0704328444a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294096
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/resampy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/resampy/default.nix b/pkgs/development/python-modules/resampy/default.nix
-index f9827dca48d6..84ded2238993 100644
---- a/pkgs/development/python-modules/resampy/default.nix
-+++ b/pkgs/development/python-modules/resampy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "resampy";
--  version = "0.4.2";
-+  version = "0.4.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "bmcfee";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-t5I7NJmIeV0uucPyvR+UJ24NK7fIzYlNJ8bECkbvdjI=";
-+    hash = "sha256-LOWpOPAEK+ga7c3bR15QvnHmON6ARS1Qee/7U/VMlTY=";
-   };
- 
-   propagatedBuildInputs = [
+Parameters passed to systemd-repart are now passed to the build script
+via environment variable, which is defined as a list of strings in
+combination with `__structuredAttrs = true`. This should make it easier
+to customize the image build using `overrideAttrs`.
+
+Both the script used to amend the repart definitions and the amended
+definitions are now available via passthru.
+
+The new option `image.repart.mkfsOptions` makes it easier to specify extra mkfs parameters for the
+systemd-repart builder.
+See https://github.com/systemd/systemd/blob/v255/docs/ENVIRONMENT.md?plain=1#L575-L577
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294096
+base-commit: 52e9ffb9a74c47ff7fdfd1aeb126526591031608

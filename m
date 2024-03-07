@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlc: 1.13 -> 1.14
-Date: Thu, 07 Mar 2024 06:44:24 +0000
-Message-ID: <291525.merged.1709793864@nixpkgs.nixlore.dev>
-In-Reply-To: <291525@nixpkgs.nixlore.dev>
-References: <291525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.12.3 -> 2.12.4
+Date: Thu, 07 Mar 2024 06:44:55 +0000
+Message-ID: <291524.merged.1709793895@nixpkgs.nixlore.dev>
+In-Reply-To: <291524@nixpkgs.nixlore.dev>
+References: <291524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291524
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36bb571563451bb4d2d24fe8a25d1450fc7cf63f.
+Merged into master as 65d1a901318aeaa9b67f7e1a1064ee3a6efbf3aa.

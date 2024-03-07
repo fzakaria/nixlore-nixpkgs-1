@@ -1,18 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: add guiPasswordFile option
-Date: Thu, 07 Mar 2024 20:25:49 +0000
-Message-ID: <290485.r1923461776@nixpkgs.nixlore.dev>
-In-Reply-To: <290485@nixpkgs.nixlore.dev>
-References: <290485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: added nvidiaLegacy driver version 470 to available options in nixos manual
+Date: Thu, 07 Mar 2024 21:29:13 +0000
+Message-ID: <290231.merged.1709846953@nixpkgs.nixlore.dev>
+In-Reply-To: <290231@nixpkgs.nixlore.dev>
+References: <290231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485#pullrequestreview-1923461776
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290231
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi! Thanks for your contribution.
-I have one change. Also I'm not a syncthing maintainer, but I'll try to find someone to review this too :)
+Merged into master as d0a888c315d2336f3361413c02e793d1bc74916d.

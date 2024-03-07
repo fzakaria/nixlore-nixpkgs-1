@@ -1,17 +1,24 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-wayland-unwrapped: 1.7.5+wayland2 -> 1.7.5+wayland3
-Date: Wed, 06 Mar 2024 23:07:23 +0000
-Message-ID: <293547.r1921007647@nixpkgs.nixlore.dev>
-In-Reply-To: <293547@nixpkgs.nixlore.dev>
-References: <293547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiocache: update optional dependencies
+Date: Thu, 07 Mar 2024 00:04:19 +0000
+Message-ID: <293406.c1982073423@nixpkgs.nixlore.dev>
+In-Reply-To: <293406@nixpkgs.nixlore.dev>
+References: <293406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293547#pullrequestreview-1921007647
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293406#issuecomment-1982073423
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 293406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+  6 packages built:
+
+- python311Packages.aiocache
+- python311Packages.aiocache.dist
+- python312Packages.aiocache
+- python312Packages.aiocache.dist
+- wapiti
+- wapiti.dist

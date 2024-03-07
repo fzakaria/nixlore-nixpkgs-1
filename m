@@ -1,128 +1,114 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] darwin.installBinaryPackage: init
-Date: Thu, 07 Mar 2024 05:14:44 +0000
-Message-ID: <293961.patch.2fd27b119f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] treewide: refactor to use darwin.installBinaryPackage (1password)
+Date: Thu, 07 Mar 2024 05:14:45 +0000
+Message-ID: <293961.patch.9777f91eb30a@nixpkgs.nixlore.dev>
 In-Reply-To: <293961@nixpkgs.nixlore.dev>
 References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/2fd27b119f37b5b2eec1c2e41024792b9ba12e4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/9777f91eb30ad07ebbb8449f7c53b96c82f4fa76
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/install-binary-package/default.nix | 52 +++++++++++++++++++
- .../install-binary-package/unpack-dmg-pkg.sh  | 29 +++++++++++
- pkgs/top-level/darwin-packages.nix            |  2 +
- 3 files changed, 83 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/install-binary-package/default.nix
- create mode 100644 pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
+ pkgs/applications/misc/1password/default.nix | 52 ++++++++++----------
+ 1 file changed, 27 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/install-binary-package/default.nix b/pkgs/os-specific/darwin/install-binary-package/default.nix
-new file mode 100644
-index 000000000000..4e8d45f5bfbc
---- /dev/null
-+++ b/pkgs/os-specific/darwin/install-binary-package/default.nix
-@@ -0,0 +1,52 @@
-+{ lib, stdenvNoCC, makeSetupHook, _7zz, libarchive }:
+diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+index b7df39ee2b08..1aa0e52285d9 100644
+--- a/pkgs/applications/misc/1password/default.nix
++++ b/pkgs/applications/misc/1password/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, stdenv, fetchurl, fetchzip, autoPatchelfHook, installShellFiles, cpio, xar, _1password, testers }:
++{ lib, stdenvNoCC, fetchurl, fetchzip, autoPatchelfHook, installShellFiles, _1password, testers, darwin }:
+ 
+ let
+-  inherit (stdenv.hostPlatform) system;
++  inherit (stdenvNoCC.hostPlatform) system;
+   fetch = srcPlatform: hash: extension:
+     let
+       args = {
+@@ -21,49 +21,36 @@ let
+     x86_64-darwin = aarch64-darwin;
+   };
+   platforms = builtins.attrNames sources;
+-  mainProgram = "op";
+-in
+ 
+-stdenv.mkDerivation {
+-  inherit pname version;
+   src =
+     if (builtins.elem system platforms) then
+       sources.${system}
+     else
+       throw "Source for ${pname} is not available for ${system}";
+ 
+-  nativeBuildInputs = [ installShellFiles ] ++ lib.optional stdenv.isLinux autoPatchelfHook;
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [ xar cpio ];
+-
+-  unpackPhase = lib.optionalString stdenv.isDarwin ''
+-    xar -xf $src
+-    zcat op.pkg/Payload | cpio -i
+-  '';
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -D ${mainProgram} $out/bin/${mainProgram}
++    install -D ${meta.mainProgram} $out/bin/${meta.mainProgram}
+     runHook postInstall
+   '';
+ 
+   postInstall = ''
+     HOME=$TMPDIR
+-    installShellCompletion --cmd ${mainProgram} \
+-      --bash <($out/bin/${mainProgram} completion bash) \
+-      --fish <($out/bin/${mainProgram} completion fish) \
+-      --zsh <($out/bin/${mainProgram} completion zsh)
++    installShellCompletion --cmd ${meta.mainProgram} \
++      --bash <($out/bin/${meta.mainProgram} completion bash) \
++      --fish <($out/bin/${meta.mainProgram} completion fish) \
++      --zsh <($out/bin/${meta.mainProgram} completion zsh)
+   '';
+ 
+-  dontStrip = stdenv.isDarwin;
+-
+   doInstallCheck = true;
+ 
+   installCheckPhase = ''
+-    $out/bin/${mainProgram} --version
++    $out/bin/${meta.mainProgram} --version
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
++  testers' = testers.testVersion {
+     package = _1password;
+   };
+ 
+@@ -74,6 +61,21 @@ stdenv.mkDerivation {
+     maintainers = with maintainers; [ joelburget marsam ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    inherit mainProgram platforms;
++    mainProgram = "op";
++    inherit platforms;
+   };
+-}
 +
-+{ pname
-+, version
-+, src
-+, buildInputs ? []
-+, nativeBuildInputs ? []
-+, propagatedBuildInputs ? []
-+, postInstall ? null
-+, appName ? "."
-+, sourceRoot ? "."
-+, ...
-+}@args:
++  linux = stdenvNoCC.mkDerivation {
++    inherit pname version src installPhase postInstall doInstallCheck installCheckPhase meta;
++    nativeBuildInputs = nativeBuildInputs ++ [ autoPatchelfHook ];
++    passthru.tests.version = testers';
++  };
 +
-+let
-+  unpackDmgPkg = makeSetupHook {
-+    name = "unpack-dmg-pkg";
-+    propagatedBuildInputs = [ _7zz libarchive ];
-+  } ./unpack-dmg-pkg.sh;
++  darwin' = darwin.installBinaryPackage {
++    inherit pname version src nativeBuildInputs installPhase postInstall doInstallCheck installCheckPhase meta;
++    passthru.tests.version = testers';
++  };
 +in
-+stdenvNoCC.mkDerivation (args // {
-+  inherit pname appName src buildInputs propagatedBuildInputs postInstall;
-+
-+  dontMakeSourcesWritable = args.dontMakeSourcesWritable or true;
-+  dontPatch = args.dontPatch or true;
-+  dontConfigure = args.dontConfigure or true;
-+  dontBuild = args.dontBuild or true;
-+  dontStrip = args.dontStrip or true;
-+  dontFixup = args.dontFixup or true;
-+  dontCheck = args.dontCheck or true;
-+  doInstallCheck = args.doInstallCheck or false;
-+
-+  sourceRoot = "${pname}/${sourceRoot}";
-+
-+  nativeBuildInputs = [ unpackDmgPkg ] ++ nativeBuildInputs;
-+
-+  installPhase = (args.installPhase or ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -R "${appName}" $out/Applications
-+
-+    runHook postInstall
-+  '');
-+
-+  installCheckPhase = args.installCheckPhase or null;
-+
-+  meta = {
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = lib.platforms.darwin;
-+  } // ( args.meta or {} );
-+})
-diff --git a/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh b/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
-new file mode 100644
-index 000000000000..4479fd6d1a2b
---- /dev/null
-+++ b/pkgs/os-specific/darwin/install-binary-package/unpack-dmg-pkg.sh
-@@ -0,0 +1,29 @@
-+# shellcheck shell=bash
-+unpackCmdHooks+=(unpackDmgPkg)
-+unpackDmgPkg() {
-+    case "$curSrc" in
-+        *.dmg) unpackDmg "$curSrc";;
-+        *.pkg) unpackPkg "$curSrc";;
-+        *) return 1
-+    esac
-+}
-+
-+unpackDmg() {
-+    _unpack "$1" "${2:-$pname}"
-+}
-+
-+unpackPkg() {
-+    _unpack "$1" "${2:-$pname}"
-+    pushd "${2:-$pname}"
-+    # Extract files from Payload or Payload~ file contained in given pkg if any
-+    find . -name 'Payload*' -maxdepth 1 -print0 | xargs -0 -t -I % bsdtar -xf %
-+    popd
-+}
-+
-+_unpack() {
-+    # Exclude */Applications files from extraction as they may
-+    # contain a dangerous link path, causing 7zz to error.
-+    # Exclude *com.apple.provenance xattr files from extraction as they
-+    # break the an application's signature and notarization.
-+    7zz x -bd -o"$2" -xr'!*/Applications' -xr'!*com.apple.provenance' "$1"
-+}
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 78ad4434f1c3..f76dead02397 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -142,6 +142,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     propagatedBuildInputs = [ pkgs.darwin.print-reexports ];
-   } ../os-specific/darwin/print-reexports/setup-hook.sh;
- 
-+  installBinaryPackage = callPackage ../os-specific/darwin/install-binary-package { };
-+
-   sigtool = callPackage ../os-specific/darwin/sigtool { };
- 
-   signingUtils = callPackage ../os-specific/darwin/signing-utils { };
++if stdenvNoCC.isDarwin
++then darwin'
++else linux

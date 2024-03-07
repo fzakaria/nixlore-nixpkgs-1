@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/30] python312Packages.pytraccar: 2.1.0 -> 2.1.1
-Date: Thu, 07 Mar 2024 02:09:53 +0000
-Message-ID: <293931.patch.f9cb19502f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/30] python311Packages.vallox-websocket-api: 4.2.0 -> 5.1.0
+Date: Thu, 07 Mar 2024 02:09:54 +0000
+Message-ID: <293931.patch.6fb545d037f4@nixpkgs.nixlore.dev>
 In-Reply-To: <293931@nixpkgs.nixlore.dev>
 References: <293931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/f9cb19502f2d558a723b4e0c61388c7926a9cb41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/6fb545d037f43b2fc44dfc6e5da4e7b227be019f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytraccar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/yozik04/vallox_websocket_api/compare/refs/tags/4.2.0...5.1.0
 
-diff --git a/pkgs/development/python-modules/pytraccar/default.nix b/pkgs/development/python-modules/pytraccar/default.nix
-index 11ceaecf895c..3af3cb33e96d 100644
---- a/pkgs/development/python-modules/pytraccar/default.nix
-+++ b/pkgs/development/python-modules/pytraccar/default.nix
-@@ -10,7 +10,7 @@
+Changelog: https://github.com/yozik04/vallox_websocket_api/releases/tag/5.0.1
+           https://github.com/yozik04/vallox_websocket_api/releases/tag/5.0.2
+           https://github.com/yozik04/vallox_websocket_api/releases/tag/5.1.0
+---
+ .../python-modules/vallox-websocket-api/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vallox-websocket-api/default.nix b/pkgs/development/python-modules/vallox-websocket-api/default.nix
+index 1caf7ed4c5d9..22be3621a458 100644
+--- a/pkgs/development/python-modules/vallox-websocket-api/default.nix
++++ b/pkgs/development/python-modules/vallox-websocket-api/default.nix
+@@ -13,16 +13,16 @@
  
  buildPythonPackage rec {
-   pname = "pytraccar";
--  version = "2.1.0";
-+  version = "2.1.1";
-   pyproject = true;
+   pname = "vallox-websocket-api";
+-  version = "4.2.0";
+-  format = "pyproject";
++  version = "5.1.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "ludeeus";
-     repo = "pytraccar";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "yozik04";
+     repo = "vallox_websocket_api";
      rev = "refs/tags/${version}";
--    hash = "sha256-VsZ18zVIO5ps0GIoVwXBuVe20n6Cz6buItgKlzYyjt4=";
-+    hash = "sha256-WTRqYw66iD4bbb1aWJfBI67+DtE1FE4oiuUKpfVqypE=";
+-    hash = "sha256-e05MP130okj8j20yMn8a7P6PYZ4PKwCOlAf0ZlUR5aI=";
++    hash = "sha256-ZYcLoOYwQK1+txiBuCEIDp+tYM3eXFtOSR0iNIrIP0w=";
    };
  
    nativeBuildInputs = [

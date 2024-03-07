@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenmath: unstable-2024-02-25 -> unstable-2024-03-06
-Date: Thu, 07 Mar 2024 17:54:51 +0000
-Message-ID: <294100.patch.f4a362ed2589@nixpkgs.nixlore.dev>
-In-Reply-To: <294100@nixpkgs.nixlore.dev>
-References: <294100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiomisc: 17.3.41 -> 17.3.48
+Date: Thu, 07 Mar 2024 17:56:15 +0000
+Message-ID: <294075.c1984124209@nixpkgs.nixlore.dev>
+In-Reply-To: <294075@nixpkgs.nixlore.dev>
+References: <294075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294100/commits/f4a362ed2589b8fa866b8d0e57da170a41980f3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294075#issuecomment-1984124209
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/eigenmath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 294075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
-index e91ec9e5bbbf..49515a6601d4 100644
---- a/pkgs/applications/science/math/eigenmath/default.nix
-+++ b/pkgs/applications/science/math/eigenmath/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenmath";
--  version = "unstable-2024-02-25";
-+  version = "unstable-2024-03-06";
- 
-   src = fetchFromGitHub {
-     owner = "georgeweigt";
-     repo = pname;
--    rev = "4391a5bfe22d095cdf9fc12f376f64a8ffccccd9";
--    hash = "sha256-p+dnu35HGX8SgVpq5NczoZVehzfcuN+uucGurT7lWYM=";
-+    rev = "ff2a5f89969e106f57ad624ac3897e06f26692d7";
-+    hash = "sha256-54nw734EjICaac8PvdgiGeDWdJTCXnWVUJL2uE937E4=";
-   };
- 
-   checkPhase = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
+  24 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.aiomisc
+- python311Packages.aiomisc-pytest
+- python311Packages.aiomisc-pytest.dist
+- python311Packages.aiomisc.dist
+- python311Packages.aiormq
+- python311Packages.aiormq.dist
+- python311Packages.caio
+- python311Packages.caio.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiofile
+- python312Packages.aiofile.dist
+- python312Packages.aiomisc
+- python312Packages.aiomisc-pytest
+- python312Packages.aiomisc-pytest.dist
+- python312Packages.aiomisc.dist
+- python312Packages.aiormq
+- python312Packages.aiormq.dist
+- python312Packages.caio
+- python312Packages.caio.dist

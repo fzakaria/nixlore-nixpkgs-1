@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tinygrad: init at 0.8.0
-Date: Wed, 06 Mar 2024 21:14:29 +0000
-Message-ID: <287914.rc1515162324@nixpkgs.nixlore.dev>
-In-Reply-To: <287914.rc1493532158@nixpkgs.nixlore.dev>
-References: <287914@nixpkgs.nixlore.dev> <287914.rc1493532158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnsproxy: 0.54.0 -> 0.65.2
+Date: Thu, 07 Mar 2024 00:43:05 +0000
+Message-ID: <287998.c1982130809@nixpkgs.nixlore.dev>
+In-Reply-To: <287998@nixpkgs.nixlore.dev>
+References: <287998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914#discussion_r1515162324
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287998#issuecomment-1982130809
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpuctypes/default.nix b/pkgs/development/python-modules/gpuctypes/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  ''
-> +  # hipGetDevicePropertiesR0600 is a symbol from rocm-6. We are currently at rocm-5.
-> +  # We are not sure that this works. Remove when rocm gets updated to version 6.
-> +  + lib.optionalString rocmSupport ''
-> +    substituteInPlace gpuctypes/hip.py \
-> +      --replace "/opt/rocm/lib/libamdhip64.so" "${rocmPackages.clr}/lib/libamdhip64.so" \
-> +      --replace "/opt/rocm/lib/libhiprtc.so" "${rocmPackages.clr}/lib/libhiprtc.so" \
-> +      --replace "hipGetDevicePropertiesR0600" "hipGetDeviceProperties"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@wozeparrot so does something need to be changed? By the way, if you've got access to amd hardware, could you maybe run the tests?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3592

@@ -1,19 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewalld broken due to nftables
-Date: Thu, 07 Mar 2024 07:40:37 +0000
-Message-ID: <293778.c1982769940@nixpkgs.nixlore.dev>
-In-Reply-To: <293778@nixpkgs.nixlore.dev>
-References: <293778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.5.0 -> 1.6.0
+Date: Thu, 07 Mar 2024 07:44:36 +0000
+Message-ID: <293958.r1921668568@nixpkgs.nixlore.dev>
+In-Reply-To: <293958@nixpkgs.nixlore.dev>
+References: <293958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293778#issuecomment-1982769940
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293958#pullrequestreview-1921668568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try to completely rebuild system?
-```
-  sudo nixos-rebuild boot -I nixpkgs=/.../nixpkgs
-```
-I don't know any other simpler variants.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

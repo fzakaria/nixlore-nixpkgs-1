@@ -1,27 +1,16 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/goldwarden: init, goldwarden: package GUI
-Date: Thu, 07 Mar 2024 02:09:18 +0000
-Message-ID: <293117.rc1515384854@nixpkgs.nixlore.dev>
-In-Reply-To: <293117.patch.7ffcd69c1ff9@nixpkgs.nixlore.dev>
-References: <293117@nixpkgs.nixlore.dev> <293117.patch.7ffcd69c1ff9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
+Date: Thu, 07 Mar 2024 05:17:21 +0000
+Message-ID: <293498.c1982364074@nixpkgs.nixlore.dev>
+In-Reply-To: <293498@nixpkgs.nixlore.dev>
+References: <293498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293117#discussion_r1515384854
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-1982364074
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/goldwarden.nix b/nixos/modules/programs/goldwarden.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = [
-> +      # for cli and polkit action
-> +      cfg.package
-> +      # binary exec's into pinentry which should match the DE
-> +      pkgs."pinentry-${config.programs.gnupg.agent.pinentryFlavor}"
-
-This doesn't work right now (e.g. with gnome3), are we waiting for another PR ?
+As requested this PR now affects fewer files and the majority of the actual package rewrites to use the changes proposed in this PR will be in #293961.
+Please allow for some more time for a more methodical analysis and summarising the findings in a few notes (posted here later).

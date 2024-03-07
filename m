@@ -1,33 +1,36 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] luaPackages.vusted: fix build
-Date: Thu, 07 Mar 2024 14:39:28 +0000
-Message-ID: <294057.patch.8a79a0eaa19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] luaPackages.lua-resty-openidc: fix build
+Date: Thu, 07 Mar 2024 14:39:29 +0000
+Message-ID: <294057.patch.cad647ca6f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <294057@nixpkgs.nixlore.dev>
 References: <294057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294057/commits/8a79a0eaa19a02b94521df9a1b5160d00947c182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294057/commits/cad647ca6f6b53d204512ab5c1f253e90c66579a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/lua-modules/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index e9993921625f..98483b20f289 100644
+index 98483b20f289..7bd2a577adab 100644
 --- a/pkgs/development/lua-modules/overrides.nix
 +++ b/pkgs/development/lua-modules/overrides.nix
-@@ -703,6 +703,10 @@ in
-   });
+@@ -425,6 +425,13 @@ in
+   #   meta.broken = true;
+   # });
  
-   vusted = prev.vusted.overrideAttrs (_: {
++  lua-resty-openidc =  prev.lua-resty-openidc.overrideAttrs (_: {
 +    postConfigure = ''
 +      substituteInPlace ''${rockspecFilename} \
-+        --replace '"luasystem = 0.2.1",' '"luasystem",'
++        --replace '"lua-resty-session >= 2.8, <= 3.10",' '"lua-resty-session >= 2.8",'
 +    '';
-     # make sure vusted_entry.vim doesn't get wrapped
-     postInstall = ''
-       chmod -x $out/bin/vusted_entry.vim
++  });
++
+   lua-yajl =  prev.lua-yajl.overrideAttrs (oa: {
+     buildInputs = oa.buildInputs ++ [
+       yajl

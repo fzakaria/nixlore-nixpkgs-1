@@ -1,15 +1,20 @@
-From: "davidkna" <davidkna@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syncthingtray: install app bundle in `/Applications`
-Date: Thu, 07 Mar 2024 09:26:24 +0000
-Message-ID: <293766.c1983083592@nixpkgs.nixlore.dev>
-In-Reply-To: <293766@nixpkgs.nixlore.dev>
-References: <293766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] jackett: 0.21.1672 -> 0.21.1915
+Date: Thu, 07 Mar 2024 09:27:11 +0000
+Message-ID: <294013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293766#issuecomment-1983083592
-X-GitHub-Login: davidkna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294013
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated my original commit to also add the binary in the app bundle to `$out/bin` to make it available on `$PATH` like on other platforms.
+Bot-based backport to `release-23.11`, triggered by a label in #286764.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294013
+base-commit: 8484c64190943f66f9f232512ef417f68460d594

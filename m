@@ -1,103 +1,69 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] treewide: refactor to use darwin.installBinaryPackage (apparency)
-Date: Thu, 07 Mar 2024 05:14:48 +0000
-Message-ID: <293961.patch.33d2247d52d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] treewide: refactor to use darwin.installBinaryPackage (iina)
+Date: Thu, 07 Mar 2024 05:14:49 +0000
+Message-ID: <293961.patch.2f0724c64f22@nixpkgs.nixlore.dev>
 In-Reply-To: <293961@nixpkgs.nixlore.dev>
 References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/33d2247d52d088ab1fecdbe27b9400c01a5cadf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/2f0724c64f22ef7d1374e319954f2dbb92912ecf
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apparency/default.nix | 35 +++++++------------
- pkgs/top-level/all-packages.nix               |  2 --
- pkgs/top-level/darwin-packages.nix            |  2 ++
- 3 files changed, 15 insertions(+), 24 deletions(-)
+ pkgs/by-name/ii/iina/package.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apparency/default.nix b/pkgs/os-specific/darwin/apparency/default.nix
-index 0bae99c14b37..6061542a6684 100644
---- a/pkgs/os-specific/darwin/apparency/default.nix
-+++ b/pkgs/os-specific/darwin/apparency/default.nix
-@@ -1,39 +1,30 @@
--{ lib
--, fetchurl
+diff --git a/pkgs/by-name/ii/iina/package.nix b/pkgs/by-name/ii/iina/package.nix
+index 2288a688cf0d..4d7e418f0a6d 100644
+--- a/pkgs/by-name/ii/iina/package.nix
++++ b/pkgs/by-name/ii/iina/package.nix
+@@ -1,11 +1,11 @@
+ { lib
+ , fetchurl
 -, stdenv
 -, undmg
--}:
-+{ lib, fetchurl, darwin }:
++, stdenvNoCC
++, darwin
+ , nix-update-script
+ }:
  
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
 +darwin.installBinaryPackage rec {
-   pname = "apparency";
--  version = "1.5.1";
-+  version = "1.8.1";
+   pname = "iina";
+   version = "1.3.4";
  
-   src = fetchurl {
--    url = "https://web.archive.org/web/20230815073821/https://www.mothersruin.com/software/downloads/Apparency.dmg";
--    hash = "sha256-JpaBdlt8kTNFzK/yZVZ+ZFJ3DnPQbogJC7QBmtSVkoQ=";
-+    # Use externally archived download URL because
-+    # upstream does not provide stable URLs for versioned releases
-+    url = "https://web.archive.org/web/20240304101835/https://www.mothersruin.com/software/downloads/Apparency.dmg";
-+    hash = "sha256-hxbAtIy7RdhDrsFIvm9CEr04uUTbWi4KmrzJIcU1YVA=";
+@@ -14,14 +14,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-feUPWtSi/Vsnv1mjGyBgB0wFMxx6r6UzrUratlAo14w=";
    };
  
 -  nativeBuildInputs = [ undmg ];
-+  appName = "Apparency.app";
-+  sourceRoot = "Apparency ${version}";
++  appName = "IINA.app";
++  sourceRoot = "IINA";
  
--  sourceRoot = "Apparency.app";
+-  sourceRoot = "IINA.app";
 -
 -  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/Applications/Apparency.app $out/bin
--    cp -R . $out/Applications/Apparency.app
--    ln -s ../Applications/Apparency.app/Contents/MacOS/appy $out/bin
--
--    runHook postInstall
+-    mkdir -p $out/{bin,Applications/IINA.app}
+-    cp -R . "$out/Applications/IINA.app"
+-    ln -s "$out/Applications/IINA.app/Contents/MacOS/iina-cli" "$out/bin/iina"
 +  postInstall = ''
 +    mkdir -p $out/bin
-+    ln -s ../Applications/${appName}/Contents/MacOS/${meta.mainProgram} $out/bin
++    ln -s $out/Applications/IINA.app/Contents/MacOS/${meta.mainProgram} $out/bin/${meta.mainProgram}
    '';
  
-   meta = {
-     description = "The App That Opens Apps";
-     homepage = "https://www.mothersruin.com/software/Apparency/";
-+    downloadPage = "https://www.mothersruin.com/software/Apparency/get.html";
-     license = lib.licenses.unfreeRedistributable;
-     maintainers = with lib.maintainers; [ Enzime ];
-     mainProgram = "appy";
--    platforms = lib.platforms.darwin;
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   passthru.updateScript = nix-update-script { };
+@@ -29,10 +27,8 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://iina.io/";
+     description = "The modern media player for macOS";
+-    platforms = platforms.darwin;
+     license = licenses.gpl3;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    mainProgram = "iina";
++    mainProgram = "iina-cli";
+     maintainers = with maintainers; [ arkivm stepbrobd ];
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd0db00df60a..480f53800aaf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27288,8 +27288,6 @@ with pkgs;
-     fftw = fftwFloat;
-   };
- 
--  apparency = callPackage ../os-specific/darwin/apparency { };
--
-   arm-trusted-firmware = callPackage ../misc/arm-trusted-firmware { };
-   inherit (arm-trusted-firmware)
-     buildArmTrustedFirmware
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 5b5321f83cc2..8f7fbb956b7c 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -80,6 +80,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     extraBuildInputs = [];
-   };
- 
-+  apparency = callPackage ../os-specific/darwin/apparency { };
-+
-   bartender = callPackage ../os-specific/darwin/bartender { };
- 
-   binutils-unwrapped = callPackage ../os-specific/darwin/binutils {

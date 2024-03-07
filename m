@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_26: 26.2.2 -> 26.2.3
-Date: Thu, 07 Mar 2024 22:42:02 +0000
-Message-ID: <294080.merged.1709851322@nixpkgs.nixlore.dev>
-In-Reply-To: <294080@nixpkgs.nixlore.dev>
-References: <294080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: re-fetch upon version changes
+Date: Thu, 07 Mar 2024 22:43:04 +0000
+Message-ID: <294068.c1984688278@nixpkgs.nixlore.dev>
+In-Reply-To: <294068@nixpkgs.nixlore.dev>
+References: <294068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294080
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294068#issuecomment-1984688278
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77885faa6ffe88bd97a0597797881c383034492a.
+@ofborg build cowsay

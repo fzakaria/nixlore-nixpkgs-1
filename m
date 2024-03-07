@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdkmanager: 0.6.5 -> 0.6.6
-Date: Thu, 07 Mar 2024 03:38:04 +0000
-Message-ID: <289284.c1982291000@nixpkgs.nixlore.dev>
-In-Reply-To: <289284@nixpkgs.nixlore.dev>
-References: <289284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sagittarius-scheme: 0.9.10 -> 0.9.11
+Date: Thu, 07 Mar 2024 06:18:49 +0000
+Message-ID: <289088.c1982523251@nixpkgs.nixlore.dev>
+In-Reply-To: <289088@nixpkgs.nixlore.dev>
+References: <289088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289284#issuecomment-1982291000
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289088#issuecomment-1982523251
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 289088` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1510
+  1 package built:
+
+- sagittarius-scheme

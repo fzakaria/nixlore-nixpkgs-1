@@ -1,97 +1,105 @@
 From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/repart-image: improve overridability, use structuredAttrs
-Date: Thu, 07 Mar 2024 17:35:47 +0000
-Message-ID: <294096.patch.f88148f05e28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/repart-image: add options to specify mkfs parameters
+Date: Thu, 07 Mar 2024 17:35:48 +0000
+Message-ID: <294096.patch.82ef47d3b71c@nixpkgs.nixlore.dev>
 In-Reply-To: <294096@nixpkgs.nixlore.dev>
 References: <294096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294096/commits/f88148f05e28015dbd01d49bc8c22ff11b3db052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294096/commits/82ef47d3b71c54fdb8449a7a8919a81685572a52
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parameters passed to systemd-repart are now passed to the build script
-via environment variable, which is defined as a list of strings in
-combination with `__structuredAttrs = true`. This should make it easier
-to customize the image build using `overrideAttrs`.
+This new option makes it easier to specify extra mkfs parameters for the
+systemd-repart builder.
 
-Both the script used to amend the repart definitions and the amended
-definitions are now available via passthru.
+See https://github.com/systemd/systemd/blob/v255/docs/ENVIRONMENT.md?plain=1#L575-L577
 ---
- nixos/modules/image/repart-image.nix | 35 ++++++++++++++++++++--------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ nixos/modules/image/repart-image.nix |  3 +++
+ nixos/modules/image/repart.nix       | 32 +++++++++++++++++++++++++++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
-index 7ac47ee32ff4..56f2775636a8 100644
+index 56f2775636a8..5ae523c43f58 100644
 --- a/nixos/modules/image/repart-image.nix
 +++ b/nixos/modules/image/repart-image.nix
-@@ -3,6 +3,7 @@
+@@ -34,6 +34,7 @@
+ , seed
+ , definitionsDirectory
+ , sectorSize
++, mkfsEnv ? {}
+ }:
  
- { lib
- , runCommand
-+, runCommandLocal
- , python3
- , black
- , ruff
-@@ -50,6 +51,11 @@ let
-     mypy --strict $out
-   '';
- 
-+  amendedRepartDefinitions = runCommandLocal "amended-repart.d" {} ''
-+    definitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
-+    cp -r $definitions $out
-+  '';
-+
-   fileSystemToolMapping = {
-     "vfat" = [ dosfstools mtools ];
-     "ext4" = [ e2fsprogs.bin ];
-@@ -74,28 +80,37 @@ in
- 
- runCommand imageFileBasename
- {
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     systemd
-     fakeroot
-     util-linux
+ let
+@@ -89,6 +90,8 @@ runCommand imageFileBasename
      compressionPkg
    ] ++ fileSystemTools;
--} ''
--  amendedRepartDefinitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
  
-+  systemdRepartFlags = [
-+    "--dry-run=no"
-+    "--empty=create"
-+    "--size=auto"
-+    "--seed=${seed}"
-+    "--definitions=${amendedRepartDefinitions}"
-+    "--split=${lib.boolToString split}"
-+    "--json=pretty"
-+  ] ++ lib.optionals (sectorSize != null) [
-+    "--sector-size=${toString sectorSize}"
-+  ];
++  env = mkfsEnv;
 +
-+  passthru = {
-+    inherit amendRepartDefinitions amendedRepartDefinitions;
-+  };
-+} ''
-   mkdir -p $out
-   cd $out
+   systemdRepartFlags = [
+     "--dry-run=no"
+     "--empty=create"
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index 6a933f0d83cc..90c9c7e51dfa 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -60,6 +60,11 @@ let
+       };
+     };
+   };
++
++  mkfsOptionsToEnv = opts: lib.mapAttrs' (fsType: options: {
++    name = "SYSTEMD_REPART_MKFS_OPTIONS_${lib.toUpper fsType}";
++    value = builtins.concatStringsSep " " options;
++  }) opts;
+ in
+ {
+   options.image.repart = {
+@@ -183,6 +188,29 @@ in
+       '';
+     };
  
-   echo "Building image with systemd-repart..."
-   unshare --map-root-user fakeroot systemd-repart \
--    --dry-run=no \
--    --empty=create \
--    --size=auto \
--    --seed="${seed}" \
--    --definitions="$amendedRepartDefinitions" \
--    --split="${lib.boolToString split}" \
--    --json=pretty \
--    ${lib.optionalString (sectorSize != null) "--sector-size=${toString sectorSize}"} \
-+    ''${systemdRepartFlags[@]} \
-     ${imageFileBasename}.raw \
-     | tee repart-output.json
++    mkfsOptions = lib.mkOption {
++      type = with lib.types; attrsOf (listOf str);
++      default = {};
++      example = lib.literalExpression ''
++        {
++          vfat = [ "-S 512" "-c" ];
++        }
++      '';
++      description = lib.mdDoc ''
++        Specify extra options for created file systems. The specified options
++        are converted to individual environment variables of the format
++        `SYSTEMD_REPART_MKFS_OPTIONS_<FSTYPE>`.
++
++        See [upstream systemd documentation](https://github.com/systemd/systemd/blob/v255/docs/ENVIRONMENT.md?plain=1#L575-L577)
++        for information about the usage of these environment variables.
++
++        The example would produce the following environment variable:
++        ```
++        SYSTEMD_REPART_MKFS_OPTIONS_VFAT="-S 512 -c"
++        ```
++      '';
++    };
++
+   };
  
+   config = {
+@@ -239,11 +267,13 @@ in
+           (lib.mapAttrs (_n: v: { Partition = v.repartConfig; }) finalPartitions);
+ 
+         partitions = pkgs.writeText "partitions.json" (builtins.toJSON finalPartitions);
++
++        mkfsEnv = mkfsOptionsToEnv cfg.mkfsOptions;
+       in
+       pkgs.callPackage ./repart-image.nix {
+         systemd = cfg.package;
+         inherit (cfg) imageFileBasename compression split seed sectorSize;
+-        inherit fileSystems definitionsDirectory partitions;
++        inherit fileSystems definitionsDirectory partitions mkfsEnv;
+       };
+ 
+     meta.maintainers = with lib.maintainers; [ nikstur ];

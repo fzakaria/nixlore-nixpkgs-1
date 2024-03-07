@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add `types.attrTag`
-Date: Thu, 07 Mar 2024 08:58:28 +0000
-Message-ID: <284551.c1983017346@nixpkgs.nixlore.dev>
-In-Reply-To: <284551@nixpkgs.nixlore.dev>
-References: <284551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-tui: 1.1.4 -> 1.1.6
+Date: Thu, 07 Mar 2024 10:40:54 +0000
+Message-ID: <284400.merged.1709808054@nixpkgs.nixlore.dev>
+In-Reply-To: <284400@nixpkgs.nixlore.dev>
+References: <284400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551#issuecomment-1983017346
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284400
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> like lib.types.sumTypes.attrTag?
-
-I'd be ok with either. @infinisil wdyt?
+Merged into master as 3cbdf40a2c4add89fdf2a7afc45a584e4c145f7d.

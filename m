@@ -1,17 +1,29 @@
-From: "justinTM" <justinTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-local: init at 4.46.1
-Date: Thu, 07 Mar 2024 20:18:25 +0000
-Message-ID: <293719.c1984353441@nixpkgs.nixlore.dev>
-In-Reply-To: <293719@nixpkgs.nixlore.dev>
-References: <293719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipse: init at 0.0.6
+Date: Thu, 07 Mar 2024 20:58:19 +0000
+Message-ID: <293722.rc1516813736@nixpkgs.nixlore.dev>
+In-Reply-To: <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
+References: <293722@nixpkgs.nixlore.dev> <293722.patch.9e570d09eb38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293719#issuecomment-1984353441
-X-GitHub-Login: justinTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722#discussion_r1516813736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks so much y'all! @pineapplehunter @jnsgruk 
+> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A useful clipboard manager TUI for Unix";
+> +    homepage = "https://github.com/savedra1/clipse";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "clipse";
+> +    maintainers = [ lib.maintainers.savedra1 ];
+> +    platforms = lib.platforms.unix;
 
-gonna use this to learn nix a bit better
+```suggestion
+```
+that's the default for buildGoModule

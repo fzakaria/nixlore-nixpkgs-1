@@ -1,15 +1,17 @@
-From: "ghthor" <ghthor@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tabby: bump 0.7.0 -> 0.8.3 and add systemd service
-Date: Thu, 07 Mar 2024 11:32:45 +0000
-Message-ID: <292873.c1983318010@nixpkgs.nixlore.dev>
-In-Reply-To: <292873@nixpkgs.nixlore.dev>
-References: <292873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ezyrb: 1.3.0.post2402 -> 1.3.0.post2403
+Date: Thu, 07 Mar 2024 12:10:36 +0000
+Message-ID: <292958.r1922274951@nixpkgs.nixlore.dev>
+In-Reply-To: <292958@nixpkgs.nixlore.dev>
+References: <292958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292873#issuecomment-1983318010
-X-GitHub-Login: ghthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292958#pullrequestreview-1922274951
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed commits to follow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Approved.
+
+Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>

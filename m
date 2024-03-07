@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.django-crispy-bootstrap5: 2023.10 -> 2024.2
-Date: Thu, 07 Mar 2024 12:19:53 +0000
-Message-ID: <291401.merged.1709813993@nixpkgs.nixlore.dev>
-In-Reply-To: <291401@nixpkgs.nixlore.dev>
-References: <291401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.6.5 -> 1.7.4
+Date: Thu, 07 Mar 2024 12:20:57 +0000
+Message-ID: <291345.merged.1709814057@nixpkgs.nixlore.dev>
+In-Reply-To: <291345@nixpkgs.nixlore.dev>
+References: <291345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291345
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a48195ff0d36f5a5bdc6342167c55ba74a65b00.
+Merged into master as 67342981fa73f3d8aa72c2a224c433e41d60749c.

@@ -1,50 +1,63 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/30] python311Packages.bleak-esphome: 0.4.1 -> 1.0.0
-Date: Thu, 07 Mar 2024 02:09:40 +0000
-Message-ID: <293931.patch.082243e89dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/30] python311Packages.georss-ign-sismologia-client: 0.6 -> 0.8 (#288882)
+Date: Thu, 07 Mar 2024 02:09:41 +0000
+Message-ID: <293931.patch.4f65571e49b9@nixpkgs.nixlore.dev>
 In-Reply-To: <293931@nixpkgs.nixlore.dev>
 References: <293931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/082243e89dbd06a91ce10ee18f08128ee9ba42ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/4f65571e49b9766ec7180dd0b80fb7ed40423ce5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bleak-esphome/blob/v1.0.0/CHANGELOG.md
----
- pkgs/development/python-modules/bleak-esphome/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/exxamalte/python-georss-ign-sismologia-client/compare/refs/tags/v0.6...v0.8
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index ffecee75337a..0138f8b1d7f3 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -14,7 +14,7 @@
+Changelog: https://github.com/exxamalte/python-georss-ign-sismologia-client/blob/v0.6/CHANGELOG.md
+---
+ .../georss-ign-sismologia-client/default.nix      | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix b/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
+index 15002c77f7bb..5c3b095a2c3f 100644
+--- a/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
++++ b/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
+@@ -1,26 +1,33 @@
+ { lib
+ , buildPythonPackage
++, dateparser
+ , fetchFromGitHub
+ , georss-client
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "bleak-esphome";
--  version = "0.4.1";
-+  version = "1.0.0";
-   pyproject = true;
+   pname = "georss-ign-sismologia-client";
+-  version = "0.6";
+-  format = "setuptools";
++  version = "0.8";
++  pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "exxamalte";
+     repo = "python-georss-ign-sismologia-client";
      rev = "refs/tags/v${version}";
--    hash = "sha256-cLjQg54DL17VtM/NFOQUE0dJThz5EhjipW2t9yhAMQ0=";
-+    hash = "sha256-zz7vh+UIahHtb6ZjR/eRrS9RGur2klqbgKoeJpMrH/k=";
+-    hash = "sha256-OLX6Megl5l8KDnd/G16QJ/wQn5AQc2cZ+LCbjuHFbwo=";
++    hash = "sha256-geIxF4GumxRoetJ6mIZCzI3pAvWjJJoY66aQYd2Mzik=";
    };
  
-   postPatch = ''
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Bleak backend of ESPHome";
-     homepage = "https://github.com/bluetooth-devices/bleak-esphome";
--    changelog = "https://github.com/bluetooth-devices/bleak-esphome/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/bluetooth-devices/bleak-esphome/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
++    dateparser
+     georss-client
+   ];
+ 

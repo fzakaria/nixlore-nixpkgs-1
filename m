@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-fortran: 8.3.0 -> 8.4.0
-Date: Thu, 07 Mar 2024 00:08:41 +0000
-Message-ID: <293896.patch.5d79313cc735@nixpkgs.nixlore.dev>
-In-Reply-To: <293896@nixpkgs.nixlore.dev>
-References: <293896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.14.0 -> 0.15.1
+Date: Thu, 07 Mar 2024 00:09:31 +0000
+Message-ID: <293881.r1921067422@nixpkgs.nixlore.dev>
+In-Reply-To: <293881@nixpkgs.nixlore.dev>
+References: <293881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293896/commits/5d79313cc735fdbd8d9ca4cc9a9402e04ac2a5d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293881#pullrequestreview-1921067422
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/json-fortran/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/json-fortran/default.nix b/pkgs/development/libraries/json-fortran/default.nix
-index 422248520fc4..410a767f9991 100644
---- a/pkgs/development/libraries/json-fortran/default.nix
-+++ b/pkgs/development/libraries/json-fortran/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "json-fortran";
--  version = "8.3.0";
-+  version = "8.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jacobwilliams";
-     repo = pname;
-     rev = version;
--    hash = "sha256-96W9bzWEZ3EN4wtnDT3G3pvLdcI4SIhGJWBVPU3rNZ4=";
-+    hash = "sha256-qy3CK8Op3YVNpXjq60UYq9V9qWBEXpX/li/lYxXW9Fk=";
-   };
- 
-   nativeBuildInputs = [
+Please note that there will (unless something changes) be an 0.15.1 release very very shortly to fix a minor issue with the https://crates.io release. So let's hold off until then. Thanks for the quick update, though!

@@ -1,24 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_9: init at 9.0.0-preview.1
-Date: Thu, 07 Mar 2024 15:37:51 +0000
-Message-ID: <290636.c1983781203@nixpkgs.nixlore.dev>
-In-Reply-To: <290636@nixpkgs.nixlore.dev>
-References: <290636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj-data: add proj-data package and integration support
+Date: Thu, 07 Mar 2024 15:51:28 +0000
+Message-ID: <290643.c1983813195@nixpkgs.nixlore.dev>
+In-Reply-To: <290643@nixpkgs.nixlore.dev>
+References: <290643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290636#issuecomment-1983781203
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290643#issuecomment-1983813195
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GGG-KILLER thanks for testing.  I wrote a test for aspnetcore (see #290636), but I wasn't able to reproduce those warnings.  Can you tell me about the project you're publishing there?
-
-I pretty much just did the following:
-
-    dotnet new webapi
-    dotnet restore --force
-    dotnet build
-    dotnet publish -r linux-x64 -c Release
-
-I did have some env vars (DOTNET_ROOT) dirtying my shell, so I'll re-test it without them in a bit.
+Can https://github.com/NixOS/nixpkgs/commit/4c8831692498c4c739db9d316b766def2f5edab0 be reverted once this is merged?

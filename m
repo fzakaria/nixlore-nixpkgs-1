@@ -1,69 +1,64 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] treewide: refactor to use darwin.installBinaryPackage (iina)
-Date: Thu, 07 Mar 2024 05:14:49 +0000
-Message-ID: <293961.patch.2f0724c64f22@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] treewide: refactor to use darwin.installBinaryPackage (stats)
+Date: Thu, 07 Mar 2024 05:14:50 +0000
+Message-ID: <293961.patch.29c3b5f7fe1b@nixpkgs.nixlore.dev>
 In-Reply-To: <293961@nixpkgs.nixlore.dev>
 References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/2f0724c64f22ef7d1374e319954f2dbb92912ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/29c3b5f7fe1b8f056b6a60d2389be0a44deb2a71
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ii/iina/package.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/by-name/st/stats/package.nix | 23 +++++------------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/ii/iina/package.nix b/pkgs/by-name/ii/iina/package.nix
-index 2288a688cf0d..4d7e418f0a6d 100644
---- a/pkgs/by-name/ii/iina/package.nix
-+++ b/pkgs/by-name/ii/iina/package.nix
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index 4da58eed1ce1..43757bd6e3b6 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -1,36 +1,23 @@
  { lib
+ , stdenvNoCC
  , fetchurl
--, stdenv
 -, undmg
-+, stdenvNoCC
 +, darwin
- , nix-update-script
  }:
  
--stdenv.mkDerivation rec {
+-stdenvNoCC.mkDerivation (finalAttrs: {
 +darwin.installBinaryPackage rec {
-   pname = "iina";
-   version = "1.3.4";
+   pname = "stats";
+   version = "2.10.3";
  
-@@ -14,14 +14,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-feUPWtSi/Vsnv1mjGyBgB0wFMxx6r6UzrUratlAo14w=";
+   src = fetchurl {
+-    url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
++    url = "https://github.com/exelban/stats/releases/download/v${version}/Stats.dmg";
+     hash = "sha256-PSRK9YihiIHKHade3XE/OnAleBhmu71CNFyzJ/Upx/A=";
    };
- 
+-  sourceRoot = ".";
+-
 -  nativeBuildInputs = [ undmg ];
-+  appName = "IINA.app";
-+  sourceRoot = "IINA";
- 
--  sourceRoot = "IINA.app";
 -
 -  installPhase = ''
--    mkdir -p $out/{bin,Applications/IINA.app}
--    cp -R . "$out/Applications/IINA.app"
--    ln -s "$out/Applications/IINA.app/Contents/MacOS/iina-cli" "$out/bin/iina"
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    ln -s $out/Applications/IINA.app/Contents/MacOS/${meta.mainProgram} $out/bin/${meta.mainProgram}
-   '';
+-    runHook preInstall
+-
+-    mkdir -p $out/Applications
+-    cp -r *.app $out/Applications
+-
+-    runHook postInstall
+-  '';
++  sourceRoot = "Stats";
  
-   passthru.updateScript = nix-update-script { };
-@@ -29,10 +27,8 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     homepage = "https://iina.io/";
-     description = "The modern media player for macOS";
+     description = "macOS system monitor in your menu bar";
+     homepage = "https://github.com/exelban/stats";
+     license = licenses.mit;
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with maintainers; [ emilytrau Enzime ];
 -    platforms = platforms.darwin;
-     license = licenses.gpl3;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    mainProgram = "iina";
-+    mainProgram = "iina-cli";
-     maintainers = with maintainers; [ arkivm stepbrobd ];
    };
- }
+-})
++}

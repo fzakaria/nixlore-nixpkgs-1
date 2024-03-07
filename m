@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svg2pdf: 0.9.1 -> 0.10.0
-Date: Thu, 07 Mar 2024 21:29:02 +0000
-Message-ID: <294066.merged.1709846942@nixpkgs.nixlore.dev>
-In-Reply-To: <294066@nixpkgs.nixlore.dev>
-References: <294066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5
+Date: Thu, 07 Mar 2024 21:29:28 +0000
+Message-ID: <294120.rc1516858029@nixpkgs.nixlore.dev>
+In-Reply-To: <294120.patch.56bf13f5f148@nixpkgs.nixlore.dev>
+References: <294120@nixpkgs.nixlore.dev> <294120.patch.56bf13f5f148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294066
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294120#discussion_r1516858029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f6e5b32d169f79bd1fd813f64415e75b9e66218.
+> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+> @@ -15,14 +15,8 @@ let
+> [...]
+>    atLeast221 = lib.versionAtLeast version "2.21pre";
+> -  # Major.minor versions unaffected by CVE-2024-27297
+> -  unaffectedByFodSandboxEscape = [
+> -    "2.3"
+> -    "2.18"
+> -    "2.19"
+> -    "2.20"
+> -  ];
+
+Should we remove this in the original PR, too? I am not sure.

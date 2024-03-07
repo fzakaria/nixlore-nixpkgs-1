@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mathiascode" <mathiascode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tinygrad: init at 0.8.0
-Date: Thu, 07 Mar 2024 14:30:05 +0000
-Message-ID: <287914.c1983626090@nixpkgs.nixlore.dev>
-In-Reply-To: <287914@nixpkgs.nixlore.dev>
-References: <287914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nicotine-plus: 3.2.9 -> 3.3.2
+Date: Thu, 07 Mar 2024 14:33:04 +0000
+Message-ID: <287866.c1983632565@nixpkgs.nixlore.dev>
+In-Reply-To: <287866@nixpkgs.nixlore.dev>
+References: <287866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914#issuecomment-1983626090
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287866#issuecomment-1983632565
+X-GitHub-Login: mathiascode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python311Packages.gpuctypes
-- python311Packages.gpuctypes.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.gpuctypes
-- python312Packages.gpuctypes.dist
+I could perhaps submit a PR. I don't use Nix though, and already maintain/develop Nicotine+ itself, so it's unlikely that I'll take over this package.

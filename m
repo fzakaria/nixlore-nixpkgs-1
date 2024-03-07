@@ -1,77 +1,57 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] lib/generators: explicitly import names from `lib.attrsets`
-Date: Thu, 07 Mar 2024 00:49:21 +0000
-Message-ID: <293901.patch.b83b8a35482b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] lib/generators: explicitly import names from `lib.trivial`
+Date: Thu, 07 Mar 2024 00:49:22 +0000
+Message-ID: <293901.patch.3a01525ae7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <293901@nixpkgs.nixlore.dev>
 References: <293901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901/commits/b83b8a35482be639645743e85b688b1438e284fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901/commits/3a01525ae7f18b9d37fff95d1a4ee05133a3a733
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything used was already imported.
+Everything else was already imported.
 ---
- lib/generators.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ lib/generators.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/lib/generators.nix b/lib/generators.nix
-index 4db3cf6512f9..e8772f9d6486 100644
+index e8772f9d6486..c159a254bb75 100644
 --- a/lib/generators.nix
 +++ b/lib/generators.nix
-@@ -16,8 +16,6 @@
+@@ -14,7 +14,7 @@
+  * Documentation in the manual, #sec-generators
+  */
  { lib }:
- with (lib).trivial;
+-with (lib).trivial;
++
  let
--  libAttr = lib.attrsets;
--
    inherit (builtins)
      addErrorContext
-     attrNames
-@@ -143,7 +141,7 @@ rec {
-       mkLines = if listsAsDuplicateKeys
-         then k: v: map (mkLine k) (if isList v then v else [v])
-         else k: v: [ (mkLine k v) ];
--  in attrs: concatStrings (concatLists (libAttr.mapAttrsToList mkLines attrs));
-+  in attrs: concatStrings (concatLists (mapAttrsToList mkLines attrs));
+@@ -25,6 +25,7 @@ let
+     filter
+     head
+     isAttrs
++    isBool
+     isFloat
+     isInt
+     isList
+@@ -36,6 +37,7 @@ let
+     replaceStrings
+     split
+     tail
++    typeOf
+     ;
  
+   inherit (lib.attrsets)
+@@ -65,6 +67,8 @@ let
+     ;
  
-   /* Generate an INI-style config file from an
-@@ -178,7 +176,7 @@ rec {
-         # map function to string for each key val
-         mapAttrsToStringsSep = sep: mapFn: attrs:
-           concatStringsSep sep
--            (libAttr.mapAttrsToList mapFn attrs);
-+            (mapAttrsToList mapFn attrs);
-         mkSection = sectName: sectValues: ''
-           [${mkSectionName sectName}]
-         '' + toKeyValue { inherit mkKeyValue listsAsDuplicateKeys; } sectValues;
-@@ -399,7 +397,7 @@ rec {
-         + outroSpace + "]"
-     else if isFunction v then
-       let fna = functionArgs v;
--          showFnas = concatStringsSep ", " (libAttr.mapAttrsToList
-+          showFnas = concatStringsSep ", " (mapAttrsToList
-                        (name: hasDefVal: if hasDefVal then name + "?" else name)
-                        fna);
-       in if fna == {}    then "<function>"
-@@ -412,7 +410,7 @@ rec {
-       else if v ? type && v.type == "derivation" then
-         "<derivation ${v.name or "???"}>"
-       else "{" + introSpace
--          + concatStringsSep introSpace (libAttr.mapAttrsToList
-+          + concatStringsSep introSpace (mapAttrsToList
-               (name: value:
-                 "${escapeNixIdentifier name} = ${
-                   addErrorContext "while evaluating an attribute `${name}`"
-@@ -574,7 +572,7 @@ ${expr "" v}
-           "(${v.expr})"
-         else if v == { } then
-           "{}"
--        else if libAttr.isDerivation v then
-+        else if isDerivation v then
-           ''"${toString v}"''
-         else
-           "{${introSpace}${concatItems (
+   inherit (lib.trivial)
++    const
++    id
+     isFunction    # Note: not the builtin, considers `__functor` in attrsets.
+     functionArgs  # Note: not the builtin; considers `__functor` in attrsets.
+     ;

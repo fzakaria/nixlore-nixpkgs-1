@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "I-mikan-I" <I-mikan-I@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libheif: 1.15.2 -> 1.17.6, python3Packages.pillow-heif: 0.14.0 -> 0.15.0
-Date: Thu, 07 Mar 2024 10:00:17 +0000
-Message-ID: <274003.c1983155067@nixpkgs.nixlore.dev>
-In-Reply-To: <274003@nixpkgs.nixlore.dev>
-References: <274003@nixpkgs.nixlore.dev>
+Subject: Re: `llvmPackages_17.clang`: `clang` 17 cannot locate C++ std headers
+Date: Thu, 07 Mar 2024 21:24:50 +0000
+Message-ID: <273875.c1984527889@nixpkgs.nixlore.dev>
+In-Reply-To: <273875@nixpkgs.nixlore.dev>
+References: <273875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274003#issuecomment-1983155067
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273875#issuecomment-1984527889
+X-GitHub-Login: I-mikan-I
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patched in 5e0cda943710
-Feel free to improve further.
+This seems to be a nix issue with the wrapper. The same llvm packages end up working on ubuntu.

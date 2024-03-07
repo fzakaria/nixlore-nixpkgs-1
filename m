@@ -1,179 +1,87 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] treewide: refactor to use darwin.installBinaryPackage (zoom-us)
-Date: Thu, 07 Mar 2024 05:14:52 +0000
-Message-ID: <293961.patch.0961514c8e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] treewide: refactor to use darwin.installBinaryPackage (karabiner-elements)
+Date: Thu, 07 Mar 2024 05:14:53 +0000
+Message-ID: <293961.patch.3c51197c4cac@nixpkgs.nixlore.dev>
 In-Reply-To: <293961@nixpkgs.nixlore.dev>
 References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/0961514c8e6433a1a5f9f47de5ddaca7ec5acfec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/3c51197c4cacfacd63cdd6da6bd553b3c3d195f9
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/zoom-us/default.nix    | 136 ++++++++----------
- 1 file changed, 61 insertions(+), 75 deletions(-)
+ .../darwin/karabiner-elements/default.nix     | 31 ++++++++-----------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index dcd573e69d30..8adeaab19ec3 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -3,8 +3,7 @@
- , fetchurl
- , pipewire
- , makeWrapper
--, xar
--, cpio
-+, darwin
-   # Dynamic libraries
- , alsa-lib
- , atk
-@@ -112,81 +111,10 @@ let
-     libkrb5
-   ] ++ lib.optional (pulseaudioSupport) libpulseaudio);
+diff --git a/pkgs/os-specific/darwin/karabiner-elements/default.nix b/pkgs/os-specific/darwin/karabiner-elements/default.nix
+index f42ce5b5be2f..057da2ea630c 100644
+--- a/pkgs/os-specific/darwin/karabiner-elements/default.nix
++++ b/pkgs/os-specific/darwin/karabiner-elements/default.nix
+@@ -1,43 +1,39 @@
+-{ lib, stdenv, fetchurl, cpio, xar, undmg }:
++{ lib, stdenvNoCC, fetchurl, darwin }:
  
--in
 -stdenv.mkDerivation rec {
-   pname = "zoom";
-   version = versions.${system} or throwSystem;
--
-   src = srcs.${system} or throwSystem;
--
--  dontUnpack = stdenv.isLinux;
--  unpackPhase = lib.optionalString stdenv.isDarwin ''
--    xar -xf $src
--    zcat < zoomus.pkg/Payload | cpio -i
--  '';
--
--  nativeBuildInputs = [
--    makeWrapper
--  ]
--  ++ lib.optionals stdenv.isDarwin [
--    xar
--    cpio
--  ];
--
--  installPhase = ''
--    runHook preInstall
--    ${rec {
--      aarch64-darwin = ''
--        mkdir -p $out/Applications
--        cp -R zoom.us.app $out/Applications/
--      '';
--      # darwin steps same on both architectures
--      x86_64-darwin = aarch64-darwin;
--      x86_64-linux = ''
--        mkdir $out
--        tar -C $out -xf $src
--        mv $out/usr/* $out/
--      '';
--    }.${system} or throwSystem}
--    runHook postInstall
--  '';
--
--  postFixup = lib.optionalString stdenv.isLinux ''
--    # Desktop File
--    substituteInPlace $out/share/applications/Zoom.desktop \
--        --replace "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
--
--    for i in aomhost zopen zoom ZoomLauncher; do
--      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
--    done
--
--    # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
--    # IPC breaks if the executable name does not end in 'zoom'
--    mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
--    makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
--      --prefix LD_LIBRARY_PATH ":" ${libs}
--
--    rm $out/bin/zoom
--    # Zoom expects "zopen" executable (needed for web login) to be present in CWD. Or does it expect
--    # everybody runs Zoom only after cd to Zoom package directory? Anyway, :facepalm:
--    # Clear Qt paths to prevent tripping over "foreign" Qt resources.
--    # Clear Qt screen scaling settings to prevent over-scaling.
--    makeWrapper $out/opt/zoom/ZoomLauncher $out/bin/zoom \
--      --chdir "$out/opt/zoom" \
--      --unset QML2_IMPORT_PATH \
--      --unset QT_PLUGIN_PATH \
--      --unset QT_SCREEN_SCALE_FACTORS \
--      --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
--      --prefix LD_LIBRARY_PATH ":" ${libs}
--
--    # Backwards compatiblity: we used to call it zoom-us
--    ln -s $out/bin/{zoom,zoom-us}
--  '';
--
--  # already done
--  dontPatchELF = true;
--
--  passthru.updateScript = ./update.sh;
-+  updateScript = ./update.sh;
++darwin.installBinaryPackage rec {
+   pname = "karabiner-elements";
+   version = "14.13.0";
  
-   meta = with lib; {
-     homepage = "https://zoom.us/";
-@@ -197,4 +125,62 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ danbst tadfisher ];
-     mainProgram = "zoom";
+   src = fetchurl {
+     url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v${version}/Karabiner-Elements-${version}.dmg";
+-    sha256 = "sha256-gmJwoht/Tfm5qMecmq1N6PSAIfWOqsvuHU8VDJY8bLw=";
++    hash = "sha256-gmJwoht/Tfm5qMecmq1N6PSAIfWOqsvuHU8VDJY8bLw=";
    };
--}
-+
-+  linux = stdenv.mkDerivation {
-+    dontUnpack = true;
-+    dontPatchELF = true; # already done
-+
-+    nativeBuildInputs = [ makeWrapper ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir $out
-+      tar -C $out -xf $src
-+      mv $out/usr/* $out/
-+      runHook postInstall
-+    '';
-+
-+    postFixup = lib.optionalString stdenv.isLinux ''
-+      # Desktop File
-+      substituteInPlace $out/share/applications/Zoom.desktop \
-+          --replace "Exec=/usr/bin/zoom" "Exec=$out/bin/zoom"
-+
-+      for i in aomhost zopen zoom ZoomLauncher; do
-+        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/$i
-+      done
-+
-+      # ZoomLauncher sets LD_LIBRARY_PATH before execing zoom
-+      # IPC breaks if the executable name does not end in 'zoom'
-+      mv $out/opt/zoom/zoom $out/opt/zoom/.zoom
-+      makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom \
-+        --prefix LD_LIBRARY_PATH ":" ${libs}
-+
-+      rm $out/bin/zoom
-+      # Zoom expects "zopen" executable (needed for web login) to be present in CWD. Or does it expect
-+      # everybody runs Zoom only after cd to Zoom package directory? Anyway, :facepalm:
-+      # Clear Qt paths to prevent tripping over "foreign" Qt resources.
-+      # Clear Qt screen scaling settings to prevent over-scaling.
-+      makeWrapper $out/opt/zoom/ZoomLauncher $out/bin/zoom \
-+        --chdir "$out/opt/zoom" \
-+        --unset QML2_IMPORT_PATH \
-+        --unset QT_PLUGIN_PATH \
-+        --unset QT_SCREEN_SCALE_FACTORS \
-+        --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
-+        --prefix LD_LIBRARY_PATH ":" ${libs}
-+
-+      # Backwards compatiblity: we used to call it zoom-us
-+      ln -s $out/bin/{zoom,zoom-us}
-+    '';
-+
-+    passthru.updateScript = updateScript;
-+  };
-+
-+  darwin' = darwin.installBinaryPackage {
-+    inherit pname version src meta;
-+    appName = "zoom.us.app";
-+    passthru.updateScript = updateScript;
-+  };
-+in
-+if stdenv.isDarwin
-+then darwin'
-+else linux
+ 
+   outputs = [ "out" "driver" ];
+ 
+-  nativeBuildInputs = [ cpio xar undmg ];
+-
+-  unpackPhase = ''
+-    undmg $src
+-    xar -xf Karabiner-Elements.pkg
+-    cd Installer.pkg
+-    zcat Payload | cpio -i
+-    cd ../Karabiner-DriverKit-VirtualHIDDevice.pkg
+-    zcat Payload | cpio -i
+-    cd ..
++  postUnpack = ''
++    pushd ''${sourceRoot}
++    unpackPkg Karabiner-Elements-${version}/Karabiner-Elements.pkg .
++    bsdtar -xf Installer.pkg/Payload -C Installer.pkg
++    bsdtar -xf Karabiner-DriverKit-VirtualHIDDevice.pkg/Payload -C Karabiner-DriverKit-VirtualHIDDevice.pkg
++    popd
+   '';
+ 
+-  sourceRoot = ".";
+-
++  dontPatch = false;
+   postPatch = ''
+     for f in *.pkg/Library/Launch{Agents,Daemons}/*.plist; do
+       substituteInPlace $f \
+-        --replace "/Library/" "$out/Library/"
++        --replace-fail "/Library/" "$out/Library/"
+     done
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out $driver
+     cp -R Installer.pkg/Applications Installer.pkg/Library $out
+     cp -R Karabiner-DriverKit-VirtualHIDDevice.pkg/Applications Karabiner-DriverKit-VirtualHIDDevice.pkg/Library $driver
+-
+     cp "$out/Library/Application Support/org.pqrs/Karabiner-Elements/package-version" "$out/Library/Application Support/org.pqrs/Karabiner-Elements/version"
++    runHook postInstall
+   '';
+ 
+   passthru.updateScript = ./updater.sh;
+@@ -45,7 +41,6 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Karabiner-Elements is a powerful utility for keyboard customization on macOS Sierra (10.12) or later.";
+     homepage = "https://karabiner-elements.pqrs.org/";
+-    platforms = platforms.darwin;
+     maintainers = with maintainers; [ Enzime ];
+     license = licenses.unlicense;
+   };

@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5
-Date: Thu, 07 Mar 2024 21:29:28 +0000
-Message-ID: <294120.rc1516858029@nixpkgs.nixlore.dev>
-In-Reply-To: <294120.patch.56bf13f5f148@nixpkgs.nixlore.dev>
-References: <294120@nixpkgs.nixlore.dev> <294120.patch.56bf13f5f148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiomisc: 17.3.41 -> 17.3.48
+Date: Thu, 07 Mar 2024 21:36:15 +0000
+Message-ID: <294075.merged.1709847375@nixpkgs.nixlore.dev>
+In-Reply-To: <294075@nixpkgs.nixlore.dev>
+References: <294075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294120#discussion_r1516858029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294075
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-> @@ -15,14 +15,8 @@ let
-> [...]
->    atLeast221 = lib.versionAtLeast version "2.21pre";
-> -  # Major.minor versions unaffected by CVE-2024-27297
-> -  unaffectedByFodSandboxEscape = [
-> -    "2.3"
-> -    "2.18"
-> -    "2.19"
-> -    "2.20"
-> -  ];
-
-Should we remove this in the original PR, too? I am not sure.
+Merged into master as ce58f80921eae6b318fb2958c709b186980b71d3.

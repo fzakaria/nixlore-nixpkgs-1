@@ -1,48 +1,52 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixVersions.nix*: mark affected versions as vulnerable to CVE-2024-27297
-Date: Thu, 07 Mar 2024 11:18:19 +0000
-Message-ID: <294030.patch.d3402e445187@nixpkgs.nixlore.dev>
-In-Reply-To: <294030@nixpkgs.nixlore.dev>
-References: <294030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixVersions.nix_2_{3,18,19}: address CVE-2024-27297
+Date: Thu, 07 Mar 2024 11:19:57 +0000
+Message-ID: <294031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294030/commits/d3402e44518712149a956b72826b08b3b173263b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294031
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.cve.org/CVERecord?id=CVE-2024-27297
-https://github.com/NixOS/nix/security/advisories/GHSA-2ffj-w4mj-pg37
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
----
- pkgs/tools/package-management/nix/common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 11fb90ee1a9f..523e99534e25 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -15,6 +15,14 @@ let
-   atLeast210 = lib.versionAtLeast version "2.10pre";
-   atLeast213 = lib.versionAtLeast version "2.13pre";
-   atLeast214 = lib.versionAtLeast version "2.14pre";
-+  atLeast221 = lib.versionAtLeast version "2.21pre";
-+  # Major.minor versions unaffected by CVE-2024-27297
-+  unaffectedByFodSandboxEscape = [
-+    "2.3"
-+    "2.18"
-+    "2.19"
-+    "2.20"
-+  ];
- in
- { stdenv
- , autoconf-archive
-@@ -252,6 +260,7 @@ self = stdenv.mkDerivation {
-     platforms = platforms.unix;
-     outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
-     mainProgram = "nix";
-+    knownVulnerabilities = lib.optional (!builtins.elem (lib.versions.majorMinor version) unaffectedByFodSandboxEscape && !atLeast221) "CVE-2024-27297";
-   };
- };
- in self
+## Description of changes
+
+https://github.com/NixOS/nix/security/advisories/GHSA-2ffj-w4mj-pg37
+https://www.cve.org/CVERecord?id=CVE-2024-27297
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294031
+base-commit: 6a6aa3a94ff94572e86f961f6e6592271e12da3d

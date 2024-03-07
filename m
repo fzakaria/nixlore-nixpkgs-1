@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcipher: 4.5.5 -> 4.5.6
-Date: Thu, 07 Mar 2024 12:23:40 +0000
-Message-ID: <281967.merged.1709814220@nixpkgs.nixlore.dev>
-In-Reply-To: <281967@nixpkgs.nixlore.dev>
-References: <281967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 1.8.1 -> 1.8.4
+Date: Thu, 07 Mar 2024 13:03:13 +0000
+Message-ID: <281782.c1983463328@nixpkgs.nixlore.dev>
+In-Reply-To: <281782@nixpkgs.nixlore.dev>
+References: <281782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281967
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281782#issuecomment-1983463328
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f8759acbdd4ea6d6be721c543dd7e09f6391e7.
+Hi @emmanuelrosa,
+
+Sparrow just released 1.8.3: https://sparrowwallet.com/download/
+
+Thanks so much!
+
+Now all we need is to get the reviewers to merge this after sparrow is updated

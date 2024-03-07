@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj: 9.3.1 -> 9.4.0
-Date: Thu, 07 Mar 2024 15:50:33 +0000
-Message-ID: <293113.merged.1709826633@nixpkgs.nixlore.dev>
-In-Reply-To: <293113@nixpkgs.nixlore.dev>
-References: <293113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapTools: remove
+Date: Thu, 07 Mar 2024 15:59:36 +0000
+Message-ID: <293416.c1983832282@nixpkgs.nixlore.dev>
+In-Reply-To: <293416@nixpkgs.nixlore.dev>
+References: <293416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293113
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293416#issuecomment-1983832282
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56cf7ffc53339792a6e7edced811eff5dcdd9129.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-03-07-documentation-team-meeting-notes-112/40963/1

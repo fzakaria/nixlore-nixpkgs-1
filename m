@@ -1,47 +1,48 @@
-From: "LaszloGombos" <LaszloGombos@users.noreply.github.com>
+From: "Laszlo Gombos" <laszlo.gombos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dracut: 059 -> 060
-Date: Thu, 07 Mar 2024 04:30:57 +0000
-Message-ID: <293955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dracut: 059 -> 060
+Date: Thu, 07 Mar 2024 04:30:58 +0000
+Message-ID: <293955.patch.2f43a0761047@nixpkgs.nixlore.dev>
+In-Reply-To: <293955@nixpkgs.nixlore.dev>
+References: <293955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293955/commits/2f43a076104712b3d987ae44e2d298f4802bcb3b
 X-GitHub-Login: LaszloGombos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/dracut/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293955
-base-commit: 32146f31615787cc28af373e5bceaa256077b26c
+diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
+index e5461bddbc8f..d2bdd5a98768 100644
+--- a/pkgs/os-specific/linux/dracut/default.nix
++++ b/pkgs/os-specific/linux/dracut/default.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dracut";
+-  version = "059";
++  version = "060";
+ 
+   src = fetchFromGitHub {
+     owner = "dracutdevs";
+     repo = "dracut";
+-    rev = version;
+-    hash = "sha256-zSyC2SnSQkmS/mDpBXG2DtVVanRRI9COKQJqYZZCPJM=";
++    rev = "856e7acdb1462803c2517c8d64afb2e34c73c735";
++    hash = "sha256-tjKH3xJNKtH+y23hxMXbvV6E3yXe7XctH31GC3Fg3KU=";
+   };
+ 
+   strictDeps = true;
+@@ -57,8 +57,6 @@ stdenv.mkDerivation rec {
+       --replace 'dracutbasedir="$dracutsysrootdir"/usr/lib/dracut' 'dracutbasedir="$dracutsysrootdir"'"$out/lib/dracut"
+     substituteInPlace lsinitrd.sh \
+       --replace 'dracutbasedir=/usr/lib/dracut' "dracutbasedir=$out/lib/dracut"
+-
+-    echo 'DRACUT_VERSION=${version}' >dracut-version.sh
+   '';
+ 
+   postFixup = ''

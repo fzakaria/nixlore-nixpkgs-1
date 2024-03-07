@@ -1,26 +1,17 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 5.1.6 -> 5.2.0, drop legacy builder
-Date: Thu, 07 Mar 2024 23:21:13 +0000
-Message-ID: <291646.r1923757232@nixpkgs.nixlore.dev>
-In-Reply-To: <291646@nixpkgs.nixlore.dev>
-References: <291646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c2patool: init at 0.8.2
+Date: Thu, 07 Mar 2024 23:31:43 +0000
+Message-ID: <292020.c1984778462@nixpkgs.nixlore.dev>
+In-Reply-To: <292020@nixpkgs.nixlore.dev>
+References: <292020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291646#pullrequestreview-1923757232
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292020#issuecomment-1984778462
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Result of nixpkgs-review:
-
-```
-2 packages built:
-gramps gramps.dist
-```
-
-I poked around a bit, looks like everything works.
-
-Reviewed-by: niknetniko <niknetniko@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3597

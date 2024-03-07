@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.7.2_=E2=86=92_3.8.0?=
-Date: Thu, 07 Mar 2024 08:42:56 +0000
-Message-ID: <291972.merged.1709800976@nixpkgs.nixlore.dev>
-In-Reply-To: <291972@nixpkgs.nixlore.dev>
-References: <291972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunibreak: 5.1 -> 6.1
+Date: Thu, 07 Mar 2024 10:45:55 +0000
+Message-ID: <291797.c1983242050@nixpkgs.nixlore.dev>
+In-Reply-To: <291797@nixpkgs.nixlore.dev>
+References: <291797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291972
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291797#issuecomment-1983242050
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64fdb22824bace0986d45d83e80b3dfe7d554326.
+Result of `nixpkgs-review pr 291797` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- coolreader
+
+  1 package built:
+
+- libunibreak

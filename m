@@ -1,35 +1,28 @@
-From: "Lucas Hoffmann" <luc@artsoftandmore.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vagrant: install zsh completion
-Date: Thu, 07 Mar 2024 08:48:37 +0000
-Message-ID: <294003.patch.5a7bdf9d38e2@nixpkgs.nixlore.dev>
-In-Reply-To: <294003@nixpkgs.nixlore.dev>
-References: <294003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: 0.45.0 -> 0.45.1
+Date: Thu, 07 Mar 2024 08:51:13 +0000
+Message-ID: <293932.r1921822835@nixpkgs.nixlore.dev>
+In-Reply-To: <293932@nixpkgs.nixlore.dev>
+References: <293932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294003/commits/5a7bdf9d38e2425068e4151a843e26595d7d22fb
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293932#pullrequestreview-1921822835
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vagrant/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index 5dc9e46671e9..c8248540ccf4 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -85,8 +85,12 @@ in buildRubyGem rec {
-     mkdir -p "$out/vagrant-plugins/plugins.d"
-     echo '{}' > "$out/vagrant-plugins/plugins.json"
- 
-+    # install bash completion
-     mkdir -p $out/share/bash-completion/completions/
-     cp -av contrib/bash/completion.sh $out/share/bash-completion/completions/vagrant
-+    # install zsh completion
-+    mkdir -p $out/share/zsh/site-functions/
-+    cp -av contrib/zsh/_vagrant $out/share/zsh/site-functions/
-   '' +
-   lib.optionalString withLibvirt ''
-     substitute ${./vagrant-libvirt.json.in} $out/vagrant-plugins/plugins.d/vagrant-libvirt.json \
+Thanks, LGTM ✌🏻
+
+1 package built:
+publii
+
+Result of `nixpkgs-review pr 293932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- publii
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

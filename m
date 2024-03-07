@@ -1,83 +1,71 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/30] python311Packages.ical: 6.1.1 -> 7.0.0
-Date: Thu, 07 Mar 2024 02:09:45 +0000
-Message-ID: <293931.patch.6cbb819f2a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] python311Packages.pychromecast: 13.1.0 -> 14.0.0
+Date: Thu, 07 Mar 2024 02:09:46 +0000
+Message-ID: <293931.patch.63f977ddb883@nixpkgs.nixlore.dev>
 In-Reply-To: <293931@nixpkgs.nixlore.dev>
 References: <293931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/6cbb819f2a9a220146093ba2a356cb0443fb0dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/63f977ddb883d32cc102c93b4531d2c7e8f3da48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/ical/compare/refs/tags/6.1.1...7.0.0
-
-Changelog: https://github.com/allenporter/ical/releases/tag/7.0.0
+Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/14.0.0
 ---
- .../python-modules/ical/default.nix           | 20 +++++--------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ .../python-modules/pychromecast/default.nix   | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index d95a34fbbc84..01755d640c8c 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -6,40 +6,32 @@
- , tzdata
- , pyparsing
- , pydantic
--, pytest-asyncio
- , pytest-benchmark
--, pytest-golden
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
+index 2abbe4a4e770..f5e6029e8560 100644
+--- a/pkgs/development/python-modules/pychromecast/default.nix
++++ b/pkgs/development/python-modules/pychromecast/default.nix
+@@ -4,32 +4,39 @@
+ , fetchPypi
  , pythonOlder
--, pythonRelaxDepsHook
- , python-dateutil
--, pyyaml
- , setuptools
-+, syrupy
+ , protobuf
+-, requests
++, setuptools
++, wheel
+ , zeroconf
  }:
  
  buildPythonPackage rec {
-   pname = "ical";
--  version = "6.1.1";
-+  version = "7.0.0";
-   pyproject = true;
+   pname = "pychromecast";
+-  version = "13.1.0";
+-  format = "setuptools";
++  version = "14.0.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.10";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.11";
  
-   src = fetchFromGitHub {
-     owner = "allenporter";
--    repo = pname;
-+    repo = "ical";
-     rev = "refs/tags/${version}";
--    hash = "sha256-pFmJYXIhc9jhpc9ZjSNaol5h5Jb8ZvxuQsQL/2Rjryc=";
-+    hash = "sha256-S/6zyUFXSWcnnLNSwz1smovSyodhKeRVbT9lj7+KLWo=";
+   src = fetchPypi {
+     pname = "PyChromecast";
+     inherit version;
+-    hash = "sha256-COYai1S9IRnTyasewBNtPYVjqpfgo7V4QViLm+YMJnY=";
++    hash = "sha256-3E+LBS52CpeNqbJWi3kCDLea9gigJkZfB1RM/+Q5c88=";
    };
  
-   nativeBuildInputs = [
--    pythonRelaxDepsHook
-     setuptools
-   ];
+   postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "protobuf>=3.19.1,<4" "protobuf>=3.19.1"
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools~=65.6" "setuptools" \
++      --replace-fail "wheel~=0.37.1" "wheel" \
++      --replace-fail "protobuf>=4.25.1" "protobuf"
+   '';
  
--  pythonRelaxDeps = [
--    "tzdata"
--  ];
--
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
    propagatedBuildInputs = [
-     python-dateutil
-     tzdata
-@@ -50,11 +42,9 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     emoji
-     freezegun
--    pytest-asyncio
-     pytest-benchmark
--    pytest-golden
-     pytestCheckHook
--    pyyaml
-+    syrupy
+     casttube
+     protobuf
+-    requests
+     zeroconf
    ];
  
-   pythonImportsCheck = [

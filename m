@@ -1,126 +1,116 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] lib/generators: use the explicit public interface pattern
-Date: Thu, 07 Mar 2024 00:49:23 +0000
-Message-ID: <293901.patch.8422fe83b957@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] lib: use names from `lib` in `lib/generators.nix`, rather than `builtins` or submodules of `lib`
+Date: Thu, 07 Mar 2024 00:49:24 +0000
+Message-ID: <293901.patch.a7b4ee2dbef4@nixpkgs.nixlore.dev>
 In-Reply-To: <293901@nixpkgs.nixlore.dev>
 References: <293901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901/commits/8422fe83b9576da478f5d66ddb0da4b00b215558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901/commits/a7b4ee2dbef41e9e7ca09ea9625911d8e5e90325
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables further refactoring without accidentally changing the public interface.
+There's not a lot of rhyme to which names are exported from which module,
+as I see it, but everything is found somewhere.
 ---
- lib/generators.nix | 56 ++++++++++++++++++++++++++++++----------------
- 1 file changed, 37 insertions(+), 19 deletions(-)
+ lib/generators.nix | 60 +++++++++++++++++++---------------------------
+ 1 file changed, 24 insertions(+), 36 deletions(-)
 
 diff --git a/lib/generators.nix b/lib/generators.nix
-index c159a254bb75..c7b1b7fc75f9 100644
+index c7b1b7fc75f9..5f42a98de709 100644
 --- a/lib/generators.nix
 +++ b/lib/generators.nix
-@@ -37,6 +37,7 @@ let
-     replaceStrings
-     split
-     tail
-+    toJSON
-     typeOf
+@@ -16,67 +16,55 @@
+ { lib }:
+ 
+ let
+-  inherit (builtins)
++  inherit (lib)
+     addErrorContext
++    assertMsg
+     attrNames
+     concatLists
++    concatMapStringsSep
++    concatStrings
+     concatStringsSep
++    const
+     elem
++    escape
+     filter
++    flatten
++    foldl
++    functionArgs  # Note: not the builtin; considers `__functor` in attrsets.
++    gvariant
++    hasInfix
+     head
++    id
++    init
+     isAttrs
+     isBool
++    isDerivation
+     isFloat
++    isFunction    # Note: not the builtin; considers `__functor` in attrsets.
+     isInt
+     isList
+     isPath
+     isString
++    last
+     length
+     mapAttrs
+-    match
+-    replaceStrings
+-    split
+-    tail
+-    toJSON
+-    typeOf
+-    ;
+-
+-  inherit (lib.attrsets)
+-    isDerivation
+     mapAttrsToList
+-    recursiveUpdate
+-    ;
+-
+-  inherit (lib.lists)
+-    init
+-    flatten
+-    foldl
+-    last
+     optionals
++    recursiveUpdate
++    replaceStrings
+     reverseList
++    splitString
++    tail
+     toList
      ;
  
-@@ -77,9 +78,6 @@ let
-     assertMsg
-     gvariant
-     ;
--in
+   inherit (lib.strings)
+-    concatMapStringsSep
+-    concatStrings
+-    escape
+     escapeNixIdentifier
+     floatToString
+-    hasInfix
+-    splitString
+-    ;
 -
--rec {
+-  inherit (lib.trivial)
+-    const
+-    id
+-    isFunction    # Note: not the builtin, considers `__functor` in attrsets.
+-    functionArgs  # Note: not the builtin; considers `__functor` in attrsets.
+-    ;
+-
+-  inherit (lib)
+-    assertMsg
+-    gvariant
++    match
++    split
++    toJSON
++    typeOf
+     ;
  
    ## -- HELPER FUNCTIONS & DEFAULTS --
- 
-@@ -302,19 +300,6 @@ rec {
-   # for details.
-   toDconfINI = toINI { mkKeyValue = mkDconfKeyValue; };
- 
--  /* Generates JSON from an arbitrary (non-function) value.
--    * For more information see the documentation of the builtin.
--    */
--  toJSON = {}: builtins.toJSON;
--
--
--  /* YAML has been a strict superset of JSON since 1.2, so we
--    * use toJSON. Before it only had a few differences referring
--    * to implicit typing rules, so it should work with older
--    * parsers as well.
--    */
--  toYAML = toJSON;
--
-   withRecursion =
-     {
-       /* If this option is not null, the given value will stop evaluating at a certain depth */
-@@ -496,7 +481,7 @@ ${expr "" v}
-     else if v == null then
-       abort "generators.toDhall: cannot convert a null to Dhall"
-     else
--      builtins.toJSON v;
-+      toJSON v;
- 
-   /*
-    Translate a simple Nix expression to Lua representation with occasional
-@@ -566,7 +551,7 @@ ${expr "" v}
-     else if v == null then
-       "nil"
-     else if isInt v || isFloat v || isString v || isBool v then
--      builtins.toJSON v
-+      toJSON v
-     else if isList v then
-       (if v == [ ] then "{}" else
-       "{${introSpace}${concatItems (map (value: "${toLua innerArgs value}") v)}${outroSpace}}")
-@@ -580,7 +565,7 @@ ${expr "" v}
-           ''"${toString v}"''
-         else
-           "{${introSpace}${concatItems (
--            mapAttrsToList (key: value: "[${builtins.toJSON key}] = ${toLua innerArgs value}") v
-+            mapAttrsToList (key: value: "[${toJSON key}] = ${toLua innerArgs value}") v
-             )}${outroSpace}}"
-       )
-     else
-@@ -593,4 +578,37 @@ ${expr "" v}
-      mkLuaInline :: String -> AttrSet
-   */
-   mkLuaInline = expr: { _type = "lua-inline"; inherit expr; };
-+
-+in
-+
-+# Everything in this attrset is the public interface of the file.
-+{
-+  inherit
-+    mkDconfKeyValue
-+    mkKeyValueDefault
-+    mkLuaInline
-+    mkValueStringDefault
-+    toDconfINI
-+    toDhall
-+    toGitINI
-+    toINI
-+    toINIWithGlobalSection
-+    toKeyValue
-+    toLua
-+    toPlist
-+    toPretty
-+    withRecursion
-+    ;
-+
-+  /* Generates JSON from an arbitrary (non-function) value.
-+    * For more information see the documentation of the builtin.
-+    */
-+  toJSON = {}: toJSON;
-+
-+  /* YAML has been a strict superset of JSON since 1.2, so we
-+    * use toJSON. Before it only had a few differences referring
-+    * to implicit typing rules, so it should work with older
-+    * parsers as well.
-+    */
-+  toYAML = {}: toJSON;
- }

@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nethack: enable curses on darwin
-Date: Thu, 07 Mar 2024 22:16:33 +0000
-Message-ID: <290200.c1984611299@nixpkgs.nixlore.dev>
-In-Reply-To: <290200@nixpkgs.nixlore.dev>
-References: <290200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add guiPasswordFile option
+Date: Thu, 07 Mar 2024 22:27:53 +0000
+Message-ID: <290485.r1923686024@nixpkgs.nixlore.dev>
+In-Reply-To: <290485@nixpkgs.nixlore.dev>
+References: <290485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290200#issuecomment-1984611299
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485#pullrequestreview-1923686024
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this on my side, just above `Add a comment`:
+Not a full review, but I think that
 
-https://github.com/NixOS/nixpkgs/assets/9713184/8b9165e5-b158-499f-bcdc-7a2468009e6f
+> `pw_bcrypt=$(${pkgs.mkpasswd}/bin/mkpasswd -m bcrypt $(<${cfg.guiPasswordFile }))`
+
+will put the clear-text password in process listings. Better do something like `pw_bcrypt=$(${pkgs.mkpasswd}/bin/mkpasswd -m bcrypt --stdin <"${cfg.guiPasswordFile}")`

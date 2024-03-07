@@ -1,48 +1,39 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "amalgame21" <amalgame21@git.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] searxng: 0-unstable-2024-02-24 -> 0-unstable-2024-02-26
-Date: Thu, 07 Mar 2024 15:35:33 +0000
-Message-ID: <294071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searxng: 0-unstable-2024-02-24 -> 0-unstable-2024-03-08
+Date: Thu, 07 Mar 2024 15:35:34 +0000
+Message-ID: <294071.patch.4fbedf82662e@nixpkgs.nixlore.dev>
+In-Reply-To: <294071@nixpkgs.nixlore.dev>
+References: <294071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294071/commits/4fbedf82662eb18b75d37b9aaa14a5b14b5a5d21
 X-GitHub-Login: amalgame21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update searxng to fix [this bug](https://github.com/searxng/searxng/issues/3227).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/searxng/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294071
-base-commit: 4fc409b9776be490c8823f616fe0ef10b2b49161
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index 6f541d8a3b38..2fdf2e8b9284 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -5,13 +5,13 @@
+ 
+ python3.pkgs.toPythonModule (python3.pkgs.buildPythonApplication rec {
+   pname = "searxng";
+-  version = "0-unstable-2024-02-24";
++  version = "0-unstable-2024-03-08";
+ 
+   src = fetchFromGitHub {
+     owner = "searxng";
+     repo = "searxng";
+-    rev = "d72fa99bd0a4d702a55188b07919ce5a764b1d6c";
+-    hash = "sha256-1A7dyWrF63fSSvWP+2HrCS6H8o/4CUlqiP0KANVZHUA=";
++    rev = "9c08a0cdddae7ceafbe5e00ce94cf7f1d36c97e0";
++    hash = "sha256-0qlOpJqpOmseIeIafd0NLd2lF5whu18QxmwOua8dKzg=";
+   };
+ 
+   postPatch = ''

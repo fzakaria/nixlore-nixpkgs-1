@@ -1,49 +1,69 @@
-From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
+From: "Keto" <therealketo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] editorconfig-core-c: 0.12.5 -> 0.12.7
-Date: Thu, 07 Mar 2024 03:21:42 +0000
-Message-ID: <293949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] editorconfig-core-c: 0.12.5 -> 0.12.7
+Date: Thu, 07 Mar 2024 03:21:43 +0000
+Message-ID: <293949.patch.e2cd8a7a2b1f@nixpkgs.nixlore.dev>
+In-Reply-To: <293949@nixpkgs.nixlore.dev>
+References: <293949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293949/commits/e2cd8a7a2b1f508fedbfebfacd03a3036f32ac88
 X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `editorconfig-core-c` to its latest released version, 0.12.7. If there's a need to rename this to follow the [new `by-name` guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md), please let me know.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/editorconfig-core-c/default.nix      | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293949
-base-commit: c4f4fa6324e38bd68e72fd64e030eb2877e72dc7
+diff --git a/pkgs/development/tools/misc/editorconfig-core-c/default.nix b/pkgs/development/tools/misc/editorconfig-core-c/default.nix
+index f46e840276ff..54ab03de2e2b 100644
+--- a/pkgs/development/tools/misc/editorconfig-core-c/default.nix
++++ b/pkgs/development/tools/misc/editorconfig-core-c/default.nix
+@@ -1,28 +1,25 @@
+-{ lib, stdenv, fetchpatch, fetchFromGitHub, cmake, pcre2, doxygen }:
+-
+-stdenv.mkDerivation rec {
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pcre2
++, doxygen
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "editorconfig-core-c";
+-  version = "0.12.5";
++  version = "0.12.7";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchFromGitHub {
+     owner = "editorconfig";
+     repo = "editorconfig-core-c";
+-    rev = "v${version}";
+-    sha256 = "sha256-4p8bomeXtA+zJ3IvWW0UZixdMnjYWYu7yeA6JUwwRb8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-uKukgQPKIx+zJPf08MTYEtoBiWeVcQmZnjWl4Zk9xaY=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # Fox broken paths in pkg-config.
+-    # https://github.com/editorconfig/editorconfig-core-c/pull/81
+-    (fetchpatch {
+-      url = "https://github.com/editorconfig/editorconfig-core-c/commit/e0ead79d3bb4179fe9bccd3e5598ed47cc0863a3.patch";
+-      sha256 = "t/DiPVyyYoMwFpNG6sD+rLWHheFCbMaILXyey6inGdc=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     doxygen
+@@ -53,4 +50,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     mainProgram = "editorconfig";
+   };
+-}
++})

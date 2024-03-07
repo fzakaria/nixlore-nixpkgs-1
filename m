@@ -1,47 +1,86 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treedome: 0.4 -> 0.4.2
-Date: Thu, 07 Mar 2024 11:56:08 +0000
-Message-ID: <294034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treedome: 0.4 -> 0.4.2
+Date: Thu, 07 Mar 2024 11:56:09 +0000
+Message-ID: <294034.patch.940974c3e21a@nixpkgs.nixlore.dev>
+In-Reply-To: <294034@nixpkgs.nixlore.dev>
+References: <294034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294034/commits/940974c3e21afcd02eb2b586a2e72ff8aab41f26
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tr/treedome/package.json | 8 +++-----
+ pkgs/by-name/tr/treedome/package.nix  | 6 +++---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294034
-base-commit: 413506a7ca983170cc8c7bc47f0845a2e6e03e95
+diff --git a/pkgs/by-name/tr/treedome/package.json b/pkgs/by-name/tr/treedome/package.json
+index 8d490a25e010..f0b05551614e 100644
+--- a/pkgs/by-name/tr/treedome/package.json
++++ b/pkgs/by-name/tr/treedome/package.json
+@@ -11,10 +11,6 @@
+     "clean": "rm -rf node_modules",
+     "prettier-format": "prettier --config .prettierrc 'src/**/*.ts*' --write"
+   },
+-  "resolutions": {
+-    "@types/react": "^17.0.1",
+-    "@types/react-dom": "^17.0.1"
+-  },
+   "dependencies": {
+     "@emotion/react": "^11.11.1",
+     "@emotion/styled": "^11.11.0",
+@@ -47,6 +43,7 @@
+     "@tiptap/react": "^2.0.4",
+     "@tiptap/starter-kit": "^2.0.4",
+     "@types/lodash": "^4.14.195",
++    "fuse.js": "^7.0.0",
+     "jotai": "^2.2.2",
+     "lodash": "^4.17.21",
+     "lowlight": "^2.9.0",
+@@ -54,13 +51,14 @@
+     "react": "^18.2.0",
+     "react-dnd": "^16.0.1",
+     "react-dom": "^18.2.0",
++    "react-idle-timer": "^5.7.2",
+     "wouter": "^2.11.0"
+   },
+   "devDependencies": {
+     "@tauri-apps/cli": "^1.4.0",
+     "@types/node": "^20.4.4",
+     "@types/react": "^18.2.15",
+-    "@types/react-dom": "^18.2.7",
++    "@types/react-dom": "^18.2.19",
+     "@vitejs/plugin-react": "^4.0.3",
+     "prettier": "^3.0.0",
+     "typescript": "^5.1.6",
+diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+index 48bc4ae6f0c8..98c2a5e7e1cd 100644
+--- a/pkgs/by-name/tr/treedome/package.nix
++++ b/pkgs/by-name/tr/treedome/package.nix
+@@ -19,12 +19,12 @@
+ 
+ let
+   pname = "treedome";
+-  version = "0.4";
++  version = "0.4.2";
+ 
+   src = fetchgit {
+     url = "https://codeberg.org/solver-orgz/treedome";
+     rev = version;
+-    hash = "sha256-HzpfctEeiPj5fO1LCiQDvWRuXCPJIX7RsYYr/Y/sahA=";
++    hash = "sha256-Ypc5+HXmpyMjJDQCyxYwauozaf4HkjcbpDZNGVGPW7o=";
+     fetchLFS = true;
+   };
+ 
+@@ -34,7 +34,7 @@ let
+ 
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/yarn.lock";
+-      hash = "sha256-SU020NgQY2TXbAsGzrXa0gLEt0hllsgD82S5L2lEtKU=";
++      hash = "sha256-nUOKN/0BTibRI66Do+iQUFy8NKkcaxFKr5AOtK3K13Q=";
+     };
+ 
+     packageJSON = ./package.json;

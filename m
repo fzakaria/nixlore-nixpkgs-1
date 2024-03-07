@@ -1,62 +1,51 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mission Center does not show GPU stats on AMD GPU
-Date: Thu, 07 Mar 2024 23:10:49 +0000
-Message-ID: <294143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python312Packages.*: normalize pname
+Date: Thu, 07 Mar 2024 23:18:20 +0000
+Message-ID: <294144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294143
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294144
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since the update to 0.4.4 in #287820, mission center no longer displays GPU stats for my AMD graphics card.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open mission center
+part of #245383
 
-### Expected behavior
-GPU usage should be shown
+@dotlambda should we split this up?
 
-### Additional context
-I have an AMD Radeon RX 6800 XT.
+## Things done
 
-The previous version contains these extra lines in the startup logs:
-```
-DRI driver not from this Mesa build ('24.0.1' vs '23.3.5')
-failed to bind extensions
-DRI driver not from this Mesa build ('24.0.1' vs '23.3.5')
-failed to bind extensions
-DRI driver not from this Mesa build ('24.0.1' vs '23.3.5')
-failed to bind extensions
-
-(missioncenter-gatherer:74376): Gatherer::GpuInfo-ERROR **: 23:6:36.43: Failed to get OpenGL information: No such file or directory (os error 2)
-```
-
-### Notify maintainers
-@GaetanLepage
-
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.6, NixOS, 24.05 (Uakari), 24.05.20240229.1536926`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - channels(lunik1): `""`
- - nixpkgs: `/nix/store/lwyjz70qh12nq6cb7fixl85vryzxqm3c-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/294143
+GitHub: https://github.com/NixOS/nixpkgs/pull/294144
+base-commit: 4ef260b9c11b6d935c3fc5875fa0341fea29edf5

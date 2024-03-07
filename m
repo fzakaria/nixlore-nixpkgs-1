@@ -1,21 +1,24 @@
-From: "scoiatael" <scoiatael@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: 1.0 -> 1.1.1
-Date: Thu, 07 Mar 2024 12:22:47 +0000
-Message-ID: <293731.c1983398828@nixpkgs.nixlore.dev>
-In-Reply-To: <293731@nixpkgs.nixlore.dev>
-References: <293731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartoMinimal: 1.4.550 -> 1.4.551
+Date: Thu, 07 Mar 2024 13:49:17 +0000
+Message-ID: <293660.c1983546641@nixpkgs.nixlore.dev>
+In-Reply-To: <293660@nixpkgs.nixlore.dev>
+References: <293660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293731#issuecomment-1983398828
-X-GitHub-Login: scoiatael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293660#issuecomment-1983546641
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively adding '*' to `ln` invocation in configurePhase fixes the problem:
+Tested on linux and macOS (both x86_64) and everything seems to be working fine. Just have these warnings:
+
 ```
-    ln -s $(pwd)/src*/fzftab.c zsh-${zsh.version}/Src/Modules/
-    ln -s $(pwd)/src*/fzftab.mdd zsh-${zsh.version}/Src/Modules/
+⚠️  The `--unstable` flag is deprecated and will be removed in Deno 2.0. Use granular `--unstable-*` flags instead.
+Learn more at: https://docs.deno.com/runtime/manual/tools/unstable_flags
+⚠️  The `Deno.dlopen` API was used with `--unstable` flag. The `--unstable` flag is deprecated and will be removed in Deno 2.0. Use granular `--unstable-ffi` instead.
+Learn more at: https://docs.deno.com/runtime/manual/tools/unstable_flags
 ```
-(because of nix case hack, `src` becomes `src~nix~case~hack~1` on case-insensitive fs)
-this works for me: https://github.com/scoiatael/dotfiles/blob/master/packages/fzf-tab/default.nix#L13-L14
+
+while compiling documents. But I guess this is something for upstream to deal with?

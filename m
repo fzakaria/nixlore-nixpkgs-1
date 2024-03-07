@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixVersions.nix_2_3: address CVE-2024-27297
-Date: Thu, 07 Mar 2024 11:18:17 +0000
-Message-ID: <294030.patch.f53f26121baf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixVersions.nix_2_18: address CVE-2024-27297
+Date: Thu, 07 Mar 2024 11:18:18 +0000
+Message-ID: <294030.patch.c277d1403a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <294030@nixpkgs.nixlore.dev>
 References: <294030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294030/commits/f53f26121baf6cedab75e46f216926ee6d634a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294030/commits/c277d1403a3d8b0f9e93dffb2509413739cb6e0f
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,69 +17,67 @@ https://www.cve.org/CVERecord?id=CVE-2024-27297
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
  pkgs/tools/package-management/nix/default.nix |   1 +
- .../nix/patches/2_3/CVE-2024-27297.patch      | 375 ++++++++++++++++++
- 2 files changed, 376 insertions(+)
- create mode 100644 pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch
+ .../nix/patches/2_18/CVE-2024-27297.patch     | 379 ++++++++++++++++++
+ 2 files changed, 380 insertions(+)
+ create mode 100644 pkgs/tools/package-management/nix/patches/2_18/CVE-2024-27297.patch
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 6d01f5d4b798..5d6919603002 100644
+index 5d6919603002..2c59a35d41c1 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -156,6 +156,7 @@ in lib.makeExtensible (self: ({
-     hash = "sha256-EK0pgHDekJFqr0oMj+8ANIjq96WPjICe2s0m4xkUdH4=";
+@@ -235,6 +235,7 @@ in lib.makeExtensible (self: ({
+     hash = "sha256-WNmifcTsN9aG1ONkv+l2BC4sHZZxtNKy0keqBHXXQ7w=";
      patches = [
-       patch-monitorfdhup
-+      ./patches/2_3/CVE-2024-27297.patch
+       patch-rapidcheck-shared
++      ./patches/2_18/CVE-2024-27297.patch
      ];
-     maintainers = with lib.maintainers; [ flokli raitobezarius ];
-   }).override { boehmgc = boehmgc-nix_2_3; };
-diff --git a/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch b/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch
+   };
+ 
+diff --git a/pkgs/tools/package-management/nix/patches/2_18/CVE-2024-27297.patch b/pkgs/tools/package-management/nix/patches/2_18/CVE-2024-27297.patch
 new file mode 100644
-index 000000000000..b8201cb99ef5
+index 000000000000..8d110d46a6bb
 --- /dev/null
-+++ b/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch
-@@ -0,0 +1,375 @@
-+From 9c0be4c156e74a3e7e0d33b04d870642350e72d4 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Th=C3=A9ophane=20Hufschmitt?=
-+ <theophane.hufschmitt@tweag.io>
-+Date: Mon, 12 Feb 2024 21:28:20 +0100
-+Subject: [PATCH 1/4] Add a NixOS test for the sandbox escape
++++ b/pkgs/tools/package-management/nix/patches/2_18/CVE-2024-27297.patch
+@@ -0,0 +1,379 @@
++From f8d20e91a45f71b60402f5916d2475751c089c84 Mon Sep 17 00:00:00 2001
++From: Tom Bereknyei <tomberek@gmail.com>
++Date: Fri, 1 Mar 2024 03:42:26 -0500
++Subject: [PATCH 1/3] Add a NixOS test for the sandbox escape
 +
 +Test that we can't leverage abstract unix domain sockets to leak file
 +descriptors out of the sandbox and modify the path after it has been
 +registered.
++
++Co-authored-by: Theophane Hufschmitt <theophane.hufschmitt@tweag.io>
 +---
-+ release.nix                        |  5 ++
-+ tests/nixos/ca-fd-leak/default.nix | 93 ++++++++++++++++++++++++++++++
++ flake.nix                          |  2 +
++ tests/nixos/ca-fd-leak/default.nix | 90 ++++++++++++++++++++++++++++++
 + tests/nixos/ca-fd-leak/sender.c    | 65 +++++++++++++++++++++
-+ tests/nixos/ca-fd-leak/smuggler.c  | 66 +++++++++++++++++++++
-+ 4 files changed, 229 insertions(+)
++ tests/nixos/ca-fd-leak/smuggler.c  | 66 ++++++++++++++++++++++
++ 4 files changed, 223 insertions(+)
 + create mode 100644 tests/nixos/ca-fd-leak/default.nix
 + create mode 100644 tests/nixos/ca-fd-leak/sender.c
 + create mode 100644 tests/nixos/ca-fd-leak/smuggler.c
 +
-+diff --git a/release.nix b/release.nix
-+index f468946c5..2e71f3796 100644
-+--- a/release.nix
-++++ b/release.nix
-+@@ -235,6 +235,11 @@ let
-+       nix = build.x86_64-linux; system = "x86_64-linux";
-+     });
++diff --git a/flake.nix b/flake.nix
++index 230bb6031..4a54c660f 100644
++--- a/flake.nix
+++++ b/flake.nix
++@@ -634,6 +634,8 @@
++           ["i686-linux" "x86_64-linux"]
++           (system: runNixOSTestFor system ./tests/nixos/setuid.nix);
 + 
-++    tests.ca-fd-leak = (import ./tests/nixos/ca-fd-leak rec {
-++      inherit nixpkgs;
-++      nix = build.x86_64-linux; system = "x86_64-linux";
-++    });
+++        tests.ca-fd-leak = runNixOSTestFor "x86_64-linux" ./tests/nixos/ca-fd-leak;
 ++
-+     tests.setuid = pkgs.lib.genAttrs
-+       ["i686-linux" "x86_64-linux"]
-+       (system:
++ 
++         # Make sure that nix-env still produces the exact same result
++         # on a particular version of Nixpkgs.
 +diff --git a/tests/nixos/ca-fd-leak/default.nix b/tests/nixos/ca-fd-leak/default.nix
 +new file mode 100644
-+index 000000000..c252caa4d
++index 000000000..a6ae72adc
 +--- /dev/null
 ++++ b/tests/nixos/ca-fd-leak/default.nix
-+@@ -0,0 +1,93 @@
++@@ -0,0 +1,90 @@
 ++# Nix is a sandboxed build system. But Not everything can be handled inside its
 ++# sandbox: Network access is normally blocked off, but to download sources, a
 ++# trapdoor has to exist. Nix handles this by having "Fixed-output derivations".
@@ -100,13 +98,11 @@ index 000000000000..b8201cb99ef5
 ++# $out outside of the sandbox. And that file-descriptor can be used to modify
 ++# the contents of the store path after it has been registered.
 ++
-++{ nixpkgs, system, nix }:
-++
-++with import (nixpkgs + "/nixos/lib/testing-python.nix") {
-++  inherit system;
-++};
+++{ config, ... }:
 ++
 ++let
+++  pkgs = config.nodes.machine.nixpkgs.pkgs;
+++
 ++  # Simple C program that sends a a file descriptor to `$out` to a Unix
 ++  # domain socket.
 ++  # Compiled statically so that we can easily send it to the VM and use it
@@ -127,15 +123,14 @@ index 000000000000..b8201cb99ef5
 ++  # The abstract socket path used to exfiltrate the file descriptor
 ++  socketName = "FODSandboxExfiltrationSocket";
 ++in
-++makeTest {
+++{
 ++  name = "ca-fd-leak";
 ++
 ++  nodes.machine =
 ++    { config, lib, pkgs, ... }:
 ++    { virtualisation.writableStore = true;
-++      virtualisation.pathsInNixDB = [ pkgs.busybox-sandbox-shell sender smuggler pkgs.socat ];
-++      nix.binaryCaches = [ ];
-++      nix.package = nix;
+++      nix.settings.substituters = lib.mkForce [ ];
+++      virtualisation.additionalPaths = [ pkgs.busybox-sandbox-shell sender smuggler pkgs.socat ];
 ++    };
 ++
 ++  testScript = { nodes }: ''
@@ -165,7 +160,7 @@ index 000000000000..b8201cb99ef5
 ++    # Tell the smuggler server that we're done
 ++    machine.execute("echo done | ${pkgs.socat}/bin/socat - ABSTRACT-CONNECT:${socketName}")
 ++
-++    # Check that the file was modified
+++    # Check that the file was not modified
 ++    machine.succeed(r"""
 ++      cat ./result
 ++      test "$(cat ./result)" = "hello, world"
@@ -316,12 +311,14 @@ index 000000000000..b8201cb99ef5
 ++    int written_bytes = write(smuggling_fd, new_content, strlen(new_content));
 ++    if (written_bytes != strlen(new_content)) perror("write");
 ++}
++-- 
++2.42.0
 +
-+From 8c27eb6c1bc490c9d2f3c7c1dedb1ca3c8e00759 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Th=C3=A9ophane=20Hufschmitt?=
-+ <theophane.hufschmitt@tweag.io>
-+Date: Tue, 13 Feb 2024 08:28:02 +0100
-+Subject: [PATCH 2/4] Copy the output of fixed-output derivations before
++
++From 4bc5a3510fa3735798f9ed3a2a30a3ea7b32343a Mon Sep 17 00:00:00 2001
++From: Tom Bereknyei <tomberek@gmail.com>
++Date: Fri, 1 Mar 2024 03:45:39 -0500
++Subject: [PATCH 2/3] Copy the output of fixed-output derivations before
 + registering them
 +
 +It is possible to exfiltrate a file descriptor out of the build sandbox
@@ -329,88 +326,95 @@ index 000000000000..b8201cb99ef5
 +registered.
 +To avoid that issue, don't register the output of the build, but a copy
 +of it (that will be free of any leaked file descriptor).
-+---
-+ src/libstore/build.cc | 11 +++++++++--
-+ 1 file changed, 9 insertions(+), 2 deletions(-)
 +
-+diff --git a/src/libstore/build.cc b/src/libstore/build.cc
-+index d3a712c1a..3fb827a15 100644
-+--- a/src/libstore/build.cc
-++++ b/src/libstore/build.cc
-+@@ -3286,10 +3286,17 @@ void DerivationGoal::registerOutputs()
-+             throw BuildError(format("suspicious ownership or permission on '%1%'; rejecting this build output") % path);
-+ #endif
-+ 
-+-        /* Apply hash rewriting if necessary. */
-++        /* Apply hash rewriting if necessary.
-++         *
-++         * For FODs, we always do the dump-and-restore dance regardless to make
-++         * sure that there's no stale file descriptor pointing to the output
-++         * of the path.
-++         * */
-+         bool rewritten = false;
-+-        if (!outputRewrites.empty()) {
-++        if (fixedOutput || !outputRewrites.empty()) {
-++            if (!outputRewrites.empty()) {
-+             printError(format("warning: rewriting hashes in '%1%'; cross fingers") % path);
-++            }
-+ 
-+             /* Canonicalise first.  This ensures that the path we're
-+                rewriting doesn't contain a hard link to /etc/shadow or
-+
-+From 2064277b0566c361339d55fbbf46edbc2519f3b3 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Th=C3=A9ophane=20Hufschmitt?=
-+ <7226587+thufschmitt@users.noreply.github.com>
-+Date: Wed, 21 Feb 2024 17:32:36 +0100
-+Subject: [PATCH 3/4] Fix a typo in a test comment
-+
++Co-authored-by: Theophane Hufschmitt <theophane.hufschmitt@tweag.io>
 +Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
 +---
-+ tests/nixos/ca-fd-leak/default.nix | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ src/libstore/build/local-derivation-goal.cc | 6 ++++++
++ src/libutil/filesystem.cc                   | 6 ++++++
++ src/libutil/util.hh                         | 7 +++++++
++ 3 files changed, 19 insertions(+)
 +
-+diff --git a/tests/nixos/ca-fd-leak/default.nix b/tests/nixos/ca-fd-leak/default.nix
-+index c252caa4d..2fd5ca2d6 100644
-+--- a/tests/nixos/ca-fd-leak/default.nix
-++++ b/tests/nixos/ca-fd-leak/default.nix
-+@@ -83,7 +83,7 @@ makeTest {
-+     # Tell the smuggler server that we're done
-+     machine.execute("echo done | ${pkgs.socat}/bin/socat - ABSTRACT-CONNECT:${socketName}")
++diff --git a/src/libstore/build/local-derivation-goal.cc b/src/libstore/build/local-derivation-goal.cc
++index 64b55ca6a..f1e22f829 100644
++--- a/src/libstore/build/local-derivation-goal.cc
+++++ b/src/libstore/build/local-derivation-goal.cc
++@@ -2558,6 +2558,12 @@ SingleDrvOutputs LocalDerivationGoal::registerOutputs()
++             [&](const DerivationOutput::CAFixed & dof) {
++                 auto & wanted = dof.ca.hash;
 + 
-+-    # Check that the file was modified
-++    # Check that the file was not modified
-+     machine.succeed(r"""
-+       cat ./result
-+       test "$(cat ./result)" = "hello, world"
+++                // Replace the output by a fresh copy of itself to make sure
+++                // that there's no stale file descriptor pointing to it
+++                Path tmpOutput = actualPath + ".tmp";
+++                copyFile(actualPath, tmpOutput, true);
+++                renameFile(tmpOutput, actualPath);
+++
++                 auto newInfo0 = newInfoFromCA(DerivationOutput::CAFloating {
++                     .method = dof.ca.method,
++                     .hashType = wanted.type,
++diff --git a/src/libutil/filesystem.cc b/src/libutil/filesystem.cc
++index 11cc0c0e7..2a7787c0e 100644
++--- a/src/libutil/filesystem.cc
+++++ b/src/libutil/filesystem.cc
++@@ -133,6 +133,12 @@ void copy(const fs::directory_entry & from, const fs::path & to, bool andDelete)
++     }
++ }
++ 
+++
+++void copyFile(const Path & oldPath, const Path & newPath, bool andDelete)
+++{
+++    return copy(fs::directory_entry(fs::path(oldPath)), fs::path(newPath), andDelete);
+++}
+++
++ void renameFile(const Path & oldName, const Path & newName)
++ {
++     fs::rename(oldName, newName);
++diff --git a/src/libutil/util.hh b/src/libutil/util.hh
++index b302d6f45..59d42e0a5 100644
++--- a/src/libutil/util.hh
+++++ b/src/libutil/util.hh
++@@ -274,6 +274,13 @@ void renameFile(const Path & src, const Path & dst);
++  */
++ void moveFile(const Path & src, const Path & dst);
++ 
+++/**
+++ * Recursively copy the content of `oldPath` to `newPath`. If `andDelete` is
+++ * `true`, then also remove `oldPath` (making this equivalent to `moveFile`, but
+++ * with the guaranty that the destination will be “fresh”, with no stale inode
+++ * or file descriptor pointing to it).
+++ */
+++void copyFile(const Path & oldPath, const Path & newPath, bool andDelete);
++ 
++ /**
++  * Wrappers arount read()/write() that read/write exactly the
++-- 
++2.42.0
 +
-+From 8604f6d32976fbdf84e46f75cbfa2446209b8a6b Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Th=C3=A9ophane=20Hufschmitt?=
-+ <theophane.hufschmitt@tweag.io>
-+Date: Fri, 1 Mar 2024 09:31:05 +0100
-+Subject: [PATCH 4/4] Add release notes
 +
++From 9e7065bef5469b3024cde2bbc7745530a64fde5b Mon Sep 17 00:00:00 2001
++From: Tom Bereknyei <tomberek@gmail.com>
++Date: Fri, 1 Mar 2024 04:01:23 -0500
++Subject: [PATCH 3/3] Add release notes
++
++Co-authored-by: Theophane Hufschmitt <theophane.hufschmitt@tweag.io>
 +---
-+ doc/manual/rl-next/fod-sandbox-escape.md | 14 ++++++++++++++
-+ 1 file changed, 14 insertions(+)
-+ create mode 100644 doc/manual/rl-next/fod-sandbox-escape.md
++ doc/manual/src/release-notes/rl-next.md | 8 ++++++++
++ 1 file changed, 8 insertions(+)
 +
-+diff --git a/doc/manual/rl-next/fod-sandbox-escape.md b/doc/manual/rl-next/fod-sandbox-escape.md
-+new file mode 100644
-+index 000000000..ed451711e
-+--- /dev/null
-++++ b/doc/manual/rl-next/fod-sandbox-escape.md
-+@@ -0,0 +1,14 @@
-++---
-++synopsis: Fix a FOD sandbox escape
-++issues:
-++prs:
-++---
++diff --git a/doc/manual/src/release-notes/rl-next.md b/doc/manual/src/release-notes/rl-next.md
++index c869b5e2f..f77513385 100644
++--- a/doc/manual/src/release-notes/rl-next.md
+++++ b/doc/manual/src/release-notes/rl-next.md
++@@ -1 +1,9 @@
++ # Release X.Y (202?-??-??)
 ++
-++Cooperating Nix derivations could send file descriptors to files in the Nix
-++store to each other via Unix domain sockets in the abstract namespace. This
-++allowed one derivation to modify the output of the other derivation, after Nix
-++has registered the path as "valid" and immutable in the Nix database.
-++In particular, this allowed the output of fixed-output derivations to be
-++modified from their expected content.
-++
-++This isn't the case any more.
+++- Fix a FOD sandbox escape:
+++    Cooperating Nix derivations could send file descriptors to files in the Nix
+++    store to each other via Unix domain sockets in the abstract namespace. This
+++    allowed one derivation to modify the output of the other derivation, after Nix
+++    has registered the path as "valid" and immutable in the Nix database.
+++    In particular, this allowed the output of fixed-output derivations to be
+++    modified from their expected content. This isn't the case any more.
++-- 
++2.42.0
++

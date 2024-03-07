@@ -1,17 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj-data: add proj-data package and integration support
-Date: Thu, 07 Mar 2024 16:02:09 +0000
-Message-ID: <290643.c1983837459@nixpkgs.nixlore.dev>
-In-Reply-To: <290643@nixpkgs.nixlore.dev>
-References: <290643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_9: init at 9.0.0-preview.1
+Date: Thu, 07 Mar 2024 16:10:24 +0000
+Message-ID: <290636.c1983867461@nixpkgs.nixlore.dev>
+In-Reply-To: <290636@nixpkgs.nixlore.dev>
+References: <290636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290643#issuecomment-1983837459
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290636#issuecomment-1983867461
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can [4c88316](https://github.com/NixOS/nixpkgs/commit/4c8831692498c4c739db9d316b766def2f5edab0) be reverted once this is merged?
+Hmm, I couldn't reproduce it.  Could also be something in $HOME (e.g. ~/.nuget)?
 
-No, I don't think so. You have to explicitly enable required proj-data grids using `proj.withProjData [ "<PROJ-DATA-GRID>" ]'` to use them and we don't have any grids enabled during pyproj tests.
+P.S. The test I added I uses the `web` instead of `webapi` template, because the latter has some dependencies on non-sdk stuff:
+```
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.0-preview.1.24081.5" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+```

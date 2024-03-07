@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatic `finalAttrs` pattern migration
-Date: Thu, 07 Mar 2024 13:17:53 +0000
-Message-ID: <293452.c1983487402@nixpkgs.nixlore.dev>
-In-Reply-To: <293452@nixpkgs.nixlore.dev>
-References: <293452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-c: 0.9.24 -> 0.9.29
+Date: Thu, 07 Mar 2024 14:26:50 +0000
+Message-ID: <293380.merged.1709821610@nixpkgs.nixlore.dev>
+In-Reply-To: <293380@nixpkgs.nixlore.dev>
+References: <293380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-1983487402
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293380
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem of the irrelevant FOD hashes can be solved by embedding `version` or `rev` into the `name` of the FOD. The store path will change every time the version changes, forcing a re-fetch.
-
- We could make fetchers support `pname` and `version`, and provide something like `tagPrefix` to enable auto-construction of `rev` if not otherwise specified. The down side is that the file extension would be lost, which might break some `tryUnpack` hooks. To fix this, `nameSuffix` could optionally be specified.
+Merged into staging as 1dab553458b14c7ab84e3c1a23e086550e7ccacc.

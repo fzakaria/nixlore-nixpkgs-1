@@ -1,15 +1,16 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "IlyaNiklyaev" <IlyaNiklyaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Introduce 10.13 ICU
-Date: Wed, 06 Mar 2024 13:48:32 +0000
-Message-ID: <273010.closed.1709732912@nixpkgs.nixlore.dev>
-In-Reply-To: <273010@nixpkgs.nixlore.dev>
-References: <273010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [Backport release-23.11] cuda-modules
+Date: Thu, 07 Mar 2024 16:38:25 +0000
+Message-ID: <272784.c1983962579@nixpkgs.nixlore.dev>
+In-Reply-To: <272784@nixpkgs.nixlore.dev>
+References: <272784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273010
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784#issuecomment-1983962579
+X-GitHub-Login: IlyaNiklyaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @SomeoneSerge,
+I think we can't wait until the next release, but I totally understand that there is a lot of moving around this functionality in the unstable which prevents us from just backporting all of it. So I'll continue to fix cross-build in our current state (stable 23.11 + the patch from this PR). I think a couple of our fixes would be useful in unstable too :)

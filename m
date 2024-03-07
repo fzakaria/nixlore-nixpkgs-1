@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "BlueskyFR" <BlueskyFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.libqaccessibilityclient: 0.5.0 -> 0.6.0
-Date: Thu, 07 Mar 2024 20:20:27 +0000
-Message-ID: <283232.closed.1709842827@nixpkgs.nixlore.dev>
-In-Reply-To: <283232@nixpkgs.nixlore.dev>
-References: <283232@nixpkgs.nixlore.dev>
+Subject: Re: SDDM does not accept password
+Date: Thu, 07 Mar 2024 20:26:47 +0000
+Message-ID: <283135.c1984366311@nixpkgs.nixlore.dev>
+In-Reply-To: <283135@nixpkgs.nixlore.dev>
+References: <283135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283232
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283135#issuecomment-1984366311
+X-GitHub-Login: BlueskyFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ok so setting `wayland.enable = false;` solves the problem, and as per the logs it seems that when using a custom theme in Wayland mode, it tries to login using a null (= `""`) user.

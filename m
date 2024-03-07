@@ -1,41 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/30] python311Packages.securetar: 2024.2.0 -> 2024.2.1
-Date: Thu, 07 Mar 2024 02:09:55 +0000
-Message-ID: <293931.patch.dd59e9993097@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/30] python311Packages.wallbox: 0.5.1 -> 0.6.0
+Date: Thu, 07 Mar 2024 02:09:56 +0000
+Message-ID: <293931.patch.1c985ee9f59e@nixpkgs.nixlore.dev>
 In-Reply-To: <293931@nixpkgs.nixlore.dev>
 References: <293931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/dd59e9993097c5ab80cd653ac4ba5820d6bd7b93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/1c985ee9f59ea1231f5ce684fc9c4e8db54abecb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pvizeli/securetar/releases/tag/2024.2.1
 ---
- pkgs/development/python-modules/securetar/default.nix | 4 ++--
+ pkgs/development/python-modules/wallbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/securetar/default.nix b/pkgs/development/python-modules/securetar/default.nix
-index 4104fa2dc499..b4c8c90989ec 100644
---- a/pkgs/development/python-modules/securetar/default.nix
-+++ b/pkgs/development/python-modules/securetar/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/wallbox/default.nix b/pkgs/development/python-modules/wallbox/default.nix
+index a53344a76fd1..38e2d8a89e00 100644
+--- a/pkgs/development/python-modules/wallbox/default.nix
++++ b/pkgs/development/python-modules/wallbox/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "securetar";
--  version = "2024.2.0";
-+  version = "2024.2.1";
-   pyproject = true;
+   pname = "wallbox";
+-  version = "0.5.1";
++  version = "0.6.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "pvizeli";
-     repo = "securetar";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rYRbrpXo2oVW8SpddNsKb0FBdscovNUaGXLHy7WBiVU=";
-+    hash = "sha256-D50ceRlK+v5Uo3qBBpVtKwI8zKU/qh1Njn3qeKM4LiY=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-EDEB7/CkrfYSNcSh55Itrj6rThsNKeuj8lHLAY+Qml4=";
++    hash = "sha256-COZHMkAbTFZKi/b4e6toC4gPj1MPfGN4aBVi6SglrBI=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

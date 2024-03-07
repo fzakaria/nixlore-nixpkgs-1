@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 21.25 -> 22.7; ghc: 9.4.8 -> 9.6.4
-Date: Mon, 04 Mar 2024 23:23:43 +0000
-Message-ID: <279413.c1977642429@nixpkgs.nixlore.dev>
-In-Reply-To: <279413@nixpkgs.nixlore.dev>
-References: <279413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove `multiArch=false` and wrong usage of `extraPkgs`
+Date: Thu, 07 Mar 2024 14:25:39 +0000
+Message-ID: <279260.c1983616517@nixpkgs.nixlore.dev>
+In-Reply-To: <279260@nixpkgs.nixlore.dev>
+References: <279260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413#issuecomment-1977642429
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279260#issuecomment-1983616517
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does that mean we should be also testing packages with executables under ghc-9.4.8?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There were never any real guarantees for pkgsStatic. From experience, downgrading GHC doesn't cause problems for most packages.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3593

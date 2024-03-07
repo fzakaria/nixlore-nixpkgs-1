@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: 0.10.0 -> 0.11.1
-Date: Wed, 06 Mar 2024 11:05:15 +0000
-Message-ID: <281993.c1980618825@nixpkgs.nixlore.dev>
-In-Reply-To: <281993@nixpkgs.nixlore.dev>
-References: <281993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] config.services.fwknopd: new service
+Date: Thu, 07 Mar 2024 08:39:39 +0000
+Message-ID: <281877.c1982958642@nixpkgs.nixlore.dev>
+In-Reply-To: <281877@nixpkgs.nixlore.dev>
+References: <281877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281993#issuecomment-1980618825
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281877#issuecomment-1982958642
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #293738
+Hi `fwknopd.conf` has FIREWALL_EXE should change the iptables or firewalld-cmd

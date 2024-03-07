@@ -1,22 +1,19 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: 0.90.1 -> 0.91.0
-Date: Thu, 07 Mar 2024 04:59:29 +0000
-Message-ID: <293614.c1982349780@nixpkgs.nixlore.dev>
-In-Reply-To: <293614@nixpkgs.nixlore.dev>
-References: <293614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wslu: install desktop item; move to by-name
+Date: Thu, 07 Mar 2024 05:55:45 +0000
+Message-ID: <293741.c1982458286@nixpkgs.nixlore.dev>
+In-Reply-To: <293741@nixpkgs.nixlore.dev>
+References: <293741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293614#issuecomment-1982349780
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293741#issuecomment-1982458286
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I cant see the link that you are posting. What should we attempt to make true again ?
+Result of `nixpkgs-review pr 293741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-One of the derivation arguments:
-```nix
-# string interpolation dependends on a date that is erroring out
-# this will be fixed in releases after 0.90.1
-, doCheck ? false
-```
+  1 package built:
+
+- wslu

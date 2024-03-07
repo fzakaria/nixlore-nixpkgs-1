@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ungoogled-,}chromium: 122.0.6261.94 -> 122.0.6261.111
-Date: Thu, 07 Mar 2024 15:34:24 +0000
-Message-ID: <293845.c1983773530@nixpkgs.nixlore.dev>
-In-Reply-To: <293845@nixpkgs.nixlore.dev>
-References: <293845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: disable flaky test
+Date: Thu, 07 Mar 2024 15:34:36 +0000
+Message-ID: <293765.c1983773960@nixpkgs.nixlore.dev>
+In-Reply-To: <293765@nixpkgs.nixlore.dev>
+References: <293765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293845#issuecomment-1983773530
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293765#issuecomment-1983773960
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Result of `nixpkgs-review pr 293765` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+
+  4 packages built:
+
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist

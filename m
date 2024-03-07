@@ -1,38 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jaxtyping: 0.2.26 -> 0.2.27
-Date: Thu, 07 Mar 2024 00:03:17 +0000
-Message-ID: <293889.c1982072386@nixpkgs.nixlore.dev>
-In-Reply-To: <293889@nixpkgs.nixlore.dev>
-References: <293889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain-core: 0.1.28 -> 0.1.29, python311Packages.langsmith: 0.1.14 -> 0.1.22, python311Packages.langchain-community: 0.0.25 -> 0.0.26
+Date: Thu, 07 Mar 2024 00:03:22 +0000
+Message-ID: <293893.c1982072474@nixpkgs.nixlore.dev>
+In-Reply-To: <293893@nixpkgs.nixlore.dev>
+References: <293893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293889#issuecomment-1982072386
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293893#issuecomment-1982072474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 293893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  20 packages built:
+  6 packages marked as broken and skipped:
 
-- python311Packages.ax
-- python311Packages.ax.dist
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.gpytorch
-- python311Packages.gpytorch.dist
-- python311Packages.jaxtyping
-- python311Packages.jaxtyping.dist
-- python311Packages.linear-operator
-- python311Packages.linear-operator.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.jaxtyping
-- python312Packages.jaxtyping.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+
+  2 packages failed to build:
+
+- khoj
+- khoj.dist
+
+  14 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.wallbox: 0.5.1 -> 0.6.0
-Date: Thu, 07 Mar 2024 00:57:29 +0000
-Message-ID: <289563.merged.1709773049@nixpkgs.nixlore.dev>
-In-Reply-To: <289563@nixpkgs.nixlore.dev>
-References: <289563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quictls: 3.1.4-quic1 -> 3.1.5
+Date: Thu, 07 Mar 2024 15:14:10 +0000
+Message-ID: <289651.c1983727504@nixpkgs.nixlore.dev>
+In-Reply-To: <289651@nixpkgs.nixlore.dev>
+References: <289651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289563
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289651#issuecomment-1983727504
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+@ofborg build curlHTTP3

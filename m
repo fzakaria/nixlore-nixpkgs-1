@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wagtail-localize: 1.8.1 -> 1.8.2
-Date: Thu, 07 Mar 2024 13:01:22 +0000
-Message-ID: <294028.merged.1709816482@nixpkgs.nixlore.dev>
-In-Reply-To: <294028@nixpkgs.nixlore.dev>
-References: <294028@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 SDDM prompts for password despite the user not having one (NixOS ISO)
+Date: Thu, 07 Mar 2024 13:02:21 +0000
+Message-ID: <293964.c1983461843@nixpkgs.nixlore.dev>
+In-Reply-To: <293964@nixpkgs.nixlore.dev>
+References: <293964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294028
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293964#issuecomment-1983461843
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae6732c4dbdc3dad3d5e162a6fc204da347a2a8.
+Odd.. on the official release it's just no password set, just says "Unlock". And even odder is I try putting that as the password and it still fails to unlock.

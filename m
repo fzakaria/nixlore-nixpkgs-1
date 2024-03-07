@@ -1,17 +1,27 @@
-From: "stephenstubbs" <stephenstubbs@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero_7: beta 51 -> beta 65
-Date: Thu, 07 Mar 2024 22:38:42 +0000
-Message-ID: <285303.c1984676703@nixpkgs.nixlore.dev>
-In-Reply-To: <285303@nixpkgs.nixlore.dev>
-References: <285303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dash: 2.14.2 -> 2.15.0
+Date: Thu, 07 Mar 2024 22:38:46 +0000
+Message-ID: <285344.c1984676867@nixpkgs.nixlore.dev>
+In-Reply-To: <285344@nixpkgs.nixlore.dev>
+References: <285344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285303#issuecomment-1984676703
-X-GitHub-Login: stephenstubbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285344#issuecomment-1984676867
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Result of `nixpkgs-review pr 285344` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there any chance this can be merged in @AtilaSaraiva? I am really excited to try out the new features added. Would be so awesome to have this available.
+  2 packages marked as broken and skipped:
+
+- python312Packages.dash
+- python312Packages.dash.dist
+
+  4 packages built:
+
+- das
+- das.dist
+- python311Packages.dash
+- python311Packages.dash.dist

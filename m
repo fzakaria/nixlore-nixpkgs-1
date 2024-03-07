@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.10.5.4116 -> 1.11.4.4173
-Date: Thu, 07 Mar 2024 11:25:25 +0000
-Message-ID: <279666.closed.1709810725@nixpkgs.nixlore.dev>
-In-Reply-To: <279666@nixpkgs.nixlore.dev>
-References: <279666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pymodbus: 3.5.4 -> 3.6.3
+Date: Thu, 07 Mar 2024 11:28:38 +0000
+Message-ID: <279979.closed.1709810918@nixpkgs.nixlore.dev>
+In-Reply-To: <279979@nixpkgs.nixlore.dev>
+References: <279979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279979
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

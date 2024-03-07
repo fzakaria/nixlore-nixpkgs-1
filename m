@@ -1,27 +1,44 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5
-Date: Thu, 07 Mar 2024 21:56:35 +0000
-Message-ID: <294120.rc1516885253@nixpkgs.nixlore.dev>
-In-Reply-To: <294120.rc1516858029@nixpkgs.nixlore.dev>
-References: <294120@nixpkgs.nixlore.dev> <294120.rc1516858029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.teal_code: fix build error
+Date: Thu, 07 Mar 2024 21:58:46 +0000
+Message-ID: <294133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294120#discussion_r1516885253
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294133
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-> @@ -15,14 +15,8 @@ let
-> [...]
->    atLeast221 = lib.versionAtLeast version "2.21pre";
-> -  # Major.minor versions unaffected by CVE-2024-27297
-> -  unaffectedByFodSandboxEscape = [
-> -    "2.3"
-> -    "2.18"
-> -    "2.19"
-> -    "2.20"
-> -  ];
+## Description of changes
 
-No, because then you need to upgrade **ALL** the other Nix. Not just one.
+Needed a home
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294133
+base-commit: f439f9a2bbf0f359f42db990ffac137ae2a9cc0d

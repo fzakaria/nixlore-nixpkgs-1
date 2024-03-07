@@ -1,19 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wslu: install desktop item; move to by-name
-Date: Thu, 07 Mar 2024 05:55:45 +0000
-Message-ID: <293741.c1982458286@nixpkgs.nixlore.dev>
-In-Reply-To: <293741@nixpkgs.nixlore.dev>
-References: <293741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xq: 0.3.1 -> 0.4.0
+Date: Thu, 07 Mar 2024 06:03:14 +0000
+Message-ID: <293557.merged.1709791394@nixpkgs.nixlore.dev>
+In-Reply-To: <293557@nixpkgs.nixlore.dev>
+References: <293557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293741#issuecomment-1982458286
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293557
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 293741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wslu
+Merged into master as 12aef036ab39da3775cb76a59bc9486736f90311.

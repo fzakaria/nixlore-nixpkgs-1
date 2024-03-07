@@ -1,110 +1,103 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] treewide: refactor to use darwin.installBinaryPackage (bartender)
-Date: Thu, 07 Mar 2024 05:14:47 +0000
-Message-ID: <293961.patch.c42449435d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] treewide: refactor to use darwin.installBinaryPackage (apparency)
+Date: Thu, 07 Mar 2024 05:14:48 +0000
+Message-ID: <293961.patch.33d2247d52d0@nixpkgs.nixlore.dev>
 In-Reply-To: <293961@nixpkgs.nixlore.dev>
 References: <293961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/c42449435d1d5a753f892475e54437144bf9ec67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293961/commits/33d2247d52d088ab1fecdbe27b9400c01a5cadf2
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/bartender/default.nix | 39 ++++++-------------
- pkgs/top-level/all-packages.nix               |  2 -
- pkgs/top-level/darwin-packages.nix            |  2 +
- 3 files changed, 13 insertions(+), 30 deletions(-)
+ pkgs/os-specific/darwin/apparency/default.nix | 35 +++++++------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ pkgs/top-level/darwin-packages.nix            |  2 ++
+ 3 files changed, 15 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/bartender/default.nix b/pkgs/os-specific/darwin/bartender/default.nix
-index 011a356e5412..d27fd286973c 100644
---- a/pkgs/os-specific/darwin/bartender/default.nix
-+++ b/pkgs/os-specific/darwin/bartender/default.nix
-@@ -1,48 +1,31 @@
- { lib
--, stdenvNoCC
- , fetchurl
--, _7zz
-+, darwin
- }:
+diff --git a/pkgs/os-specific/darwin/apparency/default.nix b/pkgs/os-specific/darwin/apparency/default.nix
+index 0bae99c14b37..6061542a6684 100644
+--- a/pkgs/os-specific/darwin/apparency/default.nix
++++ b/pkgs/os-specific/darwin/apparency/default.nix
+@@ -1,39 +1,30 @@
+-{ lib
+-, fetchurl
+-, stdenv
+-, undmg
+-}:
++{ lib, fetchurl, darwin }:
  
--stdenvNoCC.mkDerivation (finalAttrs: {
+-stdenv.mkDerivation {
 +darwin.installBinaryPackage rec {
-   pname = "bartender";
-   version = "5.0.49";
+   pname = "apparency";
+-  version = "1.5.1";
++  version = "1.8.1";
  
    src = fetchurl {
--    name = "Bartender ${lib.versions.major finalAttrs.version}.dmg";
--    url = "https://www.macbartender.com/B2/updates/${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}/Bartender%20${lib.versions.major finalAttrs.version}.dmg";
-+    url = "https://www.macbartender.com/B2/updates/${builtins.replaceStrings [ "." ] [ "-" ] version}/Bartender%20${lib.versions.major version}.dmg";
-     hash = "sha256-DOQLtdbwYFyRri3GBdjLfFNII65QJMvAQu9Be4ATBx0=";
+-    url = "https://web.archive.org/web/20230815073821/https://www.mothersruin.com/software/downloads/Apparency.dmg";
+-    hash = "sha256-JpaBdlt8kTNFzK/yZVZ+ZFJ3DnPQbogJC7QBmtSVkoQ=";
++    # Use externally archived download URL because
++    # upstream does not provide stable URLs for versioned releases
++    url = "https://web.archive.org/web/20240304101835/https://www.mothersruin.com/software/downloads/Apparency.dmg";
++    hash = "sha256-hxbAtIy7RdhDrsFIvm9CEr04uUTbWi4KmrzJIcU1YVA=";
    };
  
--  dontPatch = true;
--  dontConfigure = true;
--  dontBuild = true;
--  dontFixup = true;
--
--  nativeBuildInputs = [ _7zz ];
--
--  sourceRoot = "Bartender ${lib.versions.major finalAttrs.version}.app";
+-  nativeBuildInputs = [ undmg ];
++  appName = "Apparency.app";
++  sourceRoot = "Apparency ${version}";
+ 
+-  sourceRoot = "Apparency.app";
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p "$out/Applications/${finalAttrs.sourceRoot}"
--    cp -R . "$out/Applications/${finalAttrs.sourceRoot}"
+-    mkdir -p $out/Applications/Apparency.app $out/bin
+-    cp -R . $out/Applications/Apparency.app
+-    ln -s ../Applications/Apparency.app/Contents/MacOS/appy $out/bin
 -
 -    runHook postInstall
--  '';
-+  appName = "Bartender ${lib.versions.major version}.app";
++  postInstall = ''
++    mkdir -p $out/bin
++    ln -s ../Applications/${appName}/Contents/MacOS/${meta.mainProgram} $out/bin
+   '';
  
-   meta = with lib; {
-     description = "Take control of your menu bar";
-     longDescription = ''
--      Bartender is an award-winning app for macOS that superpowers your menu bar, giving you total control over your menu bar items, what's displayed, and when, with menu bar items only showing when you need them.
--      Bartender improves your workflow with quick reveal, search, custom hotkeys and triggers, and lots more.
-+      Bartender is an award-winning app for macOS that superpowers your menu
-+      bar, giving you total control over your menu bar items, what's displayed,
-+      and when, with menu bar items only showing when you need them.
-+      Bartender improves your workflow with quick reveal, search, custom
-+      hotkeys and triggers, and lots more.
-     '';
-     homepage = "https://www.macbartender.com";
--    changelog = "https://www.macbartender.com/Bartender${lib.versions.major finalAttrs.version}/release_notes/";
-+    changelog = "https://www.macbartender.com/Bartender${lib.versions.major version}/release_notes/";
-     license = with licenses; [ unfree ];
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     maintainers = with maintainers; [ stepbrobd ];
--    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
+   meta = {
+     description = "The App That Opens Apps";
+     homepage = "https://www.mothersruin.com/software/Apparency/";
++    downloadPage = "https://www.mothersruin.com/software/Apparency/get.html";
+     license = lib.licenses.unfreeRedistributable;
+     maintainers = with lib.maintainers; [ Enzime ];
+     mainProgram = "appy";
+-    platforms = lib.platforms.darwin;
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
--})
-+}
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 85a35a22b721..fd0db00df60a 100644
+index fd0db00df60a..480f53800aaf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27325,8 +27325,6 @@ with pkgs;
-   ath9k-htc-blobless-firmware-unstable =
-     callPackage ../os-specific/linux/firmware/ath9k { enableUnstable = true; };
+@@ -27288,8 +27288,6 @@ with pkgs;
+     fftw = fftwFloat;
+   };
  
--  bartender = callPackage ../os-specific/darwin/bartender { };
+-  apparency = callPackage ../os-specific/darwin/apparency { };
 -
-   b43Firmware_5_1_138 = callPackage ../os-specific/linux/firmware/b43-firmware/5.1.138.nix { };
- 
-   b43Firmware_6_30_163_46 = callPackage ../os-specific/linux/firmware/b43-firmware/6.30.163.46.nix { };
+   arm-trusted-firmware = callPackage ../misc/arm-trusted-firmware { };
+   inherit (arm-trusted-firmware)
+     buildArmTrustedFirmware
 diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index f76dead02397..5b5321f83cc2 100644
+index 5b5321f83cc2..8f7fbb956b7c 100644
 --- a/pkgs/top-level/darwin-packages.nix
 +++ b/pkgs/top-level/darwin-packages.nix
 @@ -80,6 +80,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
      extraBuildInputs = [];
    };
  
-+  bartender = callPackage ../os-specific/darwin/bartender { };
++  apparency = callPackage ../os-specific/darwin/apparency { };
 +
+   bartender = callPackage ../os-specific/darwin/bartender { };
+ 
    binutils-unwrapped = callPackage ../os-specific/darwin/binutils {
-     inherit (pkgs) binutils-unwrapped;
-     inherit (pkgs.llvmPackages) llvm clang-unwrapped;

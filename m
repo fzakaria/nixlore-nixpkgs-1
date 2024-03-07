@@ -1,53 +1,69 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.ghcide-test-utils: unbreak
-Date: Thu, 07 Mar 2024 05:13:33 +0000
-Message-ID: <293960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ghcide-test-utils: unbreak
+Date: Thu, 07 Mar 2024 05:13:34 +0000
+Message-ID: <293960.patch.7e0ba2d755ef@nixpkgs.nixlore.dev>
+In-Reply-To: <293960@nixpkgs.nixlore.dev>
+References: <293960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293960/commits/7e0ba2d755efc54eba2da3c72ffb344f03ed80aa
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: https://github.com/NixOS/nixpkgs/issues/282273
-
-## Description of changes
 ```
 nix build .#haskellPackages.ghcide-test-utils
 ```
 succeeds
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml           | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix          | 3 ---
+ 3 files changed, 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/293960
-base-commit: 8534fb2f533b5c7705788d01a8483b8c98f72b32
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 9770fa47c5a4..e7fb88e1d479 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1832,7 +1832,6 @@ broken-packages:
+   - ghc-gc-hook # failure in job https://hydra.nixos.org/build/233195053 at 2023-09-02
+   - ghc-generic-instances # failure in job https://hydra.nixos.org/build/233259298 at 2023-09-02
+   - ghc-hotswap # failure in job https://hydra.nixos.org/build/233220146 at 2023-09-02
+-  - ghcide-test-utils # failure in job https://hydra.nixos.org/build/233209491 at 2023-09-02
+   - ghci-diagrams # failure in job https://hydra.nixos.org/build/233194407 at 2023-09-02
+   - ghci-haskeline # failure in job https://hydra.nixos.org/build/233216940 at 2023-09-02
+   - ghci-history-parser # failure in job https://hydra.nixos.org/build/233204448 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index e754c1303969..a7e4765647f5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -1471,7 +1471,6 @@ dont-distribute-packages:
+  - ghc-plugs-out
+  - ghc-session
+  - ghci-pretty
+- - ghcide-bench
+  - ghcjs-dom-hello
+  - ghcjs-dom-webkit
+  - ghcjs-hplay
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ca5327d678ec..b9cff9115010 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -118881,7 +118881,6 @@ self: {
+        testToolDepends = [ ghcide implicit-hie ];
+        description = "An LSP client for running performance experiments on HLS";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "ghcide-bench";
+      }) {};
+ 
+@@ -118900,8 +118899,6 @@ self: {
+        ];
+        description = "Test utils for ghcide";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "ghcitui" = callPackage

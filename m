@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: stop running strip-preserve-atime.test
-Date: Thu, 07 Mar 2024 14:38:54 +0000
-Message-ID: <292379.c1983644680@nixpkgs.nixlore.dev>
-In-Reply-To: <292379@nixpkgs.nixlore.dev>
-References: <292379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: lib.asserts migrate to doc-comments
+Date: Thu, 07 Mar 2024 15:59:36 +0000
+Message-ID: <292310.c1983832258@nixpkgs.nixlore.dev>
+In-Reply-To: <292310@nixpkgs.nixlore.dev>
+References: <292310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292379#issuecomment-1983644680
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292310#issuecomment-1983832258
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm building `llvmPackages_{16,17,git}.{clang,llvm,bintools,lld,lldb}` on `x86_64-darwin` and `aarch64-darwin`. Will likely take the better part of a day.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I was referring to the comment above.
+https://discourse.nixos.org/t/2024-03-07-documentation-team-meeting-notes-112/40963/1

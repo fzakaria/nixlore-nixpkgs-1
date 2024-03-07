@@ -1,15 +1,15 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Thu, 07 Mar 2024 12:24:00 +0000
-Message-ID: <291897.c1983400652@nixpkgs.nixlore.dev>
-In-Reply-To: <291897@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ansible: 9.2.0 -> 9.3.0
+Date: Thu, 07 Mar 2024 13:33:51 +0000
+Message-ID: <291996.merged.1709818431@nixpkgs.nixlore.dev>
+In-Reply-To: <291996@nixpkgs.nixlore.dev>
+References: <291996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#issuecomment-1983400652
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291996
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the suggested changes. Please have a look if everything is fine now.
+Merged into master as d5f1e35af1d587cd0c3e1d07af87393f8d4b7b9f.

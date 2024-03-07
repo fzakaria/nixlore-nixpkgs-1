@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.oci8: 3.2.1 -> 3.3.0
-Date: Thu, 07 Mar 2024 15:21:10 +0000
-Message-ID: <294043.merged.1709824870@nixpkgs.nixlore.dev>
-In-Reply-To: <294043@nixpkgs.nixlore.dev>
-References: <294043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] testers.nixosTest: Deprecate
+Date: Thu, 07 Mar 2024 15:26:51 +0000
+Message-ID: <293891.rc1516358652@nixpkgs.nixlore.dev>
+In-Reply-To: <293891.patch.dd6474c6bdff@nixpkgs.nixlore.dev>
+References: <293891@nixpkgs.nixlore.dev> <293891.patch.dd6474c6bdff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294043
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293891#discussion_r1516358652
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c02b28f3c1cb4f57f818b607ada9442780fce08e.
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -118,6 +118,7 @@
+>         * make sense for this evaluation of Nixpkgs.
+>         */
+>        nixosTesting =
+> +        lib.warn "testers.nixosTest is deprecated. Use testers.runNixOSTest instead."
+
+The ofborg failure could be fixed by moving this warning into the function body under `test:`. Non ideal that this is necessary though..

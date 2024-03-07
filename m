@@ -1,77 +1,40 @@
-From: "deemp" <deemp@users.noreply.github.com>
+From: "Danila Danko" <br4ch1st0chr0n3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] refactor: simplify overriding submodule name
-Date: Thu, 07 Mar 2024 09:36:27 +0000
-Message-ID: <294015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] refactor: simplify overriding submodule name
+Date: Thu, 07 Mar 2024 09:36:28 +0000
+Message-ID: <294015.patch.d04dd01c4174@nixpkgs.nixlore.dev>
+In-Reply-To: <294015@nixpkgs.nixlore.dev>
+References: <294015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294015/commits/d04dd01c417463c7701ee3cc5dd228cae825bf06
 X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
-
-I want to create `submodule`-s with custom names so that `submodule`-s have meaningful names in docs.
-I believe the `submodule` name isn't particularly descriptive.
-
-## Current solution
-
-My current solution in this PR is incorrect because it doesn't account for the global context.
-
-## Context
-
-Currently, in `submoduleWith`,  a `name` isn't a parameter ([link](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L770)) and it's used in a couple of places ([1](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L774), [2](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L777), [3](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L799)).
-
-Besides, the `submoduleWith` is used inside the definition of `submoduleWith` ([1](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L793), [2](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L800)). Hence, it's hard to correctly override `name` in all places.
-
-Additionally, I see the "submodule" string is used:
-
-- In `modules.nix`
-
-  https://github.com/NixOS/nixpkgs/blob/af105fd3758230351db538ade56e862ac947f849/lib/modules.nix#L650
-
-- In a `nixos-option.cc`
-
-  https://github.com/NixOS/nixpkgs/blob/af105fd3758230351db538ade56e862ac947f849/pkgs/tools/nix/nixos-option/nixos-option.cc#L274
-
-## Alternative solution
-
-- Add an `alias` attribute in option types.
-  - Use `name` as a stable type name.
-  - The alias is a pretty type name.
-  - The `alias` should default to `name`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/types.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294015
-base-commit: 9078780158b1a7364735c133eb8cb5d6276d7ccf
+diff --git a/lib/types.nix b/lib/types.nix
+index 12bf18633e3a..4bc3d04a0dce 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -731,6 +731,7 @@ rec {
+       { modules
+       , specialArgs ? {}
+       , shorthandOnlyDefinesConfig ? false
++      , name ? "submodule"
+       , description ? null
+       , class ? null
+       }@attrs:
+@@ -766,9 +767,6 @@ rec {
+         };
+ 
+         freeformType = base._module.freeformType;
+-
+-        name = "submodule";
+-
+       in
+       mkOptionType {
+         inherit name;

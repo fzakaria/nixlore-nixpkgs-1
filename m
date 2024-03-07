@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{beta,devedition}{-bin}-unwrapped: 124.0b5 -> 124.0b8
-Date: Thu, 07 Mar 2024 23:47:37 +0000
-Message-ID: <294112.merged.1709855257@nixpkgs.nixlore.dev>
-In-Reply-To: <294112@nixpkgs.nixlore.dev>
-References: <294112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.11] firefox-{beta,devedition}{-bin}-unwrapped: 124.0b5 -> 124.0b8
+Date: Thu, 07 Mar 2024 23:48:49 +0000
+Message-ID: <294146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294146
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8cd65298e567e1e604431e4544361e365410f8c.
+Bot-based backport to `release-23.11`, triggered by a label in #294112.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294146
+base-commit: dedf23e16d0b008294c4fc2dd0cf67aef885b665

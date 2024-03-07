@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.wagtail-localize: 1.8.1 -> 1.8.2
-Date: Thu, 07 Mar 2024 11:10:22 +0000
-Message-ID: <294028.patch.fff263a3774d@nixpkgs.nixlore.dev>
-In-Reply-To: <294028@nixpkgs.nixlore.dev>
-References: <294028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: 1.0.0 -> 1.1.0
+Date: Thu, 07 Mar 2024 11:13:19 +0000
+Message-ID: <293981.merged.1709809999@nixpkgs.nixlore.dev>
+In-Reply-To: <293981@nixpkgs.nixlore.dev>
+References: <293981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294028/commits/fff263a3774d925cf483ef5053bc628e314650b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293981
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wagtail-localize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wagtail-localize/default.nix b/pkgs/development/python-modules/wagtail-localize/default.nix
-index aa64499fd37a..bfcfb72d45c6 100644
---- a/pkgs/development/python-modules/wagtail-localize/default.nix
-+++ b/pkgs/development/python-modules/wagtail-localize/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail-localize";
--  version = "1.8.1";
-+  version = "1.8.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     repo = "wagtail-localize";
-     owner = "wagtail";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WOkixwcGvsH4vgL7KAQeeGtoh3+Usr9drXb3Uho1AS0=";
-+    hash = "sha256-DBqGFD6piMn9d7Ls/GBeBfeQty/MDvlQY0GP66BA2QE=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as fba23b9347fb3c449ac98e338b119604da132944.

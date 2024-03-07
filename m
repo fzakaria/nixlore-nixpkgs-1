@@ -1,62 +1,44 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Pacakges.conway-polynomials: init at 0.9
-Date: Thu, 07 Mar 2024 15:01:58 +0000
-Message-ID: <294062.patch.c1997f85ce75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] flint3: propagate mpfr
+Date: Thu, 07 Mar 2024 15:01:59 +0000
+Message-ID: <294062.patch.0f7d99227206@nixpkgs.nixlore.dev>
 In-Reply-To: <294062@nixpkgs.nixlore.dev>
 References: <294062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294062/commits/c1997f85ce75a94a03859e06ff58701986698aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294062/commits/0f7d992272064fa69d9f24d18c043f116025ac74
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../conway-polynomials/default.nix            | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/conway-polynomials/default.nix
+ pkgs/development/libraries/flint/3.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/conway-polynomials/default.nix b/pkgs/development/python-modules/conway-polynomials/default.nix
-new file mode 100644
-index 000000000000..d5b57a10aa39
---- /dev/null
-+++ b/pkgs/development/python-modules/conway-polynomials/default.nix
-@@ -0,0 +1,23 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "conway-polynomials";
-+  version = "0.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-btIwBgm8558BddW4VGhY7sAoVPi+MjfbjRRJzMzBxYE=";
-+  };
-+
-+  pythonImportsCheck = [ "conway_polynomials" ];
-+
-+  meta = with lib; {
-+    description = "Python interface to Frank Lübeck's Conway polynomial database";
-+    homepage = "https://github.com/sagemath/conway-polynomials";
-+    maintainers = teams.sage.members;
-+    license = licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35757d65166e..a31a83a04d64 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1949,6 +1949,8 @@ self: super: with self; {
+diff --git a/pkgs/development/libraries/flint/3.nix b/pkgs/development/libraries/flint/3.nix
+index 3be7fdc63904..b8b8c2d8ec7d 100644
+--- a/pkgs/development/libraries/flint/3.nix
++++ b/pkgs/development/libraries/flint/3.nix
+@@ -24,16 +24,19 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ezEaAFA6hjiB64F32+uEMi8pOZ89fXLzsaTJuh1XlLQ=";
+   };
  
-   connio = callPackage ../development/python-modules/connio { };
+-  propagatedBuildInputs = [
++  nativeBuildInputs = [
+     autoconf
+     automake
+     gettext
+     libtool
+   ];
  
-+  conway-polynomials = callPackage ../development/python-modules/conway-polynomials {};
++  propagatedBuildInputs = [
++    mpfr
++  ];
 +
-   correctionlib = callPackage ../development/python-modules/correctionlib { };
- 
-   coqpit = callPackage ../development/python-modules/coqpit { };
+   buildInputs = [
+     gmp
+-    mpfr
+   ] ++ lib.optionals withBlas [
+     openblas
+   ] ++ lib.optionals withNtl [

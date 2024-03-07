@@ -1,105 +1,55 @@
-From: "WilliButz" <willibutz@posteo.de>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/repart-image: add options to specify mkfs parameters
-Date: Thu, 07 Mar 2024 17:35:48 +0000
-Message-ID: <294096.patch.82ef47d3b71c@nixpkgs.nixlore.dev>
-In-Reply-To: <294096@nixpkgs.nixlore.dev>
-References: <294096@nixpkgs.nixlore.dev>
+Subject: writers.writeYAML: `json2yaml` is compeletely broken
+Date: Thu, 07 Mar 2024 17:39:02 +0000
+Message-ID: <294097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294096/commits/82ef47d3b71c54fdb8449a7a8919a81685572a52
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294097
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new option makes it easier to specify extra mkfs parameters for the
-systemd-repart builder.
+### Describe the bug
+[`writers.writeYAML`](https://github.com/NixOS/nixpkgs/blob/d7570b04936e9b0f5268e0d834dee40368ad3308/pkgs/pkgs-lib/formats.nix#L79) uses [remarshal](https://github.com/remarshal-project/remarshal) to convert JSON to YAML, but it doesn't quote YAML values correctly, leading to lossy conversions. We should replace `json2yaml` with `yq` (or something else).
 
-See https://github.com/systemd/systemd/blob/v255/docs/ENVIRONMENT.md?plain=1#L575-L577
+### Steps To Reproduce
+```bash
+$ json2yaml <(echo '{"value": "348145"}') >(cat)
+value: '348145'
+
+$ json2yaml <(echo '{"value": "1e2529"}') >(cat)
+value: 1e2529
+
+$ json2yaml <(echo '{"value": "1e2529"}') >(yq .)
+{
+  "value": 1.7976931348623157e+308
+}
+```
+As you can see, the string `1e2529` gets converted into a float.
+
+### Expected behavior
+`writeYAML` should not cause any erroneous conversions.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.79, NixOS, 24.05 (Uakari), 24.05.20240226.13aff9b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/1gpgihsi21bni03hy6i5ccw9lfrhnbqi-source`
+```
 ---
- nixos/modules/image/repart-image.nix |  3 +++
- nixos/modules/image/repart.nix       | 32 +++++++++++++++++++++++++++-
- 2 files changed, 34 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
-index 56f2775636a8..5ae523c43f58 100644
---- a/nixos/modules/image/repart-image.nix
-+++ b/nixos/modules/image/repart-image.nix
-@@ -34,6 +34,7 @@
- , seed
- , definitionsDirectory
- , sectorSize
-+, mkfsEnv ? {}
- }:
- 
- let
-@@ -89,6 +90,8 @@ runCommand imageFileBasename
-     compressionPkg
-   ] ++ fileSystemTools;
- 
-+  env = mkfsEnv;
-+
-   systemdRepartFlags = [
-     "--dry-run=no"
-     "--empty=create"
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index 6a933f0d83cc..90c9c7e51dfa 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -60,6 +60,11 @@ let
-       };
-     };
-   };
-+
-+  mkfsOptionsToEnv = opts: lib.mapAttrs' (fsType: options: {
-+    name = "SYSTEMD_REPART_MKFS_OPTIONS_${lib.toUpper fsType}";
-+    value = builtins.concatStringsSep " " options;
-+  }) opts;
- in
- {
-   options.image.repart = {
-@@ -183,6 +188,29 @@ in
-       '';
-     };
- 
-+    mkfsOptions = lib.mkOption {
-+      type = with lib.types; attrsOf (listOf str);
-+      default = {};
-+      example = lib.literalExpression ''
-+        {
-+          vfat = [ "-S 512" "-c" ];
-+        }
-+      '';
-+      description = lib.mdDoc ''
-+        Specify extra options for created file systems. The specified options
-+        are converted to individual environment variables of the format
-+        `SYSTEMD_REPART_MKFS_OPTIONS_<FSTYPE>`.
-+
-+        See [upstream systemd documentation](https://github.com/systemd/systemd/blob/v255/docs/ENVIRONMENT.md?plain=1#L575-L577)
-+        for information about the usage of these environment variables.
-+
-+        The example would produce the following environment variable:
-+        ```
-+        SYSTEMD_REPART_MKFS_OPTIONS_VFAT="-S 512 -c"
-+        ```
-+      '';
-+    };
-+
-   };
- 
-   config = {
-@@ -239,11 +267,13 @@ in
-           (lib.mapAttrs (_n: v: { Partition = v.repartConfig; }) finalPartitions);
- 
-         partitions = pkgs.writeText "partitions.json" (builtins.toJSON finalPartitions);
-+
-+        mkfsEnv = mkfsOptionsToEnv cfg.mkfsOptions;
-       in
-       pkgs.callPackage ./repart-image.nix {
-         systemd = cfg.package;
-         inherit (cfg) imageFileBasename compression split seed sectorSize;
--        inherit fileSystems definitionsDirectory partitions;
-+        inherit fileSystems definitionsDirectory partitions mkfsEnv;
-       };
- 
-     meta.maintainers = with lib.maintainers; [ nikstur ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294097

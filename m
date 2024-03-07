@@ -1,31 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python311Packages.mypy-boto3-appconfigdata: 1.34.0 -> 1.34.24
-Date: Thu, 07 Mar 2024 14:41:37 +0000
-Message-ID: <294058.patch.114b33a453e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python311Packages.botocore-stubs: 1.34.56 -> 1.34.57
+Date: Thu, 07 Mar 2024 14:41:38 +0000
+Message-ID: <294058.patch.cb19c392343b@nixpkgs.nixlore.dev>
 In-Reply-To: <294058@nixpkgs.nixlore.dev>
 References: <294058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294058/commits/114b33a453e51f491c81c65794c8332a8a5b5a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294058/commits/cb19c392343b892f5902762e36599ecd32e3792a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2d5243278a31..6c14d81d8045 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -73,7 +73,7 @@ rec {
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index b153b2c98417..1da32d28840a 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -9,7 +9,7 @@
  
-   mypy-boto3-appconfig = buildMypyBoto3Package "appconfig" "1.34.0" "sha256-mhA3LnS9upyI89XPjdTOaTKWbHMRF/xIhnYl432s6x4=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.34.56";
++  version = "1.34.57";
+   format = "pyproject";
  
--  mypy-boto3-appconfigdata = buildMypyBoto3Package "appconfigdata" "1.34.0" "sha256-W0hEQ5i8Ef+cuAZZ5nBRaJhAzUC/iDqwbB16RXC1dq0=";
-+  mypy-boto3-appconfigdata = buildMypyBoto3Package "appconfigdata" "1.34.24" "sha256-pSo1Qw6ZKN0XzERlCRmCtvJEOjgyd+a82t6Q3pPaU8Q=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-AY4AHjrdXrGCjvREtF+4yfr2leCDNAMb8tloU82a9wM=";
++    hash = "sha256-LesD8hhGnFp23+/rLR6fFZmRStu1+L2MwNetfXoHrjM=";
+   };
  
-   mypy-boto3-appfabric = buildMypyBoto3Package "appfabric" "1.34.0" "sha256-wjvOtCvFrj+YPvyqvR8cKIvwvC6x15WeSX6PkNp4OWg=";
- 
+   nativeBuildInputs = [

@@ -1,15 +1,15 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.14.0 -> 0.15.1
-Date: Thu, 07 Mar 2024 20:50:00 +0000
-Message-ID: <293881.c1984421468@nixpkgs.nixlore.dev>
-In-Reply-To: <293881@nixpkgs.nixlore.dev>
-References: <293881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.12.0 -> 3.12.1
+Date: Thu, 07 Mar 2024 21:09:07 +0000
+Message-ID: <293920.merged.1709845747@nixpkgs.nixlore.dev>
+In-Reply-To: <293920@nixpkgs.nixlore.dev>
+References: <293920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293881#issuecomment-1984421468
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293920
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it accurate to say that this PR could come out of draft once https://nixpk.gs/pr-tracker.html?pr=289940 reflects that the change in #289940 has reached `master`?
+Merged into master as f1d7c566fefee69f14002b3717790756cf870e5e.

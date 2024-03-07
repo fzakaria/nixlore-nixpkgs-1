@@ -1,36 +1,19 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-beta-unwrapped: 124.0b5 -> 124.0b8
-Date: Thu, 07 Mar 2024 18:57:21 +0000
-Message-ID: <294112.patch.a9bb02575b04@nixpkgs.nixlore.dev>
-In-Reply-To: <294112@nixpkgs.nixlore.dev>
-References: <294112@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnetCorePackages.dotnet_8.vmr.x86_64-darwin
+Date: Thu, 07 Mar 2024 18:58:10 +0000
+Message-ID: <294088.c1984224590@nixpkgs.nixlore.dev>
+In-Reply-To: <294088@nixpkgs.nixlore.dev>
+References: <294088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294112/commits/a9bb02575b041026b0bea2689a43a1a1703b6ba8
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294088#issuecomment-1984224590
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm just not sure if it needs 8 hours, or 48 hours, and I was hoping to avoid increasing it well beyond what's necessary.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 7267ae2fc840..bbeab6f512b1 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -33,11 +33,11 @@
- 
-   firefox-beta = buildMozillaMach rec {
-     pname = "firefox-beta";
--    version = "124.0b5";
-+    version = "124.0b8";
-     applicationName = "Mozilla Firefox Beta";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "a232d5f8d3118ef37166ef8706ab17d4cceaf67f0b12da4780c52253eec297c79e95ab42fe15165fdda62cda045ac923a53550c3525e9fd94ea3dca586510637";
-+      sha512 = "8f3564169be29a5456c2e3fee22c0fb7146caf4c13770a8c32dd9bcc667410a90135b634598fc243e088c1b078ab31470ceb2fc3557c13221414bf8ba518c67b";
-     };
- 
-     meta = {
+I have no reason to believe this one will hang.  I suspect it's just extremely slow when running x86_64 on an aarch64 machine...
+
+I'm going to try to build it on the darwin community builder in order to get a rough estimate.

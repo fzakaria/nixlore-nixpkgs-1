@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.12.13 -> 3.13.3
-Date: Thu, 07 Mar 2024 08:36:22 +0000
-Message-ID: <290871.c1982948227@nixpkgs.nixlore.dev>
-In-Reply-To: <290871@nixpkgs.nixlore.dev>
-References: <290871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2raya: 2.2.4.3 -> 2.2.5.1
+Date: Thu, 07 Mar 2024 08:54:32 +0000
+Message-ID: <290663.r1921829790@nixpkgs.nixlore.dev>
+In-Reply-To: <290663@nixpkgs.nixlore.dev>
+References: <290663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290871#issuecomment-1982948227
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290663#pullrequestreview-1921829790
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank Good catch! Huh, weird that the tests pass. I would have expected that rabbitmq stops directly with a version error.
+The FOD hash appears to be wrong.  Check the CI log.

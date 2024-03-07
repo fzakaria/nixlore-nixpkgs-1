@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: add withWaylandClipboard argument
-Date: Thu, 07 Mar 2024 21:33:48 +0000
-Message-ID: <287307.rc1516862827@nixpkgs.nixlore.dev>
-In-Reply-To: <287307.rc1499899261@nixpkgs.nixlore.dev>
-References: <287307@nixpkgs.nixlore.dev> <287307.rc1499899261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-qt: 4.3.1 -> 4.4.0
+Date: Thu, 07 Mar 2024 21:34:35 +0000
+Message-ID: <287153.merged.1709847275@nixpkgs.nixlore.dev>
+In-Reply-To: <287153@nixpkgs.nixlore.dev>
+References: <287153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307#discussion_r1516862827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287153
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
-> @@ -7,6 +7,8 @@
->  , qtsvg
->  , nix-update-script
->  , fetchpatch
-> +, kguiaddons
-> +, withWaylandClipboard ? true
-
-If we don't know why we need the option, then we can just remove it for now and add it when we need it.
+Merged into master as e83c85fcd640112ff77f9cbefc3df6d1d3e8a6c8.

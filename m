@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-docutils: 0.20.0.20240302 -> 0.20.0.20240304
-Date: Thu, 07 Mar 2024 07:23:58 +0000
-Message-ID: <293982.patch.34d99af79234@nixpkgs.nixlore.dev>
-In-Reply-To: <293982@nixpkgs.nixlore.dev>
-References: <293982@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 SDDM prompts for password despite the user not having one (NixOS ISO)
+Date: Thu, 07 Mar 2024 07:28:32 +0000
+Message-ID: <293964.c1982739874@nixpkgs.nixlore.dev>
+In-Reply-To: <293964@nixpkgs.nixlore.dev>
+References: <293964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293982/commits/34d99af79234d53b9705c718986e7b11300bcd90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293964#issuecomment-1982739874
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-index 9533bb2fc58c..d353fb6a706a 100644
---- a/pkgs/development/python-modules/types-docutils/default.nix
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-docutils";
--  version = "0.20.0.20240302";
-+  version = "0.20.0.20240304";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zSoA3wkTH4S4bv2sqiW0WUtENx96d4RkJOL+wX8+rRQ=";
-+    hash = "sha256-w1rjXKg1pa7q11jfQRzUbPt+fxnysiPEE9rn4GnVsL4=";
-   };
- 
-   nativeBuildInputs = [
+That's kscreenlocker, not SDDM, and the password should be `nixos` IIRC?

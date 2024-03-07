@@ -1,15 +1,27 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd-repart: improve overridability of image builder
-Date: Thu, 07 Mar 2024 21:54:54 +0000
-Message-ID: <294096.c1984568152@nixpkgs.nixlore.dev>
-In-Reply-To: <294096@nixpkgs.nixlore.dev>
-References: <294096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_20: init at 2.20.5
+Date: Thu, 07 Mar 2024 21:56:35 +0000
+Message-ID: <294120.rc1516885253@nixpkgs.nixlore.dev>
+In-Reply-To: <294120.rc1516858029@nixpkgs.nixlore.dev>
+References: <294120@nixpkgs.nixlore.dev> <294120.rc1516858029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294096#issuecomment-1984568152
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294120#discussion_r1516885253
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point, done! :)
+> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+> @@ -15,14 +15,8 @@ let
+> [...]
+>    atLeast221 = lib.versionAtLeast version "2.21pre";
+> -  # Major.minor versions unaffected by CVE-2024-27297
+> -  unaffectedByFodSandboxEscape = [
+> -    "2.3"
+> -    "2.18"
+> -    "2.19"
+> -    "2.20"
+> -  ];
+
+No, because then you need to upgrade **ALL** the other Nix. Not just one.

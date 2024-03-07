@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mysql-workbench-8.0.36
-Date: Thu, 07 Mar 2024 19:41:05 +0000
-Message-ID: <294060.closed.1709840465@nixpkgs.nixlore.dev>
-In-Reply-To: <294060@nixpkgs.nixlore.dev>
-References: <294060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python311Packages.mypy-boto3-*: 1.34.0 -> 1.34.*
+Date: Thu, 07 Mar 2024 22:03:29 +0000
+Message-ID: <294058.c1984578626@nixpkgs.nixlore.dev>
+In-Reply-To: <294058@nixpkgs.nixlore.dev>
+References: <294058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294060
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294058#issuecomment-1984578626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval

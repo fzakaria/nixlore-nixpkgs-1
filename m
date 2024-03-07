@@ -1,50 +1,142 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dfeet: remove
-Date: Thu, 07 Mar 2024 11:40:46 +0000
-Message-ID: <294033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dfeet: remove
+Date: Thu, 07 Mar 2024 11:40:47 +0000
+Message-ID: <294033.patch.0aa7bc03361e@nixpkgs.nixlore.dev>
+In-Reply-To: <294033@nixpkgs.nixlore.dev>
+References: <294033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294033/commits/0aa7bc03361e02666ad7841805220fb46f31eb58
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://wiki.gnome.org/Apps/DFeet
-https://gitlab.gnome.org/Archive/d-feet
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/tools/misc/d-feet/default.nix | 90 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 92 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/d-feet/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294033
-base-commit: 10a76d5ef5580fd9b818ef2e1c551d46396ac9e9
+diff --git a/pkgs/development/tools/misc/d-feet/default.nix b/pkgs/development/tools/misc/d-feet/default.nix
+deleted file mode 100644
+index c59ed440b7c0..000000000000
+--- a/pkgs/development/tools/misc/d-feet/default.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{ lib
+-, pkg-config
+-, fetchurl
+-, fetchpatch
+-, meson
+-, ninja
+-, glib
+-, gtk3
+-, python3
+-, wrapGAppsHook
+-, gnome
+-, libwnck
+-, gobject-introspection
+-, gettext
+-, itstool
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "d-feet";
+-  version = "0.3.16";
+-
+-  format = "other";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/d-feet/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "hzPOS5qaVOwYWx2Fv02p2dEQUogqiAdg/2D5d5stHMs=";
+-  };
+-
+-  patches = [
+-    # Fix build with meson 0.61
+-    # data/meson.build:15:0: ERROR: Function does not take positional arguments.
+-    # data/meson.build:27:0: ERROR: Function does not take positional arguments.
+-    # Patch taken from https://gitlab.gnome.org/GNOME/d-feet/-/merge_requests/32
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/d-feet/-/commit/05465d486afdba116dbc22fc22c1e6573aea4f22.patch";
+-      sha256 = "sFI3nd0YE/deGws/YcTpzC/em9QNgicyb4j7cTfOdhY=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    gettext
+-    gobject-introspection
+-    itstool
+-    meson
+-    ninja
+-    pkg-config
+-    python3
+-    wrapGAppsHook
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gnome.adwaita-icon-theme
+-    gtk3
+-    libwnck
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    pygobject3
+-  ];
+-
+-  mesonFlags = [
+-    "-Dtests=false" # needs dbus
+-  ];
+-
+-  postPatch = ''
+-    chmod +x meson_post_install.py
+-    patchShebangs meson_post_install.py
+-  '';
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = pname;
+-      attrPath = "dfeet";
+-      versionPolicy = "none";
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "D-Feet is an easy to use D-Bus debugger";
+-    longDescription = ''
+-      D-Feet can be used to inspect D-Bus interfaces of running programs
+-      and invoke methods on those interfaces.
+-    '';
+-    homepage = "https://wiki.gnome.org/Apps/DFeet";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2;
+-    maintainers = teams.gnome.members;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ab5ae61c711..70b823003ebb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -216,6 +216,7 @@ mapAliases ({
+   demjson = with python3Packages; toPythonApplication demjson; # Added 2022-01-18
+   dep = throw "'dep' has been removed, because it is deprecated and archived in favor of Go modules"; # Added 2023-12-26
+   devserver = throw "'devserver' has been removed in favor of 'miniserve' or other alternatives"; # Added 2023-01-13
++  dfeet = throw "'dfeet' has been removed because it is archived upstream. Please use 'd-spy' instead"; # Added 2024-03-07
+   dhcp = throw "dhcp (ISC DHCP) has been removed from nixpkgs, because it reached its end of life"; # Added 2023-04-04
+   dnnl = oneDNN; # Added 2020-04-22
+   docker-machine = throw "'docker-machine' has been removed, because the upstream project was archived"; # Added 2023-12-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c88ef6e59e19..8ea0aecca609 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18875,8 +18875,6 @@ with pkgs;
+ 
+   devtodo = callPackage ../development/tools/devtodo { };
+ 
+-  dfeet = callPackage ../development/tools/misc/d-feet { };
+-
+   d-spy = callPackage ../development/tools/misc/d-spy { };
+ 
+   dfu-programmer = callPackage ../development/tools/misc/dfu-programmer { };

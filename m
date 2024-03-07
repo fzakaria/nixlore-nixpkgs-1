@@ -1,79 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rye: 0.27.0 -> 0.28.0
-Date: Thu, 07 Mar 2024 12:52:17 +0000
-Message-ID: <294047.patch.6a07f7c6e2b5@nixpkgs.nixlore.dev>
-In-Reply-To: <294047@nixpkgs.nixlore.dev>
-References: <294047@nixpkgs.nixlore.dev>
+Subject: Audio support for Dell XPS 13 (9320)
+Date: Thu, 07 Mar 2024 12:56:39 +0000
+Message-ID: <294048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294047/commits/6a07f7c6e2b531609127dac0dc18326d31b0d8d6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294048
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.27.0...0.28.0
+### Describe the bug
 
-Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.28.0
+I was very surprised to see that while the sound of a Dell XPS 13 (9320) works without any issue, the microphone records nothing (either volume is set to 0, or it records white noise… not sure why sometimes it is doing one or the other). I tried with 23.11, unstable, kernel 6.1, 6.6, 6.7 (latest_linux), pulseaudio, pipewire… can't find any setting that works. I tried to upgrade the firmwares, the BIOS, change settings in alsamixer… nothing. Note that some other people reported success on this computer, so not sure what is wrong.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install basic NixOs (say 23.11, commit 617579a78725, with pipewire… but I tried many other settings) and pavucontrol. I tried to use https://gist.github.com/notgne2/41ec4ce08982d42d803aac2dc485e27d?permalink_comment_id=4974254 to also get webcam (partially work, only firefox recognises it while cheeses does not… but it is a different question)
+2. Open pavucontrol
+3. Go to input devices : see that either no noise is reported, or white noise independent of the room noise.
+
+### Additional context
+
+See also my post here https://discourse.nixos.org/t/dell-xps-13-9320-microphone-not-working/40932/1 and https://discourse.nixos.org/t/blacklisted-module-does-not-work-goal-change-driver/40947 where I described other things I tried.
+
+Seems like people also got some troubles back then https://github.com/NixOS/nixpkgs/issues/130882
+
+https://gist.github.com/notgne2/41ec4ce08982d42d803aac2dc485e27d?permalink_comment_id=4974254
+
 ---
- pkgs/development/tools/rye/Cargo.lock  | 2 +-
- pkgs/development/tools/rye/default.nix | 8 ++++++--
- 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rye/Cargo.lock b/pkgs/development/tools/rye/Cargo.lock
-index 0b4ed0aab033..0bec4dca2991 100644
---- a/pkgs/development/tools/rye/Cargo.lock
-+++ b/pkgs/development/tools/rye/Cargo.lock
-@@ -1795,7 +1795,7 @@ dependencies = [
- 
- [[package]]
- name = "rye"
--version = "0.27.0"
-+version = "0.28.0"
- dependencies = [
-  "age",
-  "anyhow",
-diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-index fb7db7343a0b..b6452b19afa8 100644
---- a/pkgs/development/tools/rye/default.nix
-+++ b/pkgs/development/tools/rye/default.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rye";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "rye";
-     rev = "refs/tags/${version}";
--    hash = "sha256-tqwjhA81UYCtZjz6X5tIZ91pDVPe4UU+sTKUIzmOHlM=";
-+    hash = "sha256-i40VpPDK991mgBdGtufMFXuQuKuvqr0qIvl7q2KXQrg=";
-   };
- 
-   cargoLock = {
-@@ -57,12 +57,15 @@ rustPlatform.buildRustPackage rec {
-     # The following require internet access to fetch a python binary
-     "--skip=test_add_and_sync_no_auto_sync"
-     "--skip=test_add_autosync"
-+    "--skip=test_add_explicit_version_or_url"
-     "--skip=test_add_flask"
-     "--skip=test_add_from_find_links"
-+    "--skip=test_autosync_remember"
-     "--skip=test_basic_tool_behavior"
-     "--skip=test_config_empty"
-     "--skip=test_config_get_set_multiple"
-     "--skip=test_config_incompatible_format_and_show_path"
-+    "--skip=test_config_save_missing_folder"
-     "--skip=test_config_show_path"
-     "--skip=test_empty_sync"
-     "--skip=test_fetch"
-@@ -70,6 +73,7 @@ rustPlatform.buildRustPackage rec {
-     "--skip=test_init_lib"
-     "--skip=test_init_script"
-     "--skip=test_lint_and_format"
-+    "--skip=test_version"
-   ];
- 
-   meta = with lib; {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294048

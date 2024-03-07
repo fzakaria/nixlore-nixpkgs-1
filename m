@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7FM" <7FM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.libqaccessibilityclient: 0.5.0 -> 0.6.0
-Date: Thu, 07 Mar 2024 21:54:34 +0000
-Message-ID: <292317.merged.1709848474@nixpkgs.nixlore.dev>
-In-Reply-To: <292317@nixpkgs.nixlore.dev>
-References: <292317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: set NIX_SSL_CERT_FILE in image
+Date: Thu, 07 Mar 2024 22:40:19 +0000
+Message-ID: <292259.c1984680848@nixpkgs.nixlore.dev>
+In-Reply-To: <292259@nixpkgs.nixlore.dev>
+References: <292259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292317
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292259#issuecomment-1984680848
+X-GitHub-Login: 7FM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f439f9a2bbf0f359f42db990ffac137ae2a9cc0d.
+> @7FM Since you reported the issue, could you just double-check that this PR fixes it? :)
+
+I can confirm that it works.

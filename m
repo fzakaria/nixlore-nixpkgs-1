@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.georss-ign-sismologia-client: 0.6 -> 0.8
-Date: Thu, 07 Mar 2024 00:16:51 +0000
-Message-ID: <288882.merged.1709770611@nixpkgs.nixlore.dev>
-In-Reply-To: <288882@nixpkgs.nixlore.dev>
-References: <288882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappymail: 2.33.0 -> 2.35.2
+Date: Thu, 07 Mar 2024 07:47:55 +0000
+Message-ID: <288722.merged.1709797675@nixpkgs.nixlore.dev>
+In-Reply-To: <288722@nixpkgs.nixlore.dev>
+References: <288722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288882
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288722
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Merged into master as 2474e7267d021959c1ae2e2930911046dbb14a6b.

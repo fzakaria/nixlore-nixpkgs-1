@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] knock: init at 0.0.2
-Date: Thu, 07 Mar 2024 22:46:40 +0000
-Message-ID: <294140.c1984697568@nixpkgs.nixlore.dev>
-In-Reply-To: <294140@nixpkgs.nixlore.dev>
-References: <294140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ssh: init at 2.7.0
+Date: Thu, 07 Mar 2024 22:50:56 +0000
+Message-ID: <294127.merged.1709851856@nixpkgs.nixlore.dev>
+In-Reply-To: <294127@nixpkgs.nixlore.dev>
+References: <294127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294140#issuecomment-1984697568
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294127
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3596
+Merged into master as b587d88057666a325a7bf8d35d7aba7c96bfe038.

@@ -1,48 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bip-utils: refactor
-Date: Thu, 07 Mar 2024 08:13:48 +0000
-Message-ID: <293985.patch.7b32f95c47ef@nixpkgs.nixlore.dev>
-In-Reply-To: <293985@nixpkgs.nixlore.dev>
-References: <293985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.3.0 -> 0.3.1
+Date: Thu, 07 Mar 2024 08:18:09 +0000
+Message-ID: <293886.c1982885720@nixpkgs.nixlore.dev>
+In-Reply-To: <293886@nixpkgs.nixlore.dev>
+References: <293886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293985/commits/7b32f95c47ef0147c3082426e63222c4440792a0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293886#issuecomment-1982885720
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bip-utils/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 293886` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bip-utils/default.nix b/pkgs/development/python-modules/bip-utils/default.nix
-index 45253f873b66..079653a2aec1 100644
---- a/pkgs/development/python-modules/bip-utils/default.nix
-+++ b/pkgs/development/python-modules/bip-utils/default.nix
-@@ -11,12 +11,13 @@
- , pynacl
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "bip-utils";
-   version = "2.9.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -27,6 +28,10 @@ buildPythonPackage rec {
-     hash = "sha256-qK1jSVfkebB9JM0sZjOu7ABc7xMrcybu1r7oQOw3bJo=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     ecdsa
-     cbor2
+  4 packages marked as broken and skipped:
+
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+
+  26 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist

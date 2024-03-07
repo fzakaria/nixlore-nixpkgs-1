@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/30] python311Packages.wallbox: 0.5.1 -> 0.6.0
-Date: Thu, 07 Mar 2024 02:09:56 +0000
-Message-ID: <293931.patch.1c985ee9f59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/30] python311Packages.aiosqlite: 0.19.0 -> 0.20.0
+Date: Thu, 07 Mar 2024 02:09:57 +0000
+Message-ID: <293931.patch.61d9cfc30880@nixpkgs.nixlore.dev>
 In-Reply-To: <293931@nixpkgs.nixlore.dev>
 References: <293931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/1c985ee9f59ea1231f5ce684fc9c4e8db54abecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293931/commits/61d9cfc308803809062d0215ba8cc8621fabcf70
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/omnilib/aiosqlite/blob/v0.20.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/wallbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiosqlite/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wallbox/default.nix b/pkgs/development/python-modules/wallbox/default.nix
-index a53344a76fd1..38e2d8a89e00 100644
---- a/pkgs/development/python-modules/wallbox/default.nix
-+++ b/pkgs/development/python-modules/wallbox/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
+index ad0863280a06..bd16b06895a6 100644
+--- a/pkgs/development/python-modules/aiosqlite/default.nix
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -4,11 +4,12 @@
+ , flit-core
+ , pytestCheckHook
+ , pythonOlder
++, typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "wallbox";
--  version = "0.5.1";
-+  version = "0.6.0";
-   format = "setuptools";
+   pname = "aiosqlite";
+-  version = "0.19.0";
++  version = "0.20.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EDEB7/CkrfYSNcSh55Itrj6rThsNKeuj8lHLAY+Qml4=";
-+    hash = "sha256-COZHMkAbTFZKi/b4e6toC4gPj1MPfGN4aBVi6SglrBI=";
+   disabled = pythonOlder "3.8";
+@@ -17,13 +18,17 @@ buildPythonPackage rec {
+     owner = "omnilib";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dm7uqG59FP40hcQt+R7qfQiD8P42AYZ2WcH1RoEC5wQ=";
++    hash = "sha256-JQ9iNxK7FvBhPyr825d+8P5ZYFztDIX3gOwp4FPfyU4=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
+     flit-core
+   ];
+ 
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];

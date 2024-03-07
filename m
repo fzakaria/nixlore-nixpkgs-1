@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240304 -> 20240306
-Date: Thu, 07 Mar 2024 19:34:04 +0000
-Message-ID: <294116.c1984282968@nixpkgs.nixlore.dev>
-In-Reply-To: <294116@nixpkgs.nixlore.dev>
-References: <294116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hahomematic: fix build with pydevccu 0.1.8
+Date: Thu, 07 Mar 2024 19:34:18 +0000
+Message-ID: <294063.merged.1709840058@nixpkgs.nixlore.dev>
+In-Reply-To: <294063@nixpkgs.nixlore.dev>
+References: <294063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294116#issuecomment-1984282968
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294063
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294116` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signalbackup-tools
+Merged into master as abc30d99977b89416f615dd696134885c8071471.

@@ -1,16 +1,77 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "deemp" <deemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.transparent-nvim: init at 2023-11-12
-Date: Thu, 07 Mar 2024 09:34:22 +0000
-Message-ID: <294008.c1983097605@nixpkgs.nixlore.dev>
-In-Reply-To: <294008@nixpkgs.nixlore.dev>
-References: <294008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] refactor: simplify overriding submodule name
+Date: Thu, 07 Mar 2024 09:36:27 +0000
+Message-ID: <294015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294008#issuecomment-1983097605
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294015
+X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thank you. The do not edit notice at the top of the file made me think otherwise!
-Maybe also worth changing the docs [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs-adding-new-plugins-to-nixpkgs) as well, they don't mention anything about editing `generated.nix`. Perhaps it could be clearer that after adding, some more steps need to be taken?
+## Motivation
+
+I want to create `submodule`-s with custom names so that `submodule`-s have meaningful names in docs.
+I believe the `submodule` name isn't particularly descriptive.
+
+## Current solution
+
+My current solution in this PR is incorrect because it doesn't account for the global context.
+
+## Context
+
+Currently, in `submoduleWith`,  a `name` isn't a parameter ([link](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L770)) and it's used in a couple of places ([1](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L774), [2](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L777), [3](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L799)).
+
+Besides, the `submoduleWith` is used inside the definition of `submoduleWith` ([1](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L793), [2](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L800)). Hence, it's hard to correctly override `name` in all places.
+
+Additionally, I see the "submodule" string is used:
+
+- In `modules.nix`
+
+  https://github.com/NixOS/nixpkgs/blob/af105fd3758230351db538ade56e862ac947f849/lib/modules.nix#L650
+
+- In a `nixos-option.cc`
+
+  https://github.com/NixOS/nixpkgs/blob/af105fd3758230351db538ade56e862ac947f849/pkgs/tools/nix/nixos-option/nixos-option.cc#L274
+
+## Alternative solution
+
+- Add an `alias` attribute in option types.
+  - Use `name` as a stable type name.
+  - The alias is a pretty type name.
+  - The `alias` should default to `name`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294015
+base-commit: 9078780158b1a7364735c133eb8cb5d6276d7ccf

@@ -1,38 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-unwrapped: 115.8.0 -> 115.8.1
-Date: Fri, 08 Mar 2024 23:52:34 +0000
-Message-ID: <294380.patch.8310b61c16e0@nixpkgs.nixlore.dev>
-In-Reply-To: <294380@nixpkgs.nixlore.dev>
-References: <294380@nixpkgs.nixlore.dev>
+Subject: Arion operations error with "unexpected keyword argument 'ssl_version'"
+Date: Fri, 08 Mar 2024 23:56:38 +0000
+Message-ID: <294381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294380/commits/8310b61c16e0c5a0999379bf53f606b80ad45039
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294381
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`arion up` and other operations fail with
+```
+Traceback (most recent call last):
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/bin/.docker-compose-wrapped", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/lib/python3.11/site-packages/compose/cli/main.py", line 81, in main
+    command_func()
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/lib/python3.11/site-packages/compose/cli/main.py", line 200, in perform_command
+    project = project_from_options('.', options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/lib/python3.11/site-packages/compose/cli/command.py", line 60, in project_from_options
+    return get_project(
+           ^^^^^^^^^^^^
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/lib/python3.11/site-packages/compose/cli/command.py", line 152, in get_project
+    client = get_client(
+             ^^^^^^^^^^^
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/lib/python3.11/site-packages/compose/cli/docker_client.py", line 41, in get_client
+    client = docker_client(
+             ^^^^^^^^^^^^^^
+  File "/nix/store/zs39wd2200l8wn0nih3jg1z2nz1lsd2z-docker-compose-1.29.2/lib/python3.11/site-packages/compose/cli/docker_client.py", line 124, in docker_client
+    kwargs = kwargs_from_env(environment=environment, ssl_version=tls_version)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: kwargs_from_env() got an unexpected keyword argument 'ssl_version'
+```
+See upstream bug report https://github.com/hercules-ci/arion/issues/230
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 46d23c54b932..dfe749d7d0bd 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -44,13 +44,13 @@ rec {
- 
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.8.0";
-+    version = "115.8.1";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "a0bdd34bebda4973f714422293f10a5a96c2b12f097c68d76fa37c48943fdbfb32dd2e504faa0b88fd699118b1903e18c3bb54cb32cd5e2ff60c09966b23e79c";
-+      sha512 = "4d28f865f482a0d4c91f26ef26709a00f78955699b4ca191f960bcdb8d2c0c95c2a8e8782129d5660e192c605cba021fac553b13868861086a608f0c50aa5da7";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install arion
+2. Run `arion up` on a basic `arion-compose.nix`, e.g.
+```
+{ pkgs, ... }:
+{
+  project.name = "test";
+
+  services.mariadb = {
+    service.image = "mariadb:latest";
+    service.hostname = "mariadb";
+    service.restart = "always";
+    service.volumes = ["/mariadbfiles:/var/lib/mysql"];
+    service.env_file = [".mariadb.env"];
+    service.networks = ["db_connect"];
+  };
+}
+```
+### Expected behavior
+Arion is operations complete succesfully
+
+### Notify maintainers
+@roberth - you seem to think this is a docker compose issue, should those maintainers be pinged?
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.19, NixOS, 24.05 (Uakari), 24.05.20240306.9df3e30`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(lunik): `"nixos"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/gig8j85kj7ybjy3ksn6k3aich8j2k59y-source`
+ ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294381

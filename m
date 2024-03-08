@@ -1,84 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.scikit-learn: 1.4.0 -> 1.4.1.post1
-Date: Fri, 08 Mar 2024 16:46:12 +0000
-Message-ID: <294305.patch.368880fe62c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.scikit-posthocs: 0.8.0 -> 0.9.0
+Date: Fri, 08 Mar 2024 16:46:13 +0000
+Message-ID: <294305.patch.2f0dd0fda1b9@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/368880fe62c101e14bbddc2bccebc458be73dac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/2f0dd0fda1b9338dbe67fee18ae98dcae5fb4358
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://scikit-learn.org/stable/whats_new/v1.4.html#version-1-4-1-post1
+https://github.com/maximtrp/scikit-posthocs/releases/tag/v0.9.0
 ---
- .../python-modules/scikit-learn/default.nix   | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/scikit-posthocs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index 4b33027fb99b..b789c748c8ee 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -4,12 +4,12 @@
- , fetchPypi
- 
- # build-system
--, cython
-+, cython_3
- , gfortran
- , numpy
--, oldest-supported-numpy
- , scipy
- , setuptools
-+, wheel
- 
- # native dependencies
- , glibcLocales
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/scikit-posthocs/default.nix b/pkgs/development/python-modules/scikit-posthocs/default.nix
+index 17f0c2a1764e..e8f3933299a7 100644
+--- a/pkgs/development/python-modules/scikit-posthocs/default.nix
++++ b/pkgs/development/python-modules/scikit-posthocs/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "scikit-learn";
--  version = "1.4.0";
-+  version = "1.4.1.post1";
-   pyproject = true;
+   pname = "scikit-posthocs";
+-  version = "0.8.0";
++  version = "0.9.0";
+   format = "pyproject";
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1Dc8mE66IOOTIW7dUaPj7t5Wy+k9QkdRbSBWQ8O5MSE=";
-+    hash = "sha256-k9PUlv8ZZUcPmXfQXl7DN2+x5jsQ5P2l450jwtiWmjA=";
+   src = fetchFromGitHub {
+     owner = "maximtrp";
+     repo = "scikit-posthocs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ojXVrsZsvX7UytldcWkhOndix4by1uBeVpG7nQrcvmA=";
++    hash = "sha256-sRop5DKakrZEBswzTvumn68wKqU15zM5aCLfZ/PdsFg=";
    };
  
-   buildInputs = [
-@@ -42,18 +42,24 @@ buildPythonPackage rec {
-   ];
- 
-   nativeBuildInputs = [
--    cython
-     gfortran
-+  ];
-+
-+  build-system = [
-+    cython_3
-     numpy
--    oldest-supported-numpy
-     scipy
-     setuptools
-+    wheel
-   ];
- 
-   propagatedBuildInputs = [
-+    numpy.blas
-+  ];
-+
-+  dependencies = [
-     joblib
-     numpy
--    numpy.blas
-     scipy
-     threadpoolctl
-   ];
+   patches = [

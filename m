@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.ripser: 0.6.7 -> 0.6.8
-Date: Fri, 08 Mar 2024 16:46:02 +0000
-Message-ID: <294305.patch.82dd1517e405@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.robotframework-databaselibrary: 1.4.1 -> 1.4.4
+Date: Fri, 08 Mar 2024 16:46:03 +0000
+Message-ID: <294305.patch.eade0b733fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/82dd1517e4050994719e5848ae21056385e32f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/eade0b733fe12fe4056ac616b025d1351e587b80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-tda/ripser.py/blob/0.6.8/CHANGELOG.md
 ---
- pkgs/development/python-modules/ripser/default.nix | 4 ++--
+ .../python-modules/robotframework-databaselibrary/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
-index 6e847e483636..c71d9f0a03fd 100644
---- a/pkgs/development/python-modules/ripser/default.nix
-+++ b/pkgs/development/python-modules/ripser/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
+index 39b45d5816bd..e60162ea38d2 100644
+--- a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "ripser";
--  version = "0.6.7";
-+  version = "0.6.8";
-   format = "setuptools";
+   pname = "robotframework-databaselibrary";
+-  version = "1.4.1";
++  version = "1.4.4";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UuxI1bA6H8s2D9xWVwCecXEHkCV0rhkxuoooaer/a8A=";
-+    hash = "sha256-J5ctOvGtmg/e2ls7fN59LR4AbHedC9gKk6f8jIDIoFI=";
+   src = fetchFromGitHub {
+     owner = "MarketSquare";
+     repo = "Robotframework-Database-Library";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BCVXmlrYOaG+Dh67OytUfQnJ9Ak3MtHR3swOXdAN/HU=";
++    hash = "sha256-WTcB1jEfBm8tOuQgsGUhYD4FDqpEEKA4UOmbHS/hac0=";
    };
  
    nativeBuildInputs = [

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20240306 -> 20240314
-Date: Fri, 08 Mar 2024 17:50:32 +0000
-Message-ID: <294325.patch.00115e7a573d@nixpkgs.nixlore.dev>
-In-Reply-To: <294325@nixpkgs.nixlore.dev>
-References: <294325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.iocsearcher: init at 2.3-unstable-2024-03-04
+Date: Fri, 08 Mar 2024 17:53:16 +0000
+Message-ID: <294322.c1986148370@nixpkgs.nixlore.dev>
+In-Reply-To: <294322@nixpkgs.nixlore.dev>
+References: <294322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294325/commits/00115e7a573d4222df36483402666345b9ed81b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322#issuecomment-1986148370
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 294322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 631bc6b292f3..03219a724817 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20240306";
-+  version = "20240314";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-KN4FkqgWj92LqPtwU/Wyk1qe8AyUsWlobypq5WgRVyI=";
-+    hash = "sha256-m22OD2pq7bIN8X5FNCtkNt+VnWDAflXF2nYGgMepLzs=";
-   };
- 
-   postPatch = ''
+  12 packages built:
+
+- iocsearcher (python311Packages.iocsearcher)
+- iocsearcher.dist (python311Packages.iocsearcher.dist)
+- python311Packages.cashaddress
+- python311Packages.cashaddress.dist
+- python311Packages.readabilipy
+- python311Packages.readabilipy.dist
+- python312Packages.cashaddress
+- python312Packages.cashaddress.dist
+- python312Packages.iocsearcher
+- python312Packages.iocsearcher.dist
+- python312Packages.readabilipy
+- python312Packages.readabilipy.dist

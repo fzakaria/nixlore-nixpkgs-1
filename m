@@ -1,38 +1,79 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchgit: takes passthru argument
-Date: Fri, 08 Mar 2024 18:10:29 +0000
-Message-ID: <294329.patch.a985714a57c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fetchFromGitHub: take passthru and enhance overriding
+Date: Fri, 08 Mar 2024 18:10:30 +0000
+Message-ID: <294329.patch.4aff9247be8c@nixpkgs.nixlore.dev>
 In-Reply-To: <294329@nixpkgs.nixlore.dev>
 References: <294329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329/commits/a985714a57c54cfa723c100b493311b18b2d0d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329/commits/4aff9247be8c1df37770ee00bb6a2e4aafb0a92a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgit/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Take optional argument `passthru` for custom passthru attribute set.
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index fd267fe34de8..42e449059a6d 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -33,6 +33,7 @@ lib.makeOverridable (lib.fetchers.withNormalizedHash { } (
- , # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
-   # needed for netrcPhase
-   netrcImpureEnvVars ? []
-+, passthru ? {}
- , meta ? {}
- , allowedRequisites ? null
- }:
-@@ -121,6 +122,6 @@ stdenvNoCC.mkDerivation {
-   passthru = {
-     gitRepoUrl = url;
-     inherit tag;
--  };
+Pass the `meta` attribute down to the base builder instead of
+attaching to the derivation via attribute set updating (`//`).
+
+Attach attributes `owner`, `repo`, `rev` and `tags` via `passthru`
+instead of attribute set update.
+---
+ pkgs/build-support/fetchgithub/default.nix | 24 ++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 6d580b2e0656..cbb3b987c24f 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -10,6 +10,7 @@ lib.makeOverridable (
+ , fetchLFS ? false
+ , sparseCheckout ? []
+ , githubBase ? "github.com", varPrefix ? null
++, passthru ? { }
+ , meta ? { }
+ , ... # For hash agility
+ }@args:
+@@ -26,6 +27,9 @@ let
+       builtins.unsafeGetAttrPos "rev" args
+   );
+   baseUrl = "https://${githubBase}/${owner}/${repo}";
++  newPassthru = {
++    inherit owner repo;
 +  } // passthru;
- }
- ))
+   newMeta = meta // {
+     homepage = meta.homepage or baseUrl;
+   } // lib.optionalAttrs (position != null) {
+@@ -63,17 +67,25 @@ let
+ 
+   fetcherArgs = (if useFetchGit
+     then {
+-      inherit tag rev deepClone fetchSubmodules sparseCheckout fetchLFS; url = gitRepoUrl;
++      inherit tag rev deepClone fetchSubmodules sparseCheckout fetchLFS;
++      url = gitRepoUrl;
++      passthru = newPassthru;
+     } // lib.optionalAttrs (leaveDotGit != null) { inherit leaveDotGit; }
+     else {
+       url = "${baseUrl}/archive/${revWithTag}.tar.gz";
+ 
+       passthru = {
+-        inherit gitRepoUrl;
+-      };
++        inherit
++          gitRepoUrl
++          tag
++          ;
++        rev = revWithTag;
++      } // newPassthru;
+     }
+-  ) // privateAttrs // passthruAttrs // { inherit name; };
++  ) // privateAttrs // passthruAttrs // {
++    inherit name;
++    meta = newMeta;
++  };
+ in
+ 
+-fetcher fetcherArgs // { meta = newMeta; inherit owner repo tag; rev = revWithTag; }
+-)
++fetcher fetcherArgs)

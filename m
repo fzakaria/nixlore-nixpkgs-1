@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-protobuf: 4.24.0.20240129 -> 4.24.0.20240311
-Date: Fri, 08 Mar 2024 16:57:21 +0000
-Message-ID: <292778.c1986058648@nixpkgs.nixlore.dev>
-In-Reply-To: <292778@nixpkgs.nixlore.dev>
-References: <292778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sshd-openpgp-auth: init at 0.3.0
+Date: Fri, 08 Mar 2024 17:13:30 +0000
+Message-ID: <292863.rc1518011670@nixpkgs.nixlore.dev>
+In-Reply-To: <292863.rc1514986226@nixpkgs.nixlore.dev>
+References: <292863@nixpkgs.nixlore.dev> <292863.rc1514986226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292778#issuecomment-1986058648
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292863#discussion_r1518011670
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#294305
+> diff --git a/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix b/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix
+> @@ -0,0 +1,8 @@
+> +{ callPackage }:
+> +
+> +callPackage ./generic.nix {
+
+oh huh.  i guess only packages in the legacy category hierarchy are allowed to intermingle.  maybe just add a comment at the top of `daemon.nix` explaining why it is called via `all-packages.nix`, otherwise it might seem like the file is unused.

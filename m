@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telepath: 0.3 -> 0.3.1
-Date: Thu, 07 Mar 2024 21:35:07 +0000
-Message-ID: <289714.merged.1709847307@nixpkgs.nixlore.dev>
-In-Reply-To: <289714@nixpkgs.nixlore.dev>
-References: <289714@nixpkgs.nixlore.dev>
+Subject: Re: programs.steam: Maintainers wanted
+Date: Fri, 08 Mar 2024 12:26:47 +0000
+Message-ID: <289561.c1985606553@nixpkgs.nixlore.dev>
+In-Reply-To: <289561@nixpkgs.nixlore.dev>
+References: <289561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289561#issuecomment-1985606553
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab3adea230f8c76cbf1d412088312beae261f39f.
+I've merged the PR now, the package maintainers were left untouched, only the module was updated. Feel free to use the team in packages aswell.

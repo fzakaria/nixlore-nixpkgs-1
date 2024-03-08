@@ -1,34 +1,52 @@
 From: "mjarosie" <mjarosie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add mjarosie
-Date: Fri, 08 Mar 2024 22:40:48 +0000
-Message-ID: <294367.patch.d5819041e5dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openfga: init at 1.5.0
+Date: Fri, 08 Mar 2024 22:40:49 +0000
+Message-ID: <294367.patch.e44c8bc7e9f5@nixpkgs.nixlore.dev>
 In-Reply-To: <294367@nixpkgs.nixlore.dev>
 References: <294367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294367/commits/d5819041e5dd15dadfd17400b6c154731a33efcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294367/commits/e44c8bc7e9f567d7dd1f8f86a69e582b6dc6974e
 X-GitHub-Login: mjarosie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/op/openfga/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/op/openfga/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 25d2a81758f1..4ef54fe8bea7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12862,6 +12862,11 @@
-     githubId = 1001112;
-     name = "Marcin Janczyk";
-   };
-+  mjarosie = {
-+    github = "mjarosie";
-+    githubId = 64707304;
-+    name = "Maciej J";
+diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
+new file mode 100644
+index 000000000000..5fcccee71599
+--- /dev/null
++++ b/pkgs/by-name/op/openfga/package.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub, go }:
++
++buildGoModule rec {
++  pname = "openfga";
++  version = "1.5.0";
++
++  src = fetchFromGitHub {
++    owner = "openfga";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-lqAoIOnizfvZm/NjGeinXzoci+ykmzdFtLDGeNoi97c=";
 +  };
-   mjm = {
-     email = "matt@mattmoriarity.com";
-     github = "mjm";
++
++  vendorHash = "sha256-vUfyo7/mapAzNs6RV+GVj5gOPEpMypNNIkoUgnBYTjA=";
++
++  meta = with lib; {
++    description = "A high performance and flexible authorization/permission engine built for developers and inspired by Google Zanzibar";
++    homepage = "https://openfga.dev/";
++    license = licenses.asl20;
++    mainProgram = "openfga";
++    maintainers = with maintainers; [ mjarosie ];
++  };
++
++  buildPhase = ''
++    go build -o $out/openfga ./cmd/openfga
++  '';
++}

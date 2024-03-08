@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.tensorflow-datasets: 4.9.3 -> 4.9.4
-Date: Fri, 08 Mar 2024 16:47:00 +0000
-Message-ID: <294305.patch.2b2ea4e9b2ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.tesla-powerwall: 0.5.1 -> 0.5.2
+Date: Fri, 08 Mar 2024 16:47:01 +0000
+Message-ID: <294305.patch.14ebfcea8c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/2b2ea4e9b2ea1104455001254fe3715e373b8dcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/14ebfcea8c1cba2b138c31b8b8944a3071a001fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jrester/tesla_powerwall/blob/v0.5.2/CHANGELOG
 ---
- .../python-modules/tensorflow-datasets/default.nix            | 4 ++--
+ pkgs/development/python-modules/tesla-powerwall/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-index e857a2916e20..8440eb58f4fc 100644
---- a/pkgs/development/python-modules/tensorflow-datasets/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-@@ -48,14 +48,14 @@
+diff --git a/pkgs/development/python-modules/tesla-powerwall/default.nix b/pkgs/development/python-modules/tesla-powerwall/default.nix
+index fcdab982a02d..95222f4de389 100644
+--- a/pkgs/development/python-modules/tesla-powerwall/default.nix
++++ b/pkgs/development/python-modules/tesla-powerwall/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "tensorflow-datasets";
--  version = "4.9.3";
-+  version = "4.9.4";
-   format = "setuptools";
+   pname = "tesla-powerwall";
+-  version = "0.5.1";
++  version = "0.5.2";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tensorflow";
-     repo = "datasets";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "jrester";
+     repo = "tesla_powerwall";
      rev = "refs/tags/v${version}";
--    hash = "sha256-ZXCcXChrWqs0FAK5Fe8cD+MuJpWa9Dwo/ny5fOX2lKU=";
-+    hash = "sha256-HY/atBEWeEJgBNxEapq9jPFoZbFof2AHEDAiJa/lYAE=";
+-    hash = "sha256-if/FCfxAB48WGXZOMvCtdSOW2FWO43OrlcHZbXIPmGE=";
++    hash = "sha256-cAsJKFM0i0e7w2T4HP4a5ybJGuDvBAGCGmPEKFzNFAY=";
    };
  
-   patches = [
+   nativeBuildInputs = [

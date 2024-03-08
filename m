@@ -1,76 +1,46 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] clevis: rework - move and format postPatch and postInstall
-Date: Fri, 08 Mar 2024 17:17:47 +0000
-Message-ID: <294314.patch.09fd98c43361@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] clevis: tidy up postPatch script
+Date: Fri, 08 Mar 2024 17:17:48 +0000
+Message-ID: <294314.patch.51b194729db7@nixpkgs.nixlore.dev>
 In-Reply-To: <294314@nixpkgs.nixlore.dev>
 References: <294314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294314/commits/09fd98c43361d5dca7f8eb51848b18b1cfce5e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294314/commits/51b194729db79b960bf2173d883884d3df5897ba
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gather the shell script snippets to their own place.
+By fixing an idea from doronbehar.
 ---
- pkgs/by-name/cl/clevis/package.nix | 39 ++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+ pkgs/by-name/cl/clevis/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
-index e6793dc2566c..3d0128fd1f94 100644
+index 3d0128fd1f94..20882af076c1 100644
 --- a/pkgs/by-name/cl/clevis/package.nix
 +++ b/pkgs/by-name/cl/clevis/package.nix
-@@ -37,19 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0000-tang-timeout.patch
-   ];
- 
--  postPatch = ''
--    for f in $(find src/ -type f); do
--      grep -q "/bin/cat" "$f" && substituteInPlace "$f" \
--        --replace '/bin/cat' '${coreutils}/bin/cat' || true
--    done
--  '';
--
--  postInstall = ''
--    # We wrap the main clevis binary entrypoint but not the sub-binaries.
--    wrapProgram $out/bin/clevis \
--      --prefix PATH ':' "${lib.makeBinPath [tpm2-tools jose cryptsetup libpwquality luksmeta gnugrep gnused coreutils]}:${placeholder "out"}/bin"
--  '';
--
-   nativeBuildInputs = [
-     asciidoc
-     makeWrapper
-@@ -73,6 +60,32 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -60,10 +60,19 @@ stdenv.mkDerivation (finalAttrs: {
      "man"
    ];
  
-+  postPatch = ''
-+    for f in $(find src/ -type f); do
-+      grep -q "/bin/cat" "$f" && substituteInPlace "$f" \
-+        --replace-fail '/bin/cat' '${lib.getExe' coreutils "cat"}' || true
-+    done
-+  '';
-+
-+  # We wrap the main clevis binary entrypoint but not the sub-binaries.
-+  postInstall =
-+    let
-+      includeIntoPath = [
-+        coreutils
-+        cryptsetup
-+        gnugrep
-+        gnused
-+        jose
-+        libpwquality
-+        luksmeta
-+        tpm2-tools
-+      ];
-+    in
-+    ''
-+      wrapProgram $out/bin/clevis \
-+        --prefix PATH ':' "${lib.makeBinPath includeIntoPath}:${placeholder "out"}/bin"
-+    '';
-+
-   passthru.tests = {
-     inherit (nixosTests.installer) clevisBcachefs clevisBcachefsFallback clevisLuks clevisLuksFallback clevisZfs clevisZfsFallback;
-     clevisLuksSystemdStage1 = nixosTests.installer-systemd-stage-1.clevisLuks;
++  # Since 2018-07-11, upstream relies on a hardcoded /bin/cat. See:
++  # https://github.com/latchset/clevis/issues/61
++  # https://github.com/latchset/clevis/pull/64
++  #
++  # So, we filter all src files that have the string "/bin/cat" and patch that
++  # string to an absolute path for our coreutils location.
++  # The xargs command is a little bit convoluted because a simpler version would
++  # be vulnerable to code injection. This hint is a courtesy of Stack Exchange:
++  # https://unix.stackexchange.com/a/267438
+   postPatch = ''
+-    for f in $(find src/ -type f); do
+-      grep -q "/bin/cat" "$f" && substituteInPlace "$f" \
+-        --replace-fail '/bin/cat' '${lib.getExe' coreutils "cat"}' || true
++    for f in $(find src/ -type f -print0 |\
++                 xargs -0 -I@ sh -c 'grep -q "/bin/cat" "$1" && echo "$1"' sh @); do
++      substituteInPlace "$f" --replace-fail '/bin/cat' '${lib.getExe' coreutils "cat"}'
+     done
+   '';
+ 

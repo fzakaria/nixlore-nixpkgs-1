@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-core: 1.30.0 -> 1.30.1
-Date: Fri, 08 Mar 2024 07:24:16 +0000
-Message-ID: <293463.merged.1709882656@nixpkgs.nixlore.dev>
-In-Reply-To: <293463@nixpkgs.nixlore.dev>
-References: <293463@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KDE Connect Incompatible Version
+Date: Fri, 08 Mar 2024 07:54:17 +0000
+Message-ID: <293184.c1985213489@nixpkgs.nixlore.dev>
+In-Reply-To: <293184@nixpkgs.nixlore.dev>
+References: <293184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293463
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293184#issuecomment-1985213489
+X-GitHub-Login: jmarmstrong1207
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18be8d8daa400e35b6ed90869efc877b0773f9db.
+> > This fixed the issue, but there should have been a notice or warning or an error like “libsForQt5” is replaced by “kdePackages” like nix always does… Should I close the issue?
+> 
+> Ideally some kind of message / warning could be given, but probably not straight forward to implement. I think issue can be closed.

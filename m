@@ -1,42 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.threadpoolctl: 3.1.0 -> 3.3.0
-Date: Fri, 08 Mar 2024 16:47:08 +0000
-Message-ID: <294305.patch.e3b8e857c7bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.tidalapi: 0.7.3 -> 0.7.5
+Date: Fri, 08 Mar 2024 16:47:09 +0000
+Message-ID: <294305.patch.1f06e93a0832@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/e3b8e857c7bc29a0701c2b2652080467d1819117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/1f06e93a0832b1fd4f6eec9b77baca64dd1f81d0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tamland/python-tidal/releases/tag/v0.7.5
 ---
- pkgs/development/python-modules/threadpoolctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tidalapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
-index 54d7fa128293..50dbe491fdf8 100644
---- a/pkgs/development/python-modules/threadpoolctl/default.nix
-+++ b/pkgs/development/python-modules/threadpoolctl/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+index 020417ece1df..8c3c2429dc72 100644
+--- a/pkgs/development/python-modules/tidalapi/default.nix
++++ b/pkgs/development/python-modules/tidalapi/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "threadpoolctl";
--  version = "3.1.0";
-+  version = "3.3.0";
- 
-   disabled = pythonOlder "3.6";
+   pname = "tidalapi";
+-  version = "0.7.3";
++  version = "0.7.5";
    format = "pyproject";
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "joblib";
-     repo = pname;
--    rev = version;
--    hash = "sha256-/qt7cgFbvpc1BLZC7a4S0RToqSggKXAqF1Xr6xOqzw8=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-mdOZcplqXrkKlL/SXipJg6A9Dh1lXGEHszBLGH/kxqs=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-sIPuo1kd08Quflf7oFxoo1H56cdUDlbNTfFkn8j3jVE=";
++    hash = "sha256-QzrIWQ7cWpPAu3+/zqAqX9eDWOF8F3Xj8Rt5D8I6h9M=";
    };
  
    nativeBuildInputs = [

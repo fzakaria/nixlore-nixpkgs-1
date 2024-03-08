@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ok-nick" <ok-nick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] c2patool: init at 0.8.2
-Date: Fri, 08 Mar 2024 14:54:17 +0000
-Message-ID: <292020.rc1517821960@nixpkgs.nixlore.dev>
-In-Reply-To: <292020@nixpkgs.nixlore.dev>
-References: <292020@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2024 14:57:56 +0000
+Message-ID: <292020.rc1517826592@nixpkgs.nixlore.dev>
+In-Reply-To: <292020.rc1517821960@nixpkgs.nixlore.dev>
+References: <292020@nixpkgs.nixlore.dev> <292020.rc1517821960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292020#discussion_r1517821960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292020#discussion_r1517826592
+X-GitHub-Login: ok-nick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    git
 
-Why do we need git? It probably can't find useful information anyway
+One of the subdependencies has a build script that pulls in git submodules using git (`xmp-toolkit`)

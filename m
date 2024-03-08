@@ -1,71 +1,55 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `switch-to-configuration` starts unmodified units
-Date: Fri, 08 Mar 2024 17:08:00 +0000
-Message-ID: <294312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.53 -> 550.40.55
+Date: Fri, 08 Mar 2024 17:12:40 +0000
+Message-ID: <294313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294312
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294313
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When a unit of `Type=simple` gets stopped, it will be activated again by `switch-to-configuration test` (or `... switch`) even if it didn't change.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Define a unit like
- ```nix
-{ systemd.services.foo.script = '' /* ... */ ''; }
- ```
-  It's not even relevant if it's supposed to be a short thing activated by a persistent timer or a long-running script, I observed the issue with both kinds of services already. (see below for more context on its dependencies).
-2. `systemctl stop foo`
-3. `switch-to-configuration test`
-4. Now, `foo.service` should be started again.
+- March 8th, 2024 - Windows 551.81, Linux 550.40.55
+  - New:
+    - [VK_NV_ray_tracing_validation](https://www.khronos.org/registry/vulkan/specs/1.3-extensions/man/html/VK_NV_ray_tracing_validation.html)
+    - To activate set the environment variable NV_ALLOW_RAYTRACING_VALIDATION=1
+    - See the [Ray-Tracing Validation at the Driver Level](https://developer.nvidia.com/blog/ray-tracing-validation-at-the-driver-level/) blog for more details
+  - Fixes:
+    - Fix submit time references to record time objects for AV1 decoding
 
-### Expected behavior
-`foo.service` shouldn't be started again.
+## Things done
 
-### Screenshots
-no
-
-### Additional context
-After `foo.service` is/was stopped, the issue can be boiled down to `systemctl daemon-reload; systemctl start multi-user.target` which is effectively issued by `switch-to-configuration.pl`.
-
-Now, there are two combinations I've observed which may be relevant to the issue:
-
-* `foo.service` had `wantedBy = [ "multi-user.target" ];` set. I _think_ if the service got stopped before (e.g. by hand), it shouldn't be brought up automagically by `switch-to-configuration.pl`.
-* `foo.service` didn't have `wantedBy = [ "multi-user.target" ];` set and no other dependencies declared. However, it had a timer `foo.timer` declared like this:
-  ```nix
-  {
-    wantedBy = [ "timers.target" ];
-    after = [ "network-online.target" ];
-    timerConfig = {
-      Persistent = true;
-      OnCalendar = "*-*-* 00/2:00:00";
-      OnActiveSec = "0s";
-    };
-  }
-  ```
-
-### Notify maintainers
-cc @dasj
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/294312
+GitHub: https://github.com/NixOS/nixpkgs/pull/294313
+base-commit: c00aae248981c76a0f696b0c59df793d74dc1860

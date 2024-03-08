@@ -1,16 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: 2023.3.0 -> 2024.0.0
-Date: Fri, 08 Mar 2024 17:19:22 +0000
-Message-ID: <294315.c1986097594@nixpkgs.nixlore.dev>
-In-Reply-To: <294315@nixpkgs.nixlore.dev>
-References: <294315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fiona: 1.9.5 -> 1.9.6
+Date: Fri, 08 Mar 2024 17:19:50 +0000
+Message-ID: <294306.c1986098928@nixpkgs.nixlore.dev>
+In-Reply-To: <294306@nixpkgs.nixlore.dev>
+References: <294306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294315#issuecomment-1986097594
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294306#issuecomment-1986098928
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.openvino
-@ofborg build python312Packages.openvino
+Result of `nixpkgs-review pr 294306` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist

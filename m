@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.rpyc4: 4.1.5 -> 6.0.0
-Date: Fri, 08 Mar 2024 16:46:06 +0000
-Message-ID: <294305.patch.0c41b3fcbf38@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.rpyc: 5.3.1 -> 6.0.0
+Date: Fri, 08 Mar 2024 16:46:07 +0000
+Message-ID: <294305.patch.56a115a75bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/0c41b3fcbf380800b7b956c9eedbe85748144d66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/56a115a75bfcdb56c8ccac1208ba2787b80f02b1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/tomerfiliba-org/rpyc/blob/6.0.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/rpyc4/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/rpyc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rpyc4/default.nix b/pkgs/development/python-modules/rpyc4/default.nix
-index c883ebef4dc6..1c543166d38a 100644
---- a/pkgs/development/python-modules/rpyc4/default.nix
-+++ b/pkgs/development/python-modules/rpyc4/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   pname = "rpyc4";
-   # Pinned version for linien, see also:
-   # https://github.com/linien-org/pyrp3/pull/10#discussion_r1302816237
--  version = "4.1.5";
+diff --git a/pkgs/development/python-modules/rpyc/default.nix b/pkgs/development/python-modules/rpyc/default.nix
+index 0d02b9b3d93a..7c9a13fc4d17 100644
+--- a/pkgs/development/python-modules/rpyc/default.nix
++++ b/pkgs/development/python-modules/rpyc/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "rpyc";
+-  version = "5.3.1";
 +  version = "6.0.0";
    format = "pyproject";
  
-   # Since this is an outdated version, upstream might have fixed the
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "tomerfiliba";
-     repo = "rpyc";
--    rev = version;
--    hash = "sha256-8NOcXZDR3w0TNj1+LZ7lzQAt7yDgspjOp2zk1bsbVls=";
-+    rev = "refs/tags/${version}";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2b6ryqDqZPs5VniLhCwA1/c9+3CT+JJrr3VwP3G6tpY=";
 +    hash = "sha256-BvXEXZlVbOmKBwnSBCDksUkbT7JPcMX48KZe/Gd5Y8Q=";
    };
  

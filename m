@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: 73.2 -> 74.2
-Date: Fri, 08 Mar 2024 20:03:25 +0000
-Message-ID: <290509.c1986343319@nixpkgs.nixlore.dev>
-In-Reply-To: <290509@nixpkgs.nixlore.dev>
-References: <290509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: fix nix derivation for build scripts
+Date: Fri, 08 Mar 2024 22:45:00 +0000
+Message-ID: <290297.rc1518387647@nixpkgs.nixlore.dev>
+In-Reply-To: <290297@nixpkgs.nixlore.dev>
+References: <290297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290509#issuecomment-1986343319
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290297#discussion_r1518387647
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/data/themes/catppuccin-gtk/create-theme.patch b/pkgs/data/themes/catppuccin-gtk/create-theme.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> +--- a/scripts/create_theme.py
+> ++++ b/scripts/create_theme.py
+> +@@ -10,7 +10,7 @@ from scripts.utils import replacetext, zip_multiple_folders
+> + from scripts.var import def_color_map, repo_dir, src_dir, theme_name, work_dir
+> + 
+> + 
+> +-def create_theme(types: List[str], accents: List[str], dest: str, link: bool = False, 
+> ++def create_theme(types: List[str], accents: List[str], dest: str, link: bool = False,
+
+What does this line do?

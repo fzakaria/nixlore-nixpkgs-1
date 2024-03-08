@@ -1,41 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.qiskit-optimization: 0.6.0 -> 0.6.1
-Date: Fri, 08 Mar 2024 16:45:49 +0000
-Message-ID: <294305.patch.5596224b59d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.ramlfications: 0.1.9 -> 0.2.2
+Date: Fri, 08 Mar 2024 16:45:50 +0000
+Message-ID: <294305.patch.992000c36fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/5596224b59d8a458b50992887a8bebf7d7b2baf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/992000c36fe71ac6de59764c57baaecc54e09362
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://qiskit.org/documentation/release_notes.html
 ---
- .../python-modules/qiskit-optimization/default.nix            | 4 ++--
+ pkgs/development/python-modules/ramlfications/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-optimization/default.nix b/pkgs/development/python-modules/qiskit-optimization/default.nix
-index f377a2b9caba..3e1d6b3e49e0 100644
---- a/pkgs/development/python-modules/qiskit-optimization/default.nix
-+++ b/pkgs/development/python-modules/qiskit-optimization/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/ramlfications/default.nix b/pkgs/development/python-modules/ramlfications/default.nix
+index 3c2be0da4792..2044e030c5ee 100644
+--- a/pkgs/development/python-modules/ramlfications/default.nix
++++ b/pkgs/development/python-modules/ramlfications/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-optimization";
--  version = "0.6.0";
-+  version = "0.6.1";
-   pyproject = true;
+   pname = "ramlfications";
+-  version = "0.1.9";
++  version = "0.2.2";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "qiskit";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-vVSFvLVjptSgGocGR6i1Fp0BSRaT3uBBxf0OrFaF9EQ=";
-+    hash = "sha256-kzEuICajlV8mgD0YLhwFJaDQVxYZo9jv3sr/r/P0VG0=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0xvnna7kaq4nm5nfnwcwbr5bcm2s532hgyp7kq4v9iivn48rrf3v";
++    sha256 = "sha256-wcQd5j74y7d0xFeWlwlhceZj95ixUmv5upnv/6Rl1ew=";
    };
  
-   postPatch = ''
+   meta = with lib; {

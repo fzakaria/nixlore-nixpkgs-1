@@ -1,28 +1,45 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] release-notes: update oil shell
-Date: Fri, 08 Mar 2024 11:31:43 +0000
-Message-ID: <294258.patch.c1a6b4015e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] oil{,s-for-unix}: add melkor333 as maintainer
+Date: Fri, 08 Mar 2024 11:31:44 +0000
+Message-ID: <294258.patch.1868ae718c55@nixpkgs.nixlore.dev>
 In-Reply-To: <294258@nixpkgs.nixlore.dev>
 References: <294258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294258/commits/c1a6b4015e18f33cc90282dd9bb961311139d1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294258/commits/1868ae718c55706ddcd968c6804f18d97fb2f2f6
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/oi/oil/package.nix           | 2 +-
+ pkgs/by-name/oi/oils-for-unix/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 22689868cf02..24ea61591d63 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -442,4 +442,4 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- - QtMultimedia has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
-   The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
+diff --git a/pkgs/by-name/oi/oil/package.nix b/pkgs/by-name/oi/oil/package.nix
+index d52ad513c264..48c9a4493786 100644
+--- a/pkgs/by-name/oi/oil/package.nix
++++ b/pkgs/by-name/oi/oil/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     ];
  
--- The oil shell is now using the c++ version by default. The python based build is still available as `oil-python`
-+- The oil shell's c++ version is now available as `oils-for-unix`. The python version is still available as `oil`
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ lheckemann alva ];
++    maintainers = with lib.maintainers; [ lheckemann alva melkor333 ];
+     changelog = "https://www.oilshell.org/release/${version}/changelog.html";
+   };
+ 
+diff --git a/pkgs/by-name/oi/oils-for-unix/package.nix b/pkgs/by-name/oi/oils-for-unix/package.nix
+index fe53dd13661b..a24f0dd48076 100644
+--- a/pkgs/by-name/oi/oils-for-unix/package.nix
++++ b/pkgs/by-name/oi/oils-for-unix/package.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.asl20;
+ 
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ lheckemann alva mkg20001 ];
++    maintainers = with lib.maintainers; [ lheckemann alva mkg20001 melkor333 ];
+     changelog = "https://www.oilshell.org/release/${version}/changelog.html";
+   };
+ 

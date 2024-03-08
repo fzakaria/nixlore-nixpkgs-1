@@ -1,19 +1,18 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotify-backup: init at 0-unstable-2023-02-24
-Date: Fri, 08 Mar 2024 17:08:54 +0000
-Message-ID: <293368.r1925372937@nixpkgs.nixlore.dev>
-In-Reply-To: <293368@nixpkgs.nixlore.dev>
-References: <293368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudcompare: creation of .desktop entry
+Date: Fri, 08 Mar 2024 17:24:03 +0000
+Message-ID: <293291.c1986106594@nixpkgs.nixlore.dev>
+In-Reply-To: <293291@nixpkgs.nixlore.dev>
+References: <293291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293368#pullrequestreview-1925372937
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293291#issuecomment-1986106594
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I agree with the PR, but to avoid breaking the desktop environment and confusing users relying on `.desktop` files, would it be possible to create the desktop entry within this PR ? It's quite trivial to do.
 
-nix files look good, build not tested
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+You're right. I removed it because the .desktop entries were introduced in unstable but it's better to keep them.
+I put them back.

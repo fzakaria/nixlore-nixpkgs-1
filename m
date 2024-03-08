@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlang: 0.4.1 -> 0.5.0
-Date: Fri, 08 Mar 2024 19:03:53 +0000
-Message-ID: <294102.merged.1709924633@nixpkgs.nixlore.dev>
-In-Reply-To: <294102@nixpkgs.nixlore.dev>
-References: <294102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 2.1.3 -> 2.1.4
+Date: Fri, 08 Mar 2024 19:07:24 +0000
+Message-ID: <294297.c1986252983@nixpkgs.nixlore.dev>
+In-Reply-To: <294297@nixpkgs.nixlore.dev>
+References: <294297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294102
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294297#issuecomment-1986252983
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25d267ce6e75981df68405af38fbe900ef556c18.
+Result of `nixpkgs-review pr 294297` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nom

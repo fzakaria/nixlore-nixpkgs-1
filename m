@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `alsa-ucm-conf` refers to `/bin/rm` and `/bin/mkdir`
-Date: Fri, 08 Mar 2024 01:22:54 +0000
-Message-ID: <294170.c1984882641@nixpkgs.nixlore.dev>
-In-Reply-To: <294170@nixpkgs.nixlore.dev>
-References: <294170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 5.0.0 -> 5.1.0
+Date: Fri, 08 Mar 2024 01:24:42 +0000
+Message-ID: <294165.r1923866421@nixpkgs.nixlore.dev>
+In-Reply-To: <294165@nixpkgs.nixlore.dev>
+References: <294165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294170#issuecomment-1984882641
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294165#pullrequestreview-1923866421
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/dell-xps-13-9320-microphone-not-working/40932/2
+Reviewed-by: numkem <numkem@users.noreply.github.com>

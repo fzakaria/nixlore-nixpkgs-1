@@ -1,49 +1,44 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixfmt-rfc-style: apply serokell/nixfmt#133
-Date: Fri, 08 Mar 2024 19:53:00 +0000
-Message-ID: <294342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixfmt-rfc-style: apply serokell/nixfmt#133
+Date: Fri, 08 Mar 2024 19:53:01 +0000
+Message-ID: <294342.patch.62a7cc559f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <294342@nixpkgs.nixlore.dev>
+References: <294342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294342/commits/62a7cc559f1bad91f951903760d03eae52182655
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes invocations of nixfmt in ci with `treefmt --fail-on-change`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nixfmt-rfc-style/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294342
-base-commit: 3a79a54aaf6f15c6b8fa3f445b11c85bf7ba7fa6
+diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
+index a11e2d29ff69..90e6dbf2e25d 100644
+--- a/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
++++ b/pkgs/by-name/ni/nixfmt-rfc-style/package.nix
+@@ -4,6 +4,7 @@
+   lib,
+   runCommand,
+   nixfmt-rfc-style,
++  fetchpatch,
+ }:
+ let
+   inherit (haskell.lib.compose) overrideCabal justStaticExecutables;
+@@ -13,6 +14,13 @@ let
+ 
+     passthru.updateScript = ./update.sh;
+ 
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/serokell/nixfmt/commit/ca9c8975ed671112fdfce94f2e9e2ad3de480c9a.patch";
++        hash = "sha256-UOSAYahSKBsqPMVcQJ3H26Eg2xpPAsNOjYMI6g+WTYU=";
++      })
++    ];
++
+     maintainers = lib.teams.formatter.members;
+ 
+     # These tests can be run with the following command.

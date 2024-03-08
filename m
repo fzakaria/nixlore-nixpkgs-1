@@ -1,46 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Fri, 08 Mar 2024 16:45:40 +0000
-Message-ID: <294305@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.pywaze: 0.5.1 -> 1.0.0
+Date: Fri, 08 Mar 2024 16:45:41 +0000
+Message-ID: <294305.patch.4d113fbcc136@nixpkgs.nixlore.dev>
+In-Reply-To: <294305@nixpkgs.nixlore.dev>
+References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/4d113fbcc136ad17a3785836fecb8218f0bc1bd5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bulk update of python packages, that includes major version bumps.
-
-### Known Issues:
-- [x] fonttools fails some tests; cc @sternenseemann 
-- [x] trio has a broken test environment
-- These packages are getting stuck on hydra
-  - [x] [asks](https://hydra.lossy.network/log/p6khini84wd0sidl8qmp91skf48pyi5r-python3.12-asks-3.0.0.drv) 
-  - [x] caldav
-  - [x] connexion
-  - [x] [pyinsteon](https://hydra.lossy.network/log/ig2gk6j3sizmrb0l6hnlvlisw81z5xby-python3.12-pyinsteon-1.5.3.drv)
-  - [ ] [clustershell](https://hydra.lossy.network/log/r6d056j02dv1kv3fy569bq1pjh56g000-python3.11-ClusterShell-1.9.2.drv)
-
-### Latest eval report
-
-- https://hydra.lossy.network/jobset/nixpkgs/python-updates
-- https://shells.darmstadt.ccc.de/~hexa/137.html
-
+https://github.com/eifinger/pywaze/releases/tag/v1.0.0
 ---
+ pkgs/development/python-modules/pywaze/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Closes #287619
-Closes #292435 
-Closes #292778
-Closes #285504
-Closes #282252
-Closes #282458
-Closes #283022
-Closes #287356
-Closes #292088
-Closes #292849
-Closes #285273
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294305
-base-commit: a2569dbec0e771c361f23d413b1ace61c3a7cc67
+diff --git a/pkgs/development/python-modules/pywaze/default.nix b/pkgs/development/python-modules/pywaze/default.nix
+index e3b8ab0bded4..70734fd59da3 100644
+--- a/pkgs/development/python-modules/pywaze/default.nix
++++ b/pkgs/development/python-modules/pywaze/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pywaze";
+-  version = "0.5.1";
++  version = "1.0.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "eifinger";
+     repo = "pywaze";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-r7ROEdgHdjXkveVUbuALHtwCX4IO0lwx9Zo3u6R9I58=";
++    hash = "sha256-n5W8TdZZJmT7SECXE8k6WK2lmCcucA6eLm+LZpojERo=";
+   };
+ 
+   postPatch = ''

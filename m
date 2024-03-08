@@ -1,47 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.ws4py: refactor
-Date: Fri, 08 Mar 2024 09:48:39 +0000
-Message-ID: <294248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.ws4py: refactor
+Date: Fri, 08 Mar 2024 09:48:40 +0000
+Message-ID: <294248.patch.6a90ca767f14@nixpkgs.nixlore.dev>
+In-Reply-To: <294248@nixpkgs.nixlore.dev>
+References: <294248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294248/commits/6a90ca767f142789427b278761622215ba90871f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ws4py/default.nix          | 48 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294248
-base-commit: d748d7d1a05a679c2279b343bec83056a2b0e4db
+diff --git a/pkgs/development/python-modules/ws4py/default.nix b/pkgs/development/python-modules/ws4py/default.nix
+index 6a1cde0a1a90..59dab76820c9 100644
+--- a/pkgs/development/python-modules/ws4py/default.nix
++++ b/pkgs/development/python-modules/ws4py/default.nix
+@@ -1,27 +1,53 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, mock, git
+-, cherrypy, gevent, tornado }:
++{ lib
++, buildPythonPackage
++, cherrypy
++, fetchPypi
++, gevent
++, git
++, mock
++, pytestCheckHook
++, pythonOlder
++, setuptools
++, tornado
++}:
+ 
+ buildPythonPackage rec {
+   pname = "ws4py";
+   version = "0.5.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "29d073d7f2e006373e6a848b1d00951a1107eb81f3742952be905429dc5a5483";
++    hash = "sha256-KdBz1/LgBjc+aoSLHQCVGhEH64HzdClSvpBUKdxaVIM=";
+   };
+ 
+-  nativeCheckInputs = [ pytest mock git ];
+-  propagatedBuildInputs = [ cherrypy gevent tornado ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    cherrypy
++    gevent
++    tornado
++  ];
++
++  nativeCheckInputs = [
++    git
++    mock
++    pytestCheckHook
++  ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
++  pythonImportsCheck = [
++    "ws4py"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://ws4py.readthedocs.org";
+     description = "A WebSocket package for Python";
+-    maintainers = [];
++    homepage = "https://ws4py.readthedocs.org";
++    changelog = "https://github.com/Lawouach/WebSocket-for-Python/blob/${version}/CHANGELOG.md";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
+   };
+ }

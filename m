@@ -1,58 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.soxr: 0.3.6 -> 0.3.7
-Date: Fri, 08 Mar 2024 16:46:35 +0000
-Message-ID: <294305.patch.9873223faf2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.sparse: 0.14.0 -> 0.15.1
+Date: Fri, 08 Mar 2024 16:46:36 +0000
+Message-ID: <294305.patch.3d3aad8cea66@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/9873223faf2c355bcf6de351fbede3cc01caa5ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/3d3aad8cea66eba9440b98e86d601fd27f8446ce
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://sparse.pydata.org/en/stable/changelog.html
 ---
- pkgs/development/python-modules/soxr/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sparse/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soxr/default.nix b/pkgs/development/python-modules/soxr/default.nix
-index b5d01a5ddbb2..b000900d3a7b 100644
---- a/pkgs/development/python-modules/soxr/default.nix
-+++ b/pkgs/development/python-modules/soxr/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
+index 9b02a1c222f4..1ecf340e975e 100644
+--- a/pkgs/development/python-modules/sparse/default.nix
++++ b/pkgs/development/python-modules/sparse/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , dask
+-, fetchpatch
+ , fetchPypi
+ , numba
+ , numpy
+@@ -12,25 +11,16 @@
  
  buildPythonPackage rec {
-   pname = "soxr";
--  version = "0.3.6";
-+  version = "0.3.7";
-   format = "pyproject";
+   pname = "sparse";
+-  version = "0.14.0";
++  version = "0.15.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-@@ -27,9 +27,14 @@ buildPythonPackage rec {
-     repo = "python-soxr";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-H2sueQq32o/9EHENANKVoiWlFoSF88P0LZ7DfEh/Esg=";
-+    hash = "sha256-HGtoMfMQ5/2iEIFtik7mCrSxFnLXkSSx2W8wBul0+jk=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-X1gno39s1vZzClQfmUyVxgo64jKeAfS6Ic7VM5rqAJg=";
++    hash = "sha256-lzrcuIqNuOPYBHlTMx4m0/ZKVlf5tGprhZxHZjw+75k=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "SYS_LIBSOXR = False" "SYS_LIBSOXR = True"
-+  '';
-+
-   nativeBuildInputs = [
-     cython_3
-     gnutar
-@@ -39,6 +44,10 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
-+  buildInputs = [
-+    libsoxr
-+  ];
-+
-   pythonImportsCheck = [
-     "soxr"
-   ];
+-  patches = [
+-    # https://github.com/pydata/sparse/issues/594
+-    (fetchpatch {
+-      name = "fix-test.patch";
+-      url = "https://github.com/pydata/sparse/commit/a55651d630efaea6fd2758d083c6d02333b0eebe.patch";
+-      hash = "sha256-Vrx7MDlKtA8fOuFZenEkvgA70Hzm+p/4SPZuCvwtLuo=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     numba
+     numpy

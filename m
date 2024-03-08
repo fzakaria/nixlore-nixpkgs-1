@@ -1,20 +1,17 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Inventree
-Date: Fri, 08 Mar 2024 08:04:12 +0000
-Message-ID: <291436.c1985226345@nixpkgs.nixlore.dev>
-In-Reply-To: <291436@nixpkgs.nixlore.dev>
-References: <291436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.16.9 -> 1.16.11
+Date: Fri, 08 Mar 2024 09:34:01 +0000
+Message-ID: <291128.c1985357680@nixpkgs.nixlore.dev>
+In-Reply-To: <291128@nixpkgs.nixlore.dev>
+References: <291128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291436#issuecomment-1985226345
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291128#issuecomment-1985357680
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/Gigahawk/nixos-inventree might be of interest here. Tagging @Gigahawk too.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-For what it's worth I've been running this in Dev mode for a bit and it seems fine, though it is definitely very janky.
-
-Config that I'm running right now
-https://github.com/Gigahawk/nixos-config/blob/23c11a0fbbb11ada0f4919e923a9482bf5b79a53/hosts/virtualbox/configuration.nix#L21
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3599

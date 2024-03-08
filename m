@@ -1,41 +1,34 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `alsa-ucm-conf` refers to `/bin/rm` and `/bin/mkdir`
-Date: Fri, 08 Mar 2024 01:11:33 +0000
-Message-ID: <294170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hurry-filesize: init at 0.9
+Date: Fri, 08 Mar 2024 01:14:23 +0000
+Message-ID: <294132.rc1517044577@nixpkgs.nixlore.dev>
+In-Reply-To: <294132.patch.e5693c35e1f7@nixpkgs.nixlore.dev>
+References: <294132@nixpkgs.nixlore.dev> <294132.patch.e5693c35e1f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294170
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294132#discussion_r1517044577
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/python-modules/hurry-filesize/default.nix b/pkgs/development/python-modules/hurry-filesize/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +, pythonOlder
+> +
+> +, setuptools
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "hurry.filesize";
 
-To fix this bug  #294048 (problem with microphone), I needed to run `sudo alsactl init`. Unfortunately, this fails as it tries to access `/bin/rm` and `/bin/mkdir`. Manually linking it like:
+```suggestion
+  pname = "hurry-filesize";
 ```
-$ sudo ln -s /run/current-system/sw/bin/rm /bin
-$ sudo ln -s /run/current-system/sw/bin/mkdir /bin
-```
-make i work… but it is not really the way NixOs works ^^'
+Please use `-` instead.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `sudo alsactl init` (you might want to backup the alsa configuration, as I guess it can reinitialize some configuration?)
+> Attribute names in python-packages.nix as well as pnames should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This means that characters should be converted to lowercase and . and _ should be replaced by a single - (foo-bar-baz instead of Foo__Bar.baz). If necessary, pname has to be given a different value within fetchPypi.
 
-### Notify maintainers
-
-@AndersonTorres 
-
-### Metadata
-From NixOs 23.11 b8697e57f10292a6165a20f03d2f42920dfaf973
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/294170
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines

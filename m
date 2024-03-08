@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.tifffile: 2023.9.26 -> 2024.2.12
-Date: Fri, 08 Mar 2024 16:47:10 +0000
-Message-ID: <294305.patch.d33eac728eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.tiledb: 0.24.0 -> 0.26.2
+Date: Fri, 08 Mar 2024 16:47:11 +0000
+Message-ID: <294305.patch.e51fcfe76ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/d33eac728eeec5dfa9830ab6f5f74e9c431203f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/e51fcfe76ab8619c49ae7b6fd03a883e4c5eec39
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cgohlke/tifffile/blob/v2024.2.12/CHANGES.rst
 ---
- pkgs/development/python-modules/tifffile/default.nix | 4 ++--
+ pkgs/development/python-modules/tiledb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
-index 20858e870c73..30d99043f04c 100644
---- a/pkgs/development/python-modules/tifffile/default.nix
-+++ b/pkgs/development/python-modules/tifffile/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
+index d7c724ab25d2..2c9fab82000c 100644
+--- a/pkgs/development/python-modules/tiledb/default.nix
++++ b/pkgs/development/python-modules/tiledb/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "tifffile";
--  version = "2023.9.26";
-+  version = "2024.2.12";
+   pname = "tiledb";
+-  version = "0.24.0";
++  version = "0.26.2";
    format = "setuptools";
  
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Z+NV5Flaqzl/hAXQSv4bSufG9ipE4i2TP+4aVxpIx64=";
-+    hash = "sha256-SSCj7I6OAD5nPTxlMYY8me7dVw0bi34UHAcu14/4Aw0=";
+   src = fetchFromGitHub {
+     owner = "TileDB-Inc";
+     repo = "TileDB-Py";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EcWqh/xFyFvTuyzsPuAkT67O0y8TPWt2MvXVPnaQzrg=";
++    hash = "sha256-8c1l4zoD44SjaOUXlFUSho/y7oMNOEVM9ZlnRs1irV8=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [

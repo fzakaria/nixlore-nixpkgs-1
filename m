@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-rfc-style: apply serokell/nixfmt#133
-Date: Fri, 08 Mar 2024 19:56:40 +0000
-Message-ID: <294342.c1986334065@nixpkgs.nixlore.dev>
-In-Reply-To: <294342@nixpkgs.nixlore.dev>
-References: <294342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] GNOME 45 updates (2024-03-03)
+Date: Fri, 08 Mar 2024 19:59:02 +0000
+Message-ID: <294294.c1986337936@nixpkgs.nixlore.dev>
+In-Reply-To: <294294@nixpkgs.nixlore.dev>
+References: <294294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294342#issuecomment-1986334065
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294294#issuecomment-1986337936
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ironically, the indentation of the fetchpatch invocation looks a bit off.
+@ofborg eval

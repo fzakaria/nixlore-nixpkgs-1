@@ -1,37 +1,38 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.53 -> 550.40.55
-Date: Fri, 08 Mar 2024 17:12:41 +0000
-Message-ID: <294313.patch.93aafcf1fb86@nixpkgs.nixlore.dev>
-In-Reply-To: <294313@nixpkgs.nixlore.dev>
-References: <294313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fiona: 1.9.5 -> 1.9.6
+Date: Fri, 08 Mar 2024 17:12:54 +0000
+Message-ID: <294306.c1986088476@nixpkgs.nixlore.dev>
+In-Reply-To: <294306@nixpkgs.nixlore.dev>
+References: <294306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294313/commits/93aafcf1fb86462cceabc57643cd4ba3bea75552
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294306#issuecomment-1986088476
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 294306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 132f46bf649d..449ff8042a70 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -66,11 +66,11 @@ rec {
-   # Vulkan developer beta driver
-   # See here for more information: https://developer.nvidia.com/vulkan-driver
-   vulkan_beta = generic rec {
--    version = "550.40.53";
-+    version = "550.40.55";
-     persistencedVersion = "550.54.14";
-     settingsVersion = "550.54.14";
--    sha256_64bit = "sha256-ZA5pb1xjzDyEBrf3UYHta4T9laCOCW7LHJwhcdjw6MA=";
--    openSha256 = "sha256-p4FL0j9Ev4SJ3YcjfhFLxbMbc77dBblkrTYK50+OYqA=";
-+    sha256_64bit = "sha256-i9FYgSZW0vLMEORg16+LxFBOacXXrAfWKbtCFuD8+IQ=";
-+    openSha256 = "sha256-slb058rNKk/TEltGkdw6Shn/3SF3kjgsXQc8IyFMUB8=";
-     settingsSha256 = "sha256-m2rNASJp0i0Ez2OuqL+JpgEF0Yd8sYVCyrOoo/ln2a4=";
-     persistencedSha256 = "sha256-XaPN8jVTjdag9frLPgBtqvO/goB5zxeGzaTU0CdL6C4=";
-     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+  20 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist

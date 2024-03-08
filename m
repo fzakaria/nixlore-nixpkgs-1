@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.86.2 -> 1.87.1
-Date: Fri, 08 Mar 2024 07:38:27 +0000
-Message-ID: <294151.merged.1709883507@nixpkgs.nixlore.dev>
-In-Reply-To: <294151@nixpkgs.nixlore.dev>
-References: <294151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.yzhang.markdown-all-in-one: 3.5.1 -> 3.6.2
+Date: Fri, 08 Mar 2024 07:39:44 +0000
+Message-ID: <294124.r1924259404@nixpkgs.nixlore.dev>
+In-Reply-To: <294124@nixpkgs.nixlore.dev>
+References: <294124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294124#pullrequestreview-1924259404
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df25e2dc0bd4085fb03d422b146fc846cdd00ca5.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

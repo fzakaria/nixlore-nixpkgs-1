@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.sphinx-automodapi: 0.16.0 -> 0.17.0
-Date: Fri, 08 Mar 2024 16:46:40 +0000
-Message-ID: <294305.patch.9eae35977025@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.sphinxcontrib-applehelp: 1.0.7 -> 1.0.8
+Date: Fri, 08 Mar 2024 16:46:41 +0000
+Message-ID: <294305.patch.110fe6beb9d3@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/9eae3597702514f7166e0f8e1b1088277c1e0327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/110fe6beb9d397488efe633dd9c7a59ccd2fee69
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-automodapi/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sphinxcontrib-applehelp/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-automodapi/default.nix b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-index bc74fae5491e..e8e888204113 100644
---- a/pkgs/development/python-modules/sphinx-automodapi/default.nix
-+++ b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-@@ -14,15 +14,15 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
+index 8a47fc39c5d7..b5b52c92912e 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
+@@ -7,7 +7,7 @@
  
  buildPythonPackage rec {
-   pname = "sphinx-automodapi";
--  version = "0.16.0";
-+  version = "0.17.0";
+   pname = "sphinxcontrib-applehelp";
+-  version = "1.0.7";
++  version = "1.0.8";
    pyproject = true;
-   disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "astropy";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-ecOwBtJBkGsBShMG5fK22V1EHLe6pCmOdHPrS/k6rno=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Suu81pWUIwIgp/iTaYambuYRTkC7njP6n5RWZscugnk=";
-     leaveDotGit = true;
+   disabled = pythonOlder "3.9";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "sphinxcontrib_applehelp";
+     inherit version;
+-    hash = "sha256-Of3I12LTOwGn2PAmo7fXFWPqO3J4fV8ArYRlvZ1t+/o=";
++    hash = "sha256-xApPlvN3bEOT2TNBIFOWL6wrhPTJmnmCukLglXanBhk=";
    };
  
+   nativeBuildInputs = [

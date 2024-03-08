@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vkd3d: 1.10 -> 1.12
+Subject: [PATCH 3/3] zeal: set meta.mainProgram
 Date: Fri, 08 Mar 2024 20:39:24 +0000
-Message-ID: <294280.c1986385226@nixpkgs.nixlore.dev>
-In-Reply-To: <294280@nixpkgs.nixlore.dev>
-References: <294280@nixpkgs.nixlore.dev>
+Message-ID: <294352.patch.ebbffdfd9d26@nixpkgs.nixlore.dev>
+In-Reply-To: <294352@nixpkgs.nixlore.dev>
+References: <294352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294280#issuecomment-1986385226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294352/commits/ebbffdfd9d260750083d2756ee1161edbe5d282a
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+---
+ pkgs/data/documentation/zeal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3605
+diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
+index 18f4d1319739..3dd2f1c02c94 100644
+--- a/pkgs/data/documentation/zeal/default.nix
++++ b/pkgs/data/documentation/zeal/default.nix
+@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/zealdocs/zeal/releases";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ peterhoeg AndersonTorres ];
++    mainProgram = "zeal";
+     inherit (qtbase.meta) platforms;
+   };
+ })

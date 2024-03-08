@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2023.02.27.00 -> 2024.01.08.00
-Date: Thu, 07 Mar 2024 11:11:41 +0000
-Message-ID: <281047.closed.1709809901@nixpkgs.nixlore.dev>
-In-Reply-To: <281047@nixpkgs.nixlore.dev>
-References: <281047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-dependency: 0.5.1 -> 0.6.0
+Date: Fri, 08 Mar 2024 13:36:58 +0000
+Message-ID: <280984.merged.1709905018@nixpkgs.nixlore.dev>
+In-Reply-To: <280984@nixpkgs.nixlore.dev>
+References: <280984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281047
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280984
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as e4035090b1b1f6ad08b54413ed01b5ac528a491f.

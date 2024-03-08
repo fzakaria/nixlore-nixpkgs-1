@@ -1,39 +1,56 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_pango:_1.51.0_=E2=86=92_1.51.2?=
-Date: Fri, 08 Mar 2024 15:58:59 +0000
-Message-ID: <294294.patch.8fecf8f41122@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] glib-networking: disable pkcs11 tests
+Date: Fri, 08 Mar 2024 15:59:00 +0000
+Message-ID: <294294.patch.0c9c3b70b298@nixpkgs.nixlore.dev>
 In-Reply-To: <294294@nixpkgs.nixlore.dev>
 References: <294294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294294/commits/8fecf8f411228aacd63669a72af14d8f241738fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294294/commits/0c9c3b70b29878f8eee7509cf93be746f64ee759
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pango/-/compare/1.51.1...1.51.2
 ---
- pkgs/development/libraries/pango/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/glib-networking/default.nix           |  6 ++++++
+ .../glib-networking/disable-pkcs11-tests.patch      | 13 +++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/libraries/glib-networking/disable-pkcs11-tests.patch
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index fc722257a9c1..34288773705a 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 828a00ecda64..39e17a894cb7 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
+     })
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pango";
--  version = "1.51.0";
-+  version = "1.51.2";
+     ./installed-tests-path.patch
++
++    # pkcs11 tests provide a relative path that gnutls of course isn't able to
++    # load, resulting in test failures
++    # https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.78.1/tls/tests/certificate.c#L926
++    # https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.78.1/tls/tests/connection.c#L3380
++    ./disable-pkcs11-tests.patch
+   ];
  
-   outputs = [ "bin" "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
-     url = with finalAttrs; "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "dO/BCa5vkDu+avd+qirGCUuO4kWi4j8TKnqPCGLRqfU=";
-+    sha256 = "sha256-PbpAfytfwRfhkvMCXwocyO3B/ZuTSxxXiyuXNCE5QVo=";
-   };
- 
-   depsBuildBuild = [
+   strictDeps = true;
+diff --git a/pkgs/development/libraries/glib-networking/disable-pkcs11-tests.patch b/pkgs/development/libraries/glib-networking/disable-pkcs11-tests.patch
+new file mode 100644
+index 000000000000..43a37878b56c
+--- /dev/null
++++ b/pkgs/development/libraries/glib-networking/disable-pkcs11-tests.patch
+@@ -0,0 +1,13 @@
++diff --git a/meson.build b/meson.build
++index 0b3b8c0..7f6ce09 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -86,7 +86,7 @@ if gnutls_dep.found()
++   backends += ['gnutls']
++   # test-specific, maybe move to tls/tests
++   if cc.has_function('gnutls_pkcs11_init', prefix: '#include <gnutls/pkcs11.h>', dependencies: gnutls_dep)
++-    config_h.set10('HAVE_GNUTLS_PKCS11', true)
+++    config_h.set10('HAVE_GNUTLS_PKCS11', false)
++   endif
++ endif
++ 

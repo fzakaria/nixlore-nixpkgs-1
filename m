@@ -1,17 +1,29 @@
-From: "7FM" <7FM@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: set NIX_SSL_CERT_FILE in image
-Date: Thu, 07 Mar 2024 22:40:19 +0000
-Message-ID: <292259.c1984680848@nixpkgs.nixlore.dev>
-In-Reply-To: <292259@nixpkgs.nixlore.dev>
-References: <292259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xdxf2html: init at 0.1.0
+Date: Fri, 08 Mar 2024 01:37:26 +0000
+Message-ID: <292351.rc1517057338@nixpkgs.nixlore.dev>
+In-Reply-To: <292351.patch.75ab20038936@nixpkgs.nixlore.dev>
+References: <292351@nixpkgs.nixlore.dev> <292351.patch.75ab20038936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292259#issuecomment-1984680848
-X-GitHub-Login: 7FM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292351#discussion_r1517057338
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @7FM Since you reported the issue, could you just double-check that this PR fixes it? :)
+> diff --git a/pkgs/development/python-modules/xdxf2html/default.nix b/pkgs/development/python-modules/xdxf2html/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-u2UaEALzD583+hbgwTItQOdGQ6GIhdVy79C2gfJwzlI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
 
-I can confirm that it works.
+```suggestion
+  build-system = [
+```

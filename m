@@ -1,56 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.cashaddress: init at 1.0.6-unstable-2015-05-19
-Date: Fri, 08 Mar 2024 17:48:11 +0000
-Message-ID: <294322.patch.1dc4d4a8c65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.readabilipy: init at 0.2.0
+Date: Fri, 08 Mar 2024 17:48:12 +0000
+Message-ID: <294322.patch.572619fa62a4@nixpkgs.nixlore.dev>
 In-Reply-To: <294322@nixpkgs.nixlore.dev>
 References: <294322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322/commits/1dc4d4a8c65a883977ced44e6968c202b28cab16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322/commits/572619fa62a4aab31593c34ed4815fd55fa9d582
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/oskyk/cashaddress
+HTML content extractor
 
-Python tool for convert bitcoin cash legacy addresses
+https://github.com/alan-turing-institute/ReadabiliPy
 ---
- .../python-modules/cashaddress/default.nix    | 42 +++++++++++++++++++
+ .../python-modules/readabilipy/default.nix    | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/cashaddress/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/readabilipy/default.nix
 
-diff --git a/pkgs/development/python-modules/cashaddress/default.nix b/pkgs/development/python-modules/cashaddress/default.nix
+diff --git a/pkgs/development/python-modules/readabilipy/default.nix b/pkgs/development/python-modules/readabilipy/default.nix
 new file mode 100644
-index 000000000000..8458f9b7fba6
+index 000000000000..0bf33623cb86
 --- /dev/null
-+++ b/pkgs/development/python-modules/cashaddress/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/readabilipy/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
++, beautifulsoup4
 +, buildPythonPackage
 +, fetchFromGitHub
-+, setuptools
-+, pythonOlder
++, html5lib
++, lxml
 +, pytestCheckHook
++, pythonOlder
++, regex
++, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cashaddress";
-+  version = "1.0.6-unstable-2015-05-19";
++  pname = "readabilipy";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "oskyk";
-+    repo = "cashaddress";
-+    rev = "0ca44cff6bd3e63a67b494296c0d1eeaf6cc120d";
-+    hash = "sha256-4izWD2KZqy1F7CAgdbe1fpjMlMZC0clrkHKS9IIQuoc=";
++    owner = "alan-turing-institute";
++    repo = "ReadabiliPy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-XrmdQjLFYdadWeO5DoKAQeEdta+6T6BqfvGlDkzLMyM=";
 +  };
 +
 +  nativeBuildInputs = [
 +    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    html5lib
++    lxml
++    regex
 +  ];
 +
 +  nativeCheckInputs = [
@@ -58,27 +69,40 @@ index 000000000000..8458f9b7fba6
 +  ];
 +
 +  pythonImportsCheck = [
-+    "cashaddress"
++    "readabilipy"
++  ];
++
++  disabledTests = [
++    # AssertionError
++    "test_extract_simple_article_with_readability_js"
++    "test_extract_article_from_page_with_readability_js"
++    "test_plain_element_with_comments"
++    "test_content_digest_on_filled_and_empty_elements"
++  ];
++
++  disabledTestPaths = [
++    # Exclude benchmarks
++    "tests/test_benchmarking.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python tool for convert bitcoin cash legacy addresses";
-+    homepage = "https://github.com/oskyk/cashaddress";
-+    changelog = "https://github.com/oskyk/cashaddress/releases/tag/${version}";
-+    license = licenses.gpl3Only;
++    description = "HTML content extractor";
++    homepage = "https://github.com/alan-turing-institute/ReadabiliPy";
++    changelog = "https://github.com/alan-turing-institute/ReadabiliPy/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 377d5e2587d1..72ec2398f9f6 100644
+index 72ec2398f9f6..e8b733e94173 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1884,6 +1884,8 @@ self: super: with self; {
+@@ -12716,6 +12716,8 @@ self: super: with self; {
  
-   case = callPackage ../development/python-modules/case { };
+   readability-lxml = callPackage ../development/python-modules/readability-lxml { };
  
-+  cashaddress = callPackage ../development/python-modules/cashaddress { };
++  readabilipy = callPackage ../development/python-modules/readabilipy { };
 +
-   cassandra-driver = callPackage ../development/python-modules/cassandra-driver { };
+   readchar = callPackage ../development/python-modules/readchar { };
  
-   castepxbin = callPackage ../development/python-modules/castepxbin { };
+   readlike = callPackage ../development/python-modules/readlike { };

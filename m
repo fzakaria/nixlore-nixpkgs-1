@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.tempora: 5.5.0 -> 5.5.1
-Date: Fri, 08 Mar 2024 16:46:58 +0000
-Message-ID: <294305.patch.e58549040ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.tensorboard: 2.16.0 -> 2.16.2
+Date: Fri, 08 Mar 2024 16:46:59 +0000
+Message-ID: <294305.patch.64ff44d16514@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/e58549040ed00fa86dd1758c96f7dc4fdf5fe1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/64ff44d1651445f5e3e2beec4f1e4b415e03d9d9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jaraco/tempora/blob/v5.5.1/NEWS.rst
+https://github.com/tensorflow/tensorboard/blob/2.16.2/RELEASE.md
 ---
- pkgs/development/python-modules/tempora/default.nix | 4 ++--
+ pkgs/development/python-modules/tensorboard/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
-index 591cf9e3555f..1d2bdbaba8fa 100644
---- a/pkgs/development/python-modules/tempora/default.nix
-+++ b/pkgs/development/python-modules/tempora/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index af45054bac42..9fdc3bb71192 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "tempora";
--  version = "5.5.0";
-+  version = "5.5.1";
-   format = "pyproject";
+   pname = "tensorboard";
+-  version = "2.16.0";
++  version = "2.16.2";
+   format = "wheel";
+   disabled = pythonOlder "3.9";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-E+T8yZfQUJwzBtaEHwPpOBt+Xkayvr+ukVGvkAhfDCY=";
-+    hash = "sha256-ortR4hIZdtkxNHs+QzkXw2S4P91fZO8nM2yGW/H7D3U=";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     inherit pname version format;
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-JjuQmiAJyzp52qar5kwXhcwxfCWlTk2y/stkKf/FTFg=";
++    hash = "sha256-nytOfa2GZnYVwOXNBy8eqEA/wDKimfAHLW90hVd1zEU=";
    };
  
    nativeBuildInputs = [

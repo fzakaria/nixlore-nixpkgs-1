@@ -1,27 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: actually document `lib.customisation.makeScope`
-Date: Fri, 08 Mar 2024 21:10:01 +0000
-Message-ID: <294194.rc1518298218@nixpkgs.nixlore.dev>
-In-Reply-To: <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
-References: <294194@nixpkgs.nixlore.dev> <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aionotion: 2024.02.2 -> 2024.03.0
+Date: Fri, 08 Mar 2024 21:11:34 +0000
+Message-ID: <294268.merged.1709932294@nixpkgs.nixlore.dev>
+In-Reply-To: <294268@nixpkgs.nixlore.dev>
+References: <294268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294194#discussion_r1518298218
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294268
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -306,18 +306,117 @@ rec {
-> [...]
-> +
-> +    # Inputs
-> +
-> +    1. `newScope` (`AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a`)
-> +
-> +       A function that takes an attribute set `attrs` and returns what ends up as `callPackage` in the output.
-> +
-> +       Typical values are `callPackageWith` or `(makeScope callPackageWith f).newScope`.
-
-also `pkgs.newScope`, yeah?
+Merged into master as b1b24fdc27ceaca28dbfd51a7369b9ecb16a05e3.

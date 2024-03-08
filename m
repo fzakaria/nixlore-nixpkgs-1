@@ -1,26 +1,59 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] KDE PIM fixes, attempt #again
-Date: Fri, 08 Mar 2024 14:29:51 +0000
-Message-ID: <294256.rc1517788985@nixpkgs.nixlore.dev>
-In-Reply-To: <294256.rc1517782086@nixpkgs.nixlore.dev>
-References: <294256@nixpkgs.nixlore.dev> <294256.rc1517782086@nixpkgs.nixlore.dev>
+Subject: Re: `alsa-ucm-conf` refers to `/bin/rm` and `/bin/mkdir`
+Date: Fri, 08 Mar 2024 14:35:06 +0000
+Message-ID: <294170.c1985803367@nixpkgs.nixlore.dev>
+In-Reply-To: <294170@nixpkgs.nixlore.dev>
+References: <294170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294256#discussion_r1517788985
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294170#issuecomment-1985803367
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/akonadi/default.nix b/pkgs/kde/gear/akonadi/default.nix
-> @@ -22,4 +22,10 @@ mkKdeDerivation {
->  
->    extraNativeBuildInputs = [qttools shared-mime-info];
->    extraBuildInputs = [kaccounts-integration accounts-qt xz mariadb];
-> +
-> +  # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
-> +  postFixup = ''
-> +    mkdir -p $out/nix-support
-> +    echo "${mariadb}" > $out/nix-support/depends
+Hum, I don't think I made anything crazy. The errors and proof that the fix works:
+```
 
-Out, it wants the binaries
+[root@bestos:/home/leo]# cat /etc/nixos/flake.lock | rg nixpkgs_2 -C 6
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1709569716,
+        "narHash": "sha256-iOR44RU4jQ+YPGrn+uQeYAp7Xo7Z/+gT+wXJoGxxLTY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "617579a787259b9a6419492eaac670a5f7663917",
+--
+    },
+    "root": {
+      "inputs": {
+        "nix-index-database": "nix-index-database",
+        "nix-software-center": "nix-software-center",
+        "nixos-hardware": "nixos-hardware",
+        "nixpkgs": "nixpkgs_2",
+        "nixpkgsmusescorethree": "nixpkgsmusescorethree"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+
+[root@bestos:/home/leo]# alsactl init
+alsa-lib main.c:846:(execute_sequence) exec '/bin/rm -rf /var/lib/alsa/card0.conf.d' failed (exit code 1)
+
+[root@bestos:/home/leo]# ln -s /var/run/current-system/sw/bin/rm /bin
+
+[root@bestos:/home/leo]# alsactl init
+alsa-lib main.c:846:(execute_sequence) exec '/bin/mkdir -p -m 0755 /var/lib/alsa/card0.conf.d' failed (exit code 1)
+
+[root@bestos:/home/leo]# ln -s /var/run/current-system/sw/bin/mkdir /bin
+
+[root@bestos:/home/leo]# alsactl init
+
+```

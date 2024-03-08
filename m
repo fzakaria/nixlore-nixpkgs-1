@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.shap: 0.43.0 -> 0.44.1
-Date: Fri, 08 Mar 2024 16:46:24 +0000
-Message-ID: <294305.patch.1ffe18e96460@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.shaperglot: 0.3.1 -> 0.5.0
+Date: Fri, 08 Mar 2024 16:46:25 +0000
+Message-ID: <294305.patch.4d2eba0f9273@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/1ffe18e964608a8b642024eeab9020b8c1e3e3e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/4d2eba0f9273919043ca0bceb76f5a52f1a2d93b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/slundberg/shap/releases/tag/v0.44.1
 ---
- pkgs/development/python-modules/shap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/shaperglot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
-index cd51a145b67e..91d6d098caa3 100644
---- a/pkgs/development/python-modules/shap/default.nix
-+++ b/pkgs/development/python-modules/shap/default.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/development/python-modules/shaperglot/default.nix b/pkgs/development/python-modules/shaperglot/default.nix
+index f1ea7e5a723a..e7acbba7bbb3 100644
+--- a/pkgs/development/python-modules/shaperglot/default.nix
++++ b/pkgs/development/python-modules/shaperglot/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "shap";
--  version = "0.43.0";
-+  version = "0.44.1";
-   pyproject = true;
+   pname = "shaperglot";
+-  version = "0.3.1";
++  version = "0.5.0";
  
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "slundberg";
-     repo = "shap";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ylkpXhaLXsQiu6YMC3pUtlicptQmtjITzW+ydinB4ls=";
-+    hash = "sha256-pC201Q/i3UAuJPZw0H+giebhJKVTmmKfxhFdonmkxtI=";
+   # PyPI source tarballs omit tests, fetch from Github instead
+   src = fetchFromGitHub {
+     owner = "googlefonts";
+     repo = "shaperglot";
+-    rev = "v${version}";
+-    hash = "sha256-29MzD42rgh+7n/0kjqKGDxXPnUEvj/xxEIKWZg03pxw=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jmYB1tsMMpFs0X/FW3z9el2nFr8De2jR1dO658w7U4Q=";
    };
  
-   nativeBuildInputs = [
+   pyproject = true;

@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.iocsearcher: init at 2.3-unstable-2024-03-04
-Date: Fri, 08 Mar 2024 17:53:16 +0000
-Message-ID: <294322.c1986148370@nixpkgs.nixlore.dev>
-In-Reply-To: <294322@nixpkgs.nixlore.dev>
-References: <294322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.7.7-zen1 -> 6.7.9-zen1 ; linuxKernel.kernels.linux_lqx: 6.7.6-lqx1 -> 6.7.9-lqx1
+Date: Fri, 08 Mar 2024 17:58:58 +0000
+Message-ID: <294300.merged.1709920738@nixpkgs.nixlore.dev>
+In-Reply-To: <294300@nixpkgs.nixlore.dev>
+References: <294300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322#issuecomment-1986148370
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294300
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- iocsearcher (python311Packages.iocsearcher)
-- iocsearcher.dist (python311Packages.iocsearcher.dist)
-- python311Packages.cashaddress
-- python311Packages.cashaddress.dist
-- python311Packages.readabilipy
-- python311Packages.readabilipy.dist
-- python312Packages.cashaddress
-- python312Packages.cashaddress.dist
-- python312Packages.iocsearcher
-- python312Packages.iocsearcher.dist
-- python312Packages.readabilipy
-- python312Packages.readabilipy.dist
+Merged into master as 97c798f9d2e5d8aa59f12c91e526f6f3076115a4.

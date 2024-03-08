@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] time-decode: 6.1.0 -> 7.0.2
-Date: Fri, 08 Mar 2024 09:41:18 +0000
-Message-ID: <294246.c1985368308@nixpkgs.nixlore.dev>
-In-Reply-To: <294246@nixpkgs.nixlore.dev>
-References: <294246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsc: 2.8.5 -> 2.8.6
+Date: Fri, 08 Mar 2024 09:42:26 +0000
+Message-ID: <294175.merged.1709890946@nixpkgs.nixlore.dev>
+In-Reply-To: <294175@nixpkgs.nixlore.dev>
+References: <294175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294246#issuecomment-1985368308
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294175
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- time-decode
-- time-decode.dist
+Merged into master as a5461b14c6bb77245280b60f88f6fd777e6abf6f.

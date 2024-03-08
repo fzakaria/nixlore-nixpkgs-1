@@ -1,17 +1,17 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh PasswordAuthentication should default to "false"
-Date: Fri, 08 Mar 2024 05:47:23 +0000
-Message-ID: <279808.c1985076426@nixpkgs.nixlore.dev>
-In-Reply-To: <279808@nixpkgs.nixlore.dev>
-References: <279808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rc-9front: introduce package tests & do not assume /usr/bin/env and import from coreutils
+Date: Fri, 08 Mar 2024 15:56:32 +0000
+Message-ID: <279676.c1985945795@nixpkgs.nixlore.dev>
+In-Reply-To: <279676@nixpkgs.nixlore.dev>
+References: <279676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279808#issuecomment-1985076426
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279676#issuecomment-1985945795
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug tracking a "hardened" ssh profile is #193407 .
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Would it be safe to update some of these defaults on a `system.stateVersion` change? Then it's only new installs and people who know what they're doing who would be getting the new default.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3603

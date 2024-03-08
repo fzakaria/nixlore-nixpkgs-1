@@ -1,17 +1,19 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Allow redeploying to interactive tests
-Date: Fri, 08 Mar 2024 18:33:52 +0000
-Message-ID: <281331.c1986207967@nixpkgs.nixlore.dev>
-In-Reply-To: <281331@nixpkgs.nixlore.dev>
-References: <281331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyspersecond: init at 8.9
+Date: Fri, 08 Mar 2024 21:26:34 +0000
+Message-ID: <281495.c1986442216@nixpkgs.nixlore.dev>
+In-Reply-To: <281495@nixpkgs.nixlore.dev>
+References: <281495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#issuecomment-1986207967
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281495#issuecomment-1986442216
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not complexity that leads to the slow iteration time, it's the time to restart the VM and spin up all the services again. For some tests this is quick, but for others it can be slow and there's not much we can do to change that if the test needs services that are slow to start.
+Thank you for your work! Some suggestions:
 
-There's also the issue of: if I am running the interactive driver, and making stateful changes to test things out, and then I want to make a change to the configuration and test that out, I now have to redo all of the stateful changes I made. It's a question of workflow getting disrupted.
+- KeysPerSecond v8.9 has been released.
+- Add the flag `-Dsun.java2d.opengl=true` in the command wrapper; otherwise, the background color cannot be translucent.
+- Could you please also add a desktop entry?

@@ -1,33 +1,25 @@
-From: "Peter Becich" <peterbecich@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-cabal-hashes: 2024-02-12T23:23:22Z->2024-03-08T00:51:13Z
-Date: Fri, 08 Mar 2024 03:05:28 +0000
-Message-ID: <294195.patch.3c5c7e0e069e@nixpkgs.nixlore.dev>
-In-Reply-To: <294195@nixpkgs.nixlore.dev>
-References: <294195@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dotnetCorePackages.dotnet_8.vmr.x86_64-darwin
+Date: Fri, 08 Mar 2024 03:14:41 +0000
+Message-ID: <294088.c1984970463@nixpkgs.nixlore.dev>
+In-Reply-To: <294088@nixpkgs.nixlore.dev>
+References: <294088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294195/commits/3c5c7e0e069ef6cf512e70434322020f482530c2
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294088#issuecomment-1984970463
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-./maintainers/scripts/haskell/update-hackage.sh
-./maintainers/scripts/haskell/regenerate-hackage-packages.sh
-```
----
- pkgs/data/misc/hackage/pin.json               |    8 +-
- .../haskell-modules/configuration-common.nix  |    2 +-
- .../transitive-broken.yaml                    |    9 +-
- .../haskell-modules/hackage-packages.nix      | 3802 +++++++++++++----
- 4 files changed, 2946 insertions(+), 875 deletions(-)
+It's actually buried in `dotnetCorePackages.dotnet_8.vmr`.  It's meant to eventually replace the higher level attributes which are currently binary blobs.
 
-[nixlore: this patch is 274150 bytes, so its hunks are left out. The file headers below are complete.]
+So `nix build nixpkgs#dotnetCorePackages.dotnet_8.vmr --argstr system x86_64-darwin`.
 
-diff --git a/pkgs/data/misc/hackage/pin.json b/pkgs/data/misc/hackage/pin.json
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+I have a build like that running now on an `aarch64-darwin` machine, and it's taking an extremely long time.  So I wouldn't recommend running it unless you have a native `x86_64-darwin` machine.  `aarch64-darwin` has been built a couple of times and took 45-55 minutes.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3c5c7e0e069ef6cf512e70434322020f482530c2.patch
+All of the darwin machines on https://hydra.nixos.org/machines list both architectures, so I'm guessing none of them are native x86_64.
+
+What I'm worried about is that I have no idea how long it takes.  I know it's more than 4 hours, but it could be 8 or 24 or 72.  Would we even want something building on hydra if it takes _days_?  I'm also surprised that the perf hit is more than 4x, which makes me wonder if something else is going on.
+
+I hope to have at least one data-point soon. :crossed_fingers:

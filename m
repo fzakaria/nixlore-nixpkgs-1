@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.sphinxcontrib-qthelp: 1.0.6 -> 1.0.7
-Date: Fri, 08 Mar 2024 16:46:45 +0000
-Message-ID: <294305.patch.0d99390f2976@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.sphinxcontrib-serializinghtml: 1.1.9 -> 1.1.10
+Date: Fri, 08 Mar 2024 16:46:46 +0000
+Message-ID: <294305.patch.00f0dfa0d618@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/0d99390f29768baf084dd6bc685ab06a5f6d1b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/00f0dfa0d618d311c8d7f99a42a6ddbe3439d324
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-qthelp/default.nix           | 4 ++--
+ .../python-modules/sphinxcontrib-serializinghtml/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
-index e098f7c919bd..607060e2931d 100644
---- a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
+index 0f06dce774c5..c2f09769d1ac 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
 @@ -7,7 +7,7 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-qthelp";
--  version = "1.0.6";
-+  version = "1.0.7";
+   pname = "sphinxcontrib-serializinghtml";
+-  version = "1.1.9";
++  version = "1.1.10";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
 @@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "sphinxcontrib_qthelp";
+     pname = "sphinxcontrib_serializinghtml";
      inherit version;
--    hash = "sha256-YrnRoYarf17jNW2Qb2SMrLemvblNIB7nrfJttVCSmC0=";
-+    hash = "sha256-BT3tw4gjqApyCagIYLFrci6eAgnjL+qYyQ5OZiRYjtY=";
+-    hash = "sha256-DGT/iYM54frCmr0r9fEQePPsQTz+nARtMSDXymVTC1Q=";
++    hash = "sha256-k/P13EWLkbGS/hDDl+Mk8mLPFj158ygsFY6ENqLEUR8=";
    };
  
    nativeBuildInputs = [

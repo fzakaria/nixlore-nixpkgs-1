@@ -1,17 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: 2.10.0 -> 2.10.0-unstable-2023-11-05
-Date: Fri, 08 Mar 2024 09:29:45 +0000
-Message-ID: <293469.r1924460380@nixpkgs.nixlore.dev>
-In-Reply-To: <293469@nixpkgs.nixlore.dev>
-References: <293469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2023.12 -> 2023.12.1
+Date: Fri, 08 Mar 2024 09:50:38 +0000
+Message-ID: <293276.merged.1709891438@nixpkgs.nixlore.dev>
+In-Reply-To: <293276@nixpkgs.nixlore.dev>
+References: <293276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293469#pullrequestreview-1924460380
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293276
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-"init" means "new", `cmus` already exists so the commit message should be `cmus: 2.10.0 -> 2.10.0-unstable-2023-11-05`, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Merged into master as e65193c59a67e5c3cce061ad86786701c7ff962a.

@@ -1,81 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.smart-open: 6.4.0 -> 7.0.1
-Date: Fri, 08 Mar 2024 16:46:33 +0000
-Message-ID: <294305.patch.5b9f2bf8f7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.sniffio: 1.3.0 -> 1.3.1
+Date: Fri, 08 Mar 2024 16:46:34 +0000
+Message-ID: <294305.patch.d4edcb5392ea@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/5b9f2bf8f7db390eb73f83240d8a3c54a3e5b717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/d4edcb5392eaca348463c66fa229d07b0f2c6ef6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/smart-open/default.nix     | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ .../python-modules/sniffio/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smart-open/default.nix b/pkgs/development/python-modules/smart-open/default.nix
-index df0cbdc8a01c..53aa2d76f6aa 100644
---- a/pkgs/development/python-modules/smart-open/default.nix
-+++ b/pkgs/development/python-modules/smart-open/default.nix
-@@ -12,23 +12,34 @@
- , paramiko
- , pytestCheckHook
- , responses
+diff --git a/pkgs/development/python-modules/sniffio/default.nix b/pkgs/development/python-modules/sniffio/default.nix
+index b16cebd557d8..9496f0cb081e 100644
+--- a/pkgs/development/python-modules/sniffio/default.nix
++++ b/pkgs/development/python-modules/sniffio/default.nix
+@@ -1,24 +1,30 @@
+ { buildPythonPackage
+ , lib
+ , fetchPypi
 +, setuptools
-+, wrapt
-+, zstandard
++, setuptools-scm
+ , glibcLocales
+ , isPy3k
+-, pythonOlder
+ , pytestCheckHook
+ , curio
  }:
  
  buildPythonPackage rec {
-   pname = "smart-open";
--  version = "6.4.0";
+   pname = "sniffio";
+-  version = "1.3.0";
 -  format = "setuptools";
-+  version = "7.0.1";
++  version = "1.3.1";
 +  pyproject = true;
++
++  disabled = !isPy3k;
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "RaRe-Technologies";
-     repo = "smart_open";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fciNaVw603FAcgrSrND+LEycJffmnFQij2ZpatYZ/e4=";
-+    hash = "sha256-yGy4xNoHCE+LclBBTMVtTKP6GYZ5w09NJ0OmsUPnir4=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-5gMFxeXTFPU4klm38iqqM9j33uSXYxGSNK83VcVbkQE=";
++    hash = "sha256-9DJO3GcKD0l1CoG4lfNcOtuEPMpG8FMPefwbq7I3idw=";
    };
  
--  passthru.optional-dependencies = {
+-  disabled = !isPy3k;
 +  build-system = [
 +    setuptools
++    setuptools-scm
 +  ];
-+
-+  dependencies = [
-+    wrapt
-+  ];
-+
-+  optional-dependencies = {
-     s3 = [
-       boto3
-     ];
-@@ -49,6 +60,9 @@ buildPythonPackage rec {
-     ssh = [
-       paramiko
-     ];
-+    zst = [
-+      zstandard
-+    ];
-   };
  
-   pythonImportsCheck = [
-@@ -59,7 +73,7 @@ buildPythonPackage rec {
-     moto
-     pytestCheckHook
-     responses
--  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   pytestFlagsArray = [
-     "smart_open"
+   buildInputs = [
+     glibcLocales

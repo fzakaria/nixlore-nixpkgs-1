@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-pytz: 2023.3.1.1 -> 2024.1.0.20240203
-Date: Fri, 08 Mar 2024 15:56:18 +0000
-Message-ID: <285997.closed.1709913378@nixpkgs.nixlore.dev>
-In-Reply-To: <285997@nixpkgs.nixlore.dev>
-References: <285997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tgpt_2.0.4_=E2=86=92_2.5.1?=
+Date: Fri, 08 Mar 2024 19:23:55 +0000
+Message-ID: <285916.closed.1709925835@nixpkgs.nixlore.dev>
+In-Reply-To: <285916@nixpkgs.nixlore.dev>
+References: <285916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285916
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

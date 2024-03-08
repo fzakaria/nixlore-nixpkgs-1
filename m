@@ -1,43 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/29] python311Packages.dissect: 3.12 -> 3.13
-Date: Fri, 08 Mar 2024 09:06:44 +0000
-Message-ID: <294244.patch.de93e6f22e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/29] python312Packages.dissect-etl: refactor
+Date: Fri, 08 Mar 2024 09:06:45 +0000
+Message-ID: <294244.patch.d6965c9ac1d6@nixpkgs.nixlore.dev>
 In-Reply-To: <294244@nixpkgs.nixlore.dev>
 References: <294244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294244/commits/de93e6f22e52ed7ed69d4e8d99ac0d01322645a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294244/commits/d6965c9ac1d620abef1387d54c6602ce603aded8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect/compare/refs/tags/3.12...3.13
-
-Changelog: https://github.com/fox-it/dissect/releases/tag/3.13
 ---
- pkgs/development/python-modules/dissect/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-etl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 544deeace888..6827b7e5f701 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -35,7 +35,7 @@
- 
+diff --git a/pkgs/development/python-modules/dissect-etl/default.nix b/pkgs/development/python-modules/dissect-etl/default.nix
+index fff307fd4588..c7b9236c75c3 100644
+--- a/pkgs/development/python-modules/dissect-etl/default.nix
++++ b/pkgs/development/python-modules/dissect-etl/default.nix
+@@ -12,9 +12,9 @@
  buildPythonPackage rec {
-   pname = "dissect";
--  version = "3.12";
-+  version = "3.13";
-   pyproject = true;
+   pname = "dissect-etl";
+   version = "3.8";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect";
-     rev = "refs/tags/${version}";
--    hash = "sha256-hy5Yr/yR7CC7cp6pA1JP+GKazu+N4AwPqFKwb7zM+N8=";
-+    hash = "sha256-cnNaqXECePP2DmLRAm/Fi9m88rYSsVVMrpcqYd0iL1E=";
-   };
- 
-   pythonRelaxDeps = true;

@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.setuptools-git-versioning: 1.13.5 -> 1.13.6
-Date: Fri, 08 Mar 2024 16:46:22 +0000
-Message-ID: <294305.patch.453d2efe5706@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.setuptools-rust: 1.8.1 -> 1.9.0
+Date: Fri, 08 Mar 2024 16:46:23 +0000
+Message-ID: <294305.patch.70b196c16be6@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/453d2efe5706673de9f3330152ce9c3b46c167c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/70b196c16be607793e3c54572f6ebe4b301fc0d8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dolfinus/setuptools-git-versioning/blob/refs/tags/v1.13.6/CHANGELOG.rst
+https://github.com/PyO3/setuptools-rust/releases/tag/v1.9.0
 ---
- .../python-modules/setuptools-git-versioning/default.nix      | 4 ++--
+ pkgs/development/python-modules/setuptools-rust/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-git-versioning/default.nix b/pkgs/development/python-modules/setuptools-git-versioning/default.nix
-index b280650436b4..426b64488c05 100644
---- a/pkgs/development/python-modules/setuptools-git-versioning/default.nix
-+++ b/pkgs/development/python-modules/setuptools-git-versioning/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
+index ddfcdcb4f67b..a4aae0742824 100644
+--- a/pkgs/development/python-modules/setuptools-rust/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "setuptools-git-versioning";
--  version = "1.13.5";
-+  version = "1.13.6";
+   pname = "setuptools-rust";
+-  version = "1.8.1";
++  version = "1.9.0";
    format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "dolfinus";
-     repo = "setuptools-git-versioning";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MAHB6hMAcMo1+HCc6g7xQUD2sG+TLjM/6Oa/BKuXpRc=";
-+    hash = "sha256-YUIh+dK4Sj85vhvI7u15a734tbQsox5VZ2WEAB/mpgc=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-lLHdXVMIsxONW5M8OitV5taSfRoiYy5Qn86p3dD35IY=";
++    hash = "sha256-cE3wlI8uTMYMJZatboQOpnn09D5Y7UrQwYV4ByQOq5Y=";
    };
  
    nativeBuildInputs = [

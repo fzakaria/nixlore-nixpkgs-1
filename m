@@ -1,87 +1,98 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.ws4py: refactor
-Date: Fri, 08 Mar 2024 09:48:40 +0000
-Message-ID: <294248.patch.6a90ca767f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pylxd: refactor
+Date: Fri, 08 Mar 2024 09:48:41 +0000
+Message-ID: <294248.patch.991d80f11ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <294248@nixpkgs.nixlore.dev>
 References: <294248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294248/commits/6a90ca767f142789427b278761622215ba90871f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294248/commits/991d80f11ae2c1e0f9762327eec5d86e3521241f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ws4py/default.nix          | 48 ++++++++++++++-----
- 1 file changed, 37 insertions(+), 11 deletions(-)
+ .../python-modules/pylxd/default.nix          | 37 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ws4py/default.nix b/pkgs/development/python-modules/ws4py/default.nix
-index 6a1cde0a1a90..59dab76820c9 100644
---- a/pkgs/development/python-modules/ws4py/default.nix
-+++ b/pkgs/development/python-modules/ws4py/default.nix
-@@ -1,27 +1,53 @@
--{ lib, buildPythonPackage, fetchPypi, pytest, mock, git
--, cherrypy, gevent, tornado }:
-+{ lib
-+, buildPythonPackage
-+, cherrypy
-+, fetchPypi
-+, gevent
-+, git
-+, mock
+diff --git a/pkgs/development/python-modules/pylxd/default.nix b/pkgs/development/python-modules/pylxd/default.nix
+index ee860eb6f105..3d94d0db3599 100644
+--- a/pkgs/development/python-modules/pylxd/default.nix
++++ b/pkgs/development/python-modules/pylxd/default.nix
+@@ -1,35 +1,51 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+ , cryptography
++, ddt
++, fetchFromGitHub
++, mock-services
 +, pytestCheckHook
+ , python-dateutil
 +, pythonOlder
+ , requests
++, urllib3
++, pythonRelaxDepsHook
+ , requests-toolbelt
+ , requests-unixsocket
 +, setuptools
-+, tornado
-+}:
+ , ws4py
+-, ddt
+-, mock-services
+-, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "ws4py";
-   version = "0.5.1";
+   pname = "pylxd";
+   version = "2.3.2";
 -  format = "setuptools";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "29d073d7f2e006373e6a848b1d00951a1107eb81f3742952be905429dc5a5483";
-+    hash = "sha256-KdBz1/LgBjc+aoSLHQCVGhEH64HzdClSvpBUKdxaVIM=";
+   src = fetchFromGitHub {
+-    owner = "lxc";
++    owner = "canonica";
+     repo = "pylxd";
+     rev = "refs/tags/${version}";
+     hash = "sha256-Q4GMz7HFpJNPYlYgLhE0a7mVCwNpdbw4XVcUGQ2gUJ0=";
    };
  
--  nativeCheckInputs = [ pytest mock git ];
--  propagatedBuildInputs = [ cherrypy gevent tornado ];
++  pythonRelaxDeps = [
++    "urllib3"
++  ];
++
 +  nativeBuildInputs = [
++    pythonRelaxDepsHook
 +    setuptools
 +  ];
 +
-+  propagatedBuildInputs = [
-+    cherrypy
-+    gevent
-+    tornado
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+    mock
-+    pytestCheckHook
-+  ];
+   propagatedBuildInputs = [
+     cryptography
+     python-dateutil
+     requests
+     requests-toolbelt
+     requests-unixsocket
++    urllib3
+     ws4py
+   ];
  
--  checkPhase = ''
--    pytest
--  '';
+@@ -44,11 +60,14 @@ buildPythonPackage rec {
+     "migration"
+   ];
+ 
+-  pythonImportsCheck = [ "pylxd" ];
 +  pythonImportsCheck = [
-+    "ws4py"
++    "pylxd"
 +  ];
  
    meta = with lib; {
--    homepage = "https://ws4py.readthedocs.org";
-     description = "A WebSocket package for Python";
--    maintainers = [];
-+    homepage = "https://ws4py.readthedocs.org";
-+    changelog = "https://github.com/Lawouach/WebSocket-for-Python/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
+-    description = "A Python library for interacting with the LXD REST API";
+-    homepage = "https://pylxd.readthedocs.io/en/latest/";
++    description = "Library for interacting with the LXD REST API";
++    homepage = "https://pylxd.readthedocs.io/";
++    changelog = "https://github.com/canonical/pylxd/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
    };
- }

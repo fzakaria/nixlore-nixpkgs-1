@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-02-24 -> 0-unstable-2024-03-06
-Date: Fri, 08 Mar 2024 09:59:17 +0000
-Message-ID: <293067.c1985395776@nixpkgs.nixlore.dev>
-In-Reply-To: <293067@nixpkgs.nixlore.dev>
-References: <293067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] principia: unstable-2023-03-21 -> 2024.02.29
+Date: Fri, 08 Mar 2024 10:01:50 +0000
+Message-ID: <293513.c1985399937@nixpkgs.nixlore.dev>
+In-Reply-To: <293513@nixpkgs.nixlore.dev>
+References: <293513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293067#issuecomment-1985395776
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293513#issuecomment-1985399937
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All PRs fixing `unstableGitUpdater` seem to have stalled...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3600

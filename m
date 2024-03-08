@@ -1,18 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "ttschnz" <ttschnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatic `finalAttrs` pattern migration
-Date: Fri, 08 Mar 2024 22:12:14 +0000
-Message-ID: <293452.c1986493421@nixpkgs.nixlore.dev>
-In-Reply-To: <293452@nixpkgs.nixlore.dev>
-References: <293452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.smcpeak.default-keys-windows: init at 0.0.10
+Date: Fri, 08 Mar 2024 22:43:57 +0000
+Message-ID: <293545.reopened.1709937837@nixpkgs.nixlore.dev>
+In-Reply-To: <293545@nixpkgs.nixlore.dev>
+References: <293545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-1986493421
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293545
+X-GitHub-Login: ttschnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-here's a few attempts at solving the fixed-output derivation problem
-
-NixOS/nix#7999
-NixOS/nix#969
+Reopened.

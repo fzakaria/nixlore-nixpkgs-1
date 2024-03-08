@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.succulent: 0.3.2 -> 0.3.3
-Date: Fri, 08 Mar 2024 16:46:53 +0000
-Message-ID: <294305.patch.0371becb752e@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.sunpy: 5.1.0 -> 5.1.1
+Date: Fri, 08 Mar 2024 16:46:54 +0000
+Message-ID: <294305.patch.911ce642ea71@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/0371becb752ed4654c9d3084e1f8b705d8f9cbe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/911ce642ea716c9e69e3a04b416489b1957b53b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/firefly-cpp/succulent/blob/0.3.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/succulent/default.nix | 4 ++--
+ pkgs/development/python-modules/sunpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/succulent/default.nix b/pkgs/development/python-modules/succulent/default.nix
-index 0ddabc8c4554..74d369acefc1 100644
---- a/pkgs/development/python-modules/succulent/default.nix
-+++ b/pkgs/development/python-modules/succulent/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
+index 732828e908ac..17aa79c34020 100644
+--- a/pkgs/development/python-modules/sunpy/default.nix
++++ b/pkgs/development/python-modules/sunpy/default.nix
+@@ -31,14 +31,14 @@
  
  buildPythonPackage rec {
-   pname = "succulent";
--  version = "0.3.2";
-+  version = "0.3.3";
-   format = "pyproject";
+   pname = "sunpy";
+-  version = "5.1.0";
++  version = "5.1.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "firefly-cpp";
-     repo = "succulent";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2WiKrIQkgFIjmZkEA8veXcKCY4X0aygqoP7R3UCCljQ=";
-+    hash = "sha256-+S4ekvaQvbBxjUQkG+Bd9lYdZwHB3oq7Ay9kWquCcyE=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-C5UnKp0EqzxSHTokdSJmfIOMBI6yXpWSazTxcSLOIvI=";
++    hash = "sha256-k2fsmvKjl/zVljiyAHII1O6vntJOPo3CWWwmsYlsLh8=";
    };
  
-   pythonRelaxDeps = [
+   nativeBuildInputs = [

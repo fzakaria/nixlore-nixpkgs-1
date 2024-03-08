@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aws-sam-translator: 1.82.0 -> 1.83.0
-Date: Fri, 08 Mar 2024 10:11:41 +0000
-Message-ID: <281118.closed.1709892701@nixpkgs.nixlore.dev>
-In-Reply-To: <281118@nixpkgs.nixlore.dev>
-References: <281118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: 3.6.7 -> 3.6.9
+Date: Fri, 08 Mar 2024 10:26:15 +0000
+Message-ID: <281099.rc1517534069@nixpkgs.nixlore.dev>
+In-Reply-To: <281099.rc1485200945@nixpkgs.nixlore.dev>
+References: <281099@nixpkgs.nixlore.dev> <281099.rc1485200945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281118
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281099#discussion_r1517534069
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
+> @@ -1,36 +1,86 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "mirror://kde/stable/kstars/kstars-${version}.tar.xz";
+> -    sha256 = "sha256-uEgzvhlHHpXyvi3Djfwg3GmYeZq+r48m7OJFIDARpe4=";
+> +  src = fetchFromGitHub {
+> +    owner = "KDE";
+> +    repo = "kstars";
+> +    rev = "b384ced";
+
+The 3.6.9 version is actually available under https://download.kde.org/stable/kstars/kstars-2.6.9.tar.xz (note the **2**.6.9 instead of **3**.6.9). Upstream ticket: https://bugs.kde.org/show_bug.cgi?id=480853

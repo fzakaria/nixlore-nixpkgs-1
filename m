@@ -1,15 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengv: init at 0-unstable-2020-08-06
-Date: Fri, 08 Mar 2024 20:31:52 +0000
-Message-ID: <293265.r1925786008@nixpkgs.nixlore.dev>
-In-Reply-To: <293265@nixpkgs.nixlore.dev>
-References: <293265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: 2.10.0 -> 2.10.0-unstable-2023-11-05
+Date: Fri, 08 Mar 2024 20:40:26 +0000
+Message-ID: <293469.r1925800931@nixpkgs.nixlore.dev>
+In-Reply-To: <293469@nixpkgs.nixlore.dev>
+References: <293469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293265#pullrequestreview-1925786008
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293469#pullrequestreview-1925800931
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM.
+
+Reviewed-by: oxij <oxij@users.noreply.github.com>

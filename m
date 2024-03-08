@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-networkd: add missing UseGateway key in the DHCPv4 section
-Date: Fri, 08 Mar 2024 15:38:14 +0000
-Message-ID: <290925.merged.1709912294@nixpkgs.nixlore.dev>
-In-Reply-To: <290925@nixpkgs.nixlore.dev>
-References: <290925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_9: init at 9.0.0-preview.1
+Date: Fri, 08 Mar 2024 17:10:09 +0000
+Message-ID: <290636.c1986084595@nixpkgs.nixlore.dev>
+In-Reply-To: <290636@nixpkgs.nixlore.dev>
+References: <290636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290925
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290636#issuecomment-1986084595
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 399dc3f09e388a59c5cbc2b77e6594e1a98d4936.
+I believe this is ready to merge, is there anything we're waiting on?

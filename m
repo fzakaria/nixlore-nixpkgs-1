@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Fri, 08 Mar 2024 19:08:08 +0000
-Message-ID: <292993.rc1518182826@nixpkgs.nixlore.dev>
-In-Reply-To: <292993.rc1510246033@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev> <292993.rc1510246033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pyp: 1.1.0 -> 1.2.0
+Date: Fri, 08 Mar 2024 19:19:17 +0000
+Message-ID: <292693.rc1518192193@nixpkgs.nixlore.dev>
+In-Reply-To: <292693.rc1517825435@nixpkgs.nixlore.dev>
+References: <292693@nixpkgs.nixlore.dev> <292693.rc1517825435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518182826
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292693#discussion_r1518192193
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -14,7 +14,7 @@ let
->        #     package = pkgs.postgresql_<major>;
->        #   };
->        # works.
-> -      base = if cfg.enableJIT && !cfg.package.jitSupport then cfg.package.withJIT else cfg.package;
-> +      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package.withoutJIT;
+> diff --git a/pkgs/development/python-modules/pyp/default.nix b/pkgs/development/python-modules/pyp/default.nix
+> @@ -1,56 +1,68 @@
+> [...]
+>  }:
+>  
+> -buildPythonPackage rec {
+> -  pname = "pyp";
+> -  version = "1.2.0";
+> -  format = "pyproject";
+> +let
+> +  finalAttrs = {
 
-Could this change be the reason why the PR was tagged `rebuild-linux: 1-10`? I didn't expect any rebuilds at all.
-
-In the latest push, I changed that to return `else cfg.package` as before, to not actually change anything here.
-
-@Ma27 do you agree with the change in principal? If so, I would add it as a separate commit to the next PR, which does contain rebuilds.
+Yes. I wanna keep this anyway - the finalAttrs migration is going too slow.

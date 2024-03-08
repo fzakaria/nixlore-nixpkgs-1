@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruplacer: 0.8.2 -> 0.8.3
-Date: Fri, 08 Mar 2024 20:13:41 +0000
-Message-ID: <294318.merged.1709928821@nixpkgs.nixlore.dev>
-In-Reply-To: <294318@nixpkgs.nixlore.dev>
-References: <294318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xonsh: 0.14.4 -> 0.15.1, set dontWrapPythonPrograms
+Date: Fri, 08 Mar 2024 20:13:52 +0000
+Message-ID: <294328.c1986356437@nixpkgs.nixlore.dev>
+In-Reply-To: <294328@nixpkgs.nixlore.dev>
+References: <294328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294328#issuecomment-1986356437
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2a58bdef0b3784a8020291be0c43ea9b451259f.
+Result of `nixpkgs-review pr 294328` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xonsh

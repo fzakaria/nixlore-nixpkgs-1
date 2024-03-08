@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.tomlkit: 0.12.3 -> 0.12.4
-Date: Fri, 08 Mar 2024 16:47:12 +0000
-Message-ID: <294305.patch.2afaf6efa6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.toolz: 0.12.0 -> 0.12.1
+Date: Fri, 08 Mar 2024 16:47:13 +0000
+Message-ID: <294305.patch.dfef186f9688@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/2afaf6efa6a03216145ca9e0746b78dee9fed3ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/dfef186f9688d44ea8ff6a69c8b077dce1e519a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sdispater/tomlkit/blob/0.12.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/tomlkit/default.nix | 4 ++--
+ pkgs/development/python-modules/toolz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-index fa978be73bbd..94f63be259a6 100644
---- a/pkgs/development/python-modules/tomlkit/default.nix
-+++ b/pkgs/development/python-modules/tomlkit/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/toolz/default.nix b/pkgs/development/python-modules/toolz/default.nix
+index 60e38571a759..ccec8644b070 100644
+--- a/pkgs/development/python-modules/toolz/default.nix
++++ b/pkgs/development/python-modules/toolz/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "tomlkit";
--  version = "0.12.3";
-+  version = "0.12.4";
-   format = "pyproject";
+   pname = "toolz";
+-  version = "0.12.0";
++  version = "0.12.1";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-dbr1AS0GUB8HvuW/joAbnzQ+eqxaklgfIPgM5jLmtaQ=";
-+    hash = "sha256-fKHPwSIygGUXqFFQR7pmoZNp5x7fJDnQ9YJPkQMrbMM=";
+-    hash = "sha256-iMVwhhxEDuPy9gN8RlRhMij/QMk6bCXg66cNFygsYZQ=";
++    hash = "sha256-7Mo0JmSJPxd6E9rA5rQcvYrCWjWOXyFTFtQ+IQAiT00=";
    };
  
-   nativeBuildInputs = [
+   nativeCheckInputs = [ pytestCheckHook ];

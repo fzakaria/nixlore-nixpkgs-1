@@ -1,22 +1,27 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Fri, 08 Mar 2024 02:31:06 +0000
-Message-ID: <292144.rc1517088332@nixpkgs.nixlore.dev>
-In-Reply-To: <292144.rc1516815463@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev> <292144.rc1516815463@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2024 02:31:38 +0000
+Message-ID: <292144.rc1517088574@nixpkgs.nixlore.dev>
+In-Reply-To: <292144.rc1516817000@nixpkgs.nixlore.dev>
+References: <292144@nixpkgs.nixlore.dev> <292144.rc1516817000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1517088332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1517088574
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17014,6 +17014,12 @@
->      githubId = 1153271;
->      name = "Sander van der Burg";
->    };
-> +  Sanskarzz = {
+> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
+> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
+> +  ];
+> +
+> +  doCheck = false; # requires running kubernetes
+> +
+> +  meta = with lib; {
+> +    description = "Chainsaw is a tool developed to run end-to-end tests in Kubernetes clusters.";
 
-It shouldn't include the leading `[`, should it, @SuperSandro2000?
+For my own future reference see section [**Meta attributes** in `pkgs/README.md`](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes)

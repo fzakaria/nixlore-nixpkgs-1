@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] catppuccin-gtk: fix nix derivation for build scripts
-Date: Fri, 08 Mar 2024 22:45:00 +0000
-Message-ID: <290297.rc1518387647@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2024 22:46:06 +0000
+Message-ID: <290297.rc1518388231@nixpkgs.nixlore.dev>
 In-Reply-To: <290297@nixpkgs.nixlore.dev>
 References: <290297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290297#discussion_r1518387647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290297#discussion_r1518388231
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/data/themes/catppuccin-gtk/create-theme.patch b/pkgs/data/themes/catppuccin-gtk/create-theme.patch
 > @@ -0,0 +1,26 @@
 > [...]
-> +--- a/scripts/create_theme.py
-> ++++ b/scripts/create_theme.py
-> +@@ -10,7 +10,7 @@ from scripts.utils import replacetext, zip_multiple_folders
-> + from scripts.var import def_color_map, repo_dir, src_dir, theme_name, work_dir
 > + 
-> + 
-> +-def create_theme(types: List[str], accents: List[str], dest: str, link: bool = False, 
-> ++def create_theme(types: List[str], accents: List[str], dest: str, link: bool = False,
+> +     try:
+> +@@ -34,7 +34,11 @@ def create_theme(types: List[str], accents: List[str], dest: str, link: bool = F
+> +             os.chdir(work_dir)
+> +             subprocess.call("./build.sh", shell=True) # Rebuild all scss
+> +             subprocess.call(install_cmd, shell=True) # Install the theme globally for you
+> +-            subprocess.call("git reset --hard HEAD", shell=True)  # reset colloid repo to original state
+> ++            # subprocess.call("git reset --hard HEAD", shell=True)  # reset colloid repo to original state
 
-What does this line do?
+This part is purely nix-specific, I suppose?

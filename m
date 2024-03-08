@@ -1,27 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Fri, 08 Mar 2024 02:31:38 +0000
-Message-ID: <292144.rc1517088574@nixpkgs.nixlore.dev>
-In-Reply-To: <292144.rc1516817000@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev> <292144.rc1516817000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xdxf2html: init at 0.1.0
+Date: Fri, 08 Mar 2024 03:25:17 +0000
+Message-ID: <292351.c1984977550@nixpkgs.nixlore.dev>
+In-Reply-To: <292351@nixpkgs.nixlore.dev>
+References: <292351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#discussion_r1517088574
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292351#issuecomment-1984977550
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildHash=${version}"
-> +    "-X github.com/kyverno/chainsaw/pkg/version.BuildTime=1970-01-01_00:00:00"
-> +  ];
-> +
-> +  doCheck = false; # requires running kubernetes
-> +
-> +  meta = with lib; {
-> +    description = "Chainsaw is a tool developed to run end-to-end tests in Kubernetes clusters.";
-
-For my own future reference see section [**Meta attributes** in `pkgs/README.md`](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes)
+@ofborg build python311Packages.xdxf2html

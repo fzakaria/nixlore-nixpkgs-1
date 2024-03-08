@@ -1,59 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.sparse: 0.14.0 -> 0.15.1
-Date: Fri, 08 Mar 2024 16:46:36 +0000
-Message-ID: <294305.patch.3d3aad8cea66@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.spglib: 2.2.0 -> 2.3.1
+Date: Fri, 08 Mar 2024 16:46:37 +0000
+Message-ID: <294305.patch.214718bbe458@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/3d3aad8cea66eba9440b98e86d601fd27f8446ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/214718bbe458742b45ea2cc004f74f2fa75bb8aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sparse.pydata.org/en/stable/changelog.html
+https://github.com/spglib/spglib/raw/v2.3.1/ChangeLog
 ---
- pkgs/development/python-modules/sparse/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/spglib/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
-index 9b02a1c222f4..1ecf340e975e 100644
---- a/pkgs/development/python-modules/sparse/default.nix
-+++ b/pkgs/development/python-modules/sparse/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , dask
--, fetchpatch
- , fetchPypi
- , numba
+diff --git a/pkgs/development/python-modules/spglib/default.nix b/pkgs/development/python-modules/spglib/default.nix
+index b7d172c93cfd..2939ab51989c 100644
+--- a/pkgs/development/python-modules/spglib/default.nix
++++ b/pkgs/development/python-modules/spglib/default.nix
+@@ -8,6 +8,7 @@
+ , pathspec
+ , ninja
+ , pyproject-metadata
++, setuptools-scm
+ 
+ # dependencies
  , numpy
-@@ -12,25 +11,16 @@
+@@ -19,12 +20,12 @@
  
  buildPythonPackage rec {
-   pname = "sparse";
--  version = "0.14.0";
-+  version = "0.15.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
+   pname = "spglib";
+-  version = "2.2.0";
++  version = "2.3.1";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-X1gno39s1vZzClQfmUyVxgo64jKeAfS6Ic7VM5rqAJg=";
-+    hash = "sha256-lzrcuIqNuOPYBHlTMx4m0/ZKVlf5tGprhZxHZjw+75k=";
+-    hash = "sha256-Snxx9q24YMvhSs39bKQ9zSns2a7T84wCzXbagP+l0Bw=";
++    hash = "sha256-c24l7GfCIMsg+rcBfE/mOC7t7iIwdtV/QEc0KxvGjOM=";
    };
  
--  patches = [
--    # https://github.com/pydata/sparse/issues/594
--    (fetchpatch {
--      name = "fix-test.patch";
--      url = "https://github.com/pydata/sparse/commit/a55651d630efaea6fd2758d083c6d02333b0eebe.patch";
--      hash = "sha256-Vrx7MDlKtA8fOuFZenEkvgA70Hzm+p/4SPZuCvwtLuo=";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     numba
-     numpy
+   nativeBuildInputs = [
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
+     pathspec
+     ninja
+     pyproject-metadata
++    setuptools-scm
+   ];
+ 
+   dontUseCmakeConfigure = true;

@@ -1,47 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python311Packages.nh3: 0.2.13 -> 0.2.15
-Date: Fri, 08 Mar 2024 16:45:52 +0000
-Message-ID: <294305.patch.8d4d61279636@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.readme-renderer: 37.3 -> 43.0
+Date: Fri, 08 Mar 2024 16:45:53 +0000
+Message-ID: <294305.patch.49b5811788b4@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/8d4d612796363f9bf2bca6abcbb417273104afed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/49b5811788b4d6c341da61b5c037df2995c21a88
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/messense/nh3/compare/v0.2.13...v0.2.15
 ---
- pkgs/development/python-modules/nh3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../readme-renderer/default.nix               | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nh3/default.nix b/pkgs/development/python-modules/nh3/default.nix
-index 2bcdb6d49cde..5c627edadeeb 100644
---- a/pkgs/development/python-modules/nh3/default.nix
-+++ b/pkgs/development/python-modules/nh3/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/readme-renderer/default.nix b/pkgs/development/python-modules/readme-renderer/default.nix
+index 983de37f3932..13a8074a5690 100644
+--- a/pkgs/development/python-modules/readme-renderer/default.nix
++++ b/pkgs/development/python-modules/readme-renderer/default.nix
+@@ -4,41 +4,44 @@
+ , cmarkgfm
+ , docutils
+ , fetchPypi
+-, mock
++, nh3
+ , pygments
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
  }:
- let
-   pname = "nh3";
--  version = "0.2.13";
-+  version = "0.2.15";
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-NILPy+lC0jhOF6ykriUPZWHLlSYBC00tpDdfJ6XjcjA=";
-+    hash = "sha256-OyTehgnjmDALU2qPRL/HrvoAMyIsmYuTKFlOJT8r+Gk=";
-   };
- in
- buildPythonPackage {
-@@ -25,7 +25,7 @@ buildPythonPackage {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-Ror2KcIdSeXHa44eUWGiPsKiD935hsBREREySbGedxA=";
-+    hash = "sha256-fetAE3cj9hh4SoPE72Bqco5ytUMiDqbazeS2MHdUibM=";
+ 
+ buildPythonPackage rec {
+   pname = "readme-renderer";
+-  version = "37.3";
+-  format = "setuptools";
++  version = "43.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     pname = "readme_renderer";
+     inherit version;
+-    hash = "sha256-zWUxht/HMFVlbwkPIn9csioEbX9xqEHfowX1XJpRMnM=";
++    hash = "sha256-GBjdKBQIE1Ce7tjWJof3zU97rZDU21hgAcXcCdT94xE=";
    };
  
-   nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
+-  propagatedBuildInputs = [
+-    bleach
+-    cmarkgfm
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     docutils
++    nh3
+     pygments
+   ];
+ 
+-  nativeCheckInputs = [
+-    mock
+-    pytestCheckHook
++  optional-dependencies.md = [
++    cmarkgfm
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "cmarkgfm>=0.5.0,<0.7.0" "cmarkgfm>=0.5.0,<1"
+-  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ optional-dependencies.md;
+ 
+   disabledTests = [
+     # https://github.com/pypa/readme_renderer/issues/221

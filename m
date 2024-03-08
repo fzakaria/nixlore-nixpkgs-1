@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.25 -> 0.26
-Date: Thu, 07 Mar 2024 22:08:21 +0000
-Message-ID: <286219.merged.1709849301@nixpkgs.nixlore.dev>
-In-Reply-To: <286219@nixpkgs.nixlore.dev>
-References: <286219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appium-inspector: init at 2024.3.1
+Date: Fri, 08 Mar 2024 08:31:49 +0000
+Message-ID: <286487.rc1517394906@nixpkgs.nixlore.dev>
+In-Reply-To: <286487.rc1504417902@nixpkgs.nixlore.dev>
+References: <286487@nixpkgs.nixlore.dev> <286487.rc1504417902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286219
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286487#discussion_r1517394906
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 010eb15690954b6c774d0a44d666ec5eb12d7756.
+> diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    cp './package.json' "$out/share/appium-inspector/package.json"
+> +
+> +    # executable wrapper
+> +    makeWrapper '${electron}/bin/electron' "$out/bin/appium-inspector" \
+> +      --add-flags "$out/share/appium-inspector/dist/main.js" \
+> +      --set NODE_ENV production
+> +
+> +    ln -s "${desktopItem}/share/applications" "$out/share/applications"
+
+done!

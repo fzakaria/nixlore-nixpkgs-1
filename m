@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.27.0 -> 0.28.0
-Date: Fri, 08 Mar 2024 08:04:09 +0000
-Message-ID: <294047.merged.1709885049@nixpkgs.nixlore.dev>
-In-Reply-To: <294047@nixpkgs.nixlore.dev>
-References: <294047@nixpkgs.nixlore.dev>
+Subject: Re: Audio support for Dell XPS 13 (9320)
+Date: Fri, 08 Mar 2024 08:11:25 +0000
+Message-ID: <294048.c1985235916@nixpkgs.nixlore.dev>
+In-Reply-To: <294048@nixpkgs.nixlore.dev>
+References: <294048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294047
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294048#issuecomment-1985235916
+X-GitHub-Login: jmarmstrong1207
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb1ed6e31ad09a86ac3df61d1393b4342a2916ad.
+> Oh, the solution was to run `sudo alsactl init`, finally! Not sure if NixOs could be configured to run this automatically, at least the first time the system is installed… I'm not sure what is the good solution here.
+> 
+> For reference, I used https://gist.github.com/p-alik/6ed132ffad59de8fcbc4fb10b54d745e to test, see also https://gist.github.com/notgne2/41ec4ce08982d42d803aac2dc485e27d
+
+Issue seems to be solved

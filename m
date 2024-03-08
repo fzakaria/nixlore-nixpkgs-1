@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.379 -> 0.380
-Date: Fri, 08 Mar 2024 13:40:47 +0000
-Message-ID: <293515.merged.1709905247@nixpkgs.nixlore.dev>
-In-Reply-To: <293515@nixpkgs.nixlore.dev>
-References: <293515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] principia: unstable-2023-03-21 -> 2024.02.29
+Date: Fri, 08 Mar 2024 14:57:56 +0000
+Message-ID: <293513.c1985845498@nixpkgs.nixlore.dev>
+In-Reply-To: <293513@nixpkgs.nixlore.dev>
+References: <293513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293515
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293513#issuecomment-1985845498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 979643628181d154247316872f3f4f170184f03f.
+Great to see more gtk2 gone

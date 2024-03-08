@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.yzhang.markdown-all-in-one: 3.5.1 -> 3.6.2
-Date: Fri, 08 Mar 2024 07:39:52 +0000
-Message-ID: <294124.merged.1709883592@nixpkgs.nixlore.dev>
-In-Reply-To: <294124@nixpkgs.nixlore.dev>
-References: <294124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.57 -> 1.34.58
+Date: Fri, 08 Mar 2024 07:40:58 +0000
+Message-ID: <294230.c1985199200@nixpkgs.nixlore.dev>
+In-Reply-To: <294230@nixpkgs.nixlore.dev>
+References: <294230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294124
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294230#issuecomment-1985199200
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 253affa2f81b6bd532f99e9a0d741820cd969b62.
+Result of `nixpkgs-review pr 294230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
+
+  8 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

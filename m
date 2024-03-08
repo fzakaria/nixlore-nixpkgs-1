@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] llvmPackages_{12,13,14,15,16,17,git}.{libcxx,libcxxabi}: merge libcxxabi into libcxx
-Date: Fri, 08 Mar 2024 12:55:58 +0000
-Message-ID: <292043.r1924830675@nixpkgs.nixlore.dev>
-In-Reply-To: <292043@nixpkgs.nixlore.dev>
-References: <292043@nixpkgs.nixlore.dev>
+Subject: Re: Package request: out-of-your-element
+Date: Fri, 08 Mar 2024 13:31:59 +0000
+Message-ID: <291727.c1985701507@nixpkgs.nixlore.dev>
+In-Reply-To: <291727@nixpkgs.nixlore.dev>
+References: <291727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043#pullrequestreview-1924830675
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291727#issuecomment-1985701507
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stdenv-related changes LGTM. I’ll defer to the LLVM maintainers on the LLVM changes.
+Usually its possible to package as long as you don't hardcode paths like /bin into your code iirc. (Even them it can be patched)

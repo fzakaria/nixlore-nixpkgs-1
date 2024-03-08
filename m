@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.13.0 -> 0.14.0
-Date: Fri, 08 Mar 2024 10:58:25 +0000
-Message-ID: <289845.closed.1709895505@nixpkgs.nixlore.dev>
-In-Reply-To: <289845@nixpkgs.nixlore.dev>
-References: <289845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.axis: refactor
+Date: Fri, 08 Mar 2024 12:09:30 +0000
+Message-ID: <289939.c1985584032@nixpkgs.nixlore.dev>
+In-Reply-To: <289939@nixpkgs.nixlore.dev>
+References: <289939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289845
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289939#issuecomment-1985584032
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.

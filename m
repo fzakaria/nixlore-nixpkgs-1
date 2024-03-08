@@ -1,69 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.trio: 0.23.1 -> 0.24.0
-Date: Fri, 08 Mar 2024 16:47:19 +0000
-Message-ID: <294305.patch.6008f551e0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.trove-classifiers: 2024.1.8 -> 2024.3.3
+Date: Fri, 08 Mar 2024 16:47:20 +0000
+Message-ID: <294305.patch.770b95126852@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/6008f551e0b1341014b42e856034dbaa782447f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/770b95126852a9f31f3afe20382f5a815b838971
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Kirill Radzikhovskyy <kirillrdy@gmail.com>
+https://github.com/pypa/trove-classifiers/releases/tag/2024.3.3
 ---
- pkgs/development/python-modules/trio/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/trove-classifiers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index 648f91f07b9b..cc276fef5c52 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -37,16 +37,21 @@ let
- in
- buildPythonPackage rec {
-   pname = "trio";
--  version = "0.23.1";
-+  version = "0.24.0";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
+index f65c9e651bed..64829175c198 100644
+--- a/pkgs/development/python-modules/trove-classifiers/default.nix
++++ b/pkgs/development/python-modules/trove-classifiers/default.nix
+@@ -10,14 +10,14 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "trove-classifiers";
+-    version = "2024.1.8";
++    version = "2024.3.3";
+     pyproject = true;
  
-   disabled = pythonOlder "3.8";
+     disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FviffcyPe53N7B/Nhj4MA5r20PmiL439Vvdddexz/Ug=";
-+    hash = "sha256-/6CadKa/gbhPhhOQn7C+ruhHV0UBg6ei4LR7RVwMrF0=";
-   };
+     src = fetchPypi {
+       inherit pname version;
+-      hash = "sha256-bjbK9DD/ZIXEtXpMazZKE/aomNFrlBfGw3Rn5ZwUsFo=";
++      hash = "sha256-337f+cZ/+GtzNiiZgzCxgOgdElseCWU22DrA/XlnP9w=";
+     };
  
-+  postPatch = ''
-+    substituteInPlace src/trio/_tests/test_subprocess.py \
-+      --replace "/bin/sleep" "${coreutils}/bin/sleep"
-+  '';
-+
-   nativeBuildInputs = [
-     setuptools
-   ];
-@@ -75,10 +80,9 @@ buildPythonPackage rec {
-   ];
- 
-   preCheck = ''
--    substituteInPlace trio/_tests/test_subprocess.py \
--      --replace "/bin/sleep" "${coreutils}/bin/sleep"
--
-     export HOME=$TMPDIR
-+    # $out is first in path which causes "import file mismatch"
-+    PYTHONPATH=$PWD/src:$PYTHONPATH
-   '';
- 
-   # It appears that the build sandbox doesn't include /etc/services, and these tests try to use it.
-@@ -96,7 +100,7 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # linters
--    "trio/_tests/tools/test_gen_exports.py"
-+    "src/trio/_tests/tools/test_gen_exports.py"
-   ];
- 
-   pytestFlagsArray = [
+     postPatch = ''

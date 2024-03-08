@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pueblo: 0.0.8 -> 0.0.9
-Date: Fri, 08 Mar 2024 07:47:17 +0000
-Message-ID: <294218.merged.1709884037@nixpkgs.nixlore.dev>
-In-Reply-To: <294218@nixpkgs.nixlore.dev>
-References: <294218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: disable NFSD_V2_ACL on 6.1
+Date: Fri, 08 Mar 2024 07:47:33 +0000
+Message-ID: <294233.c1985206388@nixpkgs.nixlore.dev>
+In-Reply-To: <294233@nixpkgs.nixlore.dev>
+References: <294233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294218
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294233#issuecomment-1985206388
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d83f2c9cca0be40ed32c6a24aff473dd36c3c45a.
+Yes.

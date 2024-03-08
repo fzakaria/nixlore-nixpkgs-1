@@ -1,44 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.systembridgeconnector: fix version in wheel
-Date: Fri, 08 Mar 2024 17:23:26 +0000
-Message-ID: <294319.patch.2c08f884092a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.systembridgeconnector: run tests
+Date: Fri, 08 Mar 2024 17:23:27 +0000
+Message-ID: <294319.patch.fbeaed901b35@nixpkgs.nixlore.dev>
 In-Reply-To: <294319@nixpkgs.nixlore.dev>
 References: <294319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294319/commits/2c08f884092a0c3679a4007bc27a595e23dd2119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294319/commits/fbeaed901b352d68af3e4d1d53853317aec06fe0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/systembridgeconnector/default.nix      | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../systembridgeconnector/default.nix         | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
-index 111517c6ca5e..b21c1be499fe 100644
+index b21c1be499fe..f5bb1e63136b 100644
 --- a/pkgs/development/python-modules/systembridgeconnector/default.nix
 +++ b/pkgs/development/python-modules/systembridgeconnector/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, fetchpatch2
- , setuptools
+@@ -7,6 +7,9 @@
  , aiohttp
  , incremental
-@@ -22,6 +23,13 @@ buildPythonPackage rec {
-     hash = "sha256-AjdWDEotz5AUo+auxBqXu7EMv/Kt97DZ6vOrFunZ2Fw=";
-   };
+ , systembridgemodels
++, pytest-aiohttp
++, pytest-socket
++, pytestCheckHook
+ }:
  
-+  patches = [
+ buildPythonPackage rec {
+@@ -28,6 +31,10 @@ buildPythonPackage rec {
+       url = "https://github.com/timmo001/system-bridge-connector/commit/a9030cf175ab4b51d77010de89e83cbb426448c2.patch";
+       hash = "sha256-0N8knoaEvymSvC92BxDKR0j52oasvOzWosFtHMI2Qmc=";
+     })
 +    (fetchpatch2 {
-+      url = "https://github.com/timmo001/system-bridge-connector/commit/a9030cf175ab4b51d77010de89e83cbb426448c2.patch";
-+      hash = "sha256-0N8knoaEvymSvC92BxDKR0j52oasvOzWosFtHMI2Qmc=";
++      url = "https://github.com/timmo001/system-bridge-connector/commit/25aa172775ee983dc4a29b8dda880aefbad70040.patch";
++      hash = "sha256-PedW1S1gZmWkS4sJBqSAx3aoA1KppYS5Xlhoaxqkcd4=";
 +    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -42,8 +49,16 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "systembridgeconnector" ];
+ 
+-  # upstream has no tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-aiohttp
++    pytest-socket
++    pytestCheckHook
 +  ];
 +
-   nativeBuildInputs = [
-     setuptools
-   ];
++  disabledTests = [
++    # ConnectionClosedException: Connection closed to server
++    "test_get_files"
++  ];
+ 
+   meta = {
+     changelog = "https://github.com/timmo001/system-bridge-connector/releases/tag/${version}";

@@ -1,60 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulu: fix build with javafx on linux
-Date: Fri, 08 Mar 2024 08:36:18 +0000
-Message-ID: <294241.patch.b7869ed9a054@nixpkgs.nixlore.dev>
-In-Reply-To: <294241@nixpkgs.nixlore.dev>
-References: <294241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.57 -> 1.34.58
+Date: Fri, 08 Mar 2024 08:36:56 +0000
+Message-ID: <294230.merged.1709887016@nixpkgs.nixlore.dev>
+In-Reply-To: <294230@nixpkgs.nixlore.dev>
+References: <294230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294241/commits/b7869ed9a054d4eb08c26bf2e2f6e3f4eee813e8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294230
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/zulu/common.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-index 75925ed81bec..c9056236ea6a 100644
---- a/pkgs/development/compilers/zulu/common.nix
-+++ b/pkgs/development/compilers/zulu/common.nix
-@@ -19,7 +19,10 @@
- , gtkSupport ? stdenv.isLinux
- , cairo
- , glib
-+, gtk2
- , gtk3
-+  # runtime dependencies for JavaFX
-+, ffmpeg
- }:
- let
-   dist = dists.${stdenv.hostPlatform.system}
-@@ -43,6 +46,10 @@ let
-     cairo
-     glib
-     gtk3
-+  ] ++ lib.optionals (gtkSupport && lib.versionOlder dist.jdkVersion "17") [
-+    gtk2
-+  ] ++ lib.optionals (stdenv.isLinux && enableJavaFX) [
-+    ffmpeg.lib
-   ];
- 
-   runtimeLibraryPath = lib.makeLibraryPath runtimeDependencies;
-@@ -83,8 +90,14 @@ let
-       xorg.libXi
-       xorg.libXrender
-       xorg.libXtst
-+      xorg.libXxf86vm
-       zlib
--    ];
-+    ] ++ lib.optionals (stdenv.isLinux && enableJavaFX) runtimeDependencies;
-+
-+    autoPatchelfIgnoreMissingDeps = if (stdenv.isLinux && enableJavaFX) then [
-+      "libavcodec*.so.*"
-+      "libavformat*.so.*"
-+    ] else null;
- 
-     installPhase = ''
-       mkdir -p $out
+Merged into master as 3158c38a05223677efa47b1e8cfaab777fd07242.

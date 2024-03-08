@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] libunistring: 1.1 -> 1.2
-Date: Fri, 08 Mar 2024 22:17:34 +0000
-Message-ID: <291282.c1986498155@nixpkgs.nixlore.dev>
-In-Reply-To: <291282@nixpkgs.nixlore.dev>
-References: <291282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
+Date: Fri, 08 Mar 2024 23:44:59 +0000
+Message-ID: <291346.rc1518415676@nixpkgs.nixlore.dev>
+In-Reply-To: <291346@nixpkgs.nixlore.dev>
+References: <291346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291282#issuecomment-1986498155
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#discussion_r1518415676
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/by-name/si/silverbullet/silverbullet b/pkgs/by-name/si/silverbullet/silverbullet
+> @@ -0,0 +1 @@
+> +#!/usr/bin/env sh
+
+This file can be deleted, I suppose.

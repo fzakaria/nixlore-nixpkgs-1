@@ -1,23 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: add withWaylandClipboard argument
-Date: Fri, 08 Mar 2024 08:01:39 +0000
-Message-ID: <287307.rc1517360158@nixpkgs.nixlore.dev>
-In-Reply-To: <287307.rc1499899261@nixpkgs.nixlore.dev>
-References: <287307@nixpkgs.nixlore.dev> <287307.rc1499899261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.s3fs: 2023.12.2 -> 2024.2.0
+Date: Fri, 08 Mar 2024 08:51:35 +0000
+Message-ID: <287080.r1924384423@nixpkgs.nixlore.dev>
+In-Reply-To: <287080@nixpkgs.nixlore.dev>
+References: <287080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307#discussion_r1517360158
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287080#pullrequestreview-1924384423
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
-> @@ -7,6 +7,8 @@
->  , qtsvg
->  , nix-update-script
->  , fetchpatch
-> +, kguiaddons
-> +, withWaylandClipboard ? true
+Approved.
 
-Ok, I've removed the option and made `USE_WAYLAND_CLIPBOARD` the default :+1:.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

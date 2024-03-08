@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/29] python311Packages.dissect-btrfs: 1.1 -> 1.2
-Date: Fri, 08 Mar 2024 09:06:42 +0000
-Message-ID: <294244.patch.d0d1085cafe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/29] python311Packages.dissect-jffs: 1.0 -> 1.1
+Date: Fri, 08 Mar 2024 09:06:43 +0000
+Message-ID: <294244.patch.e53c3118244f@nixpkgs.nixlore.dev>
 In-Reply-To: <294244@nixpkgs.nixlore.dev>
 References: <294244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294244/commits/d0d1085cafe6c88b1fa0ae9a1543c85991566e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294244/commits/e53c3118244fd9998a675d6a983d5338b7b059d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.btrfs/compare/refs/tags/1.1...1.2
+Diff: https://github.com/fox-it/dissect.jffs/compare/refs/tags/1.0...1.1
 
-Changelog: https://github.com/fox-it/dissect.btrfs/releases/tag/1.2
+Changelog: https://github.com/fox-it/dissect.jffs/releases/tag/1.1
 ---
- pkgs/development/python-modules/dissect-btrfs/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-jffs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-btrfs/default.nix b/pkgs/development/python-modules/dissect-btrfs/default.nix
-index 3d1bc5c20bac..8b492ae66701 100644
---- a/pkgs/development/python-modules/dissect-btrfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-btrfs/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/dissect-jffs/default.nix b/pkgs/development/python-modules/dissect-jffs/default.nix
+index 1fdc2af6cc21..234f61e007e3 100644
+--- a/pkgs/development/python-modules/dissect-jffs/default.nix
++++ b/pkgs/development/python-modules/dissect-jffs/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-btrfs";
--  version = "1.1";
-+  version = "1.2";
+   pname = "dissect-jffs";
+-  version = "1.0";
++  version = "1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.btrfs";
+     repo = "dissect.jffs";
      rev = "refs/tags/${version}";
--    hash = "sha256-3k0UUkce7bZ3mZ8Umjms4DX63QeBdRPUXpsdaK0VDyc=";
-+    hash = "sha256-nWgeChHHCAjD5I98h2/1HrO5688aZUM4j2PJiD1xP0g=";
+-    hash = "sha256-Rj8/WRHNl2IQ6zwvLhqEIEMzk8BH1fv7KQkw1NzoDjI=";
++    hash = "sha256-jzSPR4pkvXRQ3Q/qL7Oa3mLX3hW2IhbXuuO0jTc8Gvg=";
    };
  
    nativeBuildInputs = [

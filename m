@@ -1,27 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipse: init at 0.0.6
-Date: Fri, 08 Mar 2024 02:35:35 +0000
-Message-ID: <293722.rc1517091656@nixpkgs.nixlore.dev>
-In-Reply-To: <293722.rc1516814506@nixpkgs.nixlore.dev>
-References: <293722@nixpkgs.nixlore.dev> <293722.rc1516814506@nixpkgs.nixlore.dev>
+Subject: Re: `Timed out waiting for device /dev/gpt-auto-root.` on aarch64-linux VM (systemd stage 1 + zfs + remote unlocking)
+Date: Fri, 08 Mar 2024 04:20:13 +0000
+Message-ID: <293586.c1985015396@nixpkgs.nixlore.dev>
+In-Reply-To: <293586@nixpkgs.nixlore.dev>
+References: <293586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293722#discussion_r1517091656
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293586#issuecomment-1985015396
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-DLvYTPlLkp98zCzmbeL68B7mHl7RY3ee9rL30vYm5Ow=";
-> +  };
-> +
-> +  vendorHash = "sha256-GIUEx4h3xvLySjBAQKajby2cdH8ioHkv8aPskHN0V+w=";
-> +
-> +  meta = {
-> +    description = "A useful clipboard manager TUI for Unix";
-
-For my own future reference see section [**Meta attributes** in `pkgs/README.md`](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes)
+So what's weird here is that the dependency on `/dev/gpt-auto-root` shouldn't be created by `systemd-gpt-auto-generator` if you don't have the `efivarfs` kernel module available in your initrd. Now, if you *do* have `efivarfs` in your initrd, then this is certainly a bug that I think I can explain; but I'm not sure why you would. We do have a pr (https://github.com/NixOS/nixpkgs/pull/282022) that ought to fix this though, since it configures `root=` on the cmdline so that `systemd-gpt-auto-generator` only does the right thing instead of just assuming it should run when it shouldn't. But again, this shouldn't be necessary because it's very unusual to have `efivarfs` in your initrd.

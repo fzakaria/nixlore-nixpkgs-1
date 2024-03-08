@@ -1,54 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.shortuuid: 1.0.11 -> 1.0.12
-Date: Fri, 08 Mar 2024 16:46:27 +0000
-Message-ID: <294305.patch.9c629797977f@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.show-in-file-manager: 1.1.4 -> 1.1.5
+Date: Fri, 08 Mar 2024 16:46:28 +0000
+Message-ID: <294305.patch.de078eb4026f@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/9c629797977f09728eaeab9ac4c8493250fc1b5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/de078eb4026f8775dfe57cc0334758fc4914969c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/skorokithakis/shortuuid/blob/v1.0.12/CHANGELOG.md
 ---
- pkgs/development/python-modules/shortuuid/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../show-in-file-manager/default.nix           | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shortuuid/default.nix b/pkgs/development/python-modules/shortuuid/default.nix
-index fda1e1896a50..c9fc97b8304e 100644
---- a/pkgs/development/python-modules/shortuuid/default.nix
-+++ b/pkgs/development/python-modules/shortuuid/default.nix
-@@ -1,22 +1,27 @@
- { lib
+diff --git a/pkgs/development/python-modules/show-in-file-manager/default.nix b/pkgs/development/python-modules/show-in-file-manager/default.nix
+index c77d547bf6f8..4fa20c9b92f4 100644
+--- a/pkgs/development/python-modules/show-in-file-manager/default.nix
++++ b/pkgs/development/python-modules/show-in-file-manager/default.nix
+@@ -2,27 +2,31 @@
+ , stdenv
  , buildPythonPackage
  , fetchPypi
-+, poetry-core
- , pytestCheckHook
- , pythonOlder
+-, pythonOlder
+-, importlib-metadata
++, argparse-manpage
++, setuptools
+ , packaging
+ , pyxdg
  }:
  
  buildPythonPackage rec {
-   pname = "shortuuid";
--  version = "1.0.11";
+   pname = "show-in-file-manager";
+-  version = "1.1.4";
 -  format = "setuptools";
-+  version = "1.0.12";
++  version = "1.1.5";
 +  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-/HXyYVkUgVqOTLFQGzpRN0XLZu8P1fxvufjD+jSB94k=";
-+    hash = "sha256-w58bNIs8HpsRWpVLM7dsjFItLRd6nSCs27INJPrDzP0=";
+-    hash = "sha256-FdFuSodbniF7A40C8CnDgAxKatZF4/c8nhB+omurOts=";
++    hash = "sha256-7ROhgKHUj9iP3UxYv7yzhgJoZBo4gFGSyBTUE4cZLYQ=";
    };
  
-+  build-system = [
-+    poetry-core
++  nativeBuildInputs = [
++    argparse-manpage
++    setuptools
 +  ];
 +
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+   propagatedBuildInputs = [
+     packaging
+   ]
+-  ++ lib.optional (stdenv.isLinux) pyxdg
+-  ++ lib.optional (pythonOlder "3.8") importlib-metadata;
++  ++ lib.optional (stdenv.isLinux) pyxdg;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/damonlynch/showinfilemanager";

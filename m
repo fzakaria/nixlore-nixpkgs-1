@@ -1,49 +1,99 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vkd3d: 1.10 -> 1.12
-Date: Fri, 08 Mar 2024 13:50:01 +0000
-Message-ID: <294280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vkd3d: migrate to by-name
+Date: Fri, 08 Mar 2024 13:50:02 +0000
+Message-ID: <294280.patch.82bff8fc884a@nixpkgs.nixlore.dev>
+In-Reply-To: <294280@nixpkgs.nixlore.dev>
+References: <294280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294280/commits/82bff8fc884a46f329ef4dfcc512ba59a77e6175
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/293902
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vk/vkd3d/package.nix            | 26 ++++++++++++++++++++
+ pkgs/development/libraries/vkd3d/default.nix | 26 --------------------
+ pkgs/top-level/all-packages.nix              |  2 --
+ 3 files changed, 26 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/by-name/vk/vkd3d/package.nix
+ delete mode 100644 pkgs/development/libraries/vkd3d/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294280
-base-commit: c80d01b53e8a0704b6bf4c371f0bd60f287931b4
+diff --git a/pkgs/by-name/vk/vkd3d/package.nix b/pkgs/by-name/vk/vkd3d/package.nix
+new file mode 100644
+index 000000000000..4f1ddd6f12a6
+--- /dev/null
++++ b/pkgs/by-name/vk/vkd3d/package.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, wine, flex, bison
++, vulkan-headers, spirv-headers, vulkan-loader }:
++
++stdenv.mkDerivation rec {
++  pname = "vkd3d";
++  version = "1.10";
++
++  nativeBuildInputs = [ autoreconfHook pkg-config wine flex bison ];
++  buildInputs = [ vulkan-loader vulkan-headers spirv-headers ];
++
++  src = fetchFromGitLab {
++    domain = "gitlab.winehq.org";
++    owner = "wine";
++    repo = pname;
++    rev = "${pname}-${version}";
++    sha256 = "sha256-/5tc8agqpRbFRnfv8O1fBo2SPNOuO6exs0BZ9MnOTA0=";
++  };
++
++  meta = with lib; {
++    homepage = "https://gitlab.winehq.org/wine/vkd3d";
++    description = "3D graphics library with an API very similar, but not identical, to Direct3D 12";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ expipiplus1 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/libraries/vkd3d/default.nix b/pkgs/development/libraries/vkd3d/default.nix
+deleted file mode 100644
+index 4f1ddd6f12a6..000000000000
+--- a/pkgs/development/libraries/vkd3d/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, wine, flex, bison
+-, vulkan-headers, spirv-headers, vulkan-loader }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "vkd3d";
+-  version = "1.10";
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config wine flex bison ];
+-  buildInputs = [ vulkan-loader vulkan-headers spirv-headers ];
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.winehq.org";
+-    owner = "wine";
+-    repo = pname;
+-    rev = "${pname}-${version}";
+-    sha256 = "sha256-/5tc8agqpRbFRnfv8O1fBo2SPNOuO6exs0BZ9MnOTA0=";
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://gitlab.winehq.org/wine/vkd3d";
+-    description = "3D graphics library with an API very similar, but not identical, to Direct3D 12";
+-    license = licenses.lgpl21;
+-    maintainers = with maintainers; [ expipiplus1 ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f06962f5fad6..beb5ebcedf15 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24748,8 +24748,6 @@ with pkgs;
+     hdf5 = hdf5.override { usev110Api = true; };
+   };
+ 
+-  vkd3d = callPackage ../development/libraries/vkd3d {};
+-
+   vkd3d-proton = callPackage ../development/libraries/vkd3d-proton {};
+ 
+   vkdisplayinfo = callPackage ../tools/graphics/vkdisplayinfo { };

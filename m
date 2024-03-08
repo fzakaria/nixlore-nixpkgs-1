@@ -1,43 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.scikit-rf: 0.31.0 -> 0.32.0
-Date: Fri, 08 Mar 2024 16:46:14 +0000
-Message-ID: <294305.patch.7038ba3a5d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.scmrepo: 2.1.1 -> 3.2.0
+Date: Fri, 08 Mar 2024 16:46:15 +0000
+Message-ID: <294305.patch.6e33f4f5df50@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/7038ba3a5d500271846e450a809a43a0d370cb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/6e33f4f5df500eeeefff82784143e5f688fcb32c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-rf/scikit-rf/releases/tag/v0.32.0
+https://github.com/iterative/scmrepo/releases/tag/3.2.0
 ---
- pkgs/development/python-modules/scikit-rf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
-index bde55615e7bf..aa49911009eb 100644
---- a/pkgs/development/python-modules/scikit-rf/default.nix
-+++ b/pkgs/development/python-modules/scikit-rf/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
+index 611949ae6515..b56be283c1d3 100644
+--- a/pkgs/development/python-modules/scmrepo/default.nix
++++ b/pkgs/development/python-modules/scmrepo/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "scikit-rf";
--  version = "0.31.0";
-+  version = "0.32.0";
-   pyproject = true;
+   pname = "scmrepo";
+-  version = "2.1.1";
++  version = "3.2.0";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -40,8 +40,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "scikit-rf";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "iterative";
      repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-MSFlajXdNZ/BfTLuegy+T9iNFdXk/TWN8J3TcYbYLbI=";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-J7V4nQ8OxW4w75OyiMdUal8k5oXSn96g4w6k1+KV1Dw=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-KG7Y+1qqsgDwgRYsb3XbZnF6FduHJCAEizfuugBi0Go=";
++    hash = "sha256-A09nuT8qxganDYiJNXhdhmnFKUeeVNYQKdHdReSnnac=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [

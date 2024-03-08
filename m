@@ -1,17 +1,15 @@
-From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.33.6 -> 0.33.11
-Date: Wed, 28 Feb 2024 11:13:11 +0000
-Message-ID: <274231.r1905978620@nixpkgs.nixlore.dev>
-In-Reply-To: <274231@nixpkgs.nixlore.dev>
-References: <274231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.elastic-transport: 8.10.0 -> 8.11.0
+Date: Fri, 08 Mar 2024 10:11:59 +0000
+Message-ID: <274164.closed.1709892719@nixpkgs.nixlore.dev>
+In-Reply-To: <274164@nixpkgs.nixlore.dev>
+References: <274164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274231#pullrequestreview-1905978620
-X-GitHub-Login: anton-dessiatov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274164
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anton-dessiatov <anton-dessiatov@users.noreply.github.com>
+Closed without merging.

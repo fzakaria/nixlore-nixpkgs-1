@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: 2.2.4.3 -> 2.2.5.1
-Date: Fri, 08 Mar 2024 10:17:44 +0000
-Message-ID: <290663.c1985424971@nixpkgs.nixlore.dev>
-In-Reply-To: <290663@nixpkgs.nixlore.dev>
-References: <290663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pytest-httpserver: 1.0.8 -> 1.0.9
+Date: Fri, 08 Mar 2024 13:37:09 +0000
+Message-ID: <290798.merged.1709905029@nixpkgs.nixlore.dev>
+In-Reply-To: <290798@nixpkgs.nixlore.dev>
+References: <290798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290663#issuecomment-1985424971
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290798
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it work as expected when you run it?
+Merged into staging as e9b31b64141c38a8189c84171823bdea30408ceb.

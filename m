@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.stripe: 7.11.0 -> 8.6.0
-Date: Fri, 08 Mar 2024 16:46:52 +0000
-Message-ID: <294305.patch.8974eec1ddb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.succulent: 0.3.2 -> 0.3.3
+Date: Fri, 08 Mar 2024 16:46:53 +0000
+Message-ID: <294305.patch.0371becb752e@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/8974eec1ddb8f2f23673d35374e231faf9332b08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/0371becb752ed4654c9d3084e1f8b705d8f9cbe2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stripe/stripe-python/blob/v8.6.0/CHANGELOG.md
+https://github.com/firefly-cpp/succulent/blob/0.3.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/stripe/default.nix | 4 ++--
+ pkgs/development/python-modules/succulent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 6fb53df48063..c4ea849251b7 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/succulent/default.nix b/pkgs/development/python-modules/succulent/default.nix
+index 0ddabc8c4554..74d369acefc1 100644
+--- a/pkgs/development/python-modules/succulent/default.nix
++++ b/pkgs/development/python-modules/succulent/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "stripe";
--  version = "7.11.0";
-+  version = "8.6.0";
-   pyproject = true;
+   pname = "succulent";
+-  version = "0.3.2";
++  version = "0.3.3";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vf8IJ/jZNopMXoOIdv+dwdXhYVsFrJirRQyB6589MDU=";
-+    hash = "sha256-zz27JZGwSpLfxhbQ/gYqTTk+2Ca6ZkErmpLbu1fc3+A=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "firefly-cpp";
+     repo = "succulent";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2WiKrIQkgFIjmZkEA8veXcKCY4X0aygqoP7R3UCCljQ=";
++    hash = "sha256-+S4ekvaQvbBxjUQkG+Bd9lYdZwHB3oq7Ay9kWquCcyE=";
    };
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = [

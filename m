@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ttschnz" <ttschnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatic `finalAttrs` pattern migration
-Date: Fri, 08 Mar 2024 21:39:15 +0000
-Message-ID: <293452.c1986457354@nixpkgs.nixlore.dev>
-In-Reply-To: <293452@nixpkgs.nixlore.dev>
-References: <293452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.smcpeak.default-keys-windows: init at 0.0.10
+Date: Fri, 08 Mar 2024 21:58:05 +0000
+Message-ID: <293545.closed.1709935085@nixpkgs.nixlore.dev>
+In-Reply-To: <293545@nixpkgs.nixlore.dev>
+References: <293545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-1986457354
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293545
+X-GitHub-Login: ttschnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The problem of the irrelevant FOD hashes can be solved by embedding version or rev into the name of the FOD. The store path will change every time the version changes, forcing a re-fetch.
-> 
-> just want to let you know this has been tried several times before.
-
-Are there some PR about these attempts? What obstacles did they encounter?
+Closed without merging.

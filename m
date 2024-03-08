@@ -1,82 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.readme-renderer: 37.3 -> 43.0
-Date: Fri, 08 Mar 2024 16:45:53 +0000
-Message-ID: <294305.patch.49b5811788b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.readthedocs-sphinx-ext: 2.2.3 -> 2.2.5
+Date: Fri, 08 Mar 2024 16:45:54 +0000
+Message-ID: <294305.patch.b4b7f56ddd4f@nixpkgs.nixlore.dev>
 In-Reply-To: <294305@nixpkgs.nixlore.dev>
 References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/49b5811788b4d6c341da61b5c037df2995c21a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305/commits/b4b7f56ddd4f8b6b18afe8595236a139df88f8ac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../readme-renderer/default.nix               | 33 ++++++++++---------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ .../python-modules/readthedocs-sphinx-ext/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/readme-renderer/default.nix b/pkgs/development/python-modules/readme-renderer/default.nix
-index 983de37f3932..13a8074a5690 100644
---- a/pkgs/development/python-modules/readme-renderer/default.nix
-+++ b/pkgs/development/python-modules/readme-renderer/default.nix
-@@ -4,41 +4,44 @@
- , cmarkgfm
- , docutils
- , fetchPypi
--, mock
-+, nh3
- , pygments
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
+diff --git a/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix b/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
+index 3490b6a914b9..7d114a5fe23e 100644
+--- a/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
++++ b/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "readme-renderer";
--  version = "37.3";
--  format = "setuptools";
-+  version = "43.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
+   pname = "readthedocs-sphinx-ext";
+-  version = "2.2.3";
++  version = "2.2.5";
+   pyproject = true;
  
    src = fetchPypi {
-     pname = "readme_renderer";
-     inherit version;
--    hash = "sha256-zWUxht/HMFVlbwkPIn9csioEbX9xqEHfowX1XJpRMnM=";
-+    hash = "sha256-GBjdKBQIE1Ce7tjWJof3zU97rZDU21hgAcXcCdT94xE=";
+     inherit pname version;
+-    hash = "sha256-ZYPCZ5GlhT7p5Xzp24ZOL7BoCLpHD4BddNU/xQgR4BI=";
++    hash = "sha256-7l/VuZ258MGAsjlsvOUoqjZnGVG5UmuwJy2/zlUXvSc=";
    };
  
--  propagatedBuildInputs = [
--    bleach
--    cmarkgfm
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     docutils
-+    nh3
-     pygments
-   ];
- 
--  nativeCheckInputs = [
--    mock
--    pytestCheckHook
-+  optional-dependencies.md = [
-+    cmarkgfm
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "cmarkgfm>=0.5.0,<0.7.0" "cmarkgfm>=0.5.0,<1"
--  '';
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ optional-dependencies.md;
- 
-   disabledTests = [
-     # https://github.com/pypa/readme_renderer/issues/221
+   nativeBuildInputs = [

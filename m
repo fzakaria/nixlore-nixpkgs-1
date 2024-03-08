@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: add missing ZFS mount permission
-Date: Thu, 07 Mar 2024 23:11:39 +0000
-Message-ID: <278537.merged.1709853099@nixpkgs.nixlore.dev>
-In-Reply-To: <278537@nixpkgs.nixlore.dev>
-References: <278537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
+Date: Fri, 08 Mar 2024 17:25:00 +0000
+Message-ID: <278108.c1986108045@nixpkgs.nixlore.dev>
+In-Reply-To: <278108@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278537
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#issuecomment-1986108045
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9689332a858cc682c23210479b61d9bdb014f9.
+@a-n-n-a-l-e-e , @AndersonTorres , @doronbehar , please re-review.

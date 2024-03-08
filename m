@@ -1,17 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python311Packages.flufl-lock: 7.1.1 -> 8.0.2; python311Packages.flufl-i18n: 4.1.1 -> 5.0.2; rename
-Date: Sat, 24 Feb 2024 16:23:07 +0000
-Message-ID: <265198.c1962414760@nixpkgs.nixlore.dev>
-In-Reply-To: <265198@nixpkgs.nixlore.dev>
-References: <265198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: init at 2023_11_10
+Date: Fri, 08 Mar 2024 14:39:45 +0000
+Message-ID: <265409.c1985810748@nixpkgs.nixlore.dev>
+In-Reply-To: <265409@nixpkgs.nixlore.dev>
+References: <265409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265198#issuecomment-1962414760
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265409#issuecomment-1985810748
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium you have to remove some commits, because #285868 was merged. Or do you want to close it?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for your work.
+https://discourse.nixos.org/t/has-anyone-tried-podman-5-rc/41011/1

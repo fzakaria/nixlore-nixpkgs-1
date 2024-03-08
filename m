@@ -1,46 +1,29 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.24.0 -> 1.25.0
-Date: Fri, 08 Mar 2024 03:52:52 +0000
-Message-ID: <294206.patch.b16b50841cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <294206@nixpkgs.nixlore.dev>
-References: <294206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc: actually document `lib.customisation.makeScope`
+Date: Fri, 08 Mar 2024 03:56:55 +0000
+Message-ID: <294194.rc1517133184@nixpkgs.nixlore.dev>
+In-Reply-To: <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
+References: <294194@nixpkgs.nixlore.dev> <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294206/commits/b16b50841cb09b7918ec73985378cfc7407a6c78
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294194#discussion_r1517133184
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/refs/tags/1.24.0...1.25.0
-Changelog: https://github.com/casey/just/blob/1.25.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/development/tools/just/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -306,18 +306,117 @@ rec {
+> [...]
+> +    ```
+> +    :::
+> +
+> +    # Inputs
+> +
+> +    1. `newScope` (`AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a`)
+> +
+> +       A function that Takes an attribute set `attrs` and returns what ends up as `callPackage` in the output.
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index 991da4278499..4123ef3157dc 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.24.0";
-+  version = "1.25.0";
-   outputs = [ "out" "man" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-S5L8efxYpsZn51JvNVeBmA1+KtzpdYcHj7OVaG4Sckc=";
-+    hash = "sha256-ymFBR40lY1ZX6vLH6KDX0a9mI9eOuOJY4bjp2UBubG4=";
-   };
- 
--  cargoHash = "sha256-wlCG3evv5VxtlfznCZSTtorZYLMiH3Wr+t6ZMq+VqFk=";
-+  cargoHash = "sha256-B10p57SZSzccs53/OtqFuftHJSxaHRpa+cHODqBo8t4=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+```suggestion
+       A function that takes an attribute set `attrs` and returns what ends up as `callPackage` in the output.
+```

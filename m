@@ -1,15 +1,15 @@
-From: "I-mikan-I" <I-mikan-I@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `llvmPackages_17.clang`: `clang` 17 cannot locate C++ std headers
-Date: Thu, 07 Mar 2024 21:24:50 +0000
-Message-ID: <273875.c1984527889@nixpkgs.nixlore.dev>
-In-Reply-To: <273875@nixpkgs.nixlore.dev>
-References: <273875@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `sourcekit-lsp`
+Date: Fri, 08 Mar 2024 10:09:27 +0000
+Message-ID: <273994.c1985412384@nixpkgs.nixlore.dev>
+In-Reply-To: <273994@nixpkgs.nixlore.dev>
+References: <273994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273875#issuecomment-1984527889
-X-GitHub-Login: I-mikan-I
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273994#issuecomment-1985412384
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a nix issue with the wrapper. The same llvm packages end up working on ubuntu.
+It seems to be building fine now. Closing.

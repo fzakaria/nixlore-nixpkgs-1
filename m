@@ -1,25 +1,25 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update pkgs/build-support/coq/default.nix to match new best practices
-Date: Fri, 08 Mar 2024 22:59:48 +0000
-Message-ID: <294372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.bless: 0.2.5 -> 0.2.6
+Date: Fri, 08 Mar 2024 23:04:39 +0000
+Message-ID: <294370.c1986544659@nixpkgs.nixlore.dev>
+In-Reply-To: <294370@nixpkgs.nixlore.dev>
+References: <294370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294372
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294370#issuecomment-1986544659
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this file blatantly disregards all best practices, it starts with a top-level nested with, it adds functions into the `lib` namespace, it messes with derivation meta attributes in strange ways, and not a single line is commented.
+Result of `nixpkgs-review pr 294370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-cc @vbgl @Zimmi48 @CohenCyril 
+  2 packages failed to build:
 
----
+- python312Packages.bless
+- python312Packages.bless.dist
 
-Add a :+1: [reaction] to [issues you find important].
+  2 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/294372
+- python311Packages.bless
+- python311Packages.bless.dist

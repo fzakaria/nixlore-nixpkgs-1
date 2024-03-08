@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: fix nix derivation for build scripts
-Date: Fri, 08 Mar 2024 14:59:37 +0000
-Message-ID: <290297.c1985848103@nixpkgs.nixlore.dev>
-In-Reply-To: <290297@nixpkgs.nixlore.dev>
-References: <290297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: 73.2 -> 74.2
+Date: Fri, 08 Mar 2024 20:03:25 +0000
+Message-ID: <290509.c1986343319@nixpkgs.nixlore.dev>
+In-Reply-To: <290509@nixpkgs.nixlore.dev>
+References: <290509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290297#issuecomment-1985848103
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290509#issuecomment-1986343319
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1514
+@GrahamcOfBorg eval

@@ -1,15 +1,15 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.magika: init at 0.5.0
-Date: Fri, 08 Mar 2024 15:05:42 +0000
-Message-ID: <291462.c1985857669@nixpkgs.nixlore.dev>
-In-Reply-To: <291462@nixpkgs.nixlore.dev>
-References: <291462@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Fri, 08 Mar 2024 15:21:55 +0000
+Message-ID: <291339.c1985884814@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291462#issuecomment-1985857669
-X-GitHub-Login: mihaimaruseac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-1985884814
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot about this until now. I see it now `python-dotenv` bump reached master so I'll rebase this one without any other changes. Thank you
+Since staging-next got merged with a libheif bump we need, I've rebased the branch on current master and cleaned up repeated bumps while preserving commit messages. I'm currently rebuilding this branch in that state, so no current promises about it even building just yet.

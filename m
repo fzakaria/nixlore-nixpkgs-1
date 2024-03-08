@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orc: 0.4.36 -> 0.4.38
-Date: Fri, 08 Mar 2024 22:17:14 +0000
-Message-ID: <291661.c1986497851@nixpkgs.nixlore.dev>
-In-Reply-To: <291661@nixpkgs.nixlore.dev>
-References: <291661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] llvmPackages_{12,13,14,15,16,17,git}.{libcxx,libcxxabi}: merge libcxxabi into libcxx
+Date: Fri, 08 Mar 2024 23:18:19 +0000
+Message-ID: <292043.rc1518404136@nixpkgs.nixlore.dev>
+In-Reply-To: <292043.patch.a605e4153824@nixpkgs.nixlore.dev>
+References: <292043@nixpkgs.nixlore.dev> <292043.patch.a605e4153824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291661#issuecomment-1986497851
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043#discussion_r1518404136
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -908,7 +884,7 @@ in
+>              libc = self.darwin.Libsystem;
+>            };
+>  
+> -          extraPackages = [ self.llvmPackages.libcxxabi ];
+> +          extraPackages = [ ];
+
+```suggestion
+```

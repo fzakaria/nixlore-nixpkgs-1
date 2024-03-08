@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.17.1 -> 0.18.0
-Date: Fri, 08 Mar 2024 19:01:45 +0000
-Message-ID: <294295.r1925650031@nixpkgs.nixlore.dev>
-In-Reply-To: <294295@nixpkgs.nixlore.dev>
-References: <294295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmctl: 1.14.3 -> 1.14.4
+Date: Fri, 08 Mar 2024 19:01:48 +0000
+Message-ID: <294304.merged.1709924508@nixpkgs.nixlore.dev>
+In-Reply-To: <294304@nixpkgs.nixlore.dev>
+References: <294304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294295#pullrequestreview-1925650031
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294304
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as bb626ba4b72ec6b8773881354aa51336bad05567.

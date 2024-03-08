@@ -1,52 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.iocsearcher: init at 2.3-unstable-2024-03-04
-Date: Fri, 08 Mar 2024 17:48:10 +0000
-Message-ID: <294322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.cashaddress: init at 1.0.6-unstable-2015-05-19
+Date: Fri, 08 Mar 2024 17:48:11 +0000
+Message-ID: <294322.patch.1dc4d4a8c65a@nixpkgs.nixlore.dev>
+In-Reply-To: <294322@nixpkgs.nixlore.dev>
+References: <294322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322/commits/1dc4d4a8c65a883977ced44e6968c202b28cab16
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Library and command line tool for extracting indicators of compromise (IOCs)
+https://github.com/oskyk/cashaddress
 
-https://github.com/malicialab/iocsearcher
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Python tool for convert bitcoin cash legacy addresses
 ---
+ .../python-modules/cashaddress/default.nix    | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cashaddress/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294322
-base-commit: 97b6cd2b244cae972b24de3321a298ef67e9319d
+diff --git a/pkgs/development/python-modules/cashaddress/default.nix b/pkgs/development/python-modules/cashaddress/default.nix
+new file mode 100644
+index 000000000000..8458f9b7fba6
+--- /dev/null
++++ b/pkgs/development/python-modules/cashaddress/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pythonOlder
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "cashaddress";
++  version = "1.0.6-unstable-2015-05-19";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "oskyk";
++    repo = "cashaddress";
++    rev = "0ca44cff6bd3e63a67b494296c0d1eeaf6cc120d";
++    hash = "sha256-4izWD2KZqy1F7CAgdbe1fpjMlMZC0clrkHKS9IIQuoc=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "cashaddress"
++  ];
++
++  meta = with lib; {
++    description = "Python tool for convert bitcoin cash legacy addresses";
++    homepage = "https://github.com/oskyk/cashaddress";
++    changelog = "https://github.com/oskyk/cashaddress/releases/tag/${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 377d5e2587d1..72ec2398f9f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1884,6 +1884,8 @@ self: super: with self; {
+ 
+   case = callPackage ../development/python-modules/case { };
+ 
++  cashaddress = callPackage ../development/python-modules/cashaddress { };
++
+   cassandra-driver = callPackage ../development/python-modules/cassandra-driver { };
+ 
+   castepxbin = callPackage ../development/python-modules/castepxbin { };

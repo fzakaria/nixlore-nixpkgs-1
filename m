@@ -1,17 +1,20 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.7.7-zen1 -> 6.7.9-zen1 ; linuxKernel.kernels.linux_lqx: 6.7.6-lqx1 -> 6.7.9-lqx1
-Date: Fri, 08 Mar 2024 16:15:27 +0000
-Message-ID: <294300.c1985979182@nixpkgs.nixlore.dev>
-In-Reply-To: <294300@nixpkgs.nixlore.dev>
-References: <294300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] vmware-workstation: 17.0.2 -> 17.5.1
+Date: Fri, 08 Mar 2024 16:15:57 +0000
+Message-ID: <294302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294300#issuecomment-1985979182
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294302
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @thiagokokada if you want to review this one. 
+Bot-based backport to `release-23.11`, triggered by a label in #267890.
 
-Sorry that I didn't do 6.7.8. My PC's CPU died and I had to wait for the new one to arrive.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294302
+base-commit: 033e72165ef3f3b6be6d901444ed5e5d0ef699aa

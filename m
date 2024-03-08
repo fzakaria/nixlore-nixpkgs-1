@@ -1,56 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.readabilipy: init at 0.2.0
-Date: Fri, 08 Mar 2024 17:48:12 +0000
-Message-ID: <294322.patch.572619fa62a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.iocsearcher: init at 2.3-unstable-2024-03-04
+Date: Fri, 08 Mar 2024 17:48:13 +0000
+Message-ID: <294322.patch.a8b7297fb9af@nixpkgs.nixlore.dev>
 In-Reply-To: <294322@nixpkgs.nixlore.dev>
 References: <294322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322/commits/572619fa62a4aab31593c34ed4815fd55fa9d582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294322/commits/a8b7297fb9af2998fb0a5f49522d01894221dfe5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HTML content extractor
+Library and command line tool for extracting indicators of compromise (IOCs)
 
-https://github.com/alan-turing-institute/ReadabiliPy
+https://github.com/malicialab/iocsearcher
 ---
- .../python-modules/readabilipy/default.nix    | 66 +++++++++++++++++++
+ .../python-modules/iocsearcher/default.nix    | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/readabilipy/default.nix
+ 3 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iocsearcher/default.nix
 
-diff --git a/pkgs/development/python-modules/readabilipy/default.nix b/pkgs/development/python-modules/readabilipy/default.nix
+diff --git a/pkgs/development/python-modules/iocsearcher/default.nix b/pkgs/development/python-modules/iocsearcher/default.nix
 new file mode 100644
-index 000000000000..0bf33623cb86
+index 000000000000..a3f7e910664c
 --- /dev/null
-+++ b/pkgs/development/python-modules/readabilipy/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/iocsearcher/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
 +, beautifulsoup4
 +, buildPythonPackage
 +, fetchFromGitHub
-+, html5lib
++, base58
++, bech32
++, cashaddress
++, cbor
++, eth-hash
++, intervaltree
++, langdetect
 +, lxml
++, pdfminer-six
++, phonenumbers
++, python-magic
++, readabilipy
 +, pytestCheckHook
 +, pythonOlder
-+, regex
 +, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "readabilipy";
-+  version = "0.2.0";
++  pname = "iocsearcher";
++  version = "2.3-unstable-2024-03-04";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "alan-turing-institute";
-+    repo = "ReadabiliPy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-XrmdQjLFYdadWeO5DoKAQeEdta+6T6BqfvGlDkzLMyM=";
++    owner = "malicialab";
++    repo = "iocsearcher";
++    rev = "5f7b87761f2195eb358006f3492f0beac7ecc4b0";
++    hash = "sha256-SYh0+JEZa95iBznNzXut/9Vwof6VFeSlt0/g+XmMPC0=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -58,51 +68,59 @@ index 000000000000..0bf33623cb86
 +  ];
 +
 +  propagatedBuildInputs = [
++    base58
 +    beautifulsoup4
-+    html5lib
++    bech32
++    cashaddress
++    cbor
++    eth-hash
++    intervaltree
++    langdetect
 +    lxml
-+    regex
-+  ];
++    pdfminer-six
++    phonenumbers
++    python-magic
++    readabilipy
++  ] ++ eth-hash.optional-dependencies.pycryptodome;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "readabilipy"
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_extract_simple_article_with_readability_js"
-+    "test_extract_article_from_page_with_readability_js"
-+    "test_plain_element_with_comments"
-+    "test_content_digest_on_filled_and_empty_elements"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Exclude benchmarks
-+    "tests/test_benchmarking.py"
++    "iocsearcher"
 +  ];
 +
 +  meta = with lib; {
-+    description = "HTML content extractor";
-+    homepage = "https://github.com/alan-turing-institute/ReadabiliPy";
-+    changelog = "https://github.com/alan-turing-institute/ReadabiliPy/blob/${version}/CHANGELOG.md";
++    description = "Library and command line tool for extracting indicators of compromise (IOCs)";
++    homepage = "https://github.com/malicialab/iocsearcher";
++    changelog = "https://github.com/malicialab/iocsearcher/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d67a3d59f553..6987ce7e5271 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9382,6 +9382,8 @@ with pkgs;
+ 
+   iocextract = with python3Packages; toPythonApplication iocextract;
+ 
++  iocsearcher = with python3Packages; toPythonApplication iocsearcher;
++
+   ioping = callPackage ../tools/system/ioping { };
+ 
+   ior = callPackage ../tools/system/ior { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 72ec2398f9f6..e8b733e94173 100644
+index e8b733e94173..ce571c161c6d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12716,6 +12716,8 @@ self: super: with self; {
+@@ -5700,6 +5700,8 @@ self: super: with self; {
  
-   readability-lxml = callPackage ../development/python-modules/readability-lxml { };
+   invoke = callPackage ../development/python-modules/invoke { };
  
-+  readabilipy = callPackage ../development/python-modules/readabilipy { };
++  iocsearcher = callPackage ../development/python-modules/iocsearcher { };
 +
-   readchar = callPackage ../development/python-modules/readchar { };
+   iodata = callPackage ../development/python-modules/iodata { };
  
-   readlike = callPackage ../development/python-modules/readlike { };
+   iocapture = callPackage ../development/python-modules/iocapture { };

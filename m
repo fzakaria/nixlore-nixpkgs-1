@@ -1,57 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.cpyparsing: use cython_3
-Date: Fri, 08 Mar 2024 08:35:42 +0000
-Message-ID: <294240.patch.94b96b2a4c4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.coconut: refactor
+Date: Fri, 08 Mar 2024 08:35:43 +0000
+Message-ID: <294240.patch.a2fe9a1f2d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <294240@nixpkgs.nixlore.dev>
 References: <294240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294240/commits/94b96b2a4c4ab66b0cffbf91097cb9d3e659e8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294240/commits/a2fe9a1f2d6fb33596e02960d0028787a15497d3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add missing inputs
 ---
- pkgs/development/python-modules/cpyparsing/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/coconut/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
-index cd34ebf1da1f..c475652799ea 100644
---- a/pkgs/development/python-modules/cpyparsing/default.nix
-+++ b/pkgs/development/python-modules/cpyparsing/default.nix
-@@ -1,28 +1,30 @@
+diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
+index 3a00891e60dd..19571b93ac1e 100644
+--- a/pkgs/development/python-modules/coconut/default.nix
++++ b/pkgs/development/python-modules/coconut/default.nix
+@@ -1,4 +1,6 @@
  { lib
++, anyio
++, async-generator
  , buildPythonPackage
  , fetchFromGitHub
--, cython
-+, cython_3
- , pexpect
- , python
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "cpyparsing";
-   version = "2.4.7.2.3.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "evhub";
--    repo = pname;
-+    repo = "cpyparsing";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-vnzZdJ7pZz1QxlTqw5UKjxB4GVcXuCfKWX4lu3ORWas=";
-   };
- 
-   nativeBuildInputs = [
--    cython
-+    cython_3
-+    setuptools
+ , cpyparsing
+@@ -30,6 +32,8 @@ buildPythonPackage rec {
    ];
  
-   nativeCheckInputs = [
+   propagatedBuildInputs = [
++    anyio
++    async-generator
+     cpyparsing
+     ipykernel
+     mypy
+@@ -50,11 +54,14 @@ buildPythonPackage rec {
+     "coconut/tests/constants_test.py"
+   ];
+ 
+-  pythonImportsCheck = [ "coconut" ];
++  pythonImportsCheck = [
++    "coconut"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "http://coconut-lang.org/";
+     description = "Simple, elegant, Pythonic functional programming";
++    homepage = "http://coconut-lang.org/";
++    changelog = "https://github.com/evhub/coconut/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fabianhjr ];
+   };

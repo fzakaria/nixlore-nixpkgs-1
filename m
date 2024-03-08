@@ -1,31 +1,40 @@
 From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xonsh: set dontWrapPythonPrograms
-Date: Fri, 08 Mar 2024 18:09:22 +0000
-Message-ID: <294328.patch.b6403710df19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xonsh: 0.14.4 -> 0.15.1
+Date: Fri, 08 Mar 2024 18:09:23 +0000
+Message-ID: <294328.patch.4747d9fddcd0@nixpkgs.nixlore.dev>
 In-Reply-To: <294328@nixpkgs.nixlore.dev>
 References: <294328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294328/commits/b6403710df19244480866612437f434601491311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294328/commits/4747d9fddcd08152a15edc729fcf4698dcbcf1d1
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xo/xonsh/unwrapped.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index fcc46c5b6770..3d5a4d87797e 100644
+index 3d5a4d87797e..b0115dc247c4 100644
 --- a/pkgs/by-name/xo/xonsh/unwrapped.nix
 +++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -90,6 +90,8 @@ python3.pkgs.buildPythonApplication {
-     export HOME=$TMPDIR
-   '';
+@@ -9,7 +9,7 @@
  
-+  dontWrapPythonPrograms = true;
-+
-   passthru = {
-     shellPath = "/bin/xonsh";
-     python = python3; # To the wrapper
+ let
+   pname = "xonsh";
+-  version = "0.14.4";
++  version = "0.15.1";
+ in
+ python3.pkgs.buildPythonApplication {
+   inherit pname version;
+@@ -21,7 +21,7 @@ python3.pkgs.buildPythonApplication {
+     owner = "xonsh";
+     repo = "xonsh";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-7qOEc4RSdOO059LietKnrxY7cy9MfgmfJjdqZZ5ENLU=";
++    hash = "sha256-mHOCkUGiSSPmkIQ4tgRZIaCTLgnx39SMwug5EIx/jrU=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [

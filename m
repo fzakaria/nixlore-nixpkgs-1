@@ -1,49 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quicktype: 23.0.104 -> 23.0.105
-Date: Fri, 08 Mar 2024 01:04:22 +0000
-Message-ID: <294166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quicktype: 23.0.104 -> 23.0.105
+Date: Fri, 08 Mar 2024 01:04:23 +0000
+Message-ID: <294166.patch.8bb16b7ad9d6@nixpkgs.nixlore.dev>
+In-Reply-To: <294166@nixpkgs.nixlore.dev>
+References: <294166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294166/commits/8bb16b7ad9d6016b7680bf9ed2a6c73c2db9d0d9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/glideapps/quicktype/compare/916cd94a9d4fdeab870b6a12f42ad43ebaedf314...0b5924db1d3858d6f4abe5923cce53b2f4e581aa
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qu/quicktype/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294166
-base-commit: c8cd65298e567e1e604431e4544361e365410f8c
+diff --git a/pkgs/by-name/qu/quicktype/package.nix b/pkgs/by-name/qu/quicktype/package.nix
+index c6dc593d061c..fb4a801af6bd 100644
+--- a/pkgs/by-name/qu/quicktype/package.nix
++++ b/pkgs/by-name/qu/quicktype/package.nix
+@@ -2,13 +2,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "quicktype";
+-  version = "23.0.104"; # version from https://npm.im/quicktype
++  version = "23.0.105"; # version from https://npm.im/quicktype
+ 
+   src = fetchFromGitHub {
+     owner = "glideapps";
+     repo = "quicktype";
+-    rev = "916cd94a9d4fdeab870b6a12f42ad43ebaedf314"; # version not tagged
+-    hash = "sha256-PI9YgFVy7Mlln9+7IAU9vzyvK606PuAJ32st3NDwXIw=";
++    rev = "0b5924db1d3858d6f4abe5923cce53b2f4e581aa"; # version not tagged
++    hash = "sha256-JqpTnIhxLxLECqW8DjG1Oig/HOs9PpwmjdfhwE8sJAA=";
+   };
+ 
+   postPatch = ''

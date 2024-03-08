@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.yfinance: 0.2.36 -> 0.2.37
-Date: Fri, 08 Mar 2024 07:25:15 +0000
-Message-ID: <294007.merged.1709882715@nixpkgs.nixlore.dev>
-In-Reply-To: <294007@nixpkgs.nixlore.dev>
-References: <294007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-23.11] Kernel updates for 2024-03-06
+Date: Fri, 08 Mar 2024 07:30:55 +0000
+Message-ID: <293970.c1985187227@nixpkgs.nixlore.dev>
+In-Reply-To: <293970@nixpkgs.nixlore.dev>
+References: <293970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294007
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293970#issuecomment-1985187227
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f6d0488591717cab68a7480c21cb6797fc0003b.
+This broke the default kernel, so all channels are blocked:
+```
+error: unused option: NFSD_V2_ACL
+```

@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: tie the knot through a scope to make it overridable
-Date: Sat, 09 Mar 2024 17:49:37 +0000
-Message-ID: <294353.c1986929522@nixpkgs.nixlore.dev>
-In-Reply-To: <294353@nixpkgs.nixlore.dev>
-References: <294353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrixcli: remove
+Date: Sat, 09 Mar 2024 17:49:49 +0000
+Message-ID: <294446.merged.1710006589@nixpkgs.nixlore.dev>
+In-Reply-To: <294446@nixpkgs.nixlore.dev>
+References: <294446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294353#issuecomment-1986929522
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294446
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-294353-to-release-23.11 origin/release-23.11
-cd .worktree/backport-294353-to-release-23.11
-git switch --create backport-294353-to-release-23.11
-git cherry-pick -x ebf346ff0416630c21166bb8568812075ae853bf
-```
+Merged into master as 469d04ae7767bb19440a7f84b9958af87552a49c.

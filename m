@@ -1,49 +1,109 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrixcli: remove
-Date: Sat, 09 Mar 2024 07:29:03 +0000
-Message-ID: <294446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrixcli: remove
+Date: Sat, 09 Mar 2024 07:29:04 +0000
+Message-ID: <294446.patch.14f5cbaa3aae@nixpkgs.nixlore.dev>
+In-Reply-To: <294446@nixpkgs.nixlore.dev>
+References: <294446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294446/commits/14f5cbaa3aaeea405cd41d79883ff1f83974af8a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The upstream project https://github.com/saadjsct/matrixcli has not been updated in 4 years, and someone already complained about not be able to log in (me too) in 2021
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/matrixcli/default.nix  | 53 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  6 ---
+ 3 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/matrixcli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294446
-base-commit: 0e7f98a5f30166cbed344569426850b21e4091d4
+diff --git a/pkgs/applications/networking/instant-messengers/matrixcli/default.nix b/pkgs/applications/networking/instant-messengers/matrixcli/default.nix
+deleted file mode 100644
+index 9b501facb7f6..000000000000
+--- a/pkgs/applications/networking/instant-messengers/matrixcli/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ lib, fetchFromGitHub
+-  , buildPythonApplication, buildPythonPackage
+-  , pygobject3, pytest-runner, requests, responses, pytest, python-olm
+-  , canonicaljson, olm
+-}:
+-let
+-  mainsrc = fetchFromGitHub {
+-    owner = "saadnpq";
+-    repo = "matrixcli";
+-    rev = "61ebde173ca2f77185c261c2b7f6db297ca89863";
+-    sha256 = "sha256-eH/8b8IyfXqUo7odSECYF+84pXTsP+5S7pFR3oWXknU=";
+-    fetchSubmodules = true;
+-  };
+-
+-  sdk = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "matrix-python-sdk-matrixcli";
+-    version = "0.0.2019-08-15";
+-
+-    src = "${mainsrc}/matrix-python-sdk/";
+-
+-    propagatedBuildInputs = [
+-      requests responses olm python-olm canonicaljson
+-      pytest-runner pytest
+-    ];
+-
+-    doCheck = false;
+-    doInstallCheck = false;
+-
+-    meta = {
+-      license = lib.licenses.asl20;
+-      description = "Fork of Matrix Python SDK";
+-      platforms = lib.platforms.linux;
+-    };
+-  };
+-
+-in
+-buildPythonApplication rec {
+-  pname = "matrixcli";
+-  version = "0.0.2019-08-15";
+-
+-  src = mainsrc;
+-
+-  propagatedBuildInputs = [pygobject3 sdk];
+-
+-  meta = {
+-    description = "CLI client for Matrix";
+-    license = lib.licenses.gpl3;
+-    maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.linux;
+-    homepage = "https://github.com/saadnpq/matrixcli";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e4d03b291663..47edd81fb15b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -693,6 +693,7 @@ mapAliases ({
+   markdown-pp = throw "markdown-pp was removed from nixpkgs, because the upstream archived it on 2021-09-02"; # Added 2023-07-22
+   markmind = throw "markmind has been removed from nixpkgs, because it depended on an old version of electron"; # Added 2023-09-12
+   matrique = spectral; # Added 2020-01-27
++  matrixcli = throw "'matrixcli' has been removed due to being unmaintained and broken functionality. Recommend 'matrix-commander' as an alternative"; # Added 2024-03-09
+   matrix-recorder = throw "matrix-recorder has been removed due to being unmaintained"; # Added 2023-05-21
+   maui-nota = libsForQt5.mauiPackages.nota; # added 2022-05-17
+   mbox = throw "'mbox' has been removed, as it was broken and unmaintained"; # Added 2023-12-21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bed825679f8c..6139c13cc777 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33213,12 +33213,6 @@ with pkgs;
+ 
+   matchbox = callPackage ../applications/window-managers/matchbox { };
+ 
+-  matrixcli = callPackage ../applications/networking/instant-messengers/matrixcli {
+-    inherit (python3Packages) buildPythonApplication buildPythonPackage
+-      pygobject3 pytest-runner requests responses pytest python-olm
+-      canonicaljson;
+-  };
+-
+   matrix-commander = python3Packages.callPackage ../applications/networking/instant-messengers/matrix-commander { };
+ 
+   matrix-dl = callPackage ../applications/networking/instant-messengers/matrix-dl { };

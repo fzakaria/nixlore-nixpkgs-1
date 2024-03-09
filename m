@@ -1,30 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] owmods-cli: fix build on darwin
-Date: Sat, 09 Mar 2024 03:10:23 +0000
-Message-ID: <294409.patch.e91b378f173c@nixpkgs.nixlore.dev>
-In-Reply-To: <294409@nixpkgs.nixlore.dev>
-References: <294409@nixpkgs.nixlore.dev>
+Subject: Re: writers.writeYAML: `json2yaml` is compeletely broken
+Date: Sat, 09 Mar 2024 03:11:45 +0000
+Message-ID: <294097.c1986708734@nixpkgs.nixlore.dev>
+In-Reply-To: <294097@nixpkgs.nixlore.dev>
+References: <294097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294409/commits/e91b378f173c139958ead1ddb5082eb4a5f52a22
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294097#issuecomment-1986708734
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owmods-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Not sure what it was used for generally, but I was using it for base16.nix. It has its own custom parser written in Nix that can only parse a small subset of YAML (to avoid IFD).
 
-diff --git a/pkgs/by-name/ow/owmods-cli/package.nix b/pkgs/by-name/ow/owmods-cli/package.nix
-index c5296570abe6..19961f193e2a 100644
---- a/pkgs/by-name/ow/owmods-cli/package.nix
-+++ b/pkgs/by-name/ow/owmods-cli/package.nix
-@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage rec {
-     openssl
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-   ];
- 
-   env = {
+But I realized that the issue is actually incompatibility between the `1.1` and `1.2` spec, and it's more of a `yq` problem more than anything. `yq` (and `json2yaml`) outputs yaml with the `1.1` spec, but `yq` parses yaml input with the `1.2` spec, which is why the conversion happens. The work around is to use `--yaml-output-grammar-version 1.2` (there's no equivalent for inputs).
+
+I think I'll close this for now, because this is probably a *really* niche issue. Feel free to leave a comment if anyone wants this reopened.

@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "skrimix" <skrimix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pyp: 1.1.0 -> 1.2.0
-Date: Sat, 09 Mar 2024 18:45:47 +0000
-Message-ID: <292693.c1986946498@nixpkgs.nixlore.dev>
-In-Reply-To: <292693@nixpkgs.nixlore.dev>
-References: <292693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: nuke sycoca on activation
+Date: Sat, 09 Mar 2024 18:58:49 +0000
+Message-ID: <292748.c1986949206@nixpkgs.nixlore.dev>
+In-Reply-To: <292748@nixpkgs.nixlore.dev>
+References: <292748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292693#issuecomment-1986946498
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292748#issuecomment-1986949206
+X-GitHub-Login: skrimix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1515
+For me deleting sycoca files breaks launching applications. Some icons go blank and trying to launch broken apps does nothing or shows notifications with errors like these:
+`Unknown application folder.`
+`Could not read file preferred://filemanager`
+And sometimes this crashes Plasma in `KSycocaFactory::allEntries()`, after which it's working again.

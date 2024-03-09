@@ -1,15 +1,18 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libredwg_0.12.5.6313_=E2=86=92_0.13.2?=
-Date: Sat, 09 Mar 2024 14:32:53 +0000
-Message-ID: <287836.c1986872468@nixpkgs.nixlore.dev>
-In-Reply-To: <287836@nixpkgs.nixlore.dev>
-References: <287836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: make user configurable
+Date: Sat, 09 Mar 2024 17:45:11 +0000
+Message-ID: <287873.c1986928395@nixpkgs.nixlore.dev>
+In-Reply-To: <287873@nixpkgs.nixlore.dev>
+References: <287873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287836#issuecomment-1986872468
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287873#issuecomment-1986928395
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @thorstenweber83
+To anyone subscribed here: I will drop my maintainership of lldap as part of #294540.
+
+This leaves lldap with only one maintainer left.
+If someone feels like stepping up, feel free to open a PR that adds you to `meta.maintainers` :)

@@ -1,47 +1,136 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freecad: refactor
-Date: Sat, 09 Mar 2024 17:31:45 +0000
-Message-ID: <294541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freecad: prepare migration to by-name
+Date: Sat, 09 Mar 2024 17:31:46 +0000
+Message-ID: <294541.patch.f88b0e47f054@nixpkgs.nixlore.dev>
+In-Reply-To: <294541@nixpkgs.nixlore.dev>
+References: <294541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294541/commits/f88b0e47f05428a5cdccd5dfc2ac461604aca92e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- change libsForQt5.callPackage to callPackage
+- bring the libsForQt5 and python3Packages into the scope of expression
 ---
+ .../applications/graphics/freecad/default.nix | 54 ++++++++++---------
+ pkgs/top-level/all-packages.nix               | 16 +-----
+ 2 files changed, 31 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294541
-base-commit: e10392664386d50644e66681474c0dd600187aed
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 1ef114c9c496..436d94bd0f98 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -1,14 +1,10 @@
+ { lib
+-, fmt
+-, stdenv
+-, fetchFromGitHub
+ , cmake
+-, doxygen
+-, ninja
+-, gitpython
+-, boost
+ , coin3d
++, doxygen
+ , eigen
++, fetchFromGitHub
++, fmt
+ , freecad  # for passthru.tests
+ , gfortran
+ , gts
+@@ -17,38 +13,48 @@
+ , libXmu
+ , libf2c
+ , libredwg
++, libsForQt5
+ , libspnav
+-, matplotlib
+ , medfile
+ , mpi
++, ninja
+ , ode
+ , opencascade-occt
+-, pivy
+ , pkg-config
+-, ply
+-, pycollada
+-, pyside2
+-, pyside2-tools
+-, python
+-, pyyaml
+-, qtbase
+-, qttools
+-, qtwebengine
+-, qtx11extras
+-, qtxmlpatterns
++, python3Packages
+ , runCommand  # for passthru.tests
+-, scipy
+-, shiboken2
+-, soqt
+ , spaceNavSupport ? stdenv.isLinux
++, stdenv
+ , swig
+ , vtk
+-, wrapQtAppsHook
+ , wrapGAppsHook
+ , xercesc
+ , zlib
+ }:
+ 
++let
++  boost = python3Packages.boost;
++  inherit (libsForQt5)
++    qtbase
++    qttools
++    qtwebengine
++    qtx11extras
++    qtxmlpatterns
++    soqt
++    wrapQtAppsHook;
++  inherit (python3Packages)
++    gitpython
++    matplotlib
++    pivy
++    ply
++    pycollada
++    pyside2
++    pyside2-tools
++    python
++    pyyaml
++    scipy
++    shiboken2;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freecad";
+   version = "0.21.2";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6975e08963e1..86393efae7c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31641,21 +31641,7 @@ with pkgs;
+ 
+   fragments = callPackage ../applications/networking/p2p/fragments { };
+ 
+-  freecad = libsForQt5.callPackage ../applications/graphics/freecad {
+-    boost = python3Packages.boost;
+-    inherit (python3Packages)
+-      gitpython
+-      matplotlib
+-      pivy
+-      ply
+-      pycollada
+-      pyside2
+-      pyside2-tools
+-      python
+-      pyyaml
+-      scipy
+-      shiboken2;
+-  };
++  freecad = callPackage ../applications/graphics/freecad { };
+ 
+   freedv = callPackage ../applications/radio/freedv {
+     inherit (darwin.apple_sdk.frameworks) AppKit AVFoundation Cocoa CoreMedia;

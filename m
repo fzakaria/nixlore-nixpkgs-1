@@ -1,19 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages: fixing multiple build failures
-Date: Sat, 09 Mar 2024 19:08:28 +0000
-Message-ID: <294457.r1926292248@nixpkgs.nixlore.dev>
-In-Reply-To: <294457@nixpkgs.nixlore.dev>
-References: <294457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-enum: 0.8.2 -> 0.9.5
+Date: Sat, 09 Mar 2024 19:10:18 +0000
+Message-ID: <294551.c1986951451@nixpkgs.nixlore.dev>
+In-Reply-To: <294551@nixpkgs.nixlore.dev>
+References: <294551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294457#pullrequestreview-1926292248
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294551#issuecomment-1986951451
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 294551` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package failed to build:
 
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+- kemai
+
+  11 packages built:
+
+- lua51Packages.rocks-nvim
+- lua51Packages.toml
+- lua52Packages.rocks-nvim
+- lua52Packages.toml
+- lua53Packages.rocks-nvim
+- lua53Packages.toml
+- lua54Packages.rocks-nvim
+- lua54Packages.toml
+- luajitPackages.rocks-nvim
+- luajitPackages.toml
+- magic-enum

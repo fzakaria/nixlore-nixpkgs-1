@@ -1,155 +1,51 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nicotine-plus: move to pkgs/by-name
-Date: Sat, 09 Mar 2024 23:32:12 +0000
-Message-ID: <294593.patch.9e119fe382c0@nixpkgs.nixlore.dev>
-In-Reply-To: <294593@nixpkgs.nixlore.dev>
-References: <294593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chez: Fix aarch64-darwin builds
+Date: Sat, 09 Mar 2024 23:36:12 +0000
+Message-ID: <294594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294593/commits/9e119fe382c098b89d57b687baff77bb0c006bb3
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294594
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../soulseek/nicotine-plus/default.nix        | 54 -------------------
- pkgs/by-name/ni/nicotine-plus/package.nix     | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 54 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/applications/networking/soulseek/nicotine-plus/default.nix
- create mode 100644 pkgs/by-name/ni/nicotine-plus/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
-deleted file mode 100644
-index dad01456ba73..000000000000
---- a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib
--, fetchFromGitHub
--, wrapGAppsHook4
--, gdk-pixbuf
--, gettext
--, gobject-introspection
--, gtk4
--, python3Packages
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "nicotine-plus";
--  version = "3.3.2";
--
--  src = fetchFromGitHub {
--    owner = "nicotine-plus";
--    repo = "nicotine-plus";
--    rev = "refs/tags/${version}";
--    hash = "sha256-dl4fTa+CXsycC+hhSkIzQQxrSkBDPsdrmKdrHPakGig=";
--  };
--
--  nativeBuildInputs = [ gettext wrapGAppsHook4 gobject-introspection ];
--
--  propagatedBuildInputs = [
--    gdk-pixbuf
--    gobject-introspection
--    gtk4
--    python3Packages.pygobject3
--  ];
--
--  postInstall = ''
--    ln -s $out/bin/nicotine $out/bin/nicotine-plus
--  '';
--
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}"
--    )
--  '';
--
--  doCheck = false;
--
--  meta = with lib; {
--    description = "A graphical client for the SoulSeek peer-to-peer system";
--    longDescription = ''
--      Nicotine+ aims to be a pleasant, free and open source (FOSS) alternative
--      to the official Soulseek client, providing additional functionality while
--      keeping current with the Soulseek protocol.
--    '';
--    homepage = "https://www.nicotine-plus.org";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ klntsky ];
--  };
--}
-diff --git a/pkgs/by-name/ni/nicotine-plus/package.nix b/pkgs/by-name/ni/nicotine-plus/package.nix
-new file mode 100644
-index 000000000000..dad01456ba73
---- /dev/null
-+++ b/pkgs/by-name/ni/nicotine-plus/package.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, fetchFromGitHub
-+, wrapGAppsHook4
-+, gdk-pixbuf
-+, gettext
-+, gobject-introspection
-+, gtk4
-+, python3Packages
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "nicotine-plus";
-+  version = "3.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nicotine-plus";
-+    repo = "nicotine-plus";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-dl4fTa+CXsycC+hhSkIzQQxrSkBDPsdrmKdrHPakGig=";
-+  };
-+
-+  nativeBuildInputs = [ gettext wrapGAppsHook4 gobject-introspection ];
-+
-+  propagatedBuildInputs = [
-+    gdk-pixbuf
-+    gobject-introspection
-+    gtk4
-+    python3Packages.pygobject3
-+  ];
-+
-+  postInstall = ''
-+    ln -s $out/bin/nicotine $out/bin/nicotine-plus
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}"
-+    )
-+  '';
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A graphical client for the SoulSeek peer-to-peer system";
-+    longDescription = ''
-+      Nicotine+ aims to be a pleasant, free and open source (FOSS) alternative
-+      to the official Soulseek client, providing additional functionality while
-+      keeping current with the Soulseek protocol.
-+    '';
-+    homepage = "https://www.nicotine-plus.org";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ klntsky ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7951a6b94de3..0814814d5180 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33638,8 +33638,6 @@ with pkgs;
-     webkitgtk = webkitgtk_6_0;
-   };
- 
--  nicotine-plus = callPackage ../applications/networking/soulseek/nicotine-plus { };
--
-   nice-dcv-client = callPackage ../applications/networking/remote/nice-dcv-client { };
- 
-   nixos-shell = callPackage ../tools/virtualization/nixos-shell { };
+For Apple Silicon machines, the `scheme` executable was broken because the code signature was invalid. This PR applies a hook that fixes that code signature.
+
+I also removed a couple of lines of code comment that looked to have become stale after a recent PR.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294594
+base-commit: 67552a1b6810dd0932d722164cea82f53a2aa501

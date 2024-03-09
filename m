@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sat, 09 Mar 2024 16:52:30 +0000
-Message-ID: <294504.c1986915807@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] proton-ge-custom: init at 9-1
+Date: Sat, 09 Mar 2024 16:53:16 +0000
+Message-ID: <294532.c1986915969@nixpkgs.nixlore.dev>
+In-Reply-To: <294532@nixpkgs.nixlore.dev>
+References: <294532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-1986915807
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294532#issuecomment-1986915969
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converting to a draft until the base PRs are merged.
+```
+1 package built:
+proton-ge-custom
+```

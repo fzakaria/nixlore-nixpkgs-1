@@ -1,33 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-enum: 0.8.2 -> 0.9.5
-Date: Sat, 09 Mar 2024 19:10:18 +0000
-Message-ID: <294551.c1986951451@nixpkgs.nixlore.dev>
-In-Reply-To: <294551@nixpkgs.nixlore.dev>
-References: <294551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
+Date: Sat, 09 Mar 2024 19:10:38 +0000
+Message-ID: <294540.rc1518646370@nixpkgs.nixlore.dev>
+In-Reply-To: <294540.rc1518634568@nixpkgs.nixlore.dev>
+References: <294540@nixpkgs.nixlore.dev> <294540.rc1518634568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294551#issuecomment-1986951451
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#discussion_r1518646370
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294551` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
+> @@ -107,8 +107,17 @@ in
+>        wants = [ "network-online.target" ];
+>        after = [ "network-online.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> +      script = lib.optionalString (!cfg.settings ? jwt_secret) ''
+> +        if [[ -z "$LLDAP_JWT_SECRET_FILE" ]] && [[ -z "$LLDAP_JWT_SECRET" ]]; then
 
-  1 package failed to build:
-
-- kemai
-
-  11 packages built:
-
-- lua51Packages.rocks-nvim
-- lua51Packages.toml
-- lua52Packages.rocks-nvim
-- lua52Packages.toml
-- lua53Packages.rocks-nvim
-- lua53Packages.toml
-- lua54Packages.rocks-nvim
-- lua54Packages.toml
-- luajitPackages.rocks-nvim
-- luajitPackages.toml
-- magic-enum
+Yes, good idea.
+Pushed a comment a few moments ago :)

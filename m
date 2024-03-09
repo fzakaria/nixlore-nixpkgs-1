@@ -1,32 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nix docs: remove `with lib;` from example code
-Date: Sat, 09 Mar 2024 14:42:14 +0000
-Message-ID: <293767.rc1518583200@nixpkgs.nixlore.dev>
-In-Reply-To: <293767.rc1514661595@nixpkgs.nixlore.dev>
-References: <293767@nixpkgs.nixlore.dev> <293767.rc1514661595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.14.0 -> 0.15.1
+Date: Sat, 09 Mar 2024 15:04:12 +0000
+Message-ID: <293881.c1986879632@nixpkgs.nixlore.dev>
+In-Reply-To: <293881@nixpkgs.nixlore.dev>
+References: <293881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293767#discussion_r1518583200
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293881#issuecomment-1986879632
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -130,12 +130,12 @@ buildPythonPackage rec {
-> [...]
->      description = "Framework for writing tests";
->      homepage = "https://github.com/pytest-dev/pytest";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ domenkozar lovek323 madjar lsix ];
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ domenkozar lovek323 madjar lsix ];
->    };
->  }
+Yeah, I rebased this already to get rust 1.76, but the new signing tests are failing. Even when providing the necessary dependencies, e.g. `openssh`, these still fail.
 
-@eclairevoyant thanks for expanding and explaining your point.
-I didn't  `@`-mark you because I didn't want to bother you with an old reference.
+```
+--- STDERR:              jj-lib::runner test_ssh_signing::ssh_signing_bad_allowed_signers ---
+thread 'test_ssh_signing::ssh_signing_bad_allowed_signers' panicked at lib/tests/test_ssh_signing.rs:145:10:
+called `Result::unwrap()` on an `Err` value: Backend(Io(Os { code: 2, kind: NotFound, message: "No such file or directory" }))
+```
 
-Apologies for not taking that context into account.
+I can fix the test failures by turning off nextest and setting `checkFlags = [ "--skip=test_ssh_signing" ]`
 
-On the other hand my reasoning was justifiable: when the documentation includes examples of  `with lib;`, then the documentation encourages its usage.
+I'm giving up trying to get this working with nextest. Through a combination of bash arrays, splitting and extra escaping, I can't seem to get the arguments to pass correctly through the nextest setup hook. Using `cargoTestArgs` (since these need to be before the `--` in the [nextest run](https://github.com/NixOS/nixpkgs/blob/9289a0678efadcd95fae82ea8c82318d3a86694a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh#L38) ) we need to set `-E 'not test(/test_ssh_signing/)'`
+
+@thoughtpolice If you're fine with disabling nextest, I can finish this PR. If not, then you're welcome to commit to this PR (if a committer) or I can close this and let you replace it yourself.

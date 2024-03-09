@@ -1,17 +1,22 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: style guide for use of `with`
-Date: Sat, 09 Mar 2024 19:29:06 +0000
-Message-ID: <292468.c1986956154@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 19:58:05 +0000
+Message-ID: <292468.c1986962410@nixpkgs.nixlore.dev>
 In-Reply-To: <292468@nixpkgs.nixlore.dev>
 References: <292468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-1986956154
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-1986962410
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres trying to convince me is pointless, because it doesn't matter what i think.  i'm trying to document consensus, not my own opinion.
+1. You opened a PR associated with this issue (https://github.com/NixOS/nixpkgs/pull/294383) - and in ready-for-review status, rather than as a draft. 
 
-(for the record, my only strong opinion is that `with lib.maintainers` should be allowed)
+   You even marked it as closing this issue.
+   You are being inconsistent here.
+
+2. It makes few to no sense to document consensus without polling opinions.
+
+3. Many posts here - including those you are 👍-ing - express opinions and arguments, but only now that I am answering and arguing on them you suddenly remember you are merely documenting consensus?

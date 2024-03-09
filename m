@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flameshot is broken on wlroots-based compositors because USE_WAYLAND_GRIM is not set.
-Date: Sat, 09 Mar 2024 11:37:52 +0000
-Message-ID: <292700.c1986832819@nixpkgs.nixlore.dev>
-In-Reply-To: <292700@nixpkgs.nixlore.dev>
-References: <292700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] girara: 0.4.2 -> 0.4.3
+Date: Sat, 09 Mar 2024 12:17:34 +0000
+Message-ID: <292915.merged.1709986654@nixpkgs.nixlore.dev>
+In-Reply-To: <292915@nixpkgs.nixlore.dev>
+References: <292915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292700#issuecomment-1986832819
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292915
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure I'd call this a bug if there's no release with this code, though it seems like it will be some time before the next release: https://github.com/flameshot-org/flameshot/issues/3443
+Merged into master as 96887a423df1dfe2184b73537b2ef67135f88ad0.

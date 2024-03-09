@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
-Date: Sat, 09 Mar 2024 17:57:21 +0000
-Message-ID: <294540.rc1518634485@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 17:57:59 +0000
+Message-ID: <294540.rc1518634568@nixpkgs.nixlore.dev>
 In-Reply-To: <294540.patch.3a1e06218adc@nixpkgs.nixlore.dev>
 References: <294540@nixpkgs.nixlore.dev> <294540.patch.3a1e06218adc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#discussion_r1518634485
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#discussion_r1518634568
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 >        after = [ "network-online.target" ];
 >        wantedBy = [ "multi-user.target" ];
 > +      script = lib.optionalString (!cfg.settings ? jwt_secret) ''
+> +        if [[ -z "$LLDAP_JWT_SECRET_FILE" ]] && [[ -z "$LLDAP_JWT_SECRET" ]]; then
 
-You're checking two env vars below, but only one attr in `settings` above -- is that correct? (There is no *file option in `cfg.settings`?)
+This should have a comment explaining the Problem.

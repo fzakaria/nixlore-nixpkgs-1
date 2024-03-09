@@ -1,95 +1,19 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "moekhalil" <moekhalil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.incus.*: enable nftables to fix tests
-Date: Sat, 09 Mar 2024 13:00:15 +0000
-Message-ID: <294497.patch.8a274e0c18b6@nixpkgs.nixlore.dev>
-In-Reply-To: <294497@nixpkgs.nixlore.dev>
-References: <294497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 452.0.1 -> 467.0.0
+Date: Sat, 09 Mar 2024 13:06:00 +0000
+Message-ID: <294450.c1986852427@nixpkgs.nixlore.dev>
+In-Reply-To: <294450@nixpkgs.nixlore.dev>
+References: <294450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294497/commits/8a274e0c18b69e9015de3893282b6590c531dff2
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294450#issuecomment-1986852427
+X-GitHub-Login: moekhalil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/incus/container.nix        | 1 +
- nixos/tests/incus/lxd-to-incus.nix     | 1 +
- nixos/tests/incus/preseed.nix          | 1 +
- nixos/tests/incus/socket-activated.nix | 1 +
- nixos/tests/incus/ui.nix               | 1 +
- nixos/tests/incus/virtual-machine.nix  | 1 +
- 6 files changed, 6 insertions(+)
+> LGTM. For the record, you don't have to create a new PR here when a newer version is released. You can just force push the new commit (make sure you only have one in the end) into your branch and change the PR title.
 
-diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
-index eb00429e53fe..9260f70da98c 100644
---- a/nixos/tests/incus/container.nix
-+++ b/nixos/tests/incus/container.nix
-@@ -29,6 +29,7 @@ in
- 
-       incus.enable = true;
-     };
-+    networking.nftables.enable = true;
-   };
- 
-   testScript = ''
-diff --git a/nixos/tests/incus/lxd-to-incus.nix b/nixos/tests/incus/lxd-to-incus.nix
-index c0fc98c224df..262f63c0f26f 100644
---- a/nixos/tests/incus/lxd-to-incus.nix
-+++ b/nixos/tests/incus/lxd-to-incus.nix
-@@ -67,6 +67,7 @@ import ../make-test-python.nix (
- 
-           incus.enable = true;
-         };
-+        networking.nftables.enable = true;
-       };
- 
-     testScript = ''
-diff --git a/nixos/tests/incus/preseed.nix b/nixos/tests/incus/preseed.nix
-index a488d71f3c92..f2d928115f3e 100644
---- a/nixos/tests/incus/preseed.nix
-+++ b/nixos/tests/incus/preseed.nix
-@@ -48,6 +48,7 @@ import ../make-test-python.nix ({ pkgs, lib, ... } :
-         ];
-       };
-     };
-+    networking.nftables.enable = true;
-   };
- 
-   testScript = ''
-diff --git a/nixos/tests/incus/socket-activated.nix b/nixos/tests/incus/socket-activated.nix
-index fca536b7054f..59caf1090fbd 100644
---- a/nixos/tests/incus/socket-activated.nix
-+++ b/nixos/tests/incus/socket-activated.nix
-@@ -12,6 +12,7 @@ import ../make-test-python.nix ({ pkgs, lib, ... } :
-       incus.enable = true;
-       incus.socketActivation = true;
-     };
-+    networking.nftables.enable = true;
-   };
- 
-   testScript = ''
-diff --git a/nixos/tests/incus/ui.nix b/nixos/tests/incus/ui.nix
-index 24ce1217d8df..837eb14844ce 100644
---- a/nixos/tests/incus/ui.nix
-+++ b/nixos/tests/incus/ui.nix
-@@ -10,6 +10,7 @@ import ../make-test-python.nix ({ pkgs, lib, ... }: {
-       incus.enable = true;
-       incus.ui.enable = true;
-     };
-+    networking.nftables.enable = true;
- 
-     environment.systemPackages =
-       let
-diff --git a/nixos/tests/incus/virtual-machine.nix b/nixos/tests/incus/virtual-machine.nix
-index c76e4f448f2f..ab378c7b9490 100644
---- a/nixos/tests/incus/virtual-machine.nix
-+++ b/nixos/tests/incus/virtual-machine.nix
-@@ -32,6 +32,7 @@ in
- 
-       incus.enable = true;
-     };
-+    networking.nftables.enable = true;
-   };
- 
-   testScript = ''
+Yeah, I figured I would do that moving forward, but I didn't like having the (old) version number in the branch name and created a new branch with a more generic branch name (**new branch**: `google-cloud-sdk_update-nixpkg` vs **old branch**~: `google-cloud-sdk-update-from-452.0.1-to-466.0.0`)
+
+Thank you for the +1👍🏼 and tips!

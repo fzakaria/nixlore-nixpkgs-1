@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "kennystrawnmusic" <kennystrawnmusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.opencv: fixed build
-Date: Sat, 09 Mar 2024 15:46:19 +0000
-Message-ID: <293081.c1986893151@nixpkgs.nixlore.dev>
-In-Reply-To: <293081@nixpkgs.nixlore.dev>
-References: <293081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rizin: 0.6.3 -> 0.7.2, cutter: 2.3.4 -> 2.3.4
+Date: Sat, 09 Mar 2024 16:01:49 +0000
+Message-ID: <293264.c1986897769@nixpkgs.nixlore.dev>
+In-Reply-To: <293264@nixpkgs.nixlore.dev>
+References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293081#issuecomment-1986893151
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264#issuecomment-1986897769
+X-GitHub-Login: kennystrawnmusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'm building it on x86_64 Linux. If someone could check on darwin, that would be awesome. Not sure they have gtk there? Does it need Cocoa or something?
+Can confirm by working off my own fork and adding these changes to it that this fixes both #294438 and #293783. So, the more quickly it can be merged the better.

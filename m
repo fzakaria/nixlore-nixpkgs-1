@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-posh: 19.11.7 -> 19.13.0
-Date: Sat, 09 Mar 2024 20:23:34 +0000
-Message-ID: <294563.patch.44df22384d77@nixpkgs.nixlore.dev>
-In-Reply-To: <294563@nixpkgs.nixlore.dev>
-References: <294563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] mutt: 2.2.12 -> 2.2.13
+Date: Sat, 09 Mar 2024 20:25:04 +0000
+Message-ID: <294564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294563/commits/44df22384d771173c0aa1b88c3dca1aac27a9635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294564
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/oh-my-posh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #294530.
 
-diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
-index 92cc9ac1803a..66990d84589f 100644
---- a/pkgs/development/tools/oh-my-posh/default.nix
-+++ b/pkgs/development/tools/oh-my-posh/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "oh-my-posh";
--  version = "19.11.7";
-+  version = "19.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CBAIojr+J84spnd0SQHT0xLoLuOPQsZEhWfKZMuj12Q=";
-+    hash = "sha256-nQJs+Kj0sxEI15QPLVFyVQWcM6HU6KzsSpW0ogYMzpQ=";
-   };
- 
--  vendorHash = "sha256-OkcwcQfI1CeKIQaaS/Bd1Hct2yebp0TB98lsGAVRWqk=";
-+  vendorHash = "sha256-LIxOlU9YRA3xdHoilOBpo7P68ThVDOdiqXt47du/20g=";
- 
-   sourceRoot = "${src.name}/src";
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294564
+base-commit: 4ca3c2a9078e80af6b274dec9eb93309e74094fe

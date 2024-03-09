@@ -1,23 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabird: init at 0.2.2
-Date: Sat, 09 Mar 2024 11:08:50 +0000
-Message-ID: <292581.c1986827176@nixpkgs.nixlore.dev>
-In-Reply-To: <292581@nixpkgs.nixlore.dev>
-References: <292581@nixpkgs.nixlore.dev>
+Subject: Re: flameshot is broken on wlroots-based compositors because USE_WAYLAND_GRIM is not set.
+Date: Sat, 09 Mar 2024 11:37:52 +0000
+Message-ID: <292700.c1986832819@nixpkgs.nixlore.dev>
+In-Reply-To: <292700@nixpkgs.nixlore.dev>
+References: <292700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292581#issuecomment-1986827176
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292700#issuecomment-1986832819
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated PR to init at 0.2.2 (released last week). Removed `glib` from `nativeBuildInputs`. Added `glibc` to `buildInputs`.
-
----
-
-Result of `nixpkgs-review pr 292581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- seabird
+Not sure I'd call this a bug if there's no release with this code, though it seems like it will be some time before the next release: https://github.com/flameshot-org/flameshot/issues/3443

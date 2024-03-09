@@ -1,32 +1,15 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slither is broken due to eth-utils version 4
-Date: Sat, 09 Mar 2024 03:55:09 +0000
-Message-ID: <294418@nixpkgs.nixlore.dev>
+Subject: Re: `python311Packages.astropy` build failure on x86_64-linux as of `b046a814`
+Date: Sat, 09 Mar 2024 03:57:25 +0000
+Message-ID: <294392.c1986718271@nixpkgs.nixlore.dev>
+In-Reply-To: <294392@nixpkgs.nixlore.dev>
+References: <294392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294418
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294392#issuecomment-1986718271
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-Slither requires eth-utils 2 or 3 and only v4 is provided in nixpkgs currently.
-
-### Steps To Reproduce
-
-Can see failing CI here https://github.com/rainlanguage/rain.interpreter/actions/runs/8211912787/job/22461475436?pr=179#step:8:31
-
-### Expected behavior
-
-Slither should build and run.
-
-### Notify maintainers
-
-@arcz 
-@fabaff 
-@hellwolf
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/294418
+Looks like https://github.com/samuela/nixpkgs-upkeep/actions/runs/8210515817/job/22458103572#step:12:19879 may be the problematic line. Looks like a flaky test, we should prob disable it.

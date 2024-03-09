@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcast-receiver: init at 1.0.14; nixos/fcast-receiver: init module
-Date: Fri, 08 Mar 2024 15:26:49 +0000
-Message-ID: <283513.c1985893095@nixpkgs.nixlore.dev>
-In-Reply-To: <283513@nixpkgs.nixlore.dev>
-References: <283513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzdb: init at 0-unstable-2020-02-26
+Date: Sat, 09 Mar 2024 13:28:10 +0000
+Message-ID: <283290.rc1518573294@nixpkgs.nixlore.dev>
+In-Reply-To: <283290.rc1484902263@nixpkgs.nixlore.dev>
+References: <283290@nixpkgs.nixlore.dev> <283290.rc1484902263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283513#issuecomment-1985893095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283290#discussion_r1518573294
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fu/fuzzdb/package.nix b/pkgs/by-name/fu/fuzzdb/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "5656ab25dc6bb43bae32236fab775658a90d7380";
+> +    hash = "sha256-7AORrXi443+VK5lbgcjqW4QS7asbXu/dCKj8uCMC0PY=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/share/wordlists/fuzzdb
+> +    cp -a * $out/share/wordlists/fuzzdb
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3602
+Yes, I think that's a good idea. I am going to apply the changes once I am available again on monday.

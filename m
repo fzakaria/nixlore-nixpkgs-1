@@ -1,51 +1,119 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresqlPackages: fixing multiple build failures
-Date: Sat, 09 Mar 2024 08:51:39 +0000
-Message-ID: <294457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql.pkgs: remove broken conditions for legacy versions
+Date: Sat, 09 Mar 2024 08:51:40 +0000
+Message-ID: <294457.patch.a1896739f6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <294457@nixpkgs.nixlore.dev>
+References: <294457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294457/commits/a1896739f6c7beced9d6a99b3e7aae8570eb4179
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR fixes multiple broken postgresqlPackages and removes some version checks for legacy postgresql versions, which are not part of nixpkgs anymore.
-
-Extension maintainers: @marsam @zimbatm @danbst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+PostgreSQL older than v12 is not in nixpkgs anymore, so marking those as
+still broken in that case doesn't make sense anymore.
 ---
+ pkgs/servers/sql/postgresql/ext/periods.nix             | 1 -
+ pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix    | 1 -
+ pkgs/servers/sql/postgresql/ext/pg_embedding.nix        | 1 -
+ pkgs/servers/sql/postgresql/ext/pg_net.nix              | 1 -
+ pkgs/servers/sql/postgresql/ext/plpgsql_check.nix       | 1 -
+ pkgs/servers/sql/postgresql/ext/postgis.nix             | 1 -
+ pkgs/servers/sql/postgresql/ext/promscale_extension.nix | 3 +--
+ pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix | 2 +-
+ 8 files changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294457
-base-commit: 52d9c7906c26317adc3524d44bdd98b953e20ba1
+diff --git a/pkgs/servers/sql/postgresql/ext/periods.nix b/pkgs/servers/sql/postgresql/ext/periods.nix
+index 102f80cf8d71..422d6ddaf2b3 100644
+--- a/pkgs/servers/sql/postgresql/ext/periods.nix
++++ b/pkgs/servers/sql/postgresql/ext/periods.nix
+@@ -25,6 +25,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ivan ];
+     platforms = postgresql.meta.platforms;
+     license = licenses.postgresql;
+-    broken = versionOlder postgresql.version "9.5";
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+index 51b7d4fd70fa..d5766e62da5a 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+@@ -28,6 +28,5 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.marsam ];
+     platforms = postgresql.meta.platforms;
+     license = licenses.postgresql;
+-    broken = versionOlder postgresql.version "10";
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_embedding.nix b/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
+index a39dcd537275..e858d6f0c5d0 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
+@@ -25,6 +25,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ivan ];
+     platforms = postgresql.meta.platforms;
+     license = licenses.asl20;
+-    broken = versionOlder postgresql.version "12";
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+index 8ef3182ebeb6..a86f53eeef05 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+@@ -30,6 +30,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ thoughtpolice ];
+     platforms   = postgresql.meta.platforms;
+     license     = licenses.postgresql;
+-    broken      = versionOlder postgresql.version "12";
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+index 9e8b02c993f2..c2c974a8d872 100644
+--- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
++++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+@@ -41,7 +41,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/okbob/plpgsql_check/releases/tag/v${version}";
+     platforms = postgresql.meta.platforms;
+     license = licenses.mit;
+-    broken = versionOlder postgresql.version "12";
+     maintainers = [ maintainers.marsam ];
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+index 1a5058375d5a..87333fe97504 100644
+--- a/pkgs/servers/sql/postgresql/ext/postgis.nix
++++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
+@@ -83,6 +83,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = with maintainers; teams.geospatial.members ++ [ marcweber ];
+     inherit (postgresql.meta) platforms;
+-    broken = versionOlder postgresql.version "12";
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/promscale_extension.nix b/pkgs/servers/sql/postgresql/ext/promscale_extension.nix
+index e031bb4c021b..80de9315d985 100644
+--- a/pkgs/servers/sql/postgresql/ext/promscale_extension.nix
++++ b/pkgs/servers/sql/postgresql/ext/promscale_extension.nix
+@@ -54,7 +54,6 @@ buildPgxExtension rec {
+     license = licenses.unfree;
+ 
+     # as it needs to be used with timescaledb, simply use the condition from there
+-    broken = versionOlder postgresql.version "12"
+-             || versionAtLeast postgresql.version "15";
++    broken = versionAtLeast postgresql.version "15";
+   };
+ }
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+index 4f0e02059adf..77dd41db7f6d 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+@@ -62,6 +62,6 @@ in
+     license = licenses.asl20;
+ 
+     # as it needs to be used with timescaledb, simply use the condition from there
+-    broken = versionOlder postgresql.version "12" || stdenv.isDarwin;
++    broken = stdenv.isDarwin;
+   };
+ }

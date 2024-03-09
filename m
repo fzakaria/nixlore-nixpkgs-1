@@ -1,15 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.grpcio-reflection: 1.62.0 -> 1.62.1
-Date: Sat, 09 Mar 2024 19:30:18 +0000
-Message-ID: <294550.merged.1710012618@nixpkgs.nixlore.dev>
-In-Reply-To: <294550@nixpkgs.nixlore.dev>
-References: <294550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-enum: 0.8.2 -> 0.9.5
+Date: Sat, 09 Mar 2024 19:30:40 +0000
+Message-ID: <294551.c1986956455@nixpkgs.nixlore.dev>
+In-Reply-To: <294551@nixpkgs.nixlore.dev>
+References: <294551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294550
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294551#issuecomment-1986956455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfbd41944dd4301daebfcc2f0e9ef030de5ab281.
+Result of `nixpkgs-review pr 294551` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- kemai
+
+  5 packages failed to build:
+
+- lua51Packages.rocks-nvim
+- lua52Packages.rocks-nvim
+- lua53Packages.rocks-nvim
+- lua54Packages.rocks-nvim
+- luajitPackages.rocks-nvim
+
+  6 packages built:
+
+- lua51Packages.toml
+- lua52Packages.toml
+- lua53Packages.toml
+- lua54Packages.toml
+- luajitPackages.toml
+- magic-enum

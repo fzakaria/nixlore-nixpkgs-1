@@ -1,23 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabird: init at 0.2.2
-Date: Sat, 09 Mar 2024 15:24:05 +0000
-Message-ID: <292581.c1986884923@nixpkgs.nixlore.dev>
-In-Reply-To: <292581@nixpkgs.nixlore.dev>
-References: <292581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: 6.1 -> 6.1.1, 5.1.3 -> 5.1.4
+Date: Sat, 09 Mar 2024 15:28:10 +0000
+Message-ID: <292998.c1986885906@nixpkgs.nixlore.dev>
+In-Reply-To: <292998@nixpkgs.nixlore.dev>
+References: <292998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292581#issuecomment-1986884923
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292998#issuecomment-1986885906
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced (invalid) `install` phase by `postInstall` hook. Also fixed invalid icon filename.
-
----
-
-Result of `nixpkgs-review pr 292581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- seabird
+I based it on acdc68ae37415027dd38747b9bee5d10cbf57c0f which was the merge base between master and staging at the point of the PR creation.

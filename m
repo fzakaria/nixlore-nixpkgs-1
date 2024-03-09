@@ -1,19 +1,18 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: install zsh completion
-Date: Sat, 09 Mar 2024 02:38:48 +0000
-Message-ID: <294003.r1926076657@nixpkgs.nixlore.dev>
-In-Reply-To: <294003@nixpkgs.nixlore.dev>
-References: <294003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Remove top level `with lib;` and `with import ...` in `pkgs/top-level/`
+Date: Sat, 09 Mar 2024 03:41:12 +0000
+Message-ID: <293835.c1986715190@nixpkgs.nixlore.dev>
+In-Reply-To: <293835@nixpkgs.nixlore.dev>
+References: <293835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294003#pullrequestreview-1926076657
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293835#issuecomment-1986715190
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How am I supposed all these changes?
 
-build not tested, but diff looks good to me
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+The best thing I have done in this UI is to activate side-by-side view instead of the typical stacked diffs.
+It helps a lot comparing deletions and substitutions!

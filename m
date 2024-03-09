@@ -1,22 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
-Date: Sat, 09 Mar 2024 18:58:02 +0000
-Message-ID: <294540.rc1518644846@nixpkgs.nixlore.dev>
-In-Reply-To: <294540.rc1518634485@nixpkgs.nixlore.dev>
-References: <294540@nixpkgs.nixlore.dev> <294540.rc1518634485@nixpkgs.nixlore.dev>
+Subject: Re: Mission Center does not show GPU stats on AMD GPU
+Date: Sat, 09 Mar 2024 19:03:35 +0000
+Message-ID: <294143.c1986950140@nixpkgs.nixlore.dev>
+In-Reply-To: <294143@nixpkgs.nixlore.dev>
+References: <294143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#discussion_r1518644846
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294143#issuecomment-1986950140
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
-> @@ -107,8 +107,17 @@ in
->        wants = [ "network-online.target" ];
->        after = [ "network-online.target" ];
->        wantedBy = [ "multi-user.target" ];
-> +      script = lib.optionalString (!cfg.settings ? jwt_secret) ''
+> I think those are a red herring. They are shown on the old version when I run from a nixpkgs checkout, but I still get GPU stats.
 
-Yes. From what I know `_FILE` is only available for environment variables and are invalid in the `configuration.toml`.
+I don't have an AMD GPU either... Not sure what we can do here...
+Any chance that the issue is actually caused by upstream ?

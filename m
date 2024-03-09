@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fangfrisch: 1.8.1 -> 1.9.0
-Date: Sat, 09 Mar 2024 11:14:16 +0000
-Message-ID: <294413.merged.1709982856@nixpkgs.nixlore.dev>
-In-Reply-To: <294413@nixpkgs.nixlore.dev>
-References: <294413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.67.3 -> 0.68.0
+Date: Sat, 09 Mar 2024 11:14:30 +0000
+Message-ID: <294351.merged.1709982870@nixpkgs.nixlore.dev>
+In-Reply-To: <294351@nixpkgs.nixlore.dev>
+References: <294351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294413
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294351
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a21b3a7d392f545e067c8a0668eae5bc2b9c0a9b.
+Merged into master as e0376ec8d1acce5d37eb1be5cffc8736d69c6325.

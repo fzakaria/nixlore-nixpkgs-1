@@ -1,142 +1,49 @@
-From: "James Adam" <44219367+therustycrab@users.noreply.github.com>
+From: "purefns" <purefns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] opencanary: add apparmor profile
-Date: Sat, 09 Mar 2024 22:05:53 +0000
-Message-ID: <294580.patch.66d838591de4@nixpkgs.nixlore.dev>
-In-Reply-To: <294580@nixpkgs.nixlore.dev>
-References: <294580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hpfeeds: init at 3.1.0
+Date: Sat, 09 Mar 2024 22:08:25 +0000
+Message-ID: <294581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294580/commits/66d838591de49a19cb4d5977b79229e6138f13ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294581
 X-GitHub-Login: purefns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/opencanary.nix        |  8 ++++-
- nixos/tests/opencanary.nix                    | 12 +++++++
- pkgs/by-name/op/opencanary/package.nix        | 35 +++++++++++++++++++
- 3 files changed, 54 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/opencanary.nix b/nixos/modules/services/networking/opencanary.nix
-index 99463f2be828..c80be37a966f 100644
---- a/nixos/modules/services/networking/opencanary.nix
-+++ b/nixos/modules/services/networking/opencanary.nix
-@@ -16,12 +16,14 @@ let
-     mkOption
-     mkEnableOption
-     mkPackageOption
-+    optional
-     optionalAttrs
-     recursiveUpdate
-     stringLength
-     types
-     ;
- 
-+  apparmor = config.security.apparmor.enable;
-   cfg = config.services.opencanary;
-   json = pkgs.formats.json {};
- 
-@@ -972,7 +974,9 @@ in
-       in optionalAttrs (enabled != {}) {
-         opencanaryd = {
-           description = "OpenCanary daemon";
--          after = [ "networking.target" ];
-+          after = [ "networking.target" ]
-+            ++ optional (apparmor) "apparmor.service";
-+          requires = optional (apparmor) "apparmor.service";
-           wantedBy = [ "multi-user.target" ];
- 
-           serviceConfig = rec {
-@@ -1017,6 +1021,8 @@ in
-           description = "OpenCanary certificate generation";
-           before = [ "opencanaryd.service" ];
-           wantedBy = [ "opencanaryd.service" ];
-+          after = optional (apparmor) "apparmor.service";
-+          requires = optional (apparmor) "apparmor.service";
- 
-           path = with pkgs; [ openssl ];
-           script = let
-diff --git a/nixos/tests/opencanary.nix b/nixos/tests/opencanary.nix
-index 6a20eb331129..8fce6e4201c2 100644
---- a/nixos/tests/opencanary.nix
-+++ b/nixos/tests/opencanary.nix
-@@ -45,6 +45,16 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-         };
-         openssh.enable = false;
-       };
-+      security.apparmor = {
-+        enable = true;
-+        policies."bin.opencanaryd" = {
-+          enable = true;
-+          enforce = true;
-+          profile = ''
-+            include ${pkgs.opencanary.apparmor}/bin.opencanaryd
-+          '';
-+        };
-+      };
-     };
-   };
- 
-@@ -69,5 +79,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-     machine.wait_for_open_port(80)   # http
-     machine.wait_for_open_port(443)  # https
-     machine.wait_for_open_port(8080) # http proxy
-+
-+    machine.succeed("aa-status")
-   '';
- })
-diff --git a/pkgs/by-name/op/opencanary/package.nix b/pkgs/by-name/op/opencanary/package.nix
-index 9c0dca399679..9b3902b5dc81 100644
---- a/pkgs/by-name/op/opencanary/package.nix
-+++ b/pkgs/by-name/op/opencanary/package.nix
-@@ -1,7 +1,12 @@
- {
-   lib,
-+  apparmorRulesFromClosure,
-   bash,
-+  coreutils,
-   fetchPypi,
-+  glibc,
-+  iana-etc,
-+  locale,
-   makeWrapper,
-   nixosTests,
-   python3,
-@@ -60,6 +65,36 @@ python3.pkgs.buildPythonApplication rec {
-       --prefix PATH : ${python3}/bin \
-       --suffix PATH : ${lib.makeBinPath propagatedBuildInputs} \
-       --set NIX_PYTHONPATH "$PYTHONPATH:$out/${python3.sitePackages}"
-+
-+    # Install apparmor profile
-+    mkdir $apparmor
-+    cat <<EOF > $apparmor/bin.opencanaryd
-+    include <tunables/global>
-+    $out/bin/opencanaryd {
-+      include <abstractions/base>
-+      include <abstractions/bash>
-+      include <abstractions/consoles>
-+      include <abstractions/python>
-+      include "${apparmorRulesFromClosure { name = "opencanaryd"; } ([
-+          coreutils glibc iana-etc locale python3
-+      ] ++ propagatedBuildInputs)}"
-+
-+      r    @{PROC}/@{pid}/cgroup,
-+      r    @{PROC}/@{pid}/net/dev,
-+      r    @{PROC}/@{pid}/net/if_inet6,
-+      r    @{PROC}/@{pid}/net/ipv6_route,
-+      r    @{PROC}/@{pid}/net/route,
-+      ix   ${lib.getExe bash},
-+      rix  ${python3.pkgs.twisted}/bin/**,
-+      rmix $out/**,
-+      rw   /etc/opencanaryd/**,
-+      rw   /var/lib/opencanaryd/**,
-+      rw   /var/log/opencanaryd/**,
-+      owner rw /var/tmp/*,
-+      capability net_admin net_bind_service net_raw,
-+      network tcp,
-+    }
-+    EOF
-   '';
- 
-   checkPhase = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I have used this personally with OpenCanary (#294580 ) and have not noticed any issues.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294581
+base-commit: 1f80dd9f11cad193796216a8b9f5f06df036564c

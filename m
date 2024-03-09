@@ -1,19 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: Add test for object store
-Date: Sat, 09 Mar 2024 16:26:26 +0000
-Message-ID: <288323.c1986905038@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 16:40:54 +0000
+Message-ID: <288323.c1986911106@nixpkgs.nixlore.dev>
 In-Reply-To: <288323@nixpkgs.nixlore.dev>
 References: <288323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288323#issuecomment-1986905038
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288323#issuecomment-1986911106
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is the bucket created in the first place? Can't seem to find that.
+I'd probably suggest to try creating it via minio then and ensuring that it actually exists before using it with Nextcloud. That way we have a well-defined state before Nextcloud interacts with it in the test in general (and for now we know if that feature actually works).
 
-i guess when `nextcloud.config.objectstore.s3.autocreate = true;` the bucket should get automatically created with the first file upload using ` copySharedFile`
-
-at least this seems to work in the nixos-shell vm
+Another thing I could imagine is that the Nextcloud access token has insufficient rights.

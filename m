@@ -1,15 +1,15 @@
-From: "ScatteredRay" <ScatteredRay@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] rocmPackages_6: init at 6.0.2(?)
-Date: Fri, 08 Mar 2024 19:59:51 +0000
-Message-ID: <289187.c1986338906@nixpkgs.nixlore.dev>
-In-Reply-To: <289187@nixpkgs.nixlore.dev>
-References: <289187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] s2n-tls: 1.3.56 -> 1.4.5
+Date: Sat, 09 Mar 2024 08:04:20 +0000
+Message-ID: <289328.c1986787647@nixpkgs.nixlore.dev>
+In-Reply-To: <289328@nixpkgs.nixlore.dev>
+References: <289328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187#issuecomment-1986338906
-X-GitHub-Login: ScatteredRay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289328#issuecomment-1986787647
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took a look through hydra, it looks like 12f69cd4858b6853113ba918119400df8a9e2205 might have been the last successful build of rocmPackages_5 ?
+@ofborg eval

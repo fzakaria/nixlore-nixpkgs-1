@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 259 -> 260
-Date: Sat, 09 Mar 2024 01:58:28 +0000
-Message-ID: <294404.patch.52afd5d25f30@nixpkgs.nixlore.dev>
-In-Reply-To: <294404@nixpkgs.nixlore.dev>
-References: <294404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: fix .desktop
+Date: Sat, 09 Mar 2024 01:58:42 +0000
+Message-ID: <294386.rc1518455725@nixpkgs.nixlore.dev>
+In-Reply-To: <294386.rc1518443810@nixpkgs.nixlore.dev>
+References: <294386@nixpkgs.nixlore.dev> <294386.rc1518443810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294404/commits/52afd5d25f30c6ab0a4c25597a391619656eba8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294386#discussion_r1518455725
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
+> @@ -98,7 +98,7 @@ buildDotnetModule rec {
+>      install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+>  
+>      substituteInPlace $out/share/applications/Ryujinx.desktop \
+> -      --replace "Ryujinx %f" "$out/bin/Ryujinx %f"
+> +      --replace "Ryujinx.sh %f" "$out/bin/Ryujinx.sh %f"
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 5bac5602c79f..a7d870a4d5dc 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -79,11 +79,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "259";
-+  version = "260";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-WYgFWM6HKFt3xVcRNytQPWOf3ZpH1cG7Cghhu/AES80=";
-+    hash = "sha256-jZXBX6aIArm3eFmJpr60HxlcSlVNCK/wSL1yeIl/MjQ=";
-   };
- 
-   outputs = [
+Ryujinx.sh is a wrapper script. We might want to add it (it sets an environment variable, see [the source](https://github.com/Ryujinx/Ryujinx/blob/master/distribution/linux/Ryujinx.sh)) but don't currently

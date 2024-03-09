@@ -1,54 +1,19 @@
-From: "Mathew Polzin" <mpolzin@workwithopal.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chez: Fix aarch64-darwin builds
-Date: Sat, 09 Mar 2024 23:36:13 +0000
-Message-ID: <294594.patch.219f896bdf19@nixpkgs.nixlore.dev>
-In-Reply-To: <294594@nixpkgs.nixlore.dev>
-References: <294594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: Dont add samba a second time to environment.systemPackages
+Date: Sat, 09 Mar 2024 23:39:01 +0000
+Message-ID: <294584.r1926340040@nixpkgs.nixlore.dev>
+In-Reply-To: <294584@nixpkgs.nixlore.dev>
+References: <294584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294594/commits/219f896bdf192721446db4fedc338eebf732057d
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294584#pullrequestreview-1926340040
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/chez/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
-index c0448a7e6d4f..ee137a1dfb26 100644
---- a/pkgs/development/compilers/chez/default.nix
-+++ b/pkgs/development/compilers/chez/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl
- , coreutils, cctools
-+, darwin
- , ncurses, libiconv, libX11, libuuid, testers
- }:
- 
-@@ -12,7 +13,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-03GZASte0ZhcQGnWqH/xjl4fWi3yfkApkfr0XcTyIyw=";
-   };
- 
--  nativeBuildInputs = lib.optional stdenv.isDarwin cctools;
-+  nativeBuildInputs = lib.optionals stdenv.isDarwin [
-+    cctools
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    darwin.autoSignDarwinBinariesHook
-+  ];
-   buildInputs = [ ncurses libiconv libX11 libuuid ];
- 
-   enableParallelBuilding = true;
-@@ -20,10 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=format-truncation";
- 
-   /*
--  ** We patch out a very annoying 'feature' in ./configure, which
--  ** tries to use 'git' to update submodules.
--  **
--  ** We have to also fix a few occurrences to tools with absolute
-+  ** We have to fix a few occurrences to tools with absolute
-   ** paths in some helper scripts, otherwise the build will fail on
-   ** NixOS or in any chroot build.
-   */
+Good change! This also ensures that the value of `config.services.samba.package` is actually respected.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

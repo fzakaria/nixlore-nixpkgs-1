@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-relay: 1.27.2 -> 1.27.4
-Date: Sat, 09 Mar 2024 04:59:59 +0000
-Message-ID: <294431.patch.6ef786387fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <294431@nixpkgs.nixlore.dev>
-References: <294431@nixpkgs.nixlore.dev>
+Subject: overriding cargo is a footgun
+Date: Sat, 09 Mar 2024 05:00:42 +0000
+Message-ID: <294432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294431/commits/6ef786387fd7573f8024c1b5633816c94b7537f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294432
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+there are (at least) 3 different places where the `cargo`  derivation lives:
+1. cargo
+2. rustPackages.cargo
+3. rustPlatform.rust.cargo
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 5a3c42f2deb5..89c7147310dc 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,16 +13,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.27.2";
-+      version = "1.27.4";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-CDOWN2b7DCRqhbJmiz4zp+q03GwmuVKv1MZT3NaO7lI=";
-+        hash = "sha256-TXkZJAN72Qa3Mo2TYvCHNOl3BWfRxu78XXHW48Jjj0M=";
-       };
- 
--      vendorHash = "sha256-3MWVx0N17YgvFira56gvqMJlR1o/udtmWBn9oEVEp04=";
-+      vendorHash = "sha256-ALdmETpEmvA3bTfBRK6LaO7bnlH03fljX1P7rqzskG4=";
- 
-       nativeBuildInputs = lib.optionals stdenv.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
+it is unclear which of these should be overridden in order to change what `cargo` is used for `buildRustPackage`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294432

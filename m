@@ -1,49 +1,108 @@
-From: "purefns" <purefns@users.noreply.github.com>
+From: "James Adam" <44219367+therustycrab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ntlmlib: init at 0.72
-Date: Sat, 09 Mar 2024 22:09:30 +0000
-Message-ID: <294582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ntlmlib: init at 0.72
+Date: Sat, 09 Mar 2024 22:09:31 +0000
+Message-ID: <294582.patch.2ec4cd4c7781@nixpkgs.nixlore.dev>
+In-Reply-To: <294582@nixpkgs.nixlore.dev>
+References: <294582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294582/commits/2ec4cd4c778147e335dcf5ee3d9a4deb8638b980
 X-GitHub-Login: purefns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I have used this personally with OpenCanary (#294580 ) and have not noticed any issues.
-
 ---
+ .../python-modules/ntlmlib/default.nix        | 32 +++++++++++++++++++
+ .../ntlmlib/remove-ordereddict.patch          | 29 +++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ntlmlib/default.nix
+ create mode 100644 pkgs/development/python-modules/ntlmlib/remove-ordereddict.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294582
-base-commit: c612199c43413d2ede12903db6c66540a1b70264
+diff --git a/pkgs/development/python-modules/ntlmlib/default.nix b/pkgs/development/python-modules/ntlmlib/default.nix
+new file mode 100644
+index 000000000000..4edf294cbebe
+--- /dev/null
++++ b/pkgs/development/python-modules/ntlmlib/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  # deps
++  cryptography
++}:
++
++buildPythonPackage rec {
++  pname = "ntlmlib";
++  version = "0.72";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-azZQJ+w82vCUIaZ5pbKzl6i0H4rd6NzYi4DmlajS6cI=";
++  };
++
++  patches = [
++    ./remove-ordereddict.patch
++  ];
++
++  propagatedBuildInputs = [
++    cryptography
++  ];
++
++  meta = {
++    description = "A robust, fast and efficient ‘first-class’ Python Library for NTLM authentication, signing and encryption";
++    license = lib.licenses.asl20;
++    homepage = "https://github.com/ianclegg/ntlmlib/";
++  };
++}
+diff --git a/pkgs/development/python-modules/ntlmlib/remove-ordereddict.patch b/pkgs/development/python-modules/ntlmlib/remove-ordereddict.patch
+new file mode 100644
+index 000000000000..1c362e639cde
+--- /dev/null
++++ b/pkgs/development/python-modules/ntlmlib/remove-ordereddict.patch
+@@ -0,0 +1,29 @@
++diff --git a/ntlmlib/messages.py b/ntlmlib/messages.py
++index bda5dde..3b086ba 100644
++--- a/ntlmlib/messages.py
+++++ b/ntlmlib/messages.py
++@@ -18,11 +18,7 @@ import struct
++ from ntlmlib.structure import Structure
++ from ntlmlib.constants import NegotiateFlag
++ 
++-try:
++-    from collections import OrderedDict
++-except ImportError:
++-    from ordereddict import OrderedDict
++-
+++from collections import OrderedDict
++ 
++ class Message(object):
++     def dump_flags(self):
++diff --git a/setup.py b/setup.py
++index 15f934a..c2d0751 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -27,7 +27,6 @@ except ImportError:
++ 
++ requires = [
++     "cryptography",
++-    "ordereddict",
++ ]
++ 
++ setup(
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b90813500e44..0ecc9f651372 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8666,6 +8666,8 @@ self: super: with self; {
+ 
+   ntc-templates = callPackage ../development/python-modules/ntc-templates { };
+ 
++  ntlmlib = callPackage ../development/python-modules/ntlmlib { };
++
+   ntplib = callPackage ../development/python-modules/ntplib { };
+ 
+   nuitka = callPackage ../development/python-modules/nuitka { };

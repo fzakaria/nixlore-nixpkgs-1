@@ -1,27 +1,22 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: actually document `lib.customisation.makeScope`
-Date: Sat, 09 Mar 2024 17:56:21 +0000
-Message-ID: <294194.rc1518634335@nixpkgs.nixlore.dev>
-In-Reply-To: <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
-References: <294194@nixpkgs.nixlore.dev> <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
+Date: Sat, 09 Mar 2024 17:57:21 +0000
+Message-ID: <294540.rc1518634485@nixpkgs.nixlore.dev>
+In-Reply-To: <294540.patch.3a1e06218adc@nixpkgs.nixlore.dev>
+References: <294540@nixpkgs.nixlore.dev> <294540.patch.3a1e06218adc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294194#discussion_r1518634335
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#discussion_r1518634485
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -306,18 +306,127 @@ rec {
-> [...]
-> +
-> +    - `newScope` (`AttrSet -> scope`)
-> +
-> +      Takes an attribute set `attrs` and returns a scope that extends the original scope.
-> +
-> +    - `overrideScope` (`(AttrSet -> AttrSet) -> scope`)
-> +
-> +      Takes a function `g` like the argument `f` to `makeScope`, and returns a new scope where values returned by the original `f` are overriddne with values returned by `g`.
+> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
+> @@ -107,8 +107,17 @@ in
+>        wants = [ "network-online.target" ];
+>        after = [ "network-online.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> +      script = lib.optionalString (!cfg.settings ? jwt_secret) ''
 
-typo: overridne
+You're checking two env vars below, but only one attr in `settings` above -- is that correct? (There is no *file option in `cfg.settings`?)

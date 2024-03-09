@@ -1,29 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kennystrawnmusic" <kennystrawnmusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib: use explicit name imports in `lib/generators.nix`
-Date: Sat, 09 Mar 2024 03:43:30 +0000
-Message-ID: <293901.rc1518470185@nixpkgs.nixlore.dev>
-In-Reply-To: <293901.rc1516255420@nixpkgs.nixlore.dev>
-References: <293901@nixpkgs.nixlore.dev> <293901.rc1516255420@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cutter
+Date: Sat, 09 Mar 2024 06:24:20 +0000
+Message-ID: <293783.c1986748590@nixpkgs.nixlore.dev>
+In-Reply-To: <293783@nixpkgs.nixlore.dev>
+References: <293783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901#discussion_r1518470185
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293783#issuecomment-1986748590
+X-GitHub-Login: kennystrawnmusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -14,29 +14,84 @@
-> [...]
-> +    mapAttrs
-> +    match
-> +    replaceStrings
-> +    split
-> +    tail
-> +    toJSON
-> +    typeOf
-> +    ;
-
-> lib should ideally expose all builtins.
-
-Nice. I will abuse this from now on :)
+Captured far more relevant compiler output in the description of #294438, and it seems related to the use of deprecated capitalized Boolean literals by the old versions of Rizin and Cutter currently in the tree. Yes, definitely related to the tracking issue mentioned previously by @emilytrau.

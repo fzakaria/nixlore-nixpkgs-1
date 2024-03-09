@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.anywidget: 0.9.2 -> 0.9.3
-Date: Sat, 09 Mar 2024 05:22:44 +0000
-Message-ID: <294405.merged.1709961764@nixpkgs.nixlore.dev>
-In-Reply-To: <294405@nixpkgs.nixlore.dev>
-References: <294405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fiona: 1.9.5 -> 1.9.6
+Date: Sat, 09 Mar 2024 05:35:34 +0000
+Message-ID: <294320.c1986739054@nixpkgs.nixlore.dev>
+In-Reply-To: <294320@nixpkgs.nixlore.dev>
+References: <294320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294405
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294320#issuecomment-1986739054
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3030f185ba6a4bf4f18b87f345f104e6a6961f34.
+Duplicates https://github.com/NixOS/nixpkgs/pull/294306

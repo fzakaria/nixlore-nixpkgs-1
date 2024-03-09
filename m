@@ -1,23 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.axis: 50 -> 52
-Date: Sat, 09 Mar 2024 00:16:16 +0000
-Message-ID: <294382.c1986590980@nixpkgs.nixlore.dev>
-In-Reply-To: <294382@nixpkgs.nixlore.dev>
-References: <294382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc: add styleguide on use of `with` to CONTRIBUTING.md
+Date: Sat, 09 Mar 2024 00:24:38 +0000
+Message-ID: <294383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294382#issuecomment-1986590980
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294383
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Closes #292468
 
-  5 packages built:
+---
 
-- home-assistant-component-tests.axis
-- python311Packages.axis
-- python311Packages.axis.dist
-- python312Packages.axis
-- python312Packages.axis.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294383
+base-commit: b046a81451dc41d818e8f22736e7d5e8d7d67699

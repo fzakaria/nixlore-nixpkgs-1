@@ -1,17 +1,27 @@
-From: "justinrubek" <justinrubek@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to display and/or start on unstable.hyprland or possibly through xwayland specifically
-Date: Sat, 09 Mar 2024 17:36:28 +0000
-Message-ID: <290752.c1986926404@nixpkgs.nixlore.dev>
-In-Reply-To: <290752@nixpkgs.nixlore.dev>
-References: <290752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idb-companion: init at 1.1.8
+Date: Sat, 09 Mar 2024 19:08:02 +0000
+Message-ID: <290932.rc1518645976@nixpkgs.nixlore.dev>
+In-Reply-To: <290932.rc1501180339@nixpkgs.nixlore.dev>
+References: <290932@nixpkgs.nixlore.dev> <290932.rc1501180339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290752#issuecomment-1986926404
-X-GitHub-Login: justinrubek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290932#discussion_r1518645976
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also #238101 that seems related.
+> diff --git a/pkgs/by-name/id/idb-companion/package.nix b/pkgs/by-name/id/idb-companion/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A powerful command line tool for automating iOS simulators and devices";
+> +    homepage = "https://github.com/facebook/idb";
+> +    license = licenses.mit;
+> +    platforms = platforms.darwin;
+> +    mainProgram = "idb-companion";
 
-I seem to be able to run steam fine using plasma, but hyprland isn't working properly. For a while I was able to run it in hyprland by launching it from a terminal but this appears to no longer be the case.
+There is no such binary `idb-companion` in the bin. I see only `idb-companion.universal` in the bin. I'm not sure what is main program here, maybe `bin/idb-companion.universal/bin/idb_companion`. But in such case it should be symlinked into bin.

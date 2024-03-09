@@ -1,29 +1,42 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "brprice" <brprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: actually document `lib.customisation.makeScope`
-Date: Sat, 09 Mar 2024 12:06:56 +0000
-Message-ID: <294194.rc1518563385@nixpkgs.nixlore.dev>
-In-Reply-To: <294194.rc1518297880@nixpkgs.nixlore.dev>
-References: <294194@nixpkgs.nixlore.dev> <294194.rc1518297880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rnix-lsp: remove package
+Date: Sat, 09 Mar 2024 12:09:15 +0000
+Message-ID: <294488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294194#discussion_r1518563385
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294488
+X-GitHub-Login: brprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -306,18 +306,117 @@ rec {
-> [...]
-> -     which can form the parent scope for later package sets.
-> +  /**
-> +    Make an attribute set (a "scope") from functions that take arguments from that same attribute set.
->  
-> -     Type:
-> -       makeScope :: (AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a) -> (AttrSet -> AttrSet) -> AttrSet
-> +    :::{#ex-makeScope .example}
-> +    # Create an interdependent package set based on the scope of `pkgs`
+## Description of changes
 
-Vaguely, yes, technically: all the attributes from the thing returned by `makeScope somethingsomething pkgs` will be available in `self`, such as `callPackage`
+[Upstream](https://github.com/nix-community/rnix-lsp) has been archived. The current package is not installable by default, since it depends on nix 2.15 which is marked as insecure.
 
-I just needed something to write in that heading. Suggestions how to clarify it?
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] N/A Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294488
+base-commit: 362cebdbbcf85c9cf028ca4426ec9893076750e3

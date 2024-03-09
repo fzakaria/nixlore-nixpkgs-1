@@ -1,32 +1,23 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `hyprcursor`
-Date: Sat, 09 Mar 2024 01:05:34 +0000
-Message-ID: <294395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: fix .desktop
+Date: Sat, 09 Mar 2024 01:05:59 +0000
+Message-ID: <294386.rc1518443810@nixpkgs.nixlore.dev>
+In-Reply-To: <294386.patch.df9460b75781@nixpkgs.nixlore.dev>
+References: <294386@nixpkgs.nixlore.dev> <294386.patch.df9460b75781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294395
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294386#discussion_r1518443810
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
+> @@ -98,7 +98,7 @@ buildDotnetModule rec {
+>      install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+>  
+>      substituteInPlace $out/share/applications/Ryujinx.desktop \
+> -      --replace "Ryujinx %f" "$out/bin/Ryujinx %f"
+> +      --replace "Ryujinx.sh %f" "$out/bin/Ryujinx.sh %f"
 
-The hyprland cursor format, library and utilities.
-
-**Metadata**
-
-* homepage URL: https://wiki.hyprland.org/Hypr-Ecosystem/hyprcursor/
-* source URL: https://github.com/hyprwm/hyprcursor
-* license: BSD3
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/294395
+Wait, does `$out/bin/Ryujinx.sh` exist?

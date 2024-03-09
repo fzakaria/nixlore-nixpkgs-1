@@ -1,19 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
-Date: Sat, 09 Mar 2024 17:54:51 +0000
-Message-ID: <294540.r1926276346@nixpkgs.nixlore.dev>
-In-Reply-To: <294540@nixpkgs.nixlore.dev>
-References: <294540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc: actually document `lib.customisation.makeScope`
+Date: Sat, 09 Mar 2024 17:56:21 +0000
+Message-ID: <294194.rc1518634335@nixpkgs.nixlore.dev>
+In-Reply-To: <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
+References: <294194@nixpkgs.nixlore.dev> <294194.patch.7ef639893470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#pullrequestreview-1926276346
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294194#discussion_r1518634335
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -306,18 +306,127 @@ rec {
+> [...]
+> +
+> +    - `newScope` (`AttrSet -> scope`)
+> +
+> +      Takes an attribute set `attrs` and returns a scope that extends the original scope.
+> +
+> +    - `overrideScope` (`(AttrSet -> AttrSet) -> scope`)
+> +
+> +      Takes a function `g` like the argument `f` to `makeScope`, and returns a new scope where values returned by the original `f` are overriddne with values returned by `g`.
 
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+typo: overridne

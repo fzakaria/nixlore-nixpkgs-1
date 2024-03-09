@@ -1,19 +1,38 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses test instructions: don't rely on Nix experimental features
+Subject: [PATCH 1/1] pet: 0.6.3 -> 0.7.0
 Date: Sat, 09 Mar 2024 22:10:11 +0000
-Message-ID: <294578.r1926323497@nixpkgs.nixlore.dev>
-In-Reply-To: <294578@nixpkgs.nixlore.dev>
-References: <294578@nixpkgs.nixlore.dev>
+Message-ID: <294583.patch.52d59170c6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <294583@nixpkgs.nixlore.dev>
+References: <294583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294578#pullrequestreview-1926323497
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294583/commits/52d59170c6c7d3fd974100786c048e2954699071
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/tools/pet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I prefer the quieter output of `nix build`, but fair enough.  :)
-
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+diff --git a/pkgs/development/tools/pet/default.nix b/pkgs/development/tools/pet/default.nix
+index 14f50820f2e5..98d7a9c742bd 100644
+--- a/pkgs/development/tools/pet/default.nix
++++ b/pkgs/development/tools/pet/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "pet";
+-  version = "0.6.3";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "knqyf263";
+     repo = "pet";
+     rev = "v${version}";
+-    sha256 = "sha256-NnnutXVwyWlPO7yJk8BAZJqtNl8sodDx/ZnX+TL8sWs=";
++    sha256 = "sha256-2C87oqMyq85cbN2rq8aEkEyFC5IZCw75TMQSjzR+RrY=";
+   };
+ 
+   vendorHash = "sha256-ebdPWKNL9i3sEGpfDCXIfOaFQjV5LXohug2qFXeWenk=";

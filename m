@@ -1,75 +1,36 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdownloader: add patch to set correct config dir
-Date: Sat, 09 Mar 2024 15:10:12 +0000
-Message-ID: <294517.patch.f48a35b07023@nixpkgs.nixlore.dev>
-In-Reply-To: <294517@nixpkgs.nixlore.dev>
-References: <294517@nixpkgs.nixlore.dev>
+Subject: aarch64-darwin bootstrap-tools libc++.1.0.dylib LC_RPATH is wrong
+Date: Sat, 09 Mar 2024 15:11:52 +0000
+Message-ID: <294518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294517/commits/f48a35b0702366ef9c0ac3a95906e68f3d1eb7ca
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294518
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdownloader/config-dir.patch | 18 ++++++++++++++++++
- pkgs/by-name/yt/ytdownloader/package.nix      | 10 +++++++---
- 2 files changed, 25 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/yt/ytdownloader/config-dir.patch
+### Describe the bug
 
-diff --git a/pkgs/by-name/yt/ytdownloader/config-dir.patch b/pkgs/by-name/yt/ytdownloader/config-dir.patch
-new file mode 100644
-index 000000000000..eb3684a24887
---- /dev/null
-+++ b/pkgs/by-name/yt/ytdownloader/config-dir.patch
-@@ -0,0 +1,18 @@
-+--- a/main.js
-++++ b/main.js
-+@@ -13,6 +13,15 @@
-+ const fs = require("fs");
-+ const path = require("path");
-+ autoUpdater.autoDownload = false;
-++
-++// Set the config directory to XDG_CONFIG_HOME/ytdownloader
-++const xdgConfigHome = process.env.XDG_CONFIG_HOME;
-++let configDir = app.getPath('home') + "/.config/ytdownloader";
-++if (xdgConfigHome) {
-++	configDir = xdgConfigHome + "/ytdownloader";
-++}
-++app.setPath ('userData', configDir);
-++
-+ /**@type {BrowserWindow} */
-+ let win = null;
-+ let secondaryWindow = null;
-diff --git a/pkgs/by-name/yt/ytdownloader/package.nix b/pkgs/by-name/yt/ytdownloader/package.nix
-index e5e3c202e81d..9a607c16e4aa 100644
---- a/pkgs/by-name/yt/ytdownloader/package.nix
-+++ b/pkgs/by-name/yt/ytdownloader/package.nix
-@@ -25,19 +25,23 @@ buildNpmPackage rec {
-   buildInputs = [ ffmpeg yt-dlp ];
- 
-   desktopItem = makeDesktopItem {
--    name = "YTDownloader";
-+    name = "ytDownloader";
-     exec = "ytdownloader %U";
-     icon = "ytdownloader";
--    desktopName = "YT Downloader";
-+    desktopName = "ytDownloader";
-     comment = "A modern GUI video and audio downloader";
-     categories = [ "Utility" ];
--    startupWMClass = "YTDownloader";
-+    startupWMClass = "ytDownloader";
-   };
- 
-   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-   dontNpmBuild = true;
- 
-+  # Patch config dir to ~/.config/ytdownloader
-+  # Otherwise it stores config in ~/.config/Electron
-+  patches = [ ./config-dir.patch ];
-+
-   # Replace hardcoded ffmpeg and ytdlp paths
-   # Also stop it from downloading ytdlp
-   postPatch = ''
+noticed in https://github.com/NixOS/nixpkgs/pull/292043#issuecomment-1986740316
+
+filtered output of `otool -l libc++.1.0.dylib` from http://tarballs.nixos.org/stdenv-darwin/aarch64/20acd4c4f14040485f40e55c0a76c186aa8ca4f3/bootstrap-tools.cpio.bz2
+```console
+Load command 12
+          cmd LC_LOAD_DYLIB
+      cmdsize 56
+         name @rpath/lib/libc++abi.dylib (offset 24)
+   time stamp 2 Wed Dec 31 16:00:02 1969
+      current version 1.0.0
+Load command 14
+          cmd LC_RPATH
+      cmdsize 32
+         path @loader_path/../lib (offset 12)
+```
+
+adding the name + path from the above gives us... `@loader_path/../lib/lib/libc++abi.dylib`. there is an extra lib and thus generates an invalid path and makes the lookup of libc++abi.dylib fail.
+
+fix is to generate new bootstrap-tools with the correct paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294518

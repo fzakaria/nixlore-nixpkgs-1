@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netmaker-full: 0.21.2 -> 0.23.0
-Date: Fri, 08 Mar 2024 21:57:29 +0000
-Message-ID: <281787.merged.1709935049@nixpkgs.nixlore.dev>
-In-Reply-To: <281787@nixpkgs.nixlore.dev>
-References: <281787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kcolorpicker: 0.2.0 -> 0.3.0
+Date: Sat, 09 Mar 2024 23:44:44 +0000
+Message-ID: <282026.c1987013671@nixpkgs.nixlore.dev>
+In-Reply-To: <282026@nixpkgs.nixlore.dev>
+References: <282026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282026#issuecomment-1987013671
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54d4f543959d6c5950ba1b66036301fdc180a529.
+Already on master.

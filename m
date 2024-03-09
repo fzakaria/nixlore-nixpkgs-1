@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.email-validator: 2.1.0 -> 2.1.1
-Date: Sat, 09 Mar 2024 12:24:31 +0000
-Message-ID: <293715.c1986843073@nixpkgs.nixlore.dev>
-In-Reply-To: <293715@nixpkgs.nixlore.dev>
-References: <293715@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell acting strangely with mesa unstable on wayland
+Date: Sat, 09 Mar 2024 16:15:24 +0000
+Message-ID: <293581.c1986901677@nixpkgs.nixlore.dev>
+In-Reply-To: <293581@nixpkgs.nixlore.dev>
+References: <293581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293715#issuecomment-1986843073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293581#issuecomment-1986901677
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could never download the src tarball from archive.org. It would always run into an HTTP 404 for me. Hence, in #294305 I migrated the package to the pypi sdist source, which should be the obvious choice in that situation.
+> Notably, this happens when gnome-shell and mesa are both on unstable.
+
+Unfortunately this isn't necessarily enough - there's so much that can go wrong if you use Mesa from a different channel (or even if you just use certain graphical applications from a different channel).

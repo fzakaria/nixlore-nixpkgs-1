@@ -1,25 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 1.5.3 -> 1.6.1
-Date: Sat, 09 Mar 2024 05:08:53 +0000
-Message-ID: <294400.rc1518480480@nixpkgs.nixlore.dev>
-In-Reply-To: <294400.patch.ddb5ba4187ae@nixpkgs.nixlore.dev>
-References: <294400@nixpkgs.nixlore.dev> <294400.patch.ddb5ba4187ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 13.16 -> 13.17
+Date: Sat, 09 Mar 2024 05:10:27 +0000
+Message-ID: <294358.r1926093598@nixpkgs.nixlore.dev>
+In-Reply-To: <294358@nixpkgs.nixlore.dev>
+References: <294358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294400#discussion_r1518480480
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294358#pullrequestreview-1926093598
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
-> @@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoBuildFlags = [ "-p=biome_cli" ];
->    cargoTestFlags = cargoBuildFlags ++
-> -    # skip a broken test from v1.5.3 release
-> +    # skip a broken test from v1.6.0 release
->      # this will be removed on the next version
->      [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
+Approved.
 
-Should probably remove this
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

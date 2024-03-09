@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Sat, 09 Mar 2024 09:01:28 +0000
-Message-ID: <292993.rc1518539285@nixpkgs.nixlore.dev>
-In-Reply-To: <292993.rc1518385163@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev> <292993.rc1518385163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seabird: init at 0.2.2
+Date: Sat, 09 Mar 2024 10:40:23 +0000
+Message-ID: <292581.rc1518552349@nixpkgs.nixlore.dev>
+In-Reply-To: <292581.rc1513433267@nixpkgs.nixlore.dev>
+References: <292581@nixpkgs.nixlore.dev> <292581.rc1513433267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518539285
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292581#discussion_r1518552349
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -277,7 +277,7 @@ self: super: {
->  Here's a recipe on how to override a particular plugin through an overlay:
->  ```
->  self: super: {
-> -  postgresql_15 = super.postgresql_15.override { this = self.postgresql_15; } // {
-> +  postgresql_15 = super.postgresql_15.override {} // {
+> diff --git a/pkgs/by-name/se/seabird/package.nix b/pkgs/by-name/se/seabird/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    hash = "sha256-wEZS5wOiSaCJ5jEx5tfp6QxY0SgwP5e7MV+iqekHmPY=";
+> +  };
+> +
+> +  vendorHash = "sha256-z9l6g5NkAErRQo8oiqwKG9ssm8K2S+eSZBD0w4kO3kc=";
+> +
+> +  nativeBuildInputs = [
+> +    copyDesktopItems
+> +    glib
 
-Right. Removed!
+:facepalm: What a dummy… Thanks for pointing this out!

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unrar: 6.2.12 -> 7.0.7
-Date: Sat, 09 Mar 2024 21:54:53 +0000
-Message-ID: <292396.merged.1710021293@nixpkgs.nixlore.dev>
-In-Reply-To: <292396@nixpkgs.nixlore.dev>
-References: <292396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kana: init at 1.4
+Date: Sat, 09 Mar 2024 22:27:29 +0000
+Message-ID: <292120.r1926325307@nixpkgs.nixlore.dev>
+In-Reply-To: <292120@nixpkgs.nixlore.dev>
+References: <292120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292396
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#pullrequestreview-1926325307
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ca489efef330d3d709f342b7a126dc5e0c899e3.
+Approved.
+
+Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>

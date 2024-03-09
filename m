@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: 6.1 -> 6.1.1, 5.1.3 -> 5.1.4
-Date: Sat, 09 Mar 2024 15:21:31 +0000
-Message-ID: <292998.c1986884236@nixpkgs.nixlore.dev>
-In-Reply-To: <292998@nixpkgs.nixlore.dev>
-References: <292998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seabird: init at 0.2.2
+Date: Sat, 09 Mar 2024 15:22:36 +0000
+Message-ID: <292581.rc1518588813@nixpkgs.nixlore.dev>
+In-Reply-To: <292581.rc1518571884@nixpkgs.nixlore.dev>
+References: <292581@nixpkgs.nixlore.dev> <292581.rc1518571884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292998#issuecomment-1986884236
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292581#discussion_r1518588813
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 On which base did you run these tests?  On staging the binutils patch does not apply for `ffmpeg_5` anymore.
+> diff --git a/pkgs/by-name/se/seabird/package.nix b/pkgs/by-name/se/seabird/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    substituteInPlace main.go --replace-fail 'version = "dev"' 'version = "${version}"'
+> +  '';
+> +
+> +  preBuild = ''
+> +    go generate internal/icon/icon.go
+> +  '';
+> +
+> +  install = ''
+
+Fixed, I must have been drunk when I wrote this recipe…

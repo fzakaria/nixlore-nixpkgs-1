@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.guidance: 0.1.6 -> 0.1.11
-Date: Sat, 09 Mar 2024 04:50:46 +0000
-Message-ID: <293140.merged.1709959846@nixpkgs.nixlore.dev>
-In-Reply-To: <293140@nixpkgs.nixlore.dev>
-References: <293140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rwpspread: 0.2.1 -> 0.2.3
+Date: Sat, 09 Mar 2024 07:23:51 +0000
+Message-ID: <293477.c1986775776@nixpkgs.nixlore.dev>
+In-Reply-To: <293477@nixpkgs.nixlore.dev>
+References: <293477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293140
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293477#issuecomment-1986775776
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eaee4bf1361f5440feb5cbca5038ae0683bc6fe.
+looking to address https://github.com/0xk1f0/rwpspread/issues/100 before making any changes to this package just yet. once it is ill make a PR to go to its current release and fix the cargo lock in the process.

@@ -1,19 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdownloader: add patch to set correct config dir
-Date: Sat, 09 Mar 2024 17:54:06 +0000
-Message-ID: <294517.c1986930563@nixpkgs.nixlore.dev>
-In-Reply-To: <294517@nixpkgs.nixlore.dev>
-References: <294517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
+Date: Sat, 09 Mar 2024 17:54:51 +0000
+Message-ID: <294540.r1926276346@nixpkgs.nixlore.dev>
+In-Reply-To: <294540@nixpkgs.nixlore.dev>
+References: <294540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294517#issuecomment-1986930563
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#pullrequestreview-1926276346
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM.
 
-- ytdownloader
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

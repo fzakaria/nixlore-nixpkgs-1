@@ -1,37 +1,47 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pytensor: 2.18.6 -> 2.20.0
-Date: Sat, 09 Mar 2024 21:26:05 +0000
-Message-ID: <294574.patch.ad685bb6b14f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pymc: 5.10.4 -> 5.13.1
+Date: Sat, 09 Mar 2024 21:26:06 +0000
+Message-ID: <294574.patch.0fd2b1402334@nixpkgs.nixlore.dev>
 In-Reply-To: <294574@nixpkgs.nixlore.dev>
 References: <294574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294574/commits/ad685bb6b14f2bf1c3e38f29b0c6681de8fe3406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294574/commits/0fd2b140233485d5db173933e7643e31f5056a04
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.20.0
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v5.13.1
 ---
- pkgs/development/python-modules/pytensor/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../python-modules/pymc/default.nix           | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-index ef05c9e5180a..5b281130f309 100644
---- a/pkgs/development/python-modules/pytensor/default.nix
-+++ b/pkgs/development/python-modules/pytensor/default.nix
-@@ -19,21 +19,20 @@
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index f8b3e637e0f1..e3f64840a073 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -3,46 +3,48 @@
+ , buildPythonPackage
+ , cachetools
+ , cloudpickle
+-, fastprogress
+ , fetchFromGitHub
+ , numpy
++, pandas
+ , pytensor
  , pythonOlder
- , tensorflow-probability
--, stdenv
++, rich
+ , scipy
+-, typing-extensions
+ , setuptools
++, typing-extensions
  }:
  
  buildPythonPackage rec {
-   pname = "pytensor";
--  version = "2.18.6";
-+  version = "2.20.0";
+   pname = "pymc";
+-  version = "5.10.4";
++  version = "5.13.1";
    pyproject = true;
  
 -  disabled = pythonOlder "3.9";
@@ -39,32 +49,35 @@ index ef05c9e5180a..5b281130f309 100644
  
    src = fetchFromGitHub {
      owner = "pymc-devs";
-     repo = "pytensor";
-     rev = "refs/tags/rel-${version}";
--    hash = "sha256-SMh4wVZwmc87ztFn2OOI234VP3JzmxVMBkn7lYwVu6M=";
-+    hash = "sha256-bvkOMer+zYSsiU4a147eUEZjjUeTVpb9f/hepMZZ3sE=";
+     repo = "pymc";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tiOXbryY2TmeBVrG5cIMeDJ4alolBQ5LosdfH3tpVOA=";
++    hash = "sha256-SSAn7nbKhXGeEvASKQITUs3+ix3j37u9JTkNiG+1tZ0=";
    };
  
+-  build-system = [
+-    setuptools
+-  ];
+-
    postPatch = ''
-@@ -41,12 +40,12 @@ buildPythonPackage rec {
-       --replace "versioneer[toml]==0.28" "versioneer[toml]"
+     substituteInPlace setup.py \
+       --replace-fail ', "pytest-cov"' ""
    '';
  
--  nativeBuildInputs = [
-+  build-system = [
-     cython
-     versioneer
-   ];
- 
 -  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
 +  dependencies = [
-     cons
-     etuples
-     filelock
-@@ -98,6 +97,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/pymc-devs/pytensor/releases";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ bcdarwin ferrine ];
--    broken = (stdenv.isLinux && stdenv.isAarch64);
-   };
- }
+     arviz
+     cachetools
+     cloudpickle
+-    fastprogress
+     numpy
++    pandas
+     pytensor
++    rich
+     scipy
+     typing-extensions
+   ];

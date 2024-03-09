@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vapoursynth: 65 -> 66
-Date: Sat, 09 Mar 2024 08:11:10 +0000
-Message-ID: <294451.patch.32a3b7a74657@nixpkgs.nixlore.dev>
-In-Reply-To: <294451@nixpkgs.nixlore.dev>
-References: <294451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] andromeda-gtk-theme: init at version 0-unstable-2024-03-04
+Date: Sat, 09 Mar 2024 08:13:19 +0000
+Message-ID: <294436.rc1518533632@nixpkgs.nixlore.dev>
+In-Reply-To: <294436.patch.30baa5a96a54@nixpkgs.nixlore.dev>
+References: <294436@nixpkgs.nixlore.dev> <294436.patch.30baa5a96a54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294451/commits/32a3b7a74657c67d4c80cf8b92de350edef22f34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294436#discussion_r1518533632
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vapoursynth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/themes/andromeda-gtk-theme/default.nix b/pkgs/data/themes/andromeda-gtk-theme/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, stdenvNoCC, fetchFromGitHub }:
 
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index 242294462ed6..3cce64366acf 100644
---- a/pkgs/development/libraries/vapoursynth/default.nix
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vapoursynth";
--  version = "65";
-+  version = "66";
- 
-   src = fetchFromGitHub {
-     owner  = "vapoursynth";
-     repo   = "vapoursynth";
-     rev    = "R${version}";
--    sha256 = "sha256-HrTXhRoKSFeLXYQM7W2FvYf7yCD1diSZGtPop9urrSk=";
-+    sha256 = "sha256-WKVBmV0zbeaW3x/DphgIFANXz3hYmnxl8GLGGYjGZJg=";
-   };
- 
-   patches = [
+```suggestion
+{ lib, stdenvNoCC, fetchFromGitHub, gtk-engine-murrine }:
+```
+Should fix the error (haven't tested)

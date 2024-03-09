@@ -1,49 +1,52 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] movim: missing extensions, allow passing PHP cfg
-Date: Sat, 09 Mar 2024 06:14:36 +0000
-Message-ID: <294439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] movim: missing extensions, allow passing PHP cfg
+Date: Sat, 09 Mar 2024 06:14:37 +0000
+Message-ID: <294439.patch.f91e98652b04@nixpkgs.nixlore.dev>
+In-Reply-To: <294439@nixpkgs.nixlore.dev>
+References: <294439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294439/commits/f91e98652b04af19036067018a883ba46bed1ec9
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Additional extensions were mention in a different file, `src/Movim/Daemon/Session.php`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/movim/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294439
-base-commit: c5940cf69347f3a1ca8d23e6255d2ef8f263a6f1
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index 985a7808b644..9b6cb00e7ef6 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , fetchFromGitHub
+ , php
++, phpCfg ? null
+ , withPgsql ? true # “strongly recommended” according to docs
+ , withMysql ? false
+ }:
+@@ -16,14 +17,16 @@ php.buildComposerProject (finalAttrs: {
+     hash = "sha256-9MBe2IRYxvUuCc5m7ajvIlBU7YVm4A3RABlOOIjpKoM=";
+   };
+ 
+-  php = php.buildEnv {
++  php = php.buildEnv ({
+     extensions = ({ all, enabled }:
+       enabled
+-      ++ (with all; [ curl dom gd imagick mbstring ])
+-      ++ lib.optional withPgsql all.pgsql
+-      ++ lib.optional withMysql all.mysqli
++        ++ (with all; [ curl dom gd imagick mbstring pdo simplexml ])
++        ++ lib.optionals withPgsql (with all; [ pdo_pgsql pgsql ])
++        ++ lib.optionals withMysql (with all; [ mysqli mysqlnd pdo_mysql ])
+     );
+-  };
++  } // lib.optionalAttrs (phpCfg != null) {
++    extraConfig = phpCfg;
++  });
+ 
+   # no listed license
+   # pinned commonmark

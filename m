@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke: 1.5.5 -> 1.5.6
-Date: Sat, 09 Mar 2024 23:56:03 +0000
-Message-ID: <294209.merged.1710028563@nixpkgs.nixlore.dev>
-In-Reply-To: <294209@nixpkgs.nixlore.dev>
-References: <294209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-shaderfilter: 2.3.0 -> 2.3.1
+Date: Sat, 09 Mar 2024 23:57:18 +0000
+Message-ID: <294179.merged.1710028638@nixpkgs.nixlore.dev>
+In-Reply-To: <294179@nixpkgs.nixlore.dev>
+References: <294179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294179
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b5b3a0fafb517119d70fa7ed3612ecb5bbd84b.
+Merged into master as 00bc807f40a7bea080484e75d576b10ab0134c58.

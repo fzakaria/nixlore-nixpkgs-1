@@ -1,37 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.2.12 -> 2.2.13
-Date: Sat, 09 Mar 2024 16:30:48 +0000
-Message-ID: <294530.patch.35f020033092@nixpkgs.nixlore.dev>
-In-Reply-To: <294530@nixpkgs.nixlore.dev>
-References: <294530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.3.1 -> 0.3.2
+Date: Sat, 09 Mar 2024 16:32:52 +0000
+Message-ID: <294523.c1986907058@nixpkgs.nixlore.dev>
+In-Reply-To: <294523@nixpkgs.nixlore.dev>
+References: <294523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294530/commits/35f0200330926fc7324e3a412ffd3c931dc9fc7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294523#issuecomment-1986907058
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 294523` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index 6674e957cb5b..7da31db64e08 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -23,12 +23,12 @@ assert gpgmeSupport -> sslSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.2.12";
-+  version = "2.2.13";
-   outputs = [ "out" "doc" "info" ];
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    hash = "sha256-BDrzEvZLjlb3/Qv3f4SiBdTEmAML2VhkV2ZcR7sYzjg=";
-+    hash = "sha256-6yP63cHMl9hnaT86Sp8wlJrZN2WtW2/a4nl6QAHFjvs=";
-   };
- 
-   patches = [
+  20 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- sasview
+- sasview.dist
+
+  11 packages built:
+
+- nbqa
+- nbqa.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

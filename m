@@ -1,47 +1,32 @@
-From: "binarycat" <binarycat@envs.net>
+From: "lolbinarycat" <dogedoge61+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] doc: add styleguide on use of `with` to CONTRIBUTING.md
-Date: Sat, 09 Mar 2024 00:24:39 +0000
-Message-ID: <294383.patch.aab7baf51919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] CONTRIBUTING.md: fix typo
+Date: Sat, 09 Mar 2024 00:24:40 +0000
+Message-ID: <294383.patch.8b27943ac814@nixpkgs.nixlore.dev>
 In-Reply-To: <294383@nixpkgs.nixlore.dev>
 References: <294383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294383/commits/aab7baf5191946be4f37d0f65d3da51fa0a33eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294383/commits/8b27943ac8148be2783bc6de070bc15af2b4ab92
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #292468
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
- CONTRIBUTING.md | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ CONTRIBUTING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 115dd993ea62..f9bfe81bdbd4 100644
+index f9bfe81bdbd4..3d8c7ee1f3e5 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
-@@ -740,3 +740,23 @@ Names of files and directories should be in lowercase, with dashes between words
+@@ -753,7 +753,7 @@ acceptable uses:
+ - `meta = with lib; { ... }`
+   this allows you to not have to write `lib` twice for `licenses` and `maintainers`, at the cost of nesting `with`.
  
-   As an exception, an explicit conditional expression with null can be used when fixing a important bug without triggering a mass rebuild.
-   If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
-+
-+#### Use of `with`
-+
-+`with` is a somewhat controversial feature of nix syntax, it can reduce repition, but easily can make code unreadable or buggy if used carelessly.
-+
-+recommended uses:
-+- `meta.maintainers = with lib.maintainers; [ ... ]`
-+- for packages with **multiple** licenses: `meta.license = with lib.licenses; [ ... ]`
-+
-+acceptable uses:
-+- `meta = with lib; { ... }`
-+  this allows you to not have to write `lib` twice for `licenses` and `maintainers`, at the cost of nesting `with`.
-+
-+unaccaptable uses:
-+- `with lib;` anywhere outside of `meta`
-+- nested `with` anywhere outside of `meta`
-+- `with` at the top of a file
-+- `with` at the start of an expression that spans
-+
-+uses of `with` other than those listed here are left up to the discretion of PR reviewers.
+-unaccaptable uses:
++unacceptable uses:
+ - `with lib;` anywhere outside of `meta`
+ - nested `with` anywhere outside of `meta`
+ - `with` at the top of a file

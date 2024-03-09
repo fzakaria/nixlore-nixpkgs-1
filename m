@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mistydemeo" <mistydemeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Sat, 09 Mar 2024 23:46:36 +0000
-Message-ID: <294305.c1987013933@nixpkgs.nixlore.dev>
-In-Reply-To: <294305@nixpkgs.nixlore.dev>
-References: <294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.11.1 -> 0.13.1
+Date: Sat, 09 Mar 2024 23:48:17 +0000
+Message-ID: <294537.c1987014141@nixpkgs.nixlore.dev>
+In-Reply-To: <294537@nixpkgs.nixlore.dev>
+References: <294537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-1987013933
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294537#issuecomment-1987014141
+X-GitHub-Login: mistydemeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dotlambda pytest-asyncio was another 12.5k (of 17k) rebuilds after the rebase. Could've been timed better.
-
-Feel free to remove that commit.
+Right, I think we had a conversation on the last PR of how to prevent it from picking up prereleases, but we didn't end up finding a solution.

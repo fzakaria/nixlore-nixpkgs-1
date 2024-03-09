@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libopus: 1.4 -> 1.5.1
-Date: Fri, 08 Mar 2024 22:52:24 +0000
-Message-ID: <293360.merged.1709938344@nixpkgs.nixlore.dev>
-In-Reply-To: <293360@nixpkgs.nixlore.dev>
-References: <293360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rizin: 0.6.3 -> 0.7.2, cutter: 2.3.4 -> 2.3.4
+Date: Sat, 09 Mar 2024 00:47:18 +0000
+Message-ID: <293264.r1926045583@nixpkgs.nixlore.dev>
+In-Reply-To: <293264@nixpkgs.nixlore.dev>
+References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293360
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264#pullrequestreview-1926045583
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 10d4474c6ac093f0d0e8a7dd5a1c66f4b9908eb7.
+Approved.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

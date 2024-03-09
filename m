@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Sat, 09 Mar 2024 22:33:52 +0000
-Message-ID: <289642.rc1518675056@nixpkgs.nixlore.dev>
-In-Reply-To: <289642.rc1518632425@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev> <289642.rc1518632425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitversion: init at 5.12.0
+Date: Sat, 09 Mar 2024 22:47:46 +0000
+Message-ID: <289799.c1987000529@nixpkgs.nixlore.dev>
+In-Reply-To: <289799@nixpkgs.nixlore.dev>
+References: <289799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1518675056
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289799#issuecomment-1987000529
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +    substituteInPlace po/CMakeLists.txt \
-> +      --replace-fail 'INSTALL_DIR ''${CMAKE_INSTALL_LOCALEDIR}/share/locale' 'INSTALL_DIR ''${CMAKE_INSTALL_LOCALEDIR}'
-> +
-> +    # Fix import of library dependencies
-> +    substituteInPlace plugins/DeltaHandler/CMakeLists.txt \
-> +      --replace-fail 'IMPORTED_LOCATION "''${CMAKE_CURRENT_BINARY_DIR}/libdeltachat.so"' 'IMPORTED_LOCATION "${lib.getLib libdeltachat}/lib/libdeltachat.so"' \
-> +      --replace-fail 'IMPORTED_LOCATION "''${CMAKE_CURRENT_BINARY_DIR}/libquirc.so.1.2"' 'IMPORTED_LOCATION "${lib.getLib quirc}/lib/libquirc.so.1.0"'
+> Seems to be related to macos only with the [gatekeeper](https://developer.apple.com/forums/thread/706442), maybe you should allow the process before using it
 
-fixed in https://github.com/NixOS/nixpkgs/pull/294589
+Yeah I found out as much. That's not how gatekeeper works, unfortunately. You can't just whitelist the app. MacOS sees the app as broken/dangerous and that must be fixed on the developer side. I guess in our case the issue is one of the ones described in [the help article on how to resolve such problems](https://developer.apple.com/forums/thread/706379).

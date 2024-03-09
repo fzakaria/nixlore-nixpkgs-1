@@ -1,50 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.3.1 -> 0.3.2
-Date: Sat, 09 Mar 2024 17:06:45 +0000
-Message-ID: <294523.c1986919074@nixpkgs.nixlore.dev>
-In-Reply-To: <294523@nixpkgs.nixlore.dev>
-References: <294523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "[Backport 23.11] rio: 0.0.34 -> 0.0.35"
+Date: Sat, 09 Mar 2024 17:09:43 +0000
+Message-ID: <294536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294523#issuecomment-1986919074
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294523` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#291775
 
-  18 packages failed to build:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- maigret
-- maigret.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- sasview
-- sasview.dist
-
-  11 packages built:
-
-- nbqa
-- nbqa.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294536
+base-commit: fcaa81ed3c273237217330cf342ef1873b77c80a

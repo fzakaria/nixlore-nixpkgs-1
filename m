@@ -1,15 +1,18 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
-Date: Sat, 09 Mar 2024 02:22:30 +0000
-Message-ID: <290949.closed.1709950950@nixpkgs.nixlore.dev>
-In-Reply-To: <290949@nixpkgs.nixlore.dev>
-References: <290949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2raya: 2.2.4.3 -> 2.2.5.1
+Date: Sat, 09 Mar 2024 03:01:48 +0000
+Message-ID: <290663.c1986706407@nixpkgs.nixlore.dev>
+In-Reply-To: <290663@nixpkgs.nixlore.dev>
+References: <290663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290663#issuecomment-1986706407
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Does it work as expected when you run it?
+
+Yes, of course.
+![image](https://github.com/NixOS/nixpkgs/assets/46527539/6f0aa59a-716f-4178-91a2-d22ee56b5b4d)

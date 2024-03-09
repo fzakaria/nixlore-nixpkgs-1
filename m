@@ -1,49 +1,203 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kooha: 2.2.3 -> 2.2.4
-Date: Sat, 09 Mar 2024 00:33:55 +0000
-Message-ID: <294385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kooha: move to by-name
+Date: Sat, 09 Mar 2024 00:33:56 +0000
+Message-ID: <294385.patch.3f7e08a5eb0e@nixpkgs.nixlore.dev>
+In-Reply-To: <294385@nixpkgs.nixlore.dev>
+References: <294385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294385/commits/3f7e08a5eb0ef38bab3e3bdd93168dbd9e252978
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/SeaDve/Kooha/releases/tag/v2.2.4
-
-https://github.com/SeaDve/Kooha/compare/v2.2.3...v2.2.4
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kooha/default.nix | 78 -----------------------
+ pkgs/by-name/ko/kooha/package.nix         | 78 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 78 insertions(+), 80 deletions(-)
+ delete mode 100644 pkgs/applications/video/kooha/default.nix
+ create mode 100644 pkgs/by-name/ko/kooha/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294385
-base-commit: b046a81451dc41d818e8f22736e7d5e8d7d67699
+diff --git a/pkgs/applications/video/kooha/default.nix b/pkgs/applications/video/kooha/default.nix
+deleted file mode 100644
+index bda712cac113..000000000000
+--- a/pkgs/applications/video/kooha/default.nix
++++ /dev/null
+@@ -1,78 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, appstream-glib
+-, cargo
+-, desktop-file-utils
+-, glib
+-, gst_all_1
+-, pipewire
+-, gtk4
+-, libadwaita
+-, libpulseaudio
+-, librsvg
+-, meson
+-, ninja
+-, pkg-config
+-, rustPlatform
+-, rustc
+-, wayland
+-, wrapGAppsHook4
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "kooha";
+-  version = "2.2.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "SeaDve";
+-    repo = "Kooha";
+-    rev = "v${version}";
+-    hash = "sha256-vLgBuP0DncBIb05R3484WozS+Nl+S7YBJUYek2CkJkQ=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-NPh603/5yZDUdTegAzFvjRn5tuzyrcNzbbKQr6NxXso=";
+-  };
+-
+-  nativeBuildInputs = [
+-    appstream-glib
+-    desktop-file-utils
+-    meson
+-    ninja
+-    pkg-config
+-    rustPlatform.cargoSetupHook
+-    cargo
+-    rustc
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gst_all_1.gstreamer
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-ugly
+-    gtk4
+-    libadwaita
+-    libpulseaudio
+-    librsvg
+-    wayland
+-    pipewire
+-  ];
+-
+-  installCheckPhase = ''
+-    $out/bin/kooha --help
+-  '';
+-
+-  meta = with lib; {
+-    description = "Elegantly record your screen";
+-    homepage = "https://github.com/SeaDve/Kooha";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ austinbutler ];
+-    mainProgram = "kooha";
+-  };
+-}
+diff --git a/pkgs/by-name/ko/kooha/package.nix b/pkgs/by-name/ko/kooha/package.nix
+new file mode 100644
+index 000000000000..bda712cac113
+--- /dev/null
++++ b/pkgs/by-name/ko/kooha/package.nix
+@@ -0,0 +1,78 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, appstream-glib
++, cargo
++, desktop-file-utils
++, glib
++, gst_all_1
++, pipewire
++, gtk4
++, libadwaita
++, libpulseaudio
++, librsvg
++, meson
++, ninja
++, pkg-config
++, rustPlatform
++, rustc
++, wayland
++, wrapGAppsHook4
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kooha";
++  version = "2.2.3";
++
++  src = fetchFromGitHub {
++    owner = "SeaDve";
++    repo = "Kooha";
++    rev = "v${version}";
++    hash = "sha256-vLgBuP0DncBIb05R3484WozS+Nl+S7YBJUYek2CkJkQ=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-NPh603/5yZDUdTegAzFvjRn5tuzyrcNzbbKQr6NxXso=";
++  };
++
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-ugly
++    gtk4
++    libadwaita
++    libpulseaudio
++    librsvg
++    wayland
++    pipewire
++  ];
++
++  installCheckPhase = ''
++    $out/bin/kooha --help
++  '';
++
++  meta = with lib; {
++    description = "Elegantly record your screen";
++    homepage = "https://github.com/SeaDve/Kooha";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ austinbutler ];
++    mainProgram = "kooha";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93f7756751dd..b3f0ebbc590f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32734,8 +32734,6 @@ with pkgs;
+ 
+   kondo = callPackage ../applications/misc/kondo { };
+ 
+-  kooha = callPackage ../applications/video/kooha { };
+-
+   kotatogram-desktop = libsForQt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop {
+     inherit (darwin.apple_sdk_11_0.frameworks) Cocoa CoreFoundation CoreServices CoreText CoreGraphics
+       CoreMedia OpenGL AudioUnit ApplicationServices Foundation AGL Security SystemConfiguration

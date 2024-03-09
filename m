@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-unwrapped: 115.8.0 -> 115.8.1
-Date: Sat, 09 Mar 2024 07:12:52 +0000
-Message-ID: <294444.patch.37ef794abff1@nixpkgs.nixlore.dev>
-In-Reply-To: <294444@nixpkgs.nixlore.dev>
-References: <294444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] andromeda-gtk-theme: init at version 0-unstable-2024-03-04
+Date: Sat, 09 Mar 2024 07:13:58 +0000
+Message-ID: <294436.rc1518502631@nixpkgs.nixlore.dev>
+In-Reply-To: <294436.patch.30baa5a96a54@nixpkgs.nixlore.dev>
+References: <294436@nixpkgs.nixlore.dev> <294436.patch.30baa5a96a54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294444/commits/37ef794abff12e038823b81a3e8c6e616ef22060
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294436#discussion_r1518502631
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8310b61c16e0c5a0999379bf53f606b80ad45039)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/themes/andromeda-gtk-theme/default.nix b/pkgs/data/themes/andromeda-gtk-theme/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  version = "250751a";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "EliverLara";
+> +    repo = "Andromeda-gtk";
+> +    rev = "250751a546dd0fa2e67eef86d957fbf993b61dfe";
+> +    sha256 = "0k86c4jm7mw9b2rg7rmg0rbbklh2nw63v50j0rfgzn6nz27zs6kv";
+> +  };
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 46d23c54b932..dfe749d7d0bd 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -44,13 +44,13 @@ rec {
- 
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.8.0";
-+    version = "115.8.1";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "a0bdd34bebda4973f714422293f10a5a96c2b12f097c68d76fa37c48943fdbfb32dd2e504faa0b88fd699118b1903e18c3bb54cb32cd5e2ff60c09966b23e79c";
-+      sha512 = "4d28f865f482a0d4c91f26ef26709a00f78955699b4ca191f960bcdb8d2c0c95c2a8e8782129d5660e192c605cba021fac553b13868861086a608f0c50aa5da7";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+```suggestion
+  };
+
+  propagatedUserEnvPkgs = [
+    gtk-engine-murrine
+  ];
+```
+Don't know if this is needed since I can't find anything about it in [the manual](https://nixos.org/manual/nixpkgs/unstable/#ssec-gnome-packaging). A lot of packages use it though.

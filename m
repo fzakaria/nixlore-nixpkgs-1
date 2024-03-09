@@ -1,15 +1,20 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] incus.ui: Added incus-specific patches to fix branding and API
-Date: Sat, 09 Mar 2024 17:46:57 +0000
-Message-ID: <294497.c1986928820@nixpkgs.nixlore.dev>
-In-Reply-To: <294497@nixpkgs.nixlore.dev>
-References: <294497@nixpkgs.nixlore.dev>
+Subject: Build failure: dotnetCorePackages.dotnet_9
+Date: Sat, 09 Mar 2024 17:48:04 +0000
+Message-ID: <294543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294497#issuecomment-1986928820
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294543
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've requested upstream update their incus-patches: https://github.com/zabbly/incus/issues/28
+https://hydra.nixos.org/eval/1804887?filter=dotnet_9&compare=1804879&full=#tabs-still-succeed
+
+All dotnet_9 packages are failing on hydra because the output is ~4.2G.
+
+It looks like binaries aren't being stripped, so I'm going to investigate build flags, etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294543

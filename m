@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: add publish and web tests
-Date: Sat, 09 Mar 2024 17:49:26 +0000
-Message-ID: <294070.c1986929455@nixpkgs.nixlore.dev>
-In-Reply-To: <294070@nixpkgs.nixlore.dev>
-References: <294070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: tie the knot through a scope to make it overridable
+Date: Sat, 09 Mar 2024 17:49:37 +0000
+Message-ID: <294353.c1986929522@nixpkgs.nixlore.dev>
+In-Reply-To: <294353@nixpkgs.nixlore.dev>
+References: <294353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294070#issuecomment-1986929455
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294353#issuecomment-1986929522
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I misunderstood.  It's failing on hydra due to output size (#294543).  I'll have a look at that.  The `crossgen2` error is probably unrelated, but worrying.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-294353-to-release-23.11 origin/release-23.11
+cd .worktree/backport-294353-to-release-23.11
+git switch --create backport-294353-to-release-23.11
+git cherry-pick -x ebf346ff0416630c21166bb8568812075ae853bf
+```

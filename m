@@ -1,22 +1,26 @@
-From: "66Leo66" <66Leo66@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
-Date: Sat, 09 Mar 2024 12:54:19 +0000
-Message-ID: <292148.c1986849689@nixpkgs.nixlore.dev>
-In-Reply-To: <292148@nixpkgs.nixlore.dev>
-References: <292148@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: style guide for use of `with`
+Date: Sat, 09 Mar 2024 14:57:09 +0000
+Message-ID: <292468.c1986877948@nixpkgs.nixlore.dev>
+In-Reply-To: <292468@nixpkgs.nixlore.dev>
+References: <292468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148#issuecomment-1986849689
-X-GitHub-Login: 66Leo66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-1986877948
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Just upgraded to KDE 6, got a broken vivaldi and finally managed to bring it up using `vivaldi --disable-features=AllowQt`.
-> 
-> Thank you for providing this workaround! I held off upgrading to Plasma 6 just because of this regression!
-> 
-> I realize there are too many packages to test, but browsers are some of the core and highly personalized software that people can't function without.
+> the 5 lines of the (usually trivial) meta attribute
 
-I'm glad you find it helpful! And yes, really, it's frustrating when a browser is completely broken, and even more so when a fix PR remains inactive for a week.
-Not to blame anyone though. The volume of nixpkgs issues and prs is overwhelming I guess.
+1. Technically the current `meta` recognizes 10 sub-attributes;
+2. "It just works" is not a serious reason to make an exception to nested with;
+3. The argument can be reversed: if the scope is so small, then there is no tactile gain in squeezing some bytes in it;
+4. Further, it brings consistency to the use of `with`, avoiding arguments of "small enough":
+    - No nested with
+    - One line is small, two or more is big.
+   
+5. Being blunt, I have seen no reason for the guidelines above, besides "saving 10 characters per line" 
+    - it would be no more than 100 bytes per file (per worst hypothesis usage on meta attrs)
+    - or less than 8MB on the whole repo (worst hypothesis usage of each and every entry of `find ./my-local-clone-of-nixpkgs`).

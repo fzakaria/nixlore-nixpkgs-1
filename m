@@ -1,17 +1,19 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslang: 14.0.0 -> 14.1.0
-Date: Sat, 09 Mar 2024 20:43:02 +0000
-Message-ID: <294393.r1926303838@nixpkgs.nixlore.dev>
-In-Reply-To: <294393@nixpkgs.nixlore.dev>
-References: <294393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.8.0 -> 2.9.0
+Date: Sat, 09 Mar 2024 20:44:42 +0000
+Message-ID: <294237.r1926307039@nixpkgs.nixlore.dev>
+In-Reply-To: <294237@nixpkgs.nixlore.dev>
+References: <294237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294393#pullrequestreview-1926303838
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294237#pullrequestreview-1926307039
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+`nix-build -A ntfy-sh.tests` passed.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

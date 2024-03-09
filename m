@@ -1,27 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
-Date: Sat, 09 Mar 2024 17:52:43 +0000
-Message-ID: <286822.rc1518633790@nixpkgs.nixlore.dev>
-In-Reply-To: <286822.rc1515275397@nixpkgs.nixlore.dev>
-References: <286822@nixpkgs.nixlore.dev> <286822.rc1515275397@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 18:03:11 +0000
+Message-ID: <286822.c1986932614@nixpkgs.nixlore.dev>
+In-Reply-To: <286822@nixpkgs.nixlore.dev>
+References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#discussion_r1518633790
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#issuecomment-1986932614
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -62,28 +62,33 @@ let
-> [...]
-> +    "./share/lua/luajit-${finalAttrs.version}/?/init.lua"
-> +  ];
-> +
-> +  LUA_CPATH_PATTERN = [
-> +    "./?.so"
-> +    "./lib/lua/${finalAttrs.luaversion}/?.so"
-> +    "./lib/lua/${finalAttrs.luaversion}/loadall.so"
-> +  ];
-
-what is DRY ?
+Maybe you'd want something like this?
+https://github.com/NixOS/aarch64-build-box?tab=readme-ov-file#want-access

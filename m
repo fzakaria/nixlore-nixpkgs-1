@@ -1,32 +1,27 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: style guide for use of `with`
-Date: Sat, 09 Mar 2024 21:48:36 +0000
-Message-ID: <292468.c1986989251@nixpkgs.nixlore.dev>
-In-Reply-To: <292468@nixpkgs.nixlore.dev>
-References: <292468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unrar: 6.2.12 -> 7.0.7
+Date: Sat, 09 Mar 2024 21:54:36 +0000
+Message-ID: <292396.c1986990441@nixpkgs.nixlore.dev>
+In-Reply-To: <292396@nixpkgs.nixlore.dev>
+References: <292396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-1986989251
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292396#issuecomment-1986990441
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You opened a PR associated with this issue (https://github.com/NixOS/nixpkgs/pull/294383) - and in ready-for-review status, rather than as a draft.
+Result of `nixpkgs-review pr 292396` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-yes, because i want feedback on it (i.e. review)
+  9 packages built:
 
-> It makes few to no sense to document consensus without polling opinions
-
-correct! that's why i opened this issue before creating the PR!
-i also asked peoples' opinions in the matrix dev chatroom.
-
-all of the actions i have taken i have done with the intent to get other people's opinions.
-
-> Many posts here - including those you are 👍-ing - express opinions and arguments, but only now that I am answering and arguing on them you suddenly remember you are merely documenting consensus?
-
-i want to get several different perspectives on the issue.
-
-they were a new voice, which is helpful
-
-i am already well aware of your opinion, and you continuing to repeat it does nothing to establish consensus.
+- python311Packages.unrardll
+- python311Packages.unrardll.dist
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- rarcrack
+- unrar
+- unrar.dev
+- unrar_6
+- unrar_6.dev

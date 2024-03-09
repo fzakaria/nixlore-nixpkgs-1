@@ -1,55 +1,99 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "Daniel Silverstone" <dsilvers@digital-scurf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: Add pgsql, sqlite, json, and srs support
-Date: Sat, 09 Mar 2024 10:15:17 +0000
-Message-ID: <294472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: Add pgsql, sqlite, json, and srs support
+Date: Sat, 09 Mar 2024 10:15:18 +0000
+Message-ID: <294472.patch.bb9143e01d74@nixpkgs.nixlore.dev>
+In-Reply-To: <294472@nixpkgs.nixlore.dev>
+References: <294472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294472/commits/bb9143e01d74ffc5a47bfac4f16c59c776ac7187
 X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Context
+While disabled by default, this adds support for postgresql,
+sqlite, and json lookups in exim.  Also this adds support for
+enabling exim's sender-rewrite-scheme capability.
 
-I run some mail servers, and I use Exim for my main mail software.  In order to connect Exim to the various configuration databases etc. which I use, I needed pgsql, sqlite, and json lookup support enabling in Exim.  Also, to properly deal with forwarding mail to other domains I needed the SRS support.
-
-## Description of changes
-
-While disabled by default, this adds support for postgresql, sqlite, and json lookups in exim.  Also this adds support for enabling exim's sender-rewrite-scheme capability.
-
-These can be used via something like:
-```nix
-exim.override {
-  enablePgSQL = true;
-  enableSqlite = true;
-  enableJSON = true;
-  enableSRS = true;
-};
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Daniel Silverstone <dsilvers@digital-scurf.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/294472
-base-commit: e1e282374de39b9b3e0d3d347d318d657774e7aa
+ pkgs/servers/mail/exim/default.nix | 32 +++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index a7f0a1986b99..b5446f7df190 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -3,11 +3,15 @@
+ , procps, killall
+ , enableLDAP ? false, openldap
+ , enableMySQL ? false, libmysqlclient, zlib
++, enablePgSQL ? false, postgresql
++, enableSqlite ? false, sqlite
+ , enableAuthDovecot ? false, dovecot
+ , enablePAM ? false, pam
+ , enableSPF ? true, libspf2
+ , enableDMARC ? true, opendmarc
+ , enableRedis ? false, hiredis
++, enableJSON ? false, jansson
++, enableSRS ? false,
+ }:
+ let
+   perl' = perl.withPackages (p: with p; [ FileFcntlLock ]);
+@@ -26,11 +30,14 @@ in stdenv.mkDerivation rec {
+   buildInputs = [ coreutils db openssl perl' pcre2 libxcrypt ]
+     ++ lib.optional enableLDAP openldap
+     ++ lib.optionals enableMySQL [ libmysqlclient zlib ]
++    ++ lib.optional enablePgSQL postgresql
++    ++ lib.optionals enableSqlite [ sqlite sqlite.dev zlib ]
+     ++ lib.optional enableAuthDovecot dovecot
+     ++ lib.optional enablePAM pam
+     ++ lib.optional enableSPF libspf2
+     ++ lib.optional enableDMARC opendmarc
+-    ++ lib.optional enableRedis hiredis;
++    ++ lib.optional enableRedis hiredis
++    ++ lib.optional enableJSON jansson;
+ 
+   configurePhase = ''
+     runHook preConfigure
+@@ -71,9 +78,25 @@ in stdenv.mkDerivation rec {
+         s:^# \(LOOKUP_LIBS\)=.*:\1=-lmysqlclient -L${libmysqlclient}/lib/mysql -lssl -lm -lpthread -lz:
+         s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${libmysqlclient.dev}/include/mysql/:
+       ''}
++      ${lib.optionalString enablePgSQL ''
++        s:^# \(LOOKUP_PGSQL=yes\)$:\1:
++        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -lpq -L${postgresql.lib}/lib:
++        s:^# \(LOOKUP_LIBS\)=.*:\1=-lpq -L${postgresql.lib}/lib:
++        s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${postgresql}/include:
++      ''}
++      ${lib.optionalString enableSqlite ''
++        s:^# \(LOOKUP_SQLITE=yes\)$:\1:
++        s:^# \(LOOKUP_SQLITE_PC=sqlite3\)$:\1:
++        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -lsqlite3 -L${sqlite}/lib:
++        s:^# \(LOOKUP_LIBS\)=.*:\1=-lsqlite3 -L${sqlite}/lib -lssl -lm -lpthread -lz:
++        s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${sqlite.dev}/include:
++      ''}
+       ${lib.optionalString enableAuthDovecot ''
+         s:^# \(AUTH_DOVECOT\)=.*:\1=yes:
+       ''}
++      ${lib.optionalString enableSRS ''
++        s:^# \(SUPPORT_SRS\)=.*:\1=yes:
++      ''}
+       ${lib.optionalString enablePAM ''
+         s:^# \(SUPPORT_PAM\)=.*:\1=yes:
+         s:^\(EXTRALIBS_EXIM\)=\(.*\):\1=\2 -lpam:
+@@ -94,6 +117,13 @@ in stdenv.mkDerivation rec {
+         s:^\(LOOKUP_INCLUDE\)=\(.*\):\1=\2 -I${hiredis}/include/hiredis/:
+         s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${hiredis}/include/hiredis/:
+       ''}
++      ${lib.optionalString enableJSON ''
++        s:^# \(LOOKUP_JSON=yes\)$:\1:
++        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -ljansson -L${jansson}/lib:
++        s:^# \(LOOKUP_LIBS\)=.*:\1=-ljansson -L${jansson}/lib:
++        s:^\(LOOKUP_INCLUDE\)=\(.*\):\1=\2 -I${jansson}/include:
++        s:^# \(LOOKUP_INCLUDE\)=.*:\1=-I${jansson}/include:
++      ''}
+       #/^\s*#.*/d
+       #/^\s*$/d
+     ' < src/EDITME > Local/Makefile

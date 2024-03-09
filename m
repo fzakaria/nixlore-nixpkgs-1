@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nxengine-evo: 2.6.4 -> 2.6.5-1
-Date: Sat, 09 Mar 2024 18:45:48 +0000
-Message-ID: <286570.c1986946504@nixpkgs.nixlore.dev>
-In-Reply-To: <286570@nixpkgs.nixlore.dev>
-References: <286570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
+Date: Sat, 09 Mar 2024 21:49:54 +0000
+Message-ID: <286822.rc1518669733@nixpkgs.nixlore.dev>
+In-Reply-To: <286822.rc1515275397@nixpkgs.nixlore.dev>
+References: <286822@nixpkgs.nixlore.dev> <286822.rc1515275397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286570#issuecomment-1986946504
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#discussion_r1518669733
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+> @@ -62,28 +62,33 @@ let
+> [...]
+> +    "./share/lua/luajit-${finalAttrs.version}/?/init.lua"
+> +  ];
+> +
+> +  LUA_CPATH_PATTERN = [
+> +    "./?.so"
+> +    "./lib/lua/${finalAttrs.luaversion}/?.so"
+> +    "./lib/lua/${finalAttrs.luaversion}/loadall.so"
+> +  ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1515
+don't repeat yourself

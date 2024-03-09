@@ -1,19 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 452.0.1 -> 467.0.0
-Date: Sat, 09 Mar 2024 10:56:02 +0000
-Message-ID: <294450.r1926178875@nixpkgs.nixlore.dev>
-In-Reply-To: <294450@nixpkgs.nixlore.dev>
-References: <294450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srm-cuarzo: 0.5.3-1 -> 0.5.4-1
+Date: Sat, 09 Mar 2024 10:59:56 +0000
+Message-ID: <294448.r1926179313@nixpkgs.nixlore.dev>
+In-Reply-To: <294448@nixpkgs.nixlore.dev>
+References: <294448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294450#pullrequestreview-1926178875
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294448#pullrequestreview-1926179313
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. For the record, you don't have to create a new PR here when a newer version is released. You can just force push the new commit (make sure you only have one in the end) into your branch and change the PR title.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

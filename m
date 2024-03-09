@@ -1,21 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: add publish and web tests
-Date: Sat, 09 Mar 2024 15:33:49 +0000
-Message-ID: <294070.c1986887332@nixpkgs.nixlore.dev>
-In-Reply-To: <294070@nixpkgs.nixlore.dev>
-References: <294070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add patchAntBuildfilesHook and use (almost) treewide
+Date: Sat, 09 Mar 2024 15:33:53 +0000
+Message-ID: <294516.c1986887357@nixpkgs.nixlore.dev>
+In-Reply-To: <294516@nixpkgs.nixlore.dev>
+References: <294516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294070#issuecomment-1986887332
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294516#issuecomment-1986887357
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, so your SDK isn't even building.
+Just the fact that it's not always build.xml which contain xml build instructions can cause problems, if we miss a jar task in that file. This wouldn't be solved by xml tooling either. This also makes it more difficult to create a setup-hook for it. Also, there used to be a setup hook using `ant`, but calling `ant` is very easy, and using that hook probably just made it harder. 
 
-> /build/MSBuildTempnixbld/tmpd37d9e1d7e4a4139a377bd0b505f6637.exec.cmd: line 2: /build/dotnet-9.0.0-preview.1.24080.9/src/aspnetcore/artifacts/sb/package-cache/microsoft.netcore.app.crossgen2.linux-x64/9.0.0-preview.1.24080.9/tools/crossgen2: cannot execute: required file not found
-
-Usually this has to do with the crossgen executable not being patched.
-
-It seems to be failing on hydra too.  I'll see if I can reproduce it.
+Also, `--replace-fail` will fail if there is nothing to replace, so I'd say it's pretty robust

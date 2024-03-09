@@ -1,15 +1,24 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: writers.writeYAML: `json2yaml` is compeletely broken
-Date: Sat, 09 Mar 2024 01:40:27 +0000
-Message-ID: <294097.c1986682240@nixpkgs.nixlore.dev>
-In-Reply-To: <294097@nixpkgs.nixlore.dev>
-References: <294097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: fix .desktop
+Date: Sat, 09 Mar 2024 01:43:02 +0000
+Message-ID: <294386.rc1518452925@nixpkgs.nixlore.dev>
+In-Reply-To: <294386.rc1518443810@nixpkgs.nixlore.dev>
+References: <294386@nixpkgs.nixlore.dev> <294386.rc1518443810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294097#issuecomment-1986682240
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294386#discussion_r1518452925
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-technically, `cat` cat converts json into yaml, since yaml is backwards-compatible with json.  what is this function actually used for?
+> diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
+> @@ -98,7 +98,7 @@ buildDotnetModule rec {
+>      install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+>  
+>      substituteInPlace $out/share/applications/Ryujinx.desktop \
+> -      --replace "Ryujinx %f" "$out/bin/Ryujinx %f"
+> +      --replace "Ryujinx.sh %f" "$out/bin/Ryujinx.sh %f"
+
+Yes. 
+https://github.com/Ryujinx/Ryujinx/blob/3924bd1a4364455ab8a5747e3cb0b3000dbaa589/distribution/linux/Ryujinx.desktop#L6

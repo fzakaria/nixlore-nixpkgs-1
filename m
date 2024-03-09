@@ -1,27 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabird: init at 0.2.2
-Date: Sat, 09 Mar 2024 14:30:44 +0000
-Message-ID: <292581.rc1518581652@nixpkgs.nixlore.dev>
-In-Reply-To: <292581.rc1518572263@nixpkgs.nixlore.dev>
-References: <292581@nixpkgs.nixlore.dev> <292581.rc1518572263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: 6.1 -> 6.1.1, 5.1.3 -> 5.1.4
+Date: Sat, 09 Mar 2024 15:21:31 +0000
+Message-ID: <292998.c1986884236@nixpkgs.nixlore.dev>
+In-Reply-To: <292998@nixpkgs.nixlore.dev>
+References: <292998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292581#discussion_r1518581652
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292998#issuecomment-1986884236
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seabird/package.nix b/pkgs/by-name/se/seabird/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    copyDesktopItems
-> +    libxml2
-> +    pkg-config
-> +    wrapGAppsHook4
-> +  ];
-> +
-> +  buildInputs = [
-> +    glibc
-
-Noted, I’ll remove it.
+@jopejoe1 On which base did you run these tests?  On staging the binutils patch does not apply for `ffmpeg_5` anymore.

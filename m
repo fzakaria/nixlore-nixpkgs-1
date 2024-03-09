@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gmic-qt: refactor
-Date: Sat, 09 Mar 2024 18:45:48 +0000
-Message-ID: <294522.c1986946500@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 18:47:20 +0000
+Message-ID: <294522.c1986946839@nixpkgs.nixlore.dev>
 In-Reply-To: <294522@nixpkgs.nixlore.dev>
 References: <294522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294522#issuecomment-1986946500
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294522#issuecomment-1986946839
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ofborg hasn't finished aarch64-darwin, but I tested it manually, so I'll go ahead and merge
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1515
+Thanks!

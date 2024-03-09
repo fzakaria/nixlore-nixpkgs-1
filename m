@@ -1,21 +1,42 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: Update `bazecor` from 1.3.9 to 1.3.10
-Date: Sat, 09 Mar 2024 17:35:26 +0000
-Message-ID: <283766.r1926273871@nixpkgs.nixlore.dev>
-In-Reply-To: <283766@nixpkgs.nixlore.dev>
-References: <283766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.11 -> 1.9.12
+Date: Sat, 09 Mar 2024 17:43:14 +0000
+Message-ID: <283568.rc1518632455@nixpkgs.nixlore.dev>
+In-Reply-To: <283568.patch.28ea07d4e33c@nixpkgs.nixlore.dev>
+References: <283568@nixpkgs.nixlore.dev> <283568.patch.28ea07d4e33c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283766#pullrequestreview-1926273871
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283568#discussion_r1518632455
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+> @@ -16,6 +16,7 @@ let
+>      "fwupd/fwupd.conf" = {
+>        source = format.generate "fwupd.conf" {
+>          fwupd = cfg.daemonSettings;
+> +      } // lib.optionalAttrs (lib.length (lib.attrNames cfg.uefiCapsuleSettings) != 0) {
 
-> Can this be merged? Thanks. ;-)
+This silently breaks uefiCapsuleSettings entirely because of operator precedence, since it gets eval'd the same as:
 
-I am not a nixpkgs committer, so I can't merge this, but you can post this e.g. here: https://discourse.nixos.org/t/prs-already-reviewed/2617/955
+```nix
+      source = (format.generate "fwupd.conf" {
+        fwupd = cfg.daemonSettings;
+      }) // lib.optionalAttrs (lib.length (lib.attrNames cfg.uefiCapsuleSettings) != 0) {
+        uefi_capsule = cfg.uefiCapsuleSettings;
+      };
+```
 
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+instead of the intended:
+
+```nix
+      source = format.generate "fwupd.conf" ({
+        fwupd = cfg.daemonSettings;
+      } // lib.optionalAttrs (lib.length (lib.attrNames cfg.uefiCapsuleSettings) != 0) {
+        uefi_capsule = cfg.uefiCapsuleSettings;
+      });
+```
+
+I'm preparing a PR to fix it now

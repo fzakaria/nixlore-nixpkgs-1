@@ -1,17 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: non-deterministic java apps
-Date: Sat, 09 Mar 2024 15:09:13 +0000
-Message-ID: <278518.c1986880853@nixpkgs.nixlore.dev>
-In-Reply-To: <278518@nixpkgs.nixlore.dev>
-References: <278518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] conky: enable Wayland support and cross compilation
+Date: Sat, 09 Mar 2024 18:21:30 +0000
+Message-ID: <278071.r1926284515@nixpkgs.nixlore.dev>
+In-Reply-To: <278071@nixpkgs.nixlore.dev>
+References: <278071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278518#issuecomment-1986880853
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278071#pullrequestreview-1926284515
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I decided that using the built-in method is a better solution, so I opened https://github.com/NixOS/nixpkgs/pull/294516, which moves away from `canonicalize-jars-hook`~
+Approved.
 
-I went with the general solution instead anyways
+Is this PR still active? I tested the added wayland support and it works
+
+friendly ping maintainer @dguibert
+
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>

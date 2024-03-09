@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] archivebox: fix build
-Date: Sat, 09 Mar 2024 08:35:52 +0000
-Message-ID: <294430.rc1518536317@nixpkgs.nixlore.dev>
-In-Reply-To: <294430.patch.afaf0aaea1e7@nixpkgs.nixlore.dev>
-References: <294430@nixpkgs.nixlore.dev> <294430.patch.afaf0aaea1e7@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 08:51:37 +0000
+Message-ID: <294430.rc1518538151@nixpkgs.nixlore.dev>
+In-Reply-To: <294430.rc1518536317@nixpkgs.nixlore.dev>
+References: <294430@nixpkgs.nixlore.dev> <294430.rc1518536317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294430#discussion_r1518536317
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294430#discussion_r1518538151
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >          # possibly a real issue, but that version is not supported anymore
 
-That comment doesn't apply anymore.
+It does. The test is still broken.

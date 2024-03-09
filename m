@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.19.2 pkg-config for protobuf-c
-Date: Sat, 09 Mar 2024 09:42:21 +0000
-Message-ID: <289979.c1986809217@nixpkgs.nixlore.dev>
-In-Reply-To: <289979@nixpkgs.nixlore.dev>
-References: <289979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: 3.0.0 -> 3.1.0
+Date: Sat, 09 Mar 2024 15:04:20 +0000
+Message-ID: <289941.c1986879664@nixpkgs.nixlore.dev>
+In-Reply-To: <289941@nixpkgs.nixlore.dev>
+References: <289941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289979#issuecomment-1986809217
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289941#issuecomment-1986879664
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe update to .2 instead of applying patches?  Notably I see in announcement:
->  Fix CVE-2024-1931, Denial of service when trimming EDE text on positive replies.
-
-(I just assume that these patches are included; maybe they aren't.  Anyway, that update sounds good to include.)
+Proposed a fix to the patch at https://github.com/NixOS/nixpkgs/pull/294514. Review welcome.

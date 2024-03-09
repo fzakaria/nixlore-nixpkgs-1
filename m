@@ -1,15 +1,15 @@
-From: "matj1" <matj1@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dark theme in GNOME is ignored by some GTK applications on NixOS.
-Date: Sat, 09 Mar 2024 13:36:34 +0000
-Message-ID: <294500.c1986859211@nixpkgs.nixlore.dev>
-In-Reply-To: <294500@nixpkgs.nixlore.dev>
-References: <294500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] incus.ui: Added incus-specific patches to fix branding and API
+Date: Sat, 09 Mar 2024 13:37:11 +0000
+Message-ID: <294497.c1986859359@nixpkgs.nixlore.dev>
+In-Reply-To: <294497@nixpkgs.nixlore.dev>
+References: <294497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294500#issuecomment-1986859211
-X-GitHub-Login: matj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294497#issuecomment-1986859359
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Console can be set to the dark theme in the app, but it is dark also if it detects the system theme.
+idieally zabbly should integrate that into their patchset, but for now its ok

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsync: fix build with clang + migrate to by-name
-Date: Sat, 09 Mar 2024 00:15:32 +0000
-Message-ID: <293617.merged.1709943332@nixpkgs.nixlore.dev>
-In-Reply-To: <293617@nixpkgs.nixlore.dev>
-References: <293617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.email-validator: 2.1.0 -> 2.1.1
+Date: Sat, 09 Mar 2024 12:24:31 +0000
+Message-ID: <293715.c1986843073@nixpkgs.nixlore.dev>
+In-Reply-To: <293715@nixpkgs.nixlore.dev>
+References: <293715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293617
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293715#issuecomment-1986843073
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b046a81451dc41d818e8f22736e7d5e8d7d67699.
+I could never download the src tarball from archive.org. It would always run into an HTTP 404 for me. Hence, in #294305 I migrated the package to the pypi sdist source, which should be the obvious choice in that situation.

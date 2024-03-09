@@ -1,19 +1,25 @@
-From: "Simon-Laux" <Simon-Laux@users.noreply.github.com>
+From: "ilyss01" <ilyss01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltachat-desktop: 1.44.0 -> 1.44.1
-Date: Sat, 09 Mar 2024 20:26:28 +0000
-Message-ID: <294557.r1926302054@nixpkgs.nixlore.dev>
-In-Reply-To: <294557@nixpkgs.nixlore.dev>
-References: <294557@nixpkgs.nixlore.dev>
+Subject: Package request: v-analyzer
+Date: Sat, 09 Mar 2024 20:28:35 +0000
+Message-ID: <294566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294557#pullrequestreview-1926302054
-X-GitHub-Login: Simon-Laux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294566
+X-GitHub-Login: ilyss01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-lgtm
+Bring IDE features for V programming languages in VS Code, Vim and other editors
 
-Reviewed-by: Simon-Laux <Simon-Laux@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/v-analyzer/v-analyzer
+* source URL: https://github.com/v-analyzer/v-analyzer
+* license: [mit](https://github.com/v-analyzer/v-analyzer?tab=MIT-1-ov-file#readme)
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294566

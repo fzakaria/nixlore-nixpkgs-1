@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mollysocket: init at 1.3.0, nixos/mollysocket: init
-Date: Sat, 09 Mar 2024 19:40:03 +0000
-Message-ID: <278981.rc1518650109@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2024 19:53:39 +0000
+Message-ID: <278981.rc1518651853@nixpkgs.nixlore.dev>
 In-Reply-To: <278981.rc1511884273@nixpkgs.nixlore.dev>
 References: <278981@nixpkgs.nixlore.dev> <278981.rc1511884273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278981#discussion_r1518650109
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278981#discussion_r1518651853
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        freeformType = format.type;
 > +        options = {
 
-If you want to set `RUST_LOG` use `systemd.services.mollysocket.serviceConfig.Environment`.
+I'd consider that a bad user experience

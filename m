@@ -1,15 +1,21 @@
-From: "kennystrawnmusic" <kennystrawnmusic@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rizin: 0.6.3 -> 0.7.2, cutter: 2.3.4 -> 2.3.4
-Date: Sat, 09 Mar 2024 16:01:49 +0000
-Message-ID: <293264.c1986897769@nixpkgs.nixlore.dev>
-In-Reply-To: <293264@nixpkgs.nixlore.dev>
-References: <293264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.opencv: fixed build
+Date: Sat, 09 Mar 2024 16:06:05 +0000
+Message-ID: <293081.r1926240003@nixpkgs.nixlore.dev>
+In-Reply-To: <293081@nixpkgs.nixlore.dev>
+References: <293081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264#issuecomment-1986897769
-X-GitHub-Login: kennystrawnmusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293081#pullrequestreview-1926240003
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm by working off my own fork and adding these changes to it that this fixes both #294438 and #293783. So, the more quickly it can be merged the better.
+Approved.
+
+Nice detective work! Compiles and works for me and displays images too
+
+![image](https://github.com/NixOS/nixpkgs/assets/8224569/6f690bad-f41e-4b5e-9656-cea768c8ae4a)
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>

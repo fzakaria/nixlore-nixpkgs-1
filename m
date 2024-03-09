@@ -1,15 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.mypy (possible bug in the python testing infra)
-Date: Sat, 09 Mar 2024 14:01:49 +0000
-Message-ID: <287179.c1986865475@nixpkgs.nixlore.dev>
-In-Reply-To: <287179@nixpkgs.nixlore.dev>
-References: <287179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngrok: 3.5.0 -> 3.6.0
+Date: Sat, 09 Mar 2024 23:47:20 +0000
+Message-ID: <287062.c1987014028@nixpkgs.nixlore.dev>
+In-Reply-To: <287062@nixpkgs.nixlore.dev>
+References: <287062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287179#issuecomment-1986865475
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287062#issuecomment-1987014028
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symptoms are cured in 820b56f17d5d9ce8e5ba0660525ac844e82fe167 but the puzzle remains, so I am keeping this open for now.
+Done in #289380.

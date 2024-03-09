@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Sat, 09 Mar 2024 16:05:42 +0000
-Message-ID: <294305.c1986898852@nixpkgs.nixlore.dev>
-In-Reply-To: <294305@nixpkgs.nixlore.dev>
-References: <294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.34.0 -> 1.34.1
+Date: Sat, 09 Mar 2024 16:06:05 +0000
+Message-ID: <294435.merged.1710000365@nixpkgs.nixlore.dev>
+In-Reply-To: <294435@nixpkgs.nixlore.dev>
+References: <294435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-1986898852
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294435
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to include a fix for ffmpeg, which would previously hide failing builds.
+Merged into master as aedcbb79d705c6ee6c629ce95c74b6a5ac6515ba.

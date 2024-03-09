@@ -1,15 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty-theme: unstable-2024-02-28 -> unstable-2024-03-06
-Date: Sat, 09 Mar 2024 16:07:21 +0000
-Message-ID: <294425.merged.1710000441@nixpkgs.nixlore.dev>
-In-Reply-To: <294425@nixpkgs.nixlore.dev>
-References: <294425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.3.1 -> 0.3.2
+Date: Sat, 09 Mar 2024 16:08:03 +0000
+Message-ID: <294523.c1986899730@nixpkgs.nixlore.dev>
+In-Reply-To: <294523@nixpkgs.nixlore.dev>
+References: <294523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294425
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294523#issuecomment-1986899730
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44df7e86c0ab0817d235ecb27edf5a8b7ead4d76.
+Result of `nixpkgs-review pr 294523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages failed to build:
+
+- maigret
+- maigret.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- sasview
+- sasview.dist
+
+  16 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

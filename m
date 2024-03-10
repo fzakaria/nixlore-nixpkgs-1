@@ -1,45 +1,72 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnome-online-accounts: Fix crash with libxml 2.12
-Date: Sun, 10 Mar 2024 16:41:45 +0000
-Message-ID: <294770.patch.e9f9f2d7ddb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome-online-accounts: Switch back to GNOME sources
+Date: Sun, 10 Mar 2024 16:41:46 +0000
+Message-ID: <294770.patch.68b18ad92a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <294770@nixpkgs.nixlore.dev>
 References: <294770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294770/commits/e9f9f2d7ddb55f27bb83508c33fc7408ef7542d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294770/commits/68b18ad92a5cb1b209c39dcbb5c3eba794ae7627
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Partially reverts 5366676eba2713a27c9854926d652cd731ffb1f2.
+Meson is now the only build system.
+
+Also switch to finalAttrs pattern.
 ---
- .../libraries/gnome-online-accounts/default.nix          | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../libraries/gnome-online-accounts/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 6cdc54acd290..db6fc891c755 100644
+index db6fc891c755..9b13a780250f 100644
 --- a/pkgs/development/libraries/gnome-online-accounts/default.nix
 +++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -1,6 +1,7 @@
+@@ -1,6 +1,6 @@
  { stdenv
  , lib
- , fetchFromGitLab
-+, fetchpatch
+-, fetchFromGitLab
++, fetchurl
+ , fetchpatch
  , pkg-config
  , vala
- , glib
-@@ -44,6 +45,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-USl0Qay9pSgbbp3n/L8eBaRQwaBYledht5j+afmo++o=";
+@@ -31,18 +31,15 @@
+ , wrapGAppsHook
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-online-accounts";
+   version = "3.48.0";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "GNOME";
+-    repo = "gnome-online-accounts";
+-    rev = version;
+-    sha256 = "sha256-USl0Qay9pSgbbp3n/L8eBaRQwaBYledht5j+afmo++o=";
++  src = fetchurl {
++    url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
++    hash = "sha256-QYu5/P/b1yqYIFrTZRN2F/weNVGlTedPapjUXSZhdb8=";
    };
  
-+  patches = [
-+    # Fix crash with EWS and libxml2.12.
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/commit/b9638e2418408be4906752297e700506766dcf20.patch";
-+      hash = "sha256-l9+qS9WF3RuG9NtQQzSjpFSLNJV4FkXxOsLKYbINqrQ=";
-+    })
-+  ];
-+
-   mesonFlags = [
-     "-Dfedora=false" # not useful in NixOS or for NixOS users.
-     "-Dgoabackend=${lib.boolToString enableBackend}"
+   patches = [
+@@ -100,7 +97,7 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome.updateScript {
+       versionPolicy = "odd-unstable";
+-      packageName = pname;
++      packageName = "gnome-online-accounts";
+     };
+   };
+ 
+@@ -111,4 +108,4 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl2Plus;
+     maintainers = teams.gnome.members;
+   };
+-}
++})

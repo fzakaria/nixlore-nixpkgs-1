@@ -1,41 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Xfce updates 2024-03-10
-Date: Sun, 10 Mar 2024 03:53:03 +0000
-Message-ID: <294643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xfce.libxfce4ui: 4.18.5 -> 4.18.6
+Date: Sun, 10 Mar 2024 03:53:04 +0000
+Message-ID: <294643.patch.f44c2a114b70@nixpkgs.nixlore.dev>
+In-Reply-To: <294643@nixpkgs.nixlore.dev>
+References: <294643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294643/commits/f44c2a114b70bca46482e3d99587833dcbac41f5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xfce-mirror/libxfce4ui/compare/libxfce4ui-4.18.5...libxfce4ui-4.18.6
-https://github.com/xfce-mirror/xfce4-weather-plugin/compare/xfce4-weather-plugin-0.11.1...xfce4-weather-plugin-0.11.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/xfce/libxfce4ui/-/compare/libxfce4ui-4.18.5...libxfce4ui-4.18.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/294643
-base-commit: 3021170dfedcd764ce912ac0f7c0bd8f42c9bc0c
+ pkgs/desktops/xfce/core/libxfce4ui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/libxfce4ui/default.nix b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
+index f5da4b604a51..fb2013e529bf 100644
+--- a/pkgs/desktops/xfce/core/libxfce4ui/default.nix
++++ b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
+@@ -4,9 +4,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "libxfce4ui";
+-  version = "4.18.5";
++  version = "4.18.6";
+ 
+-  sha256 = "sha256-Jf+oxdUWXJJmMoJ9kIx9F+ndb2c6bNpf+JOzxpi2Lwo=";
++  sha256 = "sha256-ojmI745tKLHv26uL1qS/v6hAcLmAV/WF2NAtAhQRUkg=";
+ 
+   nativeBuildInputs = [ gobject-introspection vala ];
+   buildInputs =  [ gtk3 libstartup_notification libgtop libepoxy xfconf ];

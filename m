@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Sun, 10 Mar 2024 11:31:46 +0000
-Message-ID: <294305.c1987193960@nixpkgs.nixlore.dev>
-In-Reply-To: <294305@nixpkgs.nixlore.dev>
-References: <294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix: elan: use relative paths in wrapper script
+Date: Sun, 10 Mar 2024 11:46:32 +0000
+Message-ID: <294514.c1987197909@nixpkgs.nixlore.dev>
+In-Reply-To: <294514@nixpkgs.nixlore.dev>
+References: <294514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-1987193960
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294514#issuecomment-1987197909
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/136.html (+197)
+The commit convention would be to start the commit message with `elan: ` instead of `fix: `, but I don't think this warrants another round of changes. Thank you for fixing this!

@@ -1,15 +1,15 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xorg.*: update, add update script
-Date: Sun, 10 Mar 2024 18:01:08 +0000
-Message-ID: <293704.c1987311483@nixpkgs.nixlore.dev>
-In-Reply-To: <293704@nixpkgs.nixlore.dev>
-References: <293704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.systembridgemodels: 4.0.0 -> 4.0.1
+Date: Sun, 10 Mar 2024 18:14:49 +0000
+Message-ID: <293626.merged.1710094489@nixpkgs.nixlore.dev>
+In-Reply-To: <293626@nixpkgs.nixlore.dev>
+References: <293626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704#issuecomment-1987311483
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293626
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam gentle ping, since you merged the earlier xorg PRs.
+Merged into master as 9e5b6b1a34610906b2232e613e3920673119c602.

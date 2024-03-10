@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aiopvpc: 4.2.2 -> 4.3.0
-Date: Sun, 10 Mar 2024 20:14:00 +0000
-Message-ID: <294745.r1926690364@nixpkgs.nixlore.dev>
-In-Reply-To: <294745@nixpkgs.nixlore.dev>
-References: <294745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.1.0 -> 2.1.1
+Date: Sun, 10 Mar 2024 20:14:21 +0000
+Message-ID: <294801.c1987349601@nixpkgs.nixlore.dev>
+In-Reply-To: <294801@nixpkgs.nixlore.dev>
+References: <294801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294745#pullrequestreview-1926690364
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294801#issuecomment-1987349601
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 294801` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- miniflux

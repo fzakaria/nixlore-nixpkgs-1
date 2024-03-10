@@ -1,49 +1,112 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/stargazer: module bug fix and hardening
-Date: Sun, 10 Mar 2024 19:31:15 +0000
-Message-ID: <294795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/stargazer: add allowCgiUser to make cgi-user option work
+Date: Sun, 10 Mar 2024 19:31:16 +0000
+Message-ID: <294795.patch.77430d388d03@nixpkgs.nixlore.dev>
+In-Reply-To: <294795@nixpkgs.nixlore.dev>
+References: <294795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294795/commits/77430d388d03dea21c65813b4c48a346a9c7b79f
 X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I've made some improvements to the stargazer nixos module. This PR contains two changes that are not inherently related but effect each other's implementation. If I should break this into 2 PR please let me know.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously the cgi-user option in stargazer was broken in this module
+because stargazer didn't have CAP_SETUID and CAP_SETGID. cgi-user tells
+stargazer to run cgi processes as a different user. I added an option
+allowCgiUser that give stargazer these capabilities when enabled. I made
+this an option because access to those syscalls greatly increases the
+damage a RCE bug in stargazer could do. So they should only be enabled
+if needed.
 ---
+ .../services/web-servers/stargazer.nix        | 19 ++++++++++++
+ nixos/tests/web-servers/stargazer.nix         | 29 ++++++++++++++++++-
+ 2 files changed, 47 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294795
-base-commit: e471916645b13adae1401d66d1afb35638576953
+diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+index da39c8172c8b..b8374313723d 100644
+--- a/nixos/modules/services/web-servers/stargazer.nix
++++ b/nixos/modules/services/web-servers/stargazer.nix
+@@ -83,6 +83,21 @@ in
+       '';
+     };
+ 
++    allowCgiUser = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        When enabled, the stargazer process will be given `CAP_SETGID`
++        and `CAP_SETUID` so that it can run cgi processes as a different
++        user. This is required if the `cgi-user` option is used for a route.
++        Note that these capabilities could allow privilege escalation so be
++        careful. For that reason, this is disabled by default.
++
++        You will need to create the user mentioned `cgi-user` if it does not
++        already exist.
++      '';
++    };
++
+     store = lib.mkOption {
+       type = lib.types.path;
+       default = /var/lib/gemini/certs;
+@@ -206,6 +221,10 @@ in
+         # User and group
+         User = cfg.user;
+         Group = cfg.group;
++        AmbientCapabilities = lib.mkIf cfg.allowCgiUser [
++          "CAP_SETGID"
++          "CAP_SETUID"
++        ];
+       };
+     };
+ 
+diff --git a/nixos/tests/web-servers/stargazer.nix b/nixos/tests/web-servers/stargazer.nix
+index 52bc93af1719..70a9fee456f1 100644
+--- a/nixos/tests/web-servers/stargazer.nix
++++ b/nixos/tests/web-servers/stargazer.nix
+@@ -117,16 +117,43 @@ in
+         };
+       };
+     };
++    cgiTestServer = { ... }: {
++      users.users.cgi = {
++        isSystemUser = true;
++        group = "cgi";
++      };
++      users.groups.cgi = { };
++      services.stargazer = {
++        enable = true;
++        connectionLogging = false;
++        requestTimeout = 1;
++        allowCgiUser = true;
++        routes = [
++          {
++            route = "localhost:/cgi-bin";
++            root = "${test_env}/test_data";
++            cgi = true;
++            cgi-timeout = 5;
++            cgi-user = "cgi";
++          }
++        ];
++      };
++    };
+   };
+ 
+   testScript = { nodes, ... }: ''
+     geminiserver.wait_for_unit("scgi_server")
+     geminiserver.wait_for_open_port(1099)
+     geminiserver.wait_for_unit("stargazer")
+-    geminiserver.wait_for_open_port(1965)
++    geminiserver.wait_for_unit("stargazer")
++    cgiTestServer.wait_for_open_port(1965)
++    cgiTestServer.wait_for_open_port(1965)
+ 
+     with subtest("stargazer test suite"):
+       response = geminiserver.succeed("sh -c 'cd ${test_env}; ${test_script}/bin/test'")
+       print(response)
++    with subtest("stargazer cgi-user test"):
++      response = cgiTestServer.succeed("sh -c 'cd ${test_env}; ${test_script}/bin/test --checks CGIVars'")
++      print(response)
+   '';
+ }

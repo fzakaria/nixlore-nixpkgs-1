@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitlab-runner: 16.7.0 -> 16.9.1
-Date: Sun, 10 Mar 2024 17:48:51 +0000
-Message-ID: <294783.patch.bee2241ba861@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitlab-runner: unpin Go version
+Date: Sun, 10 Mar 2024 17:48:52 +0000
+Message-ID: <294783.patch.7a72ef21c78f@nixpkgs.nixlore.dev>
 In-Reply-To: <294783@nixpkgs.nixlore.dev>
 References: <294783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294783/commits/bee2241ba861cec51850fb22a40f4b446000aafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294783/commits/7a72ef21c78f2dcc5025321a76cce434bbe0933f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- .../continuous-integration/gitlab-runner/default.nix     | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 21b2a5a6afde..374e46b87f5b 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee4d5333683f..7217f2532f6f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8494,9 +8494,7 @@ with pkgs;
  
- let
--  version = "16.7.0";
-+  version = "16.9.1";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
+   gitlab-pages = callPackage ../applications/version-management/gitlab/gitlab-pages { };
  
--  vendorHash = "sha256-SHtxkB4qJMfhjo3UVjqBzD647AWIXIk10VtH/CMIB1I=";
-+  vendorHash = "sha256-ErDwGjU6085/on5qazLME3stTLYhP8quHV/EoIZOO04=";
+-  gitlab-runner = callPackage ../development/tools/continuous-integration/gitlab-runner {
+-    buildGoModule = buildGo120Module;
+-  };
++  gitlab-runner = callPackage ../development/tools/continuous-integration/gitlab-runner { };
  
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-pVD3DCrujsrDJPt/DXelMYSK+u25aV2YUMDW+22QHwI=";
-+    sha256 = "sha256-NEDqXgc0hbQc5BzyPuxddW+rvAWUz8KxnqSkzTDDu/I=";
-   };
+   gitlab-shell = callPackage ../applications/version-management/gitlab/gitlab-shell { };
  
-   patches = [
-@@ -40,6 +40,7 @@ buildGoModule rec {
- 
-     # No writable developer environment
-     rm common/build_test.go
-+    rm common/build_settings_test.go
-     rm executors/custom/custom_test.go
- 
-     # No docker during build
-@@ -67,7 +68,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "GitLab Runner the continuous integration executor of GitLab";
-     license = licenses.mit;
--    homepage = "https://about.gitlab.com/gitlab-ci/";
-+    homepage = "https://docs.gitlab.com/runner/";
-     platforms = platforms.unix ++ platforms.darwin;
-     maintainers = with maintainers; [ bachp zimbatm ] ++ teams.gitlab.members;
-   };

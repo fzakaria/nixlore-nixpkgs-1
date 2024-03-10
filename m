@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.46.1 -> 0.47.0
-Date: Sun, 10 Mar 2024 13:03:23 +0000
-Message-ID: <294729.patch.1cbbbb509695@nixpkgs.nixlore.dev>
-In-Reply-To: <294729@nixpkgs.nixlore.dev>
-References: <294729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tuya-device-sharing-sdk: init at 0.2.0, home-assistant: update component-packages
+Date: Sun, 10 Mar 2024 13:06:24 +0000
+Message-ID: <294706.rc1518846409@nixpkgs.nixlore.dev>
+In-Reply-To: <294706.rc1518834878@nixpkgs.nixlore.dev>
+References: <294706@nixpkgs.nixlore.dev> <294706.rc1518834878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294729/commits/1cbbbb5096957250e1ae520b0fbcc80e0fbc0fb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294706#discussion_r1518846409
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fzf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    hash = "sha256-fu8zh59wlnxtstNbNL8mIm10tiXy22oPbi6oUy5x8c8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    touch requirements.txt
+> +  '';
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index a64246693ee1..2f5eac6b7396 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -24,16 +24,16 @@ let
- in
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.46.1";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = pname;
-     rev = version;
--    hash = "sha256-gMSelLwIIYv/vkbdWi4Cw3FEy4lbC8P/5+T+c/e66+c=";
-+    hash = "sha256-rIRn8g4j/drWEHnvZnJW2sSLq5mrw8Q2pn3LN2sEXDY=";
-   };
- 
--  vendorHash = "sha256-8ojmIETUyZ3jDhrqkHYnxptRG8vdj0GADYvEpw0wi6w=";
-+  vendorHash = "sha256-BOPACUQKcllmA2eWQs+sOfofAQLle2Byb/rZgOhmkVY=";
- 
-   CGO_ENABLED = 0;
- 
+I'm adding `no tests` then, still wonder what `runtests.runtests` means...

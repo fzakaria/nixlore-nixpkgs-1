@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] cemu: 2.0-66 -> 2.0-68
-Date: Sun, 10 Mar 2024 13:27:05 +0000
-Message-ID: <294736.patch.7c8ec55655a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python311Packages.netutils: 1.6.0 -> 1.7.0
+Date: Sun, 10 Mar 2024 13:27:06 +0000
+Message-ID: <294736.patch.e8f17f5dac6d@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/7c8ec55655a14e8832c6dd2d97f892594cc211d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/e8f17f5dac6dc12cb6b106cc6306abf4f86fdb43
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/cemu/default.nix | 4 ++--
+ pkgs/development/python-modules/netutils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 6e0db9e02c9f..fa7f68c7063f 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -46,13 +46,13 @@ let
+diff --git a/pkgs/development/python-modules/netutils/default.nix b/pkgs/development/python-modules/netutils/default.nix
+index 182485253875..c7a1580ba951 100644
+--- a/pkgs/development/python-modules/netutils/default.nix
++++ b/pkgs/development/python-modules/netutils/default.nix
+@@ -14,7 +14,7 @@
  
- in stdenv.mkDerivation rec {
-   pname = "cemu";
--  version = "2.0-66";
-+  version = "2.0-68";
+ buildPythonPackage rec {
+   pname = "netutils";
+-  version = "1.6.0";
++  version = "1.7.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
-     rev = "v${version}";
--    hash = "sha256-1s1H2rJuN9lRNanKXxKWMLBOFg5z3IwpJCZCmymAH9Y=";
-+    hash = "sha256-/c0rpj4s3aNJVH+AlU9R4t321OqTvJHfZQCfyzYB4m8=";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "networktocode";
+     repo = "netutils";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ocajE7E4xIatEmv58/9gEpWF2plJdiZXjk6ajD2vTzw=";
++    hash = "sha256-B2epTqG0PzcD876Bk222nDSorHHB8Znepp+cgl1++gY=";
    };
  
-   patches = [
+   nativeBuildInputs = [

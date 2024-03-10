@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-utils: 2.1.0 -> 2.2.0
-Date: Sat, 09 Mar 2024 23:59:14 +0000
-Message-ID: <294153.merged.1710028754@nixpkgs.nixlore.dev>
-In-Reply-To: <294153@nixpkgs.nixlore.dev>
-References: <294153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star-history: 1.0.18 -> 1.0.19
+Date: Sun, 10 Mar 2024 00:00:58 +0000
+Message-ID: <294077.merged.1710028858@nixpkgs.nixlore.dev>
+In-Reply-To: <294077@nixpkgs.nixlore.dev>
+References: <294077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294077
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87968585feb2404293a0f0f177f71e4794217487.
+Merged into master as 676c56d0c48550f391429925dd0b4a0af990f916.

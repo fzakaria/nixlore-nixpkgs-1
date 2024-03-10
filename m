@@ -1,96 +1,55 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] DisnixWebService: make deterministic and clean up
-Date: Sun, 10 Mar 2024 11:52:19 +0000
-Message-ID: <294709.patch.6ab1bed5eb1d@nixpkgs.nixlore.dev>
-In-Reply-To: <294709@nixpkgs.nixlore.dev>
-References: <294709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimpPlugins.gap: 2.6.0 -> 2.6.0-unstable-2023-05-20
+Date: Sun, 10 Mar 2024 11:57:24 +0000
+Message-ID: <294710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294709/commits/6ab1bed5eb1da8f16fe25e1eb438315abe60e95e
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294710
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../disnix/DisnixWebService/default.nix       | 45 ++++++++++++++-----
- 1 file changed, 33 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
-index 38aa1c2e261d..752af3a43225 100644
---- a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
-+++ b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
-@@ -1,13 +1,13 @@
--{lib, stdenv, fetchFromGitHub, fetchpatch, apacheAnt, jdk, axis2, dbus_java }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, ant, jdk, xmlstarlet, axis2, dbus_java }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "DisnixWebService";
-   version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "svanderburg";
-     repo = "DisnixWebService";
--    rev = "refs/tags/DisnixWebService-${version}";
-+    rev = "DisnixWebService-${finalAttrs.version}";
-     hash = "sha256-zcYr2Ytx4pevSthTQLpnQ330wDxN9dWsZA20jbO6PxQ=";
-   };
- 
-@@ -20,26 +20,47 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  buildInputs = [ apacheAnt jdk ];
--  PREFIX = "\${env.out}";
--  AXIS2_LIB = "${axis2}/lib";
--  AXIS2_WEBAPP = "${axis2}/webapps/axis2";
--  DBUS_JAVA_LIB = "${dbus_java}/share/java";
-+  nativeBuildInputs = [
-+    ant
-+    jdk
-+    xmlstarlet
-+  ];
-+
-+  env = {
-+    PREFIX = "\${env.out}";
-+    AXIS2_LIB = "${axis2}/lib";
-+    AXIS2_WEBAPP = "${axis2}/webapps/axis2";
-+    DBUS_JAVA_LIB = "${dbus_java}/share/java";
-+  };
-+
-   prePatch = ''
-+    # add modificationtime="0" to the <jar> and <war> tasks to achieve reproducibility
-+    xmlstarlet ed -L -a "//jar|//war" -t attr -n "modificationtime" -v "0" build.xml
-+
-     sed -i -e "s|#JAVA_HOME=|JAVA_HOME=${jdk}|" \
-        -e "s|#AXIS2_LIB=|AXIS2_LIB=${axis2}/lib|" \
-         scripts/disnix-soap-client
-   '';
--  buildPhase = "ant";
--  installPhase = "ant install";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    ant
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ant install
-+    runHook postIntall
-+  '';
- 
-   meta = {
-     description = "A SOAP interface and client for Disnix";
-     mainProgram = "disnix-soap-client";
-     homepage = "https://github.com/svanderburg/DisnixWebService";
--    changelog = "https://github.com/svanderburg/DisnixWebService/blob/DisnixWebService-${version}/NEWS.txt";
-+    changelog = "https://github.com/svanderburg/DisnixWebService/blob/${finalAttrs.src.rev}/NEWS.txt";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.sander ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+## Description of changes
+
+This is the last available version of gap, which includes many changes and improvments.
+https://gitlab.gnome.org/Archive/gimp-gap/-/blob/master/ChangeLog
+
+As I already mentioned in https://github.com/NixOS/nixpkgs/issues/294707, this version vendors old versions of ffmpeg (in this case 0.7.11) which include security vulnerabilities (see https://ffmpeg.org/security.html)
+
+Closes https://github.com/NixOS/nixpkgs/issues/294707
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294710
+base-commit: 3ba9038ccb91c57a21861a42279660fd0b171913

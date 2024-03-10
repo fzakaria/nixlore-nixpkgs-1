@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmmp: 2.1.5 -> 2.1.6
-Date: Sun, 10 Mar 2024 00:45:13 +0000
-Message-ID: <294608.patch.8708f98350c1@nixpkgs.nixlore.dev>
-In-Reply-To: <294608@nixpkgs.nixlore.dev>
-References: <294608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] hercules-ci, cachix: nix 2.18
+Date: Sun, 10 Mar 2024 00:49:23 +0000
+Message-ID: <294579.merged.1710031763@nixpkgs.nixlore.dev>
+In-Reply-To: <294579@nixpkgs.nixlore.dev>
+References: <294579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294608/commits/8708f98350c175e12efa34375c756da1df0be07b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294579
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qmmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-index 65cf4e3d7b00..54da814c5f20 100644
---- a/pkgs/applications/audio/qmmp/default.nix
-+++ b/pkgs/applications/audio/qmmp/default.nix
-@@ -26,11 +26,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qmmp";
--  version = "2.1.5";
-+  version = "2.1.6";
- 
-   src = fetchurl {
-     url = "https://qmmp.ylsoftware.com/files/qmmp/2.1/${pname}-${version}.tar.bz2";
--    hash = "sha256-Jb4/KxnY1wtrUTbD+X04Wl7b9A2sZ92E/N1K+dVU95U=";
-+    hash = "sha256-knqo5yCkcO/bFmM++z+SdiWzpDKK9ooV0wqlcIKj7so=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+Merged into release-23.11 as d503ebacda199d03f06f71ff776545e53700ec84.

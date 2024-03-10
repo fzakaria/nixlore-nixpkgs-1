@@ -1,47 +1,77 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mjolnir: add services.mjolnir.package option
-Date: Sun, 10 Mar 2024 05:29:28 +0000
-Message-ID: <294653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mjolnir: add services.mjolnir.package option
+Date: Sun, 10 Mar 2024 05:29:29 +0000
+Message-ID: <294653.patch.f4c8ffa38bda@nixpkgs.nixlore.dev>
+In-Reply-To: <294653@nixpkgs.nixlore.dev>
+References: <294653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294653/commits/f4c8ffa38bdaaa90c1e6a065d3bb930bae86c615
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md |  2 ++
+ nixos/modules/services/matrix/mjolnir.nix         | 13 +++++++++++--
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294653
-base-commit: 926fd393dc37f75c568f3c13e75ff75c4caf86f7
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 72389518b1ea..57657f15ac60 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -320,6 +320,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ - The Matrix homeserver [Synapse](https://element-hq.github.io/synapse/) module now supports configuring UNIX domain socket [listeners](#opt-services.matrix-synapse.settings.listeners) through the `path` option.
+   The default replication worker on the main instance has been migrated away from TCP sockets to UNIX domain sockets.
+ 
++- A `services.mjolnir.package` option has been added.
++
+ - Programs written in [Nim](https://nim-lang.org/) are built with libraries selected by lockfiles.
+   The `nimPackages` and `nim2Packages` sets have been removed.
+   See https://nixos.org/manual/nixpkgs/unstable#nim for more information.
+diff --git a/nixos/modules/services/matrix/mjolnir.nix b/nixos/modules/services/matrix/mjolnir.nix
+index 4e9a915c23c7..d477a0630dd9 100644
+--- a/nixos/modules/services/matrix/mjolnir.nix
++++ b/nixos/modules/services/matrix/mjolnir.nix
+@@ -4,6 +4,8 @@ with lib;
+ let
+   cfg = config.services.mjolnir;
+ 
++  mjolnir = cfg.package;
++
+   yamlConfig = {
+     inherit (cfg) dataPath managementRoom protectedRooms;
+ 
+@@ -30,7 +32,7 @@ let
+ 
+   # these config files will be merged one after the other to build the final config
+   configFiles = [
+-    "${pkgs.mjolnir}/libexec/mjolnir/deps/mjolnir/config/default.yaml"
++    "${mjolnir}/libexec/mjolnir/deps/mjolnir/config/default.yaml"
+     moduleConfigFile
+   ];
+ 
+@@ -67,6 +69,13 @@ in
+   options.services.mjolnir = {
+     enable = mkEnableOption (lib.mdDoc "Mjolnir, a moderation tool for Matrix");
+ 
++    package = mkOption {
++      type = types.package;
++      default = pkgs.mjolnir;
++      defaultText = literalExpression "pkgs.mjolnir";
++      description = lib.mdDoc "Mjolnir package to use.";
++    };
++
+     homeserverUrl = mkOption {
+       type = types.str;
+       default = "https://matrix.org";
+@@ -200,7 +209,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+ 
+       serviceConfig = {
+-        ExecStart = ''${pkgs.mjolnir}/bin/mjolnir --mjolnir-config ./config/default.yaml'';
++        ExecStart = ''${mjolnir}/bin/mjolnir --mjolnir-config ./config/default.yaml'';
+         ExecStartPre = [ generateConfig ];
+         WorkingDirectory = cfg.dataPath;
+         StateDirectory = "mjolnir";

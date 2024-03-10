@@ -1,29 +1,61 @@
-From: "Louis Orleans" <louis@orleans.io>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrutiny-collector: build for darwin
-Date: Sun, 10 Mar 2024 02:17:30 +0000
-Message-ID: <294630.patch.776480ae063a@nixpkgs.nixlore.dev>
-In-Reply-To: <294630@nixpkgs.nixlore.dev>
-References: <294630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetts: clean up and make deterministic
+Date: Sun, 10 Mar 2024 02:22:49 +0000
+Message-ID: <294631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294630/commits/776480ae063ac0af5d18851d7caaf1652f5cee16
-X-GitHub-Login: dudeofawesome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294631
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scrutiny-collector/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
-index 0fc1835bfa52..0df2659d3395 100644
---- a/pkgs/by-name/sc/scrutiny-collector/package.nix
-+++ b/pkgs/by-name/sc/scrutiny-collector/package.nix
-@@ -48,6 +48,5 @@ buildGoModule rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jnsgruk ];
-     mainProgram = "scrutiny-collector-metrics";
--    platforms = lib.platforms.linux;
-   };
- }
+This PR refactors the `freetts` package.
+
+## Things done
+
+- Use `finalAttrs` instead of `rec`
+- Use `fetchzip`, use `hash`
+- Use `stripRoot = false` and `sourceRoot` instead of custom `unpackPhase`
+- Add `postPatch` script to make the build deterministic.
+- Use `pushd` and `popd` instead of `cd`
+- Don't create empty `docs` directory.
+- Use corrected `meta.license`
+- Add `meta.sourceProvenence`
+- Use `jdk8` explicitly in-file, as higher versions of java are not supported.
+
+---
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294631
+base-commit: f592a7ea771bc3c417f7e3026af615d0c6be84ce

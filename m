@@ -1,13 +1,13 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/systemd-confinement: support ProtectSystem=/DynamicUser=
-Date: Sun, 10 Mar 2024 22:56:38 +0000
-Message-ID: <289593.rc1519001522@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 23:28:24 +0000
+Message-ID: <289593.rc1519010442@nixpkgs.nixlore.dev>
 In-Reply-To: <289593.rc1500189510@nixpkgs.nixlore.dev>
 References: <289593@nixpkgs.nixlore.dev> <289593.rc1500189510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1519001522
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289593#discussion_r1519010442
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          /var
 > +          /var/tmp
 
-I'm not fond of requiring users to explicitly pull in confinement.dynamicUser; my interest in this PR lies in that existing services become much easier to use as is now so adding more knobs somewhat murks the point. I agree an assertion + separate option makes the dynamicuser option stand out more and will lead to less unexpected behaviors, but I expect confinement to give no writable directory more than I expect a /tmp to be available, so I think I would just find this annoying in practice.
-
-As for the default of PrivateTmp "becoming" false I don't think that's much of a problem -- at very least:
-- this won't break anything, because this only impacts services with dynamicuser enabled (I haven't found any other setting that implies it), and it's not possible to use it now, so no use case is broken
-- when enabling it the user will test the service and I think it'll be obvious that /tmp is missing from any error that pops up (I don't consider confinement to be something that can be enabled and trusted to work without testing); and I find the documentation julm added to be sufficient in understanding what happened (but then again, I was here in this PR, so not in a position to judge how surprising that really is)
-
-So I'm in favor of the current solution, but we can keep discussing if you really prefer having a separate option.
+Hm, searching on GitHub for [chroot-only language:Nix](https://github.com/search?q=chroot-only+language%3ANix&type=code) turns out that the chroot-only mode seems to be only used by a handful users (at least those making their source code available), so I guess the impact could be rather low, since switching those services to `DynamicUser` is also a conscious decision.

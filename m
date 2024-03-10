@@ -1,25 +1,16 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.X11XCB: fix broken dependencies
-Date: Sun, 10 Mar 2024 15:10:32 +0000
-Message-ID: <294728.c1987264168@nixpkgs.nixlore.dev>
-In-Reply-To: <294728@nixpkgs.nixlore.dev>
-References: <294728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap{,-splitter}: make deterministic add missing phase hook calls
+Date: Sun, 10 Mar 2024 15:11:11 +0000
+Message-ID: <294708.c1987264368@nixpkgs.nixlore.dev>
+In-Reply-To: <294708@nixpkgs.nixlore.dev>
+References: <294708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294728#issuecomment-1987264168
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294708#issuecomment-1987264368
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a sidenote: I've been thinking about a sort of pythonImportsCheck for perlPackages to find these kinds of problems. Maybe something like:
-
-```
-perlUseCheck = ["X11::XCB"];
-```
-
-That effectively runs something like:
-
-```
-perl -MX11::XCB -E 'say $X11::XCB::VERSION'
-```
+~It started failing for me as well, I'll look into it, and perhaps disable the test.~
+It just has a test, which fails if there are extra java args

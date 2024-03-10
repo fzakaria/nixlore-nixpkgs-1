@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librum: init at 0.12.1
-Date: Sun, 10 Mar 2024 08:56:32 +0000
-Message-ID: <293031.rc1518796907@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 09:15:22 +0000
+Message-ID: <293031.rc1518800151@nixpkgs.nixlore.dev>
 In-Reply-To: <293031.rc1518794978@nixpkgs.nixlore.dev>
 References: <293031@nixpkgs.nixlore.dev> <293031.rc1518794978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293031#discussion_r1518796907
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293031#discussion_r1518800151
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    qt6.wrapQtAppsHook
 > +  ];
 
-Is this the only way this application will appear on the launcher page? (If so, is nixpkgs missing tons of `desktopToDarwinBundle`)
+Many Qt-based apps produce proper *.app bundle as build result, so no need `desktopToDarwinBundle`. But yes, there is still many GUI apps where `desktopToDarwinBundle` would be good to add.

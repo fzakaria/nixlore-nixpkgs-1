@@ -1,38 +1,42 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/8]_gnome.gnome-sudoku:_45.4_=E2=86=92_45.5?=
-Date: Sun, 10 Mar 2024 17:43:04 +0000
-Message-ID: <294781.patch.d78fa059642f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_8/8]_libshumate:_1.1.2_=E2=86=92_1.1.3?=
+Date: Sun, 10 Mar 2024 17:43:05 +0000
+Message-ID: <294781.patch.7d226da3c7a6@nixpkgs.nixlore.dev>
 In-Reply-To: <294781@nixpkgs.nixlore.dev>
 References: <294781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781/commits/d78fa059642f3d09390b90821dfa04ec6c24e232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781/commits/7d226da3c7a67bdc0d3a921154a511ff38b427ca
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/45.4...45.5
-(cherry picked from commit bd32fc07f950770c8cf8b2a4acbdda4243340823)
+https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.1.2...1.1.3
+(cherry picked from commit 6a92abeeeb9e9a889ac902ef95274f2a846bf5bf)
 ---
- pkgs/desktops/gnome/games/gnome-sudoku/default.nix | 4 ++--
+ pkgs/development/libraries/libshumate/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/gnome-sudoku/default.nix b/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-index cf936f835ec0..36378775c69d 100644
---- a/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/development/libraries/libshumate/default.nix b/pkgs/development/libraries/libshumate/default.nix
+index 30ee9803126e..4722781c1933 100644
+--- a/pkgs/development/libraries/libshumate/default.nix
++++ b/pkgs/development/libraries/libshumate/default.nix
+@@ -19,7 +19,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-sudoku";
--  version = "45.4";
-+  version = "45.5";
+   pname = "libshumate";
+-  version = "1.1.2";
++  version = "1.1.3";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "edNZV6oWj0pWPmAW+5dQs1hlJgEkEVg4CkxLebdAAZ0=";
-+    sha256 = "jo4rymzaSfBdAGHD+YZgILNj74TDow9bfo7U5BpX/Q8=";
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libshumate";
+     rev = version;
+-    sha256 = "g/82LQNwM/dwQ/zKDhAGtZE7JEtQ0jFWcylcP1azvSY=";
++    sha256 = "+h0dKLECtvfsxwD5aRTIgiNI9jG/tortUJYFiYMe60g=";
    };
  
    nativeBuildInputs = [

@@ -1,43 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python311Packages.fakeredis: update optional dependencies
-Date: Sun, 10 Mar 2024 13:27:36 +0000
-Message-ID: <294736.patch.da3b0a789147@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] tryton: 7.0.5 -> 7.0.7
+Date: Sun, 10 Mar 2024 13:27:37 +0000
+Message-ID: <294736.patch.7ddf0d09d3f4@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/da3b0a78914759ecc435d2002475f4148b612716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/7ddf0d09d3f4fe02e466893c865ed35d5a061bc6
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fakeredis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/office/tryton/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index a63c257fc680..97fb3a01c7ea 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -1,8 +1,8 @@
- { lib
--, aioredis
- , buildPythonPackage
- , fetchFromGitHub
- , hypothesis
-+, jsonpath-ng
- , lupa
- , poetry-core
- , pybloom-live
-@@ -49,8 +49,8 @@ buildPythonPackage rec {
-     lua = [
-       lupa
-     ];
--    aioredis = [
--      aioredis
-+    json = [
-+      jsonpath-ng
-     ];
-     bf = [
-       pyprobables
+diff --git a/pkgs/applications/office/tryton/default.nix b/pkgs/applications/office/tryton/default.nix
+index 34c65d4e2fe7..bb6a16bb5140 100644
+--- a/pkgs/applications/office/tryton/default.nix
++++ b/pkgs/applications/office/tryton/default.nix
+@@ -21,13 +21,13 @@ with lib;
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "tryton";
+-  version = "7.0.5";
++  version = "7.0.7";
+ 
+   disabled = !python3Packages.isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-NAnNBfwnMky0qbtU3P5+kHJwCj6nfIQCtYgu6nXLcaQ=";
++    sha256 = "sha256-NODeDEgmf/nSKrM+RxAUsUwsbVQT7OSDrTOGVBwOzpw=";
+   };
+ 
+   nativeBuildInputs = [

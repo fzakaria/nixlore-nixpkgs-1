@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: dev-2024-02 -> dev-2024-03
-Date: Sun, 10 Mar 2024 00:34:38 +0000
-Message-ID: <293260.merged.1710030878@nixpkgs.nixlore.dev>
-In-Reply-To: <293260@nixpkgs.nixlore.dev>
-References: <293260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rizin: 0.6.3 -> 0.7.2, cutter: 2.3.4 -> 2.3.4
+Date: Sun, 10 Mar 2024 01:57:42 +0000
+Message-ID: <293264.c1987040466@nixpkgs.nixlore.dev>
+In-Reply-To: <293264@nixpkgs.nixlore.dev>
+References: <293264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293260
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293264#issuecomment-1987040466
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 187a4d6ffc74a65cb55891a2d011fb9aacb4f6ec.
+[cutter: 2.3.4 -> 2.3.4](https://github.com/NixOS/nixpkgs/pull/293264/commits/8d5d9861bd122476874619d1fc52d8269ccf3893) might not have been the best commit message...

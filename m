@@ -1,35 +1,64 @@
-From: "Sergey Vlasov" <sigprof@gmail.com>
+From: "Fernando Ayats" <ayatsfer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] perlPackages.X11XCB: move XSObjectMagic to propagatedBuildInputs
-Date: Sun, 10 Mar 2024 13:27:23 +0000
-Message-ID: <294736.patch.6c65c32cebc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nh: 3.5.3 -> 3.5.4
+Date: Sun, 10 Mar 2024 13:27:24 +0000
+Message-ID: <294736.patch.0f3a7500528c@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/6c65c32cebc829076def37a7739901cc18d617ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/0f3a7500528c40dc0271e49e3b847290a932191e
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`XSObjectMagic` is a runtime dependency (`XCB.pm` actually contains
-`use XS::Object::Magic;`), so it should be in `propagatedBuildInputs`.
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/nh/nh/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9297156a4020..718153801014 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -28431,8 +28431,8 @@ with self; {
-     };
-     env.AUTOMATED_TESTING = false;
-     nativeBuildInputs = [ pkgs.pkg-config ];
--    buildInputs = [ pkgs.xorg.libxcb pkgs.xorg.xcbproto pkgs.xorg.xcbutil pkgs.xorg.xcbutilwm ExtUtilsDepends ExtUtilsPkgConfig TestDeep TestException XSObjectMagic ];
--    propagatedBuildInputs = [ DataDump MouseXNativeTraits XMLDescent XMLSimple ];
-+    buildInputs = [ pkgs.xorg.libxcb pkgs.xorg.xcbproto pkgs.xorg.xcbutil pkgs.xorg.xcbutilwm ExtUtilsDepends ExtUtilsPkgConfig TestDeep TestException ];
-+    propagatedBuildInputs = [ DataDump MouseXNativeTraits XMLDescent XMLSimple XSObjectMagic ];
-     NIX_CFLAGS_LINK = "-lxcb -lxcb-util -lxcb-xinerama -lxcb-icccm -lxcb-randr -lxcb-xkb";
-     doCheck = false; # requires an X server
-     meta = {
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index 028f8d057bea..d8997a6fbcf5 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -7,15 +7,11 @@
+ , fetchFromGitHub
+ , nix-update-script
+ , nvd
+-, use-nom ? true
+-, nix-output-monitor ? null
++, nix-output-monitor
+ }:
+-
+-assert use-nom -> nix-output-monitor != null;
+-
+ let
+-  version = "3.5.3";
+-  runtimeDeps = [ nvd ] ++ lib.optionals use-nom [ nix-output-monitor ];
++  version = "3.5.4";
++  runtimeDeps = [ nvd nix-output-monitor ];
+ in
+ rustPlatform.buildRustPackage {
+   inherit version;
+@@ -25,7 +21,7 @@ rustPlatform.buildRustPackage {
+     owner = "viperML";
+     repo = "nh";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-37BcFt67NZj4YQ9kqm69O+OJkgt+TXWTu53bvJvOtn8=";
++    hash = "sha256-fnuVQqdK48c66EC4mL8t7uLhwsY6JDyn7H5tjRpx9Sg=";
+   };
+ 
+   strictDeps = true;
+@@ -48,11 +44,10 @@ rustPlatform.buildRustPackage {
+ 
+   postFixup = ''
+     wrapProgram $out/bin/nh \
+-      --prefix PATH : ${lib.makeBinPath runtimeDeps} \
+-      ${lib.optionalString use-nom "--set-default NH_NOM 1"}
++      --prefix PATH : ${lib.makeBinPath runtimeDeps}
+   '';
+ 
+-  cargoHash = "sha256-uRibycYznqzdf8QVX6bHfq3J3Imu8KnWCL0ZS1w4KFk=";
++  cargoHash = "sha256-njJdwaJtLB4S36mS8miwrk7jo5U7BzOIlXqh3qNyA5E=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

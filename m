@@ -1,94 +1,46 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "Steven Keuchel" <steven.keuchel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] kanagawa-icon-theme: init at unstable-2023-07-03
-Date: Sun, 10 Mar 2024 13:26:45 +0000
-Message-ID: <294736.patch.ccb5da117f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] systemd: fix build on riscv64 and ppc64
+Date: Sun, 10 Mar 2024 13:26:46 +0000
+Message-ID: <294736.patch.5d17f648bf6c@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/ccb5da117f1950b10d04b1b3264827b083962c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/5d17f648bf6c0192aa61c0583b6a352109abad42
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ka/kanagawa-gtk-theme/package.nix |  4 +-
- .../ka/kanagawa-icon-theme/package.nix        | 47 +++++++++++++++++++
- 2 files changed, 49 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ka/kanagawa-icon-theme/package.nix
+ pkgs/os-specific/linux/systemd/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix b/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix
-index 669762e85032..bf714e0f301f 100644
---- a/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix
-+++ b/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix
-@@ -6,7 +6,7 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "kanagawa-gtk-theme";
--  version = "unstable-2023-07-03";
-+  version = "0-unstable-2023-07-03";
- 
-   src = fetchFromGitHub {
-     owner = "Fausto-Korpsvart";
-@@ -37,6 +37,6 @@ stdenvNoCC.mkDerivation {
-     homepage = "https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ iynaix ];
--    platforms = platforms.all;
-+    platforms = gtk3.meta.platforms;
-   };
- }
-diff --git a/pkgs/by-name/ka/kanagawa-icon-theme/package.nix b/pkgs/by-name/ka/kanagawa-icon-theme/package.nix
-new file mode 100644
-index 000000000000..b2d2517ae630
---- /dev/null
-+++ b/pkgs/by-name/ka/kanagawa-icon-theme/package.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gtk3
-+, hicolor-icon-theme
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "kanagawa-icon-theme";
-+  version = "0-unstable-2023-07-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "Fausto-Korpsvart";
-+    repo = "Kanagawa-GKT-Theme";
-+    rev = "35936a1e3bbd329339991b29725fc1f67f192c1e";
-+    hash = "sha256-BZRmjVas8q6zsYbXFk4bCk5Ec/3liy9PQ8fqFGHAXe0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gtk3
-+  ];
-+
-+  propagatedBuildInputs = [
-+    hicolor-icon-theme
-+  ];
-+
-+  dontDropIconThemeCache = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons
-+    cp -a icons/* $out/share/icons
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache -f $theme
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "An icon theme for the Kanagawa colour palette";
-+    homepage = "https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ iynaix ];
-+    platforms = gtk3.meta.platforms;
-+  };
-+}
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index c7ff2b5ee8cf..d1f179168c75 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -5,6 +5,7 @@
+ , nixosTests
+ , pkgsCross
+ , fetchFromGitHub
++, fetchpatch
+ , fetchzip
+ , buildPackages
+ , makeBinaryWrapper
+@@ -224,6 +225,15 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0017-meson.build-do-not-create-systemdstatedir.patch
+   ] ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0018-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
++  ] ++ lib.optional (stdenv.hostPlatform.isPower || stdenv.hostPlatform.isRiscV) [
++    # Fixed upstream and included in the main and stable branches. Can be dropped
++    # when bumping to >= v255.5.
++    # https://github.com/systemd/systemd/issues/30448
++    # https://github.com/NixOS/nixpkgs/pull/282607
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/8040fa55a1cbc34dede3205a902095ecd26c21e3.patch";
++      sha256 = "0l8jk0w0wavagzck0vy5m0s6fhxab0hpdr4ib111bacqrvvda3kd";
++    })
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {

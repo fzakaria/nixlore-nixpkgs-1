@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tryton: 7.0.5 -> 7.0.7
-Date: Sun, 10 Mar 2024 07:20:58 +0000
-Message-ID: <294668.patch.3bdabd59d392@nixpkgs.nixlore.dev>
-In-Reply-To: <294668@nixpkgs.nixlore.dev>
-References: <294668@nixpkgs.nixlore.dev>
+Subject: Package request: uswsusp
+Date: Sun, 10 Mar 2024 07:22:53 +0000
+Message-ID: <294669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294668/commits/3bdabd59d392082c60ebe3de810681413bc1839f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294669
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/tryton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/office/tryton/default.nix b/pkgs/applications/office/tryton/default.nix
-index 34c65d4e2fe7..bb6a16bb5140 100644
---- a/pkgs/applications/office/tryton/default.nix
-+++ b/pkgs/applications/office/tryton/default.nix
-@@ -21,13 +21,13 @@ with lib;
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tryton";
--  version = "7.0.5";
-+  version = "7.0.7";
- 
-   disabled = !python3Packages.isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NAnNBfwnMky0qbtU3P5+kHJwCj6nfIQCtYgu6nXLcaQ=";
-+    sha256 = "sha256-NODeDEgmf/nSKrM+RxAUsUwsbVQT7OSDrTOGVBwOzpw=";
-   };
- 
-   nativeBuildInputs = [
+It's a great tool to hibernate the system without the help of the kernel. It allows to get hibernation even if you're using hardware with bugged kernel driver which prevents the kernel-based hibernation. Personally I have https://bugzilla.kernel.org/show_bug.cgi?id=204611 and both suspend/hibernation lead to multiple display blinks and system hang so I can't save the work when the battery is discharged.
+
+It needs a special handling in initramfs (see the linked AUR package) and a systemd-hibernate.service override to integrate with the system, e.g.:
+```
+[Service]
+ExecStart=
+ExecStartPre=-/usr/bin/run-parts -v -a pre /usr/lib/systemd/system-sleep
+ExecStart=/usr/bin/s2disk
+ExecStartPost=-/usr/bin/run-parts -v --reverse -a post /usr/lib/systemd/system-sleep
+```
+
+**Metadata**
+
+* homepage URL: http://suspend.sourceforge.net/
+* source URL: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/suspend-utils.git (the AUR package may be of help: https://aur.archlinux.org/packages/uswsusp-git)
+* license: gpl2
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294669

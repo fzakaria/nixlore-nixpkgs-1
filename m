@@ -1,58 +1,97 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gawd: init at 1.1.1
-Date: Sun, 10 Mar 2024 12:49:18 +0000
-Message-ID: <294723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gawd: init at 1.1.1
+Date: Sun, 10 Mar 2024 12:49:19 +0000
+Message-ID: <294723.patch.8f9ef840ee3b@nixpkgs.nixlore.dev>
+In-Reply-To: <294723@nixpkgs.nixlore.dev>
+References: <294723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294723/commits/8f9ef840ee3bcc9f704a6edffd4edd8a49d0155f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-- [x] Introduce the `gawd` application
-- [x] Introduce the `gawd` library package
-
-More info:
-
-[`gawd`](https://github.com/pooya-rostami/gawd) is a Python library and command-line tool for computing syntactic differences between two GitHub Actions workflow files.
-
-CC: @pooya-rostami
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gawd/default.nix           | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gawd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294723
-base-commit: 73d699a6ff1e83df3fd6c1e60931e13667b8ae14
+diff --git a/pkgs/development/python-modules/gawd/default.nix b/pkgs/development/python-modules/gawd/default.nix
+new file mode 100644
+index 000000000000..c5a8eb964067
+--- /dev/null
++++ b/pkgs/development/python-modules/gawd/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++, ruamel-yaml
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "gawd";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pooya-rostami";
++    repo = "gawd";
++    rev = version;
++    hash = "sha256-DCcU7vO5VApRsO+ljVs827TrHIfe3R+1/2wgBEcp1+c=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    ruamel-yaml
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "gawd" ];
++
++  meta = {
++    changelog = "https://github.com/pooya-rostami/gawd/releases/tag/${version}";
++    description = "Gawd is a Python library and command-line tool for computing syntactic differences between two GitHub Actions workflow files";
++    homepage = "https://github.com/pooya-rostami/gawd";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee4d5333683f..02a7c800853e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8392,6 +8392,8 @@ with pkgs;
+ 
+   gauge = callPackage ../development/tools/gauge { };
+ 
++  gawd = python3Packages.toPythonApplication python3Packages.gawd;
++
+   gawk = callPackage ../tools/text/gawk {
+     inherit (darwin) locale;
+   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9258f8652160..35757d65166e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4521,6 +4521,8 @@ self: super: with self; {
+     inherit (pkgs) bluez glib pkg-config;
+   };
+ 
++  gawd = callPackage ../development/python-modules/gawd { };
++
+   gb-io = callPackage ../development/python-modules/gb-io { };
+ 
+   gbinder-python = callPackage ../development/python-modules/gbinder-python { };

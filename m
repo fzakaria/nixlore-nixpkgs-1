@@ -1,17 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengv: init at 0-unstable-2020-08-06
-Date: Sun, 10 Mar 2024 16:32:36 +0000
-Message-ID: <293265.r1926581793@nixpkgs.nixlore.dev>
-In-Reply-To: <293265@nixpkgs.nixlore.dev>
-References: <293265@nixpkgs.nixlore.dev>
+Subject: Re: Automatic `finalAttrs` pattern migration
+Date: Sun, 10 Mar 2024 17:43:57 +0000
+Message-ID: <293452.c1987307392@nixpkgs.nixlore.dev>
+In-Reply-To: <293452@nixpkgs.nixlore.dev>
+References: <293452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293265#pullrequestreview-1926581793
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-1987307392
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you!
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+> here's a few attempts at solving the fixed-output derivation problem
+> 
+> NixOS/nix#7999 NixOS/nix#969
+
+Those proposal targets Nix itself, while mine works on the fetchers inside Nixpkgs and doesn't affect the behavior of Nix.

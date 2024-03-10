@@ -1,35 +1,53 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xfce.libxfce4ui: 4.18.5 -> 4.18.6
-Date: Sun, 10 Mar 2024 03:53:04 +0000
-Message-ID: <294643.patch.f44c2a114b70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xfce.xfce4-weather-plugin: 0.11.1 -> 0.11.2
+Date: Sun, 10 Mar 2024 03:53:05 +0000
+Message-ID: <294643.patch.46d33e68f630@nixpkgs.nixlore.dev>
 In-Reply-To: <294643@nixpkgs.nixlore.dev>
 References: <294643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294643/commits/f44c2a114b70bca46482e3d99587833dcbac41f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294643/commits/46d33e68f6302e802d0b55152ea7e1c4900e5923
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/libxfce4ui/-/compare/libxfce4ui-4.18.5...libxfce4ui-4.18.6
+https://gitlab.xfce.org/panel-plugins/xfce4-weather-plugin/-/compare/xfce4-weather-plugin-0.11.1...xfce4-weather-plugin-0.11.2
 ---
- pkgs/desktops/xfce/core/libxfce4ui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../xfce/panel-plugins/xfce4-weather-plugin/default.nix     | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/libxfce4ui/default.nix b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
-index f5da4b604a51..fb2013e529bf 100644
---- a/pkgs/desktops/xfce/core/libxfce4ui/default.nix
-+++ b/pkgs/desktops/xfce/core/libxfce4ui/default.nix
-@@ -4,9 +4,9 @@
- mkXfceDerivation {
-   category = "xfce";
-   pname = "libxfce4ui";
--  version = "4.18.5";
-+  version = "4.18.6";
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
+index 162160e4e813..c76800fea4fc 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
+@@ -5,6 +5,7 @@
+ , intltool
+ , glib
+ , gtk3
++, json_c
+ , libxml2
+ , libsoup
+ , upower
+@@ -22,11 +23,11 @@ in
  
--  sha256 = "sha256-Jf+oxdUWXJJmMoJ9kIx9F+ndb2c6bNpf+JOzxpi2Lwo=";
-+  sha256 = "sha256-ojmI745tKLHv26uL1qS/v6hAcLmAV/WF2NAtAhQRUkg=";
+ stdenv.mkDerivation rec {
+   pname = "xfce4-weather-plugin";
+-  version = "0.11.1";
++  version = "0.11.2";
  
-   nativeBuildInputs = [ gobject-introspection vala ];
-   buildInputs =  [ gtk3 libstartup_notification libgtop libepoxy xfconf ];
+   src = fetchurl {
+     url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-pFFG+aDc3JXRkcCcZK0nmuKJz4+BHEQz4I4xplaEUjk=";
++    sha256 = "sha256-ZdQK/3hjVQhYqfnStgVPJ8aaPn5xKZF4WYf5pzu6h2s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib
+     gtk3
++    json_c
+     libxml2
+     libsoup
+     upower

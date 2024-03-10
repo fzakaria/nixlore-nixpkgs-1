@@ -1,29 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
-Date: Sun, 10 Mar 2024 07:01:21 +0000
-Message-ID: <294622.rc1518736240@nixpkgs.nixlore.dev>
-In-Reply-To: <294622@nixpkgs.nixlore.dev>
-References: <294622@nixpkgs.nixlore.dev>
+Subject: Re: `buildDotnetModule` interprets the `executables` argument unexpectedly (installs all executables when `executables` is an empty list)
+Date: Sun, 10 Mar 2024 07:04:05 +0000
+Message-ID: <294661.c1987112985@nixpkgs.nixlore.dev>
+In-Reply-To: <294661@nixpkgs.nixlore.dev>
+References: <294661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1518736240
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294661#issuecomment-1987112985
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/xephem/default.nix b/pkgs/applications/science/astronomy/xephem/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "The Serious Interactive Astronomical Software Ephemeris";
-> +    mainProgram = "xephem";
-> +    homepage = "https://xephem.github.io/XEphem/Site/xephem.html";
-> +    license = lib.licenses.mit;
-
-```suggestion
-    license = licenses.mit;
+Can reproduce 
+```
+[/tmp/tmp.XKTmIak63S ]
+❤️ ➜ ls result/bin/
+CodeCoverage.config           hello-world                          ThirdPartyNotices.txt
+CodeCoverage.exe              libCoverageInstrumentationMethod.so  unit-tests
+coverlet.collector.deps.json  libInstrumentationEngine.so          VanguardInstrumentationProfiler_x64.config
+coverlet.collector.pdb        Microsoft.CodeCoverage.props         VanguardInstrumentationProfiler_x86.config
+coverlet.collector.targets    Microsoft.CodeCoverage.targets
+coverlet.core.pdb             ProductionBreakpoints_x64.config
 ```

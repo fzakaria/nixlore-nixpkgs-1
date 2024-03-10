@@ -1,12 +1,12 @@
 From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tuya-device-sharing-sdk: init at 0.2.0, home-assistant: update component-packages
-Date: Sun, 10 Mar 2024 12:40:25 +0000
-Message-ID: <294706.rc1518840882@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 12:41:08 +0000
+Message-ID: <294706.rc1518841086@nixpkgs.nixlore.dev>
 In-Reply-To: <294706.rc1518834853@nixpkgs.nixlore.dev>
 References: <294706@nixpkgs.nixlore.dev> <294706.rc1518834853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294706#discussion_r1518840882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294706#discussion_r1518841086
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    touch requirements.txt
 > +  '';
 
-Do you confirm that the `requirements.txt` file is supposed to be pushed to PyPi?
-I'm not very familiar with building python packages (especially about the publication)
+Anyway I'll do it, just wanted some extra information to put in the issue.

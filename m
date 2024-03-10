@@ -1,20 +1,42 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Sun, 10 Mar 2024 15:34:25 +0000
-Message-ID: <292993.c1987270736@nixpkgs.nixlore.dev>
-In-Reply-To: <292993@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 15:41:43 +0000
+Message-ID: <292993.rc1518883146@nixpkgs.nixlore.dev>
+In-Reply-To: <292993.rc1518384201@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev> <292993.rc1518384201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-1987270736
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518883146
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hmm... would you mind trying out if adding [2da789a](https://github.com/NixOS/nixpkgs/commit/2da789a409c67c99c7e7b27730256d42f10a5601) to `.git-blame-ignore-revs` helps to retain a bit of the history of the previous file?
-> > No idea if that works out, but maybe worth a try?
-> 
-> I think that's a great idea, not sure whether to wait to do this in a second PR (maybe in the follow up cleanup PR), once this is merged, to avoid having to change the commit hash.
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -0,0 +1,320 @@
+> [...]
+> +    passthru = let
+> +      this = self.callPackage generic args;
+> +      jitToggle = this.override {
+> +        jitSupport = !jitSupport;
+> +      };
+> +    in
+> +    {
+> +      psqlSchema = lib.versions.major version;
 
-To make this work, we will have to split the commit into two commits - otherwise git won't detect the rename in the first place. I just did that in the last push and will add the actual commit to the git-blame-ignore-revs file in the next PR. My test branch was here: https://github.com/wolfgangwalther/nixpkgs/blame/postgresql-refactor-gitblame-ignore/pkgs/servers/sql/postgresql/ext/default.nix - the blame works correctly there.
+> But JIT support doesn't change PostgreSQL functionally, afaik
+
+To my knowledge, yes. But modules warning in case of unsuitable configurations is still a legit use-case (and I can certainly imagine applications where you want that).
+
+> Personally, I could see more benefit in exposing enableSystemd or enablePython
+
+I think you're right.
+Postgresql extensions have a nice way to discover that and if you really need it you can still use `hasInfix "-jit-"`.
+
+The core problem behind this is that we just don't have a good configuration story for packages (as in, you can read from `config.services.foo` how service `foo` is configured, but you can't do the same for `pkgs.foo` out of the box), so this should be solved at a different level.
+
+> btw, just noting: Should we maybe rename jitSupport to enableJIT for consistency
+
+Yes, but I'd suggest to leave `jitSupport ? null` around for 1 release and raise a warning if it's not null (i.e. `true`/`false`). `enableJIT` should be set to `jitSupport` in that case, then. Sure, NixOS users won't even notice because they'll probably use the module, but I'm pretty sure there are a few nixpkgs users out there.
+
+These package arguments not only have horrible discovery, but as a result also horrible (i.e. non-existant) ways to communicate changes (short of "This attribute isn't supposed to be part of this function argument").

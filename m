@@ -1,25 +1,19 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: init at 0.5.4
-Date: Sun, 10 Mar 2024 19:58:37 +0000
-Message-ID: <294443.c1987345630@nixpkgs.nixlore.dev>
-In-Reply-To: <294443@nixpkgs.nixlore.dev>
-References: <294443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: install shell completions
+Date: Sun, 10 Mar 2024 19:59:34 +0000
+Message-ID: <294455.c1987345856@nixpkgs.nixlore.dev>
+In-Reply-To: <294455@nixpkgs.nixlore.dev>
+References: <294455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294443#issuecomment-1987345630
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294455#issuecomment-1987345856
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some icons required?
->
->
->
-> https://github.com/NixOS/nixpkgs/assets/688044/1e262f5e-f1d8-4b35-8702-640e0193ba65
->
->
+Result of `nixpkgs-review pr 294455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh yes I guess so. It worked out of the box on wezterm on Linux, but I see the same thing on wezterm on macOS.
+  1 package built:
 
-Not sure what the nixpkgs policy is on things like that, icons and fonts are a personal preference.  But it would be nice to show something besides `?`
+- ast-grep

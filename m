@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep-scan: 5.0.2 -> 5.2.11
-Date: Sun, 10 Mar 2024 20:41:51 +0000
-Message-ID: <294761.merged.1710103311@nixpkgs.nixlore.dev>
-In-Reply-To: <294761@nixpkgs.nixlore.dev>
-References: <294761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-cola: 4.5.0 -> 4.6.1
+Date: Sun, 10 Mar 2024 20:45:22 +0000
+Message-ID: <294807.c1987356853@nixpkgs.nixlore.dev>
+In-Reply-To: <294807@nixpkgs.nixlore.dev>
+References: <294807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807#issuecomment-1987356853
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3be0c7315f35cadb3ea6942909b368d63584eb8d.
+Result of `nixpkgs-review pr 294807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- git-cola
+- git-cola.dist

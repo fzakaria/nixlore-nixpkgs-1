@@ -1,41 +1,61 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysdl2: normalize pname
-Date: Sun, 10 Mar 2024 22:39:52 +0000
-Message-ID: <294848.patch.98191d41a6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <294848@nixpkgs.nixlore.dev>
-References: <294848@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Fix_failing_Skopeo_dockerTools.pullImage_when_/run/?= =?utf-8?q?containers_is_not_=E2=80=A6?=
+Date: Sun, 10 Mar 2024 22:41:38 +0000
+Message-ID: <294849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294848/commits/98191d41a6adc0bc8f52c632655a497f8222419c
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294849
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysdl2/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+…world readable
 
-diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
-index 4903dbbbc241..0ab7010f0923 100644
---- a/pkgs/development/python-modules/pysdl2/default.nix
-+++ b/pkgs/development/python-modules/pysdl2/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, substituteAll, fetchPypi, buildPythonPackage, SDL2, SDL2_ttf, SDL2_image, SDL2_gfx, SDL2_mixer }:
- 
- buildPythonPackage rec {
--  pname = "PySDL2";
-+  pname = "pysdl2";
-   version = "0.9.16";
- 
-   # The tests use OpenGL using find_library, which would have to be
-@@ -12,7 +12,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "sdl2" ];
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "PySDL2";
-+    inherit version;
-     hash = "sha256-ECdAa62+zdMP5W6AClp2rX1ycaOuwLes94DuJqAPLUA=";
-   };
- 
+## Description of changes
+
+There is no guarantee that `/run/containers` is world-accessible. This is the case for when running inside GitHub actions.
+
+Issue raised on NixOS Discourse: https://discourse.nixos.org/t/building-docker-image-in-github-actions-leads-to-skopeo-related-issues/40636/2
+
+Skopeo will fail to pull public images, since it tries to access `/run/containers` when no `XDG_RUNTIME_DIR` is set.
+
+Thanks @dbarrosop for the report.
+
+Related issue at Skopeo https://github.com/containers/skopeo/issues/1654
+
+cc: @roberth
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294849
+base-commit: b1da94375cf40d4774f0d29a0dd21d4d07087723

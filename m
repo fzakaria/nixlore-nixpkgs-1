@@ -1,89 +1,183 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fsuae-launcher: prepare for by-name migration
-Date: Sun, 10 Mar 2024 03:34:24 +0000
-Message-ID: <294638.patch.91856c93b381@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fsuae: migrate to by-name
+Date: Sun, 10 Mar 2024 03:34:25 +0000
+Message-ID: <294638.patch.c2ad2cde3a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <294638@nixpkgs.nixlore.dev>
 References: <294638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294638/commits/91856c93b381f3998738b7ca9468fc473e77cf50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294638/commits/c2ad2cde3a2ae9831374801970fc07497c334529
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- get rid of libsForQt5.callPackage
-- set strictDeps
-- meta.mainProgram
-- meta.platforms uses lib.systems machinery
 ---
- .../emulators/fs-uae/launcher.nix             | 21 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ .../applications/emulators/fs-uae/default.nix | 68 -------------------
+ pkgs/by-name/fs/fsuae/package.nix             | 68 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 68 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/fs-uae/default.nix
+ create mode 100644 pkgs/by-name/fs/fsuae/package.nix
 
-diff --git a/pkgs/applications/emulators/fs-uae/launcher.nix b/pkgs/applications/emulators/fs-uae/launcher.nix
-index 51349182832a..550b0da7af68 100644
---- a/pkgs/applications/emulators/fs-uae/launcher.nix
-+++ b/pkgs/applications/emulators/fs-uae/launcher.nix
-@@ -1,10 +1,10 @@
- { lib
--, stdenv
- , fetchurl
+diff --git a/pkgs/applications/emulators/fs-uae/default.nix b/pkgs/applications/emulators/fs-uae/default.nix
+deleted file mode 100644
+index 2dd75b57425e..000000000000
+--- a/pkgs/applications/emulators/fs-uae/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{ lib
+-, SDL2
+-, autoreconfHook
+-, fetchFromGitHub
+-, freetype
 -, gettext
--, python3
--, wrapQtAppsHook
- , fsuae
+-, glib
+-, gtk2
+-, libGL
+-, libGLU
+-, libmpeg2
+-, lua
+-, openal
+-, pkg-config
+-, stdenv
+-, zip
+-, zlib
+-}:
+-
+-stdenv.mkDerivation (finalAttrs:{
+-  pname = "fs-uae";
+-  version = "3.1.66";
+-
+-  src = fetchFromGitHub {
+-    owner = "FrodeSolheim";
+-    repo = "fs-uae";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-zPVRPazelmNaxcoCStB0j9b9qwQDTgv3O7Bg3VlW9ys=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    zip
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-    freetype
+-    gettext
+-    glib
+-    gtk2
+-    libGL
+-    libGLU
+-    libmpeg2
+-    lua
+-    openal
+-    zlib
+-  ];
+-
+-  strictDeps = true;
+-
+-  meta = {
+-    homepage = "https://fs-uae.net";
+-    description = "An accurate, customizable Amiga Emulator";
+-    longDescription = ''
+-      FS-UAE integrates the most accurate Amiga emulation code available from
+-      WinUAE. FS-UAE emulates A500, A500+, A600, A1200, A1000, A3000 and A4000
+-      models, but you can tweak the hardware configuration and create customized
+-      Amigas.
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    mainProgram = "fs-uae";
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = with lib.systems.inspect;
+-      patternLogicalAnd patterns.isx86 patterns.isLinux;
+-  };
+-})
+diff --git a/pkgs/by-name/fs/fsuae/package.nix b/pkgs/by-name/fs/fsuae/package.nix
+new file mode 100644
+index 000000000000..2dd75b57425e
+--- /dev/null
++++ b/pkgs/by-name/fs/fsuae/package.nix
+@@ -0,0 +1,68 @@
++{ lib
++, SDL2
++, autoreconfHook
++, fetchFromGitHub
++, freetype
 +, gettext
-+, python3Packages
++, glib
++, gtk2
++, libGL
++, libGLU
++, libmpeg2
++, lua
++, openal
++, pkg-config
 +, stdenv
-+, libsForQt5
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,16 +18,18 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     gettext
--    python3
--    wrapQtAppsHook
-+    python3Packages.python
-+    libsForQt5.wrapQtAppsHook
-   ];
- 
--  buildInputs = with python3.pkgs; [
-+  buildInputs = with python3Packages; [
-     pyqt5
-     requests
-     setuptools
-   ];
- 
++, zip
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs:{
++  pname = "fs-uae";
++  version = "3.1.66";
++
++  src = fetchFromGitHub {
++    owner = "FrodeSolheim";
++    repo = "fs-uae";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-zPVRPazelmNaxcoCStB0j9b9qwQDTgv3O7Bg3VlW9ys=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    zip
++  ];
++
++  buildInputs = [
++    SDL2
++    freetype
++    gettext
++    glib
++    gtk2
++    libGL
++    libGLU
++    libmpeg2
++    lua
++    openal
++    zlib
++  ];
++
 +  strictDeps = true;
 +
-   makeFlags = [ "prefix=$(out)" ];
- 
-   dontWrapQtApps = true;
-@@ -47,8 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://fs-uae.net";
-     description = "Graphical front-end for the FS-UAE emulator";
-     license = lib.licenses.gpl2Plus;
-+    mainProgram = "fs-uae-launcher";
-     maintainers = with lib.maintainers; [ sander AndersonTorres ];
--    platforms = [ "i686-linux" "x86_64-linux" ];
++  meta = {
++    homepage = "https://fs-uae.net";
++    description = "An accurate, customizable Amiga Emulator";
++    longDescription = ''
++      FS-UAE integrates the most accurate Amiga emulation code available from
++      WinUAE. FS-UAE emulates A500, A500+, A600, A1200, A1000, A3000 and A4000
++      models, but you can tweak the hardware configuration and create customized
++      Amigas.
++    '';
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "fs-uae";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
 +    platforms = with lib.systems.inspect;
 +      patternLogicalAnd patterns.isx86 patterns.isLinux;
-   };
- })
--
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b503f53be773..19b39131ce1b 100644
+index 19b39131ce1b..7b90903e2482 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2689,7 +2689,7 @@ with pkgs;
+@@ -2687,8 +2687,6 @@ with pkgs;
  
-   fsuae = callPackage ../applications/emulators/fs-uae { };
+   fsrx = callPackage ../tools/misc/fsrx { };
  
--  fsuae-launcher = libsForQt5.callPackage ../applications/emulators/fs-uae/launcher.nix { };
-+  fsuae-launcher = callPackage ../applications/emulators/fs-uae/launcher.nix { };
+-  fsuae = callPackage ../applications/emulators/fs-uae { };
+-
+   fsuae-launcher = callPackage ../applications/emulators/fs-uae/launcher.nix { };
  
    fuc = callPackage ../tools/misc/fuc { };
- 

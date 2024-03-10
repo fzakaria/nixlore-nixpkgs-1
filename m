@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: 2023.07.02 -> 2024.01
-Date: Sun, 10 Mar 2024 02:28:10 +0000
-Message-ID: <292757.merged.1710037690@nixpkgs.nixlore.dev>
-In-Reply-To: <292757@nixpkgs.nixlore.dev>
-References: <292757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: unstable-2023-07-05 -> unstable-2024-02-27
+Date: Sun, 10 Mar 2024 04:12:55 +0000
+Message-ID: <293049.c1987063530@nixpkgs.nixlore.dev>
+In-Reply-To: <293049@nixpkgs.nixlore.dev>
+References: <293049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292757
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293049#issuecomment-1987063530
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8b04ef4381eb2c4bcb854557eee8f96cb2786778.
+Adding you @NickCao as you reviewed and merged the last PR on this program in #245809

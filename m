@@ -1,37 +1,45 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_046/100]_gnome.gnome-contacts:_45.0_=E2=86=92_45.1?=
-Date: Sun, 10 Mar 2024 13:27:27 +0000
-Message-ID: <294736.patch.37fd0c823694@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] gnome-online-accounts: Fix crash with libxml 2.12
+Date: Sun, 10 Mar 2024 13:27:28 +0000
+Message-ID: <294736.patch.e4a3e749a989@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/37fd0c823694db0b8d4adacb694dbbcd04849155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/e4a3e749a989eed08e7b1e57d24f881e13c68397
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-contacts/-/compare/45.0...45.1
 ---
- pkgs/desktops/gnome/core/gnome-contacts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/gnome-online-accounts/default.nix          | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-contacts/default.nix b/pkgs/desktops/gnome/core/gnome-contacts/default.nix
-index 5f938a1fb79b..469e601b0337 100644
---- a/pkgs/desktops/gnome/core/gnome-contacts/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-contacts/default.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-contacts";
--  version = "45.0";
-+  version = "45.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-contacts/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "vR/fKm9kzdnyq7/tB+ZPKmmuNTb3T0gZjMN7rZ/NlD4=";
-+    sha256 = "gj9WCe7NkMQk3T5khXKHvBMh+23+KJJKR0/w6azyG3U=";
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index 6cdc54acd290..db6fc891c755 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
++, fetchpatch
+ , pkg-config
+ , vala
+ , glib
+@@ -44,6 +45,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-USl0Qay9pSgbbp3n/L8eBaRQwaBYledht5j+afmo++o=";
    };
  
-   nativeBuildInputs = [
++  patches = [
++    # Fix crash with EWS and libxml2.12.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/commit/b9638e2418408be4906752297e700506766dcf20.patch";
++      hash = "sha256-l9+qS9WF3RuG9NtQQzSjpFSLNJV4FkXxOsLKYbINqrQ=";
++    })
++  ];
++
+   mesonFlags = [
+     "-Dfedora=false" # not useful in NixOS or for NixOS users.
+     "-Dgoabackend=${lib.boolToString enableBackend}"

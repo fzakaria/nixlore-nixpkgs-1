@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xemu: refactor
-Date: Sun, 10 Mar 2024 15:45:46 +0000
-Message-ID: <294762.c1987273845@nixpkgs.nixlore.dev>
-In-Reply-To: <294762@nixpkgs.nixlore.dev>
-References: <294762@nixpkgs.nixlore.dev>
+Subject: libvirtd: add options to configure individual modular daemons
+Date: Sun, 10 Mar 2024 15:46:19 +0000
+Message-ID: <294763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294762#issuecomment-1987273845
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294763
+X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## Issue description
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3615
+Libvirt is moving toward modular daemons architecture. It would be nice to opt out of the monolith `libvirtd` daemon.
+
+## Proposal
+
+These options can be added:
+* **virtualisation.libvirtd.enableDaemons** is a list of modular daemons to be enabled. With the default `[ ]`, the monolith `libvirtd` daemon will be enabled.
+* **virtualisation.libvirtd.\<name\>.extraConfig** for customization of each modular daemon.
+
+## Technical details
+
+Reference: https://libvirt.org/daemons.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294763

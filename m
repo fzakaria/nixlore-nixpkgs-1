@@ -1,30 +1,22 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.connections: fixed build
-Date: Sun, 10 Mar 2024 20:09:18 +0000
-Message-ID: <294806.patch.5bd2dfeeb521@nixpkgs.nixlore.dev>
-In-Reply-To: <294806@nixpkgs.nixlore.dev>
-References: <294806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyqt6-charts: normalize pname
+Date: Sun, 10 Mar 2024 20:09:26 +0000
+Message-ID: <294804.c1987348428@nixpkgs.nixlore.dev>
+In-Reply-To: <294804@nixpkgs.nixlore.dev>
+References: <294804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294806/commits/5bd2dfeeb52163743757da672d1e23feb89de82c
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294804#issuecomment-1987348428
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 294804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2082dff7a3a5..3cab051495bd 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -877,6 +877,7 @@ let
-     "aroma_cn"
-     "aroma_core"
-     "csodata"
-+    "connections"
-     "DiceView"
-     "MSnID"
-     "OmnipathR"
+  4 packages built:
+
+- hydrus
+- hydrus.doc
+- python311Packages.pyqt6-charts
+- python311Packages.pyqt6-charts.dist

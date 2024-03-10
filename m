@@ -1,29 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Sun, 10 Mar 2024 17:41:30 +0000
-Message-ID: <292993.rc1518913865@nixpkgs.nixlore.dev>
-In-Reply-To: <292993.rc1518384201@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev> <292993.rc1518384201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] GNOME 45 updates (2024-03-03)
+Date: Sun, 10 Mar 2024 17:55:07 +0000
+Message-ID: <292921.c1987310051@nixpkgs.nixlore.dev>
+In-Reply-To: <292921@nixpkgs.nixlore.dev>
+References: <292921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518913865
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292921#issuecomment-1987310051
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -0,0 +1,320 @@
-> [...]
-> +    passthru = let
-> +      this = self.callPackage generic args;
-> +      jitToggle = this.override {
-> +        jitSupport = !jitSupport;
-> +      };
-> +    in
-> +    {
-> +      psqlSchema = lib.versions.major version;
-
-> Yes, but I'd suggest to leave jitSupport ? null around for 1 release and raise a warning if it's not null (i.e. true/false). enableJIT should be set to jitSupport in that case, then.
-
-Did that in the last commit.
+Successfully created backport PR for `release-23.11`:
+- #294785

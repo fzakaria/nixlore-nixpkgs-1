@@ -1,53 +1,126 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] rtabmap: 0.21.0 -> 0.21.4
-Date: Sun, 10 Mar 2024 13:28:05 +0000
-Message-ID: <294736.patch.7dea79c28f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] ssh-openpgp-auth: init at 0.2.2
+Date: Sun, 10 Mar 2024 13:28:06 +0000
+Message-ID: <294736.patch.027a8565cbba@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/7dea79c28f99aa7c258c9ddd108d17328fd6941d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/027a8565cbba2572c9476e18d7ac15eeb49cdcbe
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://codeberg.org/wiktor/ssh-openpgp-auth
 ---
- pkgs/applications/video/rtabmap/default.nix | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+ pkgs/by-name/ss/ssh-openpgp-auth/generic.nix | 82 ++++++++++++++++++++
+ pkgs/by-name/ss/ssh-openpgp-auth/package.nix | 10 +++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ss/ssh-openpgp-auth/generic.nix
+ create mode 100644 pkgs/by-name/ss/ssh-openpgp-auth/package.nix
 
-diff --git a/pkgs/applications/video/rtabmap/default.nix b/pkgs/applications/video/rtabmap/default.nix
-index c25d89ea2375..1147d1ef1d94 100644
---- a/pkgs/applications/video/rtabmap/default.nix
-+++ b/pkgs/applications/video/rtabmap/default.nix
-@@ -27,28 +27,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rtabmap";
--  version = "0.21.0";
-+  version = "0.21.4";
- 
-   src = fetchFromGitHub {
-     owner = "introlab";
-     repo = "rtabmap";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1xb8O3VrErldid2OgAUMG28mSUO7QBUsPuSz8p03tSI";
-+    hash = "sha256-HrIATYRuhFfTlO4oTRZo7CM30LFVyatZJON31Fe4HTQ=";
-   };
- 
--  patches = [
--    # Fix build with g2o 20230806
--    (fetchpatch {
--      url = "https://github.com/introlab/rtabmap/commit/85cc6fe3c742855ad16c8442895e12dbb10b6e8b.patch";
--      hash = "sha256-P6GkYKCNwe9dgZdgF/oEhgjA3bJnwXFWJCPoyIknQCo=";
--    })
--    # Fix typo in previous patch
--    (fetchpatch {
--      url = "https://github.com/introlab/rtabmap/commit/c4e94bcdc31b859c1049724dbb7671e4597d86de.patch";
--      hash = "sha256-1btkV4/y+bnF3xEVqlUy/9F6BoANeTOEJjZLmRzG3iA=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook wrapGAppsHook ];
-   buildInputs = [
-     ## Required
+diff --git a/pkgs/by-name/ss/ssh-openpgp-auth/generic.nix b/pkgs/by-name/ss/ssh-openpgp-auth/generic.nix
+new file mode 100644
+index 000000000000..5fadd5798ae8
+--- /dev/null
++++ b/pkgs/by-name/ss/ssh-openpgp-auth/generic.nix
+@@ -0,0 +1,82 @@
++# This file is based upon upstream's package.nix shared among both
++# "ssh-openpgp-auth" and "sshd-openpgpg-auth"
++{ lib
++, rustPlatform
++, fetchFromGitea
++, pkg-config
++, just
++, rust-script
++, installShellFiles
++, bzip2
++, nettle
++, openssl
++, sqlite
++, stdenv
++, darwin
++, openssh
++# Arguments not supplied by callPackage
++, pname , version , srcHash , cargoHash, metaDescription
++}:
++
++rustPlatform.buildRustPackage {
++  inherit pname version;
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "wiktor";
++    repo = "ssh-openpgp-auth";
++    # See also: https://codeberg.org/wiktor/ssh-openpgp-auth/pulls/92#issuecomment-1635274
++    rev = "${pname}/${version}";
++    hash = srcHash;
++  };
++  buildAndTestSubdir = pname;
++  inherit cargoHash;
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++    just
++    rust-script
++    installShellFiles
++  ];
++  # Otherwise just's build, check and install phases take precedence over
++  # buildRustPackage's phases.
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++  dontUseJustInstall = true;
++
++  postInstall = ''
++    export HOME=$(mktemp -d)
++    just generate manpages ${pname} $out/share/man/man1
++    just generate shell_completions ${pname} shell_completions
++    installShellCompletion --cmd ${pname} \
++      --bash shell_completions/${pname}.bash \
++      --fish shell_completions/${pname}.fish \
++      --zsh  shell_completions/_${pname}
++  '';
++
++
++  buildInputs = [
++    nettle
++    openssl
++    sqlite
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk_11_0.frameworks.CoreFoundation
++    darwin.apple_sdk_11_0.frameworks.IOKit
++    darwin.apple_sdk_11_0.frameworks.Security
++    darwin.apple_sdk_11_0.frameworks.SystemConfiguration
++  ];
++
++  doCheck = true;
++  nativeCheckInputs = [
++    openssh
++  ];
++
++  meta = with lib; {
++    description = metaDescription;
++    homepage = "https://codeberg.org/wiktor/ssh-openpgp-auth";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ doronbehar ];
++    mainProgram = pname;
++  };
++}
+diff --git a/pkgs/by-name/ss/ssh-openpgp-auth/package.nix b/pkgs/by-name/ss/ssh-openpgp-auth/package.nix
+new file mode 100644
+index 000000000000..53509cc0d05c
+--- /dev/null
++++ b/pkgs/by-name/ss/ssh-openpgp-auth/package.nix
+@@ -0,0 +1,10 @@
++{ callPackage }:
++
++callPackage ./generic.nix {
++  pname = "ssh-openpgp-auth";
++  version = "0.2.2";
++  srcHash = "sha256-5ew6jT6Zr54QYaWFQIGYXd8sqC3yHHZjPfoaCossm8o=";
++  cargoHash = "sha256-/k/XAp7PHIJaJWf4Oa1JC1mMSR5pyeM4SSPCcr77cAg=";
++  metaDescription =
++    "Command-line tool that provides client-side functionality to transparently verify the identity of remote SSH hosts";
++}

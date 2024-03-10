@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "cmspam" <cmspam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: infrastructure cleanup
-Date: Sat, 09 Mar 2024 15:34:49 +0000
-Message-ID: <290351.merged.1709998489@nixpkgs.nixlore.dev>
-In-Reply-To: <290351@nixpkgs.nixlore.dev>
-References: <290351@nixpkgs.nixlore.dev>
+Subject: Re: Incus: does not include openvswitch in path
+Date: Sun, 10 Mar 2024 14:54:28 +0000
+Message-ID: <290427.c1987259662@nixpkgs.nixlore.dev>
+In-Reply-To: <290427@nixpkgs.nixlore.dev>
+References: <290427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290351
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290427#issuecomment-1987259662
+X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 445b240555379492fa6ca5caf8b535a868249fda.
+I have created a pull request to resolve the path issues.
+
+https://github.com/NixOS/nixpkgs/pull/294754

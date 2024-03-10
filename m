@@ -1,51 +1,68 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-cola: 4.5.0 -> 4.6.1
-Date: Sun, 10 Mar 2024 20:10:14 +0000
-Message-ID: <294807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-cola: format file
+Date: Sun, 10 Mar 2024 20:10:15 +0000
+Message-ID: <294807.patch.ac249df6b0d3@nixpkgs.nixlore.dev>
+In-Reply-To: <294807@nixpkgs.nixlore.dev>
+References: <294807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807/commits/ac249df6b0d3980b1fc15f128882c4f2b65c3532
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade of git-cola.
-
-`pyproject = true;` is needed because `setup.py` was removed from the project. See https://github.com/git-cola/git-cola/commit/24c343c88b556af3dc125385218c068894d0b9fd
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-cola/default.nix   | 35 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294807
-base-commit: bf8462aeba50cc753971480f613fbae0747cffc0
+diff --git a/pkgs/applications/version-management/git-cola/default.nix b/pkgs/applications/version-management/git-cola/default.nix
+index a8d8cb8b7983..5f5da02c7b36 100644
+--- a/pkgs/applications/version-management/git-cola/default.nix
++++ b/pkgs/applications/version-management/git-cola/default.nix
+@@ -1,4 +1,12 @@
+-{ stdenv, lib, fetchFromGitHub, python3Packages, gettext, git, qt5, gitUpdater }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, python3Packages
++, gettext
++, git
++, qt5
++, gitUpdater
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "git-cola";
+@@ -11,10 +19,27 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-HORGtpiZGWpeRDhr4E9KW5LSAD6r74l7rl6RhhVtiJo=";
+   };
+ 
+-  buildInputs = lib.optionals stdenv.isLinux [ qt5.qtwayland ];
+-  propagatedBuildInputs = with python3Packages; [ git pyqt5 qtpy send2trash ];
+-  nativeBuildInputs = with python3Packages; [ setuptools-scm gettext qt5.wrapQtAppsHook ];
+-  nativeCheckInputs = with python3Packages; [ git pytestCheckHook ];
++  buildInputs = lib.optionals stdenv.isLinux [
++    qt5.qtwayland
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    git
++    pyqt5
++    qtpy
++    send2trash
++  ];
++
++  nativeBuildInputs = with python3Packages; [
++    setuptools-scm
++    gettext
++    qt5.wrapQtAppsHook
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    git
++    pytestCheckHook
++  ];
+ 
+   disabledTestPaths = [
+     "qtpy/"

@@ -1,20 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap{,-splitter}: make deterministic add missing phase hook calls
-Date: Sun, 10 Mar 2024 16:03:20 +0000
-Message-ID: <294708.c1987279317@nixpkgs.nixlore.dev>
-In-Reply-To: <294708@nixpkgs.nixlore.dev>
-References: <294708@nixpkgs.nixlore.dev>
+Subject: Re: error: builder for '/nix/store/8r6hvk43z84ccdf3ir01pvc2xqjcwj6a-vesktop-0.4.4.drv' failed with exit code 1;
+Date: Sun, 10 Mar 2024 16:04:54 +0000
+Message-ID: <294683.c1987279826@nixpkgs.nixlore.dev>
+In-Reply-To: <294683@nixpkgs.nixlore.dev>
+References: <294683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294708#issuecomment-1987279317
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294683#issuecomment-1987279826
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294708` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- mkgmap
-- mkgmap-splitter
+duplicate of #293083

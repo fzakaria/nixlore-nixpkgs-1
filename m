@@ -1,30 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extractpdfmark: init at 1.1.1
-Date: Sun, 10 Mar 2024 17:21:47 +0000
-Message-ID: <294768.rc1518902815@nixpkgs.nixlore.dev>
-In-Reply-To: <294768.patch.4f78d39ea152@nixpkgs.nixlore.dev>
-References: <294768@nixpkgs.nixlore.dev> <294768.patch.4f78d39ea152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
+Date: Sun, 10 Mar 2024 17:29:50 +0000
+Message-ID: <294622.rc1518903985@nixpkgs.nixlore.dev>
+In-Reply-To: <294622.rc1518874356@nixpkgs.nixlore.dev>
+References: <294622@nixpkgs.nixlore.dev> <294622.rc1518874356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294768#discussion_r1518902815
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1518903985
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/extractpdfmark/package.nix b/pkgs/by-name/ex/extractpdfmark/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/xe/xephem/package.nix b/pkgs/by-name/xe/xephem/package.nix
+> @@ -0,0 +1,66 @@
 > [...]
+> +    openssl
+> +    groff
+> +    xorg.libXmu
+> +    xorg.libXext
+> +    xorg.libXt
+> +  ];
 > +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/trueroad/extractpdfmark";
-> +    description = "Extract page mode and named destinations as PDFmark from PDF";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = [ maintainers.samueltardieu ];
+> +  nativeBuildInputs = [ copyDesktopItems ];
 
-```suggestion
-    maintainers = [ maintainers.samueltardieu ];
-    mainProgram = "extractpdfmark";
-```
+Out of curiosity, what's it for?

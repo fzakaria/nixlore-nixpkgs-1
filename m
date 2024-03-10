@@ -1,47 +1,323 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xemu: refactor
-Date: Sun, 10 Mar 2024 15:44:37 +0000
-Message-ID: <294762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xemu: migrate to by-name
+Date: Sun, 10 Mar 2024 15:44:38 +0000
+Message-ID: <294762.patch.f2b7738e2612@nixpkgs.nixlore.dev>
+In-Reply-To: <294762@nixpkgs.nixlore.dev>
+References: <294762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294762/commits/f2b7738e26120a06d921f20ec0a5ae9da9b36c9c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/xemu/default.nix | 138 -------------------
+ pkgs/by-name/xe/xemu/package.nix             | 138 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   2 -
+ 3 files changed, 138 insertions(+), 140 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/xemu/default.nix
+ create mode 100644 pkgs/by-name/xe/xemu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294762
-base-commit: 12c48ad46436c0c3348c20c69e8dd1bef64efdb4
+diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
+deleted file mode 100644
+index 08cac956b5a1..000000000000
+--- a/pkgs/applications/emulators/xemu/default.nix
++++ /dev/null
+@@ -1,138 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, SDL2
+-, SDL2_image
+-, copyDesktopItems
+-, gettext
+-, glib
+-, gtk3
+-, libGLU
+-, libdrm
+-, libepoxy
+-, libpcap
+-, libsamplerate
+-, libslirp
+-, makeDesktopItem
+-, mesa
+-, meson
+-, ninja
+-, openssl
+-, perl
+-, pkg-config
+-, python3
+-, vte
+-, which
+-, wrapGAppsHook
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xemu";
+-  version = "0.7.120";
+-
+-  src = fetchFromGitHub {
+-    owner = "xemu-project";
+-    repo = "xemu";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-FFxYp53LLDOPZ1Inr70oyQXhNjJO23G+gNmXd/lvrYs=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    meson
+-    ninja
+-    perl
+-    pkg-config
+-    python3
+-    python3.pkgs.pyyaml
+-    which
+-    wrapGAppsHook
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-    SDL2_image
+-    gettext
+-    glib
+-    gtk3
+-    libGLU
+-    libdrm
+-    libepoxy
+-    libpcap
+-    libsamplerate
+-    libslirp
+-    mesa
+-    openssl
+-    vte
+-  ];
+-
+-  separateDebugInfo = true;
+-
+-  dontUseMesonConfigure = true;
+-
+-  setOutputFlags = false;
+-
+-  configureFlags = [
+-    "--disable-strip"
+-    "--meson=meson"
+-    "--target-list=i386-softmmu"
+-    "--disable-werror"
+-  ];
+-
+-  buildFlags = [ "qemu-system-i386" ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "xemu";
+-      desktopName = "xemu";
+-      exec = "xemu";
+-      icon = "xemu";
+-    })
+-  ];
+-
+-  preConfigure = ''
+-    patchShebangs .
+-    configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
+-    substituteInPlace ./scripts/xemu-version.sh \
+-      --replace 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
+-    # When the data below can't be obtained through git, the build process tries
+-    # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
+-    echo '${finalAttrs.version}' > XEMU_VERSION
+-  '';
+-
+-  preBuild = ''
+-    cd build
+-    substituteInPlace ./build.ninja --replace /usr/bin/env $(which env)
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 -T qemu-system-i386 $out/bin/xemu
+-  '' +
+-  # Generate code to install the icons
+-  (lib.concatMapStringsSep ";\n"
+-    (res:
+-      "install -Dm644 -T ../ui/icons/xemu_${res}.png $out/share/icons/hicolor/${res}/apps/xemu.png")
+-    [ "16x16" "24x24" "32x32" "48x48" "128x128" "256x256" "512x512" ]) +
+-  ''
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    homepage = "https://xemu.app/";
+-    description = "Original Xbox emulator";
+-    longDescription = ''
+-      A free and open-source application that emulates the original Microsoft
+-      Xbox game console, enabling people to play their original Xbox games on
+-      Windows, macOS, and Linux systems.
+-    '';
+-    changelog = "https://github.com/xemu-project/xemu/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres genericnerdyusername ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "xemu";
+-  };
+-})
+diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+new file mode 100644
+index 000000000000..08cac956b5a1
+--- /dev/null
++++ b/pkgs/by-name/xe/xemu/package.nix
+@@ -0,0 +1,138 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, SDL2
++, SDL2_image
++, copyDesktopItems
++, gettext
++, glib
++, gtk3
++, libGLU
++, libdrm
++, libepoxy
++, libpcap
++, libsamplerate
++, libslirp
++, makeDesktopItem
++, mesa
++, meson
++, ninja
++, openssl
++, perl
++, pkg-config
++, python3
++, vte
++, which
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xemu";
++  version = "0.7.120";
++
++  src = fetchFromGitHub {
++    owner = "xemu-project";
++    repo = "xemu";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-FFxYp53LLDOPZ1Inr70oyQXhNjJO23G+gNmXd/lvrYs=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    meson
++    ninja
++    perl
++    pkg-config
++    python3
++    python3.pkgs.pyyaml
++    which
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_image
++    gettext
++    glib
++    gtk3
++    libGLU
++    libdrm
++    libepoxy
++    libpcap
++    libsamplerate
++    libslirp
++    mesa
++    openssl
++    vte
++  ];
++
++  separateDebugInfo = true;
++
++  dontUseMesonConfigure = true;
++
++  setOutputFlags = false;
++
++  configureFlags = [
++    "--disable-strip"
++    "--meson=meson"
++    "--target-list=i386-softmmu"
++    "--disable-werror"
++  ];
++
++  buildFlags = [ "qemu-system-i386" ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "xemu";
++      desktopName = "xemu";
++      exec = "xemu";
++      icon = "xemu";
++    })
++  ];
++
++  preConfigure = ''
++    patchShebangs .
++    configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
++    substituteInPlace ./scripts/xemu-version.sh \
++      --replace 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
++    # When the data below can't be obtained through git, the build process tries
++    # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
++    echo '${finalAttrs.version}' > XEMU_VERSION
++  '';
++
++  preBuild = ''
++    cd build
++    substituteInPlace ./build.ninja --replace /usr/bin/env $(which env)
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 -T qemu-system-i386 $out/bin/xemu
++  '' +
++  # Generate code to install the icons
++  (lib.concatMapStringsSep ";\n"
++    (res:
++      "install -Dm644 -T ../ui/icons/xemu_${res}.png $out/share/icons/hicolor/${res}/apps/xemu.png")
++    [ "16x16" "24x24" "32x32" "48x48" "128x128" "256x256" "512x512" ]) +
++  ''
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://xemu.app/";
++    description = "Original Xbox emulator";
++    longDescription = ''
++      A free and open-source application that emulates the original Microsoft
++      Xbox game console, enabling people to play their original Xbox games on
++      Windows, macOS, and Linux systems.
++    '';
++    changelog = "https://github.com/xemu-project/xemu/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres genericnerdyusername ];
++    platforms = lib.platforms.linux;
++    mainProgram = "xemu";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a8f0f5f46101..fd8ddc0f8139 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2833,8 +2833,6 @@ with pkgs;
+ 
+   xcpc = callPackage ../applications/emulators/xcpc { };
+ 
+-  xemu = callPackage ../applications/emulators/xemu { };
+-
+   yapesdl = callPackage ../applications/emulators/yapesdl { };
+ 
+   zsnes = pkgsi686Linux.callPackage ../applications/emulators/zsnes { };

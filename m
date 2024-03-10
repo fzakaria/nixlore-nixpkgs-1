@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gnome-online-accounts 3.48` is incompatible with `libxml2 2.12`
-Date: Sun, 10 Mar 2024 16:59:10 +0000
-Message-ID: <294711.c1987294353@nixpkgs.nixlore.dev>
-In-Reply-To: <294711@nixpkgs.nixlore.dev>
-References: <294711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-online-accounts: Fix crash with libxml 2.12
+Date: Sun, 10 Mar 2024 16:59:48 +0000
+Message-ID: <294770.r1926585748@nixpkgs.nixlore.dev>
+In-Reply-To: <294770@nixpkgs.nixlore.dev>
+References: <294770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294711#issuecomment-1987294353
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294770#pullrequestreview-1926585748
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably cannot pin libxml since it is pretty pervasive in the closure. Cherry-picking is easy here: https://github.com/NixOS/nixpkgs/pull/294770
+Approved.
+
+Diff looks good. Thankfully no need for backports as 23.11 is on libxml 2.11
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>

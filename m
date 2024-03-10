@@ -1,65 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v8: pull upstream fix for `gcc-13`
-Date: Sun, 10 Mar 2024 17:45:23 +0000
-Message-ID: <294782.patch.4ef81aa1907b@nixpkgs.nixlore.dev>
-In-Reply-To: <294782@nixpkgs.nixlore.dev>
-References: <294782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.chameleon: propagate importlib-metadata
+Date: Sun, 10 Mar 2024 17:45:28 +0000
+Message-ID: <294767.merged.1710092728@nixpkgs.nixlore.dev>
+In-Reply-To: <294767@nixpkgs.nixlore.dev>
+References: <294767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294782/commits/4ef81aa1907bfa9fb35d196184b9f6b9defedcb8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294767
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails against `gcc-13` as:
-
-    ../../src/base/logging.h:154:26: error: 'uint16_t' was not declared in this scope
-      154 |                          uint16_t> >;
-          |                          ^~~~~~~~
----
- pkgs/development/libraries/v8/default.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix           | 4 ++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-index 7edf2cdf7c46..6d9758f75a40 100644
---- a/pkgs/development/libraries/v8/default.nix
-+++ b/pkgs/development/libraries/v8/default.nix
-@@ -79,6 +79,14 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./darwin.patch
-+
-+    # gcc-13 build fix for mixxign <cstdint> includes
-+    (fetchpatch {
-+      name = "gcc-13.patch";
-+      url  = "https://chromium.googlesource.com/v8/v8/+/c2792e58035fcbaa16d0cb70998852fbeb5df4cc^!?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-hoPAkSaCmzXflPFXaKUwVPLECMpt6N6/8m8mBSTAHbU=";
-+    })
-   ];
- 
-   src = v8Src;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae6de2f99b33..5cfd603271dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25140,7 +25140,7 @@ with pkgs;
- 
-   ucommon = callPackage ../development/libraries/ucommon { };
- 
--  v8 = pin-to-gcc12-if-gcc13 (callPackage ../development/libraries/v8 (
-+  v8 = callPackage ../development/libraries/v8 (
-     let
-       stdenv' = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "16"
-         then overrideLibcxx llvmPackages_15.stdenv
-@@ -25149,7 +25149,7 @@ with pkgs;
-     {
-       stdenv = if stdenv'.isDarwin then overrideSDK stdenv' "11.0" else stdenv';
-     }
--  ));
-+  );
- 
-   intel-vaapi-driver = callPackage ../development/libraries/intel-vaapi-driver { };
- 
+Merged into master as 3fe65f39280c5360f00c8e7f760597708cb20920.

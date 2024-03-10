@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nebula: default to port 0 for hosts other than lighthouse/relay
-Date: Sun, 10 Mar 2024 04:01:04 +0000
-Message-ID: <280836.merged.1710043264@nixpkgs.nixlore.dev>
-In-Reply-To: <280836@nixpkgs.nixlore.dev>
-References: <280836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: fix build without bluez support
+Date: Sun, 10 Mar 2024 10:49:40 +0000
+Message-ID: <280730.c1987182236@nixpkgs.nixlore.dev>
+In-Reply-To: <280730@nixpkgs.nixlore.dev>
+References: <280730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280836
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280730#issuecomment-1987182236
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a4a70ca31c735d64ec9c38b7c9e83c22ed15735.
+Looks good. Mind to rebase?

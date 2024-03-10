@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 2.28.0 -> 2.29.0
-Date: Sun, 10 Mar 2024 14:47:43 +0000
-Message-ID: <294727.merged.1710082063@nixpkgs.nixlore.dev>
-In-Reply-To: <294727@nixpkgs.nixlore.dev>
-References: <294727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "stdenv: log build hooks as they run"
+Date: Sun, 10 Mar 2024 14:47:45 +0000
+Message-ID: <294625.c1987257669@nixpkgs.nixlore.dev>
+In-Reply-To: <294625@nixpkgs.nixlore.dev>
+References: <294625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294727
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294625#issuecomment-1987257669
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5036fdfeea8cd2412b498a0c2c784d28cbc8f666.
+Ah, yeah sorry I realized later I misunderstood the issue. Regressing nix-shell -p is definitely a bit of an ouchie. 
+
+There's sneaky stuff that can be done to the logs that can help though, we'll see how that shakes out in the next iteration.

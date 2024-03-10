@@ -1,22 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyqt6-charts: normalize pname
-Date: Sun, 10 Mar 2024 20:09:26 +0000
-Message-ID: <294804.c1987348428@nixpkgs.nixlore.dev>
-In-Reply-To: <294804@nixpkgs.nixlore.dev>
-References: <294804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hg-git: 1.1.0 -> 1.1.1
+Date: Sun, 10 Mar 2024 20:09:48 +0000
+Message-ID: <294659.merged.1710101388@nixpkgs.nixlore.dev>
+In-Reply-To: <294659@nixpkgs.nixlore.dev>
+References: <294659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294804#issuecomment-1987348428
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294659
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- hydrus
-- hydrus.doc
-- python311Packages.pyqt6-charts
-- python311Packages.pyqt6-charts.dist
+Merged into master as 47967616d4e5deff429cee5ae1001a7cda99e2b9.

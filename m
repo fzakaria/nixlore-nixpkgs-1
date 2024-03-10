@@ -1,40 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/8]_colord-gtk:_0.3.0_=E2=86=92_0.3.1?=
-Date: Sun, 10 Mar 2024 17:42:58 +0000
-Message-ID: <294781.patch.41da6691b61f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/8]_evolution:_3.50.3_=E2=86=92_3.50.4?=
+Date: Sun, 10 Mar 2024 17:42:59 +0000
+Message-ID: <294781.patch.6842fe379a46@nixpkgs.nixlore.dev>
 In-Reply-To: <294781@nixpkgs.nixlore.dev>
 References: <294781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781/commits/41da6691b61f50aea53b318570d8dce201e93369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781/commits/6842fe379a46da87b4c7bf0ae89b9788ccde0fcd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hughsie/colord-gtk/compare/0.3.0...0.3.1
-(cherry picked from commit a2cb4080a480325071b88aa867137410fc80d486)
+https://gitlab.gnome.org/GNOME/evolution/-/compare/3.50.3...3.50.4
+(cherry picked from commit 85bb533a97d8280b415cab625f9dcfbc616f7ee4)
 ---
- pkgs/tools/misc/colord-gtk/default.nix | 4 ++--
+ .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/colord-gtk/default.nix b/pkgs/tools/misc/colord-gtk/default.nix
-index 1e66ab3ba00d..decca87739ae 100644
---- a/pkgs/tools/misc/colord-gtk/default.nix
-+++ b/pkgs/tools/misc/colord-gtk/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index c6736980c3d9..a92f7b86c00b 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -44,11 +44,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "colord-gtk";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "evolution";
+-  version = "3.50.3";
++  version = "3.50.4";
  
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/colord/releases/${pname}-${version}.tar.xz";
--    sha256 = "uUZmVtZtmm/7wt0E+pHI9q9Ra/nvqstpdE7sD1bzwdA=";
-+    sha256 = "wXa4ibdWMKF/Tj1+8kwJo+EjaOYzSWCHRZyLU6w6Ei0=";
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-s1SjsFzRmWSjya2k7m4RsCzI25JtiB7ww30FmzAd/KQ=";
++    sha256 = "sha256-4PlVyhTfsbLhaC/PoYFqA8EUuBYZmPls+daBpqOEJpg=";
    };
  
    nativeBuildInputs = [

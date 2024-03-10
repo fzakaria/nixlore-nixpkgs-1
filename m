@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGitHub: re-fetch upon version changes
-Date: Sun, 10 Mar 2024 20:50:38 +0000
-Message-ID: <294068.c1987358150@nixpkgs.nixlore.dev>
-In-Reply-To: <294068@nixpkgs.nixlore.dev>
-References: <294068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 1.10.59 -> 1.10.60
+Date: Sun, 10 Mar 2024 20:51:24 +0000
+Message-ID: <294115.c1987358316@nixpkgs.nixlore.dev>
+In-Reply-To: <294115@nixpkgs.nixlore.dev>
+References: <294115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294068#issuecomment-1987358150
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294115#issuecomment-1987358316
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: Manual run on my `x86_64-linux` NixOS laptop succeeded.
-
-Command: `nix-build --arg pkgs "import ./. {}" ./lib/tests/release.nix --no-out-link`
+@drupol I undrafted it again, because this is now only a package update. I undid the move to the by-name directory.

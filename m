@@ -1,23 +1,20 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: 1.109.0 -> 1.114.0
-Date: Sun, 10 Mar 2024 15:57:47 +0000
-Message-ID: <292611.c1987277733@nixpkgs.nixlore.dev>
-In-Reply-To: <292611@nixpkgs.nixlore.dev>
-References: <292611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Sun, 10 Mar 2024 16:14:51 +0000
+Message-ID: <292993.c1987282612@nixpkgs.nixlore.dev>
+In-Reply-To: <292993@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292611#issuecomment-1987277733
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-1987282612
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news!
+> To make this work, we will have to split the commit into two commits
 
-Result of `nixpkgs-review pr 292611 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on `aarch64-linux`
+Hmm, there's really no other way to trick git into detecting the change otherwise? :/ 
 
-  1 package built:
-
-- pulsar
-
-Thank you for the help! I know how to build aarch64 now haha!
+I mean, we're trading the ability to bisect postgresql here.
+That said, I think it should be possible to fix the issue with the other rename by `callPackage`ing `postgresql/generic.nix` in the first commit, right?

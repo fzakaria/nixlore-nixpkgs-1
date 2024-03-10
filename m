@@ -1,58 +1,55 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimpPlugins.gap: 2.6.0 -> 2.6.0-unstable-2023-05-20
-Date: Sun, 10 Mar 2024 11:57:25 +0000
-Message-ID: <294710.patch.6814bef1edd8@nixpkgs.nixlore.dev>
-In-Reply-To: <294710@nixpkgs.nixlore.dev>
-References: <294710@nixpkgs.nixlore.dev>
+Subject: `gnome-online-accounts 3.48` is incompatible with `libxml2 2.12`
+Date: Sun, 10 Mar 2024 12:05:54 +0000
+Message-ID: <294711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294710/commits/6814bef1edd88dc31eea863320fffc2cd00738c5
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294711
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/294707
+### Describe the bug
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+`gnome-online-accounts` crashes on startup if a Microsoft exchange account is configured. See https://gitlab.gnome.org/GNOME/libxml2/-/issues/702
+
+### Steps To Reproduce
+
+Register an EWS account in `gnome-control-center`.
+
+### Expected behavior
+
+`gnome-online-accounts` does not crash.
+
+### Notify maintainers
+
+`gnome-online-accounts` needs to be bumped to `3.49`.
+
+@bobby285271
+@hedning
+@jtojnar
+@dasj19
+@amaxine
+
+### Metadata
+```console
+$ nix run -- nixpkgs#nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.6, NixOS, 24.05 (Uakari), 24.05.20240224.73de017`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(pjungkamp): `""`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/gzv0nsm8d5js3wzq2mr1sv9lfp1iyail-source`
+```
 ---
- .../graphics/gimp/plugins/default.nix           | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 4ef13e7ad312..16d5ab6d33c1 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -5,7 +5,7 @@
- { config, lib, pkgs }:
- 
- let
--  inherit (pkgs) stdenv fetchurl fetchpatch pkg-config intltool glib fetchFromGitHub;
-+  inherit (pkgs) stdenv fetchurl fetchpatch pkg-config intltool glib fetchFromGitHub fetchFromGitLab;
- in
- 
- lib.makeScope pkgs.newScope (self:
-@@ -111,13 +111,18 @@ in
-        Video
-     */
-     pname = "gap";
--    version = "2.6.0";
--
--    src = fetchurl {
--      url = "https://ftp.gimp.org/pub/gimp/plug-ins/v2.6/gap/gimp-gap-2.6.0.tar.bz2";
--      sha256 = "1jic7ixcmsn4kx2cn32nc5087rk6g8xsrz022xy11yfmgvhzb0ql";
-+    version = "2.6.0-unstable-2023-05-20";
-+
-+    src = fetchFromGitLab {
-+      domain = "gitlab.gnome.org";
-+      owner = "Archive";
-+      repo = "gimp-gap";
-+      rev = "b2aa06cc7ee4ae1938f14640fe46b75ef5b15982";
-+      hash = "sha256-q5TgCy0+iIfxyqJRXsKxiFrWMFSzBqC0SA9MBGTHXcA=";
-     };
- 
-+    nativeBuildInputs = with pkgs; [autoreconfHook];
-+
-     hardeningDisable = [ "format" ];
- 
-     env = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294711

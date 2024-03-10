@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idb-companion: init at 1.1.8
-Date: Sun, 10 Mar 2024 06:29:20 +0000
-Message-ID: <290932.rc1518732595@nixpkgs.nixlore.dev>
-In-Reply-To: <290932.patch.94e2f842c512@nixpkgs.nixlore.dev>
-References: <290932@nixpkgs.nixlore.dev> <290932.patch.94e2f842c512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
+Date: Sun, 10 Mar 2024 13:35:45 +0000
+Message-ID: <290949.c1987234107@nixpkgs.nixlore.dev>
+In-Reply-To: <290949@nixpkgs.nixlore.dev>
+References: <290949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290932#discussion_r1518732595
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-1987234107
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/id/idb-companion/package.nix b/pkgs/by-name/id/idb-companion/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A powerful command line tool for automating iOS simulators and devices";
-> +    homepage = "https://github.com/facebook/idb";
-> +    license = licenses.mit;
-> +    platforms = platforms.darwin;
-> +    mainProgram = "idb-companion";
-
-```suggestion
-    mainProgram = "idb_companion";
-```
+I submitted an issue regarding MEGAsync: https://github.com/meganz/MEGAsync/issues/910

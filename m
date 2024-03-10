@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] linuxKernel.packages.linux_6_7_hardened.r8125: 9.011.01 -> 9.012.03
-Date: Sun, 10 Mar 2024 13:28:19 +0000
-Message-ID: <294736.patch.182b7a4ffe96@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] xmake: 2.8.7 -> 2.8.8
+Date: Sun, 10 Mar 2024 13:28:20 +0000
+Message-ID: <294736.patch.3f0f919ce272@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/182b7a4ffe965ba26c81d2c38b0f7ef5b5961f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/3f0f919ce2722ee16518eeb84b81c8c95f9ca396
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/r8125/default.nix | 4 ++--
+ pkgs/development/tools/build-managers/xmake/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-index 4517cb29e75a..1c261355954a 100644
---- a/pkgs/os-specific/linux/r8125/default.nix
-+++ b/pkgs/os-specific/linux/r8125/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   pname = "r8125";
-   # On update please verify (using `diff -r`) that the source matches the
-   # realtek version.
--  version = "9.011.01";
-+  version = "9.012.03";
+diff --git a/pkgs/development/tools/build-managers/xmake/default.nix b/pkgs/development/tools/build-managers/xmake/default.nix
+index b6d2f8ab6909..82d2fe7cf346 100644
+--- a/pkgs/development/tools/build-managers/xmake/default.nix
++++ b/pkgs/development/tools/build-managers/xmake/default.nix
+@@ -12,11 +12,11 @@
  
-   # This is a mirror. The original website[1] doesn't allow non-interactive
-   # downloads, instead emailing you a download link.
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     owner = "louistakepillz";
-     repo = "r8125";
-     rev = version;
--    sha256 = "sha256-QV1DKkWVtqcnuqgAdJnPpj6Z6ch+lw61zpouXKlyfqQ=";
-+    sha256 = "sha256-+CrxvKB96QOcOo87McZOt/XUhriTtTV8jTQgpBG3ejs=";
+ stdenv.mkDerivation rec {
+   pname = "xmake";
+-  version = "2.8.7";
++  version = "2.8.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/xmake-io/xmake/releases/download/v${version}/xmake-v${version}.tar.gz";
+-    hash = "sha256-jHqMb3ex/BcF54ViTpoelEcWhEqDeP7Oc0HeJ7mfC4k=";
++    hash = "sha256-UJFlQJleO59K1xr3Gy0Zh751SkaNGzGZxE5CWyMv0KM=";
    };
  
-   hardeningDisable = [ "pic" ];
+   nativeBuildInputs = [

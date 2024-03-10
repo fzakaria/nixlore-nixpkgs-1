@@ -1,17 +1,17 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gamescope`: `bwrap: Can't chdir to /etc/nixos/desktop: No such file or directory`
-Date: Sun, 10 Mar 2024 22:44:29 +0000
-Message-ID: <293339.c1987388137@nixpkgs.nixlore.dev>
-In-Reply-To: <293339@nixpkgs.nixlore.dev>
-References: <293339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudcompare: creation of .desktop entry
+Date: Sun, 10 Mar 2024 23:21:06 +0000
+Message-ID: <293291.r1926725016@nixpkgs.nixlore.dev>
+In-Reply-To: <293291@nixpkgs.nixlore.dev>
+References: <293291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293339#issuecomment-1987388137
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293291#pullrequestreview-1926725016
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried with `gamescope.enable` instead of `steam.gamescopeSession`?
+Approved.
 
-The latter is meant to launch gamescope has a full window manager/compositor with steam as the sole executable, where you seem to want to use it inside an alternate/existing compositor to be launched within steam.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

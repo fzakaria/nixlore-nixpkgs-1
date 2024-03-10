@@ -1,35 +1,44 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] maintainers: add Guanran928
-Date: Sun, 10 Mar 2024 13:28:11 +0000
-Message-ID: <294736.patch.ae9871e95079@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] clash-verge-rev: init at 1.5.4
+Date: Sun, 10 Mar 2024 13:28:12 +0000
+Message-ID: <294736.patch.27537414b0cc@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/ae9871e95079b0c4719dc2d5cfd749e908f2e787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/27537414b0cc40458fcf16e6efd1d4d327d8395a
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cl/clash-verge-rev/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clash-verge-rev/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 681e68781e55..f174f302c323 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7427,6 +7427,12 @@
-     githubId = 21156405;
-     name = "GuangTao Zhang";
-   };
-+  Guanran928 = {
-+    email = "guanran928@outlook.com";
-+    github = "Guanran928";
-+    githubId = 68757440;
-+    name = "Guanran928";
+diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
+new file mode 100644
+index 000000000000..d415428e7299
+--- /dev/null
++++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
+@@ -0,0 +1,19 @@
++{ lib
++, clash-verge
++, fetchurl
++}:
++
++clash-verge.overrideAttrs (old: rec {
++  pname = "clash-verge-rev";
++  version = "1.5.4";
++
++  src = fetchurl {
++    url = "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/clash-verge_${version}_amd64.deb";
++    hash = "sha256-UJYLfefgUASBmh0gyNmjsWdAadluKhwaXZL1wlVlbjU=";
 +  };
-   guekka = {
-     github = "Guekka";
-     githubId = 39066502;
++
++  meta = old.meta // (with lib; {
++    homepage = "https://github.com/clash-verge-rev/clash-verge-rev";
++    maintainers = with maintainers; [ Guanran928 ];
++  });
++})

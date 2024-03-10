@@ -1,83 +1,49 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ntfy-sh is missing settings to run securely
-Date: Sun, 10 Mar 2024 03:11:26 +0000
-Message-ID: <294637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fsuae: refactor
+Date: Sun, 10 Mar 2024 03:34:22 +0000
+Message-ID: <294638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294637
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294638
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
 
-The current configuration implementation does not allow for running ntfy-sh in a secured way.
-The default access is "open" and there is no way set some of the configuration options.
+Closes https://github.com/NixOS/nixpkgs/pull/294609
 
-https://github.com/NixOS/nixpkgs/blob/ad12944445f0b09737a1592fbd256bfbade7e790/nixos/modules/services/misc/ntfy-sh.nix#L75
+## Things done
 
-
-### Steps to reproduce
-
-This installs the packages
-
-```
-  services.ntfy-sh = {
-    enable = true;
-
-    settings = {
-      base-url = "https://example.org";
-      listen-http = "127.0.0.1:8080";
-
-      # missing settings:
-      # auth-default-access = "deny-all";
-      # behind-proxy = true;
-      # enable-login = false;
-
-    };
-  };
-```
-
-But the package is missing three important configuration settings that are mentioned in the original documentation:
-
-## Technical details
-
-https://docs.ntfy.sh/docs/config/#__tabbed_2_1
-
-```
-version: '3'
-services:
-  ntfy:
-    image: binwiederhier/ntfy
-    restart: unless-stopped
-    environment:
-      NTFY_BASE_URL: http://ntfy.example.com
-      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
-      NTFY_AUTH_FILE: /var/lib/ntfy/auth.db
-      NTFY_AUTH_DEFAULT_ACCESS: deny-all
-      NTFY_BEHIND_PROXY: true
-      NTFY_ATTACHMENT_CACHE_DIR: /var/lib/ntfy/attachments
-      NTFY_ENABLE_LOGIN: true
-    volumes:
-      - ./:/var/lib/ntfy
-    ports:
-      - 80:80
-    command: serve
-```
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.72-hardened1, NixOS, 24.05 (Uakari), 24.05.20240229.1536926`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
- ```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/294637
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294638
+base-commit: 3021170dfedcd764ce912ac0f7c0bd8f42c9bc0c

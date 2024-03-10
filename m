@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] cdxgen: 10.2.1 -> 10.2.2
-Date: Sun, 10 Mar 2024 13:26:54 +0000
-Message-ID: <294736.patch.ee7c72de9272@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] swaynotificationcenter: 0.10.0 -> 0.10.1
+Date: Sun, 10 Mar 2024 13:26:55 +0000
+Message-ID: <294736.patch.665e3000fa13@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/ee7c72de9272955abca8a07de165dd9cd5e9f0a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/665e3000fa13d6c18cfc9c1af06c97d3695cec3f
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/cdxgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/swaynotificationcenter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/cdxgen/default.nix b/pkgs/tools/security/cdxgen/default.nix
-index 858682ed27f1..ae39464b84a3 100644
---- a/pkgs/tools/security/cdxgen/default.nix
-+++ b/pkgs/tools/security/cdxgen/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
+index 2a5dd6da1935..b22c483f6177 100644
+--- a/pkgs/applications/misc/swaynotificationcenter/default.nix
++++ b/pkgs/applications/misc/swaynotificationcenter/default.nix
+@@ -30,13 +30,13 @@
  
- buildNpmPackage rec {
-   pname = "cdxgen";
--  version = "10.2.1";
-+  version = "10.2.2";
+ stdenv.mkDerivation (finalAttrs: rec {
+   pname = "SwayNotificationCenter";
+-  version = "0.10.0";
++  version = "0.10.1";
  
    src = fetchFromGitHub {
-     owner = "AppThreat";
+     owner = "ErikReider";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-X359aLnC0FAiS3pOBQsjmdik01zjZayTvwBLk3sj8ew=";
-+    sha256 = "sha256-N0vz2IaXd0cQBPcmGIdN7Z5IbPyrzSn4+enhFTe0dhI=";
+-    hash = "sha256-7O+DX4uuncUqx5zEKQprZE6tctteT6NU01V2EBHiFqA=";
++    hash = "sha256-SR3FfEit50y4XSCLh3raUoigRNXpxh0mk4qLhQ/FozM=";
    };
  
--  npmDepsHash = "sha256-1vPdKD1Ul+6hq8dYxscL4YLmefnP2zOWRtQWyO6Q0eQ=";
-+  npmDepsHash = "sha256-2JmrlKoE6iLlw8jsqi2m34npB/GJjBdvoBssAPKVvxA=";
- 
-   dontNpmBuild = true;
- 
+   # build pkg-config is required to locate the native `scdoc` input

@@ -1,55 +1,58 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimpPlugins.gap: 2.6.0 -> 2.6.0-unstable-2023-05-20
-Date: Sun, 10 Mar 2024 11:57:24 +0000
-Message-ID: <294710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimpPlugins.gap: 2.6.0 -> 2.6.0-unstable-2023-05-20
+Date: Sun, 10 Mar 2024 11:57:25 +0000
+Message-ID: <294710.patch.6814bef1edd8@nixpkgs.nixlore.dev>
+In-Reply-To: <294710@nixpkgs.nixlore.dev>
+References: <294710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294710/commits/6814bef1edd88dc31eea863320fffc2cd00738c5
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes https://github.com/NixOS/nixpkgs/issues/294707
 
-## Description of changes
-
-This is the last available version of gap, which includes many changes and improvments.
-https://gitlab.gnome.org/Archive/gimp-gap/-/blob/master/ChangeLog
-
-As I already mentioned in https://github.com/NixOS/nixpkgs/issues/294707, this version vendors old versions of ffmpeg (in this case 0.7.11) which include security vulnerabilities (see https://ffmpeg.org/security.html)
-
-Closes https://github.com/NixOS/nixpkgs/issues/294707
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../graphics/gimp/plugins/default.nix           | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294710
-base-commit: 3ba9038ccb91c57a21861a42279660fd0b171913
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 4ef13e7ad312..16d5ab6d33c1 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -5,7 +5,7 @@
+ { config, lib, pkgs }:
+ 
+ let
+-  inherit (pkgs) stdenv fetchurl fetchpatch pkg-config intltool glib fetchFromGitHub;
++  inherit (pkgs) stdenv fetchurl fetchpatch pkg-config intltool glib fetchFromGitHub fetchFromGitLab;
+ in
+ 
+ lib.makeScope pkgs.newScope (self:
+@@ -111,13 +111,18 @@ in
+        Video
+     */
+     pname = "gap";
+-    version = "2.6.0";
+-
+-    src = fetchurl {
+-      url = "https://ftp.gimp.org/pub/gimp/plug-ins/v2.6/gap/gimp-gap-2.6.0.tar.bz2";
+-      sha256 = "1jic7ixcmsn4kx2cn32nc5087rk6g8xsrz022xy11yfmgvhzb0ql";
++    version = "2.6.0-unstable-2023-05-20";
++
++    src = fetchFromGitLab {
++      domain = "gitlab.gnome.org";
++      owner = "Archive";
++      repo = "gimp-gap";
++      rev = "b2aa06cc7ee4ae1938f14640fe46b75ef5b15982";
++      hash = "sha256-q5TgCy0+iIfxyqJRXsKxiFrWMFSzBqC0SA9MBGTHXcA=";
+     };
+ 
++    nativeBuildInputs = with pkgs; [autoreconfHook];
++
+     hardeningDisable = [ "format" ];
+ 
+     env = {

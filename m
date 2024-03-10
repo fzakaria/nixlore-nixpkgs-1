@@ -1,27 +1,30 @@
-From: "BANanaD3V" <BANanaD3V@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloak-pt: init at 2.9.0
-Date: Sun, 10 Mar 2024 18:21:45 +0000
-Message-ID: <294662.rc1518924609@nixpkgs.nixlore.dev>
-In-Reply-To: <294662.rc1518883014@nixpkgs.nixlore.dev>
-References: <294662@nixpkgs.nixlore.dev> <294662.rc1518883014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.65.2 -> 1.66.0
+Date: Sun, 10 Mar 2024 18:21:47 +0000
+Message-ID: <294749.rc1518924610@nixpkgs.nixlore.dev>
+In-Reply-To: <294749.patch.23299b9ec4e4@nixpkgs.nixlore.dev>
+References: <294749@nixpkgs.nixlore.dev> <294749.patch.23299b9ec4e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294662#discussion_r1518924609
-X-GitHub-Login: BANanaD3V
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294749#discussion_r1518924610
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloak-pt/package.nix b/pkgs/by-name/cl/cloak-pt/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+> @@ -6,16 +6,16 @@
 > [...]
-> +  fetchFromGitHub,
-> +}:
-> +buildGoModule {
-> +  pname = "Cloak";
-> +  version = "2.8.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "BANanaD3V"; # Actual upstream (cbeuw) got a go.mod issue so we use this
+>  buildGoModule rec {
+>    pname = "rclone";
+> -  version = "1.65.2";
+> +  version = "1.66.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = pname;
+>      repo = pname;
 
-Sure. We got some discussion going in the PR i sent to the upstream already.
+```suggestion
+    owner = "rclone";
+    repo = "rclone";
+```

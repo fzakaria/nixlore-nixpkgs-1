@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap{,-splitter}: make deterministic add missing phase hook calls
-Date: Sun, 10 Mar 2024 16:35:28 +0000
-Message-ID: <294708.rc1518893181@nixpkgs.nixlore.dev>
-In-Reply-To: <294708.patch.411bbcca3b34@nixpkgs.nixlore.dev>
-References: <294708@nixpkgs.nixlore.dev> <294708.patch.411bbcca3b34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.7.118 -> 0.7.119
+Date: Sun, 10 Mar 2024 16:36:13 +0000
+Message-ID: <294714.c1987288406@nixpkgs.nixlore.dev>
+In-Reply-To: <294714@nixpkgs.nixlore.dev>
+References: <294714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294708#discussion_r1518893181
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294714#issuecomment-1987288406
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
-> @@ -53,36 +63,50 @@ stdenv.mkDerivation rec {
-> [...]
-> +    homepage = "https://www.mkgmap.org.uk/";
->      license = licenses.gpl2Only;
-> +    mainProgram = "mkgmap";
->      maintainers = with maintainers; [ sikmir ];
->      platforms = platforms.all;
-> -    mainProgram = "mkgmap";
->    };
-> +  sourceProvenance = with sourceTypes; [
+> @NickCao Many thanks by forgetting to read.
 
-Misplaced?
+Sorry for that.

@@ -1,17 +1,22 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add patchAntBuildfilesHook and use (almost) treewide
-Date: Sun, 10 Mar 2024 01:37:39 +0000
-Message-ID: <294516.c1987035852@nixpkgs.nixlore.dev>
-In-Reply-To: <294516@nixpkgs.nixlore.dev>
-References: <294516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/duckdns: init module
+Date: Sun, 10 Mar 2024 01:48:38 +0000
+Message-ID: <294489.rc1518703630@nixpkgs.nixlore.dev>
+In-Reply-To: <294489@nixpkgs.nixlore.dev>
+References: <294489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294516#issuecomment-1987035852
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294489#discussion_r1518703630
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed 2 more packages, the only difference being that they didn't have `canonicalize-jars-hook` in the first place.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,6 +356,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      duckdns = 327;
 
-The `processing` package had so many `build.xml` files that I needed to resort to globbing everything called `build.xml` and quietly failing if no replacement is needed. Because every ant script is called `build.xml` I think that this globbing is robust enough.
+Do we need this? I don't think systemd's `DynamicUser` will use these anyway

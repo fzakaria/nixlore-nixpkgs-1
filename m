@@ -1,29 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/duckdns: init module
-Date: Sun, 10 Mar 2024 01:55:38 +0000
-Message-ID: <294489.rc1518704216@nixpkgs.nixlore.dev>
-In-Reply-To: <294489.patch.9563f469c17e@nixpkgs.nixlore.dev>
-References: <294489@nixpkgs.nixlore.dev> <294489.patch.9563f469c17e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix build on riscv64 and ppc64
+Date: Sun, 10 Mar 2024 01:57:17 +0000
+Message-ID: <294508.c1987040402@nixpkgs.nixlore.dev>
+In-Reply-To: <294508@nixpkgs.nixlore.dev>
+References: <294508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294489#discussion_r1518704216
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294508#issuecomment-1987040402
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/duckdns.nix b/nixos/modules/services/misc/duckdns.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +          The record(s) to update in DuckDNS
-> +          (without the .duckdns.org prefix)
-> +          '';
-> +      };
-> +
-> +      domainsFile = lib.mkOption {
-> +        default = null;
-> +        type = lib.types.nullOr lib.types.str;
-
-```suggestion
-        type = lib.types.nullOr lib.types.path;
-```
+Would this need to target staging since it would be a mass rebuild on these platforms? Or do we not do that for these platforms?

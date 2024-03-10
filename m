@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librum: init at 0.12.1
-Date: Sun, 10 Mar 2024 08:45:04 +0000
-Message-ID: <293031.rc1518794978@nixpkgs.nixlore.dev>
-In-Reply-To: <293031.patch.f29ad97367d2@nixpkgs.nixlore.dev>
-References: <293031@nixpkgs.nixlore.dev> <293031.patch.f29ad97367d2@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 08:46:46 +0000
+Message-ID: <293031.rc1518795240@nixpkgs.nixlore.dev>
+In-Reply-To: <293031.rc1518794978@nixpkgs.nixlore.dev>
+References: <293031@nixpkgs.nixlore.dev> <293031.rc1518794978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293031#discussion_r1518794978
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293031#discussion_r1518795240
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    qt6.wrapQtAppsHook
 > +  ];
 
-```suggestion
-  ] ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
-```
+Wait, Darwin doesn’t recognize .desktop files?

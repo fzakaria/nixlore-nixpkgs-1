@@ -1,51 +1,57 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qpdf: add some key reverse-dependencies to passthru.tests
-Date: Sun, 10 Mar 2024 16:09:12 +0000
-Message-ID: <294766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qpdf: add some key reverse-dependencies to passthru.tests
+Date: Sun, 10 Mar 2024 16:09:13 +0000
+Message-ID: <294766.patch.011566614fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <294766@nixpkgs.nixlore.dev>
+References: <294766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294766/commits/011566614fe435126d96794a88798ebb819f6850
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Another package with far too many reverse-dependencies to sensibly review with a full `nixpkgs-review`.
-
-Relatively few packages actually care much about qpdf, but many are rebuilt because of it by virtue of `pikepdf` being a check-dependency of `cairocffi`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qpdf/default.nix | 24 ++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294766
-base-commit: 5c1a42d2bda8c34735757f3060ee6643768bf169
+diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
+index 872faafdd1ff..198bdb1de1ee 100644
+--- a/pkgs/development/libraries/qpdf/default.nix
++++ b/pkgs/development/libraries/qpdf/default.nix
+@@ -1,4 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, libjpeg, zlib, cmake, perl }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, libjpeg
++, perl
++, zlib
++
++# for passthru.tests
++, cups-filters
++, pdfmixtool
++, pdfslicer
++, python3
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "qpdf";
+@@ -24,6 +37,15 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru.tests = {
++    inherit (python3.pkgs) pikepdf;
++    inherit
++      cups-filters
++      pdfmixtool
++      pdfslicer
++    ;
++  };
++
+   meta = with lib; {
+     homepage = "https://qpdf.sourceforge.io/";
+     description = "A C++ library and set of programs that inspect and manipulate the structure of PDF files";

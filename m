@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: out-of-your-element
-Date: Sun, 10 Mar 2024 21:19:22 +0000
-Message-ID: <291727.c1987366039@nixpkgs.nixlore.dev>
-In-Reply-To: <291727@nixpkgs.nixlore.dev>
-References: <291727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] llvmPackages_{12,13,14,15,16,17,git}.{libcxx,libcxxabi}: merge libcxxabi into libcxx
+Date: Sun, 10 Mar 2024 22:02:59 +0000
+Message-ID: <292043.rc1518993045@nixpkgs.nixlore.dev>
+In-Reply-To: <292043.patch.395f498255fc@nixpkgs.nixlore.dev>
+References: <292043@nixpkgs.nixlore.dev> <292043.patch.395f498255fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291727#issuecomment-1987366039
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043#discussion_r1518993045
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i had a quick stab at it today, and found yet another reason for hating npm tooling... Npm2nix tooling got stuck on the sharp/vips dependency. Yarn would probably beat npm in terms of nix tooling, but that is not a simple enough change to be easily done for packaging. As to nix-specific issues: If i am not mistaken, the discord token needs to be written to a config file. Can one provide paths to that config file e.g. by command line flag when starting the appservice? That would be helpful to allow actually encrypting the token properly.
+> diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+> @@ -1,128 +1,133 @@
+> [...]
+> +  cxxabiCMakeFlags = lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
+> +    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
+> +  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+> +    "-DLIBCXXABI_ENABLE_THREADS=OFF"
+> +    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+> +  ] ++ lib.optionals (!enableShared) [
+> +    "-DLIBCXXABI_ENABLE_SHARED=OFF"
+> +  ];
+
+not a concern for this PR, but seems like llvm could use some refactoring to consolidate a lot of this cmake flags logic.

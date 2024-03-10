@@ -1,21 +1,22 @@
-From: "rettetdemdativ" <rettetdemdativ@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidtui: 0.4.2 -> 0.4.4
-Date: Sun, 10 Mar 2024 12:49:53 +0000
-Message-ID: <294263.c1987217896@nixpkgs.nixlore.dev>
-In-Reply-To: <294263@nixpkgs.nixlore.dev>
-References: <294263@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mattermost:_9.5.1_=E2=86=92_9.5.2?=
+Date: Sun, 10 Mar 2024 13:02:19 +0000
+Message-ID: <294336.c1987221829@nixpkgs.nixlore.dev>
+In-Reply-To: <294336@nixpkgs.nixlore.dev>
+References: <294336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294263#issuecomment-1987217896
-X-GitHub-Login: rettetdemdativ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294336#issuecomment-1987221829
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Since https://github.com/NixOS/nixpkgs/pull/291906 was merged, this now also updates `mmctl`. I've rebased this, and the result looks fine:
 
-  1 package built:
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- invidtui
+  2 packages built:
 
-also tested binary manually
+- mattermost
+- mmctl

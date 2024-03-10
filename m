@@ -1,24 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GNOME 45 updates (2024-03-03)
-Date: Sun, 10 Mar 2024 17:17:27 +0000
-Message-ID: <292921.c1987299765@nixpkgs.nixlore.dev>
-In-Reply-To: <292921@nixpkgs.nixlore.dev>
-References: <292921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Sun, 10 Mar 2024 17:17:47 +0000
+Message-ID: <292993.rc1518902164@nixpkgs.nixlore.dev>
+In-Reply-To: <292993.rc1510246033@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev> <292993.rc1510246033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292921#issuecomment-1987299765
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518902164
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -14,7 +14,7 @@ let
+>        #     package = pkgs.postgresql_<major>;
+>        #   };
+>        # works.
+> -      base = if cfg.enableJIT && !cfg.package.jitSupport then cfg.package.withJIT else cfg.package;
+> +      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package.withoutJIT;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-292921-to-release-23.11 origin/release-23.11
-cd .worktree/backport-292921-to-release-23.11
-git switch --create backport-292921-to-release-23.11
-git cherry-pick -x 4e932c8506cd4392e9f166377bc1e366be389512 e5580538b9bd2040f6c8d9990b006eb035760a3b 801fc46bbd4825379178c43b09e6de1ca27dffc9
-```
+I added a commit in #293996 - we can discuss there whether we want to keep it or not.

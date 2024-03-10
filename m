@@ -1,27 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Sun, 10 Mar 2024 17:18:06 +0000
-Message-ID: <292993.rc1518902213@nixpkgs.nixlore.dev>
-In-Reply-To: <292993.rc1518830714@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev> <292993.rc1518830714@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 17:23:00 +0000
+Message-ID: <292993.c1987301132@nixpkgs.nixlore.dev>
+In-Reply-To: <292993@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518902213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-1987301132
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -0,0 +1,320 @@
+> > Regarding [32badde](https://github.com/NixOS/nixpkgs/commit/32badde1f653b338314378e8918b036f538ea8ad): I'm not sure I understand the rationale behind moving things around there.
 > [...]
-> +
-> +      (substituteAll {
-> +        src = ./patches/locale-binary-path.patch;
-> +        locale = "${if stdenv.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
-> +      })
-> +
-> +    ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
-> +      map fetchurl (lib.attrValues muslPatches)
+> After this change, I just need to do this:
+> [...]
+> Another thing is, that with the old structure someone could theoretically come up later and add some version specific arguments in `default.nix`. [...]
 
-I added a commit to change to fetchpatch in #293996.
+I just added those reasons to the commit message, too, to make it easier for the next person reading that commit.

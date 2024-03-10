@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 2.1.5 -> 2.1.6
-Date: Sun, 10 Mar 2024 09:08:29 +0000
-Message-ID: <294608.merged.1710061709@nixpkgs.nixlore.dev>
-In-Reply-To: <294608@nixpkgs.nixlore.dev>
-References: <294608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hg-git: 1.1.0 -> 1.1.1
+Date: Sun, 10 Mar 2024 09:09:44 +0000
+Message-ID: <294659.c1987152776@nixpkgs.nixlore.dev>
+In-Reply-To: <294659@nixpkgs.nixlore.dev>
+References: <294659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294608
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294659#issuecomment-1987152776
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba76b69865b3a90082d4240bbeaffe9aa668b68f.
+Looks good to me :+1: .

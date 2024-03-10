@@ -1,34 +1,15 @@
-From: "Mike Sperber" <sperber@deinprogramm.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scsh: Update to latest head, unbreaking build on macOS
-Date: Sun, 10 Mar 2024 10:22:44 +0000
-Message-ID: <294699.patch.be97a2a7c12c@nixpkgs.nixlore.dev>
-In-Reply-To: <294699@nixpkgs.nixlore.dev>
-References: <294699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-websecurityscanner: 1.14.2 -> 1.14.3
+Date: Sun, 10 Mar 2024 10:22:55 +0000
+Message-ID: <294685.merged.1710066175@nixpkgs.nixlore.dev>
+In-Reply-To: <294685@nixpkgs.nixlore.dev>
+References: <294685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294699/commits/be97a2a7c12cc29b66cb60534f9e38da45ceae88
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is just a minor change in autoconf header-file detection.
----
- pkgs/development/interpreters/scsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/scsh/default.nix b/pkgs/development/interpreters/scsh/default.nix
-index 45b59124b782..01dede0830f3 100644
---- a/pkgs/development/interpreters/scsh/default.nix
-+++ b/pkgs/development/interpreters/scsh/default.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "scheme";
-     repo = "scsh";
--    rev = "4acf6e4ed7b65b46186ef0c9c2a1e10bef8dc052";
--    sha256 = "sha256-92NtMK5nVd6+WtHj/Rk6iQEkGsNEZySTVZkkbqKrLYY=";
-+    rev = "6770db21b08edd907d1c9bd962297ff55664e3fe";
-+    sha256 = "sha256-U95Rc/Ks5AytB5UwbzQLI3/Sj4TYybrp8/45fu9krSU=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as d355282163e67fc64a8845c9ae7a552d6e0099b6.

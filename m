@@ -1,15 +1,27 @@
-From: "so-lar-is" <so-lar-is@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Sun, 10 Mar 2024 18:33:25 +0000
-Message-ID: <294641.c1987319576@nixpkgs.nixlore.dev>
-In-Reply-To: <294641@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev>
+Subject: Package request: FlareSolverr
+Date: Sun, 10 Mar 2024 18:33:51 +0000
+Message-ID: <294789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-1987319576
-X-GitHub-Login: so-lar-is
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294789
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mea culpa, I had the tab open for a while already :)
+**Project description**
+FlareSolverr is a proxy server to bypass Cloudflare and DDoS-GUARD protection.
+
+**Metadata**
+
+* homepage URL: https://github.com/FlareSolverr/FlareSolverr
+* source URL: https://github.com/FlareSolverr/FlareSolverr
+* license: mit
+* platforms: linux, darwin
+
+**Misc Note**
+FlareSolverr package/service would be a great addition for the Jackett package/service. Because some indexers are protected by CloudFlare or similar services and Jackett is not able to solve the challenges. For these cases, FlareSolverr has been integrated into Jackett. This service is in charge of solving the challenges and configuring Jackett with the necessary cookies.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294789

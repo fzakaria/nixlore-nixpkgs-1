@@ -1,33 +1,35 @@
 From: "Sergey Vlasov" <sigprof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] perlPackages.X11XCB: link with xcb-randr and xcb-xkb
-Date: Sun, 10 Mar 2024 13:27:22 +0000
-Message-ID: <294736.patch.50792868d81c@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] perlPackages.X11XCB: move XSObjectMagic to propagatedBuildInputs
+Date: Sun, 10 Mar 2024 13:27:23 +0000
+Message-ID: <294736.patch.6c65c32cebc8@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/50792868d81c7ec488aae0bd47c79acd7f3b77b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/6c65c32cebc829076def37a7739901cc18d617ae
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some used XCB libraries were missing from `NIX_CFLAGS_LINK`, which
-resulted in undefined symbols when actually trying to use the module.
+`XSObjectMagic` is a runtime dependency (`XCB.pm` actually contains
+`use XS::Object::Magic;`), so it should be in `propagatedBuildInputs`.
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c562b88f9c9c..9297156a4020 100644
+index 9297156a4020..718153801014 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -28433,7 +28433,7 @@ with self; {
+@@ -28431,8 +28431,8 @@ with self; {
+     };
+     env.AUTOMATED_TESTING = false;
      nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = [ pkgs.xorg.libxcb pkgs.xorg.xcbproto pkgs.xorg.xcbutil pkgs.xorg.xcbutilwm ExtUtilsDepends ExtUtilsPkgConfig TestDeep TestException XSObjectMagic ];
-     propagatedBuildInputs = [ DataDump MouseXNativeTraits XMLDescent XMLSimple ];
--    NIX_CFLAGS_LINK = "-lxcb -lxcb-util -lxcb-xinerama -lxcb-icccm";
-+    NIX_CFLAGS_LINK = "-lxcb -lxcb-util -lxcb-xinerama -lxcb-icccm -lxcb-randr -lxcb-xkb";
+-    buildInputs = [ pkgs.xorg.libxcb pkgs.xorg.xcbproto pkgs.xorg.xcbutil pkgs.xorg.xcbutilwm ExtUtilsDepends ExtUtilsPkgConfig TestDeep TestException XSObjectMagic ];
+-    propagatedBuildInputs = [ DataDump MouseXNativeTraits XMLDescent XMLSimple ];
++    buildInputs = [ pkgs.xorg.libxcb pkgs.xorg.xcbproto pkgs.xorg.xcbutil pkgs.xorg.xcbutilwm ExtUtilsDepends ExtUtilsPkgConfig TestDeep TestException ];
++    propagatedBuildInputs = [ DataDump MouseXNativeTraits XMLDescent XMLSimple XSObjectMagic ];
+     NIX_CFLAGS_LINK = "-lxcb -lxcb-util -lxcb-xinerama -lxcb-icccm -lxcb-randr -lxcb-xkb";
      doCheck = false; # requires an X server
      meta = {
-       description = "Perl bindings for libxcb";

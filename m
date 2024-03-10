@@ -1,183 +1,78 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gtkcord4: migrate to pkgs/by-name
-Date: Sun, 10 Mar 2024 14:08:32 +0000
-Message-ID: <294741.patch.4150fc1b4b5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dissent: 0.0.19 -> 0.0.21; renamed from gtkcord4
+Date: Sun, 10 Mar 2024 14:08:33 +0000
+Message-ID: <294741.patch.6eee9d1c552a@nixpkgs.nixlore.dev>
 In-Reply-To: <294741@nixpkgs.nixlore.dev>
 References: <294741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294741/commits/4150fc1b4b5cf4f07e2a7ff0840436bb5db253a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294741/commits/6eee9d1c552ab1700e91b1e6c59775e75441b9a3
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/gtkcord4/default.nix | 68 --------------------
- pkgs/by-name/di/dissent/package.nix          | 68 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 68 insertions(+), 70 deletions(-)
- delete mode 100644 pkgs/applications/audio/gtkcord4/default.nix
- create mode 100644 pkgs/by-name/di/dissent/package.nix
+ pkgs/by-name/di/dissent/package.nix | 20 ++++++++++----------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
-deleted file mode 100644
-index e75e27e7d792..000000000000
---- a/pkgs/applications/audio/gtkcord4/default.nix
-+++ /dev/null
-@@ -1,68 +0,0 @@
--{ buildGoModule
--, cairo
--, fetchFromGitHub
--, gdk-pixbuf
--, glib
--, gobject-introspection
--, graphene
--, gst_all_1
--, gtk4
--, lib
--, libadwaita
--, libcanberra-gtk3
--, pango
--, pkg-config
--, sound-theme-freedesktop
--, wrapGAppsHook4
--}:
--
--buildGoModule rec {
+diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
+index e75e27e7d792..50db40835972 100644
+--- a/pkgs/by-name/di/dissent/package.nix
++++ b/pkgs/by-name/di/dissent/package.nix
+@@ -17,14 +17,14 @@
+ }:
+ 
+ buildGoModule rec {
 -  pname = "gtkcord4";
 -  version = "0.0.19";
--
--  src = fetchFromGitHub {
--    owner = "diamondburned";
++  pname = "dissent";
++  version = "0.0.21";
+ 
+   src = fetchFromGitHub {
+     owner = "diamondburned";
 -    repo = pname;
--    rev = "v${version}";
++    repo = "dissent";
+     rev = "v${version}";
 -    hash = "sha256-TOrAUTYS4J4W1wZvP1TxZf5Nel29YCPoWPN7GYNomkc=";
--  };
--
--  nativeBuildInputs = [
--    gobject-introspection
--    pkg-config
--    wrapGAppsHook4
--  ];
--
--  buildInputs = [
--    cairo
--    gdk-pixbuf
--    glib
--    graphene
--    gtk4
--    pango
--    # Optional according to upstream but required for sound and video
--    gst_all_1.gst-plugins-bad
--    gst_all_1.gst-plugins-base
--    gst_all_1.gst-plugins-good
--    gst_all_1.gst-plugins-ugly
--    gst_all_1.gstreamer
--    libcanberra-gtk3
--    sound-theme-freedesktop
--    libadwaita
--  ];
--
--  postInstall = ''
++    hash = "sha256-stItrULEO4AAl77ykmxmUYZXrHsC8/sBv8tTHqq9/E0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -52,17 +52,17 @@ buildGoModule rec {
+   ];
+ 
+   postInstall = ''
 -    install -D -m 444 -t $out/share/applications nix/so.libdb.gtkcord4.desktop
 -    install -D -m 444 internal/icons/hicolor/scalable/apps/logo.svg $out/share/icons/hicolor/scalable/apps/gtkcord4.svg
--  '';
--
++    install -D -m 444 -t $out/share/applications nix/so.libdb.dissent.desktop
++    install -D -m 444 internal/icons/hicolor/scalable/apps/so.libdb.dissent.svg $out/share/icons/hicolor/scalable/apps/so.libdb.dissent.svg
+   '';
+ 
 -  vendorHash = "sha256-dJm+v7/2+TQWoU7G1uOpie6KN5W0JqfLU4mF8mghV4A=";
--
--  meta = with lib; {
++  vendorHash = "sha256-mwY1M81EWfbF/gYXQl5bcEXxN9N1npD+GgUSMc7gy90=";
+ 
+   meta = with lib; {
 -    description = "GTK4 Discord client in Go, attempt #4";
 -    homepage = "https://github.com/diamondburned/gtkcord4";
--    license = licenses.gpl3Only;
++    description = "GTK4 Discord client in Go, attempt #4 (formerly gtkcord4)";
++    homepage = "https://github.com/diamondburned/dissent";
+     license = licenses.gpl3Only;
 -    mainProgram = "gtkcord4";
--    maintainers = with maintainers; [ hmenke urandom aleksana ];
--  };
--}
-diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
-new file mode 100644
-index 000000000000..e75e27e7d792
---- /dev/null
-+++ b/pkgs/by-name/di/dissent/package.nix
-@@ -0,0 +1,68 @@
-+{ buildGoModule
-+, cairo
-+, fetchFromGitHub
-+, gdk-pixbuf
-+, glib
-+, gobject-introspection
-+, graphene
-+, gst_all_1
-+, gtk4
-+, lib
-+, libadwaita
-+, libcanberra-gtk3
-+, pango
-+, pkg-config
-+, sound-theme-freedesktop
-+, wrapGAppsHook4
-+}:
-+
-+buildGoModule rec {
-+  pname = "gtkcord4";
-+  version = "0.0.19";
-+
-+  src = fetchFromGitHub {
-+    owner = "diamondburned";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-TOrAUTYS4J4W1wZvP1TxZf5Nel29YCPoWPN7GYNomkc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    gdk-pixbuf
-+    glib
-+    graphene
-+    gtk4
-+    pango
-+    # Optional according to upstream but required for sound and video
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-ugly
-+    gst_all_1.gstreamer
-+    libcanberra-gtk3
-+    sound-theme-freedesktop
-+    libadwaita
-+  ];
-+
-+  postInstall = ''
-+    install -D -m 444 -t $out/share/applications nix/so.libdb.gtkcord4.desktop
-+    install -D -m 444 internal/icons/hicolor/scalable/apps/logo.svg $out/share/icons/hicolor/scalable/apps/gtkcord4.svg
-+  '';
-+
-+  vendorHash = "sha256-dJm+v7/2+TQWoU7G1uOpie6KN5W0JqfLU4mF8mghV4A=";
-+
-+  meta = with lib; {
-+    description = "GTK4 Discord client in Go, attempt #4";
-+    homepage = "https://github.com/diamondburned/gtkcord4";
-+    license = licenses.gpl3Only;
-+    mainProgram = "gtkcord4";
-+    maintainers = with maintainers; [ hmenke urandom aleksana ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee4d5333683f..47081b224fb0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31084,8 +31084,6 @@ with pkgs;
++    mainProgram = "dissent";
+     maintainers = with maintainers; [ hmenke urandom aleksana ];
+   };
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index eef412e566c2..77a71a174b07 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -446,6 +446,7 @@ mapAliases ({
+   gr-rds = throw "'gr-rds' has been renamed to/replaced by 'gnuradio3_7.pkgs.rds'"; # Converted to throw 2023-09-10
+   grub2_full = grub2; # Added 2022-11-18
+   grub = throw "grub1 was removed after not being maintained upstream for a decade. Please switch to another bootloader"; # Added 2023-04-11
++  gtkcord4 = dissent; # Added 2024-03-10
+   guile-disarchive = disarchive; # Added 2023-10-27
+   guile-lint = throw "'guile-lint' has been removed, please use 'guild lint' instead"; # Added 2023-10-16
  
-   gspeech = callPackage ../applications/audio/gspeech { };
- 
--  gtkcord4 = callPackage ../applications/audio/gtkcord4 { };
--
-   haruna = libsForQt5.callPackage ../applications/video/haruna { };
- 
-   hdrmerge = libsForQt5.callPackage ../applications/graphics/hdrmerge { };

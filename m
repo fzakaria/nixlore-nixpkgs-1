@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix hard-coded `sourceRoot` prefix for `fetchgit`-based `src`
-Date: Sun, 10 Mar 2024 20:45:28 +0000
-Message-ID: <294334.c1987356876@nixpkgs.nixlore.dev>
-In-Reply-To: <294334@nixpkgs.nixlore.dev>
-References: <294334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.19.1 -> 1.19.2
+Date: Sun, 10 Mar 2024 20:50:00 +0000
+Message-ID: <294470.c1987357987@nixpkgs.nixlore.dev>
+In-Reply-To: <294470@nixpkgs.nixlore.dev>
+References: <294470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294334#issuecomment-1987356876
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294470#issuecomment-1987357987
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~As for the *potentially affected* packages, #294068 has shown more than 5000+ rebuild on Linux and `stdenv` rebuild on Darwin. `nixpkgs-review` shows 55040 packages on my `x86_64-linux` NixOS laptop. I can paste them here if need be.~
+Cherry-picked to `staging-next` for testing, successfully built `gnutls`, `python3.pkgs.pyunbound`, macos 12 x86_64. Built `libreswan`, `stringswan`, `python3.pkgs.pyunbound` on nixos x86_64. Built `pkgsi686Linux.{unbound,gnutls,python3.pkgs.pyunbound}`, `pkgsStatic.gnutls`, `pkgsCross.aarch64-multiplatform.gnutls`.
 
-Update: Not as many for this PR.
+No current build capacity to do the nixos tests.

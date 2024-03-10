@@ -1,49 +1,330 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etlegacy: 2.81.1 -> 2.82.0
-Date: Sun, 10 Mar 2024 10:48:14 +0000
-Message-ID: <294703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etlegacy: 2.81.1 -> 2.82.0
+Date: Sun, 10 Mar 2024 10:48:15 +0000
+Message-ID: <294703.patch.5e7a060d54b4@nixpkgs.nixlore.dev>
+In-Reply-To: <294703@nixpkgs.nixlore.dev>
+References: <294703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294703/commits/5e7a060d54b4ec186d5e3b0850847ae165998b17
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 1ed8115902bb753913d7a3fa179e9212db6dcb58)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/294703
-base-commit: 442853711824a8d29f9b7ab38c0de7672200643d
+ pkgs/by-name/et/etlegacy/package.nix | 141 +++++++++++++++++++++++++++
+ pkgs/games/etlegacy/default.nix      | 141 ---------------------------
+ pkgs/top-level/all-packages.nix      |   2 -
+ 3 files changed, 141 insertions(+), 143 deletions(-)
+ create mode 100644 pkgs/by-name/et/etlegacy/package.nix
+ delete mode 100644 pkgs/games/etlegacy/default.nix
+
+diff --git a/pkgs/by-name/et/etlegacy/package.nix b/pkgs/by-name/et/etlegacy/package.nix
+new file mode 100644
+index 000000000000..5dcdc3765a44
+--- /dev/null
++++ b/pkgs/by-name/et/etlegacy/package.nix
+@@ -0,0 +1,141 @@
++{ lib
++, stdenv
++, fetchurl
++, writeShellApplication
++, fetchFromGitHub
++, cjson
++, cmake
++, git
++, makeWrapper
++, unzip
++, curl
++, freetype
++, glew
++, libjpeg
++, libogg
++, libpng
++, libtheora
++, lua5_4
++, minizip
++, openal
++, SDL2
++, sqlite
++, zlib
++}:
++let
++  version = "2.82.0";
++
++  fetchAsset = { asset, hash }: fetchurl {
++    url = "https://mirror.etlegacy.com/etmain/${asset}";
++    inherit hash;
++  };
++
++  pak0 = fetchAsset {
++    asset = "pak0.pk3";
++    hash = "sha256-cSlmsg4GUj/oFBlRZQDkmchrK0/sgjhW3b0zP8s9JuU=";
++  };
++
++  pak1 = fetchAsset {
++    asset = "pak1.pk3";
++    hash = "sha256-VhD9dJAkQFtEJafOY5flgYe5QdIgku8R1IRLQn31Pl0=";
++  };
++
++  pak2 = fetchAsset {
++    asset = "pak2.pk3";
++    hash = "sha256-pIq3SaGhKrTZE3KGsfI9ZCwp2lmEWyuvyPZOBSzwbz4=";
++  };
++
++  fakeGit = writeShellApplication {
++    name = "git";
++
++    text = ''
++      if [ "$1" = "describe" ]; then
++        echo "${version}"
++      fi
++    '';
++  };
++in
++stdenv.mkDerivation {
++  pname = "etlegacy";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "etlegacy";
++    repo = "etlegacy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-yNVVEa+3+Swm3hgwm9cSLV0K88E37TgVVjh1uUl8O2o=";
++  };
++
++  nativeBuildInputs = [
++    cjson
++    cmake
++    fakeGit
++    git
++    makeWrapper
++    unzip
++  ];
++
++  buildInputs = [
++    curl
++    freetype
++    glew
++    libjpeg
++    libogg
++    libpng
++    libtheora
++    lua5_4
++    minizip
++    openal
++    SDL2
++    sqlite
++    zlib
++  ];
++
++  preBuild = ''
++    # Required for build time to not be in 1980
++    export SOURCE_DATE_EPOCH=$(date +%s)
++    # This indicates the build was by a CI pipeline and prevents the resource
++    # files from being flagged as 'dirty' due to potentially being custom built.
++    export CI="true"
++  '';
++
++  cmakeFlags = [
++    "-DCROSS_COMPILE32=0"
++    "-DBUILD_SERVER=1"
++    "-DBUILD_CLIENT=1"
++    "-DBUNDLED_JPEG=0"
++    "-DBUNDLED_LIBS=0"
++    "-DINSTALL_EXTRA=0"
++    "-DINSTALL_OMNIBOT=0"
++    "-DINSTALL_GEOIP=0"
++    "-DINSTALL_WOLFADMIN=0"
++    "-DFEATURE_AUTOUPDATE=0"
++    "-DINSTALL_DEFAULT_BASEDIR=${placeholder "out"}/lib/etlegacy"
++    "-DINSTALL_DEFAULT_BINDIR=${placeholder "out"}/bin"
++  ];
++
++  postInstall = ''
++    ln -s ${pak0} $out/lib/etlegacy/etmain/pak0.pk3
++    ln -s ${pak1} $out/lib/etlegacy/etmain/pak1.pk3
++    ln -s ${pak2} $out/lib/etlegacy/etmain/pak2.pk3
++
++    makeWrapper $out/bin/etl.* $out/bin/etl
++    makeWrapper $out/bin/etlded.* $out/bin/etlded
++  '';
++
++  hardeningDisable = [ "fortify" ];
++
++  meta = {
++    description = "ET: Legacy is an open source project based on the code of Wolfenstein: Enemy Territory which was released in 2010 under the terms of the GPLv3 license";
++    homepage = "https://etlegacy.com";
++    license = with lib.licenses; [ gpl3 cc-by-nc-sa-30 ];
++    longDescription = ''
++      ET: Legacy, an open source project fully compatible client and server
++      for the popular online FPS game Wolfenstein: Enemy Territory - whose
++      gameplay is still considered unmatched by many, despite its great age.
++    '';
++    mainProgram = "etl";
++    maintainers = with lib.maintainers; [ ashleyghooper drupol ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+deleted file mode 100644
+index befbbc5ed291..000000000000
+--- a/pkgs/games/etlegacy/default.nix
++++ /dev/null
+@@ -1,141 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, writeShellApplication
+-, fetchFromGitHub
+-, cjson
+-, cmake
+-, git
+-, makeWrapper
+-, unzip
+-, curl
+-, freetype
+-, glew
+-, libjpeg
+-, libogg
+-, libpng
+-, libtheora
+-, lua
+-, minizip
+-, openal
+-, SDL2
+-, sqlite
+-, zlib
+-}:
+-let
+-  version = "2.81.1";
+-
+-  fetchAsset = { asset, hash }: fetchurl {
+-    url = "https://mirror.etlegacy.com/etmain/${asset}";
+-    inherit hash;
+-  };
+-
+-  pak0 = fetchAsset {
+-    asset = "pak0.pk3";
+-    hash = "sha256-cSlmsg4GUj/oFBlRZQDkmchrK0/sgjhW3b0zP8s9JuU=";
+-  };
+-
+-  pak1 = fetchAsset {
+-    asset = "pak1.pk3";
+-    hash = "sha256-VhD9dJAkQFtEJafOY5flgYe5QdIgku8R1IRLQn31Pl0=";
+-  };
+-
+-  pak2 = fetchAsset {
+-    asset = "pak2.pk3";
+-    hash = "sha256-pIq3SaGhKrTZE3KGsfI9ZCwp2lmEWyuvyPZOBSzwbz4=";
+-  };
+-
+-  fakeGit = writeShellApplication {
+-    name = "git";
+-
+-    text = ''
+-      if [ "$1" = "describe" ]; then
+-        echo "${version}"
+-      fi
+-    '';
+-  };
+-in
+-stdenv.mkDerivation {
+-  pname = "etlegacy";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "etlegacy";
+-    repo = "etlegacy";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-CGXtc51vaId/SHbD34ZeT0gPsrl7p2DEw/Kp+GBZIaA="; # 2.81.1
+-  };
+-
+-  nativeBuildInputs = [
+-    cjson
+-    cmake
+-    fakeGit
+-    git
+-    makeWrapper
+-    unzip
+-  ];
+-
+-  buildInputs = [
+-    curl
+-    freetype
+-    glew
+-    libjpeg
+-    libogg
+-    libpng
+-    libtheora
+-    lua
+-    minizip
+-    openal
+-    SDL2
+-    sqlite
+-    zlib
+-  ];
+-
+-  preBuild = ''
+-    # Required for build time to not be in 1980
+-    export SOURCE_DATE_EPOCH=$(date +%s)
+-    # This indicates the build was by a CI pipeline and prevents the resource
+-    # files from being flagged as 'dirty' due to potentially being custom built.
+-    export CI="true"
+-  '';
+-
+-  cmakeFlags = [
+-    "-DCROSS_COMPILE32=0"
+-    "-DBUILD_SERVER=1"
+-    "-DBUILD_CLIENT=1"
+-    "-DBUNDLED_JPEG=0"
+-    "-DBUNDLED_LIBS=0"
+-    "-DINSTALL_EXTRA=0"
+-    "-DINSTALL_OMNIBOT=0"
+-    "-DINSTALL_GEOIP=0"
+-    "-DINSTALL_WOLFADMIN=0"
+-    "-DFEATURE_AUTOUPDATE=0"
+-    "-DINSTALL_DEFAULT_BASEDIR=${placeholder "out"}/lib/etlegacy"
+-    "-DINSTALL_DEFAULT_BINDIR=${placeholder "out"}/bin"
+-  ];
+-
+-  postInstall = ''
+-    ln -s ${pak0} $out/lib/etlegacy/etmain/pak0.pk3
+-    ln -s ${pak1} $out/lib/etlegacy/etmain/pak1.pk3
+-    ln -s ${pak2} $out/lib/etlegacy/etmain/pak2.pk3
+-
+-    makeWrapper $out/bin/etl.* $out/bin/etl
+-    makeWrapper $out/bin/etlded.* $out/bin/etlded
+-  '';
+-
+-  hardeningDisable = [ "fortify" ];
+-
+-  meta = {
+-    description = "ET: Legacy is an open source project based on the code of Wolfenstein: Enemy Territory which was released in 2010 under the terms of the GPLv3 license";
+-    homepage = "https://etlegacy.com";
+-    license = with lib.licenses; [ gpl3 cc-by-nc-sa-30 ];
+-    longDescription = ''
+-      ET: Legacy, an open source project fully compatible client and server
+-      for the popular online FPS game Wolfenstein: Enemy Territory - whose
+-      gameplay is still considered unmatched by many, despite its great age.
+-    '';
+-    mainProgram = "etl";
+-    maintainers = with lib.maintainers; [ ashleyghooper drupol ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 207409b10720..d328e8627119 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1772,8 +1772,6 @@ with pkgs;
+ 
+   dysk = callPackage ../tools/filesystems/dysk { };
+ 
+-  etlegacy = callPackage ../games/etlegacy { lua = lua5_4; };
+-
+   fastfetch = darwin.apple_sdk_11_0.callPackage ../tools/misc/fastfetch {
+     inherit (darwin.apple_sdk_11_0.frameworks)
+     AppKit Apple80211 Cocoa CoreDisplay CoreVideo CoreWLAN DisplayServices

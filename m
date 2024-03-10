@@ -1,37 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python311Packages.types-requests: 2.31.0.20240218 -> 2.31.0.20240310
-Date: Sun, 10 Mar 2024 13:27:48 +0000
-Message-ID: <294736.patch.f50e139d327c@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] usbutils: add `meta.mainProgram = lsusb`
+Date: Sun, 10 Mar 2024 13:27:49 +0000
+Message-ID: <294736.patch.07f177bae462@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/f50e139d327c6bed90c93db7609e68dd8bb8f230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/07f177bae4621b8e3ee7a81c1ab8746aab735edb
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/usbutils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 520927662c2b..715b1f5e1960 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.31.0.20240218";
-+  version = "2.31.0.20240310";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8XIduoOFlY9QSlOGJAuS3kc04EegikB1HBZU0awzScU=";
-+    hash = "sha256-iiAXHgiKD3iTqsSQpffzfp9T4U1rdixdVWI76gIu4G8=";
+diff --git a/pkgs/os-specific/linux/usbutils/default.nix b/pkgs/os-specific/linux/usbutils/default.nix
+index cfd94bf33c46..b215c1452bcc 100644
+--- a/pkgs/os-specific/linux/usbutils/default.nix
++++ b/pkgs/os-specific/linux/usbutils/default.nix
+@@ -30,5 +30,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ];
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
++    mainProgram = "lsusb";
    };
- 
-   nativeBuildInputs = [
+ }

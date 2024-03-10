@@ -1,40 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-netapp: 0.3.7 -> 0.3.8
-Date: Sun, 10 Mar 2024 09:35:34 +0000
-Message-ID: <294687.patch.a9d3125912f4@nixpkgs.nixlore.dev>
-In-Reply-To: <294687@nixpkgs.nixlore.dev>
-References: <294687@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/guix: set substituters in tests
+Date: Sun, 10 Mar 2024 09:35:35 +0000
+Message-ID: <294686.patch.b5808571733f@nixpkgs.nixlore.dev>
+In-Reply-To: <294686@nixpkgs.nixlore.dev>
+References: <294686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294687/commits/a9d3125912f4f23eece3cb01451e154bd61978a7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294686/commits/b5808571733f168490c8355a2db7d1df27f64825
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-netapp-v0.3.8/packages/google-cloud-netapp/CHANGELOG.md
 ---
- .../python-modules/google-cloud-netapp/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/guix/publish.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-netapp/default.nix b/pkgs/development/python-modules/google-cloud-netapp/default.nix
-index 2730c971cc47..902593045eb4 100644
---- a/pkgs/development/python-modules/google-cloud-netapp/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-netapp/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/nixos/tests/guix/publish.nix b/nixos/tests/guix/publish.nix
+index eb56fc97478c..4a1e49fea903 100644
+--- a/nixos/tests/guix/publish.nix
++++ b/nixos/tests/guix/publish.nix
+@@ -47,12 +47,12 @@ in {
+       services.guix = {
+         enable = true;
  
- buildPythonPackage rec {
-   pname = "google-cloud-netapp";
--  version = "0.3.7";
-+  version = "0.3.8";
-   pyproject = true;
+-        extraArgs = [
+-          # Force to only get all substitutes from the local server. We don't
+-          # have anything in the Guix store directory and we cannot get
+-          # anything from the official substitute servers anyways.
+-          "--substitute-urls='http://server.local:${toString publishPort}'"
++        # Force to only get all substitutes from the local server. We don't
++        # have anything in the Guix store directory and we cannot get
++        # anything from the official substitute servers anyways.
++        substituters.urls = [ "http://server.local:${toString publishPort}" ];
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-g+tH/u2lEbQDdMPo/4+kl03+d9mrLzR2Eo/H8e8Niic=";
-+    hash = "sha256-va5Ql8GPMLszgjjSkI6am6IGQnEqvi+YSBcTFeu254U=";
-   };
- 
-   nativeBuildInputs = [
++        extraArgs = [
+           # Enable autodiscovery of the substitute servers in the local
+           # network. This machine shouldn't need to import the signing key from
+           # the substitute server since it is automatically done anyways.

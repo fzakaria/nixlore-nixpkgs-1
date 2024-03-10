@@ -1,29 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] everest-mons: init at 2.0.0
-Date: Sun, 10 Mar 2024 17:27:58 +0000
-Message-ID: <294416.rc1518903786@nixpkgs.nixlore.dev>
-In-Reply-To: <294416@nixpkgs.nixlore.dev>
-References: <294416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: takes `passthru` and enhance overriding
+Date: Sun, 10 Mar 2024 17:33:07 +0000
+Message-ID: <294329.rc1518904514@nixpkgs.nixlore.dev>
+In-Reply-To: <294329.rc1518884555@nixpkgs.nixlore.dev>
+References: <294329@nixpkgs.nixlore.dev> <294329.rc1518884555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294416#discussion_r1518903786
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329#discussion_r1518904514
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/celeste/mons/default.nix b/pkgs/tools/games/celeste/mons/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "mons";
-> +    sha256 = "sha256-E1yBTwZ4T2C3sXoLGz0kAcvas0q8tO6Aaiz3SHrT4ZE=";
-> +  };
-> +
-> +  build-system = [ setuptools-scm ];
-> +  format = "pyproject";
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -103,7 +104,7 @@ stdenvNoCC.mkDerivation {
+>  
+>    inherit preferLocalBuild meta allowedRequisites;
+>  
+> -  passthru = {
+> +  passthru = passthru // {
 
-```suggestion
-  pyproject = true;
-```
+I don't think it's even reasonable to `passthru` `gitRepoUrl`. Nevertheless, let's give users the choice to do so.

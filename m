@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nix_2_3 fails in test tests/add.sh sometimes
-Date: Sun, 10 Mar 2024 11:07:03 +0000
-Message-ID: <294433.c1987187230@nixpkgs.nixlore.dev>
-In-Reply-To: <294433@nixpkgs.nixlore.dev>
-References: <294433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix build on riscv64 and ppc64
+Date: Sun, 10 Mar 2024 11:20:58 +0000
+Message-ID: <294508.c1987191151@nixpkgs.nixlore.dev>
+In-Reply-To: <294508@nixpkgs.nixlore.dev>
+References: <294508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294433#issuecomment-1987187230
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294508#issuecomment-1987191151
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seen in https://github.com/NixOS/nixpkgs/pull/294068#issuecomment-1987187040 as well
+It has not been backported yet. I added a small comment. I have a slight preference for landing this in master, but I am also fine to go through staging if that is what you prefer.

@@ -1,15 +1,15 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marimo: init at 0.3.3
-Date: Sun, 10 Mar 2024 20:07:00 +0000
-Message-ID: <294793.closed.1710101220@nixpkgs.nixlore.dev>
-In-Reply-To: <294793@nixpkgs.nixlore.dev>
-References: <294793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.10.0 -> 0.11.0-rc1
+Date: Sun, 10 Mar 2024 20:07:18 +0000
+Message-ID: <294720.merged.1710101238@nixpkgs.nixlore.dev>
+In-Reply-To: <294720@nixpkgs.nixlore.dev>
+References: <294720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294793
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294720
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 15571172b4411466463478d040a3d4fc75447cfa.

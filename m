@@ -1,65 +1,66 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] v8: pull upstream fix for `gcc-13`
-Date: Sun, 10 Mar 2024 13:28:14 +0000
-Message-ID: <294736.patch.706d6ca3d927@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] bazel_{4,5,6}: refactor stdenv override
+Date: Sun, 10 Mar 2024 13:28:15 +0000
+Message-ID: <294736.patch.d419064af99a@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/706d6ca3d927b39d492440fd646467d3bcbda44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/d419064af99a206abdc78c93e00f8ccdeb50cc25
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails against `gcc-13` as:
-
-    ../../src/base/logging.h:154:26: error: 'uint16_t' was not declared in this scope
-      154 |                          uint16_t> >;
-          |                          ^~~~~~~~
 ---
- pkgs/development/libraries/v8/default.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix           | 4 ++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-index 7edf2cdf7c46..6d9758f75a40 100644
---- a/pkgs/development/libraries/v8/default.nix
-+++ b/pkgs/development/libraries/v8/default.nix
-@@ -79,6 +79,14 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./darwin.patch
-+
-+    # gcc-13 build fix for mixxign <cstdint> includes
-+    (fetchpatch {
-+      name = "gcc-13.patch";
-+      url  = "https://chromium.googlesource.com/v8/v8/+/c2792e58035fcbaa16d0cb70998852fbeb5df4cc^!?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-hoPAkSaCmzXflPFXaKUwVPLECMpt6N6/8m8mBSTAHbU=";
-+    })
-   ];
- 
-   src = v8Src;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 318f1de1fb5f..d3a68d73ff4e 100644
+index d3a68d73ff4e..5b688c8bcf2c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25128,7 +25128,7 @@ with pkgs;
+@@ -18344,29 +18344,34 @@ with pkgs;
+     buildJdk = jdk11_headless;
+     buildJdkName = "java11";
+     runJdk = jdk11_headless;
+-    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else gcc10StdenvCompat;
++    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv
++      else if stdenv.cc.isGNU then gcc10Stdenv
++      else stdenv;
+     bazel_self = bazel_4;
+   };
  
-   ucommon = callPackage ../development/libraries/ucommon { };
+-  bazel_5 = pin-to-gcc12-if-gcc13 (callPackage ../development/tools/build-managers/bazel/bazel_5 {
++  bazel_5 = callPackage ../development/tools/build-managers/bazel/bazel_5 {
+     inherit (darwin) cctools sigtool;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
+     buildJdk = jdk11_headless;
+     runJdk = jdk11_headless;
+-    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
++    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv
++      else if stdenv.cc.isGNU then gcc12Stdenv
++      else stdenv;
+     bazel_self = bazel_5;
+-  });
++  };
  
--  v8 = pin-to-gcc12-if-gcc13 (callPackage ../development/libraries/v8 (
-+  v8 = callPackage ../development/libraries/v8 (
-     let
-       stdenv' = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "16"
-         then overrideLibcxx llvmPackages_15.stdenv
-@@ -25137,7 +25137,7 @@ with pkgs;
-     {
-       stdenv = if stdenv'.isDarwin then overrideSDK stdenv' "11.0" else stdenv';
-     }
--  ));
-+  );
+-  bazel_6 = pin-to-gcc12-if-gcc13 (darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_6 {
++  bazel_6 = darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_6 {
+     inherit (darwin) cctools;
+     inherit (darwin.apple_sdk_11_0.frameworks) CoreFoundation CoreServices Foundation;
+     buildJdk = jdk11_headless;
+     runJdk = jdk11_headless;
+-    stdenv = if stdenv.isDarwin then
+-      darwin.apple_sdk_11_0.stdenv else
+-      if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv
++      else if stdenv.cc.isClang then llvmPackages.stdenv
++      else if stdenv.cc.isGNU then gcc12Stdenv
++      else stdenv;
+     bazel_self = bazel_6;
+-  });
++  };
  
-   intel-vaapi-driver = callPackage ../development/libraries/intel-vaapi-driver { };
- 
+   bazel_7 = darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_7 {
+     inherit (darwin) cctools sigtool;

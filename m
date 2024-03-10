@@ -1,28 +1,17 @@
-From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
+From: "cmspam" <cmspam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvirtd: add options to configure individual modular daemons
-Date: Sun, 10 Mar 2024 15:46:19 +0000
-Message-ID: <294763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus : Added openvswitch integration to incus service
+Date: Sun, 10 Mar 2024 15:49:43 +0000
+Message-ID: <294754.c1987274985@nixpkgs.nixlore.dev>
+In-Reply-To: <294754@nixpkgs.nixlore.dev>
+References: <294754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294763
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294754#issuecomment-1987274985
+X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> Thanks! Would you be willing to write a nixosTest for the openvswitch and incus integration?
 
-Libvirt is moving toward modular daemons architecture. It would be nice to opt out of the monolith `libvirtd` daemon.
-
-## Proposal
-
-These options can be added:
-* **virtualisation.libvirtd.enableDaemons** is a list of modular daemons to be enabled. With the default `[ ]`, the monolith `libvirtd` daemon will be enabled.
-* **virtualisation.libvirtd.\<name\>.extraConfig** for customization of each modular daemon.
-
-## Technical details
-
-Reference: https://libvirt.org/daemons.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/294763
+Willing, yes, but capable, I'm not so sure. Do we have some kind of incus test that is pre-existing which I use as a base, and add some commands to test openvswitch functionality into?

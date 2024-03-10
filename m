@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.h3: 3.7.6 -> 3.7.7
-Date: Sun, 10 Mar 2024 03:40:22 +0000
-Message-ID: <294642.patch.862f107920f5@nixpkgs.nixlore.dev>
-In-Reply-To: <294642@nixpkgs.nixlore.dev>
-References: <294642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sunshine: init
+Date: Sun, 10 Mar 2024 03:45:54 +0000
+Message-ID: <294641.rc1518716376@nixpkgs.nixlore.dev>
+In-Reply-To: <294641.patch.dd2c6f1840ff@nixpkgs.nixlore.dev>
+References: <294641@nixpkgs.nixlore.dev> <294641.patch.dd2c6f1840ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294642/commits/862f107920f5612def57462e3b1a2e67c39dcdce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#discussion_r1518716376
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/h3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +        type = submodule (settings: {
+> +          freeformType = attrsOf str;
+> +        });
+> +      };
+> +      applications = mkOption {
+> +        default = { };
+> +        description = ''
+> +          Confirguration for applications to be exposed to Moonlight. If this is set, no configuration is possible from the web UI, and must be by the `settings` attribute.
 
-diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
-index f5413e544843..64be91a04fd9 100644
---- a/pkgs/development/python-modules/h3/default.nix
-+++ b/pkgs/development/python-modules/h3/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "h3";
--  version = "3.7.6";
-+  version = "3.7.7";
-   format = "setuptools";
- 
-   # pypi version does not include tests
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "uber";
-     repo = "h3-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QNiuiHJ4IMxpi39iobPSSlYUUj5oxpxO4B2+HXVQ/Zk=";
-+    hash = "sha256-wXQaSMXQI0f7zfyj37mubxdqGFv7vhHQd6rH08H57d4=";
-   };
- 
-   dontConfigure = true;
+```suggestion
+          Configuration for applications to be exposed to Moonlight. If this is set, no configuration is possible from the web UI, and must be by the `settings` attribute.
+```

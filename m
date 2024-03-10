@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rsync: fix regression with _FORTIFY_SOURCE=2
-Date: Wed, 06 Mar 2024 08:15:24 +0000
-Message-ID: <265928.c1980307092@nixpkgs.nixlore.dev>
-In-Reply-To: <265928@nixpkgs.nixlore.dev>
-References: <265928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/privoxy: Verify socks support
+Date: Sun, 10 Mar 2024 03:14:17 +0000
+Message-ID: <265687.c1987053472@nixpkgs.nixlore.dev>
+In-Reply-To: <265687@nixpkgs.nixlore.dev>
+References: <265687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265928#issuecomment-1980307092
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265687#issuecomment-1987053472
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:thinking: what does that do? The manpage does not explain it...
+Works for me on `x86_64-linux` on master
+
+@ofborg test privoxy

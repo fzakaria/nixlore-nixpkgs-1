@@ -1,40 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/guix: set substituters in tests
-Date: Sun, 10 Mar 2024 09:35:35 +0000
-Message-ID: <294686.patch.b5808571733f@nixpkgs.nixlore.dev>
-In-Reply-To: <294686@nixpkgs.nixlore.dev>
-References: <294686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-asset: 3.24.3 -> 3.25.0
+Date: Sun, 10 Mar 2024 09:35:54 +0000
+Message-ID: <294688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294686/commits/b5808571733f168490c8355a2db7d1df27f64825
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294688
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/guix/publish.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-asset-v3.25.0/packages/google-cloud-asset/CHANGELOG.md
 
-diff --git a/nixos/tests/guix/publish.nix b/nixos/tests/guix/publish.nix
-index eb56fc97478c..4a1e49fea903 100644
---- a/nixos/tests/guix/publish.nix
-+++ b/nixos/tests/guix/publish.nix
-@@ -47,12 +47,12 @@ in {
-       services.guix = {
-         enable = true;
- 
--        extraArgs = [
--          # Force to only get all substitutes from the local server. We don't
--          # have anything in the Guix store directory and we cannot get
--          # anything from the official substitute servers anyways.
--          "--substitute-urls='http://server.local:${toString publishPort}'"
-+        # Force to only get all substitutes from the local server. We don't
-+        # have anything in the Guix store directory and we cannot get
-+        # anything from the official substitute servers anyways.
-+        substituters.urls = [ "http://server.local:${toString publishPort}" ];
- 
-+        extraArgs = [
-           # Enable autodiscovery of the substitute servers in the local
-           # network. This machine shouldn't need to import the signing key from
-           # the substitute server since it is automatically done anyways.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294688
+base-commit: a78f1b4cd2e325a581232fdad5a3e892794b0500

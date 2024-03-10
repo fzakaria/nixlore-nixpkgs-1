@@ -1,23 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sshd-openpgp-auth: init at 0.3.0
-Date: Sun, 10 Mar 2024 18:50:01 +0000
-Message-ID: <292863.rc1518958988@nixpkgs.nixlore.dev>
-In-Reply-To: <292863.rc1514986226@nixpkgs.nixlore.dev>
-References: <292863@nixpkgs.nixlore.dev> <292863.rc1514986226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Sun, 10 Mar 2024 18:50:42 +0000
+Message-ID: <292993.rc1518959292@nixpkgs.nixlore.dev>
+In-Reply-To: <292993.patch.01444957bad7@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev> <292993.patch.01444957bad7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292863#discussion_r1518958988
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518959292
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix b/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix
-> @@ -0,0 +1,8 @@
-> +{ callPackage }:
-> +
-> +callPackage ./generic.nix {
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -213,8 +213,6 @@ let
+>            --replace "object_address" ""
+>        '' else null;
+>  
+> -    doInstallCheck = false; # needs a running daemon?
+> -
 
-> oh huh. i guess only packages in the legacy category hierarchy are allowed to intermingle. maybe just add a comment at the top of `daemon.nix` explaining why it is called via `all-packages.nix`, otherwise it might seem like the file is unused.
-
-Sure, sounds good to me.
+Just added this commit here, too. Since this is the default anyway, this doesn't change any derivations.

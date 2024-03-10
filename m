@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-23.11] GNOME updates 2024-02-10
-Date: Sun, 10 Mar 2024 17:42:57 +0000
-Message-ID: <294781@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/8]_colord-gtk:_0.3.0_=E2=86=92_0.3.1?=
+Date: Sun, 10 Mar 2024 17:42:58 +0000
+Message-ID: <294781.patch.41da6691b61f@nixpkgs.nixlore.dev>
+In-Reply-To: <294781@nixpkgs.nixlore.dev>
+References: <294781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781/commits/41da6691b61f50aea53b318570d8dce201e93369
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #287766.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/hughsie/colord-gtk/compare/0.3.0...0.3.1
+(cherry picked from commit a2cb4080a480325071b88aa867137410fc80d486)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/294781
-base-commit: 4ad92f445ee667f9b0cf0ab62098665352eee92b
+ pkgs/tools/misc/colord-gtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/colord-gtk/default.nix b/pkgs/tools/misc/colord-gtk/default.nix
+index 1e66ab3ba00d..decca87739ae 100644
+--- a/pkgs/tools/misc/colord-gtk/default.nix
++++ b/pkgs/tools/misc/colord-gtk/default.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "colord-gtk";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/colord/releases/${pname}-${version}.tar.xz";
+-    sha256 = "uUZmVtZtmm/7wt0E+pHI9q9Ra/nvqstpdE7sD1bzwdA=";
++    sha256 = "wXa4ibdWMKF/Tj1+8kwJo+EjaOYzSWCHRZyLU6w6Ei0=";
+   };
+ 
+   nativeBuildInputs = [

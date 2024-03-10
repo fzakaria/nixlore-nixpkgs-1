@@ -1,15 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-23.11] GNOME updates 2024-02-10
-Date: Sun, 10 Mar 2024 17:54:29 +0000
-Message-ID: <294781.merged.1710093269@nixpkgs.nixlore.dev>
-In-Reply-To: <294781@nixpkgs.nixlore.dev>
-References: <294781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] GNOME 45 updates (2024-03-03)
+Date: Sun, 10 Mar 2024 17:55:06 +0000
+Message-ID: <294785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294781
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294785
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 86387f3aa4944e6c6e4b214eb62e43a823561d74.
+Bot-based backport to `release-23.11`, triggered by a label in #292921.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294785
+base-commit: 86387f3aa4944e6c6e4b214eb62e43a823561d74

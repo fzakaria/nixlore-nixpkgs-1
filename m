@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_xournalpp:_1.2.2_=E2=86=92_1.2.3?=
-Date: Sun, 10 Mar 2024 09:47:48 +0000
-Message-ID: <292764.merged.1710064068@nixpkgs.nixlore.dev>
-In-Reply-To: <292764@nixpkgs.nixlore.dev>
-References: <292764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
+Date: Sun, 10 Mar 2024 10:05:06 +0000
+Message-ID: <292667.c1987169418@nixpkgs.nixlore.dev>
+In-Reply-To: <292667@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292764
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#issuecomment-1987169418
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec306882235b2c1c88f0d3251c7c4cbfa6614ce8.
+> @adminy this PR needs to be rebased and some things need to be cleaned up. I'll do that once #292757 is merged :)
+
+The PR got merged, can you rebase this PR (and retarget staging)?

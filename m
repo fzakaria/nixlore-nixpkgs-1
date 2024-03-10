@@ -1,32 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_16: 1.16.1 -> 1.16.2
-Date: Sun, 10 Mar 2024 12:53:02 +0000
-Message-ID: <294724.patch.9d5052f2639c@nixpkgs.nixlore.dev>
-In-Reply-To: <294724@nixpkgs.nixlore.dev>
-References: <294724@nixpkgs.nixlore.dev>
+Subject: `runNixOSTest` fails on Darwin (` tests.testers.runNixOSTest-example` fails to build)
+Date: Sun, 10 Mar 2024 12:54:46 +0000
+Message-ID: <294725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294724/commits/9d5052f2639c7d4ecb3a4a4589409e42fcd36946
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294725
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+#282401 should have made NixOS Tests available on Darwin. This should include package tests produced via tester `runNixOSTest`, but the OfBorg build result shows it isn't. An example is `tests.testers.runNixOSTest-example`
+```
+error: a 'x86_64-linux' with features {} is required to build '/nix/store/rsjmz848mv48kil2s92vnzy4n7q53rcz-builder.pl.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
+```
+See the OfBorg test result in #292759.
 
-diff --git a/pkgs/development/interpreters/elixir/1.16.nix b/pkgs/development/interpreters/elixir/1.16.nix
-index 2f57e371e28b..2721ddd2207b 100644
---- a/pkgs/development/interpreters/elixir/1.16.nix
-+++ b/pkgs/development/interpreters/elixir/1.16.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- mkDerivation {
--  version = "1.16.1";
--  sha256 = "sha256-rjUt3gCUszCbzGE7BriwH3ptrV81dqNB/d0nVOXrcGI=";
-+  version = "1.16.2";
-+  sha256 = "sha256-NUYYxf73Fuk3FUoVFKTo6IN9QCTvzz5wNshIf/nitJA=";
-   # https://hexdocs.pm/elixir/1.16.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   escriptPath = "lib/elixir/scripts/generate_app.escript";
+### Steps To Reproduce
+Steps to reproduce the behavior on MacOS:
+1. Set up Nix on MacOS
+2. `git clone https://github.com/NixOS/nixpkgs.git`
+3. `cd nixpkgs`
+4. Checkout commit
+5. Build `tests.testers.runNixOSTest-example`
+6. See build failure
+
+Steps to reproduce the behavior on GitHub:
+1. Go to #292759 or any PR targeting the Nixpkgs master branch.
+2. Comment `@ofborg build tests.testers.runNixOSTest-example`
+
+### Expected behavior
+Package tests written by `testers.runNixOSTest`, including `tests.testers.runNixOSTest-example`, should run on MacOS. Related OfBorg build should be green.
+
+### Screenshots
+![OfBorg build failure of `tests.testers.runNixOSTest-example` on `x86_64-darwin` from #292759](https://github.com/NixOS/nixpkgs/assets/44064051/debbcdea-d189-4304-8b9e-5338c1c8094a)
+
+### Additional context
+OfBorg build log links:
+* `x86_64-darwin`
+  https://logs.ofborg.org/?key=nixos/nixpkgs.292759&attempt_id=932a1ae7-c6fa-4f38-bd08-6f26b23ed12a
+
+### Notify maintainers
+@Gabriella439
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/294725

@@ -1,31 +1,164 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
-Date: Sun, 10 Mar 2024 04:51:59 +0000
-Message-ID: <291339.c1987088766@nixpkgs.nixlore.dev>
-In-Reply-To: <291339@nixpkgs.nixlore.dev>
-References: <291339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.cherrypy: 18.8.0 -> 18.9.0
+Date: Sun, 10 Mar 2024 09:07:57 +0000
+Message-ID: <291170.c1987152205@nixpkgs.nixlore.dev>
+In-Reply-To: <291170@nixpkgs.nixlore.dev>
+References: <291170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-1987088766
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291170#issuecomment-1987152205
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 2209d11fd8b1055e0bfa62e39a1d2cc631230889 + 016a02c7e7f3837e72d494c67251fc27606d089f + 14436ce5624723242d786c7b45debd680582894f, all gnome-maps tests pass for me
+Result of `nixpkgs-review pr 291170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/assets/20080233/d6b9e10e-f981-439f-a90f-e1c20157ddf5
+  6 packages marked as broken and skipped:
 
-**Note that gobject-introspection 1.79 no longer installs GLib introspection data** (instead this is provided by GLib itself), this causes some build failures like libical and libsecret because their test overrides `GI_TYPELIB_PATH`, or `GI_TYPELIB_PATH` is not properly set (I would expect `gobject-introspection`'s setup-hook doing this). It is unclear how many breakages this will cause yet.
+- python311Packages.mapbox
+- python311Packages.mapbox.dist
+- python312Packages.mapbox
+- python312Packages.mapbox.dist
+- spring
+- springLobby
 
----
+  6 packages failed to build:
 
-Related: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2049784712
+- cwltool
+- cwltool.dist
+- mnemosyne
+- mnemosyne.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
 
-Here are some of the fixes related to this change in this PR:
+  128 packages built:
 
-- 620991b7effdec4e3982c561ab22d273de609941 ayatana-indicator-messages: Don't reset GI_TYPELIB_PATH
-- 70aad6355668cf5750c01cc51ec176c1ba106768 libsecret: Use env.prepend() for test environment setup
-- 9719df6297b9f2d6857ccb07096caa420ce23f64 xdg-desktop-portal: Add missing gobject-introspection
-- 8de37dce4c37d20f52379975d77bf638d6b42d95 libical: Fix typo in test env setup
-- 10a97295a20294191bb3ae0c1b3bf4ad0fc7103a python3Packages.python-dbusmock: Add missing gobject-introspection
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- ceph
+- ceph-client
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- clevis.man
+- coreboot-configurator
+- dblatexFull
+- disorderfs
+- emojione
+- fim
+- flexget
+- flexget.dist
+- frigate
+- hackneyed
+- hikounomizu
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- k40-whisperer
+- kabeljau
+- kakounePlugins.rep
+- luksmeta
+- mate.mate-utils
+- material-cursors
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pdm
+- pdm.dist
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- pop-gtk-theme
+- python311Packages.cachecontrol
+- python311Packages.cachecontrol.dist
+- python311Packages.cherrypy
+- python311Packages.cherrypy-cors
+- python311Packages.cherrypy-cors.dist
+- python311Packages.cherrypy.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.osc-diagram
+- python311Packages.osc-diagram.dist
+- python311Packages.pyalgotrade
+- python311Packages.pyalgotrade.dist
+- python311Packages.pylxd
+- python311Packages.pylxd.dist
+- python311Packages.pytest-services
+- python311Packages.pytest-services.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python311Packages.scikit-bio
+- python311Packages.scikit-bio.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.ws4py
+- python311Packages.ws4py.dist
+- python312Packages.cachecontrol
+- python312Packages.cachecontrol.dist
+- python312Packages.cherrypy
+- python312Packages.cherrypy-cors
+- python312Packages.cherrypy-cors.dist
+- python312Packages.cherrypy.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- python312Packages.pylxd
+- python312Packages.pylxd.dist
+- python312Packages.pytest-services
+- python312Packages.pytest-services.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+- python312Packages.ws4py
+- python312Packages.ws4py.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- sabnzbd
+- samba4Full
+- samba4Full.dev
+- samba4Full.man
+- tang
+- tang.man
+- tebreak
+- tebreak.dist
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui

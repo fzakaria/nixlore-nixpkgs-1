@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
-Date: Sun, 10 Mar 2024 12:17:27 +0000
-Message-ID: <294622.rc1518835636@nixpkgs.nixlore.dev>
-In-Reply-To: <294622.patch.96ed2deb2eda@nixpkgs.nixlore.dev>
-References: <294622@nixpkgs.nixlore.dev> <294622.patch.96ed2deb2eda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fsuae: refactor
+Date: Sun, 10 Mar 2024 12:20:12 +0000
+Message-ID: <294638.c1987208209@nixpkgs.nixlore.dev>
+In-Reply-To: <294638@nixpkgs.nixlore.dev>
+References: <294638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1518835636
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294638#issuecomment-1987208209
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xephem/package.nix b/pkgs/by-name/xe/xephem/package.nix
-> @@ -0,0 +1,68 @@
-> +{ pkgs, lib, stdenv, fetchFromGitHub, makeDesktopItem, copyDesktopItems }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "xephen";
-> +  version = "4.2.0";
-> +
-> +  buildInputs = with pkgs; [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  buildInputs = [
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3611

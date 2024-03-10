@@ -1,15 +1,20 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.X11XCB: fix broken dependencies
-Date: Sun, 10 Mar 2024 15:05:58 +0000
-Message-ID: <294728.c1987262937@nixpkgs.nixlore.dev>
-In-Reply-To: <294728@nixpkgs.nixlore.dev>
-References: <294728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gamja: init at 1.0.0-beta.9
+Date: Sun, 10 Mar 2024 15:06:25 +0000
+Message-ID: <294755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294728#issuecomment-1987262937
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294755
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! ~Could the `i3` test suite be enabled in this PR as well you think?~ Should prob be in a new PR :)
+Bot-based backport to `release-23.11`, triggered by a label in #292325.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294755
+base-commit: f939629732bd5377ddfe1123d456b588a9c9d8d7

@@ -1,66 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] bazel_{4,5,6}: refactor stdenv override
-Date: Sun, 10 Mar 2024 13:28:15 +0000
-Message-ID: <294736.patch.d419064af99a@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python312Packages.nevow: normalize pname
+Date: Sun, 10 Mar 2024 13:28:16 +0000
+Message-ID: <294736.patch.dd1c5b431578@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/d419064af99a206abdc78c93e00f8ccdeb50cc25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/dd1c5b431578f0063f18dc4d913d42cded34505b
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/nevow/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3a68d73ff4e..5b688c8bcf2c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18344,29 +18344,34 @@ with pkgs;
-     buildJdk = jdk11_headless;
-     buildJdkName = "java11";
-     runJdk = jdk11_headless;
--    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else gcc10StdenvCompat;
-+    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv
-+      else if stdenv.cc.isGNU then gcc10Stdenv
-+      else stdenv;
-     bazel_self = bazel_4;
+diff --git a/pkgs/development/python-modules/nevow/default.nix b/pkgs/development/python-modules/nevow/default.nix
+index 808427e241d9..af5b5374b5b0 100644
+--- a/pkgs/development/python-modules/nevow/default.nix
++++ b/pkgs/development/python-modules/nevow/default.nix
+@@ -1,12 +1,13 @@
+ { lib, buildPythonPackage, fetchPypi, isPy3k, twisted }:
+ 
+ buildPythonPackage rec {
+-  pname = "Nevow";
++  pname = "nevow";
+   version = "0.14.5";
+   disabled = isPy3k;
+ 
+   src = fetchPypi {
+-    inherit version pname;
++    pname = "Nevow";
++    inherit version;
+     sha256 = "afb6ba85a5351953578c018fcdb9dfbd62f29a8d46c58bc9652bc000a27223f3";
    };
  
--  bazel_5 = pin-to-gcc12-if-gcc13 (callPackage ../development/tools/build-managers/bazel/bazel_5 {
-+  bazel_5 = callPackage ../development/tools/build-managers/bazel/bazel_5 {
-     inherit (darwin) cctools sigtool;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
-     buildJdk = jdk11_headless;
-     runJdk = jdk11_headless;
--    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
-+    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv
-+      else if stdenv.cc.isGNU then gcc12Stdenv
-+      else stdenv;
-     bazel_self = bazel_5;
--  });
-+  };
- 
--  bazel_6 = pin-to-gcc12-if-gcc13 (darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_6 {
-+  bazel_6 = darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_6 {
-     inherit (darwin) cctools;
-     inherit (darwin.apple_sdk_11_0.frameworks) CoreFoundation CoreServices Foundation;
-     buildJdk = jdk11_headless;
-     runJdk = jdk11_headless;
--    stdenv = if stdenv.isDarwin then
--      darwin.apple_sdk_11_0.stdenv else
--      if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
-+    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv
-+      else if stdenv.cc.isClang then llvmPackages.stdenv
-+      else if stdenv.cc.isGNU then gcc12Stdenv
-+      else stdenv;
-     bazel_self = bazel_6;
--  });
-+  };
- 
-   bazel_7 = darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_7 {
-     inherit (darwin) cctools sigtool;

@@ -1,56 +1,65 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab-runner: 16.7.0 -> 16.9.1; unpin Go version
-Date: Sun, 10 Mar 2024 17:48:50 +0000
-Message-ID: <294783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab-runner: 16.7.0 -> 16.9.1
+Date: Sun, 10 Mar 2024 17:48:51 +0000
+Message-ID: <294783.patch.bee2241ba861@nixpkgs.nixlore.dev>
+In-Reply-To: <294783@nixpkgs.nixlore.dev>
+References: <294783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294783/commits/bee2241ba861cec51850fb22a40f4b446000aafe
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.com/gitlab-org/gitlab-runner/blob/v16.9.1/CHANGELOG.md#v1691-2024-02-28
-https://gitlab.com/gitlab-org/gitlab-runner/blob/v16.9.1/CHANGELOG.md#v1690-2024-02-15
-
-16.9.0 included a security fix:
-
-> Address CVE-2023-48795 - upgrade golang.org/x/crypto
-
-https://gitlab.com/gitlab-org/gitlab-runner/blob/v16.9.1/CHANGELOG.md#v1680-2024-01-18
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ .../continuous-integration/gitlab-runner/default.nix     | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294783
-base-commit: 3fe65f39280c5360f00c8e7f760597708cb20920
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 21b2a5a6afde..374e46b87f5b 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
+ 
+ let
+-  version = "16.7.0";
++  version = "16.9.1";
+ in
+ buildGoModule rec {
+   inherit version;
+@@ -17,13 +17,13 @@ buildGoModule rec {
+   # For patchShebangs
+   buildInputs = [ bash ];
+ 
+-  vendorHash = "sha256-SHtxkB4qJMfhjo3UVjqBzD647AWIXIk10VtH/CMIB1I=";
++  vendorHash = "sha256-ErDwGjU6085/on5qazLME3stTLYhP8quHV/EoIZOO04=";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "sha256-pVD3DCrujsrDJPt/DXelMYSK+u25aV2YUMDW+22QHwI=";
++    sha256 = "sha256-NEDqXgc0hbQc5BzyPuxddW+rvAWUz8KxnqSkzTDDu/I=";
+   };
+ 
+   patches = [
+@@ -40,6 +40,7 @@ buildGoModule rec {
+ 
+     # No writable developer environment
+     rm common/build_test.go
++    rm common/build_settings_test.go
+     rm executors/custom/custom_test.go
+ 
+     # No docker during build
+@@ -67,7 +68,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "GitLab Runner the continuous integration executor of GitLab";
+     license = licenses.mit;
+-    homepage = "https://about.gitlab.com/gitlab-ci/";
++    homepage = "https://docs.gitlab.com/runner/";
+     platforms = platforms.unix ++ platforms.darwin;
+     maintainers = with maintainers; [ bachp zimbatm ] ++ teams.gitlab.members;
+   };

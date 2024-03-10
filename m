@@ -1,27 +1,15 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
-Date: Sun, 10 Mar 2024 21:36:40 +0000
-Message-ID: <281192.rc1518988979@nixpkgs.nixlore.dev>
-In-Reply-To: <281192.rc1518821071@nixpkgs.nixlore.dev>
-References: <281192@nixpkgs.nixlore.dev> <281192.rc1518821071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] clash-{nyanpasu,verge-rev}: init
+Date: Sun, 10 Mar 2024 22:32:25 +0000
+Message-ID: <281360.merged.1710109945@nixpkgs.nixlore.dev>
+In-Reply-To: <281360@nixpkgs.nixlore.dev>
+References: <281360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1518988979
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  meta = with lib; {
-> +    # The pgrx 0.11.2 dependency is broken in aarch64-linux: https://github.com/pgcentralfoundation/pgrx/issues/1429
-> +    # It is fixed in pgrx 0.11.3, but upstream is still using pgrx 0.11.2
-> +    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
-> +    description = "Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres";
-> +    homepage = "https://github.com/tensorchord/pgvecto.rs";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ diogotcorreia ];
-
-Yes, thanks for asking.
+Merged into master as ad272aadc442e69b09027d11e7d81aaa8de49d55.

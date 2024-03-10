@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Sun, 10 Mar 2024 17:11:24 +0000
-Message-ID: <294305.c1987297936@nixpkgs.nixlore.dev>
-In-Reply-To: <294305@nixpkgs.nixlore.dev>
-References: <294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] everest-mons: init at 2.0.0
+Date: Sun, 10 Mar 2024 17:26:59 +0000
+Message-ID: <294416.c1987302170@nixpkgs.nixlore.dev>
+In-Reply-To: <294416@nixpkgs.nixlore.dev>
+References: <294416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-1987297936
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294416#issuecomment-1987302170
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/138.html (+75)
+Reword commits please:
+```
+maintainers: add ulysseszhan
+everest-mons: init at 2.0.0
+```

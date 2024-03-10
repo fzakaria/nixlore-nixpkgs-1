@@ -1,38 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20240221053250 -> 20240310062737
-Date: Sun, 10 Mar 2024 15:20:31 +0000
-Message-ID: <294759.patch.e662ea95f50a@nixpkgs.nixlore.dev>
-In-Reply-To: <294759@nixpkgs.nixlore.dev>
-References: <294759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] 64gram: init at 1.1.14
+Date: Sun, 10 Mar 2024 15:22:54 +0000
+Message-ID: <294736.c1987267650@nixpkgs.nixlore.dev>
+In-Reply-To: <294736@nixpkgs.nixlore.dev>
+References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294759/commits/e662ea95f50aa8aebc13b2172a9ea171a0453d24
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736#issuecomment-1987267650
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/v2fly/domain-list-community/compare/20240221053250...20240310062737
----
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index 1533cd089228..5d6895da7125 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20240221053250";
-+    version = "20240310062737";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-oPffStUx2CD4gfSNIYqCzLLj+IAhm3aGQknRsrauD+k=";
-+      hash = "sha256-KJSa5qDNGokNin0M2BppRks1qyMg19o+EOxu5OsCeOg=";
-     };
-     vendorHash = "sha256-azvMUi8eLNoNofRa2X4SKTTiMd6aOyO6H/rOiKjkpIY=";
-     meta = with lib; {
+Keep 2 commits:
+```sh
+maintainers: add clot27
+_64gram: init at 1.1.14
+```

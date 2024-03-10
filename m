@@ -1,49 +1,61 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.transient-fish: init at 0-unstable-2024-03-10
-Date: Sun, 10 Mar 2024 02:01:46 +0000
-Message-ID: <294627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.transient-fish: init at 0-unstable-2024-03-10
+Date: Sun, 10 Mar 2024 02:01:47 +0000
+Message-ID: <294627.patch.6c1d07ab0973@nixpkgs.nixlore.dev>
+In-Reply-To: <294627@nixpkgs.nixlore.dev>
+References: <294627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294627/commits/6c1d07ab097312ebee9c306bcdbdac0c6f21a3bd
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a fish plugin for transient prompt functionality
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/fish/plugins/default.nix        |  2 ++
+ pkgs/shells/fish/plugins/transient-fish.nix | 22 +++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/transient-fish.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294627
-base-commit: f592a7ea771bc3c417f7e3026af615d0c6be84ce
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index e3ccd9fb8a0f..7b17883c2211 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -56,6 +56,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   tide = callPackage ./tide.nix { };
+ 
++  transient-fish = callPackage ./transient-fish.nix { };
++
+   wakatime-fish = callPackage ./wakatime-fish.nix { };
+ 
+   z = callPackage ./z.nix { };
+diff --git a/pkgs/shells/fish/plugins/transient-fish.nix b/pkgs/shells/fish/plugins/transient-fish.nix
+new file mode 100644
+index 000000000000..846436d2d196
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/transient-fish.nix
+@@ -0,0 +1,22 @@
++{ lib
++, buildFishPlugin
++, fetchFromGitHub
++}:
++buildFishPlugin {
++  pname = "transient-fish";
++  version = "0-unstable-2024-03-10";
++
++  src = fetchFromGitHub {
++    owner = "zzhaolei";
++    repo = "transient.fish";
++    rev = "be0093f1799462a93953e69896496dee4d063fd6";
++    hash = "sha256-rEkCimnkxcydKRI2y4DxEM7FD7F2/cGTZJN2Edq/Acc=";
++  };
++
++  meta = with lib; {
++    description = "Fish plugin to enable a transient prompt";
++    homepage = "https://github.com/zzhaolei/transient.fish";
++    license = licenses.mit;
++    maintainers = with maintainers; [ iynaix ];
++  };
++}

@@ -1,17 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "stdenv: log build hooks as they run"
-Date: Sun, 10 Mar 2024 14:47:45 +0000
-Message-ID: <294625.c1987257669@nixpkgs.nixlore.dev>
-In-Reply-To: <294625@nixpkgs.nixlore.dev>
-References: <294625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinxcontrib-plantuml: 0.28 -> 0.29
+Date: Sun, 10 Mar 2024 14:48:36 +0000
+Message-ID: <294732.merged.1710082116@nixpkgs.nixlore.dev>
+In-Reply-To: <294732@nixpkgs.nixlore.dev>
+References: <294732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294625#issuecomment-1987257669
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294732
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yeah sorry I realized later I misunderstood the issue. Regressing nix-shell -p is definitely a bit of an ouchie. 
-
-There's sneaky stuff that can be done to the logs that can help though, we'll see how that shakes out in the next iteration.
+Merged into master as cbfc71485d895631bfc3e6d0e8bcd78f8d91c971.

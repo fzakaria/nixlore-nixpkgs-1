@@ -1,43 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/guix: fix url substitutions
+Subject: [PATCH 1/1] python311Packages.google-cloud-netapp: 0.3.7 -> 0.3.8
 Date: Sun, 10 Mar 2024 09:35:34 +0000
-Message-ID: <294686.patch.f1210510fe49@nixpkgs.nixlore.dev>
-In-Reply-To: <294686@nixpkgs.nixlore.dev>
-References: <294686@nixpkgs.nixlore.dev>
+Message-ID: <294687.patch.a9d3125912f4@nixpkgs.nixlore.dev>
+In-Reply-To: <294687@nixpkgs.nixlore.dev>
+References: <294687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294686/commits/f1210510fe497fa0ab17d4ccf78cb732a5f3e6b1
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294687/commits/a9d3125912f4f23eece3cb01451e154bd61978a7
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-netapp-v0.3.8/packages/google-cloud-netapp/CHANGELOG.md
 ---
- nixos/modules/services/misc/guix/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/google-cloud-netapp/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
-index 52f5e86f59e4..2ad30469ac4f 100644
---- a/nixos/modules/services/misc/guix/default.nix
-+++ b/nixos/modules/services/misc/guix/default.nix
-@@ -259,11 +259,6 @@ in
+diff --git a/pkgs/development/python-modules/google-cloud-netapp/default.nix b/pkgs/development/python-modules/google-cloud-netapp/default.nix
+index 2730c971cc47..902593045eb4 100644
+--- a/pkgs/development/python-modules/google-cloud-netapp/default.nix
++++ b/pkgs/development/python-modules/google-cloud-netapp/default.nix
+@@ -14,14 +14,14 @@
  
-   config = lib.mkIf cfg.enable (lib.mkMerge [
-     {
--      services.guix.extraArgs =
--        lib.optionals (cfg.substituters.urls != [ ]) [
--          "--substitute-urls='${lib.concatStringsSep " " cfg.substituters.urls}'"
--        ];
--
-       environment.systemPackages = [ package ];
+ buildPythonPackage rec {
+   pname = "google-cloud-netapp";
+-  version = "0.3.7";
++  version = "0.3.8";
+   pyproject = true;
  
-       users.users = guixBuildUsers cfg.nrBuildUsers;
-@@ -282,6 +277,8 @@ in
-         script = ''
-           ${lib.getExe' package "guix-daemon"} \
-             --build-users-group=${cfg.group} \
-+            ${lib.optionalString (cfg.substituters.urls != [ ])
-+              "--substitute-urls='${lib.concatStringsSep " " cfg.substituters.urls}'"} \
-             ${lib.escapeShellArgs cfg.extraArgs}
-         '';
-         serviceConfig = {
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-g+tH/u2lEbQDdMPo/4+kl03+d9mrLzR2Eo/H8e8Niic=";
++    hash = "sha256-va5Ql8GPMLszgjjSkI6am6IGQnEqvi+YSBcTFeu254U=";
+   };
+ 
+   nativeBuildInputs = [

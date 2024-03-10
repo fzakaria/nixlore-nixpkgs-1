@@ -1,52 +1,351 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] just: 1.25.0 -> 1.25.1
-Date: Sun, 10 Mar 2024 18:00:59 +0000
-Message-ID: <294786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] just: migrate to by-name
+Date: Sun, 10 Mar 2024 18:01:00 +0000
+Message-ID: <294786.patch.5471ab3cc8dd@nixpkgs.nixlore.dev>
+In-Reply-To: <294786@nixpkgs.nixlore.dev>
+References: <294786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294786/commits/5471ab3cc8dd59e119383faf1e14422b996150da
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `just` to the latest release. https://github.com/casey/just/releases/tag/1.25.1
-
-- **just: migrate to by-name**
-- **just: 1.25.0 -> 1.25.1**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ju/just/package.nix          | 86 +++++++++++++++++++++++
+ pkgs/by-name/ju/just/setup-hook.sh        | 58 +++++++++++++++
+ pkgs/development/tools/just/default.nix   | 86 -----------------------
+ pkgs/development/tools/just/setup-hook.sh | 58 ---------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 5 files changed, 144 insertions(+), 146 deletions(-)
+ create mode 100644 pkgs/by-name/ju/just/package.nix
+ create mode 100644 pkgs/by-name/ju/just/setup-hook.sh
+ delete mode 100644 pkgs/development/tools/just/default.nix
+ delete mode 100644 pkgs/development/tools/just/setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294786
-base-commit: 672879b3c0348bce98e19c661e5a3a8ca09158a3
+diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
+new file mode 100644
+index 000000000000..4123ef3157dc
+--- /dev/null
++++ b/pkgs/by-name/ju/just/package.nix
+@@ -0,0 +1,86 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, coreutils
++, installShellFiles
++, libiconv
++, mdbook
++, nix-update-script
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "just";
++  version = "1.25.0";
++  outputs = [ "out" "man" "doc" ];
++
++  src = fetchFromGitHub {
++    owner = "casey";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-ymFBR40lY1ZX6vLH6KDX0a9mI9eOuOJY4bjp2UBubG4=";
++  };
++
++  cargoHash = "sha256-B10p57SZSzccs53/OtqFuftHJSxaHRpa+cHODqBo8t4=";
++
++  nativeBuildInputs = [ installShellFiles mdbook ];
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
++
++  preCheck = ''
++    # USER must not be empty
++    export USER=just-user
++    export USERNAME=just-user
++    export JUST_CHOOSER="${coreutils}/bin/cat"
++
++    # Prevent string.rs from being changed
++    cp tests/string.rs $TMPDIR/string.rs
++
++    sed -i src/justfile.rs \
++        -i tests/*.rs \
++        -e "s@/bin/echo@${coreutils}/bin/echo@g" \
++        -e "s@/usr/bin/env@${coreutils}/bin/env@g"
++
++    # Return unchanged string.rs
++    cp $TMPDIR/string.rs tests/string.rs
++  '';
++
++  postBuild = ''
++    cargo run --package generate-book
++
++    # No linkcheck in sandbox
++    echo 'optional = true' >> book/en/book.toml
++    mdbook build book/en
++    find .
++  '';
++
++  checkFlags = [
++    "--skip=edit" # trying to run "vim" fails as there's no /usr/bin/env or which in the sandbox to find vim and the dependency is not easily patched
++    "--skip=run_shebang" # test case very rarely fails with "Text file busy"
++    "--skip=invoke_error_function" # wants JUST_CHOOSER to be fzf
++    "--skip=choose::default" # symlinks cat->fzf which fails as coreutils doesn't understand name
++  ];
++
++  postInstall = ''
++    mkdir -p $doc/share/doc/$name
++    mv ./book/en/build/html $doc/share/doc/$name
++    installManPage man/just.1
++
++    installShellCompletion --cmd just \
++      --bash completions/just.bash \
++      --fish completions/just.fish \
++      --zsh completions/just.zsh
++  '';
++
++  setupHook = ./setup-hook.sh;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    homepage = "https://github.com/casey/just";
++    changelog = "https://github.com/casey/just/blob/${version}/CHANGELOG.md";
++    description = "A handy way to save and run project-specific commands";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ xrelkd jk adamcstephens ];
++    mainProgram = "just";
++  };
++}
+diff --git a/pkgs/by-name/ju/just/setup-hook.sh b/pkgs/by-name/ju/just/setup-hook.sh
+new file mode 100644
+index 000000000000..0ffcfc187ebf
+--- /dev/null
++++ b/pkgs/by-name/ju/just/setup-hook.sh
+@@ -0,0 +1,58 @@
++justBuildPhase() {
++    runHook preBuild
++
++    local flagsArray=($justFlags "${justFlagsArray[@]}")
++
++    echoCmd 'build flags' "${flagsArray[@]}"
++    just "${flagsArray[@]}"
++
++    runHook postBuild
++}
++
++justCheckPhase() {
++    runHook preCheck
++
++    if [ -z "${checkTarget:-}" ]; then
++        if just -n test >/dev/null 2>&1; then
++            checkTarget=test
++        fi
++    fi
++
++    if [ -z "${checkTarget:-}" ]; then
++        echo "no test target found in just, doing nothing"
++    else
++        local flagsArray=(
++            $justFlags "${justFlagsArray[@]}"
++            $checkTarget
++        )
++
++        echoCmd 'check flags' "${flagsArray[@]}"
++        just "${flagsArray[@]}"
++    fi
++
++    runHook postCheck
++}
++
++justInstallPhase() {
++    runHook preInstall
++
++    # shellcheck disable=SC2086
++    local flagsArray=($justFlags "${justFlagsArray[@]}" ${installTargets:-install})
++
++    echoCmd 'install flags' "${flagsArray[@]}"
++    just "${flagsArray[@]}"
++
++    runHook postInstall
++}
++
++if [ -z "${dontUseJustBuild-}" -a -z "${buildPhase-}" ]; then
++    buildPhase=justBuildPhase
++fi
++
++if [ -z "${dontUseJustCheck-}" -a -z "${checkPhase-}" ]; then
++    checkPhase=justCheckPhase
++fi
++
++if [ -z "${dontUseJustInstall-}" -a -z "${installPhase-}" ]; then
++    installPhase=justInstallPhase
++fi
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+deleted file mode 100644
+index 4123ef3157dc..000000000000
+--- a/pkgs/development/tools/just/default.nix
++++ /dev/null
+@@ -1,86 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, rustPlatform
+-, coreutils
+-, installShellFiles
+-, libiconv
+-, mdbook
+-, nix-update-script
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "just";
+-  version = "1.25.0";
+-  outputs = [ "out" "man" "doc" ];
+-
+-  src = fetchFromGitHub {
+-    owner = "casey";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-ymFBR40lY1ZX6vLH6KDX0a9mI9eOuOJY4bjp2UBubG4=";
+-  };
+-
+-  cargoHash = "sha256-B10p57SZSzccs53/OtqFuftHJSxaHRpa+cHODqBo8t4=";
+-
+-  nativeBuildInputs = [ installShellFiles mdbook ];
+-  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+-
+-  preCheck = ''
+-    # USER must not be empty
+-    export USER=just-user
+-    export USERNAME=just-user
+-    export JUST_CHOOSER="${coreutils}/bin/cat"
+-
+-    # Prevent string.rs from being changed
+-    cp tests/string.rs $TMPDIR/string.rs
+-
+-    sed -i src/justfile.rs \
+-        -i tests/*.rs \
+-        -e "s@/bin/echo@${coreutils}/bin/echo@g" \
+-        -e "s@/usr/bin/env@${coreutils}/bin/env@g"
+-
+-    # Return unchanged string.rs
+-    cp $TMPDIR/string.rs tests/string.rs
+-  '';
+-
+-  postBuild = ''
+-    cargo run --package generate-book
+-
+-    # No linkcheck in sandbox
+-    echo 'optional = true' >> book/en/book.toml
+-    mdbook build book/en
+-    find .
+-  '';
+-
+-  checkFlags = [
+-    "--skip=edit" # trying to run "vim" fails as there's no /usr/bin/env or which in the sandbox to find vim and the dependency is not easily patched
+-    "--skip=run_shebang" # test case very rarely fails with "Text file busy"
+-    "--skip=invoke_error_function" # wants JUST_CHOOSER to be fzf
+-    "--skip=choose::default" # symlinks cat->fzf which fails as coreutils doesn't understand name
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $doc/share/doc/$name
+-    mv ./book/en/build/html $doc/share/doc/$name
+-    installManPage man/just.1
+-
+-    installShellCompletion --cmd just \
+-      --bash completions/just.bash \
+-      --fish completions/just.fish \
+-      --zsh completions/just.zsh
+-  '';
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/casey/just";
+-    changelog = "https://github.com/casey/just/blob/${version}/CHANGELOG.md";
+-    description = "A handy way to save and run project-specific commands";
+-    license = licenses.cc0;
+-    maintainers = with maintainers; [ xrelkd jk adamcstephens ];
+-    mainProgram = "just";
+-  };
+-}
+diff --git a/pkgs/development/tools/just/setup-hook.sh b/pkgs/development/tools/just/setup-hook.sh
+deleted file mode 100644
+index 0ffcfc187ebf..000000000000
+--- a/pkgs/development/tools/just/setup-hook.sh
++++ /dev/null
+@@ -1,58 +0,0 @@
+-justBuildPhase() {
+-    runHook preBuild
+-
+-    local flagsArray=($justFlags "${justFlagsArray[@]}")
+-
+-    echoCmd 'build flags' "${flagsArray[@]}"
+-    just "${flagsArray[@]}"
+-
+-    runHook postBuild
+-}
+-
+-justCheckPhase() {
+-    runHook preCheck
+-
+-    if [ -z "${checkTarget:-}" ]; then
+-        if just -n test >/dev/null 2>&1; then
+-            checkTarget=test
+-        fi
+-    fi
+-
+-    if [ -z "${checkTarget:-}" ]; then
+-        echo "no test target found in just, doing nothing"
+-    else
+-        local flagsArray=(
+-            $justFlags "${justFlagsArray[@]}"
+-            $checkTarget
+-        )
+-
+-        echoCmd 'check flags' "${flagsArray[@]}"
+-        just "${flagsArray[@]}"
+-    fi
+-
+-    runHook postCheck
+-}
+-
+-justInstallPhase() {
+-    runHook preInstall
+-
+-    # shellcheck disable=SC2086
+-    local flagsArray=($justFlags "${justFlagsArray[@]}" ${installTargets:-install})
+-
+-    echoCmd 'install flags' "${flagsArray[@]}"
+-    just "${flagsArray[@]}"
+-
+-    runHook postInstall
+-}
+-
+-if [ -z "${dontUseJustBuild-}" -a -z "${buildPhase-}" ]; then
+-    buildPhase=justBuildPhase
+-fi
+-
+-if [ -z "${dontUseJustCheck-}" -a -z "${checkPhase-}" ]; then
+-    checkPhase=justCheckPhase
+-fi
+-
+-if [ -z "${dontUseJustInstall-}" -a -z "${installPhase-}" ]; then
+-    installPhase=justInstallPhase
+-fi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac27774ea319..78099a19a9bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9548,8 +9548,6 @@ with pkgs;
+ 
+   junkie = callPackage ../tools/networking/junkie { };
+ 
+-  just = callPackage ../development/tools/just { };
+-
+   go-jira = callPackage ../applications/misc/go-jira { };
+ 
+   jogl = callPackage ../by-name/jo/jogl/package.nix {

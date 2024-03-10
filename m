@@ -1,68 +1,52 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] git-cola: format file
-Date: Sun, 10 Mar 2024 20:10:15 +0000
-Message-ID: <294807.patch.ac249df6b0d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-cola: 4.5.0 -> 4.6.1
+Date: Sun, 10 Mar 2024 20:10:16 +0000
+Message-ID: <294807.patch.06663e9c2bff@nixpkgs.nixlore.dev>
 In-Reply-To: <294807@nixpkgs.nixlore.dev>
 References: <294807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807/commits/ac249df6b0d3980b1fc15f128882c4f2b65c3532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807/commits/06663e9c2bffab73023fe111ae63349b08e01583
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-cola/default.nix   | 35 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ pkgs/applications/version-management/git-cola/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-cola/default.nix b/pkgs/applications/version-management/git-cola/default.nix
-index a8d8cb8b7983..5f5da02c7b36 100644
+index 5f5da02c7b36..f7182140e017 100644
 --- a/pkgs/applications/version-management/git-cola/default.nix
 +++ b/pkgs/applications/version-management/git-cola/default.nix
-@@ -1,4 +1,12 @@
--{ stdenv, lib, fetchFromGitHub, python3Packages, gettext, git, qt5, gitUpdater }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, python3Packages
-+, gettext
-+, git
-+, qt5
-+, gitUpdater
-+}:
+@@ -10,13 +10,14 @@
  
  python3Packages.buildPythonApplication rec {
    pname = "git-cola";
-@@ -11,10 +19,27 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-HORGtpiZGWpeRDhr4E9KW5LSAD6r74l7rl6RhhVtiJo=";
+-  version = "4.5.0";
++  version = "4.6.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "git-cola";
+     repo = "git-cola";
+     rev = "v${version}";
+-    hash = "sha256-HORGtpiZGWpeRDhr4E9KW5LSAD6r74l7rl6RhhVtiJo=";
++    hash = "sha256-qAvoBVZt2IwrWFNzGWpCZqj8gbjysGlB/VXaa1CMH4o=";
    };
  
--  buildInputs = lib.optionals stdenv.isLinux [ qt5.qtwayland ];
--  propagatedBuildInputs = with python3Packages; [ git pyqt5 qtpy send2trash ];
--  nativeBuildInputs = with python3Packages; [ setuptools-scm gettext qt5.wrapQtAppsHook ];
--  nativeCheckInputs = with python3Packages; [ git pytestCheckHook ];
-+  buildInputs = lib.optionals stdenv.isLinux [
-+    qt5.qtwayland
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    git
-+    pyqt5
-+    qtpy
-+    send2trash
-+  ];
-+
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools-scm
-+    gettext
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    git
-+    pytestCheckHook
-+  ];
+   buildInputs = lib.optionals stdenv.isLinux [
+@@ -24,10 +25,12 @@ python3Packages.buildPythonApplication rec {
+   ];
  
-   disabledTestPaths = [
-     "qtpy/"
+   propagatedBuildInputs = with python3Packages; [
++    setuptools
+     git
+     pyqt5
+     qtpy
+     send2trash
++    polib
+   ];
+ 
+   nativeBuildInputs = with python3Packages; [

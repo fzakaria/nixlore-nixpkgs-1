@@ -1,96 +1,49 @@
-From: "Radik Islamov" <vizid1337@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ssg: init at 0.0.8
-Date: Sun, 10 Mar 2024 22:35:37 +0000
-Message-ID: <294847.patch.d6a1db472229@nixpkgs.nixlore.dev>
-In-Reply-To: <294847@nixpkgs.nixlore.dev>
-References: <294847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pysdl2: normalize pname
+Date: Sun, 10 Mar 2024 22:39:51 +0000
+Message-ID: <294848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294847/commits/d6a1db472229b2fdde420a3bf95fd7a4d9b34fb1
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294848
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ssg/default.nix            | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/ssg/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/ssg/default.nix b/pkgs/development/python-modules/ssg/default.nix
-new file mode 100644
-index 000000000000..53fbbb0f3868
---- /dev/null
-+++ b/pkgs/development/python-modules/ssg/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+
-+  python3,
-+  unittestCheckHook,
-+  setuptools,
-+
-+  fire,
-+  python-crfsuite,
-+  tqdm,
-+}:
-+
-+buildPythonPackage {
-+  pname = "ssg";
-+  version = "0.0.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ponrawee";
-+    repo = "ssg";
-+    rev = "d1b811ef4f8ac08ba1db839f426ba6b6a8e0eb38";
-+    hash = "sha256-GBZzVDDfKOTnbcrIxhFRiNHXN2pSNU3T9RvUytJ068w=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-deprecation-warnings-and-bump-version";
-+      url = "https://patch-diff.githubusercontent.com/raw/ponrawee/ssg/pull/10.patch";
-+      hash = "sha256-4O1fpI0FBUG/3RN+PAi7I8vpgYmPPL5ZMXhoZUFsQy8=";
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    fire
-+    python-crfsuite
-+    tqdm
-+  ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  pythonImportsCheck = [ "ssg" ];
-+
-+  postInstall = "rm -rf $out/${python3.sitePackages}/scripts";
-+
-+  meta = with lib; {
-+    description = "TCRF syllable segmenter for Thai";
-+    homepage = "https://github.com/ponrawee/ssg";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ vizid ];
-+    mainProgram = "ssg-cli";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2bdd593bd59a..395acae8cba2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14106,6 +14106,8 @@ self: super: with self; {
- 
-   sslib = callPackage ../development/python-modules/sslib { };
- 
-+  ssg = callPackage ../development/python-modules/ssg { };
-+
-   stack-data = callPackage ../development/python-modules/stack-data { };
- 
-   stanio = callPackage ../development/python-modules/stanio { };
+part of #245383
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294848
+base-commit: b1da94375cf40d4774f0d29a0dd21d4d07087723

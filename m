@@ -1,15 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: musescore
-Date: Sun, 10 Mar 2024 09:44:20 +0000
-Message-ID: <291397.closed.1710063860@nixpkgs.nixlore.dev>
-In-Reply-To: <291397@nixpkgs.nixlore.dev>
-References: <291397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastversion, python3Packages.lastversion: init at 3.5.0
+Date: Sun, 10 Mar 2024 12:31:26 +0000
+Message-ID: <291176.c1987212108@nixpkgs.nixlore.dev>
+In-Reply-To: <291176@nixpkgs.nixlore.dev>
+References: <291176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291397
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#issuecomment-1987212108
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3612

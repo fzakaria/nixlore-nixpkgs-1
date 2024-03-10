@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_15: init at 15.2.2, teleport_12: remove
-Date: Sun, 10 Mar 2024 14:54:03 +0000
-Message-ID: <285922.c1987259479@nixpkgs.nixlore.dev>
-In-Reply-To: <285922@nixpkgs.nixlore.dev>
-References: <285922@nixpkgs.nixlore.dev>
+Subject: Re: `amazon-ec2-amis.nix` is out of date and 23.11 AMIs have not been built yet
+Date: Sun, 10 Mar 2024 17:41:55 +0000
+Message-ID: <285881.c1987306829@nixpkgs.nixlore.dev>
+In-Reply-To: <285881@nixpkgs.nixlore.dev>
+References: <285881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285922#issuecomment-1987259479
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285881#issuecomment-1987306829
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3614
+Is there a change we could make to resolve this issue in future releases as well? Ideally we could avoid this whac-a-mole on each release.

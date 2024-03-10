@@ -1,27 +1,15 @@
 From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
-Date: Sun, 10 Mar 2024 15:54:49 +0000
-Message-ID: <286184.rc1518885970@nixpkgs.nixlore.dev>
-In-Reply-To: <286184.rc1515349666@nixpkgs.nixlore.dev>
-References: <286184@nixpkgs.nixlore.dev> <286184.rc1515349666@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 15:57:55 +0000
+Message-ID: <286184.c1987277766@nixpkgs.nixlore.dev>
+In-Reply-To: <286184@nixpkgs.nixlore.dev>
+References: <286184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184#discussion_r1518885970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184#issuecomment-1987277766
 X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -541,18 +636,17 @@ in
-> [...]
-> +        sieve_global_extensions = (
-> +          optional (cfg.sieve.pipeBins != []) "+vnd.dovecot.pipe"
-> +        );
-> +        sieve_plugins = (
-> +          optional (cfg.imapsieve.mailbox != []) "sieve_imapsieve"
-> +          ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms"
-> +        );
-> +      }));
-
-This is a cool trick! :+1:
+Haven’t had time to test it yet sadly but I think I applied all the changes you requested. ~~I also omitted the `default = null;` from the declared options again since I don’t think that was needed in the first place~~ – I’d keep the facility to explicitly specify options as `null` to omit them from the generated Dovecot configuration, since it allows users to explicitly unset options that would otherwise be set by some NixOS module.

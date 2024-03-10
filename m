@@ -1,49 +1,226 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pyqt6-webengine: normalize folder and pname
-Date: Sun, 10 Mar 2024 17:38:31 +0000
-Message-ID: <294779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pyqt6-webengine: normalize folder and pname
+Date: Sun, 10 Mar 2024 17:38:32 +0000
+Message-ID: <294779.patch.6a3f6d0b65df@nixpkgs.nixlore.dev>
+In-Reply-To: <294779@nixpkgs.nixlore.dev>
+References: <294779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294779/commits/6a3f6d0b65dff9d332d1f51d1a889dbca79097fd
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyqt6-webengine.nix        | 89 ------------------
+ .../pyqt6-webengine/default.nix               | 90 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 91 insertions(+), 90 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyqt6-webengine.nix
+ create mode 100644 pkgs/development/python-modules/pyqt6-webengine/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294779
-base-commit: 2fe42ab737340c1a0a507e35d3381491f15edc6b
+diff --git a/pkgs/development/python-modules/pyqt6-webengine.nix b/pkgs/development/python-modules/pyqt6-webengine.nix
+deleted file mode 100644
+index 1b42da5731e8..000000000000
+--- a/pkgs/development/python-modules/pyqt6-webengine.nix
++++ /dev/null
+@@ -1,89 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pkg-config
+-, lndir
+-, sip
+-, pyqt-builder
+-, qt6Packages
+-, pythonOlder
+-, pyqt6
+-, python
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "PyQt6_WebEngine";
+-  version = "6.6.0";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-1QuYTD+F5AnmkrFWEychUi1OjPm2wl4M+Sfuot+zlIc=";
+-  };
+-
+-  # fix include path and increase verbosity
+-  postPatch = ''
+-    sed -i \
+-      '/\[tool.sip.project\]/a\
+-      verbose = true\
+-      sip-include-dirs = [\"${pyqt6}/${python.sitePackages}/PyQt6/bindings\"]' \
+-      pyproject.toml
+-  '';
+-
+-  enableParallelBuilding = true;
+-  # HACK: paralellize compilation of make calls within pyqt's setup.py
+-  # pkgs/stdenv/generic/setup.sh doesn't set this for us because
+-  # make gets called by python code and not its build phase
+-  # format=pyproject means the pip-build-hook hook gets used to build this project
+-  # pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+-  # does not use the enableParallelBuilding flag
+-  postUnpack = ''
+-    export MAKEFLAGS+=" -j$NIX_BUILD_CORES"
+-  '';
+-
+-  outputs = [ "out" "dev" ];
+-
+-  dontWrapQtApps = true;
+-
+-  nativeBuildInputs = with qt6Packages; [
+-    pkg-config
+-    lndir
+-    sip
+-    qtwebengine
+-    qmake
+-    pyqt-builder
+-  ];
+-
+-  buildInputs = with qt6Packages; [
+-    qtwebengine
+-  ];
+-
+-  propagatedBuildInputs = [
+-    pyqt6
+-  ];
+-
+-  passthru = {
+-    inherit sip;
+-  };
+-
+-  dontConfigure = true;
+-
+-  # Checked using pythonImportsCheck, has no tests
+-  doCheck = true;
+-
+-  pythonImportsCheck = [
+-    "PyQt6.QtWebEngineCore"
+-    "PyQt6.QtWebEngineQuick"
+-    "PyQt6.QtWebEngineWidgets"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Python bindings for Qt6 WebEngine";
+-    homepage = "https://riverbankcomputing.com/";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.mesaPlatforms;
+-    maintainers = with maintainers; [ LunNova nrdxp ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pyqt6-webengine/default.nix b/pkgs/development/python-modules/pyqt6-webengine/default.nix
+new file mode 100644
+index 000000000000..637a686f00cb
+--- /dev/null
++++ b/pkgs/development/python-modules/pyqt6-webengine/default.nix
+@@ -0,0 +1,90 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pkg-config
++, lndir
++, sip
++, pyqt-builder
++, qt6Packages
++, pythonOlder
++, pyqt6
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "pyqt6-webengine";
++  version = "6.6.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    pname = "PyQt6_WebEngine";
++    inherit version;
++    hash = "sha256-1QuYTD+F5AnmkrFWEychUi1OjPm2wl4M+Sfuot+zlIc=";
++  };
++
++  # fix include path and increase verbosity
++  postPatch = ''
++    sed -i \
++      '/\[tool.sip.project\]/a\
++      verbose = true\
++      sip-include-dirs = [\"${pyqt6}/${python.sitePackages}/PyQt6/bindings\"]' \
++      pyproject.toml
++  '';
++
++  enableParallelBuilding = true;
++  # HACK: paralellize compilation of make calls within pyqt's setup.py
++  # pkgs/stdenv/generic/setup.sh doesn't set this for us because
++  # make gets called by python code and not its build phase
++  # format=pyproject means the pip-build-hook hook gets used to build this project
++  # pkgs/development/interpreters/python/hooks/pip-build-hook.sh
++  # does not use the enableParallelBuilding flag
++  postUnpack = ''
++    export MAKEFLAGS+=" -j$NIX_BUILD_CORES"
++  '';
++
++  outputs = [ "out" "dev" ];
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = with qt6Packages; [
++    pkg-config
++    lndir
++    sip
++    qtwebengine
++    qmake
++    pyqt-builder
++  ];
++
++  buildInputs = with qt6Packages; [
++    qtwebengine
++  ];
++
++  propagatedBuildInputs = [
++    pyqt6
++  ];
++
++  passthru = {
++    inherit sip;
++  };
++
++  dontConfigure = true;
++
++  # Checked using pythonImportsCheck, has no tests
++  doCheck = true;
++
++  pythonImportsCheck = [
++    "PyQt6.QtWebEngineCore"
++    "PyQt6.QtWebEngineQuick"
++    "PyQt6.QtWebEngineWidgets"
++  ];
++
++  meta = with lib; {
++    description = "Python bindings for Qt6 WebEngine";
++    homepage = "https://riverbankcomputing.com/";
++    license = licenses.gpl3Only;
++    platforms = platforms.mesaPlatforms;
++    maintainers = with maintainers; [ LunNova nrdxp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35757d65166e..efbb1ade0bd5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11321,7 +11321,7 @@ self: super: with self; {
+ 
+   pyqt6-sip = callPackage ../development/python-modules/pyqt/pyqt6-sip.nix { };
+ 
+-  pyqt6-webengine = callPackage ../development/python-modules/pyqt6-webengine.nix { };
++  pyqt6-webengine = callPackage ../development/python-modules/pyqt6-webengine { };
+ 
+   pyqt3d = pkgs.libsForQt5.callPackage ../development/python-modules/pyqt3d {
+     inherit (self) buildPythonPackage pyqt5 pyqt-builder python pythonOlder

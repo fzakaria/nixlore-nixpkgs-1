@@ -1,49 +1,183 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dissent: 0.0.19 -> 0.0.21; renamed from gtkcord4
-Date: Sun, 10 Mar 2024 14:08:31 +0000
-Message-ID: <294741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gtkcord4: migrate to pkgs/by-name
+Date: Sun, 10 Mar 2024 14:08:32 +0000
+Message-ID: <294741.patch.4150fc1b4b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <294741@nixpkgs.nixlore.dev>
+References: <294741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294741/commits/4150fc1b4b5cf4f07e2a7ff0840436bb5db253a6
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/gtkcord4/default.nix | 68 --------------------
+ pkgs/by-name/di/dissent/package.nix          | 68 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 68 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/applications/audio/gtkcord4/default.nix
+ create mode 100644 pkgs/by-name/di/dissent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294741
-base-commit: 2fe42ab737340c1a0a507e35d3381491f15edc6b
+diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
+deleted file mode 100644
+index e75e27e7d792..000000000000
+--- a/pkgs/applications/audio/gtkcord4/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{ buildGoModule
+-, cairo
+-, fetchFromGitHub
+-, gdk-pixbuf
+-, glib
+-, gobject-introspection
+-, graphene
+-, gst_all_1
+-, gtk4
+-, lib
+-, libadwaita
+-, libcanberra-gtk3
+-, pango
+-, pkg-config
+-, sound-theme-freedesktop
+-, wrapGAppsHook4
+-}:
+-
+-buildGoModule rec {
+-  pname = "gtkcord4";
+-  version = "0.0.19";
+-
+-  src = fetchFromGitHub {
+-    owner = "diamondburned";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-TOrAUTYS4J4W1wZvP1TxZf5Nel29YCPoWPN7GYNomkc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    gobject-introspection
+-    pkg-config
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    cairo
+-    gdk-pixbuf
+-    glib
+-    graphene
+-    gtk4
+-    pango
+-    # Optional according to upstream but required for sound and video
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-ugly
+-    gst_all_1.gstreamer
+-    libcanberra-gtk3
+-    sound-theme-freedesktop
+-    libadwaita
+-  ];
+-
+-  postInstall = ''
+-    install -D -m 444 -t $out/share/applications nix/so.libdb.gtkcord4.desktop
+-    install -D -m 444 internal/icons/hicolor/scalable/apps/logo.svg $out/share/icons/hicolor/scalable/apps/gtkcord4.svg
+-  '';
+-
+-  vendorHash = "sha256-dJm+v7/2+TQWoU7G1uOpie6KN5W0JqfLU4mF8mghV4A=";
+-
+-  meta = with lib; {
+-    description = "GTK4 Discord client in Go, attempt #4";
+-    homepage = "https://github.com/diamondburned/gtkcord4";
+-    license = licenses.gpl3Only;
+-    mainProgram = "gtkcord4";
+-    maintainers = with maintainers; [ hmenke urandom aleksana ];
+-  };
+-}
+diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
+new file mode 100644
+index 000000000000..e75e27e7d792
+--- /dev/null
++++ b/pkgs/by-name/di/dissent/package.nix
+@@ -0,0 +1,68 @@
++{ buildGoModule
++, cairo
++, fetchFromGitHub
++, gdk-pixbuf
++, glib
++, gobject-introspection
++, graphene
++, gst_all_1
++, gtk4
++, lib
++, libadwaita
++, libcanberra-gtk3
++, pango
++, pkg-config
++, sound-theme-freedesktop
++, wrapGAppsHook4
++}:
++
++buildGoModule rec {
++  pname = "gtkcord4";
++  version = "0.0.19";
++
++  src = fetchFromGitHub {
++    owner = "diamondburned";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-TOrAUTYS4J4W1wZvP1TxZf5Nel29YCPoWPN7GYNomkc=";
++  };
++
++  nativeBuildInputs = [
++    gobject-introspection
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    cairo
++    gdk-pixbuf
++    glib
++    graphene
++    gtk4
++    pango
++    # Optional according to upstream but required for sound and video
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-ugly
++    gst_all_1.gstreamer
++    libcanberra-gtk3
++    sound-theme-freedesktop
++    libadwaita
++  ];
++
++  postInstall = ''
++    install -D -m 444 -t $out/share/applications nix/so.libdb.gtkcord4.desktop
++    install -D -m 444 internal/icons/hicolor/scalable/apps/logo.svg $out/share/icons/hicolor/scalable/apps/gtkcord4.svg
++  '';
++
++  vendorHash = "sha256-dJm+v7/2+TQWoU7G1uOpie6KN5W0JqfLU4mF8mghV4A=";
++
++  meta = with lib; {
++    description = "GTK4 Discord client in Go, attempt #4";
++    homepage = "https://github.com/diamondburned/gtkcord4";
++    license = licenses.gpl3Only;
++    mainProgram = "gtkcord4";
++    maintainers = with maintainers; [ hmenke urandom aleksana ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee4d5333683f..47081b224fb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31084,8 +31084,6 @@ with pkgs;
+ 
+   gspeech = callPackage ../applications/audio/gspeech { };
+ 
+-  gtkcord4 = callPackage ../applications/audio/gtkcord4 { };
+-
+   haruna = libsForQt5.callPackage ../applications/video/haruna { };
+ 
+   hdrmerge = libsForQt5.callPackage ../applications/graphics/hdrmerge { };

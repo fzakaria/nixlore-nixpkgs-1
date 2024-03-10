@@ -1,15 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gimpPlugins.gap
-Date: Sun, 10 Mar 2024 11:38:57 +0000
-Message-ID: <294707.c1987196004@nixpkgs.nixlore.dev>
-In-Reply-To: <294707@nixpkgs.nixlore.dev>
-References: <294707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xephem: init at 4.2.0
+Date: Sun, 10 Mar 2024 11:45:58 +0000
+Message-ID: <294622.rc1518829636@nixpkgs.nixlore.dev>
+In-Reply-To: <294622@nixpkgs.nixlore.dev>
+References: <294622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294707#issuecomment-1987196004
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294622#discussion_r1518829636
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like gimp-gap is abandoned? There is no newer version on ftp.gimp.org, it seems to be archived on [GNOME GitLab](https://gitlab.gnome.org/Archive/gimp-gap), and it ships a 13-year-old version of ffmpeg (version 0.5) and if I just look at https://ffmpeg.org/security.html I get the feeling that this software is not in a good state to be shipped in the first place.
+> diff --git a/pkgs/applications/science/astronomy/xephem/default.nix b/pkgs/applications/science/astronomy/xephem/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    xorg.libXext
+> +    xorg.libXt
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "XEphem";
+> +    repo = "XEphem";
+> +    rev = "v${version}";
+
+```suggestion
+    rev = version;
+```

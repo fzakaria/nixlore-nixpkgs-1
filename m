@@ -1,17 +1,17 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `runNixOSTest` fails on Darwin (` tests.testers.runNixOSTest-example` fails to build)
-Date: Sun, 10 Mar 2024 19:55:39 +0000
-Message-ID: <294725.c1987344955@nixpkgs.nixlore.dev>
-In-Reply-To: <294725@nixpkgs.nixlore.dev>
-References: <294725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] marimo: init at 0.3.3
+Date: Sun, 10 Mar 2024 19:56:05 +0000
+Message-ID: <294793.c1987345066@nixpkgs.nixlore.dev>
+In-Reply-To: <294793@nixpkgs.nixlore.dev>
+References: <294793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294725#issuecomment-1987344955
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294793#issuecomment-1987345066
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is possible to build Linux products on NixOS using something like `darwin.linux-builder` but we don't yet have a way to do that in the course of a Nix build.  See:
+By the way, is there any reason someone might want to use the package as a python package (so actually importing stuff from it) or is it just used as a framework for running the code?
 
-https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder
+If it's just for running, I'd say that you should just use `buildPythonApplication` directly, and move the package to `pkgs/by-name`

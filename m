@@ -1,15 +1,17 @@
-From: "pallix" <pallix@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
-Date: Sun, 10 Mar 2024 12:09:18 +0000
-Message-ID: <291868.c1987204928@nixpkgs.nixlore.dev>
-In-Reply-To: <291868@nixpkgs.nixlore.dev>
-References: <291868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: fix versioning flags in build
+Date: Sun, 10 Mar 2024 14:45:25 +0000
+Message-ID: <291813.c1987257017@nixpkgs.nixlore.dev>
+In-Reply-To: <291813@nixpkgs.nixlore.dev>
+References: <291813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1987204928
-X-GitHub-Login: pallix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291813#issuecomment-1987257017
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More like in the documentation of `networking.networkmanager.ensureProfiles.profiles.<name>.ipv4`, right?
+@06kellyjac In case you are interested, I've published a Crowdsec module for NixOS: https://github.com/kampka/nix-flake-crowdsec
+
+Should be easy enough to setup, contributions welcome if not :)

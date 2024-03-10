@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 3.5.3 -> 3.5.4
-Date: Sun, 10 Mar 2024 16:31:02 +0000
-Message-ID: <294740.closed.1710088262@nixpkgs.nixlore.dev>
-In-Reply-To: <294740@nixpkgs.nixlore.dev>
-References: <294740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap{,-splitter}: make deterministic add missing phase hook calls
+Date: Sun, 10 Mar 2024 16:35:28 +0000
+Message-ID: <294708.rc1518893181@nixpkgs.nixlore.dev>
+In-Reply-To: <294708.patch.411bbcca3b34@nixpkgs.nixlore.dev>
+References: <294708@nixpkgs.nixlore.dev> <294708.patch.411bbcca3b34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294740
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294708#discussion_r1518893181
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
+> @@ -53,36 +63,50 @@ stdenv.mkDerivation rec {
+> [...]
+> +    homepage = "https://www.mkgmap.org.uk/";
+>      license = licenses.gpl2Only;
+> +    mainProgram = "mkgmap";
+>      maintainers = with maintainers; [ sikmir ];
+>      platforms = platforms.all;
+> -    mainProgram = "mkgmap";
+>    };
+> +  sourceProvenance = with sourceTypes; [
+
+Misplaced?

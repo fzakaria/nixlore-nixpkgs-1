@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/duckdns: init module
-Date: Sun, 10 Mar 2024 10:03:33 +0000
-Message-ID: <294489.c1987168931@nixpkgs.nixlore.dev>
-In-Reply-To: <294489@nixpkgs.nixlore.dev>
-References: <294489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmarc-report-converter: 0.6.5 -> 0.7.0
+Date: Sun, 10 Mar 2024 10:37:01 +0000
+Message-ID: <294491.r1926506224@nixpkgs.nixlore.dev>
+In-Reply-To: <294491@nixpkgs.nixlore.dev>
+References: <294491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294489#issuecomment-1987168931
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294491#pullrequestreview-1926506224
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think "curl -K ./secret_params.txt ..." where secret_params.txt contains lines of "-d key=value" is the way to go. "replace-secret" in nixpkgs might help with securely preparing the file. (Untested.)
+Approved.
+
+Reviewed-by: Nebucatnetzer <Nebucatnetzer@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[23.11]_mattermost:_8.1.10_=E2=86=92_8.1.11?=
-Date: Sun, 10 Mar 2024 09:06:46 +0000
-Message-ID: <294561.merged.1710061606@nixpkgs.nixlore.dev>
-In-Reply-To: <294561@nixpkgs.nixlore.dev>
-References: <294561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmmp: 2.1.5 -> 2.1.6
+Date: Sun, 10 Mar 2024 09:08:29 +0000
+Message-ID: <294608.merged.1710061709@nixpkgs.nixlore.dev>
+In-Reply-To: <294608@nixpkgs.nixlore.dev>
+References: <294608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294608
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 442853711824a8d29f9b7ab38c0de7672200643d.
+Merged into master as ba76b69865b3a90082d4240bbeaffe9aa668b68f.

@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quirc: 2021-10-08 -> 1.2
-Date: Sun, 10 Mar 2024 16:56:04 +0000
-Message-ID: <294589.c1987293587@nixpkgs.nixlore.dev>
-In-Reply-To: <294589@nixpkgs.nixlore.dev>
-References: <294589@nixpkgs.nixlore.dev>
+Subject: Re: `gnome-online-accounts 3.48` is incompatible with `libxml2 2.12`
+Date: Sun, 10 Mar 2024 16:59:10 +0000
+Message-ID: <294711.c1987294353@nixpkgs.nixlore.dev>
+In-Reply-To: <294711@nixpkgs.nixlore.dev>
+References: <294711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294589#issuecomment-1987293587
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294711#issuecomment-1987294353
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+We probably cannot pin libxml since it is pretty pervasive in the closure. Cherry-picking is easy here: https://github.com/NixOS/nixpkgs/pull/294770

@@ -1,51 +1,64 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "Fernando Ayats" <ayatsfer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nh: 3.5.3 -> 3.5.4
-Date: Sun, 10 Mar 2024 15:07:22 +0000
-Message-ID: <294756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nh: 3.5.3 -> 3.5.4
+Date: Sun, 10 Mar 2024 15:07:23 +0000
+Message-ID: <294756.patch.555ede9f6c00@nixpkgs.nixlore.dev>
+In-Reply-To: <294756@nixpkgs.nixlore.dev>
+References: <294756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294756/commits/555ede9f6c003f23e8cd6f392380320d99f94160
 X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This makes nix-output-monitor the default.
-
-Closes: #294740
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nh/nh/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294756
-base-commit: fcec23d1ac7c5174685a2ac5afa85863252cab9f
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index 028f8d057bea..d8997a6fbcf5 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -7,15 +7,11 @@
+ , fetchFromGitHub
+ , nix-update-script
+ , nvd
+-, use-nom ? true
+-, nix-output-monitor ? null
++, nix-output-monitor
+ }:
+-
+-assert use-nom -> nix-output-monitor != null;
+-
+ let
+-  version = "3.5.3";
+-  runtimeDeps = [ nvd ] ++ lib.optionals use-nom [ nix-output-monitor ];
++  version = "3.5.4";
++  runtimeDeps = [ nvd nix-output-monitor ];
+ in
+ rustPlatform.buildRustPackage {
+   inherit version;
+@@ -25,7 +21,7 @@ rustPlatform.buildRustPackage {
+     owner = "viperML";
+     repo = "nh";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-37BcFt67NZj4YQ9kqm69O+OJkgt+TXWTu53bvJvOtn8=";
++    hash = "sha256-fnuVQqdK48c66EC4mL8t7uLhwsY6JDyn7H5tjRpx9Sg=";
+   };
+ 
+   strictDeps = true;
+@@ -48,11 +44,10 @@ rustPlatform.buildRustPackage {
+ 
+   postFixup = ''
+     wrapProgram $out/bin/nh \
+-      --prefix PATH : ${lib.makeBinPath runtimeDeps} \
+-      ${lib.optionalString use-nom "--set-default NH_NOM 1"}
++      --prefix PATH : ${lib.makeBinPath runtimeDeps}
+   '';
+ 
+-  cargoHash = "sha256-uRibycYznqzdf8QVX6bHfq3J3Imu8KnWCL0ZS1w4KFk=";
++  cargoHash = "sha256-njJdwaJtLB4S36mS8miwrk7jo5U7BzOIlXqh3qNyA5E=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

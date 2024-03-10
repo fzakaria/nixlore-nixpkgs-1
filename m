@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] texlive.withPackages: replace postBuild with install-tl like script
-Date: Sun, 10 Mar 2024 21:19:49 +0000
-Message-ID: <294826.c1987366138@nixpkgs.nixlore.dev>
-In-Reply-To: <294826@nixpkgs.nixlore.dev>
-References: <294826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.46.1 -> 0.47.0
+Date: Sun, 10 Mar 2024 21:20:49 +0000
+Message-ID: <294729.merged.1710105649@nixpkgs.nixlore.dev>
+In-Reply-To: <294729@nixpkgs.nixlore.dev>
+References: <294729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294826#issuecomment-1987366138
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294729
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/new-tex-live-withpackages-function/34902/12
+Merged into master as 8d7bdc5b4affb9997edd01ff3b5d25fbd433d573.

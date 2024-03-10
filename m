@@ -1,15 +1,19 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntfy-sh is missing settings to run securely
-Date: Sun, 10 Mar 2024 11:49:53 +0000
-Message-ID: <294637.closed.1710071393@nixpkgs.nixlore.dev>
-In-Reply-To: <294637@nixpkgs.nixlore.dev>
-References: <294637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-psutil: 5.9.5.17 -> 5.9.5.20240205
+Date: Sun, 10 Mar 2024 11:50:38 +0000
+Message-ID: <294695.r1926519149@nixpkgs.nixlore.dev>
+In-Reply-To: <294695@nixpkgs.nixlore.dev>
+References: <294695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294637
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294695#pullrequestreview-1926519149
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+lgtm
+
+Reviewed-by: schuelermine <schuelermine@users.noreply.github.com>

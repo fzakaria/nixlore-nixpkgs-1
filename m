@@ -1,63 +1,139 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "cmspam" <charlesmillerspam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus : Added openvswitch integration to incus service
-Date: Sun, 10 Mar 2024 14:54:06 +0000
-Message-ID: <294754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/incus: add openvswitch support
+Date: Sun, 10 Mar 2024 14:54:07 +0000
+Message-ID: <294754.patch.701fcd7982b6@nixpkgs.nixlore.dev>
+In-Reply-To: <294754@nixpkgs.nixlore.dev>
+References: <294754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294754/commits/701fcd7982b6f7b6341598128f83c2c8f3444ef2
 X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it is to be used with openvswitch, Incus requires access to the openvswitch binaries in its path, and should be started after ovs-vswitchd.service
-
-## Description of changes
-Two changes are made to the systemd service.
-
-1. If virtualisation.vswitch is enabled, we will start incus after ovs-vswitchd.service
-2. If virtualisation.vswitch is enabled, we will add virtualisation.vswitch.package to PATH
-
-This resolves the path issues which prevent incus from deleting unnecessary virtual interfaces described here:
-https://github.com/NixOS/nixpkgs/issues/290427
-
-A test was also added for incus/openvswitch integration. Initially it was in this pull request, so details available here.
-https://github.com/NixOS/nixpkgs/pull/294819
-
-Closes #290427
-
-Apologies in advance if anything was implemented incorrectly. They are simple changes so I hope they're fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+1. Added openvswitch integration to incus service.
+2. Added tests to test openvswitch functionality with incus.
 ---
+ nixos/modules/virtualisation/incus.nix | 13 ++++--
+ nixos/tests/incus/default.nix          |  1 +
+ nixos/tests/incus/openvswitch.nix      | 65 ++++++++++++++++++++++++++
+ 3 files changed, 75 insertions(+), 4 deletions(-)
+ create mode 100644 nixos/tests/incus/openvswitch.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294754
-base-commit: c1a588f5ab333bcf7d37e291d76f37905d6e74b0
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index a561c5682ae5..74217b2411ac 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -164,19 +164,24 @@ in
+         "network-online.target"
+         "lxcfs.service"
+         "incus.socket"
+-      ];
++      ]
++        ++ lib.optional config.virtualisation.vswitch.enable "ovs-vswitchd.service";
++
+       requires = [
+         "lxcfs.service"
+         "incus.socket"
+-      ];
++      ]
++        ++ lib.optional config.virtualisation.vswitch.enable "ovs-vswitchd.service";
++
+       wants = [
+         "network-online.target"
+       ];
+ 
+-      path = lib.mkIf config.boot.zfs.enabled [
++      path = lib.optional config.boot.zfs.enabled [
+         config.boot.zfs.package
+         "${config.boot.zfs.package}/lib/udev"
+-      ];
++      ]
++        ++ lib.optional config.virtualisation.vswitch.enable config.virtualisation.vswitch.package;
+ 
+       environment = lib.mkMerge [ {
+         # Override Path to the LXC template configuration directory
+diff --git a/nixos/tests/incus/default.nix b/nixos/tests/incus/default.nix
+index ff36fe9d6730..474a621c5ce9 100644
+--- a/nixos/tests/incus/default.nix
++++ b/nixos/tests/incus/default.nix
+@@ -11,6 +11,7 @@
+     boot.initrd.systemd.enable = true;
+   }; };
+   lxd-to-incus = import ./lxd-to-incus.nix { inherit system pkgs; };
++  openvswitch = import ./openvswitch.nix { inherit system pkgs; };
+   preseed = import ./preseed.nix { inherit system pkgs; };
+   socket-activated = import ./socket-activated.nix { inherit system pkgs; };
+   ui = import ./ui.nix {inherit system pkgs;};
+diff --git a/nixos/tests/incus/openvswitch.nix b/nixos/tests/incus/openvswitch.nix
+new file mode 100644
+index 000000000000..5d4aef031ad0
+--- /dev/null
++++ b/nixos/tests/incus/openvswitch.nix
+@@ -0,0 +1,65 @@
++import ../make-test-python.nix ({ pkgs, lib, ... } :
++
++{
++  name = "incus-openvswitch";
++
++  meta = {
++    maintainers = lib.teams.lxc.members;
++  };
++
++  nodes.machine = { lib, ... }: {
++    virtualisation = {
++      incus.enable = true;
++      vswitch.enable = true;
++      incus.preseed = {
++        networks = [
++          {
++            name = "nixostestbr0";
++            type = "bridge";
++            config = {
++              "bridge.driver" = "openvswitch";
++              "ipv4.address" = "10.0.100.1/24";
++              "ipv4.nat" = "true";
++            };
++          }
++        ];
++        profiles = [
++          {
++            name = "nixostest_default";
++            devices = {
++              eth0 = {
++                name = "eth0";
++                network = "nixostestbr0";
++                type = "nic";
++              };
++              root = {
++                path = "/";
++                pool = "default";
++                size = "35GiB";
++                type = "disk";
++              };
++            };
++          }
++        ];
++        storage_pools = [
++          {
++            name = "nixostest_pool";
++            driver = "dir";
++          }
++        ];
++      };
++    };
++    networking.nftables.enable = true;
++  };
++
++  testScript = ''
++    machine.wait_for_unit("incus.service")
++    machine.wait_for_unit("incus-preseed.service")
++
++    with subtest("Verify openvswitch bridge"):
++      machine.succeed("incus network info nixostestbr0")
++
++    with subtest("Verify openvswitch bridge"):
++      machine.succeed("ovs-vsctl br-exists nixostestbr0")
++  '';
++})

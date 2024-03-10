@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] boost-sml: 1.1.9 -> 1.1.11
-Date: Sun, 10 Mar 2024 13:27:00 +0000
-Message-ID: <294736.patch.e0cd3f408834@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] portfolio: 0.68.0 -> 0.68.1
+Date: Sun, 10 Mar 2024 13:27:01 +0000
+Message-ID: <294736.patch.6d0b5a9ceb92@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/e0cd3f4088349d50d4a3e280b7f9e39f9493acf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/6d0b5a9ceb924a9e142bf616b811e4dfd78147fc
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost-ext/boost-sml/default.nix | 4 ++--
+ pkgs/applications/office/portfolio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost-ext/boost-sml/default.nix b/pkgs/development/libraries/boost-ext/boost-sml/default.nix
-index 0383adca64a4..7987629b60d3 100644
---- a/pkgs/development/libraries/boost-ext/boost-sml/default.nix
-+++ b/pkgs/development/libraries/boost-ext/boost-sml/default.nix
-@@ -7,13 +7,13 @@
- 
+diff --git a/pkgs/applications/office/portfolio/default.nix b/pkgs/applications/office/portfolio/default.nix
+index 4eb15447ff6e..3f5fab53e6df 100644
+--- a/pkgs/applications/office/portfolio/default.nix
++++ b/pkgs/applications/office/portfolio/default.nix
+@@ -27,11 +27,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "boost-sml";
--  version = "1.1.9";
-+  version = "1.1.11";
+   pname = "PortfolioPerformance";
+-  version = "0.68.0";
++  version = "0.68.1";
  
-   src = fetchFromGitHub {
-     owner = "boost-ext";
-     repo = "sml";
-     rev = "v${version}";
--    hash = "sha256-RYgSpnsmgZybpkJALIzxpkDRfe9QF2FHG+nA3msFaK0=";
-+    hash = "sha256-/eR/B8rE+mh5zDPjx1kS9nVJf1rCeHP04QDavh6z6fM=";
+   src = fetchurl {
+     url = "https://github.com/buchen/portfolio/releases/download/${version}/PortfolioPerformance-${version}-linux.gtk.x86_64.tar.gz";
+-    hash = "sha256-AzWbmew1kleFdhX1IYHwxzNGEe8rw3rvRKGtF9J7tWw=";
++    hash = "sha256-ZXtBKc5vQz9fDyiG+DYOx7DsnnsORiltOacdx4AqFjg=";
    };
  
-   buildInputs = [ boost ];
+   nativeBuildInputs = [

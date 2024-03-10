@@ -1,58 +1,35 @@
-From: "Quince-Pie" <flaky@quincepie.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] dep-scan: 5.0.2 -> 5.2.11
-Date: Sun, 10 Mar 2024 13:27:56 +0000
-Message-ID: <294736.patch.a953d64db3c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] renode-unstable: 1.14.0+20240305gitcec51e561 -> 1.14.0+20240308git65e3eb0f5
+Date: Sun, 10 Mar 2024 13:27:57 +0000
+Message-ID: <294736.patch.59a0ceba4182@nixpkgs.nixlore.dev>
 In-Reply-To: <294736@nixpkgs.nixlore.dev>
 References: <294736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/a953d64db3c4ed4aee3ec2521060c7086d925f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294736/commits/59a0ceba4182a50feff2da94fc3bef8445f8ceac
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/dep-scan/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/dep-scan/package.nix b/pkgs/by-name/de/dep-scan/package.nix
-index 48ba5c4c51ae..c68c7cf78dc4 100644
---- a/pkgs/by-name/de/dep-scan/package.nix
-+++ b/pkgs/by-name/de/dep-scan/package.nix
-@@ -5,19 +5,21 @@
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+index cf31a1208b22..8264a1a35a95 100644
+--- a/pkgs/by-name/re/renode-unstable/package.nix
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -7,10 +7,10 @@
+   inherit buildUnstable;
+ }).overrideAttrs (finalAttrs: _: {
+   pname = "renode-unstable";
+-  version = "1.14.0+20240305gitcec51e561";
++  version = "1.14.0+20240308git65e3eb0f5";
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "dep-scan";
--  version = "5.0.2";
-+  version = "5.2.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "dep-scan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qiJyGBGxznNF4LNG9fbmjG7wX0odhrUO2LxOWABtLQA=";
-+    hash = "sha256-BEvuCdQcr35jWe9r9KR4Uov1zNVxfPSnENNPgy4N+nc=";
+   src = fetchurl {
+     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
+-    hash = "sha256-dXT4C/s7Aygqhq0U6MiPsQL8ZvjPfTzKYuhA6aRQKlI=";
++    hash = "sha256-s0SK4Ixl2hTbh6X3nddjKNpnxePjcd/SRXnP/xytInc=";
    };
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
-       --replace " --cov-append --cov-report term --cov depscan" ""
-+    substituteInPlace pyproject.toml \
-+      --replace "oras==0.1.26" "oras~=0.1.26"
-   '';
- 
-   nativeBuildInputs = with python3.pkgs; [
-@@ -26,9 +28,11 @@ python3.pkgs.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     appthreat-vulnerability-db
-+    cvss
-     defusedxml
-     jinja2
-     oras
-+    packageurl-python
-     pdfkit
-     pygithub
-     pyyaml
+ })

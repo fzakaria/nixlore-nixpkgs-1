@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix hard-coded `sourceRoot` prefix for `fetchgit`-based `src`
-Date: Sun, 10 Mar 2024 20:00:49 +0000
-Message-ID: <294334.c1987346164@nixpkgs.nixlore.dev>
-In-Reply-To: <294334@nixpkgs.nixlore.dev>
-References: <294334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.*: normalize pname
+Date: Sun, 10 Mar 2024 20:07:24 +0000
+Message-ID: <294144.c1987347930@nixpkgs.nixlore.dev>
+In-Reply-To: <294144@nixpkgs.nixlore.dev>
+References: <294144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294334#issuecomment-1987346164
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294144#issuecomment-1987347930
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know any way of automatizing this, I guess manually doing it is the only way, there not that much.
+closing this in favor of separate PRs. I hope you are fine being assigned as reviewer. The PRs will come bit by bit.

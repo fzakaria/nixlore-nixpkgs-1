@@ -1,15 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scsh: fix build on darwin
-Date: Sun, 10 Mar 2024 08:21:27 +0000
-Message-ID: <294559.merged.1710058887@nixpkgs.nixlore.dev>
-In-Reply-To: <294559@nixpkgs.nixlore.dev>
-References: <294559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numbat: 1.10.1 -> 1.11.0
+Date: Sun, 10 Mar 2024 08:21:33 +0000
+Message-ID: <294623.r1926479582@nixpkgs.nixlore.dev>
+In-Reply-To: <294623@nixpkgs.nixlore.dev>
+References: <294623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294559
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294623#pullrequestreview-1926479582
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2381491cbf52d89484392d73e4c95250e8379ccf.
+Approved.
+
+Result of `nixpkgs-review pr 294623` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- numbat
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

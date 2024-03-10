@@ -1,27 +1,28 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
-Date: Sun, 10 Mar 2024 12:17:56 +0000
-Message-ID: <271762.rc1518835794@nixpkgs.nixlore.dev>
-In-Reply-To: <271762.rc1472150464@nixpkgs.nixlore.dev>
-References: <271762@nixpkgs.nixlore.dev> <271762.rc1472150464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-meta: rename to mihomo
+Date: Sun, 10 Mar 2024 13:57:16 +0000
+Message-ID: <271658.rc1518861163@nixpkgs.nixlore.dev>
+In-Reply-To: <271658.rc1518828185@nixpkgs.nixlore.dev>
+References: <271658@nixpkgs.nixlore.dev> <271658.rc1518828185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r1518835794
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271658#discussion_r1518861163
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -32,20 +32,56 @@ let
-> [...]
->      ./mk-python-derivation.nix
->    else
->      ./python2/mk-python-derivation.nix;
+> diff --git a/pkgs/by-name/cl/clash-meta/package.nix b/pkgs/by-name/cl/clash-meta/package.nix
+> @@ -1,45 +1,13 @@
+> -{ lib
+> -, fetchFromGitHub
+> -, buildGoModule
+> -}:
+> +{ mihomo }:
 >  
-> -  buildPythonPackage = makeOverridablePythonPackage (lib.makeOverridable (callPackage mkPythonDerivation {
-> +  # This ensures that the function argument of buildPython* is always mirrored
-> +  # and that buildPython*.override is always preserved.
-> +  decorateBuildPyhon = f: lib.pipe f (map preserveFunctionOverride [
+> -buildGoModule rec {
+> +mihomo.overrideAttrs (finalAttrs: previousAttrs: {
 
-Ahh! You're right. Thanks!
+There's no difference. It's just that some projects (`clash-verge{,-rev}`) and part of the users in the Chinese matrix room reject the renaming, so the second commit does a bit of appeasement.
+
+See also: https://github.com/NixOS/nixpkgs/pull/290873#issuecomment-1963375956

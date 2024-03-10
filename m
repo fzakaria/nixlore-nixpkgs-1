@@ -1,26 +1,21 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Plasmashell needs long to start (Plasma6)
-Date: Sat, 09 Mar 2024 23:57:54 +0000
-Message-ID: <294595.c1987015413@nixpkgs.nixlore.dev>
+Date: Sun, 10 Mar 2024 00:03:50 +0000
+Message-ID: <294595.c1987016619@nixpkgs.nixlore.dev>
 In-Reply-To: <294595@nixpkgs.nixlore.dev>
 References: <294595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294595#issuecomment-1987015413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294595#issuecomment-1987016619
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Long start may be due to configs remaining from Plasma 5. They can refer no longer existing applets and etc slowing down the start.
-
-This was my guess too. I created a new user with a new home direcotry -> same issue.
-
-
-
 > Check `journalctl --user --unit plasma-plasmashell`, is there any information there?
 
-output is from X11:
+Wayland seems to be the same:
+
 ```
 Mär 10 00:55:09 Ni systemd[3256]: Starting KDE Plasma Workspace...
 Mär 10 00:55:10 Ni plasmashell[3380]: kf.svg: Could not locate KSvg image set "lightly-plasma-git" in "plasma/desktoptheme/" using search path QList("/home/sven/.local/>

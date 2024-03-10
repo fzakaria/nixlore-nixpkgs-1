@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Sun, 10 Mar 2024 18:50:42 +0000
-Message-ID: <292993.rc1518959292@nixpkgs.nixlore.dev>
-In-Reply-To: <292993.patch.01444957bad7@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev> <292993.patch.01444957bad7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sshd-openpgp-auth: init at 0.3.0
+Date: Sun, 10 Mar 2024 18:50:48 +0000
+Message-ID: <292863.c1987329680@nixpkgs.nixlore.dev>
+In-Reply-To: <292863@nixpkgs.nixlore.dev>
+References: <292863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1518959292
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292863#issuecomment-1987329680
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -213,8 +213,6 @@ let
->            --replace "object_address" ""
->        '' else null;
->  
-> -    doInstallCheck = false; # needs a running daemon?
-> -
-
-Just added this commit here, too. Since this is the default anyway, this doesn't change any derivations.
+OK I won't wait for CI this time, as it passed for all platforms, and the only difference now is a comment I added to one of the files. I will wait when ofborg finishes evaluation.

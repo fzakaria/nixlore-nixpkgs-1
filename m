@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lastversion, python3Packages.lastversion: init at 3.5.0
+Subject: Re: [PATCH 0/1] losslesscut-bin.x86_64-appimage: fix overriding
 Date: Sun, 10 Mar 2024 12:31:26 +0000
-Message-ID: <291176.c1987212108@nixpkgs.nixlore.dev>
-In-Reply-To: <291176@nixpkgs.nixlore.dev>
-References: <291176@nixpkgs.nixlore.dev>
+Message-ID: <291190.c1987212114@nixpkgs.nixlore.dev>
+In-Reply-To: <291190@nixpkgs.nixlore.dev>
+References: <291190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#issuecomment-1987212108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291190#issuecomment-1987212114
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

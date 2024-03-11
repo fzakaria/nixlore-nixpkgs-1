@@ -1,27 +1,30 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nh: init
-Date: Mon, 11 Mar 2024 09:18:09 +0000
-Message-ID: <294923.rc1519371696@nixpkgs.nixlore.dev>
-In-Reply-To: <294923.rc1519365725@nixpkgs.nixlore.dev>
-References: <294923@nixpkgs.nixlore.dev> <294923.rc1519365725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastqc: init at 0.12.1
+Date: Mon, 11 Mar 2024 09:18:24 +0000
+Message-ID: <294891.rc1519372273@nixpkgs.nixlore.dev>
+In-Reply-To: <294891.patch.00af52229ec3@nixpkgs.nixlore.dev>
+References: <294891@nixpkgs.nixlore.dev> <294891.patch.00af52229ec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294923#discussion_r1519371696
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294891#discussion_r1519372273
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/by-name/fa/fastqc/package.nix b/pkgs/by-name/fa/fastqc/package.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +      {
-> +        assertion = (config.nh.flake != null) -> !(lib.hasSuffix ".nix" config.nh.flake);
-> +        message = "nh.flake must be a directory, not a nix file";
-> +      }
+> +  makeWrapper,
+> +  imagemagick,
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +  desktopToDarwinBundle
+> +}:
 > +
-> +      # Not strictly required, but the user probably doesn't want 2 gc services
-> +      {
-> +        assertion = config.programs.nh.clean.enable -> !config.nix.gc.automatic;
+> +stdenv.mkDerivation rec {
 
-Yeah, probably
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+We prefer to use the `finalAttrs` pattern instead of `rec` to make override easy.

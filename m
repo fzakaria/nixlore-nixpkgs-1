@@ -1,106 +1,118 @@
-From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] polkit: move patch from archived upstream to local
-Date: Mon, 11 Mar 2024 18:43:11 +0000
-Message-ID: <295087.patch.4b8fa41e8346@nixpkgs.nixlore.dev>
-In-Reply-To: <295087@nixpkgs.nixlore.dev>
-References: <295087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: bump java source option
+Date: Mon, 11 Mar 2024 18:44:16 +0000
+Message-ID: <295070.c1989192028@nixpkgs.nixlore.dev>
+In-Reply-To: <295070@nixpkgs.nixlore.dev>
+References: <295070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087/commits/4b8fa41e8346f39387fd49538153944c59b4a444
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295070#issuecomment-1989192028
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since the repo at gitlab.fredesktop.org is archived, it's likely safer
-to pull down this patch into nixpkgs directly. in case the archived repo
-vanishes in the future.
----
- ...otdir-in-Meson-generated-pkg-config-.patch | 53 +++++++++++++++++++
- pkgs/development/libraries/polkit/default.nix |  6 +--
- 2 files changed, 54 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
+Result of `nixpkgs-review pr 295070` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch b/pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-new file mode 100644
-index 000000000000..4e38660217fe
---- /dev/null
-+++ b/pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-@@ -0,0 +1,53 @@
-+From 7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3 Mon Sep 17 00:00:00 2001
-+From: Jan Tojnar <jtojnar@gmail.com>
-+Date: Mon, 1 Nov 2021 14:17:17 +0100
-+Subject: [PATCH] build: Use datarootdir in Meson-generated pkg-config files
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+With datadir outside of prefix (currently unsupported by Meson[1]
-+but a frequent occurrence in Nixpkgs), the `datadir` entry,
-+in the `polkit-gobject-1` pkg-config file will be an absolute path.
-+This will prevent changing the base directory of `policydir`
-+with `--define-variable=prefix=…`, which many projects use
-+to install policy files to their own prefix.
-+
-+Previously, this worked without changes on Nixpkgs’s part because
-+the pkg-config template used by Autotools contained `@datarootdir@`,
-+which resolves to `$(prefix)/share`[2], taking no heed of the changed datadir.
-+
-+Similar issue can happen when a distribution package redefines datadir
-+like Debian does/did.[3]
-+
-+This patch changes Meson-based build system to use `$(prefix)/share`
-+in the generated pkg-config files, mirroring Autotools.
-+
-+---
-+
-+1. Likely to change in the future: https://github.com/mesonbuild/meson/issues/2561#issuecomment-939253717
-+2. https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
-+3. https://blogs.gnome.org/hughsie/2014/06/16/datarootdir-v-s-datadir/
-+---
-+ src/polkit/meson.build | 5 ++---
-+ 1 file changed, 2 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/polkit/meson.build b/src/polkit/meson.build
-+index 63dc1e85..c92cb70f 100644
-+--- a/src/polkit/meson.build
-++++ b/src/polkit/meson.build
-+@@ -113,9 +113,8 @@ pkg.generate(
-+   requires: common_deps,
-+   variables: [
-+     'exec_prefix=${prefix}',
-+-    'datadir=' + ('${prefix}' / pk_datadir),
-+-    'policydir=' + ('${datadir}' / pk_actiondir),
-+-    'actiondir=' + ('${datadir}' / pk_actiondir),
-++    'policydir=' + ('${prefix}' / 'share' / pk_actiondir),
-++    'actiondir=' + ('${prefix}' / 'share' / pk_actiondir),
-+     'pkcheck_supports_uid=true',
-+   ],
-+ )
-+-- 
-+GitLab
-+
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 54c86e42ad91..69b2233a8559 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -10,7 +10,6 @@
- , ninja
- , perl
- , python3
--, fetchpatch
- , gettext
- , duktape
- , gobject-introspection
-@@ -53,10 +52,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Allow changing base for paths in pkg-config file as before.
-     # https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/100
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
--      sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
--    })
-+    ./0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-   ];
- 
-   depsBuildBuild = [
+  5 packages marked as broken and skipped:
+
+- python311Packages.worldengine
+- python311Packages.worldengine.dist
+- python312Packages.worldengine
+- python312Packages.worldengine.dist
+- t-rex
+
+  13 packages failed to build:
+
+- apacheHttpdPackages.mod_tile
+- cloudcompare
+- python312Packages.django-bootstrap4
+- python312Packages.django-bootstrap4.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.gdal
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+
+  76 packages built:
+
+- entwine
+- gdal (python311Packages.gdal)
+- gdalMinimal
+- gmt
+- gplates
+- grass
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- mysql-workbench
+- octavePackages.mapping
+- openorienteering-mapper
+- paraview
+- pdal
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql15JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.django-bootstrap4
+- python311Packages.django-bootstrap4.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- pytrainer
+- pytrainer.dist
+- qgis
+- qgis-ltr
+- qmapshack
+- saga
+- sumo
+- udig
+- vpv

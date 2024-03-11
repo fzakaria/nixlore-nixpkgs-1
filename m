@@ -1,20 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Cosmius" <Cosmius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.12.4 -> 5.13.0
-Date: Mon, 11 Mar 2024 05:35:26 +0000
-Message-ID: <294910.c1987665511@nixpkgs.nixlore.dev>
-In-Reply-To: <294910@nixpkgs.nixlore.dev>
-References: <294910@nixpkgs.nixlore.dev>
+Subject: Re: `virt-manager` cannot save preference since nixpkgs-23.11-darwin on macOS
+Date: Mon, 11 Mar 2024 05:36:12 +0000
+Message-ID: <294640.c1987666137@nixpkgs.nixlore.dev>
+In-Reply-To: <294640@nixpkgs.nixlore.dev>
+References: <294640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294910#issuecomment-1987665511
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294640#issuecomment-1987666137
+X-GitHub-Login: Cosmius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks a lot! It worked with `GSETTINGS_BACKEND=keyfile`! I don't know much about gnome stuffs.
 
-  2 packages built:
-
-- texlab
-- texlab.man
+And you are right, macOS does not have dbus running.
+But it seems the previous build did not use this approach, since the preferences of old build are not loaded.🤔
+Since it worked magically(?) before, I think there might be a solution other than import the whole thing of older version.

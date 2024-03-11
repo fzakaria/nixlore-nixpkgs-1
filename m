@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.types-deprecated: 1.2.9.20240106 -> 1.2.9.20240311
-Date: Mon, 11 Mar 2024 12:28:20 +0000
-Message-ID: <294961.patch.5d3f6827ca9b@nixpkgs.nixlore.dev>
-In-Reply-To: <294961@nixpkgs.nixlore.dev>
-References: <294961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] gamja: init at 1.0.0-beta.9
+Date: Mon, 11 Mar 2024 12:29:08 +0000
+Message-ID: <294755.merged.1710160148@nixpkgs.nixlore.dev>
+In-Reply-To: <294755@nixpkgs.nixlore.dev>
+References: <294755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294961/commits/5d3f6827ca9b7b03448ead275649c41bf1404551
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294755
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-deprecated/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-deprecated/default.nix b/pkgs/development/python-modules/types-deprecated/default.nix
-index 443a605a03c2..374ed108b7a2 100644
---- a/pkgs/development/python-modules/types-deprecated/default.nix
-+++ b/pkgs/development/python-modules/types-deprecated/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-deprecated";
--  version = "1.2.9.20240106";
-+  version = "1.2.9.20240311";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types-Deprecated";
-     inherit version;
--    hash = "sha256-r+uBnpoD0KV5XxjIj+YgfEjtE8Y56TKBvZ2be7bTQxA=";
-+    hash = "sha256-BoDomYmoFCcH3oED8V0YJEWlM8EEf9m36MVFkQHpuQo=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-23.11 as 939fb95abddf00df8c05f5ba9d7d77838ce9cf5f.

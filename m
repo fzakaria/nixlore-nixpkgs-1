@@ -1,35 +1,35 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
-Date: Mon, 11 Mar 2024 22:38:00 +0000
-Message-ID: <286125.rc1520505725@nixpkgs.nixlore.dev>
-In-Reply-To: <286125.rc1497293533@nixpkgs.nixlore.dev>
-References: <286125@nixpkgs.nixlore.dev> <286125.rc1497293533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
+Date: Mon, 11 Mar 2024 22:39:17 +0000
+Message-ID: <286184.rc1520506647@nixpkgs.nixlore.dev>
+In-Reply-To: <286184.rc1520095544@nixpkgs.nixlore.dev>
+References: <286184@nixpkgs.nixlore.dev> <286184.rc1520095544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1520505725
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184#discussion_r1520506647
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -1,19 +1,91 @@
 > [...]
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "wjakob";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-MkbdjUL9ZC/JVBCSCgNLqTObISczPhJtDKKOSa85gmA=";
-> +    fetchSubmodules = true;
+> +   *
+> +   * Dovecot is sometimes touchy about strings being quoted, so this only
+> +   * quotes the string when it is actually needed.
+> +   */
+> +  escapeDovecotString = string:
+> +    let
+> +      escapedString = escape ["\\" "\""] string;
+> +    in   if match ''[[:space:]]*<.*|.*[[:space:]#"\].*|'' string != null
 
-> Since the author of nanobind chose to pin an exact version of robin_map via a submodule, I believe we should follow this for nixpkgs and check out the exact version the author wants us to use.
-
-This is subjective, but my impression of the philosophy of nixpkgs was to remove vendored dependencies wherever possible---as nixpkgs is a means of dependency specification itself, to keep software up to date, and to avoid the maintenance burden of keeping multiple versions around. For example, every python package ignores the canonical ways of specifying dependencies (`requirements.txt`, `pyproject.toml`, etc.) by necessity since multiple versions of the same python package conflict. From a user perspective, this decision makes tracking and manipulating dependencies (e.g. overriding, overlaying) transparent. Of course, the trade-off is that updates to dependencies can break parents, but generally nixpkgs skews heavily in favor of keeping software up to date.
-
-On more practical note, the [pinned version](https://github.com/Tessil/robin-map/tree/68ff7325b3898fca267a103bad5c509e8861144d) is exactly the [latest version](https://github.com/Tessil/robin-map/releases/tag/v1.2.1) on nixpkgs and future breakage seems unlikely. However, I also don't see a compelling reason to overlay robin-map, so I agree that this is not a blocker.
-
-> Sorry that I am not of much help here.
-
-No worries! Apologies myself for the noise :p
+Oh, I guess this hits https://github.com/NixOS/nix/issues/1537. It fails to evaluate on my Mac.
+```
+error: invalid regular expression '[[:space:]]*<.*|.*[[:space:]#"\].*|'
+```
+~~The | needs to be escaped for it to work everywhere:~~
+```suggestion
+    in   if match ''[[:space:]]*<.*\|.*[[:space:]#"\].*\|'' string != null
+```
+edit: Oh wait, no, those are alternatives as in `(a|b)`. Didn't know that worked without the parentheses.

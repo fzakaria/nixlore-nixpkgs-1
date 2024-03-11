@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: 3.1.0 <- 3.2.0.beta1
-Date: Mon, 11 Mar 2024 08:02:43 +0000
-Message-ID: <291587.c1987823548@nixpkgs.nixlore.dev>
-In-Reply-To: <291587@nixpkgs.nixlore.dev>
-References: <291587@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.ensureProfiles.profiles.<name>.ipv4.ignore-auto-dns option does not work
+Date: Mon, 11 Mar 2024 09:50:10 +0000
+Message-ID: <291868.c1988007744@nixpkgs.nixlore.dev>
+In-Reply-To: <291868@nixpkgs.nixlore.dev>
+References: <291868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291587#issuecomment-1987823548
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291868#issuecomment-1988007744
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry I didn't address your question. I suppose so, but since the question was asked for over a week, and discourse has been [broken for months](https://hydra.nixos.org/job/nixpkgs/trunk/discourse.x86_64-linux/all?page=2), I can only assume that the package is unmaintained, that there are no users on unstable, and that no one would therefore do anything (or do you want to create a PR to do the upgrade?).
+> More like in the documentation of networking.networkmanager.ensureProfiles.profiles.<name>.ipv4, right?
+
+`networking.networkmanager.ensureProfiles.profiles.<name>.ipv4` doesn't have any explicit documentation since it's not really defined, `networking.networkmanager.ensureProfiles.profiles` just expects a attr-set of `ini.type`.
+
+But I think we can close this issue for now since your problem is resolved?

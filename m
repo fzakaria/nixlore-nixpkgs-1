@@ -1,37 +1,25 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-fontconfig: normalize pname
-Date: Mon, 11 Mar 2024 20:05:51 +0000
-Message-ID: <295104.patch.f691990c15ae@nixpkgs.nixlore.dev>
-In-Reply-To: <295104@nixpkgs.nixlore.dev>
-References: <295104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polkit: 123 -> 124
+Date: Mon, 11 Mar 2024 20:07:29 +0000
+Message-ID: <295087.rc1520367113@nixpkgs.nixlore.dev>
+In-Reply-To: <295087.rc1520309744@nixpkgs.nixlore.dev>
+References: <295087@nixpkgs.nixlore.dev> <295087.rc1520309744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295104/commits/f691990c15aebb85e7af1bb4975fec8a9070b092
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1520367113
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-fontconfig/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -58,6 +57,12 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
+>        sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
+>      })
+> +
+> +    # FIXME: Fixes build for version 124, remove after next release
 
-diff --git a/pkgs/development/python-modules/python-fontconfig/default.nix b/pkgs/development/python-modules/python-fontconfig/default.nix
-index 9a1416e0dbd6..7eab74cb280e 100644
---- a/pkgs/development/python-modules/python-fontconfig/default.nix
-+++ b/pkgs/development/python-modules/python-fontconfig/default.nix
-@@ -5,11 +5,12 @@ let
-     fontDirectories = [ freefont_ttf ];
-   };
- in buildPythonPackage rec {
--  pname = "Python-fontconfig";
-+  pname = "python-fontconfig";
-   version = "0.5.1";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Python-fontconfig";
-+    inherit version;
-     sha256 = "154rfd0ygcbj9y8m32n537b457yijpfx9dvmf76vi0rg4ikf7kxp";
-   };
- 
+> It is [quite recent feature](https://gitlab.freedesktop.org/pkg-config/pkg-config/-/commit/ae0a8b1ad5e40f68fc09ffedac215e038a50f070#124c0becfe68b1ef671f49ed2b9d24779ace126f_341_341). Most online manpages do not seem to know it, even thought it was introduced eight years ago.
+
+Woah, it's really that generic! 😮 That's so nice, thanks for the hint. :smile:

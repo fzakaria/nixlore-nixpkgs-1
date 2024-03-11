@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domination: make deterministic and clean up
-Date: Mon, 11 Mar 2024 20:38:08 +0000
-Message-ID: <294968.r1929210339@nixpkgs.nixlore.dev>
-In-Reply-To: <294968@nixpkgs.nixlore.dev>
-References: <294968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins.gap: 2.6.0 -> 2.6.0-unstable-2023-05-20
+Date: Mon, 11 Mar 2024 20:43:25 +0000
+Message-ID: <294710.merged.1710189805@nixpkgs.nixlore.dev>
+In-Reply-To: <294710@nixpkgs.nixlore.dev>
+References: <294710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294968#pullrequestreview-1929210339
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294710
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the license and mainProgram changes make sense, but all the arbitrary formatting changes just pollute the history. Hopefully https://github.com/NixOS/rfcs/pull/166 will solve the issue once and for all
+Merged into master as 48dbdff7aab3fb4a856a9952dde3be3caab1cc68.

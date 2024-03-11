@@ -1,16 +1,27 @@
-From: "Chleba" <Chleba@users.noreply.github.com>
+From: "purefns" <purefns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netscanner: init at 0.4.1
-Date: Mon, 11 Mar 2024 23:49:24 +0000
-Message-ID: <294899.c1989652387@nixpkgs.nixlore.dev>
-In-Reply-To: <294899@nixpkgs.nixlore.dev>
-References: <294899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntlmlib: init at 0.72
+Date: Mon, 11 Mar 2024 23:58:04 +0000
+Message-ID: <294582.rc1520573587@nixpkgs.nixlore.dev>
+In-Reply-To: <294582.rc1518880858@nixpkgs.nixlore.dev>
+References: <294582@nixpkgs.nixlore.dev> <294582.rc1518880858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294899#issuecomment-1989652387
-X-GitHub-Login: Chleba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294582#discussion_r1520573587
+X-GitHub-Login: purefns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello. 
-Please let me know if anything will not work as intended or if you find other crashes. I will be watching open Issues and try to fix incoming bugs ASAP. Thanks for the packaging.
+> diff --git a/pkgs/development/python-modules/ntlmlib/default.nix b/pkgs/development/python-modules/ntlmlib/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sed -i "21,24c from collections import OrderedDict" ntlmlib/messages.py
+> +  '';
+> +
+> +  meta = {
+> +    description = "A robust, fast and efficient ‘first-class’ Python Library for NTLM authentication, signing and encryption.";
+> +    license = lib.licenses.asl20;
+> +    homepage = "https://github.com/ianclegg/ntlmlib/";
+> +    maintainers = [ ];
+
+Good to go now

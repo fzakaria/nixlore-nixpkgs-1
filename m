@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Gobidev" <Gobidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.8.4 -> 10.8.5
-Date: Mon, 11 Mar 2024 15:04:42 +0000
-Message-ID: <295001.merged.1710169482@nixpkgs.nixlore.dev>
-In-Reply-To: <295001@nixpkgs.nixlore.dev>
-References: <295001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfetch-rs: 2.9.0 -> 2.9.1
+Date: Mon, 11 Mar 2024 15:07:15 +0000
+Message-ID: <294984.r1928098595@nixpkgs.nixlore.dev>
+In-Reply-To: <294984@nixpkgs.nixlore.dev>
+References: <294984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295001
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294984#pullrequestreview-1928098595
+X-GitHub-Login: Gobidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f06705dadc0623ddf38a0e656ff953c962fb6586.
+Approved.
+
+Reviewed-by: Gobidev <Gobidev@users.noreply.github.com>

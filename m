@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ren-find: init at 0-unstable-2024-01-11
-Date: Mon, 11 Mar 2024 14:59:20 +0000
-Message-ID: <294894.merged.1710169160@nixpkgs.nixlore.dev>
-In-Reply-To: <294894@nixpkgs.nixlore.dev>
-References: <294894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: fix qt.qpa.plugin wayland issue
+Date: Mon, 11 Mar 2024 15:00:20 +0000
+Message-ID: <294935.c1988648259@nixpkgs.nixlore.dev>
+In-Reply-To: <294935@nixpkgs.nixlore.dev>
+References: <294935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294894
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294935#issuecomment-1988648259
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56b22d333ad08fdb45119408fe5c19526126179b.
+> At least for me, it shows the following popup before exiting:
+
+What desktop environment are you on? Seems to work fine for me on sway with waybar.

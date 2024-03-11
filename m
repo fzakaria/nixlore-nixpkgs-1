@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] polkit: 123 -> 124
-Date: Mon, 11 Mar 2024 20:00:30 +0000
-Message-ID: <295087.rc1520359788@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 20:01:33 +0000
+Message-ID: <295087.rc1520360874@nixpkgs.nixlore.dev>
 In-Reply-To: <295087.rc1520309744@nixpkgs.nixlore.dev>
 References: <295087@nixpkgs.nixlore.dev> <295087.rc1520309744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1520359788
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1520360874
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # FIXME: Fixes build for version 124, remove after next release
 
-It is [quite recent feature](https://gitlab.freedesktop.org/pkg-config/pkg-config/-/commit/ae0a8b1ad5e40f68fc09ffedac215e038a50f070#124c0becfe68b1ef671f49ed2b9d24779ace126f_341_341). Most online manpages do not seem to know it, even thought it was introduced eight years ago.
+Another question about the other patch that is pulled from gitlab.freedesktop.org: Should this be pulled into the repo locally? I don't think that the gitlab instance is going anywhere in the next while but maybe the archived project could be removed eventually? (I don't know any plans from upstream)

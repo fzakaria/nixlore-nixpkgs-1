@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] polkit: 123 -> 124
-Date: Mon, 11 Mar 2024 20:04:07 +0000
-Message-ID: <295087.rc1520363693@nixpkgs.nixlore.dev>
-In-Reply-To: <295087.rc1520309744@nixpkgs.nixlore.dev>
-References: <295087@nixpkgs.nixlore.dev> <295087.rc1520309744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: move the list of supportedSystems from `pkgs/top-level/release.nix` to `lib/systems/doubles.nix`
+Date: Mon, 11 Mar 2024 20:04:51 +0000
+Message-ID: <295083.c1989333747@nixpkgs.nixlore.dev>
+In-Reply-To: <295083@nixpkgs.nixlore.dev>
+References: <295083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1520363693
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295083#issuecomment-1989333747
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-> @@ -58,6 +57,12 @@ stdenv.mkDerivation rec {
->        url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
->        sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
->      })
-> +
-> +    # FIXME: Fixes build for version 124, remove after next release
-
-Yeah, good idea.
+Apparently we used to have tiers... https://github.com/NixOS/nixpkgs/commit/168b926435628cb06c4a8cb0f3e6f69f141529f1#diff-63eb6a287d11186d38fb63525502771b216e734d2ea625a9b51c2b748871c632

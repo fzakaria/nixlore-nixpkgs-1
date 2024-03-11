@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] Linux 6.8
-Date: Mon, 11 Mar 2024 18:29:09 +0000
-Message-ID: <295084.c1989166003@nixpkgs.nixlore.dev>
-In-Reply-To: <295084@nixpkgs.nixlore.dev>
-References: <295084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: move the list of supportedSystems from `pkgs/top-level/release.nix` to `lib/systems/doubles.nix`
+Date: Mon, 11 Mar 2024 18:36:35 +0000
+Message-ID: <295083.c1989178909@nixpkgs.nixlore.dev>
+In-Reply-To: <295083@nixpkgs.nixlore.dev>
+References: <295083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295084#issuecomment-1989166003
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295083#issuecomment-1989178909
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test latestKernel.login
+@adamcstephens I added you as a reviewer as you were the one who prompted me to make this PR on Matrix. 😀

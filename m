@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folio: init at 24.05
-Date: Mon, 11 Mar 2024 12:13:18 +0000
-Message-ID: <294797.c1988301682@nixpkgs.nixlore.dev>
-In-Reply-To: <294797@nixpkgs.nixlore.dev>
-References: <294797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 24.02 -> 24.02.1
+Date: Mon, 11 Mar 2024 12:15:11 +0000
+Message-ID: <294892.r1927669468@nixpkgs.nixlore.dev>
+In-Reply-To: <294892@nixpkgs.nixlore.dev>
+References: <294892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294797#issuecomment-1988301682
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294892#pullrequestreview-1927669468
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to borrow a remote desktop account on a macOS machine. I hope I won't bother you again next time 😂
+Approved.
+
+Reviewed-by: poelzi <poelzi@users.noreply.github.com>

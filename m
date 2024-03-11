@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: avoid top-level `with ...;` in lib/kernel.nix
-Date: Mon, 11 Mar 2024 21:52:27 +0000
-Message-ID: <295007.c1989510348@nixpkgs.nixlore.dev>
-In-Reply-To: <295007@nixpkgs.nixlore.dev>
-References: <295007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: actually fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Mon, 11 Mar 2024 21:56:09 +0000
+Message-ID: <295012.r1929457226@nixpkgs.nixlore.dev>
+In-Reply-To: <295012@nixpkgs.nixlore.dev>
+References: <295012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295007#issuecomment-1989510348
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295012#pullrequestreview-1929457226
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/removing-most-uses-of-top-level-with/41233/5
+Reviewed-by: teto <teto@users.noreply.github.com>

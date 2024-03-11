@@ -1,22 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "IlyaNiklyaev" <IlyaNiklyaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unwanted boilerplate: finalAttrs.finalPackage.doCheck
-Date: Mon, 11 Mar 2024 11:25:53 +0000
-Message-ID: <272978.c1988220852@nixpkgs.nixlore.dev>
-In-Reply-To: <272978@nixpkgs.nixlore.dev>
-References: <272978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [Backport release-23.11] cuda-modules
+Date: Mon, 11 Mar 2024 12:38:41 +0000
+Message-ID: <272784.c1988347066@nixpkgs.nixlore.dev>
+In-Reply-To: <272784@nixpkgs.nixlore.dev>
+References: <272784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272978#issuecomment-1988220852
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784#issuecomment-1988347066
+X-GitHub-Login: IlyaNiklyaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no clean fix for this problem.
-Technically, we could "make an exception" and set `doCheck` to the in-derivation value in `finalAttrs`, but I find this too ad-hoc. `mkDerivation`'s implementation is already massively complex, and adding more rules like that would be unsustainable.
-
-Instead I propose that we call things what they are (literally) and lean into the fact that a package isn't constituted by a single attribute set.
-- See https://github.com/NixOS/nixpkgs/issues/273815
-
-If a proposal like that were implemented, the naming automatically becomes more sensible, e.g. `finalAttrs.finalPackage.doCheck` would become `this.drvAttrs.doCheck`.
-That said, it would still take knowledge to use `this.drvAttrs.doCheck` instead of, say, `this.mkDerivationArgs.doCheck`, so some more reorganization may be desirable; not just keeping the non-overriding core of `mkDerivation` around in this new packaging function.
+@SomeoneSerge hmm I even haven't tried that. I guess this is a tree-wide change, so it would be much more difficult to apply it as an overlay?
+For example, I just tried what you suggested, and got this
+```
+evaluation aborted with the following error message: 'Function called without required argument "addDriverRunpath" at /nix/store/zafmv50n5r12j0v3cpazsmj2s7v8f5wc-source/pkgs/development/cuda-modules/cuda/overrides.nix:1'
+```
+So `nixos-23.11` is not compatible with this https://github.com/NixOS/nixpkgs/commit/cfa07014b6af63298365329c8ffc2a132941d985. Ofc I could bisect and try to find some point in unstable's history that will work but it's just much simpler to take this PR as a patch for now.

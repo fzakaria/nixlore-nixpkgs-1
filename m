@@ -1,159 +1,88 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] primecount: migrate to by-name
-Date: Mon, 11 Mar 2024 00:06:50 +0000
-Message-ID: <294869.patch.0c68a08dd7e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] primesieve: refactor
+Date: Mon, 11 Mar 2024 00:06:51 +0000
+Message-ID: <294869.patch.8bc529842155@nixpkgs.nixlore.dev>
 In-Reply-To: <294869@nixpkgs.nixlore.dev>
 References: <294869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294869/commits/0c68a08dd7e7518febabce43fa4808e515c0fd49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294869/commits/8bc529842155f8672e58ef4d7f3bc88c606113f1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- finalAttrs
+- split outputs
+- strictDeps
+- no nested with
+- add tests
+  - test primecount (a dependent package)
+- mainProgram
 ---
- .../science/math/primecount/default.nix       | 56 -------------------
- pkgs/by-name/pr/primecount/package.nix        | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 56 insertions(+), 58 deletions(-)
- delete mode 100644 pkgs/applications/science/math/primecount/default.nix
- create mode 100644 pkgs/by-name/pr/primecount/package.nix
+ pkgs/by-name/pr/primesieve/package.nix | 34 +++++++++++++++++---------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/math/primecount/default.nix b/pkgs/applications/science/math/primecount/default.nix
-deleted file mode 100644
-index c3e2565989ed..000000000000
---- a/pkgs/applications/science/math/primecount/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib
+diff --git a/pkgs/by-name/pr/primesieve/package.nix b/pkgs/by-name/pr/primesieve/package.nix
+index 4d3c06bd9287..470b62111b3f 100644
+--- a/pkgs/by-name/pr/primesieve/package.nix
++++ b/pkgs/by-name/pr/primesieve/package.nix
+@@ -1,25 +1,35 @@
+ { lib
 -, stdenv
 -, fetchFromGitHub
--, cmake
--, primesieve
--}:
--
--stdenv.mkDerivation rec {
--  pname = "primecount";
--  version = "7.10";
--
--  src = fetchFromGitHub {
--    owner = "kimwalisch";
--    repo = "primecount";
--    rev = "v${version}";
--    hash = "sha256-z7sHGR6zZSTV1PbL0WPGHf52CYQ572KC1yznCuIEJbQ=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--  ];
--
--  buildInputs = [
--    primesieve
--  ];
--
--  cmakeFlags = [
--    "-DBUILD_LIBPRIMESIEVE=ON"
--    "-DBUILD_PRIMECOUNT=ON"
--    "-DBUILD_SHARED_LIBS=ON"
--    "-DBUILD_STATIC_LIBS=OFF"
--    "-DBUILD_TESTS=ON"
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/kimwalisch/primecount";
--    changelog = "https://github.com/kimwalisch/primecount/blob/v${version}/ChangeLog";
--    description = "Fast prime counting function implementations";
--    longDescription = ''
--      primecount is a command-line program and C/C++ library that counts the
--      primes below an integer x ≤ 10^31 using highly optimized implementations
--      of the combinatorial prime counting algorithms.
--
--      primecount includes implementations of all important combinatorial prime
--      counting algorithms known up to this date all of which have been
--      parallelized using OpenMP. primecount contains the first ever open source
--      implementations of the Deleglise-Rivat algorithm and Xavier Gourdon's
--      algorithm (that works). primecount also features a novel load balancer
--      that is shared amongst all implementations and that scales up to hundreds
--      of CPU cores. primecount has already been used to compute several prime
--      counting function world records.
--    '';
--    license = licenses.bsd2;
--    inherit (primesieve.meta) maintainers platforms;
--  };
--}
-diff --git a/pkgs/by-name/pr/primecount/package.nix b/pkgs/by-name/pr/primecount/package.nix
-new file mode 100644
-index 000000000000..c3e2565989ed
---- /dev/null
-+++ b/pkgs/by-name/pr/primecount/package.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, stdenv
+ , cmake
 +, fetchFromGitHub
-+, cmake
-+, primesieve
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "primecount";
-+  version = "7.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "kimwalisch";
-+    repo = "primecount";
-+    rev = "v${version}";
-+    hash = "sha256-z7sHGR6zZSTV1PbL0WPGHf52CYQ572KC1yznCuIEJbQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    primesieve
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_LIBPRIMESIEVE=ON"
-+    "-DBUILD_PRIMECOUNT=ON"
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DBUILD_STATIC_LIBS=OFF"
-+    "-DBUILD_TESTS=ON"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/kimwalisch/primecount";
-+    changelog = "https://github.com/kimwalisch/primecount/blob/v${version}/ChangeLog";
-+    description = "Fast prime counting function implementations";
-+    longDescription = ''
-+      primecount is a command-line program and C/C++ library that counts the
-+      primes below an integer x ≤ 10^31 using highly optimized implementations
-+      of the combinatorial prime counting algorithms.
-+
-+      primecount includes implementations of all important combinatorial prime
-+      counting algorithms known up to this date all of which have been
-+      parallelized using OpenMP. primecount contains the first ever open source
-+      implementations of the Deleglise-Rivat algorithm and Xavier Gourdon's
-+      algorithm (that works). primecount also features a novel load balancer
-+      that is shared amongst all implementations and that scales up to hundreds
-+      of CPU cores. primecount has already been used to compute several prime
-+      counting function world records.
-+    '';
-+    license = licenses.bsd2;
-+    inherit (primesieve.meta) maintainers platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d67f2a769946..b4e5ce0a7594 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24233,8 +24233,6 @@ with pkgs;
++, stdenv
++, primecount
+ }:
  
-   prime-server = callPackage ../development/libraries/prime-server { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "primesieve";
+   version = "12.1";
  
--  primecount = callPackage ../applications/science/math/primecount { };
--
-   proj = callPackage ../development/libraries/proj {
-     stdenv = if stdenv.cc.isClang then overrideLibcxx llvmPackages_13.stdenv else stdenv;
+   src = fetchFromGitHub {
+     owner = "kimwalisch";
+     repo = "primesieve";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-AHl2GfZ1oJ8ZyjJzvg10AqN7TA7HFZ+qa6N2v51Qa78=";
    };
+ 
++  outputs = [ "out" "dev" "lib" "man" ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+-  meta = with lib; {
++  strictDeps = true;
++
++  passthru = {
++    tests = {
++      inherit primecount; # dependent
++    };
++  };
++
++  meta = {
+     homepage = "https://primesieve.org/";
+-    changelog = "https://github.com/kimwalisch/primesieve/blob/v${version}/ChangeLog";
+     description = "Fast C/C++ prime number generator";
+     longDescription = ''
+       primesieve is a command-line program and C/C++ library for quickly
+@@ -29,9 +39,11 @@ stdenv.mkDerivation rec {
+       CPU cores whenever possible i.e. if sequential ordering is not
+       required. primesieve can generate primes and prime k-tuplets up to 264.
+     '';
+-    license = licenses.bsd2;
+-    maintainers = teams.sage.members ++
+-      (with maintainers; [ abbradar AndersonTorres ]);
+-    platforms = platforms.unix;
++    changelog = "https://github.com/kimwalisch/primesieve/blob/${finalAttrs.src.rev}/ChangeLog";
++    license = lib.licenses.bsd2;
++    mainProgram = "primesieve";
++    maintainers = lib.teams.sage.members ++
++      (with lib.maintainers; [ abbradar AndersonTorres ]);
++    platforms = lib.platforms.unix;
+   };
+-}
++})

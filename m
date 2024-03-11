@@ -1,45 +1,23 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rasdaemon: fix AMD segfault
-Date: Mon, 11 Mar 2024 20:03:22 +0000
-Message-ID: <295103.patch.4bcb6ee17718@nixpkgs.nixlore.dev>
-In-Reply-To: <295103@nixpkgs.nixlore.dev>
-References: <295103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polkit: 123 -> 124
+Date: Mon, 11 Mar 2024 20:04:07 +0000
+Message-ID: <295087.rc1520363693@nixpkgs.nixlore.dev>
+In-Reply-To: <295087.rc1520309744@nixpkgs.nixlore.dev>
+References: <295087@nixpkgs.nixlore.dev> <295087.rc1520309744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295103/commits/4bcb6ee177180aabc38112cf641f9a314d8ec0d4
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1520363693
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rasdaemon/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -58,6 +57,12 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
+>        sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
+>      })
+> +
+> +    # FIXME: Fixes build for version 124, remove after next release
 
-diff --git a/pkgs/os-specific/linux/rasdaemon/default.nix b/pkgs/os-specific/linux/rasdaemon/default.nix
-index c65a11fe8525..35478732fb8c 100644
---- a/pkgs/os-specific/linux/rasdaemon/default.nix
-+++ b/pkgs/os-specific/linux/rasdaemon/default.nix
-@@ -2,6 +2,7 @@
- , autoreconfHook, pkg-config
- , glibcLocales, kmod, coreutils, perl
- , dmidecode, hwdata, sqlite, libtraceevent
-+, fetchpatch
- , nixosTests
- }:
- 
-@@ -16,6 +17,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-BX3kc629FOh5cnD6Sa/69wKdhmhT3Rpz5ZvhnD4MclQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch { # fix #295002 (segfault on AMD), will be in the release after 0.8.0
-+      name = "fix crash on AMD";
-+      url = "https://github.com/mchehab/rasdaemon/commit/f1ea76375281001cdf4a048c1a4a24d86c6fbe48.patch";
-+      hash = "sha256-1VPDTrAsvZGiGbh52EUdG6tYV/n6wUS0mphOSXzran0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [
+Yeah, good idea.

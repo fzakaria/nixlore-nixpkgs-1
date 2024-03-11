@@ -1,27 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] realesrgan-ncnn-vulkan: fix build failure
-Date: Mon, 11 Mar 2024 15:44:13 +0000
-Message-ID: <294207.rc1519946736@nixpkgs.nixlore.dev>
-In-Reply-To: <294207.rc1519883354@nixpkgs.nixlore.dev>
-References: <294207@nixpkgs.nixlore.dev> <294207.rc1519883354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix hard-coded `sourceRoot` prefix for `fetchgit`-based `src`
+Date: Mon, 11 Mar 2024 15:45:20 +0000
+Message-ID: <294334.r1928210235@nixpkgs.nixlore.dev>
+In-Reply-To: <294334@nixpkgs.nixlore.dev>
+References: <294334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294207#discussion_r1519946736
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294334#pullrequestreview-1928210235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
-> @@ -50,15 +50,22 @@ stdenv.mkDerivation rec {
-> [...]
->      cp realesrgan-ncnn-vulkan $out/bin/
->      cp -r ${models}/models $out/share
->    '';
->  
-> +  postFixup = ''
-> +    patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} \
-> +      --add-needed libvulkan.so \
-> +      $out/bin/realesrgan-ncnn-vulkan
+Approved.
 
-Yep, that works! Made the change
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

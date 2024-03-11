@@ -1,27 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stripzip-rs: init at 0.0.2, canonicalize-jars-hook: use stripzip-rs, canonicalize-jar: remove
-Date: Mon, 11 Mar 2024 15:15:17 +0000
-Message-ID: <286805.rc1519895154@nixpkgs.nixlore.dev>
-In-Reply-To: <286805.rc1519865394@nixpkgs.nixlore.dev>
-References: <286805@nixpkgs.nixlore.dev> <286805.rc1519865394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
+Date: Mon, 11 Mar 2024 15:27:17 +0000
+Message-ID: <286822.c1988712792@nixpkgs.nixlore.dev>
+In-Reply-To: <286822@nixpkgs.nixlore.dev>
+References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286805#discussion_r1519895154
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#issuecomment-1988712792
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stripzip-rs/package.nix b/pkgs/by-name/st/stripzip-rs/package.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    hash = "sha256-uCHpnvbqFCs3g1ENxEwKspRuTH99QJGimZSo2XPiJGQ=";
-> +  };
-> +
-> +  cargoHash = "sha256-H/oKxRVpX5SIkGpQ0IKkVHpjLXRmGCUuNp9v+wjKQq8=";
-> +
-> +  meta = {
-> +    description = "A tool which removes metadata and unnecessary entries from ZIP archives.";
-> +    homepage = "https://github.com/TomaSajt/stripzip-rs";
+to summarize the status of the PR:
+1. possible incorrect usage of `echo -e`
+2. copy-pasting my code without understanding it
 
-That tool struggles when there are extra unknown headers on an entry, which causes it to crash. It even has a comment in the code that it's too hard to implement. The rust `zip` package seems to handle it fine.
+i think this PR is actually starting to shape up fairly well, but it still has a few big problems to fix.

@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eio:_0.15_=E2=86=92_1.0?=
-Date: Mon, 11 Mar 2024 07:47:40 +0000
-Message-ID: <294918.merged.1710143260@nixpkgs.nixlore.dev>
-In-Reply-To: <294918@nixpkgs.nixlore.dev>
-References: <294918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.16 backports
+Date: Mon, 11 Mar 2024 07:48:02 +0000
+Message-ID: <294824.c1987803539@nixpkgs.nixlore.dev>
+In-Reply-To: <294824@nixpkgs.nixlore.dev>
+References: <294824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294918
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294824#issuecomment-1987803539
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f692e9963d4d3a41e636ceacfc8d8e47ce7bd6fd.
+So may be we should ask @erictapen and @Flakebi on if we should wait a new version or if we should follow the backports branch of kanidm

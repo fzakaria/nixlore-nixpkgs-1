@@ -1,26 +1,24 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to a different default builder language
-Date: Mon, 11 Mar 2024 20:34:36 +0000
-Message-ID: <295040.c1989394332@nixpkgs.nixlore.dev>
-In-Reply-To: <295040@nixpkgs.nixlore.dev>
-References: <295040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/tests: remove top-level `with` in `lib/tests`
+Date: Mon, 11 Mar 2024 20:37:38 +0000
+Message-ID: <295020.rc1520402142@nixpkgs.nixlore.dev>
+In-Reply-To: <295020.rc1520038795@nixpkgs.nixlore.dev>
+References: <295020@nixpkgs.nixlore.dev> <295020.rc1520038795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295040#issuecomment-1989394332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295020#discussion_r1520402142
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we want to switch the language, we have to make the language switchable first; an instant migration is impossible.
+> diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
+> @@ -41,7 +48,7 @@ with lib;
+>      # should override the next import.
+>      ( { config, lib, ... }:
+>        {
+> -        enableAlias = lib.mkForce false;
+> +        enableAlias = mkForce false;
 
-If we make the language switchable, we will have to support at least two languages, probably indefinitely.
-
-If we support two or more languages, solutions from one can not be trivially reused in the other, and we double the community's support load in this area.
-
-Meanwhile, you can already use any language as a builder
-- either by setting the derivation `builder`, avoiding bash and `setup.sh` entirely,
-- or by invoking the desired language in one or more of the phases
-
-Neither of these solutions seems particularly problematic to me, so I do not believe this issue should be acted upon. We can instead address issues as they are raised by people who actually do this.
-I'd be ok with closing this.
+In general, this would only be relevant when combining two versions of the module system.
+On top of that, this is just a test, with no other version of  `lib` in sight.

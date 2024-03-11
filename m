@@ -1,15 +1,17 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "pallix" <pallix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.ansible: init 2.12.143
-Date: Mon, 11 Mar 2024 11:57:24 +0000
-Message-ID: <294955.c1988273699@nixpkgs.nixlore.dev>
-In-Reply-To: <294955@nixpkgs.nixlore.dev>
-References: <294955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkmanager: add doc about nm profiles interaction with resolvconf
+Date: Mon, 11 Mar 2024 11:58:24 +0000
+Message-ID: <294956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294955#issuecomment-1988273699
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294956
+X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, in the next pr I will make several commits according to your recommendation, the extensions that are critical for me just end with this pr
+Add doc about nm profiles interaction with resolvconf
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294956
+base-commit: 9b4057a0b51724cc55bc7c21a4474f11b3ebfe96

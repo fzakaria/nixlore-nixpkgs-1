@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hannylicious" <hannylicious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudcompare: creation of .desktop entry
-Date: Mon, 11 Mar 2024 11:08:53 +0000
-Message-ID: <293291.c1988185948@nixpkgs.nixlore.dev>
-In-Reply-To: <293291@nixpkgs.nixlore.dev>
-References: <293291@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Vesktop
+Date: Mon, 11 Mar 2024 12:10:17 +0000
+Message-ID: <293083.c1988296357@nixpkgs.nixlore.dev>
+In-Reply-To: <293083@nixpkgs.nixlore.dev>
+References: <293083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293291#issuecomment-1988185948
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293083#issuecomment-1988296357
+X-GitHub-Login: hannylicious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've set the PR in draft in the meantime.
+Hate to resurrect something closed - but did anyone determine a fix for this? 
+
+How do we get around it?

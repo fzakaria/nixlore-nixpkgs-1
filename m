@@ -1,15 +1,32 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticity: init at 1.4.15
-Date: Mon, 11 Mar 2024 04:30:57 +0000
-Message-ID: <291443.c1987616332@nixpkgs.nixlore.dev>
-In-Reply-To: <291443@nixpkgs.nixlore.dev>
-References: <291443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-nats-exporter: new module
+Date: Mon, 11 Mar 2024 08:00:15 +0000
+Message-ID: <291321.c1987819917@nixpkgs.nixlore.dev>
+In-Reply-To: <291321@nixpkgs.nixlore.dev>
+References: <291321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291443#issuecomment-1987616332
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291321#issuecomment-1987819917
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy Actually, give me a few minutes to try and add an update scripts before approving the review
+> Works as expected.
+> 
+> ```
+>      networking.firewall.allowedTCPPorts = [
+>        config.services.prometheus.exporters.nats.port
+>      ];
+> 
+>     services.prometheus = {
+>       exporters = {
+>         nats = {
+>           enable = true;
+>           extraFlags = [ "-varz" "-jsz=all" ];
+>         };
+>       };
+>     };
+> ```
+
+Thanks for reviewing!

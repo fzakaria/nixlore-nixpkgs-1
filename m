@@ -1,19 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: make user configurable
-Date: Mon, 11 Mar 2024 11:05:29 +0000
-Message-ID: <287873.c1988180008@nixpkgs.nixlore.dev>
-In-Reply-To: <287873@nixpkgs.nixlore.dev>
-References: <287873@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_feishin_0.5.1_=E2=86=92_0.5.3?=
+Date: Mon, 11 Mar 2024 16:11:07 +0000
+Message-ID: <287765.c1988814380@nixpkgs.nixlore.dev>
+In-Reply-To: <287765@nixpkgs.nixlore.dev>
+References: <287765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287873#issuecomment-1988180008
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287765#issuecomment-1988814380
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another way forward that I can see:
-
-I think documenting dynamic systemd users is a worthwhile goal. Maybe we could add `user`, `group` and `dynamicUser` to https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=systemd.services.%3Cname%3E
-
-Then this PR could just be documentation for how to use them with lldap.
+Version 0.6.0 has been released last week, should we target it?

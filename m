@@ -1,81 +1,68 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] citrix_workspace: 23.11.0.82 -> 24.2.0.65
-Date: Mon, 11 Mar 2024 06:46:48 +0000
-Message-ID: <294920.patch.0881b6720a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] citrix_workspace: update links
+Date: Mon, 11 Mar 2024 06:46:49 +0000
+Message-ID: <294920.patch.3121f97680bb@nixpkgs.nixlore.dev>
 In-Reply-To: <294920@nixpkgs.nixlore.dev>
 References: <294920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294920/commits/0881b6720a4a2d383a91e4de621d4aaa3699f3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294920/commits/3121f97680bbcfd18ae063997b7d0d0d0e30aaaa
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/citrix-workspace/generic.nix  |  2 +-
- .../networking/remote/citrix-workspace/sources.nix  | 13 ++++++++++++-
- pkgs/top-level/all-packages.nix                     |  3 ++-
- 3 files changed, 15 insertions(+), 3 deletions(-)
+ .../networking/remote/citrix-workspace/default.nix            | 4 ++--
+ .../networking/remote/citrix-workspace/generic.nix            | 2 +-
+ .../networking/remote/citrix-workspace/sources.nix            | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/default.nix b/pkgs/applications/networking/remote/citrix-workspace/default.nix
+index f6004c2a3fae..891dfe5d8e9e 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/default.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/default.nix
+@@ -1,7 +1,7 @@
+ { lib, callPackage }:
+ 
+ # For detailed information about the Citrix source-tarball, please refer to the OEM
+-# reference guide: https://developer-docs.citrix.com/projects/workspace-app-for-linux-oem-guide/en/latest/
++# reference guide: https://developer-docs.citrix.com/en-us/citrix-workspace-app-for-linux/citrix-workspace-app-for-linux-oem-reference-guide
+ 
+ let
+   inherit (callPackage ./sources.nix { }) supportedVersions unsupportedVersions;
+@@ -13,7 +13,7 @@ let
+       Citrix Workspace at version ${x} is not supported anymore!
+ 
+       Actively supported releases are listed here:
+-      https://www.citrix.com/support/product-lifecycle/milestones/receiver.html
++      https://www.citrix.com/support/product-lifecycle/workspace-app.html
+     '')) unsupportedVersions
+   );
+ 
 diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-index ff945e3aeed2..c2f4554e826c 100644
+index c2f4554e826c..ec44f3da0493 100644
 --- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
 +++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-@@ -238,7 +238,7 @@ stdenv.mkDerivation rec {
-     license = licenses.unfree;
-     description = "Citrix Workspace";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    platforms = platforms.linux;
-+    platforms = [ "x86_64-linux" ] ++ optional (versionOlder version "24") "i686-linux";
-     maintainers = with maintainers; [ michaeladler ];
-     inherit homepage;
-   };
+@@ -196,7 +196,7 @@ stdenv.mkDerivation rec {
+ 
+     ${mkWrappers copyCert extraCerts}
+ 
+-    # See https://developer-docs.citrix.com/projects/workspace-app-for-linux-oem-guide/en/latest/reference-information/#library-files
++    # See https://developer-docs.citrix.com/en-us/citrix-workspace-app-for-linux/citrix-workspace-app-for-linux-oem-reference-guide/reference-information/#library-files
+     # Those files are fallbacks to support older libwekit.so and libjpeg.so
+     rm $out/opt/citrix-icaclient/lib/ctxjpeg_fb_8.so || true
+     rm $out/opt/citrix-icaclient/lib/UIDialogLibWebKit.so || true
 diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-index b29f1d570f17..78cd4facc69b 100644
+index 78cd4facc69b..00c1ff878b96 100644
 --- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
 +++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-@@ -12,6 +12,7 @@ let
-   # for Linux.
+@@ -52,7 +52,7 @@ let
+   # provide a meaningful error-message if it's attempted to use such an old one.
    #
-   # The latest versions can be found at https://www.citrix.com/downloads/workspace-app/linux/
-+  # x86 is unsupported past 23.11, see https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/deprecation
-   supportedVersions = lib.mapAttrs mkVersionInfo {
-     "23.09.0" = {
-       major     = "23";
-@@ -32,9 +33,19 @@ let
-       x86hash   = "65b8c144e51b5bd78b98ae69e0fa76d6c020a857d74fd5254be49492527072b6";
-       x64suffix = "82";
-       x86suffix = "82";
--      homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-+      homepage  = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest10.html";
-     };
- 
-+    "24.02.0" = {
-+      major     = "24";
-+      minor     = "2";
-+      patch     = "0";
-+      x64hash   = "eaeb5d3bd079d4e5c9707da67f5f7a25cb765e19c36d01861290655dbf2aaee4";
-+      x86hash   = "";
-+      x64suffix = "65";
-+      x86suffix = "";
-+      homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-+    };
-   };
- 
-   # Retain attribute-names for abandoned versions of Citrix workspace to
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7a69c832938..bc891f79c0f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6812,8 +6812,9 @@ with pkgs;
-   inherit (callPackage ../applications/networking/remote/citrix-workspace { })
-     citrix_workspace_23_09_0
-     citrix_workspace_23_11_0
-+    citrix_workspace_24_02_0
-   ;
--  citrix_workspace = citrix_workspace_23_11_0;
-+  citrix_workspace = citrix_workspace_24_02_0;
- 
-   clima = callPackage ../tools/text/clima { };
- 
+   # The lifespans of Citrix products can be found here:
+-  # https://www.citrix.com/support/product-lifecycle/milestones/receiver.html
++  # https://www.citrix.com/support/product-lifecycle/workspace-app.html
+   unsupportedVersions = [ "23.02.0" "23.07.0" ];
+ in {
+   inherit supportedVersions unsupportedVersions;

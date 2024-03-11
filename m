@@ -1,27 +1,139 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Sean Murphy" <sean@gopaddy.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netscanner: init at 0.4.1
+Subject: [PATCH 1/1] soci-snapshotter: init at 0.5.0
 Date: Mon, 11 Mar 2024 12:51:42 +0000
-Message-ID: <294899.rc1519665450@nixpkgs.nixlore.dev>
-In-Reply-To: <294899.rc1519369438@nixpkgs.nixlore.dev>
-References: <294899@nixpkgs.nixlore.dev> <294899.rc1519369438@nixpkgs.nixlore.dev>
+Message-ID: <294974.patch.13a820f3acb0@nixpkgs.nixlore.dev>
+In-Reply-To: <294974@nixpkgs.nixlore.dev>
+References: <294974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294899#discussion_r1519665450
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294974/commits/13a820f3acb09f4d493cb3dd0b1cd8e3716b8252
+X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netscanner/package.nix b/pkgs/by-name/ne/netscanner/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +let
-> +  pname = "netscanner";
-> +  version = "0.4.0";
-> +in
-> +rustPlatform.buildRustPackage {
-> +  inherit pname version;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
+---
+ maintainers/maintainer-list.nix              |  5 +
+ pkgs/by-name/so/soci-snapshotter/package.nix | 97 ++++++++++++++++++++
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/so/soci-snapshotter/package.nix
 
-I prefer the `let in` block to the usage of `rec`.
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bce165d7657a..03f868c11589 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17175,6 +17175,11 @@
+     githubId = 11613056;
+     name = "Scott Dier";
+   };
++  seanrmurphy = {
++      github = "seanrmurphy";
++      githubId = 540360;
++      name = "Sean Murphy";
++    };
+   SeanZicari = {
+     email = "sean.zicari@gmail.com";
+     github = "SeanZicari";
+diff --git a/pkgs/by-name/so/soci-snapshotter/package.nix b/pkgs/by-name/so/soci-snapshotter/package.nix
+new file mode 100644
+index 000000000000..94136c50ac52
+--- /dev/null
++++ b/pkgs/by-name/so/soci-snapshotter/package.nix
+@@ -0,0 +1,97 @@
++{ lib, buildGoModule, fetchFromGitHub, musl, flatbuffers, pkg-config, zlib }:
++
++buildGoModule rec {
++  # note: there is another package called soci - https://soci.sourceforge.net/
++  #
++  # soci comprises of two binaries: the soci image indexer which is a cli tool
++  # and a grpc service for running soci images in a lazy loading manner.
++
++  # this package has a makefile but I found it difficult to use that here
++  # so I'm using the more or less standard gomodules build approach - there
++  # are a couple of issues:
++  # - the go.mod file in the cmd dir imports the module using a relative path
++  # - the instructions for cgo to import the zlib library are currently not compatible with pkg-config
++  pname = "soci-snapshotter";
++  version = "0.5.0";
++  # I don't know a nice way to obtain the commit hash when specifying the version and using the fetchFromGithub fetcher
++  # this should be updated with the version and is given to the build process as an input so soci --version shows the commit hash
++  commitHash = "77f218d";
++
++  src = fetchFromGitHub {
++    owner = "awslabs";
++    repo = "soci-snapshotter";
++    rev = "v${version}";
++    sha256 = "sha256-xcEAe0gzhuvquzqXwPl+ESh1qSP+vLraFV21bfHwDH0=";
++  };
++
++  vendorHash = "sha256-wU3nCaQ1/ZrvJt3P9j2IeifD9WV+0YmHrYhwAnn/s0M=";
++
++  # zlib is required for some compression stuff that is used within soci
++  buildInputs = [zlib];
++
++  # according to the documentation flatbuffers can be required in the build
++  # but usually it is not
++  nativeBuildInputs = [musl flatbuffers pkg-config];
++
++  # zlib is a C dependency
++  CGO_ENABLED = 1;
++
++  ldflags = [
++    "-linkmode external"
++    "-extldflags '-static -L${musl}/lib'"
++  ];
++
++  modBuildPhase = ''
++    runHook preBuild
++
++    cd cmd
++    sed -i 's/github.com\/awslabs\/soci-snapshotter v0.0.0 => ..\//github.com\/awslabs\/soci-snapshotter v0.0.0 => github.com\/awslabs\/soci-snapshotter v0.5.0/' go.mod
++    sed -i 's/github.com\/awslabs\/soci-snapshotter v0.0.0-local => ..\//github.com\/awslabs\/soci-snapshotter v0.0.0-local => github.com\/awslabs\/soci-snapshotter v0.5.0/' go.mod
++
++    go mod tidy
++    go mod vendor
++
++    runHook postBuild
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export GOCACHE=$TMPDIR/go-cache
++    export GOPATH=$TMPDIR/go
++    mkdir -p $GOPATH/bin
++
++    export REVISION=$(git rev-parse HEAD)$(if ! git diff --no-ext-diff --quiet --exit-code; then echo .m; fi)
++
++    # the go-modules derivation is mounted above where it needs to be mounted for this build
++    cp -r vendor cmd/vendor
++    cd cmd
++    sed -i 's/github.com\/awslabs\/soci-snapshotter v0.0.0 => ..\//github.com\/awslabs\/soci-snapshotter v0.0.0 => github.com\/awslabs\/soci-snapshotter v0.5.0/' go.mod
++    sed -i 's/github.com\/awslabs\/soci-snapshotter v0.0.0-local => ..\//github.com\/awslabs\/soci-snapshotter v0.0.0-local => github.com\/awslabs\/soci-snapshotter v0.5.0/' go.mod
++
++    cat go.mod
++
++    ls -al vendor/github.com/awslabs/soci-snapshotter
++
++    chmod 0777 vendor/github.com/awslabs/soci-snapshotter/ztoc/compression/gzip_zinfo.go
++    #echo "testing..." > vendor/github.com/awslabs/soci-snapshotter/ztoc/compression/gzip_zinfo.go
++    sed 's/#cgo LDFLAGS: -L\''${SRCDIR}\/..\/out -l:libz.a/#cgo pkg-config: zlib/' vendor/github.com/awslabs/soci-snapshotter/ztoc/compression/gzip_zinfo.go > $TMPDIR/gzip_zinfo.go
++    cat $TMPDIR/gzip_zinfo.go > vendor/github.com/awslabs/soci-snapshotter/ztoc/compression/gzip_zinfo.go
++
++    echo
++    echo "*** Starting soci build..."
++    echo
++    go build -v -ldflags "-s -w -X github.com/awslabs/soci-snapshotter/version.Version=${version} -X github.com/awslabs/soci-snapshotter/version.Revision=${commitHash}" -o "''${GOPATH}/bin/soci" ./soci
++    go build -v -ldflags "-s -w -X github.com/awslabs/soci-snapshotter/version.Version=${version} -X github.com/awslabs/soci-snapshotter/version.Revision=${commitHash}" -o "''${GOPATH}/bin/soci-snapshotter-grpc" ./soci-snapshotter-grpc
++
++    runHook postBuild
++  '';
++
++  meta = with lib; {
++    description = "A tool to index OCI images to support lazy loading mechanisms.";
++    homepage = "https://github.com/awslabs/soci-snapshotter";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ seanrmurphy ];
++    platforms = ["x86_64-linux"];
++  };
++}

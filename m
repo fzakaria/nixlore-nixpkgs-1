@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nix_2_3 fails in test tests/add.sh sometimes
-Date: Mon, 11 Mar 2024 10:32:18 +0000
-Message-ID: <294433.closed.1710153138@nixpkgs.nixlore.dev>
-In-Reply-To: <294433@nixpkgs.nixlore.dev>
-References: <294433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: 10.2.3 -> 10.2.4
+Date: Mon, 11 Mar 2024 10:48:17 +0000
+Message-ID: <294485.merged.1710154097@nixpkgs.nixlore.dev>
+In-Reply-To: <294485@nixpkgs.nixlore.dev>
+References: <294485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294433
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2b44fde38c317449b94a7daa529d11f540058dd7.

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix hard-coded `sourceRoot` prefix for `fetchgit`-based `src`
-Date: Mon, 11 Mar 2024 15:50:57 +0000
-Message-ID: <294334.merged.1710172257@nixpkgs.nixlore.dev>
-In-Reply-To: <294334@nixpkgs.nixlore.dev>
-References: <294334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
+Date: Mon, 11 Mar 2024 16:01:13 +0000
+Message-ID: <294540.r1928249969@nixpkgs.nixlore.dev>
+In-Reply-To: <294540@nixpkgs.nixlore.dev>
+References: <294540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294334
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294540#pullrequestreview-1928249969
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54c52cb2762de4f2c204657c8903b81d82be5f60.
+Approved.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

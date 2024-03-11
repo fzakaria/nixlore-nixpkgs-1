@@ -1,95 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_liquidsoap:_2.2.3_=E2=86=92_2.2.4?=
-Date: Mon, 11 Mar 2024 03:38:10 +0000
-Message-ID: <294903.patch.aae884c8a653@nixpkgs.nixlore.dev>
-In-Reply-To: <294903@nixpkgs.nixlore.dev>
-References: <294903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.25.1 -> 1.25.2
+Date: Mon, 11 Mar 2024 03:41:55 +0000
+Message-ID: <294904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294903/commits/aae884c8a6531ba617ee06e1bdf325a9e8734c77
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294904
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ocamlPackages.cry: 1.0.1 → 1.0.2
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-Support for gstreamer in liquidsoap has been removed in nixpkgs as:
-  - it does not build (see: liquidsoap PR 3769);
-  - it is deprecated.
+## Description of changes
+Diff: https://github.com/casey/just/compare/refs/tags/1.25.1...1.25.2
+Changelog: https://github.com/casey/just/blob/1.25.2/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/ocaml-modules/cry/default.nix | 6 +++---
- pkgs/tools/audio/liquidsoap/full.nix           | 7 +++----
- 2 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cry/default.nix b/pkgs/development/ocaml-modules/cry/default.nix
-index 8e475a7987cc..e4339ef7563b 100644
---- a/pkgs/development/ocaml-modules/cry/default.nix
-+++ b/pkgs/development/ocaml-modules/cry/default.nix
-@@ -2,17 +2,17 @@
- 
- buildDunePackage rec {
-   pname = "cry";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-cry";
-     rev = "v${version}";
--    sha256 = "sha256-wn9hLqbydzFTdYsJ1e76dmDLtwcZ7CGjbzFe5o9veYQ=";
-+    hash = "sha256-wtilYOUOHElW8ZVxolMNomvT//ho2tACmoubEvU2bpQ=";
-   };
- 
-   postPatch = ''
--    substituteInPlace src/dune --replace bytes ""
-+    substituteInPlace src/dune --replace-warn bytes ""
-   '';
- 
-   minimalOCamlVersion = "4.12";
-diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
-index 87914436fd49..b4c4af7d457d 100644
---- a/pkgs/tools/audio/liquidsoap/full.nix
-+++ b/pkgs/tools/audio/liquidsoap/full.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "liquidsoap";
--  version = "2.2.3";
-+  version = "2.2.4";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     owner = "savonet";
-     repo = "liquidsoap";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oCMSdmdU3oHrq3QFEDQLdb3CLFYcWylxTqKWtGOoQW8=";
-+    hash = "sha256-aAW3PeobTRVi5mV321MHZ6RymvOY4DbZITjwcMwGwFo=";
-   };
- 
-   postPatch = ''
-@@ -76,6 +76,7 @@ stdenv.mkDerivation {
-     ocamlPackages.camomile
-     ocamlPackages.uri
-     ocamlPackages.fileutils
-+    ocamlPackages.magic-mime
-     ocamlPackages.menhir # liquidsoap-lang
-     ocamlPackages.menhirLib
-     ocamlPackages.metadata
-@@ -99,7 +100,6 @@ stdenv.mkDerivation {
-     ocamlPackages.frei0r
-     ocamlPackages.gd4o
-     ocamlPackages.graphics
--    ocamlPackages.gstreamer
-     ocamlPackages.imagelib
-     ocamlPackages.inotify
-     ocamlPackages.ladspa
-@@ -108,7 +108,6 @@ stdenv.mkDerivation {
-     ocamlPackages.lilv
-     ocamlPackages.lo
-     ocamlPackages.mad
--    ocamlPackages.magic
-     ocamlPackages.ogg
-     ocamlPackages.opus
-     ocamlPackages.portaudio
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294904
+base-commit: 432b72a4c9c41c4898a0deff7413588f84631499

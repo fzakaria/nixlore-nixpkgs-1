@@ -1,15 +1,15 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
-Date: Mon, 11 Mar 2024 20:04:45 +0000
-Message-ID: <293326.c1989333559@nixpkgs.nixlore.dev>
-In-Reply-To: <293326@nixpkgs.nixlore.dev>
-References: <293326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.google-api-python-client: 2.109.0 -> 2.120.0
+Date: Mon, 11 Mar 2024 21:10:42 +0000
+Message-ID: <293471.c1989450931@nixpkgs.nixlore.dev>
+In-Reply-To: <293471@nixpkgs.nixlore.dev>
+References: <293471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#issuecomment-1989333559
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293471#issuecomment-1989450931
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I have also removed the "with lib;" part for meta. I hope this PR fulfills all requirements and could be merged. It would be great if you could have a look at your comments and see if they are addressed. Thank you for your support!
+The `signal_files_as_env_vars.patch` is needed for gam to function. I'll add it back in #291387

@@ -1,27 +1,20 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vscode-extensions: add new extensions
-Date: Mon, 11 Mar 2024 16:33:30 +0000
-Message-ID: <294992.rc1520034625@nixpkgs.nixlore.dev>
-In-Reply-To: <294992.rc1519923607@nixpkgs.nixlore.dev>
-References: <294992@nixpkgs.nixlore.dev> <294992.rc1519923607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] nixos/lldap: bootstrap `jwt_secret` if not provided, lldap: remove emilylange from maintainers
+Date: Mon, 11 Mar 2024 16:35:07 +0000
+Message-ID: <295052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294992#discussion_r1520034625
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2016,6 +2096,22 @@ let
-> [...]
-> +          version = "1.6.6";
-> +          sha256 = "sha256-SPcSnS7LnRL5gdiJIVsFaN7eccrUHSj9uQYIQZllm0M=";
-> +        };
-> +        meta = {
-> +          description = "This unofficial extension integrates Draw.io into VS Code.";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio";
-> +          homepage = "https://github.com/hediet/vscode-drawio";
-> +          license = lib.licenses.gpl3;
+Bot-based backport to `release-23.11`, triggered by a label in #294540.
 
-@jopejoe1 Can you check the licenses now, are they all right?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295052
+base-commit: 5c440108e2f72fd7b0a5d7173d0cadd4ce35430e

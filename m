@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] norouter: mark broken
-Date: Mon, 11 Mar 2024 18:01:04 +0000
-Message-ID: <295077.patch.e284431937fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] butler: mark broken
+Date: Mon, 11 Mar 2024 18:01:05 +0000
+Message-ID: <295077.patch.85667e4ffb78@nixpkgs.nixlore.dev>
 In-Reply-To: <295077@nixpkgs.nixlore.dev>
 References: <295077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077/commits/e284431937fe39799a9fbc734cb151b6d6b7b589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077/commits/85667e4ffb78d751ec430f931654dafdeb96c0e6
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/networking/norouter/default.nix | 3 +++
- pkgs/top-level/all-packages.nix            | 6 +-----
- 2 files changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/bu/butler/package.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix    | 1 -
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/norouter/default.nix b/pkgs/tools/networking/norouter/default.nix
-index 3513cb0cdfbc..efc50fbad2ad 100644
---- a/pkgs/tools/networking/norouter/default.nix
-+++ b/pkgs/tools/networking/norouter/default.nix
-@@ -27,6 +27,9 @@ buildGoModule rec {
-   '';
+diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
+index cbd6b8aef936..29407276aba6 100644
+--- a/pkgs/by-name/bu/butler/package.nix
++++ b/pkgs/by-name/bu/butler/package.nix
+@@ -36,6 +36,12 @@ buildGoModule rec {
+   doCheck = false;
  
    meta = with lib; {
-+    # Doesn't build with Go >=1.21
-+    # https://github.com/norouter/norouter/issues/165
++    # butler cannot be build with Go >=1.21
++    # See https://github.com/itchio/butler/issues/256
++    # and https://github.com/itchio/dmcunrar-go/issues/1
++    # The dependency causing the issue is marked as 'no maintainence intended'.
++    # Last butler release is from 05/2021.
 +    broken = true;
-     description = "Tool to handle unprivileged networking by using multiple loopback addresses";
-     homepage = "https://github.com/norouter/norouter";
-     license = licenses.asl20;
+     description = "Command-line itch.io helper";
+     homepage = "https://github.com/itchio/butler";
+     license = licenses.mit;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 25953c451373..1ee1837c02df 100644
+index 1ee1837c02df..bcb101b0aaa4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33437,11 +33437,7 @@ with pkgs;
+@@ -1735,7 +1735,6 @@ with pkgs;
  
-   normalize = callPackage ../applications/audio/normalize { };
- 
--  norouter = callPackage ../tools/networking/norouter {
--    # doesn't build with go 1.21
--    # https://github.com/norouter/norouter/issues/165
+   butler = callPackage ../by-name/bu/butler/package.nix {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
 -    buildGoModule = buildGo120Module;
--  };
-+  norouter = callPackage ../tools/networking/norouter { };
+   };
  
-   nqptp = callPackage ../tools/networking/nqptp { };
- 
+   carbon-now-cli = callPackage ../tools/typesetting/carbon-now-cli { };

@@ -1,15 +1,25 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: Fix build
-Date: Mon, 11 Mar 2024 08:50:01 +0000
-Message-ID: <293618.merged.1710147001@nixpkgs.nixlore.dev>
-In-Reply-To: <293618@nixpkgs.nixlore.dev>
-References: <293618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-6_0: add patch to fix broken build
+Date: Mon, 11 Mar 2024 15:42:38 +0000
+Message-ID: <293556.rc1519944295@nixpkgs.nixlore.dev>
+In-Reply-To: <293556.patch.6e7f80755a4a@nixpkgs.nixlore.dev>
+References: <293556@nixpkgs.nixlore.dev> <293556.patch.6e7f80755a4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293618
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293556#discussion_r1519944295
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0c17f0c63bc4a33290658d164c3444fcdc88aa8.
+> diff --git a/pkgs/servers/nosql/mongodb/6.0.nix b/pkgs/servers/nosql/mongodb/6.0.nix
+> @@ -9,6 +9,10 @@ buildMongoDB {
+>    version = "6.0.13";
+>    sha256 = "sha256-BD3XrTdv4sCa3h37o1A2s3/R0R8zHiR59a4pY0RxLGU=";
+>    patches = [
+> +    # Patches a bug that it couldn't build MongoDB 6.0 on gcc 13 because a include in ctype.h was missing
+> +    # PR at https://github.com/NixOS/nixpkgs/pull/293556
+
+```suggestion
+```
+having a link that points to this PR is not that useful

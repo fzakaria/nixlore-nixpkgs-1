@@ -1,53 +1,58 @@
-From: "Coutinho de Souza" <dev@onemoresuza.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/25] hareThirdParty.hare-ssh: make use of hareHook
+Subject: [PATCH 1/1] phpPackages.composer: 2.7.1 -> 2.7.2
 Date: Mon, 11 Mar 2024 23:21:56 +0000
-Message-ID: <295155.patch.49ba155c4ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <295155@nixpkgs.nixlore.dev>
-References: <295155@nixpkgs.nixlore.dev>
+Message-ID: <295156.patch.b80593840b08@nixpkgs.nixlore.dev>
+In-Reply-To: <295156@nixpkgs.nixlore.dev>
+References: <295156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155/commits/49ba155c4ae6417c80987f2d2d9c6a6e6949075e
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295156/commits/b80593840b087d5fb65fe89c6d9dc28cbc5fdc12
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes:
+https://github.com/composer/composer/releases/tag/2.7.2
 ---
- .../development/hare-third-party/hare-ssh/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/hare-third-party/hare-ssh/default.nix b/pkgs/development/hare-third-party/hare-ssh/default.nix
-index 87a34de0c32e..bf6e043fb977 100644
---- a/pkgs/development/hare-third-party/hare-ssh/default.nix
-+++ b/pkgs/development/hare-third-party/hare-ssh/default.nix
-@@ -1,6 +1,6 @@
- {
-   fetchFromSourcehut,
--  hare,
-+  hareHook,
-   lib,
-   stdenv,
- }:
-@@ -16,12 +16,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-I43TLPoImBsvkgV3hDy9dw0pXVt4ezINnxFtEV9P2/M=";
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 1f9a16b197be..40709f4b4973 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -16,7 +16,7 @@ php.buildComposerProject (finalAttrs: {
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-H/0L4/J+I3sa5H+ejyn5asf1CgvZ7vT4jNvpTdBL//A=";
++  passthru.pharHash = "sha256-BJuODtnyZNdwoFEIWM/7w1QBUQdZ7cmnhLOlxuAgvKw=";
+ 
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
+     inherit (finalAttrs) version;
+@@ -24,13 +24,13 @@ php.buildComposerProject (finalAttrs: {
    };
  
--  nativeBuildInputs = [ hare ];
-+  nativeBuildInputs = [ hareHook ];
+   pname = "composer";
+-  version = "2.7.1";
++  version = "2.7.2";
  
--  makeFlags = [
--    "PREFIX=${builtins.placeholder "out"}"
--    "HARECACHE=.harecache"
--  ];
-+  makeFlags = [ "PREFIX=${builtins.placeholder "out"}" ];
- 
-   doCheck = true;
- 
-@@ -31,6 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = with licenses; [ mpl20 ];
-     maintainers = with maintainers; [ patwid ];
- 
--    inherit (hare.meta) platforms badPlatforms;
-+    inherit (hareHook.meta) platforms badPlatforms;
+   src = fetchFromGitHub {
+     owner = "composer";
+     repo = "composer";
+     rev = finalAttrs.version;
+-    hash = "sha256-OThWqY3m/pIas4qvR/kiYgc/2QrAbnsYEOxpHxKhDfM=";
++    hash = "sha256-Rev3OW1G+LVgJmHLwuV5u0s7F7lKrvtI43eS7y9SAYA=";
    };
- })
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -40,7 +40,7 @@ php.buildComposerProject (finalAttrs: {
+       --prefix PATH : ${lib.makeBinPath [ _7zz cacert curl git unzip xz ]}
+   '';
+ 
+-  vendorHash = "sha256-NJa6nu60HQeBJr7dd79ATptjcekgY35Jq9V40SrN9Ds";
++  vendorHash = "sha256-JLMhjOradyo64mPNos0qtM5bTnAYTRvSWnFUQrLQNjw=";
+ 
+   meta = {
+     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";

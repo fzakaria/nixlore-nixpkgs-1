@@ -1,27 +1,26 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
-Date: Mon, 11 Mar 2024 19:21:08 +0000
-Message-ID: <294933.rc1520307975@nixpkgs.nixlore.dev>
-In-Reply-To: <294933.rc1520113335@nixpkgs.nixlore.dev>
-References: <294933@nixpkgs.nixlore.dev> <294933.rc1520113335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.owslib: 0.29.3 -> 0.30.0
+Date: Mon, 11 Mar 2024 19:22:55 +0000
+Message-ID: <294874.c1989255021@nixpkgs.nixlore.dev>
+In-Reply-To: <294874@nixpkgs.nixlore.dev>
+References: <294874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#discussion_r1520307975
-X-GitHub-Login: philipp-baumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294874#issuecomment-1989255021
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -968,6 +968,26 @@ let
-> [...]
-> +          hash = "sha256-TrDaUOwHG68V/BY8tIBYkx4AbxyGLI3vDhgP0H1TECE=";
-> +        };
-> +    });
-> +    in old.arrow.overrideAttrs (attrs: {
-> +      postPatch = ''
-> +        patchShebangs configure
-> +      '';
-> +      nativeBuildInputs = attrs.nativeBuildInputs ++ [
+Result of `nixpkgs-review pr 294874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks!
+  8 packages built:
+
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.owslib
+- python311Packages.owslib.dist
+- python312Packages.owslib
+- python312Packages.owslib.dist
+- qgis
+- qgis-ltr

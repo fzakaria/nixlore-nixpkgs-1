@@ -1,26 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: bump java source option
-Date: Mon, 11 Mar 2024 20:17:31 +0000
-Message-ID: <295070.rc1520378607@nixpkgs.nixlore.dev>
-In-Reply-To: <295070.rc1520313395@nixpkgs.nixlore.dev>
-References: <295070@nixpkgs.nixlore.dev> <295070.rc1520313395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: move multiline hook into a function
+Date: Mon, 11 Mar 2024 20:19:15 +0000
+Message-ID: <295099.rc1520381062@nixpkgs.nixlore.dev>
+In-Reply-To: <295099.patch.2ad2295bb3d6@nixpkgs.nixlore.dev>
+References: <295099@nixpkgs.nixlore.dev> <295099.patch.2ad2295bb3d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295070#discussion_r1520378607
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295099#discussion_r1520381062
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -88,6 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-R9VLof13OXPbWGHOG1Q4WZWSPoF739C6WuNWxoIwKTw=";
->    };
->  
-> +  patches = [
-> +    # bump java source option to fix build with JDK 21
-> +    (fetchpatch {
-> +      url = "https://github.com/OSGeo/gdal/commit/ca2eb4130750b0e6365f738a5f8ff77081f5c5bb.patch";
-> +      sha256 = "sha256-wShYm9yA7twJR72co+Tvf/IuYXqbI0OrjWl0uqC3bwo=";
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -99,11 +108,4 @@ autoPatchelf() {
+>  #
+>  # shellcheck disable=SC2016
+>  # (Expressions don't expand in single quotes, use double quotes for that.)
 
-Ah, sorry, quick copy/paste from other package. But this patch will be removed soon.
+This comment refers to code no longer in evidence.

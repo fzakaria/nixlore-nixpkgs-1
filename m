@@ -1,17 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin.dvisvgm: 3.0.3 -> 3.1.2
-Date: Mon, 11 Mar 2024 20:13:52 +0000
-Message-ID: <294817.c1989351806@nixpkgs.nixlore.dev>
-In-Reply-To: <294817@nixpkgs.nixlore.dev>
-References: <294817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _64gram: init at 1.1.15
+Date: Mon, 11 Mar 2024 20:15:01 +0000
+Message-ID: <294909.c1989354502@nixpkgs.nixlore.dev>
+In-Reply-To: <294909@nixpkgs.nixlore.dev>
+References: <294909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294817#issuecomment-1989351806
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294909#issuecomment-1989354502
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Amended cherry-pick, or cherry-pick + downgrade commit? Not to mention, mupdf-headless does not exists in 23.11...
+Hi!
 
-Since there is no equivalent commit on master, just submit normally, please.
+As far as I know, the name-based package directories are preferred (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md). 
+
+Furthermore, your arguments should be on separate lines each.

@@ -1,15 +1,17 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
-Date: Sun, 10 Mar 2024 23:36:05 +0000
-Message-ID: <290949.c1987412505@nixpkgs.nixlore.dev>
-In-Reply-To: <290949@nixpkgs.nixlore.dev>
-References: <290949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] corretto: fix Darwin build
+Date: Mon, 11 Mar 2024 05:23:32 +0000
+Message-ID: <290808.c1987655323@nixpkgs.nixlore.dev>
+In-Reply-To: <290808@nixpkgs.nixlore.dev>
+References: <290808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-1987412505
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1987655323
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll close it again once the gui is fixed by someone.
+@pcasaretto I'd personally rather wait and see whether corretto could be build by us entirely instead of providing binary builds. While the "corretto" docs say that aarch64 is unsupported, aarch64 macos builds are actually [provided](https://github.com/corretto/corretto-11/releases). My impression from previously working with the corretto code base is that some of the docs are not up to date - corretto is a fork but the docs sometimes still assume jdk.
+
+I'm think now that I could try to build myself with `--system x86_64-darwin` (which I wasn't aware of). I hope I find some time to do this.

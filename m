@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.gpg: fixed build
-Date: Mon, 11 Mar 2024 09:14:37 +0000
-Message-ID: <294678.merged.1710148477@nixpkgs.nixlore.dev>
-In-Reply-To: <294678@nixpkgs.nixlore.dev>
-References: <294678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netscanner: init at 0.4.1
+Date: Mon, 11 Mar 2024 09:14:50 +0000
+Message-ID: <294899.rc1519366397@nixpkgs.nixlore.dev>
+In-Reply-To: <294899.patch.f44a5c7f6ce9@nixpkgs.nixlore.dev>
+References: <294899@nixpkgs.nixlore.dev> <294899.patch.f44a5c7f6ce9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294678
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294899#discussion_r1519366397
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15443d6a92d5930e27dbd31f0c9069ab51aec2ab.
+> diff --git a/pkgs/by-name/ne/netscanner/package.nix b/pkgs/by-name/ne/netscanner/package.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, makeWrapper
+> +, iw
+> +,
+
+```suggestion
+```

@@ -1,15 +1,29 @@
-From: "dflores1" <dflores1@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastqc: init at 0.12.1
-Date: Mon, 11 Mar 2024 17:10:58 +0000
-Message-ID: <294891.c1988989709@nixpkgs.nixlore.dev>
-In-Reply-To: <294891@nixpkgs.nixlore.dev>
-References: <294891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
+Date: Mon, 11 Mar 2024 17:12:47 +0000
+Message-ID: <294933.rc1520113335@nixpkgs.nixlore.dev>
+In-Reply-To: <294933.patch.470a49066c26@nixpkgs.nixlore.dev>
+References: <294933@nixpkgs.nixlore.dev> <294933.patch.470a49066c26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294891#issuecomment-1988989709
-X-GitHub-Login: dflores1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#discussion_r1520113335
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned before, this software comes with a gpl3plus license, but includes a precompiled JAVA library released with an [asl20 license](https://github.com/s-andrews/FastQC/blob/master/LICENSE_JHDF5.txt).
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -968,6 +968,26 @@ let
+> [...]
+> +          hash = "sha256-TrDaUOwHG68V/BY8tIBYkx4AbxyGLI3vDhgP0H1TECE=";
+> +        };
+> +    });
+> +    in old.arrow.overrideAttrs (attrs: {
+> +      postPatch = ''
+> +        patchShebangs configure
+> +      '';
+> +      nativeBuildInputs = attrs.nativeBuildInputs ++ [
+
+```suggestion
+      buildInputs = attrs.buildInputs ++ [
+```

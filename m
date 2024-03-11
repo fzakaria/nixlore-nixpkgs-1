@@ -1,27 +1,29 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Mon, 11 Mar 2024 20:24:36 +0000
-Message-ID: <286134.rc1520387679@nixpkgs.nixlore.dev>
-In-Reply-To: <286134.rc1518490054@nixpkgs.nixlore.dev>
-References: <286134@nixpkgs.nixlore.dev> <286134.rc1518490054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
+Date: Mon, 11 Mar 2024 20:41:32 +0000
+Message-ID: <286125.rc1520406215@nixpkgs.nixlore.dev>
+In-Reply-To: <286125.rc1497293533@nixpkgs.nixlore.dev>
+References: <286125@nixpkgs.nixlore.dev> <286125.rc1497293533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1520387679
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1520406215
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-> @@ -30,16 +29,24 @@ let
+> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> -  sdk_3_1 = throw "Dotnet SDK 3.1 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
-> -  sdk_5_0 = throw "Dotnet SDK 5.0 is EOL, please use 6.0 (LTS) or 7.0 (Current)";
-> -} // dotnet_6_0 // dotnet_7_0 // dotnet_8_0
+> +  pyproject = true;
 > +
-> +  self = {
-> +    inherit systemToDotnetRid;
-> +
-> +    combinePackages = attrs: callPackage (import ./combine-packages.nix attrs) {};
+> +  src = fetchFromGitHub {
+> +    owner = "wjakob";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-MkbdjUL9ZC/JVBCSCgNLqTObISczPhJtDKKOSa85gmA=";
+> +    fetchSubmodules = true;
 
-Done in latest.
+Since the author of nanobind chose to pin an exact version of robin_map via a submodule, I believe we should follow this  for nixpkgs and check out the exact version the author wants us to use.
+
+I am not a CMake expert myself - therefore, I cannot easily help you debugging what is going on. I agree that it should be possible to point CMake to a different location than `ext/robin_map`. Sorry that I am not of much help here.

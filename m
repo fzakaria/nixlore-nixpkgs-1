@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.28.0 -> 0.29.0
-Date: Mon, 11 Mar 2024 14:03:03 +0000
-Message-ID: <294987.c1988519845@nixpkgs.nixlore.dev>
-In-Reply-To: <294987@nixpkgs.nixlore.dev>
-References: <294987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry: add tty variant, fix gnome variant
+Date: Mon, 11 Mar 2024 14:04:22 +0000
+Message-ID: <294937.r1927926591@nixpkgs.nixlore.dev>
+In-Reply-To: <294937@nixpkgs.nixlore.dev>
+References: <294937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294987#issuecomment-1988519845
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294937#pullrequestreview-1927926591
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294987` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- rye
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>

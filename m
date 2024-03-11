@@ -1,16 +1,19 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mihomo: init
-Date: Mon, 11 Mar 2024 02:13:36 +0000
-Message-ID: <287966.c1987507507@nixpkgs.nixlore.dev>
-In-Reply-To: <287966@nixpkgs.nixlore.dev>
-References: <287966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: make user configurable
+Date: Mon, 11 Mar 2024 11:05:29 +0000
+Message-ID: <287873.c1988180008@nixpkgs.nixlore.dev>
+In-Reply-To: <287873@nixpkgs.nixlore.dev>
+References: <287873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287966#issuecomment-1987507507
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287873#issuecomment-1988180008
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Renamed to `mihomo`  https://github.com/NixOS/nixpkgs/pull/271658/
-- Rebased on master
+Another way forward that I can see:
+
+I think documenting dynamic systemd users is a worthwhile goal. Maybe we could add `user`, `group` and `dynamicUser` to https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=systemd.services.%3Cname%3E
+
+Then this PR could just be documentation for how to use them with lldap.

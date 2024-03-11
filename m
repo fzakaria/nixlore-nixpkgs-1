@@ -1,25 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/tests: remove top-level `with` in `lib/tests`
-Date: Mon, 11 Mar 2024 16:38:49 +0000
-Message-ID: <295020.rc1520043993@nixpkgs.nixlore.dev>
-In-Reply-To: <295020.rc1520038795@nixpkgs.nixlore.dev>
-References: <295020@nixpkgs.nixlore.dev> <295020.rc1520038795@nixpkgs.nixlore.dev>
+Subject: Re: `lua51Packages.nfd` is broken
+Date: Mon, 11 Mar 2024 16:39:30 +0000
+Message-ID: <295022.c1988891421@nixpkgs.nixlore.dev>
+In-Reply-To: <295022@nixpkgs.nixlore.dev>
+References: <295022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295020#discussion_r1520043993
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295022#issuecomment-1988891421
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
-> @@ -41,7 +48,7 @@ with lib;
->      # should override the next import.
->      ( { config, lib, ... }:
->        {
-> -        enableAlias = lib.mkForce false;
-> +        enableAlias = mkForce false;
+> could you provide a replication command that doesn't involve re-downloading the entirety of nixpkgs? i'm dealing with rural internet here.
 
-I think it's clearer, since instead of two ways of referring to the same symbol, there's just one.
+If you have a clone of nixpkgs from within 2 to 3 weeks or so, I think you would be able to reproduce the bug with that clone.
 
-And, it turns out, it's also [more performant](https://github.com/NixOS/nix/issues/9592). That doesn't matter in this file, but as a practice, it's good, in my judgement.
+> `pkgs.lua` is an alias for `pkgs.lua5_2`. it should not be mixed with `lua51Packages`.
+
+I am using `lua51Packages.lua` to ensure that I am using lua 5.1. This is because nfd only works on lua 5.1.

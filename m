@@ -1,26 +1,51 @@
-From: "willbush" <willbush@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `virt-manager` cannot save preference since nixpkgs-23.11-darwin on macOS
-Date: Mon, 11 Mar 2024 04:32:30 +0000
-Message-ID: <294640.c1987617395@nixpkgs.nixlore.dev>
-In-Reply-To: <294640@nixpkgs.nixlore.dev>
-References: <294640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.1.16 -> 0.1.17
+Date: Mon, 11 Mar 2024 04:32:36 +0000
+Message-ID: <294908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294640#issuecomment-1987617395
-X-GitHub-Login: willbush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294908
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange you didn't have a `/etc/machine-id`.
+Diff: https://github.com/astral-sh/uv/compare/0.1.16...0.1.17
 
->`systemd` uses per-machine identifier — {manpage}`machine-id(5)` — which must be
->unique and persistent; otherwise, the system journal may fail to list earlier
->boots, etc.
+Changelog: https://github.com/astral-sh/uv/blob/0.1.17/CHANGELOG.md
 
->`systemd` generates a random `machine-id(5)` during boot if it does not already exist,
->and persists it in `/etc/machine-id`.  As such, it suffices to make that file persistent.
+## Description of changes
 
- - https://raw.githubusercontent.com/NixOS/nixpkgs/master/nixos/doc/manual/administration/systemd-state.section.md
+## Things done
 
-Are you using a [impermance](https://nixos.wiki/wiki/Impermanence) setup by chance?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294908
+base-commit: 8c4e5e571696d4c476881cf90257c3dd0e66b0dd

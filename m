@@ -1,58 +1,66 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 2.7.1 -> 2.7.2
-Date: Mon, 11 Mar 2024 23:21:56 +0000
-Message-ID: <295156.patch.b80593840b08@nixpkgs.nixlore.dev>
-In-Reply-To: <295156@nixpkgs.nixlore.dev>
-References: <295156@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/25] himitsu: format with nixfmt-rfc-style
+Date: Mon, 11 Mar 2024 23:21:57 +0000
+Message-ID: <295155.patch.8679a88fc9de@nixpkgs.nixlore.dev>
+In-Reply-To: <295155@nixpkgs.nixlore.dev>
+References: <295155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295156/commits/b80593840b087d5fb65fe89c6d9dc28cbc5fdc12
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155/commits/8679a88fc9de9fdf6563c8b34955440a33b68b45
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/composer/composer/releases/tag/2.7.2
 ---
- pkgs/development/php-packages/composer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/himitsu/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 1f9a16b197be..40709f4b4973 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -16,7 +16,7 @@ php.buildComposerProject (finalAttrs: {
-   # use together with the version from this package to keep the
-   # bootstrap phar file up-to-date together with the end user composer
-   # package.
--  passthru.pharHash = "sha256-H/0L4/J+I3sa5H+ejyn5asf1CgvZ7vT4jNvpTdBL//A=";
-+  passthru.pharHash = "sha256-BJuODtnyZNdwoFEIWM/7w1QBUQdZ7cmnhLOlxuAgvKw=";
+diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
+index 3985a5c80a44..f3a10f66def6 100644
+--- a/pkgs/tools/security/himitsu/default.nix
++++ b/pkgs/tools/security/himitsu/default.nix
+@@ -1,19 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromSourcehut
+-, hare
+-, scdoc
++{
++  fetchFromSourcehut,
++  hare,
++  lib,
++  scdoc,
++  stdenv,
+ }:
  
-   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
-     inherit (finalAttrs) version;
-@@ -24,13 +24,13 @@ php.buildComposerProject (finalAttrs: {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "himitsu";
+   version = "0.7";
+ 
+   src = fetchFromSourcehut {
+-    name = pname + "-src";
+     owner = "~sircmpwn";
+-    repo = pname;
+-    rev = version;
++    repo = "himitsu";
++    rev = finalAttrs.version;
+     hash = "sha256-jDxQajc8Kyfihm8q3wCpA+WsbAkQEZerLckLQXNhTa8=";
    };
  
-   pname = "composer";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "composer";
-     repo = "composer";
-     rev = finalAttrs.version;
--    hash = "sha256-OThWqY3m/pIas4qvR/kiYgc/2QrAbnsYEOxpHxKhDfM=";
-+    hash = "sha256-Rev3OW1G+LVgJmHLwuV5u0s7F7lKrvtI43eS7y9SAYA=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
-@@ -40,7 +40,7 @@ php.buildComposerProject (finalAttrs: {
-       --prefix PATH : ${lib.makeBinPath [ _7zz cacert curl git unzip xz ]}
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     export HARECACHE=$(mktemp -d)
    '';
  
--  vendorHash = "sha256-NJa6nu60HQeBJr7dd79ATptjcekgY35Jq9V40SrN9Ds";
-+  vendorHash = "sha256-JLMhjOradyo64mPNos0qtM5bTnAYTRvSWnFUQrLQNjw=";
+-  installFlags = [ "PREFIX=" "DESTDIR=$(out)" ];
++  installFlags = [ "PREFIX=${builtins.placeholder "out"}" ];
  
-   meta = {
-     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
+   meta = with lib; {
+     homepage = "https://himitsustore.org/";
+@@ -35,4 +35,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ auchter ];
+     inherit (hare.meta) platforms badPlatforms;
+   };
+-}
++})

@@ -1,19 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.astropy: disable a flaky test
-Date: Mon, 11 Mar 2024 16:43:39 +0000
-Message-ID: <294790.r1928404177@nixpkgs.nixlore.dev>
-In-Reply-To: <294790@nixpkgs.nixlore.dev>
-References: <294790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohttp-client-cache: Use standard packaging
+Date: Mon, 11 Mar 2024 16:44:22 +0000
+Message-ID: <294592.c1988926198@nixpkgs.nixlore.dev>
+In-Reply-To: <294592@nixpkgs.nixlore.dev>
+References: <294592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294790#pullrequestreview-1928404177
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294592#issuecomment-1988926198
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 294592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks @doronbehar !
+  2 packages built:
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+- python312Packages.aiohttp-client-cache
+- python312Packages.aiohttp-client-cache.dist

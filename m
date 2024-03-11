@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imread: normalize pname
-Date: Mon, 11 Mar 2024 22:15:20 +0000
-Message-ID: <294810.merged.1710195320@nixpkgs.nixlore.dev>
-In-Reply-To: <294810@nixpkgs.nixlore.dev>
-References: <294810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyqt6-webengine: normalize folder and pname
+Date: Mon, 11 Mar 2024 22:17:33 +0000
+Message-ID: <294779.r1929547970@nixpkgs.nixlore.dev>
+In-Reply-To: <294779@nixpkgs.nixlore.dev>
+References: <294779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294810
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294779#pullrequestreview-1929547970
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cb36f9c1433c0859bda8c8c380ced63858433c3.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

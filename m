@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.naumovs.theme-oceanicnext: init 0.0.4
-Date: Mon, 11 Mar 2024 00:26:27 +0000
-Message-ID: <294757.c1987433478@nixpkgs.nixlore.dev>
-In-Reply-To: <294757@nixpkgs.nixlore.dev>
-References: <294757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: 0.13.1 -> 0.14.0
+Date: Mon, 11 Mar 2024 00:27:46 +0000
+Message-ID: <294811.c1987434239@nixpkgs.nixlore.dev>
+In-Reply-To: <294811@nixpkgs.nixlore.dev>
+References: <294811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294757#issuecomment-1987433478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294811#issuecomment-1987434239
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vscode-extentions.naumovs.theme-oceanicnext
+@ofborg build phpPackages.castor

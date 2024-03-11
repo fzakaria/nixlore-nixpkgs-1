@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.elastic-transport: 8.10.0 -> 8.11.0
-Date: Fri, 08 Mar 2024 10:11:59 +0000
-Message-ID: <274164.closed.1709892719@nixpkgs.nixlore.dev>
-In-Reply-To: <274164@nixpkgs.nixlore.dev>
-References: <274164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esdm: update module after 1.0.1 changes
+Date: Mon, 11 Mar 2024 09:53:09 +0000
+Message-ID: <274307.c1988013908@nixpkgs.nixlore.dev>
+In-Reply-To: <274307@nixpkgs.nixlore.dev>
+References: <274307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274307#issuecomment-1988013908
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@WilliButz I've added the removed option declarations.

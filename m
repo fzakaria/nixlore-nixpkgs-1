@@ -1,18 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 1.10.59 -> 1.10.60
-Date: Mon, 11 Mar 2024 00:20:55 +0000
-Message-ID: <294115.r1926745330@nixpkgs.nixlore.dev>
-In-Reply-To: <294115@nixpkgs.nixlore.dev>
-References: <294115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: 1.3.0 -> 1.4.0
+Date: Mon, 11 Mar 2024 01:18:46 +0000
+Message-ID: <294494.merged.1710119926@nixpkgs.nixlore.dev>
+In-Reply-To: <294494@nixpkgs.nixlore.dev>
+References: <294494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294115#pullrequestreview-1926745330
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294494
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The package name is not phpstan but phpPackages.phpstan.
-The PR title and the commit msg needs an update.
+Merged into master as c41ece2391fdc2351e839a9d9bb9cc561480ddea.

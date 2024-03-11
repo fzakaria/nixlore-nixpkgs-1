@@ -1,56 +1,49 @@
-From: "Xandor Schiefer" <me@xandor.co.za>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox*: fix `nativeMessagingHosts`
-Date: Mon, 11 Mar 2024 12:49:23 +0000
-Message-ID: <294972.patch.0e5cf4abf462@nixpkgs.nixlore.dev>
-In-Reply-To: <294972@nixpkgs.nixlore.dev>
-References: <294972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dogecoin, dogecoind: remove
+Date: Mon, 11 Mar 2024 12:51:07 +0000
+Message-ID: <294973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294972/commits/0e5cf4abf46276cfbf3566c3fac4de4348c76965
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294973
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wrapFirefox` calls `lib.getBin` on each of the packages in
-`nativeMessagingHosts`. I checked `plasma-browser-integration` and
-`tridactyl-native`, they both don't have a `bin` output defined, nor any
-other specific output, which IIRC means that everything that is built is
-put in the default `out` output that a derivation normally gives you.
-The native messenger files actually live in the `lib` directory.
+## Description of changes
 
-What this means is that the wrapper script cannot find the native
-messaging files in the packages because it's looking in the wrong
-output.
+Both have been marked as broken for one year.
 
-By instead looking in the default output of the derivations, the native
-messaging JSON files are found correctly.
+## Things done
 
-Fixes https://github.com/NixOS/nixpkgs/issues/281710.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index a2b97577c8d3..17a35d006f63 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -70,7 +70,7 @@ let
-             [pkg]
-           else [];
- 
--      allNativeMessagingHosts = builtins.map lib.getBin (
-+      allNativeMessagingHosts =
-         nativeMessagingHosts
-           ++ deprecatedNativeMessagingHost "enableBrowserpass" browserpass
-           ++ deprecatedNativeMessagingHost "enableBukubrow" bukubrow
-@@ -82,8 +82,7 @@ let
-           ++ deprecatedNativeMessagingHost "enableKeePassXC" keepassxc
-           ++ (if extraNativeMessagingHosts != []
-                 then lib.warn "The extraNativeMessagingHosts argument for the Firefox wrapper is deprecated, please use `nativeMessagingHosts`" extraNativeMessagingHosts
--                else [])
--       );
-+                else []);
- 
-       libs =   lib.optionals stdenv.isLinux [ udev libva mesa libnotify xorg.libXScrnSaver cups pciutils ]
-             ++ lib.optional pipewireSupport pipewire
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294973
+base-commit: 8fac131a7316fbe3a7ef00dc7793a584995c9ec6

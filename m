@@ -1,19 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: add patch for CVE-2024-27913
-Date: Mon, 11 Mar 2024 09:23:12 +0000
-Message-ID: <294821.c1987957634@nixpkgs.nixlore.dev>
-In-Reply-To: <294821@nixpkgs.nixlore.dev>
-References: <294821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpnote: init at 1.23.9
+Date: Mon, 11 Mar 2024 09:24:47 +0000
+Message-ID: <294931.c1987960581@nixpkgs.nixlore.dev>
+In-Reply-To: <294931@nixpkgs.nixlore.dev>
+References: <294931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294821#issuecomment-1987957634
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294931#issuecomment-1987960581
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+In order for the CI to work properly, it is best to rename your commit and this PR to "tpnote: init at 1.23.9".
 
-  1 package built:
-
-- frr
+For more info on that you can read it [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).

@@ -1,26 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.owslib: 0.29.3 -> 0.30.0
-Date: Mon, 11 Mar 2024 19:22:55 +0000
-Message-ID: <294874.c1989255021@nixpkgs.nixlore.dev>
-In-Reply-To: <294874@nixpkgs.nixlore.dev>
-References: <294874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-cola: 4.5.0 -> 4.6.1
+Date: Mon, 11 Mar 2024 19:25:19 +0000
+Message-ID: <294807.c1989258594@nixpkgs.nixlore.dev>
+In-Reply-To: <294807@nixpkgs.nixlore.dev>
+References: <294807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294874#issuecomment-1989255021
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807#issuecomment-1989258594
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Are the following commits fixups to the version bump?
+> [git-cola: add polib dependency](https://github.com/NixOS/nixpkgs/pull/294807/commits/7e8b53794de4f74e837833856a0ba687cc8393a2)
+> [git-cola: add setuptools propagated build input](https://github.com/NixOS/nixpkgs/pull/294807/commits/82653799cc5ec8cc6baababe8a3e35d9b2b04175)
 
-  8 packages built:
-
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.owslib
-- python311Packages.owslib.dist
-- python312Packages.owslib
-- python312Packages.owslib.dist
-- qgis
-- qgis-ltr
+If they are, please squash, and if they are not, can you say something in the commit message about why they're needed?

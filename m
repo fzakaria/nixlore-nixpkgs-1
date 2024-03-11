@@ -1,34 +1,15 @@
-From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 6.7.9-zen1 -> 6.8-zen1
-Date: Mon, 11 Mar 2024 05:50:31 +0000
-Message-ID: <294914.patch.09df456c6ddd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.7.9-zen1 -> 6.8-zen1
+Date: Mon, 11 Mar 2024 05:51:04 +0000
+Message-ID: <294914.c1987678636@nixpkgs.nixlore.dev>
 In-Reply-To: <294914@nixpkgs.nixlore.dev>
 References: <294914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294914/commits/09df456c6dddda9bc1065c2e1e84915593732dfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294914#issuecomment-1987678636
 X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index f7f513e21f60..d8261beb1764 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "6.7.9"; #zen
-+    version = "6.8"; #zen
-     suffix = "zen1"; #zen
--    sha256 = "0g20hx5jhs99gm7bc3b99x6cg3hkx6r91dnxjzbplinzgh2kp0pz"; #zen
-+    sha256 = "19rsi8747xw5lsq4pwizq2va6inmwrywgy8b5f2ppcd6ny0whn1i"; #zen
-     isLqx = false;
-   };
-   # ./update-zen.py lqx
+CC @thiagokokada if you want to review this one.

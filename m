@@ -1,15 +1,18 @@
-From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_feishin_0.5.1_=E2=86=92_0.5.3?=
-Date: Mon, 11 Mar 2024 16:11:07 +0000
-Message-ID: <287765.c1988814380@nixpkgs.nixlore.dev>
-In-Reply-To: <287765@nixpkgs.nixlore.dev>
-References: <287765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: allow specifying multiple databases in ensureDBOwnership
+Date: Mon, 11 Mar 2024 21:56:21 +0000
+Message-ID: <287788.c1989515272@nixpkgs.nixlore.dev>
+In-Reply-To: <287788@nixpkgs.nixlore.dev>
+References: <287788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287765#issuecomment-1988814380
-X-GitHub-Login: cronyakatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287788#issuecomment-1989515272
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 0.6.0 has been released last week, should we target it?
+So I happen to have a database owned by a differently-named user and the database has data in it.
+I'm not a Postgres expert by any stretch and find the `ensurePermissions` migration instructions in the manual pretty scary.
+
+Now I understand that I can just comment out the whole bit and the existing database will not be impacted, but I'd rather modernize the config properly, so: what's up with this PR?  It's been quiet for a month, how do the prospects look?

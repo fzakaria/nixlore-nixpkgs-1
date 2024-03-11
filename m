@@ -1,19 +1,26 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-cola: 4.5.0 -> 4.6.1
-Date: Mon, 11 Mar 2024 19:25:19 +0000
-Message-ID: <294807.c1989258594@nixpkgs.nixlore.dev>
-In-Reply-To: <294807@nixpkgs.nixlore.dev>
-References: <294807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stargazer: module bug fix and hardening
+Date: Mon, 11 Mar 2024 19:26:52 +0000
+Message-ID: <294795.rc1520313807@nixpkgs.nixlore.dev>
+In-Reply-To: <294795.patch.be1336d8b84b@nixpkgs.nixlore.dev>
+References: <294795@nixpkgs.nixlore.dev> <294795.patch.be1336d8b84b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807#issuecomment-1989258594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294795#discussion_r1520313807
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are the following commits fixups to the version bump?
-> [git-cola: add polib dependency](https://github.com/NixOS/nixpkgs/pull/294807/commits/7e8b53794de4f74e837833856a0ba687cc8393a2)
-> [git-cola: add setuptools propagated build input](https://github.com/NixOS/nixpkgs/pull/294807/commits/82653799cc5ec8cc6baababe8a3e35d9b2b04175)
+> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+> @@ -83,6 +83,21 @@ in
+>        '';
+>      };
+>  
+> +    allowCgiUser = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        When enabled, the stargazer procross will be given `CAP_SETGID`
 
-If they are, please squash, and if they are not, can you say something in the commit message about why they're needed?
+procross -> process

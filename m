@@ -1,32 +1,30 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vscode-extensions: add new extensions
-Date: Mon, 11 Mar 2024 15:44:20 +0000
-Message-ID: <294992.rc1519946904@nixpkgs.nixlore.dev>
-In-Reply-To: <294992.rc1519923607@nixpkgs.nixlore.dev>
-References: <294992@nixpkgs.nixlore.dev> <294992.rc1519923607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib/tests: remove top-level `with` in `lib/tests`
+Date: Mon, 11 Mar 2024 15:45:52 +0000
+Message-ID: <295020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294992#discussion_r1519946904
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295020
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2016,6 +2096,22 @@ let
-> [...]
-> +          version = "1.6.6";
-> +          sha256 = "sha256-SPcSnS7LnRL5gdiJIVsFaN7eccrUHSj9uQYIQZllm0M=";
-> +        };
-> +        meta = {
-> +          description = "This unofficial extension integrates Draw.io into VS Code.";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio";
-> +          homepage = "https://github.com/hediet/vscode-drawio";
-> +          license = lib.licenses.gpl3;
+## Description of changes
 
-Yeah gpl3 commes in 2 variants which have exactly the same license text, but dependeing on the context it could either be:
+Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is no functional change contained in this PR.
 
-- gpl3 or any later version (gpl3Plus)
-- gpl3 only not upgradble to a newer version (gpl3Only)
+I used the refactor strategy that looks for the uses of names [coming from `lib`.](https://gist.github.com/philiptaron/04326000d5ff20cb72c2805efd09701c)
 
-In cases where its not clear it's generally save to use gpl3Only
+This PR changes the files that used top-level `with lib;` and `with import ...;` in the `lib/tests/` directory.
+
+## Things done
+
+- [x] Tested, as applicable:
+  - [x] `nix-instantiate --strict --eval lib/tests/misc.nix`
+  - [x] `lib/tests/modules.sh`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295020
+base-commit: 9336998b519fa62fa13ec0e2c770ff0178d6c3d6

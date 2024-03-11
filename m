@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calcmysky: 0.3.1 -> 0.3.2
-Date: Mon, 11 Mar 2024 12:33:30 +0000
-Message-ID: <294964.patch.6c08d7994aca@nixpkgs.nixlore.dev>
-In-Reply-To: <294964@nixpkgs.nixlore.dev>
-References: <294964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varia: init at 2024.2.29-2
+Date: Mon, 11 Mar 2024 12:34:08 +0000
+Message-ID: <294870.r1927706873@nixpkgs.nixlore.dev>
+In-Reply-To: <294870@nixpkgs.nixlore.dev>
+References: <294870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294964/commits/6c08d7994acaa329e96af242e9c1a2b71fc658de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294870#pullrequestreview-1927706873
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/calcmysky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
-index cf762d36de74..9b7f50415ecd 100644
---- a/pkgs/applications/science/astronomy/calcmysky/default.nix
-+++ b/pkgs/applications/science/astronomy/calcmysky/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "calcmysky";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "10110111";
-     repo = "CalcMySky";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oqYOXoIPVqCD3HL7ShNoF89W725hFHX0Ei/yVJNTS5I=";
-+    hash = "sha256-AP6YkORbvH8PzF869s2OWbTwTfwMC+RLJx3V3BqVy88=";
-   };
- 
-   nativeBuildInputs = [ cmake wrapQtAppsHook ];
+https://github.com/NixOS/nixpkgs/assets/9713184/d1c6e5d4-cf60-4a02-bc12-1257518bbfb6
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

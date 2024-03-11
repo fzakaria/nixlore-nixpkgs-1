@@ -1,47 +1,76 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.unstable: 2.20 -> 2.21
-Date: Mon, 11 Mar 2024 21:26:07 +0000
-Message-ID: <295127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.unstable: 2.20 -> 2.21
+Date: Mon, 11 Mar 2024 21:26:08 +0000
+Message-ID: <295127.patch.13efa90535e6@nixpkgs.nixlore.dev>
+In-Reply-To: <295127@nixpkgs.nixlore.dev>
+References: <295127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295127/commits/13efa90535e60bb0291532014a21ea1c11249b7b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix/common.nix  | 7 +++++++
+ pkgs/tools/package-management/nix/default.nix | 7 ++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295127
-base-commit: 80226b1d6541b1c11312043bf702b306390aec00
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index d0840d206b67..19080e22ed3d 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -42,6 +42,7 @@ in
+ , docbook5
+ , editline
+ , flex
++, git
+ , gnutar
+ , gtest
+ , gzip
+@@ -54,6 +55,7 @@ in
+ , libxml2
+ , libxslt
+ , lowdown
++, man
+ , mdbook
+ , mdbook-linkcheck
+ , nlohmann_json
+@@ -142,6 +144,11 @@ self = stdenv.mkDerivation {
+     aws-sdk-cpp
+   ];
+ 
++  installCheckInputs = lib.optionals atLeast221 [
++    git
++    man
++  ];
++
+   propagatedBuildInputs = [
+     boehmgc
+   ] ++ lib.optionals (atLeast27) [
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 92c988ea5d08..f5f2b81f6532 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -263,6 +263,11 @@ in lib.makeExtensible (self: ({
+     hash = "sha256-bfFe38BkoQws7om4gBtBWoNTLkt9piMXdLLoHYl+vBQ=";
+   };
+ 
++  nix_2_21 = common {
++    version = "2.21.0";
++    hash = "sha256-9b9qJ+7rGjLKbIswMf0/2pgUWH/xOlYLk7P4WYNcGDs=";
++  };
++
+   # The minimum Nix version supported by Nixpkgs
+   # Note that some functionality *might* have been backported into this Nix version,
+   # making this package an inaccurate representation of what features are available
+@@ -282,7 +287,7 @@ in lib.makeExtensible (self: ({
+ 
+   stable = addFallbackPathsCheck self.nix_2_18;
+ 
+-  unstable = self.nix_2_20;
++  unstable = self.nix_2_21;
+ } // lib.optionalAttrs config.allowAliases {
+   nix_2_4 = throw "nixVersions.nix_2_4 has been removed";
+ 

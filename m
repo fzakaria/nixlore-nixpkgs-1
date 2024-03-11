@@ -1,41 +1,36 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goxel: use libpng instead of libpng12
-Date: Mon, 11 Mar 2024 21:16:17 +0000
-Message-ID: <295123.patch.6820cbd2bd19@nixpkgs.nixlore.dev>
-In-Reply-To: <295123@nixpkgs.nixlore.dev>
-References: <295123@nixpkgs.nixlore.dev>
+Subject: no variation of `nix-shell` and `openssl` causes all of openssl's files to be findable via environment variable
+Date: Mon, 11 Mar 2024 21:16:21 +0000
+Message-ID: <295124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295123/commits/6820cbd2bd19161179a62914daec28f6b69035c4
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295124
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`goxel` supports newer version of `libpng`, they test against
-it in their CI pipeline:
-https://github.com/guillaumechereau/goxel/blob/v0.14.0/.github/workflows/ci.yml#L46
----
- pkgs/applications/graphics/goxel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+doing `nix-shell -p openssl openssl.dev` should bring the files into scope so a package relying on the "system openssl instalation" will be buildable in the traditional (non-nix) way.
 
-diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
-index 0b10cda884c7..5f04312965a0 100644
---- a/pkgs/applications/graphics/goxel/default.nix
-+++ b/pkgs/applications/graphics/goxel/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, scons, pkg-config, wrapGAppsHook
--, glfw3, gtk3, libpng12 }:
-+, glfw3, gtk3, libpng }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "goxel";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [ scons pkg-config wrapGAppsHook ];
--  buildInputs = [ glfw3 gtk3 libpng12 ];
-+  buildInputs = [ glfw3 gtk3 libpng ];
- 
-   buildPhase = ''
-     make release
+the only thing that is actually set in this way is NIX_LDFLAGS
+
+i don't want do have to rebuild by entire project every time because nix bypasses the regular caching of my build system.
+
+specifically, i want to be able to build rust crates that rely on openssl without resorting to anything silly like rust2nix or flakes or wrapping my entire build, dependancies and all,  in a nix derivation
+
+these may be fine for nixpkgs, which only has to build that package once, but for small hobby projects, it is infuriating.
+
+every time i always make some hack involving setting two different environment variables to two different store paths.
+
+this should be handlable in a simple shellHook.  i believe python uses something like that in buildPythonApplication.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295124

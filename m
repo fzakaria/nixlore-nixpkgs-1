@@ -1,49 +1,81 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] texlive.bin.dvisvgm: 2.13.3 -> 3.0.4
-Date: Mon, 11 Mar 2024 21:45:46 +0000
-Message-ID: <295130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.dvisvgm: 2.13.3 -> 3.0.4
+Date: Mon, 11 Mar 2024 21:45:47 +0000
+Message-ID: <295130.patch.ae0413138056@nixpkgs.nixlore.dev>
+In-Reply-To: <295130@nixpkgs.nixlore.dev>
+References: <295130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295130/commits/ae0413138056317ab97bf4b0c16698b2639716e8
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Backport of #294817.
+Build dvisvgm from upstream sources to align with binaries distributed
+by TeX Live.
 
-We must backport `mupdf-headless` as well.
+(cherry picked from commit 764cdfcda31619cd0a3816ea8ab687b080596874)
 
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note: commit was edited to match the TeX Live version of 23.11.
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 33 +++++++++++-----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295130
-base-commit: ac8c9bfc93e994a72af5bbf747596c6a7578700f
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 2d7f859c809c..bb9a4d4a4a89 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -3,7 +3,7 @@
+ , zlib, libiconv, libpng, libX11
+ , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
+ , perl, perlPackages, python3Packages, pkg-config
+-, libpaper, graphite2, zziplib, harfbuzz, potrace, gmp, mpfr
++, libpaper, graphite2, zziplib, harfbuzz, potrace, gmp, mpfr, mupdf
+ , brotli, cairo, pixman, xorg, clisp, biber, woff2, xxHash
+ , makeWrapper, shortenPerlShebang, useFixedHashes, asymptote
+ , biber-ms
+@@ -310,28 +310,27 @@ chktex = stdenv.mkDerivation {
+ };
+ 
+ 
+-dvisvgm = stdenv.mkDerivation {
+-  pname = "texlive-dvisvgm.bin";
+-  inherit version;
++dvisvgm = stdenv.mkDerivation rec {
++  pname = "dvisvgm";
++  version = "3.0.4";
+ 
+-  inherit (common) src;
++  src = assert lib.assertMsg (version == texlive.pkgs.dvisvgm.version) "dvisvgm: TeX Live version (${texlive.pkgs.dvisvgm.version}) different from source (${version}), please update dvisvgm"; fetchurl {
++    url = "https://github.com/mgieseki/dvisvgm/releases/download/${version}/dvisvgm-${version}.tar.gz";
++    hash = "sha256-iyobWqCwMVuumovkjczgA+4V8xASZQgNHFfflYGQqvE=";
++  };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/mgieseki/dvisvgm/commit/629544928877362d0c6d64f20695f7df3073c5eb.patch";
+-      stripLen = 1;
+-      extraPrefix = "texk/dvisvgm/dvisvgm-src/";
+-      hash = "sha256-CBCbc/woaFeLw7aBG/kSVYc3a5Q56zbAB64kK6mRy4g=";
+-    })
++  configureFlags = [
++    "--disable-manpage" # man pages are provided by the doc container
+   ];
+ 
+-  preConfigure = "cd texk/dvisvgm";
+-
+-  configureFlags = common.configureFlags
+-    ++ [ "--with-system-kpathsea" ];
++  # PDF handling requires mutool (from mupdf) since Ghostscript 10.01
++  postPatch = ''
++    substituteInPlace src/PDFHandler.cpp \
++      --replace 'Process("mutool"' "Process(\"$(PATH="$HOST_PATH" command -v mutool)\""
++  '';
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ core brotli ghostscript zlib freetype woff2 potrace xxHash ];
++  buildInputs = [ core brotli ghostscript zlib freetype woff2 potrace xxHash mupdf ];
+ 
+   enableParallelBuilding = true;
+ };

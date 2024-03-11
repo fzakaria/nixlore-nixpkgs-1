@@ -1,61 +1,47 @@
 From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] treecat: make use of hareHook
-Date: Mon, 11 Mar 2024 23:21:42 +0000
-Message-ID: <295155.patch.4a6c11900142@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] hareThirdParty.hare-json: format with nixfmt-rfc-style
+Date: Mon, 11 Mar 2024 23:21:43 +0000
+Message-ID: <295155.patch.1ef1988149cd@nixpkgs.nixlore.dev>
 In-Reply-To: <295155@nixpkgs.nixlore.dev>
 References: <295155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155/commits/4a6c11900142e2476d3f3ae26dd2df6e4ae6135f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155/commits/1ef1988149cd3f0172ae2ec244ed4b000f7c701e
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/treecat/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ .../hare-third-party/hare-json/default.nix            | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/treecat/package.nix b/pkgs/by-name/tr/treecat/package.nix
-index 82e850025349..338e27af67d7 100644
---- a/pkgs/by-name/tr/treecat/package.nix
-+++ b/pkgs/by-name/tr/treecat/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   fetchFromSourcehut,
--  hare,
-+  hareHook,
-   haredo,
-   lib,
-   scdoc,
-@@ -23,18 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
+index c7a71f342967..b66f0df3acf9 100644
+--- a/pkgs/development/hare-third-party/hare-json/default.nix
++++ b/pkgs/development/hare-third-party/hare-json/default.nix
+@@ -1,8 +1,14 @@
+-{ lib, stdenv, hare, harec, fetchFromSourcehut }:
++{
++  fetchFromSourcehut,
++  hare,
++  harec,
++  lib,
++  stdenv,
++}:
  
-   nativeBuildInputs = [
--    hare
-+    hareHook
-     haredo
-     scdoc
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hare-json";
+-  version = "unstable-2023-03-13";
++  version = "0-unstable-2023-03-13";
  
--  dontConfigure = true;
-+  env.PREFIX = builtins.placeholder "out";
- 
--  preBuild = ''
--    HARECACHE="$(mktemp -d)"
--    export HARECACHE
--    export PREFIX="${builtins.placeholder "out"}"
--  '';
-+  dontConfigure = true;
- 
-   meta = {
-     description = "Serialize a directory to a tree diagram, and vice versa";
-@@ -46,6 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.wtfpl;
-     maintainers = with lib.maintainers; [ onemoresuza ];
-     mainProgram = "treecat";
--    inherit (hare.meta) platforms badPlatforms;
-+    inherit (hareHook.meta) platforms badPlatforms;
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+@@ -25,7 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "This package provides JSON support for Hare";
+     license = with licenses; [ mpl20 ];
+     maintainers = with maintainers; [ starzation ];
+-
+     inherit (harec.meta) platforms badPlatforms;
    };
  })

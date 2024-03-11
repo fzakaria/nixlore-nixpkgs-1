@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.slither-analyzer: add pythonImportsCheck and passthru.tests
-Date: Mon, 11 Mar 2024 09:13:10 +0000
-Message-ID: <294867.rc1519364224@nixpkgs.nixlore.dev>
-In-Reply-To: <294867.patch.48298c2fc6a9@nixpkgs.nixlore.dev>
-References: <294867@nixpkgs.nixlore.dev> <294867.patch.48298c2fc6a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: init
+Date: Mon, 11 Mar 2024 09:13:19 +0000
+Message-ID: <294923.rc1519364427@nixpkgs.nixlore.dev>
+In-Reply-To: <294923.patch.1d84c76f5c4f@nixpkgs.nixlore.dev>
+References: <294923@nixpkgs.nixlore.dev> <294923.patch.1d84c76f5c4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294867#discussion_r1519364224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294923#discussion_r1519364427
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-> @@ -44,9 +46,38 @@ buildPythonPackage rec {
+> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+> @@ -0,0 +1,93 @@
 > [...]
-> +    "slither.slithir"
-> +    "slither.solc_parsing"
-> +    "slither.utils"
-> +    "slither.visitors"
-> +    "slither.vyper_parsing"
-> +  ];
+> +, lib
+> +, pkgs
+> +, ...
+> +}: {
+> +  meta.maintainers = [ lib.maintainers.viperML ];
 > +
->    # No Python tests
+> +  options.programs.nh = {
+> +    enable = lib.mkEnableOption (lib.mdDoc "Yet another Nix CLI helper.");
 
-Looks like that there are [tests](https://github.com/crytic/slither/tree/master/tests) available.
+`lib.mdDoc` is a no-op

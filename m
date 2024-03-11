@@ -1,21 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: 65 -> 66
-Date: Mon, 11 Mar 2024 11:58:43 +0000
-Message-ID: <294451.r1927637884@nixpkgs.nixlore.dev>
-In-Reply-To: <294451@nixpkgs.nixlore.dev>
-References: <294451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
+Date: Mon, 11 Mar 2024 12:00:33 +0000
+Message-ID: <294305.c1988278968@nixpkgs.nixlore.dev>
+In-Reply-To: <294305@nixpkgs.nixlore.dev>
+References: <294305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294451#pullrequestreview-1927637884
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-1988278968
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Vapoursynth seems broken with this update. I tested both vapoursynth-editor and the integration in mpv and neither can start the environment:
-```
-Failed to initialize VaopurSynth environment!
-```
-both with and without plugins.
+https://shells.darmstadt.ccc.de/~hexa/145.html (+719)

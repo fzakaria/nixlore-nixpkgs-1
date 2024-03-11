@@ -1,17 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stripzip-rs: init at 0.0.2, canonicalize-jars-hook: use stripzip-rs, canonicalize-jar: remove
-Date: Mon, 11 Mar 2024 16:17:40 +0000
-Message-ID: <286805.c1988833989@nixpkgs.nixlore.dev>
-In-Reply-To: <286805@nixpkgs.nixlore.dev>
-References: <286805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
+Date: Mon, 11 Mar 2024 16:57:39 +0000
+Message-ID: <286822.rc1520080753@nixpkgs.nixlore.dev>
+In-Reply-To: <286822.rc1515269972@nixpkgs.nixlore.dev>
+References: <286822@nixpkgs.nixlore.dev> <286822.rc1515269972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286805#issuecomment-1988833989
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#discussion_r1520080753
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However I haven't actually tested outputting archives other than jars in a derivation. I'll look into it.
+> diff --git a/pkgs/development/interpreters/lua-5/tests/assert.sh b/pkgs/development/interpreters/lua-5/tests/assert.sh
+> @@ -3,19 +3,19 @@
+>  # Example:
+>  #     fail "It should have been but it wasn't to be"
+>  function fail() {
+> -    echo "$1"
+> +    echo -e "$1"
 
-Okay, it looks like other zip archives have this problem as well (should have expected it)
+nope, I wanted to echo the newlines. I am not sure what's best actually, do several fail calls or keep the newline ?  anyway this patch made actually harder to look at teh differences because $1  and $2 now dont start on same line. 
+What I would like best is to show inline diffs. I know git diff can be used outside repos, not sure about enabling inline diffs, wether it's worth or not.

@@ -1,20 +1,25 @@
-From: "adrianinsaval" <adrianinsaval@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
-Date: Mon, 11 Mar 2024 11:48:35 +0000
-Message-ID: <292995.c1988258512@nixpkgs.nixlore.dev>
-In-Reply-To: <292995@nixpkgs.nixlore.dev>
-References: <292995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsar: 1.109.0 -> 1.114.0
+Date: Mon, 11 Mar 2024 13:40:29 +0000
+Message-ID: <292611.rc1519736744@nixpkgs.nixlore.dev>
+In-Reply-To: <292611.patch.18e2854db00c@nixpkgs.nixlore.dev>
+References: <292611@nixpkgs.nixlore.dev> <292611.patch.18e2854db00c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-1988258512
-X-GitHub-Login: adrianinsaval
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292611#discussion_r1519736744
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should also add the additional addons:
-https://github.com/Ondsel-Development/FreeCAD-Bundle/blob/main/conda%2Flinux%2Fcreate_bundle.sh#L33-L34
-https://github.com/Ondsel-Development/FreeCAD-Bundle/blob/main/conda/scripts/install_addons.py
+> diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+> @@ -136,8 +136,6 @@ stdenv.mkDerivation rec {
+>      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+>        --set-rpath "${newLibpath}" \
+>        $opt/resources/app/ppm/bin/node
+> -    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> -      $opt/resources/app.asar.unpacked/node_modules/symbols-view/vendor/ctags-linux
 
-With the additional dependencies for Ondsel-Lens:
-https://github.com/Ondsel-Development/FreeCAD-Bundle/blob/458e637ab6bbceeb5fa7ab8faabb987a329ae9c4/conda/linux/create_bundle.sh#L15
+I see `opt/Pulsar/resources/app.asar.unpacked/node_modules/symbol-provider-ctags/vendor/ctags-linux` exists, should it be patchelf'ed?
+
+`env -i ldd` is not complaining about it.

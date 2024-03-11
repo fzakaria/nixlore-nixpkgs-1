@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonas-w" <jonas-w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-23.11] giflib: 5.2.1 -> 5.2.2, apply patch for CVE-2021-40633
-Date: Mon, 11 Mar 2024 00:56:21 +0000
-Message-ID: <294737.r1926764078@nixpkgs.nixlore.dev>
-In-Reply-To: <294737@nixpkgs.nixlore.dev>
-References: <294737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-hp-scan-to: init at 1.4.2
+Date: Mon, 11 Mar 2024 00:57:36 +0000
+Message-ID: <294632.rc1519035919@nixpkgs.nixlore.dev>
+In-Reply-To: <294632.rc1518708524@nixpkgs.nixlore.dev>
+References: <294632@nixpkgs.nixlore.dev> <294632.rc1518708524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294737#pullrequestreview-1926764078
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294632#discussion_r1519035919
+X-GitHub-Login: jonas-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/no/node-hp-scan-to/package.nix b/pkgs/by-name/no/node-hp-scan-to/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  meta = {
+> +    changelog = "https://github.com/manuc66/node-hp-scan-to/releases/tag/${finalAttrs.src.rev}";
+> +    description = "Allow to send scan from device to computer for some HP All-in-One Printers";
+> +    homepage = "https://github.com/manuc66/node-hp-scan-to";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "node-hp-scan-to";
+> +    maintainers = with lib.maintainers; [ ];
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+@dotlambda Okay, I've created #294877

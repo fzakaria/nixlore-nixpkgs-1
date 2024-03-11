@@ -1,27 +1,19 @@
 From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.16 backports
-Date: Mon, 11 Mar 2024 07:34:42 +0000
-Message-ID: <294824.rc1519256783@nixpkgs.nixlore.dev>
-In-Reply-To: <294824.rc1519010491@nixpkgs.nixlore.dev>
-References: <294824@nixpkgs.nixlore.dev> <294824.rc1519010491@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 07:41:50 +0000
+Message-ID: <294824.c1987795349@nixpkgs.nixlore.dev>
+In-Reply-To: <294824@nixpkgs.nixlore.dev>
+References: <294824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294824#discussion_r1519256783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294824#issuecomment-1987795349
 X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
-> @@ -24,12 +24,12 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    hash = "sha256-UavMiHe91UrCZfmG6b+yhdduOY2eKMev9HSjtXq1Tlw=";
-> +    rev = "d407844e6a7e38f2a44d5aba181ee23054bf25e0";
-> +    hash = "sha256-YXKMKoqxmdfRJ6wnGEjq4rNph9TA/pW8IVJ4YgibfCo=";
->    };
->  
->    cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> +    lockFile = "${src}/Cargo.lock";
+> We are already on a release candidate from last month. Can't we wait for a new tag instead?
 
-You are right. Thanks you
+I'm not maintainer of this package so the decision is not up to me. However the current version in nixpkgs is not working on some browsers (https://github.com/kanidm/kanidm/issues/2593). This is redhibitory for my personal use. I didn't want to keep my patch only for me but I would understand if we wait. Finally it seems that upstream docker images do ship a kanidm version along the 1.1.0-rc.16 branch instead of staying on the 1.1.0-rc.16 tag (according to https://github.com/kanidm/kanidm/issues/2600#issuecomment-1972476770).
+
+But may be a better way to make this PR is by using a patch to cherry pick the zstd decompression fix commit linked above.

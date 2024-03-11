@@ -1,17 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lua51Packages.nfd` is broken
-Date: Mon, 11 Mar 2024 16:56:03 +0000
-Message-ID: <295022.c1988950925@nixpkgs.nixlore.dev>
-In-Reply-To: <295022@nixpkgs.nixlore.dev>
-References: <295022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 4.2.1 -> 4.2.2
+Date: Mon, 11 Mar 2024 16:59:29 +0000
+Message-ID: <294994.r1928443076@nixpkgs.nixlore.dev>
+In-Reply-To: <294994@nixpkgs.nixlore.dev>
+References: <294994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295022#issuecomment-1988950925
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294994#pullrequestreview-1928443076
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, the version of the nfd package is ncm-1. Is it right? If the upstream is not tagged with appropriate versions, maybe at least use the commit hash as the version; otherwise, users won't get updates without collecting garbage if you never change the version field in nixpkgs.
+Approved.
 
-this only happens if you also never change the src.hash field
+This patch should be upstreamed.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

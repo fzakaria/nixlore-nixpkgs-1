@@ -1,8 +1,8 @@
 From: "RSWilli" <RSWilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: GStreamer 1.23.X unstable development release
-Date: Mon, 11 Mar 2024 18:49:28 +0000
-Message-ID: <287252.closed.1710182968@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 18:49:47 +0000
+Message-ID: <287252.closed.1710182987@nixpkgs.nixlore.dev>
 In-Reply-To: <287252@nixpkgs.nixlore.dev>
 References: <287252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

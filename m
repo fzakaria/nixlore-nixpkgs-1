@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armagetronad.*: 0.2.9.1.1 -> 0.2.9.2.3
-Date: Sun, 10 Mar 2024 20:20:50 +0000
-Message-ID: <284626.c1987351196@nixpkgs.nixlore.dev>
-In-Reply-To: <284626@nixpkgs.nixlore.dev>
-References: <284626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ondsel: init at 2024.1.0
+Date: Mon, 11 Mar 2024 09:59:51 +0000
+Message-ID: <284996.c1988026904@nixpkgs.nixlore.dev>
+In-Reply-To: <284996@nixpkgs.nixlore.dev>
+References: <284996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284626#issuecomment-1987351196
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996#issuecomment-1988026904
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I've had a look and the crash looks like it's related to Mesa being too recent. After debugging it myself, I've also found [Ondsel-Development/FreeCAD#25](https://github.com/Ondsel-Development/FreeCAD/issues/25) which also hints at Mesa.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1519
+Could we use an older mesa for the package? How would that be passed to `appimageTools.wrapType2` ?

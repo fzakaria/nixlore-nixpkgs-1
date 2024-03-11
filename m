@@ -1,49 +1,111 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: update `toPythonApplication` section according to RFC 140
-Date: Mon, 11 Mar 2024 13:50:04 +0000
-Message-ID: <294988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: update `toPythonApplication` section according to RFC 140
+Date: Mon, 11 Mar 2024 13:50:05 +0000
+Message-ID: <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
+In-Reply-To: <294988@nixpkgs.nixlore.dev>
+References: <294988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988/commits/913bc71377220c0195c179c335a26678c1df3758
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The advent of `pkgs/by-name` hierarchy created an interesting alternative: instead of cluttering `all-packages.nix` with more lines and more merge conflicts, the creation of `toPythonApplication` expressions can be made at `pkgs/by-name`.
+The advent of `pkgs/by-name` hierarchy created an interesting method:
+instead of cluttering `all-packages.nix` with more lines and more merge
+conflicts, the creation of `toPythonApplication` expressions can be made at
+`pkgs/by-name`.
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This method should be the default for new packages, while the old one should be
+phased out.
 ---
+ doc/languages-frameworks/python.section.md | 69 +++++++++++++++++++---
+ 1 file changed, 60 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294988
-base-commit: 909e958ab1c18ca764f7ebdd57f26162c1bcc39b
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 3b737333308d..becb8af7ace5 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -336,21 +336,72 @@ Python versions or modules, which is why they don't go in `python3Packages`.
+ 
+ A distinction is made between applications and libraries, however, sometimes a
+ package is used as both. In this case the package is added as a library to
+-`python-packages.nix` and as an application to `all-packages.nix`. To reduce
+-duplication the `toPythonApplication` can be used to convert a library to an
+-application.
++`python-packages.nix` and as an application to the top-level. To reduce
++duplication the `toPythonApplication` function can be used to convert a library
++to an application.
+ 
+-The Nix expression shall use [`buildPythonPackage`](#buildpythonpackage-function) and be called from
+-`python-packages.nix`. A reference shall be created from `all-packages.nix` to
+-the attribute in `python-packages.nix`, and the `toPythonApplication` shall be
+-applied to the reference:
++The Nix expression shall use [`buildPythonPackage`](#buildpythonpackage-function)
++and be called from `python-packages.nix`, as usual. A reference shall be created
++from the top-level to the attribute in `python-packages.nix`, and
++`toPythonApplication` shall be applied to that reference.
++
++At the current moment there are two methods for achieving this. Let's start with
++the legacy one.
++
++The legacy method consists in registering a reference from `all-packages.nix`
++to the attribute in `python-packages.nix`, and applying `toPythonApplication` to
++that reference. Let's take `youtube-dl` as an example:
+ 
+ ```nix
+-{
+   youtube-dl = with python3Packages; toPythonApplication youtube-dl;
+-}
+ ```
+ 
++::: {.note}
++The legacy method is deprecated and should be avoided for new packages; use the
++new method instead.
++:::
++
++Now that we describe the legacy method, let's take the new one.
++
++The new method consists in registering a reference from `pkgs/by-name`
++hierarchy, in a `callPackage` fashion. Taking the above `youtube-dl` as an
++example, the reference is registered at
++`pkgs/by-name/yo/youtube-dl/package.nix`:
++
++```nix
++{ python3Packages }:
++
++with python3Packages; toPythonApplication youtube-dl
++```
++
++Sometimes, the top-level Python application requires a specific Python
++version. In such cases, do not hardcode it; instead, change the implicit default
++value of `python3Packages` to the desired Python package set, following the
++[pkgs/by-name](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults)
++documentation. This ensures consistency in the
++[`<pkg>.override](#sec-pkg-override) interface.
++
++For the sake of completeness, let's take another example: suppose `youtube-dl`
++requires Python 3.12. Then, besides the reference already registered on
++`pkgs/by-name/yo/youtube-dl/package.nix`, add the following lines at
++`pkgs/top-level/all-packages.nix`:
++
++```nix
++  youtube-dl = callPackage ../by-name/yo/youtube-dl/package.nix {
++    python3Packages = python312Packages;
++  };
++```
++
++::: {.note}
++Migration from the legacy method to the new one has the potential to bring
++changes in their respective [override](#sec-pkg-override) interfaces, therefore
++causing backward incompatibility.
++
++A bulk migration is being worked on. Manual migration is not recommended, being
++lightly encouraged if the relevant code is being worked on anyways - for
++example, in case of package refactoring or update.
++:::
++
+ #### `toPythonModule` function {#topythonmodule-function}
+ 
+ In some cases, such as bindings, a package is created using

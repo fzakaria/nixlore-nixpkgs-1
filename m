@@ -1,36 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rep-grep: init at 0-unstable-2024-02-06
-Date: Mon, 11 Mar 2024 02:19:06 +0000
-Message-ID: <294896.rc1519071134@nixpkgs.nixlore.dev>
-In-Reply-To: <294896.rc1519069501@nixpkgs.nixlore.dev>
-References: <294896@nixpkgs.nixlore.dev> <294896.rc1519069501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: 2.9.65 -> 2.9.66
+Date: Mon, 11 Mar 2024 02:21:38 +0000
+Message-ID: <294887.merged.1710123698@nixpkgs.nixlore.dev>
+In-Reply-To: <294887@nixpkgs.nixlore.dev>
+References: <294887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294896#discussion_r1519071134
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294887
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rep-grep/package.nix b/pkgs/by-name/re/rep-grep/package.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitHub
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "rep-grep";
-> +  version = "unstable-2024-02-06";
-
-Wait, did it?
-
-```
-$ rg -F 'version = "unstable' pkgs/by-name/ -l | wc -l
-129
-
-$ rg -F 'version = "0-unstable' pkgs/by-name/ -l | wc -l
-32
-```
-
-But I see you're following https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming. It's a little idiosyncratic, but I don't care.
+Merged into master as 432b72a4c9c41c4898a0deff7413588f84631499.

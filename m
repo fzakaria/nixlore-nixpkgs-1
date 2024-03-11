@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mongodb-6_0: add patch to fix broken build
-Date: Mon, 11 Mar 2024 15:43:11 +0000
-Message-ID: <293556.rc1519945197@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 15:48:49 +0000
+Message-ID: <293556.rc1519954040@nixpkgs.nixlore.dev>
 In-Reply-To: <293556.rc1515147080@nixpkgs.nixlore.dev>
 References: <293556@nixpkgs.nixlore.dev> <293556.rc1515147080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293556#discussion_r1519945197
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293556#discussion_r1519954040
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    patches = [
 > +    ./fix-gcc-13-ctype-6_0.patch
 
-I mean, is there an upstream commit we can fetch or not?
+No there isn't. I built the patch based on an error message / suggestion that got thown while building the software.

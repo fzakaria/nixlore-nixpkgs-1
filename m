@@ -1,21 +1,21 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "arsfeld" <arsfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lua51Packages.nfd` is broken
-Date: Mon, 11 Mar 2024 16:39:30 +0000
-Message-ID: <295022.c1988891421@nixpkgs.nixlore.dev>
-In-Reply-To: <295022@nixpkgs.nixlore.dev>
-References: <295022@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud installation is broken after update to latest unstable
+Date: Mon, 11 Mar 2024 16:39:55 +0000
+Message-ID: <294588.c1988895035@nixpkgs.nixlore.dev>
+In-Reply-To: <294588@nixpkgs.nixlore.dev>
+References: <294588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295022#issuecomment-1988891421
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294588#issuecomment-1988895035
+X-GitHub-Login: arsfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could you provide a replication command that doesn't involve re-downloading the entirety of nixpkgs? i'm dealing with rural internet here.
+> How do the permissions inside `/mnt/data/files/Nextcloud` look like right now? And which user is `8675309` supposed to be? I thought 65535 is the upper bound?
+> 
+> Seems like systemd-tmpfiles doesn't like it if you try to make such changes if the parent directory isn't owned by root: [systemd/systemd#19618](https://github.com/systemd/systemd/issues/19618)
 
-If you have a clone of nixpkgs from within 2 to 3 weeks or so, I think you would be able to reproduce the bug with that clone.
+Yeah, that was it, changing the ownership of `/mnt/data/files` to be owned by root worked, it was owned 8675309 before. No idea where this '8675309' user came from, I've used this dataset in other systems before, so maybe a leftover.
 
-> `pkgs.lua` is an alias for `pkgs.lua5_2`. it should not be mixed with `lua51Packages`.
-
-I am using `lua51Packages.lua` to ensure that I am using lua 5.1. This is because nfd only works on lua 5.1.
+Is this still a bug though? Maybe there should be a warning in the docs about it?

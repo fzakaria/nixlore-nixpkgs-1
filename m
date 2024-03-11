@@ -1,27 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vlanguage.vscode-vlang: init 0.1.14
-Date: Mon, 11 Mar 2024 09:21:48 +0000
-Message-ID: <294928.rc1519377985@nixpkgs.nixlore.dev>
-In-Reply-To: <294928.rc1519344020@nixpkgs.nixlore.dev>
-References: <294928@nixpkgs.nixlore.dev> <294928.rc1519344020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpnote: init at 1.23.9
+Date: Mon, 11 Mar 2024 09:22:46 +0000
+Message-ID: <294931.c1987956841@nixpkgs.nixlore.dev>
+In-Reply-To: <294931@nixpkgs.nixlore.dev>
+References: <294931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294928#discussion_r1519377985
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294931#issuecomment-1987956841
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4080,6 +4080,23 @@ let
-> [...]
-> +        };
-> +        meta = {
-> +          description = "V language support (syntax highlighting, formatter, snippets) for Visual Studio Code.";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=vlanguage.vscode-vlang";
-> +          homepage = "https://github.com/vlang/vscode-vlang";
-> +          license = lib.licenses.mit;
-> +          maintainers = [ lib.maintainers.themaxmur ];
-> +          platforms = [ "x86_64-linux" "aarch64-darwin" ];
+Hello and welcome to contributing to nixpkgs!
+There are a few possible improvements, so please bear with me.
 
-Thank you !!!
+Would you be able to add yourself to the maintainer list? You can read more about how to do that [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer). You added yourself as a maintainer for the package so it also needs an addition to the mainainer list.

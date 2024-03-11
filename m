@@ -1,17 +1,33 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "stdenv: log build hooks as they run"
-Date: Mon, 11 Mar 2024 00:15:05 +0000
-Message-ID: <294625.c1987427329@nixpkgs.nixlore.dev>
-In-Reply-To: <294625@nixpkgs.nixlore.dev>
-References: <294625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varia: init at 2024.2.29-2
+Date: Mon, 11 Mar 2024 00:15:17 +0000
+Message-ID: <294870.rc1519021679@nixpkgs.nixlore.dev>
+In-Reply-To: <294870.patch.cb7d6b4b48b9@nixpkgs.nixlore.dev>
+References: <294870@nixpkgs.nixlore.dev> <294870.patch.cb7d6b4b48b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294625#issuecomment-1987427329
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294870#discussion_r1519021679
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> agree. this is a good change and should make its way back in. looking at it yesterday, perhaps just logging to stderr when NIX_DEBUG is > 0 is sufficient.
+> diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +, desktop-file-utils
+> +, libadwaita
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "varia";
+> +  version = "2024.2.29-2";
+> +  format = "other";
 
-we actually noticed there's extra message types we can send to NIX_LOG_FD, which will ostensibly appear on higher verbosity levels of nix itself, get saved properly, as well as not invalidate derivations when changed. we've not tried it yet but we did find the nix-side code for such a thing. this would probably be the ideal situation, to decouple print verbosity from build configuration.
+```suggestion
+  pyproject = false;
+```
+
+Update your docs:
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters

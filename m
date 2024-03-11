@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] imsprog: init at 1.3.2; nixos/programs/imsprog: init
-Date: Mon, 11 Mar 2024 16:44:36 +0000
-Message-ID: <291442.rc1520061853@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 16:45:32 +0000
+Message-ID: <291442.rc1520063287@nixpkgs.nixlore.dev>
 In-Reply-To: <291442.patch.34a207ec0005@nixpkgs.nixlore.dev>
 References: <291442@nixpkgs.nixlore.dev> <291442.patch.34a207ec0005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291442#discussion_r1520061853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291442#discussion_r1520063287
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
 > @@ -0,0 +1,81 @@
 > [...]
-> +    repo = "IMSProg";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-serRHyxYp+HV1h/MtEn8LOD8DkmfOb3vR5Mcypaq6RM=";
-> +  };
 > +
-> +  postPatch = ''
-> +    substituteInPlace IMSProg_programmer/CMakeLists.txt \
-> +      --replace "set(UDEVDIR \"/usr/lib/udev\")" "" \
+> +  nativeBuildInputs = [ cmake pkg-config makeWrapper ];
+> +
+> +  buildInputs = [ libsForQt5.qtbase libusb1 ];
+> +
+> +  strictDeps = true;
+> +
+> +  dontWrapQtApps = true;
 
-```suggestion
-      --replace-fail "set(UDEVDIR \"/usr/lib/udev\")" "" \
-```
+So why is qtbase needed?

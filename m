@@ -1,27 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.shapely: 2.0.2 -> 2.0.3
-Date: Mon, 11 Mar 2024 06:58:50 +0000
-Message-ID: <293237.rc1519228409@nixpkgs.nixlore.dev>
-In-Reply-To: <293237.rc1518735654@nixpkgs.nixlore.dev>
-References: <293237@nixpkgs.nixlore.dev> <293237.rc1518735654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: Add opencv 4.7.0 compatibility soname's
+Date: Mon, 11 Mar 2024 07:28:27 +0000
+Message-ID: <293126.r1927079282@nixpkgs.nixlore.dev>
+In-Reply-To: <293126@nixpkgs.nixlore.dev>
+References: <293126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293237#discussion_r1519228409
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293126#pullrequestreview-1927079282
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-> @@ -1,27 +1,28 @@
-> [...]
-> -, pytestCheckHook
->  }:
->  
->  buildPythonPackage rec {
->    pname = "shapely";
-> -  version = "2.0.2";
-> +  version = "2.0.3";
->    format = "pyproject";
+Approved.
 
-Thank you, good point, applied in 391634c3434fd98f708b78a9339efc6149366e86 .
+Tested with the new version, seems to work at build- and runtime.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

@@ -1,48 +1,58 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-wizard: init at 0.2.1
-Date: Mon, 11 Mar 2024 15:39:27 +0000
-Message-ID: <295018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-wizard: init at 0.2.1
+Date: Mon, 11 Mar 2024 15:39:28 +0000
+Message-ID: <295018.patch.eb42021189af@nixpkgs.nixlore.dev>
+In-Reply-To: <295018@nixpkgs.nixlore.dev>
+References: <295018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295018/commits/eb42021189af363c19f2eda48a4d71bc5eadea94
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/kobzol/cargo-wizard
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-wizard/package.nix | 32 ++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-wizard/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295018
-base-commit: 9336998b519fa62fa13ec0e2c770ff0178d6c3d6
+diff --git a/pkgs/by-name/ca/cargo-wizard/package.nix b/pkgs/by-name/ca/cargo-wizard/package.nix
+new file mode 100644
+index 000000000000..20bc22033964
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-wizard/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-wizard";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "kobzol";
++    repo = "cargo-wizard";
++    rev = "v${version}";
++    hash = "sha256-b8PFJphnTTzW0+f6p59CvQeZMnK6Szp0l/666guDbuc=";
++  };
++
++  cargoHash = "sha256-qBqFnvmGKZQv0vWigsUKELDNqy245GqBm3Nif2hAa78=";
++
++  preCheck = ''
++    export PATH=$PATH:$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoBuildType
++  '';
++
++  meta = with lib; {
++    description = "Cargo subcommand for configuring Cargo profile for best performance";
++    homepage = "https://github.com/kobzol/cargo-wizard";
++    changelog = "https://github.com/kobzol/cargo-wizard/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kranzes ];
++    mainProgram = "cargo-wizard";
++  };
++}

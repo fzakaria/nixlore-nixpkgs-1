@@ -1,36 +1,73 @@
 From: "charles37" <charles37@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers: add charles37
-Date: Mon, 11 Mar 2024 21:06:10 +0000
-Message-ID: <295120.patch.c373034f3464@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] appium-inspector: init at 2024.3.1
+Date: Mon, 11 Mar 2024 21:06:11 +0000
+Message-ID: <295120.patch.02c4750ed82c@nixpkgs.nixlore.dev>
 In-Reply-To: <295120@nixpkgs.nixlore.dev>
 References: <295120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295120/commits/c373034f34647b2c5bb2cfc09f21099a5f250e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295120/commits/02c4750ed82cdbac1e51a6a3140be99188c4ae53
 X-GitHub-Login: charles37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Benjamin Prevor (GitHub username: charles37) to the maintainer list.
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Add a new package for Appium Inspector, a GUI inspector for mobile apps.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 81e343e601c6..e4f670de5d29 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2753,6 +2753,12 @@
-     githubId = 115711;
-     name = "bpaulin";
-   };
-+  bprevor = {
-+    email = "benprevor@gmail.com";
-+    github = "charles37";
-+    githubId = 29279583;
-+    name = "Benjamin Prevor";
+Appium Inspector is a powerful tool for inspecting and debugging mobile
+applications using the Appium automation framework. This commit adds a
+new derivation to package version 2024.3.1 of Appium Inspector for
+Nixpkgs.
+
+The derivation fetches the AppImage release from the official GitHub
+repository and wraps it using  to create a Nix-compatible
+package. The necessary desktop file and icon are extracted from the
+AppImage and installed into the appropriate locations.
+
+The package is currently only available for the  platform.
+---
+ pkgs/by-name/ap/appium-inspector/package.nix | 35 ++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/ap/appium-inspector/package.nix
+
+diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
+new file mode 100644
+index 000000000000..5a80bd238c56
+--- /dev/null
++++ b/pkgs/by-name/ap/appium-inspector/package.nix
+@@ -0,0 +1,35 @@
++{ appimageTools, fetchurl, lib }:
++
++let
++  pname = "appium-inspector";
++  version = "2024.3.1";
++
++  src = fetchurl {
++    url = "https://github.com/appium/appium-inspector/releases/download/v${version}/Appium-Inspector-linux-${version}.AppImage";
++    hash = "sha256-ua0Tnjp+evG5dwVIzHyG4eG3WQEMQLedZHLX7hxlWSo=";
 +  };
-   Br1ght0ne = {
-     email = "brightone@protonmail.com";
-     github = "Br1ght0ne";
++
++  appimageContents = appimageTools.extract {
++    inherit pname version src;
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/appium-inspector.desktop -t $out/share/applications/
++    install -m 444 -D ${appimageContents}/appium-inspector.png -t $out/share/icons/hicolor/512x512/apps/
++    substituteInPlace $out/share/applications/appium-inspector.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++
++  meta = with lib; {
++    description = "A GUI inspector for mobile apps and more, powered by a (separately installed) Appium server";
++    homepage = "https://github.com/appium/appium-inspector";
++    changelog = "https://github.com/appium/appium-inspector/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bprevor ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

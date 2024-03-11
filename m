@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikita-talalai" <nikita-talalai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix-cli: 82.0 -> 83.0
-Date: Mon, 11 Mar 2024 00:45:51 +0000
-Message-ID: <294875.patch.2013794371e7@nixpkgs.nixlore.dev>
-In-Reply-To: <294875@nixpkgs.nixlore.dev>
-References: <294875@nixpkgs.nixlore.dev>
+Subject: Re: hyprpicker-debug is missing debug sections
+Date: Mon, 11 Mar 2024 00:48:56 +0000
+Message-ID: <294839.c1987445182@nixpkgs.nixlore.dev>
+In-Reply-To: <294839@nixpkgs.nixlore.dev>
+References: <294839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294875/commits/2013794371e75b6ca1f168c54268a3702a13ade3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294839#issuecomment-1987445182
+X-GitHub-Login: nikita-talalai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index b6d79695f5d3..2802ed8a5b96 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -49,13 +49,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "82.0";
-+  version = "83.0";
- 
-   src = fetchFromGitLab {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     rev = "release-${version}";
--    hash = "sha256-3WULzEkjMH4PUETJeKmDKn9PdanWf581O2mI/IqN8YM=";
-+    hash = "sha256-MHi3ewxCn560vpVfOucV34CNj/95U2OFd6bxAjtMBoc=";
-   };
- 
-   nativeBuildInputs = [
+My thoughts about the problem:
+[This makefile](https://github.com/hyprwm/hyprpicker/blob/2ef703474fb96e97e03e66e8820f213359f29382/Makefile#L51) controls how the program is built. There's a line https://github.com/NixOS/nixpkgs/blob/880992dcc006a5e00dd0591446fdf723e6a51a64/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix#L76 that seems to prevent debug symbols from being included in the final program, no matter what value debug option have. Buy I'm not familiar with that specific line https://github.com/NixOS/nixpkgs/blob/880992dcc006a5e00dd0591446fdf723e6a51a64/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix#L37 I didn't find it [here](https://github.com/NixOS/nixpkgs/blob/69ac79b3ffd2d8c2e8ab053ab11a8311649f35e8/pkgs/stdenv/generic/make-derivation.nix#L148). It might be an environment variable.

@@ -1,45 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump_syms: 2.3.0 -> 2.3.1
-Date: Mon, 11 Mar 2024 11:21:54 +0000
-Message-ID: <294950.patch.a99657c1d46b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dump_syms: 2.3.0 -> 2.3.1
+Date: Mon, 11 Mar 2024 11:22:10 +0000
+Message-ID: <294950.c1988210252@nixpkgs.nixlore.dev>
 In-Reply-To: <294950@nixpkgs.nixlore.dev>
 References: <294950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294950/commits/a99657c1d46b99e7a4f72540833c370927552b63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294950#issuecomment-1988210252
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/dump_syms/releases/tag/v2.3.1
----
- pkgs/development/tools/dump_syms/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-index e9b92fd117d8..44944a0afc1c 100644
---- a/pkgs/development/tools/dump_syms/default.nix
-+++ b/pkgs/development/tools/dump_syms/default.nix
-@@ -17,7 +17,7 @@
- 
- let
-   pname = "dump_syms";
--  version = "2.3.0";
-+  version = "2.3.1";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage {
-     owner = "mozilla";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-F+yXFT6PsHpluxyF+aUiuLTLqlsjfQ5tk/JjcHgJkQ8=";
-+    hash = "sha256-mSup3AMYsPu/Az6QXhdCFSxGcIpel4zNN0g/95gPDS0=";
-   };
- 
--  cargoSha256 = "sha256-I5CfrLWVTUwOtZrje3eATFen5u9MEH79Rk30ZNhaG98=";
-+  cargoSha256 = "sha256-INzCyF/tvCp4L6Btrw8AGTBAgdFiBlywzO3+SSE4beI=";
- 
-   # Workaround for https://github.com/nixos/nixpkgs/issues/166205
-   env = lib.optionalAttrs stdenv.cc.isClang {
+@ofborg build firefox-unwrapped.symbols

@@ -1,17 +1,27 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-cola: 4.5.0 -> 4.6.1
-Date: Mon, 11 Mar 2024 08:03:54 +0000
-Message-ID: <294807.c1987825326@nixpkgs.nixlore.dev>
-In-Reply-To: <294807@nixpkgs.nixlore.dev>
-References: <294807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylablib: init at 1.4.2
+Date: Mon, 11 Mar 2024 08:05:23 +0000
+Message-ID: <294913.rc1519285782@nixpkgs.nixlore.dev>
+In-Reply-To: <294913.patch.fb91078b8095@nixpkgs.nixlore.dev>
+References: <294913@nixpkgs.nixlore.dev> <294913.patch.fb91078b8095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294807#issuecomment-1987825326
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294913#discussion_r1519285782
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the review! I've reformatted the file so that inputs are on individual lines. I've moved `pyproject` and added setuptools to propagatedBuildInputs. I didn't realize before, but previously I added `polib` as a nativeBuildInput, but since it is a python package probably in use at runtime I moved it to be a propagatedBuildInput as well.
+> diff --git a/pkgs/development/python-modules/pyft232/default.nix b/pkgs/development/python-modules/pyft232/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyft232";
+> +  version = "0.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lsgunth";
+> +    repo = "${pname}";
 
-Gave it another test run and could make the commits in this PR with `result/bin/cola` :+1:
+usage of pname is considered anti-pattern https://github.com/NixOS/nixpkgs/issues/277994

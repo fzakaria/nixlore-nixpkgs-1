@@ -1,27 +1,29 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "dflores1" <dflores1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vlanguage.vscode-vlang: init 0.1.14
-Date: Mon, 11 Mar 2024 09:56:03 +0000
-Message-ID: <294928.rc1519441404@nixpkgs.nixlore.dev>
-In-Reply-To: <294928.rc1519344020@nixpkgs.nixlore.dev>
-References: <294928@nixpkgs.nixlore.dev> <294928.rc1519344020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastqc: init at 0.12.1
+Date: Mon, 11 Mar 2024 09:59:31 +0000
+Message-ID: <294891.rc1519447832@nixpkgs.nixlore.dev>
+In-Reply-To: <294891.rc1519369489@nixpkgs.nixlore.dev>
+References: <294891@nixpkgs.nixlore.dev> <294891.rc1519369489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294928#discussion_r1519441404
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294891#discussion_r1519447832
+X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4080,6 +4080,23 @@ let
+> diff --git a/pkgs/by-name/fa/fastqc/package.nix b/pkgs/by-name/fa/fastqc/package.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +        };
-> +        meta = {
-> +          description = "V language support (syntax highlighting, formatter, snippets) for Visual Studio Code.";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=vlanguage.vscode-vlang";
-> +          homepage = "https://github.com/vlang/vscode-vlang";
-> +          license = lib.licenses.mit;
-> +          maintainers = [ lib.maintainers.themaxmur ];
-> +          platforms = [ "x86_64-linux" "aarch64-darwin" ];
+> +    - Providing a quick overview to tell you in which areas there may be problems
+> +    - Summary graphs and tables to quickly assess your data
+> +    - Export of results to an HTML based permanent report
+> +    - Offline operation to allow automated generation of reports without running the interactive application
+> +    '';
+> +    homepage = "https://www.bioinformatics.babraham.ac.uk/projects/fastqc/";
+> +    sourceProvenance = [ sourceTypes.binaryNativeCode ];
+> +    license = with licenses; [ gpl3Plus asl20 ];
 
-@drupol everything seems ready
+asl20 is for a java library called JHDF5 that comes precompiled with the package. The package zip file includes a txt with the apache license for it. See here:
+
+https://github.com/s-andrews/FastQC/blob/master/LICENSE_JHDF5.txt

@@ -1,26 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rep-grep: init at 0-unstable-2024-02-06
-Date: Mon, 11 Mar 2024 02:24:20 +0000
-Message-ID: <294896.rc1519073103@nixpkgs.nixlore.dev>
-In-Reply-To: <294896.rc1519069501@nixpkgs.nixlore.dev>
-References: <294896@nixpkgs.nixlore.dev> <294896.rc1519069501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] hydra_unstable: 2023-11-17 -> 2023-12-01
+Date: Mon, 11 Mar 2024 02:33:51 +0000
+Message-ID: <294753.c1987520826@nixpkgs.nixlore.dev>
+In-Reply-To: <294753@nixpkgs.nixlore.dev>
+References: <294753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294896#discussion_r1519073103
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294753#issuecomment-1987520826
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rep-grep/package.nix b/pkgs/by-name/re/rep-grep/package.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitHub
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "rep-grep";
-> +  version = "unstable-2024-02-06";
-
-And of course it invalidates the cargoHash. 😮‍💨
+@ofborg test hydra

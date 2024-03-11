@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnix-lsp: remove package
-Date: Mon, 11 Mar 2024 06:16:54 +0000
-Message-ID: <294488.c1987702502@nixpkgs.nixlore.dev>
-In-Reply-To: <294488@nixpkgs.nixlore.dev>
-References: <294488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: add styleguide on use of `with` to CONTRIBUTING.md
+Date: Mon, 11 Mar 2024 07:35:04 +0000
+Message-ID: <294383.rc1519257080@nixpkgs.nixlore.dev>
+In-Reply-To: <294383.patch.e3c0fdbc34f5@nixpkgs.nixlore.dev>
+References: <294383@nixpkgs.nixlore.dev> <294383.patch.e3c0fdbc34f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294488#issuecomment-1987702502
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294383#discussion_r1519257080
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -740,3 +740,23 @@ Names of files and directories should be in lowercase, with dashes between words
+> [...]
+> +- `meta.maintainers = with lib.maintainers; [ ... ]`
+> +- for packages with **multiple** licenses: `meta.license = with lib.licenses; [ ... ]`
+> +
+> +acceptable uses:
+> +- `meta = with lib; { ... }`
+> +  this allows you to not have to write `lib` twice for `licenses` and `maintainers`, at the cost of nesting `with`.
+> +
+> +unaccaptable uses:
 
-https://discourse.nixos.org/t/nixos-need-help-finding-out-what-is-pulling-in-nix-2-15-3-in-my-config/41103/6
+```suggestion
+unacceptable uses:
+```

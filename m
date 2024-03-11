@@ -1,23 +1,15 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A definition for option `services.gpg-agent.pinentryFlavor' is not of type `null or one of "curses", "gtk2", "gnome2", "qt", "emacs"'.
-Date: Mon, 11 Mar 2024 04:35:27 +0000
-Message-ID: <294698.c1987619633@nixpkgs.nixlore.dev>
-In-Reply-To: <294698@nixpkgs.nixlore.dev>
-References: <294698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-psutil: 5.9.5.17 -> 5.9.5.20240205
+Date: Mon, 11 Mar 2024 04:36:37 +0000
+Message-ID: <294695.merged.1710131797@nixpkgs.nixlore.dev>
+In-Reply-To: <294695@nixpkgs.nixlore.dev>
+References: <294695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294698#issuecomment-1987619633
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294695
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Te error originates from your config since the option changed and tty is no longer an option. To force tty you can choose any of the others (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/pinentry/default.nix#L114-L119) and set `export GPG_TTY=$(tty)` in your bashrc.
-> 
-> I can't currently find the thread where it was decided to drop the tty flavor.
-
-I understand that due to the change `tty` is no longer an option.
-
-As `tty` is a supported GUI in https://github.com/gpg/pinentry and https://github.com/NixOS/nixpkgs/pull/133542 was not about dropping `tty`, I assume that `tty` getting dropped was not on purpose.
-
-AIUI this change should not have broken my config. And I think I should not need to work around this with `export GPG_TTY=$(tty)`. Or am I missing something?
+Merged into master as 61f3b44201e6241c5fc2bb1fe95b2940d912d740.

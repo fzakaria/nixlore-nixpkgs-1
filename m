@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slither is broken due to eth-utils version 4
-Date: Sun, 10 Mar 2024 23:45:36 +0000
-Message-ID: <294418.c1987415590@nixpkgs.nixlore.dev>
-In-Reply-To: <294418@nixpkgs.nixlore.dev>
-References: <294418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 1.10.59 -> 1.10.60
+Date: Mon, 11 Mar 2024 00:20:55 +0000
+Message-ID: <294115.r1926745330@nixpkgs.nixlore.dev>
+In-Reply-To: <294115@nixpkgs.nixlore.dev>
+References: <294115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294418#issuecomment-1987415590
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294115#pullrequestreview-1926745330
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where is the code that restricts the eth-utils version? It's not https://github.com/crytic/slither/blob/0.10.1/setup.py#L23.
+Changes requested.
+
+The package name is not phpstan but phpPackages.phpstan.
+The PR title and the commit msg needs an update.

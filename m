@@ -1,46 +1,48 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] librewolf-unwrapped: uses setting provided by buildMozillaMach
-Date: Mon, 11 Mar 2024 23:25:32 +0000
-Message-ID: <295157.patch.6d754ddd3b5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] floorp-unwrapped: uses setting provided by buildMozillaMach
+Date: Mon, 11 Mar 2024 23:25:33 +0000
+Message-ID: <295157.patch.fb7f5acfdea7@nixpkgs.nixlore.dev>
 In-Reply-To: <295157@nixpkgs.nixlore.dev>
 References: <295157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295157/commits/6d754ddd3b5ccefcf28dc698d66e7ba7e7b521f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295157/commits/fb7f5acfdea7c84e62c8a1794898def31cc58c01
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/librewolf/default.nix   | 1 +
- pkgs/applications/networking/browsers/librewolf/librewolf.nix | 3 ---
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/floorp/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
-index 0e6ba888015e..6a1d59858d80 100644
---- a/pkgs/applications/networking/browsers/librewolf/default.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/default.nix
-@@ -11,6 +11,7 @@ in
-   src = librewolf-src.firefox;
-   requireSigning = false;
-   allowAddonSideload = true;
-+  branding = "browser/branding/librewolf";
-   inherit (librewolf-src) extraConfigureFlags extraPatches extraPostPatch extraPassthru;
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index 8701f8d7795b..6bb01b63e5cd 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -11,6 +11,8 @@
+   applicationName = "Floorp";
+   binaryName = "floorp";
+   branding = "browser/branding/official";
++  requireSigning = false;
++  allowAddonSideload = true;
  
-   meta = {
-diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-index f6689f6ae87d..bb35d92a3d62 100644
---- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-@@ -11,10 +11,7 @@ rec {
+   # Must match the contents of `browser/config/version.txt` in the source tree
+   version = "115.8.0";
+@@ -26,9 +28,7 @@
    extraConfigureFlags = [
-     "--with-app-name=librewolf"
-     "--with-app-basename=LibreWolf"
--    "--with-branding=browser/branding/librewolf"
--    "--with-distribution-id=io.gitlab.librewolf-community"
+     "--with-app-name=${pname}"
+     "--with-app-basename=${applicationName}"
+-    "--with-distribution-id=one.ablaze.floorp"
      "--with-unsigned-addon-scopes=app,system"
 -    "--allow-addon-sideload"
    ];
  
-   extraPostPatch = ''
+   meta = {
+@@ -54,6 +54,5 @@
+   mlsAPISupport = true;
+ }).overrideAttrs (prev: {
+   MOZ_DATA_REPORTING = "";
+-  MOZ_REQUIRE_SIGNING = "";
+   MOZ_TELEMETRY_REPORTING = "";
+ })

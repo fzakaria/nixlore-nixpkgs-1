@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] go-libp2p-daemon: mark broken
-Date: Mon, 11 Mar 2024 18:01:06 +0000
-Message-ID: <295077.patch.4711567ab1f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] magnetico: mark broken
+Date: Mon, 11 Mar 2024 18:01:07 +0000
+Message-ID: <295077.patch.33c51330782c@nixpkgs.nixlore.dev>
 In-Reply-To: <295077@nixpkgs.nixlore.dev>
 References: <295077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077/commits/4711567ab1f03a901b4ab0052d7e6458f75b7b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077/commits/33c51330782cb486764eb598d5907b43dc87b4c2
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/servers/go-libp2p-daemon/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix           | 4 +---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/p2p/magnetico/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                        | 4 +---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/go-libp2p-daemon/default.nix b/pkgs/servers/go-libp2p-daemon/default.nix
-index 8ab0ff823117..9da79d04546f 100644
---- a/pkgs/servers/go-libp2p-daemon/default.nix
-+++ b/pkgs/servers/go-libp2p-daemon/default.nix
-@@ -16,6 +16,10 @@ buildGoModule rec {
-   doCheck = false;
+diff --git a/pkgs/applications/networking/p2p/magnetico/default.nix b/pkgs/applications/networking/p2p/magnetico/default.nix
+index a51dba890a40..f3f089ff2746 100644
+--- a/pkgs/applications/networking/p2p/magnetico/default.nix
++++ b/pkgs/applications/networking/p2p/magnetico/default.nix
+@@ -36,8 +36,10 @@ buildGoModule rec {
+   passthru.tests = { inherit (nixosTests) magnetico; };
  
    meta = with lib; {
-+    # Won't build with Go >1.20 because of outdated quic-go dependency and interface mismatches on update.
-+    # https://github.com/libp2p/go-libp2p-daemon/issues/291
++    # Build fails with Go >=1.21, couldn't be fixed by updating module dependencies.
 +    broken = true;
-+    description = "a libp2p-backed daemon wrapping the functionalities of go-libp2p for use in other languages";
-     homepage = "https://github.com/libp2p/go-libp2p-daemon";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fare ];
+     description  = "Autonomous (self-hosted) BitTorrent DHT search engine suite";
+-    homepage     = "https://github.com/boramalper/magnetico";
++    homepage     = "https://github.com/ireun/magnetico";
+     license      = licenses.agpl3;
+     badPlatforms = platforms.darwin;
+     maintainers  = with maintainers; [ rnhmjoj ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcb101b0aaa4..4b3056e4a69c 100644
+index 4b3056e4a69c..b5feec007ada 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31014,9 +31014,7 @@ with pkgs;
+@@ -33087,9 +33087,7 @@ with pkgs;
  
-   gigalixir = callPackage ../tools/misc/gigalixir { };
+   markscribe = callPackage ../tools/text/markscribe { };
  
--  go-libp2p-daemon = callPackage ../servers/go-libp2p-daemon {
+-  magnetico = callPackage ../applications/networking/p2p/magnetico {
 -    buildGoModule = buildGo120Module;
 -  };
-+  go-libp2p-daemon = callPackage ../servers/go-libp2p-daemon { };
++  magnetico = callPackage ../applications/networking/p2p/magnetico { };
  
-   go-motion = callPackage ../development/tools/go-motion { };
+   mastodon-bot = nodePackages.mastodon-bot;
  

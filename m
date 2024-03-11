@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.dom: fix lowest extensions
-Date: Mon, 11 Mar 2024 15:37:58 +0000
-Message-ID: <295011.merged.1710171478@nixpkgs.nixlore.dev>
-In-Reply-To: <295011@nixpkgs.nixlore.dev>
-References: <295011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohttp-client-cache: Use standard packaging
+Date: Mon, 11 Mar 2024 15:38:19 +0000
+Message-ID: <294592.r1928187580@nixpkgs.nixlore.dev>
+In-Reply-To: <294592@nixpkgs.nixlore.dev>
+References: <294592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295011
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294592#pullrequestreview-1928187580
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9336998b519fa62fa13ec0e2c770ff0178d6c3d6.
+Commit message should begin with `python311Packages.aiohttp-client-cache: ` to match the attr name, otherwise LGTM.

@@ -1,36 +1,15 @@
-From: "Jonas Wunderlich" <git@03j.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add jonas-w
-Date: Mon, 11 Mar 2024 00:56:01 +0000
-Message-ID: <294877.patch.1711b429524c@nixpkgs.nixlore.dev>
-In-Reply-To: <294877@nixpkgs.nixlore.dev>
-References: <294877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-23.11] giflib: 5.2.1 -> 5.2.2, apply patch for CVE-2021-40633
+Date: Mon, 11 Mar 2024 00:56:05 +0000
+Message-ID: <294737.c1987449131@nixpkgs.nixlore.dev>
+In-Reply-To: <294737@nixpkgs.nixlore.dev>
+References: <294737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294877/commits/1711b429524c7b392296931b709b6a63bcc6c8e2
-X-GitHub-Login: jonas-w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294737#issuecomment-1987449131
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f174f302c323..56b0f4830ea0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9423,6 +9423,13 @@
-     githubId = 392720;
-     name = "Jon Banafato";
-   };
-+  jonas-w = {
-+    email = "nixpkgs@03j.de";
-+    github = "jonas-w";
-+    githubId = 32615971;
-+    name = "Jonas Wunderlich";
-+    matrix = "@matrix:03j.de";
-+  };
-   jonathanmarler = {
-     email = "johnnymarler@gmail.com";
-     github = "marler8997";
+Cherry-picked to `release-23.11` for testing, built packages from #292893 on macos 12 x86_64 & nixos x86_64. Built `pkgsStatic`, `pkgsCross.aarch64-multiplatform` & `pkgsi686Linux` variants.

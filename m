@@ -1,15 +1,15 @@
 From: "RSWilli" <RSWilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GStreamer 1.23.X unstable development release
-Date: Mon, 11 Mar 2024 18:49:47 +0000
-Message-ID: <287252.closed.1710182987@nixpkgs.nixlore.dev>
-In-Reply-To: <287252@nixpkgs.nixlore.dev>
-References: <287252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gst=5Fall=5F1.gstreamer:_1.22.8_=E2=86=92_1?= =?utf-8?q?.24.2?=
+Date: Mon, 11 Mar 2024 18:55:16 +0000
+Message-ID: <287253.c1989209762@nixpkgs.nixlore.dev>
+In-Reply-To: <287253@nixpkgs.nixlore.dev>
+References: <287253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287253#issuecomment-1989209762
 X-GitHub-Login: RSWilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+gstreamer 1.24.0 was released: https://gstreamer.freedesktop.org/releases/1.24/

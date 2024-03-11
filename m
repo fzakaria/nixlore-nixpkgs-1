@@ -1,47 +1,81 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] josh: 23.02.14 -> 23.12.04
-Date: Mon, 11 Mar 2024 19:24:03 +0000
-Message-ID: <295091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] josh: 23.02.14 -> 23.12.04
+Date: Mon, 11 Mar 2024 19:24:04 +0000
+Message-ID: <295091.patch.a6e476b54dc9@nixpkgs.nixlore.dev>
+In-Reply-To: <295091@nixpkgs.nixlore.dev>
+References: <295091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295091/commits/a6e476b54dc9a82450231ad5c3ff40e43dc21fe2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/josh/default.nix       | 35 ++++++-------------
+ 1 file changed, 10 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295091
-base-commit: e16d9a1782c7e5aaba8de96cbc42d6f47ac5fd72
+diff --git a/pkgs/applications/version-management/josh/default.nix b/pkgs/applications/version-management/josh/default.nix
+index 5acd1a634344..b127966176cd 100644
+--- a/pkgs/applications/version-management/josh/default.nix
++++ b/pkgs/applications/version-management/josh/default.nix
+@@ -11,36 +11,24 @@
+ , darwin
+ }:
+ 
++let
++  # josh-ui requires javascript dependencies, haven't tried to figure it out yet
++  cargoFlags = [ "--workspace" "--exclude" "josh-ui" ];
++in
++
+ rustPlatform.buildRustPackage rec {
+   pname = "josh";
+-  version = "23.02.14";
++  version = "23.12.04";
+   JOSH_VERSION = "r${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "esrlabs";
+     repo = "josh";
+     rev = JOSH_VERSION;
+-    sha256 = "1sqa8xi5d55zshky7gicac02f67vp944hclkdsmwy0bczk9hgssr";
++    sha256 = "10fspcafqnv6if5c1h8z9pf9140jvvlrch88w62wsg4w2vhaii0v";
+   };
+ 
+-  patches = [
+-    # Unreleased patch allowing compilation from the GitHub tarball download
+-    (fetchpatch {
+-      name = "josh-version-without-git.patch";
+-      url = "https://github.com/josh-project/josh/commit/13e7565ab029206598881391db4ddc6dface692b.patch";
+-      sha256 = "1l5syqj51sn7kcqvffwl6ggn5sq8wfkpviga860agghnw5dpf7ns";
+-    })
+-
+-    # Merged upstream, fixes builds with newer rustc
+-    (fetchpatch {
+-      name = "josh-fix-builds-with-rust-173.patch";
+-      url = "https://github.com/josh-project/josh/commit/7b8259b81a9acabb528ddebc4ab30fc712f756fb.patch";
+-      sha256 = "sha256-YfrVlH6Ox05ZbmB/15HVaFlOyRTOFbYflq0edi6/X9k=";
+-      includes = [ "josh-proxy/src/bin/josh-proxy.rs" ];
+-    })
+-  ];
+-
+-  cargoSha256 = "0f6cvz2s8qs53b2g6xja38m24hafqla61s4r5za0a1dyndgms7sl";
++  cargoSha256 = "1j0vl3h6f65ldg80bgryh1mz423lcrcdkn8rmajya1850pfxk3w3";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -54,11 +42,8 @@ rustPlatform.buildRustPackage rec {
+     darwin.Security
+   ];
+ 
+-  cargoBuildFlags = [
+-    "-p" "josh"
+-    "-p" "josh-proxy"
+-    # TODO: josh-ui
+-  ];
++  cargoBuildFlags = cargoFlags;
++  cargoTestFlags = cargoFlags;
+ 
+   postInstall = ''
+     wrapProgram "$out/bin/josh-proxy" --prefix PATH : "${git}/bin"

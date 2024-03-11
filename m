@@ -1,19 +1,21 @@
-From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] realesrgan-ncnn-vulkan: fix build failure
-Date: Mon, 11 Mar 2024 11:47:57 +0000
-Message-ID: <294207.c1988257525@nixpkgs.nixlore.dev>
-In-Reply-To: <294207@nixpkgs.nixlore.dev>
-References: <294207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: 65 -> 66
+Date: Mon, 11 Mar 2024 11:58:43 +0000
+Message-ID: <294451.r1927637884@nixpkgs.nixlore.dev>
+In-Reply-To: <294451@nixpkgs.nixlore.dev>
+References: <294451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294207#issuecomment-1988257525
-X-GitHub-Login: LamprosPitsillos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294451#pullrequestreview-1927637884
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
-
-- realesrgan-ncnn-vulkan
+Vapoursynth seems broken with this update. I tested both vapoursynth-editor and the integration in mpv and neither can start the environment:
+```
+Failed to initialize VaopurSynth environment!
+```
+both with and without plugins.

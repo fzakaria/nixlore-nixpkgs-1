@@ -1,155 +1,57 @@
-From: "Xandor Schiefer" <me@xandor.co.za>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox*: fix collisions due to identical `binaryName`
-Date: Mon, 11 Mar 2024 12:48:28 +0000
-Message-ID: <294971.patch.57c6062191ff@nixpkgs.nixlore.dev>
-In-Reply-To: <294971@nixpkgs.nixlore.dev>
-References: <294971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox*: fix `nativeMessagingHosts`
+Date: Mon, 11 Mar 2024 12:49:22 +0000
+Message-ID: <294972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294971/commits/57c6062191ffe792849724f2d8a36c2d0036e388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294972
 X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All `nixpkgs` Firefox builds are built with the same `binaryName`, and
-as a result these packages collide when installing the unwrapped
-packages, or even in the case of the wrapped packages, although the
-`nameSuffix` is set differently for `firefox-beta`,
-`firefox-devedition`, and `firefox-esr-115`, inside of the wrapper a
-`".${binaryName}-old"` file is created, and _these_ still collide with
-one another.
+`wrapFirefox` calls `lib.getBin` on each of the packages in `nativeMessagingHosts`. I checked `plasma-browser-integration` and `tridactyl-native`, they both don't have a `bin` output defined, nor any other specific output, which IIRC means that everything that is built is put in the default `out` output that a derivation normally gives you. The native messenger files actually live in the `lib` directory.
 
-In NixOS, this is not an issue because the call to `buildEnv` allows
-collisions, but in the case of Home Manager, its call to `buildEnv` does
-not, and so one cannot install multiple versions of these packages at
-the same time.
+What this means is that the wrapper script cannot find the native messaging files in the packages because it's looking in the wrong output.
 
-The `-bin` variants already have different binary names, as Mozilla
-builds them with different binary names. I have adjusted the `nixpkgs`
-builds of Firefox to use different binary names.
+By instead looking in the default output of the derivations, the native messaging JSON files are found correctly.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/281710.
+
+## Description of changes
+
+By removing the call to `lib.getBin` and instead looking in the default output of the derivations, the native messaging JSON files are found correctly.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 1 +
- .../networking/browsers/firefox/packages.nix             | 9 ++++++---
- pkgs/applications/networking/browsers/floorp/default.nix | 1 -
- .../networking/browsers/librewolf/librewolf.nix          | 1 -
- pkgs/top-level/all-packages.nix                          | 3 ---
- 5 files changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 81ab6cd1fa17..820d234afb9c 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -399,6 +399,7 @@ buildStdenv.mkDerivation {
-     "--enable-application=${application}"
-     "--enable-default-toolkit=cairo-gtk3${lib.optionalString waylandSupport "-wayland"}"
-     "--enable-system-pixman"
-+    "--with-app-name=${binaryName}"
-     "--with-distribution-id=org.nixos"
-     "--with-libclang-path=${llvmPackagesBuildBuild.libclang.lib}/lib"
-     "--with-system-ffi"
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 2cd6a8977f8e..8ba3f7103e33 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -33,6 +33,7 @@
- 
-   firefox-beta = buildMozillaMach rec {
-     pname = "firefox-beta";
-+    binaryName = "firefox-beta";
-     version = "128.0b3";
-     applicationName = "Mozilla Firefox Beta";
-     src = fetchurl {
-@@ -51,7 +52,7 @@
-                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-       maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-       license = lib.licenses.mpl20;
--      mainProgram = "firefox";
-+      mainProgram = binaryName;
-     };
-     tests = [ nixosTests.firefox-beta ];
-     updateScript = callPackage ./update.nix {
-@@ -62,6 +63,7 @@
- 
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
-+    binaryName = "firefox-developer-edition";
-     version = "128.0b3";
-     applicationName = "Mozilla Firefox Developer Edition";
-     requireSigning = false;
-@@ -82,7 +84,7 @@
-                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-       maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-       license = lib.licenses.mpl20;
--      mainProgram = "firefox";
-+      mainProgram = binaryName;
-     };
-     tests = [ nixosTests.firefox-devedition ];
-     updateScript = callPackage ./update.nix {
-@@ -94,6 +96,7 @@
- 
-   firefox-esr-115 = buildMozillaMach rec {
-     pname = "firefox-esr-115";
-+    binaryName = "firefox-esr";
-     version = "115.12.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-@@ -111,7 +114,7 @@
-       broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-       license = lib.licenses.mpl20;
--      mainProgram = "firefox";
-+      mainProgram = binaryName;
-     };
-     tests = [ nixosTests.firefox-esr-115 ];
-     updateScript = callPackage ./update.nix {
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 9541153d8cc1..ecd059f645c8 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -26,7 +26,6 @@
-   };
- 
-   extraConfigureFlags = [
--    "--with-app-name=${pname}"
-     "--with-app-basename=${applicationName}"
-     "--with-unsigned-addon-scopes=app,system"
-   ];
-diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-index bb35d92a3d62..8516958e906c 100644
---- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-@@ -9,7 +9,6 @@ rec {
-   extraPatches = [ ];
- 
-   extraConfigureFlags = [
--    "--with-app-name=librewolf"
-     "--with-app-basename=LibreWolf"
-     "--with-unsigned-addon-scopes=app,system"
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e846c3409166..083bd3b50c30 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30965,13 +30965,11 @@ with pkgs;
- 
-   firefox = wrapFirefox firefox-unwrapped { };
-   firefox-beta = wrapFirefox firefox-beta-unwrapped {
--    nameSuffix = "-beta";
-     desktopName = "Firefox Beta";
-     wmClass = "firefox-beta";
-     icon = "firefox-beta";
-   };
-   firefox-devedition = wrapFirefox firefox-devedition-unwrapped {
--    nameSuffix = "-devedition";
-     desktopName = "Firefox Developer Edition";
-     wmClass = "firefox-devedition";
-     icon = "firefox-devedition";
-@@ -30981,7 +30979,6 @@ with pkgs;
- 
-   firefox-esr = firefox-esr-115;
-   firefox-esr-115 = wrapFirefox firefox-esr-115-unwrapped {
--    nameSuffix = "-esr";
-     desktopName = "Firefox ESR";
-     wmClass = "firefox-esr";
-     icon = "firefox-esr";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/294972
+base-commit: 8fac131a7316fbe3a7ef00dc7793a584995c9ec6

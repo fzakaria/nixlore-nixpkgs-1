@@ -1,30 +1,25 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: add matrix for sikmir
-Date: Mon, 11 Mar 2024 19:46:47 +0000
-Message-ID: <295097.patch.0d0dff4c0f22@nixpkgs.nixlore.dev>
-In-Reply-To: <295097@nixpkgs.nixlore.dev>
-References: <295097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polkit: 123 -> 124
+Date: Mon, 11 Mar 2024 19:47:16 +0000
+Message-ID: <295087.rc1520345068@nixpkgs.nixlore.dev>
+In-Reply-To: <295087.rc1520309744@nixpkgs.nixlore.dev>
+References: <295087@nixpkgs.nixlore.dev> <295087.rc1520309744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295097/commits/0d0dff4c0f22532d3d552a299d4c98f1cb26fe25
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1520345068
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -58,6 +57,12 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
+>        sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
+>      })
+> +
+> +    # FIXME: Fixes build for version 124, remove after next release
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 81e343e601c6..ab4bb7b9bc9d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17818,6 +17818,7 @@
-   };
-   sikmir = {
-     email = "sikmir@disroot.org";
-+    matrix = "@sikmir:matrix.org";
-     github = "sikmir";
-     githubId = 688044;
-     name = "Nikolay Korotkiy";
+Thanks for reviewing, will do.
+
+Huh, where is this variable from? Is this just a pkg-config feature I don't know about? I can find `PKG_CONFIG_SYSTEMD_SYSUSERSDIR` used in gnome-initial-setup in nixpkgs but don't know where this is from.

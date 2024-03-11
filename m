@@ -1,52 +1,38 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "pca006132" <john.lck40@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openscad-unstable: update to 2024-03-10 and enabled tests
-Date: Mon, 11 Mar 2024 05:36:48 +0000
-Message-ID: <294911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openscad-unstable: 2024-02-18 -> 2024-03-10
+Date: Mon, 11 Mar 2024 05:36:49 +0000
+Message-ID: <294911.patch.b687a81b3fba@nixpkgs.nixlore.dev>
+In-Reply-To: <294911@nixpkgs.nixlore.dev>
+References: <294911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294911/commits/b687a81b3fba9a031426cd8c9dbd637ead370194
 X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update to 2024-03-10, which fixed some bugs related to shader.
-- Enabled tests using mesa software renderer.
-
-Note that for some reasons the pdf test failed because it is not using the correct font. I am not familiar with fontconfig so I cannot fix it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/294911
-base-commit: 14b4a5d72d76fe993640e5fb06b889c2bde47cf2
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index cd14fb525c36..5c97d5e37755 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -79,12 +79,12 @@ in
+ # clang consume much less RAM than GCC
+ clangStdenv.mkDerivation rec {
+   pname = "openscad-unstable";
+-  version = "2024-02-18";
++  version = "2024-03-10";
+   src = fetchFromGitHub {
+     owner = "openscad";
+     repo = "openscad";
+-    rev = "f5688998760d6b85d7b280300388448c162edc42";
+-    hash = "sha256-rQnih7Am7NvlrTwIGAN4QbZCcziFm6YOOT27wmjcY8A=";
++    rev = "db167b1df31fbd8a2101cf3a13dac148b0c2165d";
++    hash = "sha256-i2ZGYsNfMLDi3wRd/lohs9BuO2KuQ/7kJIXGtV65OQU=";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [

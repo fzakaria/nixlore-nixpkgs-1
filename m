@@ -1,15 +1,17 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.numpy test failure: AssertionError: Arrays are not almost equal up to 2 ULP (max difference is 3 ULP)
-Date: Sun, 10 Mar 2024 14:55:44 +0000
-Message-ID: <275626.c1987260050@nixpkgs.nixlore.dev>
-In-Reply-To: <275626@nixpkgs.nixlore.dev>
-References: <275626@nixpkgs.nixlore.dev>
+Subject: Re: Missing AWS AMIs for nixos 23.11
+Date: Mon, 11 Mar 2024 23:11:06 +0000
+Message-ID: <275574.c1989616541@nixpkgs.nixlore.dev>
+In-Reply-To: <275574@nixpkgs.nixlore.dev>
+References: <275574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275626#issuecomment-1987260050
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275574#issuecomment-1989616541
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`TestStructuredObjectRefcounting::test_structured_object_item_setting` started failing now as well
+Dupe of: #285881
+Fixed by: https://github.com/NixOS/nixpkgs/pull/292886 , which is a stop-gap to add the images to `amazon-ec2-amis.nix`. But in [this comment](https://github.com/NixOS/nixpkgs/issues/285881#issuecomment-1987311730) @arianvp points people to https://nixos.github.io/amis/ , which _does_ have 23.11 AMIs.
+We can probably close this issue.

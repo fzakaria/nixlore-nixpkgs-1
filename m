@@ -1,35 +1,34 @@
-From: "Jens Getreu" <getreu@web.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer: add getreu
-Date: Mon, 11 Mar 2024 09:17:07 +0000
-Message-ID: <294931.patch.3925fa19434f@nixpkgs.nixlore.dev>
-In-Reply-To: <294931@nixpkgs.nixlore.dev>
-References: <294931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netscanner: init at 0.4.1
+Date: Mon, 11 Mar 2024 09:17:08 +0000
+Message-ID: <294899.rc1519369438@nixpkgs.nixlore.dev>
+In-Reply-To: <294899.patch.f44a5c7f6ce9@nixpkgs.nixlore.dev>
+References: <294899@nixpkgs.nixlore.dev> <294899.patch.f44a5c7f6ce9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294931/commits/3925fa19434f2d3677e579d334b829be8aeaa630
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294899#discussion_r1519369438
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/ne/netscanner/package.nix b/pkgs/by-name/ne/netscanner/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +let
+> +  pname = "netscanner";
+> +  version = "0.4.0";
+> +in
+> +rustPlatform.buildRustPackage {
+> +  inherit pname version;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f174f302c323..28752cb19511 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7048,6 +7048,12 @@
-     github = "getpsyched";
-     githubId = 43472218;
-   };
-+  getreu = {
-+    email = "getreu@web.de";
-+    github = "getreu";
-+    githubId = 579082;
-+    name = "Jens Getreu";
-+  };
-   gfrascadorio = {
-     email = "gfrascadorio@tutanota.com";
-     github = "gfrascadorio";
+```suggestion
+
+rustPlatform.buildRustPackage {
+  pname = "netscanner";
+  version = "0.4.0";
+
+  nativeBuildInputs = [ makeWrapper ];
+```

@@ -1,23 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
-Date: Mon, 11 Mar 2024 17:04:25 +0000
-Message-ID: <286822.rc1520094952@nixpkgs.nixlore.dev>
-In-Reply-To: <286822.rc1515258632@nixpkgs.nixlore.dev>
-References: <286822@nixpkgs.nixlore.dev> <286822.rc1515258632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stripzip-rs: init at 0.0.2, canonicalize-jars-hook: use stripzip-rs, canonicalize-jar: remove
+Date: Mon, 11 Mar 2024 18:10:47 +0000
+Message-ID: <286805.c1989123079@nixpkgs.nixlore.dev>
+In-Reply-To: <286805@nixpkgs.nixlore.dev>
+References: <286805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#discussion_r1520094952
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286805#issuecomment-1989123079
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
-> @@ -17,6 +17,9 @@ The main package set contains aliases to these package sets, e.g.
->  `luaPackages` refers to `lua5_1.pkgs` and `lua52Packages` to
->  `lua5_2.pkgs`.
->  
-> +Note that nixpkgs patches the non-luajit interpreters to avoid referring to
-> +`/usr` and have `;;` (the "reset" LUA_PATH pattern) work correctly.
-
-resolved
+Yeah adding to `mkDerivation` is probably overkill and would require a lot of approvals, but the circular dependency can easily be resolved. Mass rebuilds are common but you need to PR them against `staging`.

@@ -1,15 +1,15 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netscanner: init at 0.4.1
-Date: Mon, 11 Mar 2024 12:20:52 +0000
-Message-ID: <294899.c1988315014@nixpkgs.nixlore.dev>
-In-Reply-To: <294899@nixpkgs.nixlore.dev>
-References: <294899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 24.02 -> 24.02.1
+Date: Mon, 11 Mar 2024 12:20:59 +0000
+Message-ID: <294892.c1988315203@nixpkgs.nixlore.dev>
+In-Reply-To: <294892@nixpkgs.nixlore.dev>
+References: <294892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294899#issuecomment-1988315014
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294892#issuecomment-1988315203
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work for me. :disappointed:
+Missing module updates. See #294957

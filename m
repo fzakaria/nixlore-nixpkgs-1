@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: takes `passthru` and enhance overriding
-Date: Mon, 11 Mar 2024 15:10:00 +0000
-Message-ID: <294329.rc1519886602@nixpkgs.nixlore.dev>
-In-Reply-To: <294329.patch.4aff9247be8c@nixpkgs.nixlore.dev>
-References: <294329@nixpkgs.nixlore.dev> <294329.patch.4aff9247be8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rune: 0.13.1 -> 0.13.2
+Date: Mon, 11 Mar 2024 15:12:30 +0000
+Message-ID: <294264.merged.1710169950@nixpkgs.nixlore.dev>
+In-Reply-To: <294264@nixpkgs.nixlore.dev>
+References: <294264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329#discussion_r1519886602
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294264
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -53,16 +57,19 @@ let
-> [...]
-> -      };
-> +      } // newPassthru;
->      }
->    ) // privateAttrs // passthruAttrs // { inherit name; };
->  in
->  
-> -fetcher fetcherArgs // { meta = newMeta; inherit rev owner repo; }
-> +(fetcher fetcherArgs).overrideAttrs (finalAttrs: previousAttrs: {
-
-I think we can omit previousAttrs and replace finalAttrs with _. Maybe we can even omit both.
+Merged into master as c5be90701315374f46b260716d8019ed45ba3aa0.

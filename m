@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_liquidsoap:_2.2.3_=E2=86=92_2.2.4;_ocamlPackage?= =?utf-8?q?s.cry:_1.0.1_=E2=86=92_1.0.2?=
-Date: Mon, 11 Mar 2024 07:57:09 +0000
-Message-ID: <294903.merged.1710143829@nixpkgs.nixlore.dev>
-In-Reply-To: <294903@nixpkgs.nixlore.dev>
-References: <294903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gleam: 1.0.0 backport
+Date: Mon, 11 Mar 2024 07:58:32 +0000
+Message-ID: <294815.merged.1710143912@nixpkgs.nixlore.dev>
+In-Reply-To: <294815@nixpkgs.nixlore.dev>
+References: <294815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294903
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294815
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1165c1a5a1261bff9474a89d5cb5577ba95a8bd8.
+Merged into release-23.11 as 93ce0ddbd989b1a071e8d2c0edc1315168b20350.

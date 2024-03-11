@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 0.21.0 -> 0.22.0
-Date: Mon, 11 Mar 2024 13:56:47 +0000
-Message-ID: <293938.rc1519765850@nixpkgs.nixlore.dev>
-In-Reply-To: <293938.patch.de74b3be3e94@nixpkgs.nixlore.dev>
-References: <293938@nixpkgs.nixlore.dev> <293938.patch.de74b3be3e94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.24.2 -> 0.24.3
+Date: Mon, 11 Mar 2024 15:16:49 +0000
+Message-ID: <293915.merged.1710170209@nixpkgs.nixlore.dev>
+In-Reply-To: <293915@nixpkgs.nixlore.dev>
+References: <293915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293938#discussion_r1519765850
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293915
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
-> @@ -39,29 +39,38 @@
-> [...]
->    };
->  
-> -  # fetch node_modules needed for webui
-> +  patches = [
-> +    # remove npm install as it needs internet access -- handled separately below
-> +    ./dont-build-webui.patch
-> +    # revert https://github.com/LizardByte/Sunshine/pull/2046 - let cmake install handle udev and systemd files
-> +    ./systemd-udev-path.patch
-
-Can this be a `fetchpatch` with `revert = true`?
+Merged into master as cbfa2e96b24aafd2a1d08f8fff4576b502e3b956.

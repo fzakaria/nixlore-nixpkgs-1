@@ -1,103 +1,49 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: move the list of supportedSystems from pkgs/top-level/release.nix to lib/systems/doubles.nix
-Date: Mon, 11 Mar 2024 18:21:01 +0000
-Message-ID: <295083.patch.b1aadb38439d@nixpkgs.nixlore.dev>
-In-Reply-To: <295083@nixpkgs.nixlore.dev>
-References: <295083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.11] Linux 6.8
+Date: Mon, 11 Mar 2024 18:28:54 +0000
+Message-ID: <295084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295083/commits/b1aadb38439dcf50b41e74a16f7a9638e20f8f36
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295084
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows flakes which depend on `nixpkgs` to reference this list from
-`nixpkgs.lib.systems.doubles.builtOnNixosHydra`, which is a long name but very true.
-These are the doubles that are built on [Hydra](https://hydra.nixos.org/)!
+## Description of changes
 
-See also:
-- https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md
-- https://github.com/NixOS/rfcs/pull/112 (closed)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/294916 minus Rust.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/systems/doubles.nix        | 6 +++++-
- pkgs/top-level/release-lib.nix | 4 ++--
- pkgs/top-level/release.nix     | 9 ++++++---
- 3 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index b4cd5acfcc5b..997ed350a5cd 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -5,6 +5,10 @@ let
-   inherit (lib.systems.inspect) predicates;
-   inherit (lib.attrsets) matchAttrs;
- 
-+  # The platform doubles for which we build Nixpkgs.
-+  # See `pkgs/top-level/release.nix` for where this value is consumed.
-+  builtOnNixosHydra = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
-+
-   all = [
-     # Cygwin
-     "i686-cygwin" "x86_64-cygwin"
-@@ -63,7 +67,7 @@ let
-   filterDoubles = f: map parse.doubleFromSystem (lists.filter f allParsed);
- 
- in {
--  inherit all;
-+  inherit all builtOnNixosHydra;
- 
-   none = [];
- 
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index a1dcc3e9f334..bf1a76dfb9fc 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -4,11 +4,11 @@
- , scrubJobs ? true
- , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
-   nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
-+# Just the Nixpkgs library functions and data.
-+, lib ? (import ../../lib)
- }:
- 
- let
--  lib = import ../../lib;
--
-   inherit (lib)
-     addMetaAttrs
-     any
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index f79352bf3ffe..cbc5db026852 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -8,11 +8,11 @@
- 
-    $ nix-build pkgs/top-level/release.nix -A coreutils.x86_64-linux
- */
--{ nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
-+{ nixpkgs ? { outPath = lib.cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
- , system ? builtins.currentSystem
- , officialRelease ? false
-   # The platform doubles for which we build Nixpkgs.
--, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-+, supportedSystems ? lib.systems.doubles.builtOnNixosHydra
-   # The platform triples for which we build bootstrap tools.
- , bootstrapConfigs ? [
-     "aarch64-apple-darwin"
-@@ -45,11 +45,14 @@
-   # pkgs/top-level/.
-   #
- , attrNamesOnly ? false
-+
-+# Just the Nixpkgs library functions and data.
-+, lib ? (import ../../lib)
- }:
- 
- let
-   release-lib = import ./release-lib.nix {
--    inherit supportedSystems scrubJobs nixpkgsArgs system;
-+    inherit supportedSystems scrubJobs nixpkgsArgs system lib;
-   };
- 
-   inherit (release-lib) mapTestOn pkgs;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295084
+base-commit: 5c440108e2f72fd7b0a5d7173d0cadd4ce35430e

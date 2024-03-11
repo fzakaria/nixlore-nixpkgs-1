@@ -1,51 +1,19 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ren-find: init at 0-unstable-2024-01-11
-Date: Mon, 11 Mar 2024 02:01:39 +0000
-Message-ID: <294894.patch.69cf89d97edd@nixpkgs.nixlore.dev>
-In-Reply-To: <294894@nixpkgs.nixlore.dev>
-References: <294894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildHarePackage: init
+Date: Mon, 11 Mar 2024 02:02:33 +0000
+Message-ID: <294881.c1987499249@nixpkgs.nixlore.dev>
+In-Reply-To: <294881@nixpkgs.nixlore.dev>
+References: <294881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294894/commits/69cf89d97eddbb84da6b4d6020e9daaa65e58310
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294881#issuecomment-1987499249
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/ren-find/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/re/ren-find/package.nix
+if the same goal here can be achieved via a setup hook, i would prefer that. `mkDerivation` + setup hooks is great as a package author because it represents a single workflow that works (and works _consistently_) for every occasion: the `build{Lang}Package` world is one in which i need to learn a new tool for every language despite that those distinct tools all aim to achieve the same thing as eachother in the end. it's kind of the opposite of abstraction.
 
-diff --git a/pkgs/by-name/re/ren-find/package.nix b/pkgs/by-name/re/ren-find/package.nix
-new file mode 100644
-index 000000000000..caddd17ae1d5
---- /dev/null
-+++ b/pkgs/by-name/re/ren-find/package.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "ren-find";
-+  version = "0-unstable-2024-01-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "robenkleene";
-+    repo = "ren-find";
-+    rev = "50c40172e354caffee48932266edd7c7a76a20f";
-+    hash = "sha256-zVIt6Xp+Mvym6gySvHIZJt1QgzKVP/wbTGTubWk6kzI=";
-+  };
-+
-+  cargoHash = "sha256-pUy8850v4m9P5OuL15qxmDDQYYyae9HFXRbg3b4f3Lw=";
-+
-+  meta = with lib; {
-+    description = "A command-line utility that takes find-formatted lines and batch renames them.";
-+    homepage = "https://github.com/robenkleene/ren-find";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ philiptaron ];
-+    mainProgram = "ren";
-+  };
-+}
+it's also pretty tough to get a `build*Package` helper to work under all the same edge cases that `stdenv.mkDerivation` covers. package splicing and overriding are the usual problem makers, and then `build*Package (finalAttrs: { ... })` is an idiom lots of these outright don't support.
+
+anyway, i'm sure there's been more detailed discussion around what i just wrote before in nixpkgs, but i don't know where that would be :( the closest i could find is [this discussion](https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1627467997) when zig was considering a `buildZigPackage` helper. might be worth pinging some of the more experienced maintainers from that thread on this if we're split.

@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.45 -> 0.1.47
-Date: Mon, 11 Mar 2024 05:57:10 +0000
-Message-ID: <294883.r1926979789@nixpkgs.nixlore.dev>
-In-Reply-To: <294883@nixpkgs.nixlore.dev>
-References: <294883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.14.15 -> 0.14.16
+Date: Mon, 11 Mar 2024 05:57:13 +0000
+Message-ID: <294857.r1926979841@nixpkgs.nixlore.dev>
+In-Reply-To: <294857@nixpkgs.nixlore.dev>
+References: <294857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294883#pullrequestreview-1926979789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294857#pullrequestreview-1926979841
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

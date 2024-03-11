@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy: 10.2.3 -> 10.2.4
-Date: Mon, 11 Mar 2024 10:48:17 +0000
-Message-ID: <294485.merged.1710154097@nixpkgs.nixlore.dev>
-In-Reply-To: <294485@nixpkgs.nixlore.dev>
-References: <294485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 1.10.59 -> 1.10.60
+Date: Mon, 11 Mar 2024 10:48:21 +0000
+Message-ID: <294115.r1927505655@nixpkgs.nixlore.dev>
+In-Reply-To: <294115@nixpkgs.nixlore.dev>
+References: <294115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294485
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294115#pullrequestreview-1927505655
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b44fde38c317449b94a7daa529d11f540058dd7.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

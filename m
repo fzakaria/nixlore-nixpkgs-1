@@ -1,15 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] projectlibre: make deterministic and clean up
-Date: Mon, 11 Mar 2024 19:11:24 +0000
-Message-ID: <294958.r1928894863@nixpkgs.nixlore.dev>
-In-Reply-To: <294958@nixpkgs.nixlore.dev>
-References: <294958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.96 -> 0.97
+Date: Mon, 11 Mar 2024 19:12:40 +0000
+Message-ID: <295048.rc1520298378@nixpkgs.nixlore.dev>
+In-Reply-To: <295048.patch.4162c6799940@nixpkgs.nixlore.dev>
+References: <295048@nixpkgs.nixlore.dev> <295048.patch.4162c6799940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294958#pullrequestreview-1928894863
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295048#discussion_r1520298378
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split in two commits, so we can easily see what is making the build deterministic, and what is clean up.
+> diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
+> @@ -49,12 +49,15 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    installCheckPhase = ''
+>      runHook preInstallCheck
+> -    test "$($out/bin/got --version)" = "${finalAttrs.pname} ${finalAttrs.version}"
+> +    test "$($out/bin/got --version)" = "got ${finalAttrs.version}"
+
+Mental note: there are version test templates in ~~nixosTests~~ `testers.testVersion`.

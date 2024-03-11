@@ -1,17 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "b-eyselein" <b-eyselein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ondsel: init at 2024.1.0
-Date: Mon, 11 Mar 2024 09:59:51 +0000
-Message-ID: <284996.c1988026904@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 10:20:37 +0000
+Message-ID: <284996.c1988066030@nixpkgs.nixlore.dev>
 In-Reply-To: <284996@nixpkgs.nixlore.dev>
 References: <284996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996#issuecomment-1988026904
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996#issuecomment-1988066030
+X-GitHub-Login: b-eyselein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've had a look and the crash looks like it's related to Mesa being too recent. After debugging it myself, I've also found [Ondsel-Development/FreeCAD#25](https://github.com/Ondsel-Development/FreeCAD/issues/25) which also hints at Mesa.
+There is an option `extraPkgs` for `appimageTools.wrapType2` that is probably what we've got to use. But the default mesa version on `nixos-stable` (23.11) is `23.1.9`, while some comments on the issue claim that `23.2.1-2` works...
 
-Could we use an older mesa for the package? How would that be passed to `appimageTools.wrapType2` ?
+As far as I can tell we'd also have to build mesa ourselves to get an older version, which seems a bit excessive...

@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: add doc about nm profiles interaction with resolvconf
-Date: Mon, 11 Mar 2024 12:01:43 +0000
-Message-ID: <294956.r1927643441@nixpkgs.nixlore.dev>
-In-Reply-To: <294956@nixpkgs.nixlore.dev>
-References: <294956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpnote: init at 1.23.9
+Date: Mon, 11 Mar 2024 12:06:00 +0000
+Message-ID: <294931.c1988288954@nixpkgs.nixlore.dev>
+In-Reply-To: <294931@nixpkgs.nixlore.dev>
+References: <294931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294956#pullrequestreview-1927643441
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294931#issuecomment-1988288954
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+@drupol Thank you for your help.

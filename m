@@ -1,49 +1,77 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbson: drop in favor of mongoc
-Date: Mon, 11 Mar 2024 20:53:54 +0000
-Message-ID: <295115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbson: drop in favor of mongoc
+Date: Mon, 11 Mar 2024 20:53:55 +0000
+Message-ID: <295115.patch.fa1e6ab42321@nixpkgs.nixlore.dev>
+In-Reply-To: <295115@nixpkgs.nixlore.dev>
+References: <295115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295115/commits/fa1e6ab423213af5c3f37f8da1aca6f2c29ff676
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`libbson` is provided by `mongoc` for a while now (~ 4 years) and having an independant package does not seem to be needed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`libbson` is provided by `mongoc` for a while now (~ 4 years) and having
+an independant package does not seem to be needed.
 ---
+ .../development/libraries/libbson/default.nix | 23 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libbson/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295115
-base-commit: 48dbdff7aab3fb4a856a9952dde3be3caab1cc68
+diff --git a/pkgs/development/libraries/libbson/default.nix b/pkgs/development/libraries/libbson/default.nix
+deleted file mode 100644
+index e03d7c194847..000000000000
+--- a/pkgs/development/libraries/libbson/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ fetchFromGitHub, perl, lib, stdenv, cmake }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libbson";
+-  version = "1.9.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "mongodb";
+-    repo = "libbson";
+-    rev = version;
+-    sha256 = "16rmzxhhmbvhp4q6qac5j9c74z2pcg5raag5w16mynzikdd2l05b";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ perl ];
+-
+-  meta = with lib; {
+-    description = "A C Library for parsing, editing, and creating BSON documents";
+-    homepage = "https://github.com/mongodb/libbson";
+-    license = licenses.asl20;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9bcce581f6fd..d5107bbf9b6c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -553,6 +553,7 @@ mapAliases ({
+   libayatana-appindicator-gtk3 = libayatana-appindicator; # Added 2022-10-18
+   libbencodetools = bencodetools; # Added 2022-07-30
+   libbpf_1 = libbpf; # Added 2022-12-06
++  libbson = mongoc; # Added 2024-03-11
+   libcap_pam = throw "'libcap_pam' has been replaced with 'libcap'"; # Converted to throw 2023-09-10
+   libclc = llvmPackages_latest.libclc; # Added 2023-10-28
+   libgme = game-music-emu; # Added 2022-07-20
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a8b324d91da..6fec9f405927 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22186,8 +22186,6 @@ with pkgs;
+ 
+   libbs2b = callPackage ../development/libraries/audio/libbs2b { };
+ 
+-  libbson = callPackage ../development/libraries/libbson { };
+-
+   libbytesize = callPackage ../development/libraries/libbytesize { };
+ 
+   libcaca = callPackage ../development/libraries/libcaca { };

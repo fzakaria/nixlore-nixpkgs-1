@@ -1,29 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastqc: init at 0.12.1
-Date: Mon, 11 Mar 2024 09:09:59 +0000
-Message-ID: <294891.rc1519360230@nixpkgs.nixlore.dev>
-In-Reply-To: <294891.patch.00af52229ec3@nixpkgs.nixlore.dev>
-References: <294891@nixpkgs.nixlore.dev> <294891.patch.00af52229ec3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.axis: 52 -> 53
+Date: Mon, 11 Mar 2024 09:10:41 +0000
+Message-ID: <294924.r1927278961@nixpkgs.nixlore.dev>
+In-Reply-To: <294924@nixpkgs.nixlore.dev>
+References: <294924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294891#discussion_r1519360230
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294924#pullrequestreview-1927278961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastqc/package.nix b/pkgs/by-name/fa/fastqc/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    mkdir -p $out/share/{applications,icons}
-> +    # Freedesktop doesn't support windows ICO files. Use imagemagick to convert it to PNG
-> +    convert $out/FastQC/fastqc_icon.ico $out/share/icons/fastqc.png
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  fixupPhase = ''
+Approved.
 
-```suggestion
-  preFixup = ''
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

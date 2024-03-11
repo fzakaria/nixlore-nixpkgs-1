@@ -1,19 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eio:_0.15_=E2=86=92_1.0?=
-Date: Mon, 11 Mar 2024 07:45:05 +0000
-Message-ID: <294918.r1927102331@nixpkgs.nixlore.dev>
-In-Reply-To: <294918@nixpkgs.nixlore.dev>
-References: <294918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.6 -> 0.12.9
+Date: Mon, 11 Mar 2024 07:46:25 +0000
+Message-ID: <294907.c1987801295@nixpkgs.nixlore.dev>
+In-Reply-To: <294907@nixpkgs.nixlore.dev>
+References: <294907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294918#pullrequestreview-1927102331
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294907#issuecomment-1987801295
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, from what I can tell there are no breaking changes in this release
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+@aanderse It' great that this is working now, but I do not understand why? Did you fix something in the code?

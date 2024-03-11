@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varia: init at 2024.2.29-2
-Date: Mon, 11 Mar 2024 19:19:15 +0000
-Message-ID: <294870.merged.1710184755@nixpkgs.nixlore.dev>
-In-Reply-To: <294870@nixpkgs.nixlore.dev>
-References: <294870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
+Date: Mon, 11 Mar 2024 19:21:08 +0000
+Message-ID: <294933.rc1520307975@nixpkgs.nixlore.dev>
+In-Reply-To: <294933.rc1520113335@nixpkgs.nixlore.dev>
+References: <294933@nixpkgs.nixlore.dev> <294933.rc1520113335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294870
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#discussion_r1520307975
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e16d9a1782c7e5aaba8de96cbc42d6f47ac5fd72.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -968,6 +968,26 @@ let
+> [...]
+> +          hash = "sha256-TrDaUOwHG68V/BY8tIBYkx4AbxyGLI3vDhgP0H1TECE=";
+> +        };
+> +    });
+> +    in old.arrow.overrideAttrs (attrs: {
+> +      postPatch = ''
+> +        patchShebangs configure
+> +      '';
+> +      nativeBuildInputs = attrs.nativeBuildInputs ++ [
+
+thanks!

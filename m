@@ -1,15 +1,20 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasmashell needs long to start (Plasma6)
-Date: Tue, 12 Mar 2024 09:36:01 +0000
-Message-ID: <294595.c1991175627@nixpkgs.nixlore.dev>
-In-Reply-To: <294595@nixpkgs.nixlore.dev>
-References: <294595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprcursor: init at 0.1.4
+Date: Tue, 12 Mar 2024 09:37:06 +0000
+Message-ID: <294648.r1930548566@nixpkgs.nixlore.dev>
+In-Reply-To: <294648@nixpkgs.nixlore.dev>
+References: <294648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294595#issuecomment-1991175627
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294648#pullrequestreview-1930548566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did something change at the NixOS printer Options in last time? Or does Plasma6 Handel them different then Plasma5?
+Approved.
+
+Thanks !
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

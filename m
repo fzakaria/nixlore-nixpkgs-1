@@ -1,13 +1,13 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Tue, 12 Mar 2024 13:14:18 +0000
-Message-ID: <286134.rc1521444274@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 13:18:45 +0000
+Message-ID: <286134.rc1521451834@nixpkgs.nixlore.dev>
 In-Reply-To: <286134.rc1521357417@nixpkgs.nixlore.dev>
 References: <286134@nixpkgs.nixlore.dev> <286134.rc1521357417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1521444274
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1521451834
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    dotnet_8 = makeDotnet (callPackage ./8 { bootstrapSdk = dotnet_8_0_102-bin.sdk; });
 > +    dotnet_9 = makeDotnet (callPackage ./9 {});
 
-I mean, according to what omajid said:
-
-> The LICENSE file for the linux SDK tarballs, as far as I am aware, is not the proprietary EULA.
-
-We don't need to worry about that since we only handle mac and linux, if we handled windows then that'd be a concern.
-
-I just downloaded every runtime, SDK and ASP.NET Core runtime tarball from MS for the latest versions of .NET 6, 7 and 8 and am reading through the licenses and I don't see any proprietary ones so far.
+Ah, okay, maybe we should close that then.

@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gimpPlugins.gap
-Date: Tue, 12 Mar 2024 08:21:04 +0000
-Message-ID: <294707.c1991016294@nixpkgs.nixlore.dev>
-In-Reply-To: <294707@nixpkgs.nixlore.dev>
-References: <294707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.76 -> 1.77.1
+Date: Tue, 12 Mar 2024 08:28:08 +0000
+Message-ID: <295017.r1930390024@nixpkgs.nixlore.dev>
+In-Reply-To: <295017@nixpkgs.nixlore.dev>
+References: <295017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294707#issuecomment-1991016294
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295017#pullrequestreview-1930390024
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I accidentally based my PR off an older revision which didn't include an updated binutils yet.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

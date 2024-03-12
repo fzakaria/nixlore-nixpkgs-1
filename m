@@ -1,51 +1,45 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "panda2134" <me@panda2134.site>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ammonite: 2.5.3 -> 3.0.0-M1
-Date: Tue, 12 Mar 2024 08:20:15 +0000
-Message-ID: <295252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ammonite: 2.5.3 -> 3.0.0-M1
+Date: Tue, 12 Mar 2024 08:20:16 +0000
+Message-ID: <295252.patch.980f694ee1f1@nixpkgs.nixlore.dev>
+In-Reply-To: <295252@nixpkgs.nixlore.dev>
+References: <295252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295252/commits/980f694ee1f123ca9c17a6af5ec663368ef689a8
 X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://ammonite.io/#3.0.0-M1
-
-This fix the error on compiling expressions. Closes NixOS/nixpkgs#295241
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This update breaks binary compatibility with ammonite 2.5.x.
 ---
+ pkgs/development/tools/ammonite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295252
-base-commit: 1f5f9e74798c8b1743cd464e45f6746ed2a6fa7c
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index 39f69f402b94..aa38d17cda6b 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -7,7 +7,7 @@ let
+   common = { scalaVersion, sha256 }:
+     stdenv.mkDerivation rec {
+       pname = "ammonite";
+-      version = "2.5.3";
++      version = "3.0.0-M1";
+ 
+       src = fetchurl {
+         url =
+@@ -82,10 +82,10 @@ let
+ in {
+   ammonite_2_12 = common {
+     scalaVersion = "2.12";
+-    sha256 = "sha256-Iov55ohFjcGhur5UEng7aAZJPVua1H/JaKKW6OKS6Zg=";
++    sha256 = "sha256-SlweOVHudknbInM4rfEPJ9bLd3Z/EImLhVLzeKfjfMQ=";
+   };
+   ammonite_2_13 = common {
+     scalaVersion = "2.13";
+-    sha256 = "sha256-dzUhKUQDHrYZ4WyCk4z4CTxb6vK05qfApR/WPOwhA5s=";
++    sha256 = "sha256-2BydXmF6AkWDdG5rbRLD2I/6z3w3UD0dCd5Tp+3lU7c=";
+   };
+ }

@@ -1,50 +1,64 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glider: init at 0.16.3
-Date: Tue, 12 Mar 2024 04:41:03 +0000
-Message-ID: <295219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glider: init at 0.16.3
+Date: Tue, 12 Mar 2024 04:41:04 +0000
+Message-ID: <295219.patch.e0a91b293b73@nixpkgs.nixlore.dev>
+In-Reply-To: <295219@nixpkgs.nixlore.dev>
+References: <295219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295219/commits/e0a91b293b735f8485dd68ee7be277dae328d9f1
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add https://github.com/nadoo/glider
-
-related https://github.com/NixOS/nixpkgs/issues/287770
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: lolbinarycat <dogedoge61+github@gmail.com>
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ pkgs/by-name/gl/glider/package.nix | 37 ++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/gl/glider/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295219
-base-commit: 45a89f4ea3ccb6dc08b06f746a968992464d410f
+diff --git a/pkgs/by-name/gl/glider/package.nix b/pkgs/by-name/gl/glider/package.nix
+new file mode 100644
+index 000000000000..55304ada4c98
+--- /dev/null
++++ b/pkgs/by-name/gl/glider/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++buildGoModule rec {
++  pname = "glider";
++  version = "0.16.3";
++
++  src = fetchFromGitHub {
++    owner = "nadoo";
++    repo = "glider";
++    rev = "v${version}";
++    hash = "sha256-nM6jKFqyaxZbn0wyEt0xy9uTu9JyLRfGTNsGPTQOXQw=";
++  };
++
++  vendorHash = "sha256-PGIBBop/waZDeQvW7iSi/AzLye/4t7nNXjX8zJsS2eo=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  postInstall = ''
++    substituteInPlace systemd/glider@.service \
++      --replace-fail "/usr/bin/glider" "$out/bin/glider"
++    install -Dm444 -t "$out/lib/systemd/system/" systemd/glider@.service
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/nadoo/glider";
++    description = "Forward proxy with multiple protocols support";
++    license = licenses.gpl3Only;
++    mainProgram = "glider";
++    maintainers = with maintainers; [ oluceps ];
++    platforms = platforms.linux;
++  };
++}

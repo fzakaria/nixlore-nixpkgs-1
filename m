@@ -1,27 +1,41 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Lomiri shell package, modules & tests: init
-Date: Tue, 12 Mar 2024 12:59:23 +0000
-Message-ID: <292872.rc1521421990@nixpkgs.nixlore.dev>
-In-Reply-To: <292872.rc1521414122@nixpkgs.nixlore.dev>
-References: <292872@nixpkgs.nixlore.dev> <292872.rc1521414122@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 17:45:53 +0000
+Message-ID: <292872.rc1521890975@nixpkgs.nixlore.dev>
+In-Reply-To: <292872.rc1521407705@nixpkgs.nixlore.dev>
+References: <292872@nixpkgs.nixlore.dev> <292872.rc1521407705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872#discussion_r1521421990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872#discussion_r1521890975
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/applications/morph-browser/default.nix b/pkgs/desktops/lomiri/applications/morph-browser/default.nix
-> @@ -56,9 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
+> @@ -0,0 +1,288 @@
 > [...]
-> -    # Don't use absolute paths in desktop file
-> +    # We normally don't want to use absolute paths in desktop file, but this one is special
-> +    # There appears to be some issue in lomiri-app-launch's lookup of relative Icon entries (while lomiri is starting up?)
-> +    # that makes the session segfault.
-> +    # As a compromise, hardcode /run/current-system
->      substituteInPlace src/app/webbrowser/morph-browser.desktop.in.in \
-> -      --replace 'Icon=@CMAKE_INSTALL_FULL_DATADIR@/morph-browser/morph-browser.svg' 'Icon=morph-browser' \
-> +      --replace 'Icon=@CMAKE_INSTALL_FULL_DATADIR@/morph-browser/morph-browser.svg' 'Icon=/run/current-system/sw/share/icons/hicolor/scalable/apps/morph-browser.svg' \
+> +    #substituteInPlace plugins/AccountsService/CMakeLists.txt \
+> +    #  --replace-fail 'CMAKE_INSTALL_DATADIR' 'CMAKE_INSTALL_FULL_DATADIR'
+> +
+> +    # NixOS-ify
+> +
+> +    # Use Nix flake instead of Canonical's Ubuntu logo
+> +    rm qml/Launcher/graphics/home.svg
+> +    ln -s ${./lomiri-launcher-logo.svg} qml/Launcher/graphics/home.svg
 
-I was told that we don't want to refer to `$out` in desktop files, because some environments may copy them to separate locations and the path references would become stale. I.e., I think Pantheon made a `~/.config/autostart/` with copies of various desktop files.
+Ah right. Using `${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg` *works*, but the icon is displayed abit squished.
+
+![image](https://github.com/NixOS/nixpkgs/assets/23431373/2b79c950-9a6c-4a7e-97f8-bb0c9c0b92f2)
+
+This is because none of the snowflake graphics have correct dimensions. They should all have widths that are equal to their heights & the XDG icon directories they're in, but none of them have that.
+
+https://github.com/NixOS/nixos-artwork/issues/42
+
+```
+/nix/store/9v1j72wdckazf1301lag60kapx0zcxcv-nixos-icons-2021-02-24/share/icons/hicolor/32x32/apps/nix-snowflake-white.png PNG 32x28 32x28+0+0 8-bit Grayscale Gray 929B 0.000u 0:00.000
+/nix/store/9v1j72wdckazf1301lag60kapx0zcxcv-nixos-icons-2021-02-24/share/icons/hicolor/128x128/apps/nix-snowflake-white.png PNG 128x111 128x111+0+0 8-bit Grayscale Gray 4159B 0.000u 0:00.000
+/nix/store/9v1j72wdckazf1301lag60kapx0zcxcv-nixos-icons-2021-02-24/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg SVG 535x464 535x464+0+0 16-bit sRGB 6695B 0.000u 0:00.007
+```
+
+I guess having it squished would be fine, but it just really bothered me to look at that all the time…

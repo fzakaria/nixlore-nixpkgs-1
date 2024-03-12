@@ -1,169 +1,54 @@
-From: "yunfachi" <yunfachi@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/uni-sync: init
-Date: Tue, 12 Mar 2024 07:11:21 +0000
-Message-ID: <295236.patch.05901fbaec6e@nixpkgs.nixlore.dev>
-In-Reply-To: <295236@nixpkgs.nixlore.dev>
-References: <295236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualboxGuestAdditions: fix location of vboxclient.desktop
+Date: Tue, 12 Mar 2024 07:12:31 +0000
+Message-ID: <295237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295236/commits/05901fbaec6e00f9841f62da4bbd72b68096f763
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295237
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2405.section.md   |   2 +
- nixos/modules/hardware/uni-sync.nix           | 117 ++++++++++++++++++
- nixos/modules/module-list.nix                 |   1 +
- 3 files changed, 120 insertions(+)
- create mode 100644 nixos/modules/hardware/uni-sync.nix
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 0905337de94d..60e304f3b385 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -113,6 +113,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - [Mealie](https://nightly.mealie.io/), a self-hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in NuxtJS for a pleasant user experience for the whole family. Available as [services.mealie](#opt-services.mealie.enable)
- 
-+- [Uni-Sync](https://github.com/EightB1ts/uni-sync), a synchronization tool for Lian Li Uni Controllers. Available as [hardware.uni-sync](#opt-hardware.uni-sync.enable)
-+
- ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/hardware/uni-sync.nix b/nixos/modules/hardware/uni-sync.nix
-new file mode 100644
-index 000000000000..69411619bc94
---- /dev/null
-+++ b/nixos/modules/hardware/uni-sync.nix
-@@ -0,0 +1,117 @@
-+{ config
-+, lib
-+, pkgs
-+, ...
-+}:
-+with lib; let
-+  cfg = config.hardware.uni-sync;
-+in
-+{
-+  meta.maintainers = with maintainers; [ yunfachi ];
-+
-+  options.hardware.uni-sync = {
-+    enable = mkEnableOption (mdDoc "udev rules and software for Lian Li Uni Controllers");
-+    package = mkPackageOption pkgs "uni-sync" { };
-+
-+    devices = mkOption {
-+      default = [ ];
-+      example = literalExpression ''
-+        [
-+          {
-+            device_id = "VID:1111/PID:11111/SN:1111111111";
-+            sync_rgb = true;
-+            channels = [
-+              {
-+                mode = "PWM";
-+              }
-+              {
-+                mode = "Manual";
-+                speed = 100;
-+              }
-+              {
-+                mode = "Manual";
-+                speed = 54;
-+              }
-+              {
-+                mode = "Manual";
-+                speed = 0;
-+              }
-+            ];
-+          }
-+          {
-+            device_id = "VID:1010/PID:10101/SN:1010101010";
-+            sync_rgb = false;
-+            channels = [
-+              {
-+                mode = "Manual";
-+                speed = 0;
-+              }
-+            ];
-+          }
-+        ]
-+      '';
-+      description = mdDoc "List of controllers with their configurations.";
-+      type = types.listOf (types.submodule {
-+        options = {
-+          device_id = mkOption {
-+            type = types.str;
-+            example = "VID:1111/PID:11111/SN:1111111111";
-+            description = mdDoc "Unique device ID displayed at each startup.";
-+          };
-+          sync_rgb = mkOption {
-+            type = types.bool;
-+            default = false;
-+            example = true;
-+            description = mdDoc "Enable ARGB header sync.";
-+          };
-+          channels = mkOption {
-+            default = [ ];
-+            example = literalExpression ''
-+              [
-+                {
-+                  mode = "PWM";
-+                }
-+                {
-+                  mode = "Manual";
-+                  speed = 100;
-+                }
-+                {
-+                  mode = "Manual";
-+                  speed = 54;
-+                }
-+                {
-+                  mode = "Manual";
-+                  speed = 0;
-+                }
-+              ]
-+            '';
-+            description = mdDoc "List of channels connected to the controller.";
-+            type = types.listOf (types.submodule {
-+              options = {
-+                mode = mkOption {
-+                  type = types.enum [ "Manual" "PWM" ];
-+                  default = "Manual";
-+                  example = "PWM";
-+                  description = mdDoc "\"PWM\" to enable PWM sync. \"Manual\" to set speed.";
-+                };
-+                speed = mkOption {
-+                  type = types.int;
-+                  default = "50";
-+                  example = "100";
-+                  description = mdDoc "Fan speed as percentage (clamped between 0 and 100).";
-+                };
-+              };
-+            });
-+          };
-+        };
-+      });
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.etc."uni-sync/uni-sync.json".text = mkIf (cfg.devices != [ ]) (builtins.toJSON { configs = cfg.devices; });
-+
-+    environment.systemPackages = [ cfg.package ];
-+    services.udev.packages = [ cfg.package ];
-+  };
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 41e369ac1c65..b0b188f98387 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -98,6 +98,7 @@
-   ./hardware/tuxedo-keyboard.nix
-   ./hardware/ubertooth.nix
-   ./hardware/uinput.nix
-+  ./hardware/uni-sync.nix
-   ./hardware/usb-modeswitch.nix
-   ./hardware/usb-storage.nix
-   ./hardware/video/amdgpu-pro.nix
+Move vboxclient.desktop from $out/share/autostart/ to
+$out/etc/xdg/autostart/. This allows desktop environment autostart logic
+to run VBoxClient-all, which is required for shared clipboard
+functionality.
+
+Fixes #89923.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295237
+base-commit: b66921e3af3a61bc269d1ed805fc8092e5c96394

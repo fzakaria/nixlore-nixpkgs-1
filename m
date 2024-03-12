@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.18.3.1 -> 0.18.3.2
-Date: Tue, 12 Mar 2024 18:23:29 +0000
-Message-ID: <295381.c1992288901@nixpkgs.nixlore.dev>
-In-Reply-To: <295381@nixpkgs.nixlore.dev>
-References: <295381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpl: 1.15.5 -> 1.15.6
+Date: Tue, 12 Mar 2024 18:24:46 +0000
+Message-ID: <295109.merged.1710267886@nixpkgs.nixlore.dev>
+In-Reply-To: <295109@nixpkgs.nixlore.dev>
+References: <295109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295381#issuecomment-1992288901
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295109
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build monero-cli monero-gui
+Merged into master as c1fb7a13284ce740b3307dc5e47bddce4ff7c90b.

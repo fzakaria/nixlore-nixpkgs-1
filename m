@@ -1,17 +1,23 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corerad: 1.2.2 -> 1.3.0
-Date: Tue, 12 Mar 2024 19:45:04 +0000
-Message-ID: <295391.r1932237720@nixpkgs.nixlore.dev>
-In-Reply-To: <295391@nixpkgs.nixlore.dev>
-References: <295391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polkit: 123 -> 124
+Date: Tue, 12 Mar 2024 19:46:11 +0000
+Message-ID: <295087.rc1522030770@nixpkgs.nixlore.dev>
+In-Reply-To: <295087.rc1520309744@nixpkgs.nixlore.dev>
+References: <295087@nixpkgs.nixlore.dev> <295087.rc1520309744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295391#pullrequestreview-1932237720
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#discussion_r1522030770
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -58,6 +57,12 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
+>        sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
+>      })
+> +
+> +    # FIXME: Fixes build for version 124, remove after next release
 
-Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
+Upstream didn't like the patch, so I instead followed you suggestion and used the switched to the pkg-config environment variables to work around the broken meson option. Think this might ready now. :)

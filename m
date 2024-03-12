@@ -1,19 +1,29 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
-Date: Tue, 12 Mar 2024 04:04:14 +0000
-Message-ID: <292632.c1990189146@nixpkgs.nixlore.dev>
-In-Reply-To: <292632@nixpkgs.nixlore.dev>
-References: <292632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
+Date: Tue, 12 Mar 2024 05:14:09 +0000
+Message-ID: <292667.rc1520862707@nixpkgs.nixlore.dev>
+In-Reply-To: <292667.rc1519961726@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev> <292667.rc1519961726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-1990189146
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1520862707
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can people affected by this please test #292748 ?
+> diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +let
+> +  gitCommit = "a2a0b89b6c8c612dca5ed9ed8a68db8a07f68bc0";
+> +  gitShort = builtins.substring 0 7 gitCommit;
+> +in
+> +
+> +stdenv.mkDerivation {
+> +  pname = "rkbin";
+> +  version = "2024.02.22-${gitShort}";
 
-I'm still plagued by this issue, neither installing kcmutils nor the nuke script functions on my system (My lock file has nixpkgs at 73d699a6ff1e83df3fd6c1e60931e13667b8ae14). Anytime I rebuild my system with `nixos-rebuild switch` or `nixos-rebuild test`, it refreshes the list but I can't click on any of the icons and no apps open until either I restart the system or log out. Even the icons pinned to my task manager disappear aswell
+It'd be unstable-2024-02-22 (dashes), or that as a suffix if theres a tag that makes any sense (didn't check).
 
- My flake: https://github.com/NovaViper/NixConfig
+See https://github.com/NixOS/nixpkgs/blob/6e72ac6e54d890e4e25116fece328f0b336c3416/pkgs/README.md?plain=1#L355 and the lines below.

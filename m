@@ -1,17 +1,31 @@
-From: "b-eyselein" <b-eyselein@users.noreply.github.com>
+From: "panda2134" <panda2134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ondsel: init at 2024.1.0
-Date: Mon, 11 Mar 2024 10:20:37 +0000
-Message-ID: <284996.c1988066030@nixpkgs.nixlore.dev>
-In-Reply-To: <284996@nixpkgs.nixlore.dev>
-References: <284996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix remote development server
+Date: Tue, 12 Mar 2024 16:53:57 +0000
+Message-ID: <284857.rc1521819287@nixpkgs.nixlore.dev>
+In-Reply-To: <284857.rc1498402041@nixpkgs.nixlore.dev>
+References: <284857@nixpkgs.nixlore.dev> <284857.rc1498402041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996#issuecomment-1988066030
-X-GitHub-Login: b-eyselein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857#discussion_r1521819287
+X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an option `extraPkgs` for `appimageTools.wrapType2` that is probably what we've got to use. But the default mesa version on `nixos-stable` (23.11) is `23.1.9`, while some comments on the issue claim that `23.2.1-2` works...
+> diff --git a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
+> @@ -1,17 +1,36 @@
+> [...]
+>   fi
+>  
+> +-if [ $REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS -eq 1 ]; then
+>  +REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=0
+>  +
+> - if [ $REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS -eq 1 ]; then
+> ++if false; then
+>     SELFCONTAINED_LIBS="$REMOTE_DEV_SERVER_DIR/selfcontained/lib"
 
-As far as I can tell we'd also have to build mesa ourselves to get an older version, which seems a bit excessive...
+> Yeah, the fact that they all have different launcher scripts makes this harder than it has to be....
+> 
+> I wonder if you could replace the current patch with one that just disables the problematic fontconfig section, and then use a wrapper to set `REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=0` by default.
+
+This variable (`REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS`) is assigned within the script, so I guess a wrapper would not help here.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] gleam: 1.0.0 backport
-Date: Tue, 12 Mar 2024 03:11:14 +0000
-Message-ID: <294815.c1989970924@nixpkgs.nixlore.dev>
-In-Reply-To: <294815@nixpkgs.nixlore.dev>
-References: <294815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.7.6 -> 2.7.7
+Date: Tue, 12 Mar 2024 04:53:46 +0000
+Message-ID: <294880.merged.1710219226@nixpkgs.nixlore.dev>
+In-Reply-To: <294880@nixpkgs.nixlore.dev>
+References: <294880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294815#issuecomment-1989970924
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294880
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gleam-1-0-release-overlay/41199/2
+Merged into master as 6e72ac6e54d890e4e25116fece328f0b336c3416.

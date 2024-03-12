@@ -1,36 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "xinyifly" <xinyifly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-ssh: Add authorizedKeyFiles option
-Date: Mon, 11 Mar 2024 21:42:52 +0000
-Message-ID: <277759.c1989497808@nixpkgs.nixlore.dev>
-In-Reply-To: <277759@nixpkgs.nixlore.dev>
-References: <277759@nixpkgs.nixlore.dev>
+Subject: Re: Waybar not displayed in Sway after upgraded to 23.11
+Date: Tue, 12 Mar 2024 16:10:34 +0000
+Message-ID: <278004.c1992026419@nixpkgs.nixlore.dev>
+In-Reply-To: <278004@nixpkgs.nixlore.dev>
+References: <278004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277759#issuecomment-1989497808
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278004#issuecomment-1992026419
+X-GitHub-Login: xinyifly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This needs an implementation for systemd initrd as well. You can see the logic for initrd-ssh for systemd lower in the file.
+@Aleksanaa Thank you for your clue of race condition, which inspired me checked failed systemd user units, I found that `systemctl --user status xdg-desktop-portal-wlr.service` is complaining:
 
-I'm still unsure how the systemd implementation works here. By default, in the systemd implementation, authorizedKeys get copied into `/etc/ssh/authorized_keys.d/root` but where is this defined?
-
-probably in `nixos/modules/services/networking/ssh/sshd.nix`? there is this part which looks like it's producing the file in the initrd:
 ```
-  authKeysFiles = let
-    mkAuthKeyFile = u: nameValuePair "ssh/authorized_keys.d/${u.name}" {
-      mode = "0444";
-      source = pkgs.writeText "${u.name}-authorized_keys" ''
-        ${concatStringsSep "\n" u.openssh.authorizedKeys.keys}
-        ${concatMapStrings (f: readFile f + "\n") u.openssh.authorizedKeys.keyFiles}
-      '';
-    };
-    usersWithKeys = attrValues (flip filterAttrs config.users.users (n: u:
-      length u.openssh.authorizedKeys.keys != 0 || length u.openssh.authorizedKeys.keyFiles != 0
-    ));
-  in listToAttrs (map mkAuthKeyFile usersWithKeys);
+Mar 12 23:57:13 t8 systemd[2511]: Starting Portal service (wlroots implementation)...
+Mar 12 23:57:13 t8 xdg-desktop-portal-wlr[25131]: 2024/03/12 23:57:13 [ERROR] - pipewire: couldn't connect to context
+Mar 12 23:57:13 t8 xdg-desktop-portal-wlr[25131]: 2024/03/12 23:57:13 [ERROR] - xdpw: failed to initialize screencast
+Mar 12 23:57:13 t8 xdg-desktop-portal-wlr[25131]: 'impl->enter_count > 0' failed at ../spa/plugins/support/loop.c:362 loop_leave()
 ```
-probably `u.openssh.authorizedKeys.keys` includes the `boot.initrd.network.ssh.authorizedKeys` somehow?
 
-how to link `u.openssh.authorizedKeys.keyFiles` with my new option `authorizedKeyFiles`?
+And finally found adding `services.pipewire.enable = true;` to `configuration.nix` solved this issue.

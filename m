@@ -1,24 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hpfeeds: init at 3.1.0
-Date: Tue, 12 Mar 2024 08:50:08 +0000
-Message-ID: <294581.rc1521071812@nixpkgs.nixlore.dev>
-In-Reply-To: <294581.patch.5d39c18634f5@nixpkgs.nixlore.dev>
-References: <294581@nixpkgs.nixlore.dev> <294581.patch.5d39c18634f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: 6.7.0 -> 6.7.1
+Date: Tue, 12 Mar 2024 08:56:10 +0000
+Message-ID: <294671.merged.1710233770@nixpkgs.nixlore.dev>
+In-Reply-To: <294671@nixpkgs.nixlore.dev>
+References: <294671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294581#discussion_r1521071812
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294671
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15784,6 +15784,11 @@
->      githubId = 5636;
->      name = "Steve Purcell";
->    };
-> +  purefns = {
-
-Please split into 2 commits:
-* maintainers: add purefns
-* hpfeeds: init at 3.1.0
+Merged into master as a35c3d443236cf60f41afd2c60ab3b684fc5feb7.

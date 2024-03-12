@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasmashell needs long to start (Plasma6)
+Subject: Re: [PATCH 0/4] primecount, primesieve: refactor
 Date: Tue, 12 Mar 2024 19:20:56 +0000
-Message-ID: <294595.c1992375135@nixpkgs.nixlore.dev>
-In-Reply-To: <294595@nixpkgs.nixlore.dev>
-References: <294595@nixpkgs.nixlore.dev>
+Message-ID: <294869.merged.1710271256@nixpkgs.nixlore.dev>
+In-Reply-To: <294869@nixpkgs.nixlore.dev>
+References: <294869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294595#issuecomment-1992375135
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294869
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this maybe https://bugs.kde.org/show_bug.cgi?id=482267?
+Merged into master as 1040e5688c4e7dd1eeb9a29504b4516dff7f79fb.

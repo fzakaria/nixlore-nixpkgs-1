@@ -1,56 +1,51 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "panda2134" <panda2134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrdp: 0.9.24 -> 0.9.25, xorgxrdp: 0.9.19 -> 0.9.20
-Date: Tue, 12 Mar 2024 08:06:13 +0000
-Message-ID: <295249.patch.83af57b6b734@nixpkgs.nixlore.dev>
-In-Reply-To: <295249@nixpkgs.nixlore.dev>
-References: <295249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Update ammonite
+Date: Tue, 12 Mar 2024 08:08:17 +0000
+Message-ID: <295250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295249/commits/83af57b6b734fdbfd5dfa72ff0916694fea1e12a
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295250
+X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neutrinolabs/xrdp/releases/tag/v0.9.25
-https://github.com/neutrinolabs/xorgxrdp/releases/tag/v0.9.20
----
- pkgs/applications/networking/remote/xrdp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-index c9f679d9e124..10ad5f8d93fb 100644
---- a/pkgs/applications/networking/remote/xrdp/default.nix
-+++ b/pkgs/applications/networking/remote/xrdp/default.nix
-@@ -22,7 +22,7 @@
- }:
- 
- let
--  version = "0.9.24";
-+  version = "0.9.25";
-   patchedXrdpSrc = applyPatches {
-     patches = [ ./dynamic_config.patch ];
-     name = "xrdp-patched-${version}";
-@@ -31,19 +31,19 @@ let
-       repo = "xrdp";
-       rev = "v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-Kvj72l+jmoad6VgmCYW2KtQAbJMJ8AZjNIYJ5lUNzRM=";
-+      hash = "sha256-XVaNN+sBEACh/yGnCLn9GHszoofWbcyA+Mr6KZMVFB0=";
-     };
-   };
- 
-   xorgxrdp = stdenv.mkDerivation rec {
-     pname = "xorgxrdp";
--    version = "0.9.19";
-+    version = "0.9.20";
- 
-     src = fetchFromGitHub {
-       owner = "neutrinolabs";
-       repo = "xorgxrdp";
-       rev = "v${version}";
--      hash = "sha256-WI1KyJDQkmNHwweZMbNd2KUfawaieoGMDMQfeD12cZs=";
-+      hash = "sha256-cAAWk/GqR5zJmh7EAzX3qJiYNl/RrDWdncdFeqsFIaU=";
-     };
- 
-     nativeBuildInputs = [ pkg-config autoconf automake which libtool nasm ];
+https://ammonite.io/#3.0.0-M1
+
+This fix the error on compiling expressions. Closes NixOS/nixpkgs#295241
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295250
+base-commit: cfd86f964797d68a9f7ff99109b5ef841bdbd94a

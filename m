@@ -1,21 +1,21 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] corretto: fix Darwin build
-Date: Tue, 12 Mar 2024 06:17:44 +0000
-Message-ID: <290808.c1990795947@nixpkgs.nixlore.dev>
-In-Reply-To: <290808@nixpkgs.nixlore.dev>
-References: <290808@nixpkgs.nixlore.dev>
+Subject: Re: Can't login as Admin to MediaWiki
+Date: Tue, 12 Mar 2024 06:59:28 +0000
+Message-ID: <290618.c1990908645@nixpkgs.nixlore.dev>
+In-Reply-To: <290618@nixpkgs.nixlore.dev>
+References: <290618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1990795947
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290618#issuecomment-1990908645
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The particular error you have seems to [stem from mixing SDKs](https://discourse.nixos.org/t/need-help-from-darwin-users-syntax-errors-in-library-frameworks-foundation-framework-headers/30467/2).
+Today I tested the exact same configuration, but added channel **21.11 as nixpkgs2111**, tested that old package
 
-(FYI: Your two links link to `basic.m4` and `toolchain.m4` but it reads like you intended to link to the same file.)
+    services.mediawiki.package = nixpkgs2111.mediawiki;
 
-From the code you linked, some ideas: Maybe run with `--wity-sysroot` (don't know what this would be, though). Do we maybe need `xcode` additionally to `xcbuild`?
+Attempt to login with user **admin** password **correcthorsebatterystaple**
 
-Can you also share your current state (i.e push)?
+Same result as OP. No difference, can't login.

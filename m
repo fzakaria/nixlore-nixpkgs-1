@@ -1,12 +1,12 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] gaugePlugins.go: init at 0.4.0
-Date: Tue, 12 Mar 2024 10:59:43 +0000
-Message-ID: <295283.patch.112d2bfca9b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] gaugePlugins.screenshot: init at 0.2.0
+Date: Tue, 12 Mar 2024 10:59:44 +0000
+Message-ID: <295283.patch.0df6e5ce62e6@nixpkgs.nixlore.dev>
 In-Reply-To: <295283@nixpkgs.nixlore.dev>
 References: <295283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/112d2bfca9b4020b6136c9ca43bc89911be5e4c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/0df6e5ce62e68789c7f22c4cd21b69d239f13795
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../tools/gauge/plugins/default.nix           |  1 +
- .../tools/gauge/plugins/go/data.json          | 15 +++++++++++++++
- .../tools/gauge/plugins/go/default.nix        | 19 +++++++++++++++++++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/tools/gauge/plugins/go/data.json
- create mode 100644 pkgs/development/tools/gauge/plugins/go/default.nix
+ .../tools/gauge/plugins/screenshot/data.json  | 19 +++++++++++++++++++
+ .../gauge/plugins/screenshot/default.nix      | 19 +++++++++++++++++++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/tools/gauge/plugins/screenshot/data.json
+ create mode 100644 pkgs/development/tools/gauge/plugins/screenshot/default.nix
 
 diff --git a/pkgs/development/tools/gauge/plugins/default.nix b/pkgs/development/tools/gauge/plugins/default.nix
-index 183e6a028d03..05740235d76a 100644
+index 05740235d76a..aab653c06150 100644
 --- a/pkgs/development/tools/gauge/plugins/default.nix
 +++ b/pkgs/development/tools/gauge/plugins/default.nix
-@@ -8,4 +8,5 @@ in {
-   java = callPackage ./java { };
+@@ -9,4 +9,5 @@ in {
    js = callPackage ./js { };
    ruby = callPackage ./ruby { };
-+  go = callPackage ./go { };
+   go = callPackage ./go { };
++  screenshot = callPackage ./screenshot { };
  })
-diff --git a/pkgs/development/tools/gauge/plugins/go/data.json b/pkgs/development/tools/gauge/plugins/go/data.json
+diff --git a/pkgs/development/tools/gauge/plugins/screenshot/data.json b/pkgs/development/tools/gauge/plugins/screenshot/data.json
 new file mode 100644
-index 000000000000..b4c9904bbea4
+index 000000000000..c836d5a84a95
 --- /dev/null
-+++ b/pkgs/development/tools/gauge/plugins/go/data.json
-@@ -0,0 +1,15 @@
++++ b/pkgs/development/tools/gauge/plugins/screenshot/data.json
+@@ -0,0 +1,19 @@
 +{
-+  "version": "0.4.0",
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.arm64.zip",
-+    "hash": "sha256-tMo3+gQPnldCARm0WB7UYSMwaVpz90N2BiTzmvIFTg0="
-+  },
++  "version": "0.2.0",
 +  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.x86_64.zip",
-+    "hash": "sha256-zfrEDRyflvvp4Hf2+42RL+5ooY0iBU0bkO2caOAGp74="
++    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.2.0/screenshot-0.2.0-darwin.x86_64.zip",
++    "hash": "sha256-7bFuInEYAQ+fN12HTazQNfqpz5DAkYNCjUJbaj0DYb4="
++  },
++  "aarch64-darwin": {
++    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.2.0/screenshot-0.2.0-darwin.arm64.zip",
++    "hash": "sha256-Ly6iHBc2PfeFkKkZIkyD2JD5+EpFNL4SDjzG1oMpKfA="
++  },
++  "aarch64-linux": {
++    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.2.0/screenshot-0.2.0-linux.arm64.zip",
++    "hash": "sha256-Pzfnhs4H0MmeBIhrZElFmvC+PuabLNU/pftVdIu4+LI="
 +  },
 +  "x86_64-linux": {
-+    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-linux.x86_64.zip",
-+    "hash": "sha256-JEHjk51vYCFAcj9xant2vBU3BZI0krYbfZk9ALjdIs0="
++    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.2.0/screenshot-0.2.0-linux.x86_64.zip",
++    "hash": "sha256-Wpuq3aSgbIhd4WuJx4SMv+NbEZMVIpAOUMdKV2xxd7c="
 +  }
 +}
-diff --git a/pkgs/development/tools/gauge/plugins/go/default.nix b/pkgs/development/tools/gauge/plugins/go/default.nix
+diff --git a/pkgs/development/tools/gauge/plugins/screenshot/default.nix b/pkgs/development/tools/gauge/plugins/screenshot/default.nix
 new file mode 100644
-index 000000000000..c21c517fb7d1
+index 000000000000..a394338d7a64
 --- /dev/null
-+++ b/pkgs/development/tools/gauge/plugins/go/default.nix
++++ b/pkgs/development/tools/gauge/plugins/screenshot/default.nix
 @@ -0,0 +1,19 @@
 +{ lib
 +, makeGaugePlugin
 +}:
 +makeGaugePlugin {
-+  pname = "go";
++  pname = "screenshot";
 +  data = lib.importJSON ./data.json;
 +
-+  repo = "getgauge-contrib/gauge-go";
-+  releasePrefix = "gauge-go-";
++  repo = "getgauge/gauge_screenshot";
++  releasePrefix = "screenshot-";
 +
 +  meta = {
-+    description = "Gauge plugin that lets you write tests in Go";
-+    homepage = "https://github.com/getgauge-contrib/gauge-go";
++    description = "Gauge plugin to take screenshots";
++    homepage = "https://github.com/getgauge/gauge_screenshot/";
 +    license = lib.licenses.gpl3;
 +    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = [ "x86_64-darwin" "aarch64-darwin" "aarch64-linux" "x86_64-linux" ];
 +  };
 +}

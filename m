@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: 5.6.0 -> 5.6.1
-Date: Tue, 12 Mar 2024 07:43:46 +0000
-Message-ID: <294784.merged.1710229426@nixpkgs.nixlore.dev>
-In-Reply-To: <294784@nixpkgs.nixlore.dev>
-References: <294784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1217 -> 1.1.1223
+Date: Tue, 12 Mar 2024 07:45:01 +0000
+Message-ID: <295009.c1990965254@nixpkgs.nixlore.dev>
+In-Reply-To: <295009@nixpkgs.nixlore.dev>
+References: <295009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295009#issuecomment-1990965254
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e28c20b8870880d81ac1f502c40209ef935ef447.
+@artemist I think the regex does not scan multiple lines in a comment, I will fix but to use the bot right now you have to use a single line

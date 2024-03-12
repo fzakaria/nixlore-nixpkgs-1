@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jupyter related packages updates 2024-03-10
-Date: Tue, 12 Mar 2024 20:31:51 +0000
-Message-ID: <294660.r1932447154@nixpkgs.nixlore.dev>
-In-Reply-To: <294660@nixpkgs.nixlore.dev>
-References: <294660@nixpkgs.nixlore.dev>
+Subject: Re: Plasmashell needs long to start (Plasma6)
+Date: Tue, 12 Mar 2024 20:35:18 +0000
+Message-ID: <294595.c1992530989@nixpkgs.nixlore.dev>
+In-Reply-To: <294595@nixpkgs.nixlore.dev>
+References: <294595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294660#pullrequestreview-1932447154
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294595#issuecomment-1992530989
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-It doesn't seem like a major regression is introduced there.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I have no picture of the day, but maybe its related. I will wait for 6.0.2 😀

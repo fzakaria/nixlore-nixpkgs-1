@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Lomiri shell package, modules & tests: init
-Date: Tue, 12 Mar 2024 12:52:28 +0000
-Message-ID: <292872.rc1521412188@nixpkgs.nixlore.dev>
-In-Reply-To: <292872.r1930968927@nixpkgs.nixlore.dev>
-References: <292872@nixpkgs.nixlore.dev> <292872.r1930968927@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 12:53:45 +0000
+Message-ID: <292872.rc1521414122@nixpkgs.nixlore.dev>
+In-Reply-To: <292872.patch.dd3f11b8f674@nixpkgs.nixlore.dev>
+References: <292872@nixpkgs.nixlore.dev> <292872.patch.dd3f11b8f674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872#discussion_r1521412188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872#discussion_r1521414122
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/lomiri.nix b/nixos/modules/programs/lomiri.nix
-> @@ -0,0 +1,160 @@
+> diff --git a/pkgs/desktops/lomiri/applications/morph-browser/default.nix b/pkgs/desktops/lomiri/applications/morph-browser/default.nix
+> @@ -56,9 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      before = [ "lomiri-url-dispatcher.service" ];
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        ExecStart = "${pkgs.lomiri.lomiri-url-dispatcher}/libexec/lomiri-url-dispatcher/lomiri-update-directory /run/current-system/sw/share/lomiri-url-dispatcher/urls/";
-> +      };
-> +    };
-> +
-> +    systemd.tmpfiles.rules = [
+> -    # Don't use absolute paths in desktop file
+> +    # We normally don't want to use absolute paths in desktop file, but this one is special
+> +    # There appears to be some issue in lomiri-app-launch's lookup of relative Icon entries (while lomiri is starting up?)
+> +    # that makes the session segfault.
+> +    # As a compromise, hardcode /run/current-system
+>      substituteInPlace src/app/webbrowser/morph-browser.desktop.in.in \
+> -      --replace 'Icon=@CMAKE_INSTALL_FULL_DATADIR@/morph-browser/morph-browser.svg' 'Icon=morph-browser' \
+> +      --replace 'Icon=@CMAKE_INSTALL_FULL_DATADIR@/morph-browser/morph-browser.svg' 'Icon=/run/current-system/sw/share/icons/hicolor/scalable/apps/morph-browser.svg' \
 
-Please use the new tmpfiles syntax
+We can't use $out here?

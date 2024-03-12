@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitizen: 3.18.0 -> 3.18.3
-Date: Tue, 12 Mar 2024 10:46:30 +0000
-Message-ID: <295276.patch.3b2b0ac604b3@nixpkgs.nixlore.dev>
-In-Reply-To: <295276@nixpkgs.nixlore.dev>
-References: <295276@nixpkgs.nixlore.dev>
+Subject: Build failure: sweethome3d
+Date: Tue, 12 Mar 2024 10:48:44 +0000
+Message-ID: <295277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295276/commits/3b2b0ac604b394b1a51995acd7e3638005da5d09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295277
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index 20ae3f6d4c24..ddade9b4b384 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -11,7 +11,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "commitizen";
--  version = "3.18.0";
-+  version = "3.18.3";
-   format = "pyproject";
- 
-   disabled = python3.pythonOlder "3.8";
-@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "commitizen-tools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5baSXlC+ADHjisZLy4TVDuZ3kqoLwLS7KxYM9jAAzBI=";
-+    hash = "sha256-8l2nahrYq7GQwajdGwCg0Bfx8D5xk695UEHKds5+N5A=";
-   };
- 
-   pythonRelaxDeps = [
+Steps to reproduce the behavior:
+1. build *sweethome3d.application*
+
+### Build log
+
+```
+error: builder for '/nix/store/facj2cxp9klnjka42sx63kmsrgj0aimy-sweethome3d-application-7.2.drv' failed with exit code 1;
+       last 10 log lines:
+       >     [javac] /build/SweetHome3D-7.2-src/build.xml:68: warning: 'includeantruntime' was not set, defaulting to build.sysclasspath=last; set to false for repeatable builds
+       >     [javac] Compiling 2 source files to /build/SweetHome3D-7.2-src/build/classes
+       >     [javac] warning: [options] bootstrap class path not set in conjunction with -source 7
+       >     [javac] error: Source option 7 is no longer supported. Use 8 or later.
+       >     [javac] error: Target option 7 is no longer supported. Use 8 or later.
+       >
+       > BUILD FAILED
+       > /build/SweetHome3D-7.2-src/build.xml:68: Compile failed; see the compiler error output for details.
+       >
+       > Total time: 0 seconds
+       For full logs, run 'nix log /nix/store/facj2cxp9klnjka42sx63kmsrgj0aimy-sweethome3d-application-7.2.drv'.
+```
+
+### Notify maintainers
+
+@edwtjo 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.18, NixOS, 24.05 (Uakari), 24.05.20240309.3030f18`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/home/sam/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295277

@@ -1,41 +1,75 @@
-From: "emattiza" <emattiza@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otel-cli: 0.4.1 -> 0.4.4
-Date: Tue, 12 Mar 2024 22:27:13 +0000
-Message-ID: <295441.patch.ad07b9ff9a03@nixpkgs.nixlore.dev>
-In-Reply-To: <295441@nixpkgs.nixlore.dev>
-References: <295441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcre: Fetch patch for powerpc64-linux
+Date: Tue, 12 Mar 2024 22:27:49 +0000
+Message-ID: <295442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295441/commits/ad07b9ff9a03af11b2e49c5756fe0dec9897c15f
-X-GitHub-Login: emattiza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295442
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updates otel-cli from 0.4.1 to 0.4.4
-see https://github.com/equinix-labs/otel-cli/releases/tag/v0.4.4 for
-changelog and release details
----
- pkgs/tools/misc/otel-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/otel-cli/default.nix b/pkgs/tools/misc/otel-cli/default.nix
-index de35952f184a..1330188a3ee4 100644
---- a/pkgs/tools/misc/otel-cli/default.nix
-+++ b/pkgs/tools/misc/otel-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "otel-cli";
--  version = "0.4.1";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "equinix-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kOTReHG7byOqKsaVrXXNq9DAyawTz4hUeR4Q5lJKmiM=";
-+    hash = "sha256-XVhnDtt2FhYgfGWDPFkneZTboeHGaIbiF5YdHoqB8N8=";
-   };
- 
-   vendorHash = "sha256-HwbEqWtOqiTe5Z/MtMAs63Lzvll/vgmbCpMTREXgtXA=";
+Judging by the patch comments, potentially down to my CPU being abit old.
+
+Fixes the following on my powerpc64-linux system:
+```
+FAIL: pcre_jit_test
+===================
+
+Running JIT regression tests
+  target CPU of SLJIT compiler: PowerPC 64bit (big endian + unaligned)
+  in  8 bit mode with UTF-8  enabled and ucp enabled:
+.........................................FAIL pcre_jit_test (exit status: 139)
+
+FAIL: RunTest
+=============
+
+
+PCRE C library tests using test data from ./testdata
+PCRE version 8.45 2021-06-15
+
+---- Testing 8-bit library ----
+
+Test 1: Main functionality (Compatible with Perl >= 5.10)
+  OK
+  OK with study
+Segmentation fault
+FAIL RunTest (exit status: 1)
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] powerpc64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295442
+base-commit: 0f0c3f0908ae1d2ef32d2b6c73831c3f426c22af

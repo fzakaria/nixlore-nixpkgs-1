@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Tue, 12 Mar 2024 13:18:45 +0000
-Message-ID: <286134.rc1521451834@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 13:29:05 +0000
+Message-ID: <286134.rc1521468912@nixpkgs.nixlore.dev>
 In-Reply-To: <286134.rc1521357417@nixpkgs.nixlore.dev>
 References: <286134@nixpkgs.nixlore.dev> <286134.rc1521357417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1521451834
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1521468912
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    dotnet_8 = makeDotnet (callPackage ./8 { bootstrapSdk = dotnet_8_0_102-bin.sdk; });
 > +    dotnet_9 = makeDotnet (callPackage ./9 {});
 
-Ah, okay, maybe we should close that then.
+I've left a comment there noting this out, I'll leave it up to the people already in there to decide whether to keep it open or not, but thanks for bringing it up

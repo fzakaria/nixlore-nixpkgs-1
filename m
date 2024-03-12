@@ -1,15 +1,34 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.8.0 -> 1.10.0
-Date: Tue, 12 Mar 2024 15:20:19 +0000
-Message-ID: <295343.c1991903741@nixpkgs.nixlore.dev>
-In-Reply-To: <295343@nixpkgs.nixlore.dev>
-References: <295343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiomisc-pytest: 1.1.1 -> 1.1.2
+Date: Tue, 12 Mar 2024 15:28:56 +0000
+Message-ID: <295117.c1991923365@nixpkgs.nixlore.dev>
+In-Reply-To: <295117@nixpkgs.nixlore.dev>
+References: <295117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295343#issuecomment-1991903741
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295117#issuecomment-1991923365
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important to note: I built & tested on MacOS and I built in a Linux VM but I was not able to test the Linux executable.
+Result of `nixpkgs-review pr 295117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.aiomisc-pytest
+- python311Packages.aiomisc-pytest.dist
+- python311Packages.aiormq
+- python311Packages.aiormq.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiofile
+- python312Packages.aiofile.dist
+- python312Packages.aiomisc-pytest
+- python312Packages.aiomisc-pytest.dist
+- python312Packages.aiormq
+- python312Packages.aiormq.dist

@@ -1,25 +1,19 @@
 From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: 23.11.0.82 -> 24.2.0.65; remove EOL versions
-Date: Tue, 12 Mar 2024 16:18:30 +0000
-Message-ID: <294920.r1931550317@nixpkgs.nixlore.dev>
-In-Reply-To: <294920@nixpkgs.nixlore.dev>
-References: <294920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird: 2.14 -> 2.15
+Date: Tue, 12 Mar 2024 16:33:11 +0000
+Message-ID: <294829.c1992082668@nixpkgs.nixlore.dev>
+In-Reply-To: <294829@nixpkgs.nixlore.dev>
+References: <294829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294920#pullrequestreview-1931550317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294829#issuecomment-1992082668
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 294829` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 294920` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  1 package built:
 
-  3 packages built:
-
-- citrix_workspace
-- citrix_workspace_23_09_0
-- citrix_workspace_23_11_0
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+- bird

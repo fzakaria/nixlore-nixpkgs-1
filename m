@@ -1,34 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python311Packages.graphene-django: suppressp pytest8 warnings
-Date: Tue, 12 Mar 2024 23:40:59 +0000
-Message-ID: <295458.patch.58ae9945da0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python311Packages.scikit-build: suppress chmod errors
+Date: Tue, 12 Mar 2024 23:41:00 +0000
+Message-ID: <295458.patch.2683eb25fd14@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/58ae9945da0fdde7514606a2f951f60c40ae6099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/2683eb25fd140f8b6b0f38cc8253dc575c8d8665
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The scikit-build package in its setuptools wrapper tries to chmod certain
+executables it uses to build. These executables are, in our case, in the
+immutable nix store and already come equipped with a reasonable set of
+permissions. So don't fail outright, but suppress the inevtiable
+PermissionError, so builds can continue regardless.
 ---
- pkgs/development/python-modules/graphene-django/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/scikit-build/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/graphene-django/default.nix b/pkgs/development/python-modules/graphene-django/default.nix
-index 6b6527c3bbd9..64d07a538429 100644
---- a/pkgs/development/python-modules/graphene-django/default.nix
-+++ b/pkgs/development/python-modules/graphene-django/default.nix
-@@ -61,6 +61,11 @@ buildPythonPackage rec {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
+index 7ced95754fe5..acaf74e10953 100644
+--- a/pkgs/development/python-modules/scikit-build/default.nix
++++ b/pkgs/development/python-modules/scikit-build/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchPypi
++, fetchpatch2
+ , hatch-fancy-pypi-readme
+ , hatch-vcs
+ , hatchling
+@@ -14,7 +15,6 @@
+ , cmake
+ , cython
+ , git
+-, path
+ , pytestCheckHook
+ , pytest-mock
+ , requests
+@@ -38,6 +38,13 @@ buildPythonPackage rec {
+     # https://github.com/scikit-build/scikit-build/pull/1032
+     # https://github.com/scikit-build/scikit-build/issues/1047
+     ./python312-compatibility.patch
++
++    (fetchpatch2 {
++      # https://github.com/scikit-build/scikit-build/pull/1073
++      name = "skbuild-suppress-permissionerror.patch";
++      url = "https://github.com/scikit-build/scikit-build/commit/41183413e4f5ef29cf3d21e470a2cfa2305733f8.patch";
++      hash = "sha256-M5Sbt4CBuiAeGgN0D/toglVi1V2GlA9hPIOMzcqOwdo=";
++    })
    ];
  
-+  pytestFlagsArray = [
-+    # pytest.PytestRemovedIn8Warning: Passing None has been deprecated.
-+    "-W" "ignore::pytest.PytestRemovedIn8Warning"
-+  ];
-+
-   disabledTests = lib.optionals (pythonAtLeast "3.11") [
-     # Python 3.11 support, https://github.com/graphql-python/graphene-django/pull/1365
-     "test_django_objecttype_convert_choices_enum_naming_collisions"
+   # This line in the filterwarnings section of the pytest configuration leads to this error:

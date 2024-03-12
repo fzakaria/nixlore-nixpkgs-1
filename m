@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitignore: remove redundant /result entry
-Date: Mon, 11 Mar 2024 10:44:37 +0000
-Message-ID: <263348.merged.1710153877@nixpkgs.nixlore.dev>
-In-Reply-To: <263348@nixpkgs.nixlore.dev>
-References: <263348@nixpkgs.nixlore.dev>
+Subject: Re: Nftables firewall blocks requests to dnsmasq DHCP
+Date: Tue, 12 Mar 2024 14:14:12 +0000
+Message-ID: <263359.c1991751405@nixpkgs.nixlore.dev>
+In-Reply-To: <263359@nixpkgs.nixlore.dev>
+References: <263359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263359#issuecomment-1991751405
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa8dcbf4e267449e52b593e67484f4cac2c7e326.
+@folliehiyuki That's slightly better but still requires that every new interface be named `virbr*`. Instead of statically configuring the firewall, `libvirt` should use appropriate hooks to configure the firewall dynamically as new networks are added. https://libvirt.org/hooks.html#etc-libvirt-hooks-network

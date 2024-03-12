@@ -1,19 +1,17 @@
-From: "Robert Richter" <robert.richter@rrcomtech.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dita-it: init at version 4.2.3
-Date: Tue, 12 Mar 2024 21:48:33 +0000
-Message-ID: <295432.patch.232a73e7a58f@nixpkgs.nixlore.dev>
-In-Reply-To: <295432@nixpkgs.nixlore.dev>
-References: <295432@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: glibc-locales
+Date: Tue, 12 Mar 2024 21:48:56 +0000
+Message-ID: <295433.c1992643681@nixpkgs.nixlore.dev>
+In-Reply-To: <295433@nixpkgs.nixlore.dev>
+References: <295433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295432/commits/232a73e7a58fee77c7f4889d28ea78603cfc2ccf
-X-GitHub-Login: judgeNotFound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295433#issuecomment-1992643681
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> I didn't submit this bug report to the packages repo since I'm not sure if the problem is actually related to the package or system or whatever else might be at fault here.
 
----
-[nixlore: this commit changes 30795 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/232a73e7a58fee77c7f4889d28ea78603cfc2ccf.patch
+Seems very strongly related to the packaging. I'll move the issue to NixOS/nixpkgs

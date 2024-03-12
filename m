@@ -1,55 +1,15 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/machinectl: Add declarative shared container
-Date: Tue, 12 Mar 2024 22:28:56 +0000
-Message-ID: <295443.patch.f4f99bf8cc1b@nixpkgs.nixlore.dev>
-In-Reply-To: <295443@nixpkgs.nixlore.dev>
-References: <295443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.18.3.1 -> 0.18.3.2
+Date: Tue, 12 Mar 2024 22:30:42 +0000
+Message-ID: <295381.merged.1710282642@nixpkgs.nixlore.dev>
+In-Reply-To: <295381@nixpkgs.nixlore.dev>
+References: <295381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295443/commits/f4f99bf8cc1b1ede7b3cd7274348d302701166f9
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295381
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-machinectl.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
-index b6698e45bd96..02b4d9c590b5 100644
---- a/nixos/tests/systemd-machinectl.nix
-+++ b/nixos/tests/systemd-machinectl.nix
-@@ -42,8 +42,18 @@ import ./make-test-python.nix ({ pkgs, ... }:
- 
-       virtualisation.additionalPaths = [ containerSystem ];
- 
--      # not needed, but we want to test the nspawn file generation
--      systemd.nspawn.${containerName} = { };
-+      systemd.tmpfiles.rules = [
-+        "d /var/lib/machines/shared-decl 0755 root root - -"
-+      ];
-+      systemd.nspawn.shared-decl = {
-+        execConfig = {
-+          Boot = false;
-+          Parameters = "${containerSystem}/init";
-+        };
-+        filesConfig = {
-+          BindReadOnly = "/nix/store";
-+        };
-+      };
- 
-       systemd.services."systemd-nspawn@${containerName}" = {
-         serviceConfig.Environment = [
-@@ -63,6 +73,11 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       start_all()
-       machine.wait_for_unit("default.target");
- 
-+      # Test machinectl start stop of shared-decl
-+      machine.succeed("machinectl start shared-decl");
-+      machine.wait_until_succeeds("systemctl -M shared-decl is-active default.target");
-+      machine.succeed("machinectl stop shared-decl");
-+
-       # create containers root
-       machine.succeed("mkdir -p ${containerRoot}");
- 
+Merged into master as 98f8d4a55f56cb7e1a37ec78af127386a387e056.

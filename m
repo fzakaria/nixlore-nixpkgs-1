@@ -1,15 +1,27 @@
-From: "IlyaNiklyaev" <IlyaNiklyaev@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [Backport release-23.11] cuda-modules
-Date: Tue, 12 Mar 2024 08:56:37 +0000
-Message-ID: <272784.c1991075355@nixpkgs.nixlore.dev>
-In-Reply-To: <272784@nixpkgs.nixlore.dev>
-References: <272784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
+Date: Tue, 12 Mar 2024 12:57:35 +0000
+Message-ID: <272895.rc1521419475@nixpkgs.nixlore.dev>
+In-Reply-To: <272895.patch.369cfec06d76@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev> <272895.patch.369cfec06d76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784#issuecomment-1991075355
-X-GitHub-Login: IlyaNiklyaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1521419475
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge wow that really works :) Thanks, I'll try to follow this approach. It doesn't help much with cross-build though but it's not directly related to this backport I suppose.
+> diff --git a/nixos/modules/services/networking/wg-access-server.nix b/nixos/modules/services/networking/wg-access-server.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +  config = lib.mkIf cfg.enable {
+> +    assertions =
+> +      map
+> +        (attrPath:
+> +          {
+> +            assertion = !lib.hasAttrByPath attrPath config.services.wg-access-server.settings;
+> +            message = ''
+> +              {option}`services.wg-access-server.settings.${lib.concatStringsSep "." attrPath}` must befinded
+
+typo

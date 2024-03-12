@@ -1,57 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python311Packages.scikit-build: suppress chmod errors
-Date: Tue, 12 Mar 2024 23:41:00 +0000
-Message-ID: <295458.patch.2683eb25fd14@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python311Packages.zlib-ng: 0.4.0 -> 0.4.1
+Date: Tue, 12 Mar 2024 23:41:01 +0000
+Message-ID: <295458.patch.b785bae3c949@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/2683eb25fd140f8b6b0f38cc8253dc575c8d8665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/b785bae3c949ed7704abe330a27310e0cd010842
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The scikit-build package in its setuptools wrapper tries to chmod certain
-executables it uses to build. These executables are, in our case, in the
-immutable nix store and already come equipped with a reasonable set of
-permissions. So don't fail outright, but suppress the inevtiable
-PermissionError, so builds can continue regardless.
+https://github.com/pycompression/python-zlib-ng/blob/v0.4.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/scikit-build/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/zlib-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-index 7ced95754fe5..acaf74e10953 100644
---- a/pkgs/development/python-modules/scikit-build/default.nix
-+++ b/pkgs/development/python-modules/scikit-build/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-+, fetchpatch2
- , hatch-fancy-pypi-readme
- , hatch-vcs
- , hatchling
-@@ -14,7 +15,6 @@
- , cmake
- , cython
- , git
--, path
- , pytestCheckHook
- , pytest-mock
- , requests
-@@ -38,6 +38,13 @@ buildPythonPackage rec {
-     # https://github.com/scikit-build/scikit-build/pull/1032
-     # https://github.com/scikit-build/scikit-build/issues/1047
-     ./python312-compatibility.patch
-+
-+    (fetchpatch2 {
-+      # https://github.com/scikit-build/scikit-build/pull/1073
-+      name = "skbuild-suppress-permissionerror.patch";
-+      url = "https://github.com/scikit-build/scikit-build/commit/41183413e4f5ef29cf3d21e470a2cfa2305733f8.patch";
-+      hash = "sha256-M5Sbt4CBuiAeGgN0D/toglVi1V2GlA9hPIOMzcqOwdo=";
-+    })
-   ];
+diff --git a/pkgs/development/python-modules/zlib-ng/default.nix b/pkgs/development/python-modules/zlib-ng/default.nix
+index 4f93df3c692b..7cb498bbb12f 100644
+--- a/pkgs/development/python-modules/zlib-ng/default.nix
++++ b/pkgs/development/python-modules/zlib-ng/default.nix
+@@ -15,14 +15,14 @@
  
-   # This line in the filterwarnings section of the pytest configuration leads to this error:
+ buildPythonPackage rec {
+   pname = "zlib-ng";
+-  version = "0.4.0";
++  version = "0.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pycompression";
+     repo = "python-zlib-ng";
+     rev = "v${version}";
+-    hash = "sha256-bVdt4GYdbzhoT6et+LOycg0Bt6dX9DtusNr8HPpgIFI=";
++    hash = "sha256-uK6Md8ZOVUNwXCjzM4zTVr3WBwzLdnvT9n8yBvf968k=";
+   };
+ 
+   nativeBuildInputs = [

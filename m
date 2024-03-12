@@ -1,15 +1,15 @@
-From: "scm2342" <scm2342@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-klock: 0.5.1 -> 0.6.0
-Date: Tue, 12 Mar 2024 19:03:50 +0000
-Message-ID: <295392.closed.1710270230@nixpkgs.nixlore.dev>
-In-Reply-To: <295392@nixpkgs.nixlore.dev>
-References: <295392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcomps: 0.1.20 -> 0.1.21
+Date: Tue, 12 Mar 2024 19:04:26 +0000
+Message-ID: <295315.merged.1710270266@nixpkgs.nixlore.dev>
+In-Reply-To: <295315@nixpkgs.nixlore.dev>
+References: <295315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295392
-X-GitHub-Login: scm2342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295315
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3987417bc621acae449907d3ae22b2f4b2dd98d9.

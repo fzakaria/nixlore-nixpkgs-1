@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Proof of concept, refactor/extract `makeDerivationArgument`
-Date: Tue, 12 Mar 2024 19:14:14 +0000
-Message-ID: <295105.closed.1710270854@nixpkgs.nixlore.dev>
-In-Reply-To: <295105@nixpkgs.nixlore.dev>
-References: <295105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-go: 6.2.0 -> 6.2.1
+Date: Tue, 12 Mar 2024 19:14:31 +0000
+Message-ID: <295325.merged.1710270871@nixpkgs.nixlore.dev>
+In-Reply-To: <295325@nixpkgs.nixlore.dev>
+References: <295325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295105
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295325
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a0c5842bf661f7cdb6955902f62776027903fa16.

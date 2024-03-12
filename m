@@ -1,23 +1,30 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains: fix remote development server
-Date: Tue, 12 Mar 2024 17:23:46 +0000
-Message-ID: <284857.c1992180638@nixpkgs.nixlore.dev>
-In-Reply-To: <284857@nixpkgs.nixlore.dev>
-References: <284857@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 17:25:08 +0000
+Message-ID: <284857.rc1521861037@nixpkgs.nixlore.dev>
+In-Reply-To: <284857.rc1498402041@nixpkgs.nixlore.dev>
+References: <284857@nixpkgs.nixlore.dev> <284857.rc1498402041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857#issuecomment-1992180638
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857#discussion_r1521861037
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > @Kiskae I tried reverting some patches. `idea-ultimate` is now working, but `nixpkgs-review` is now complaining about failing to apply a diff without pointing out which package failed to build. Could you please help investigate into it?
-> > 
-> > 
-> > I can't reproduce any build errors. if you're still experiencing an issue you will need to share the console output.
-> 
-> I'll try cloning nixpkgs again to see if the error persists. It's likely to be an issue with my local repository settings.
+> diff --git a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
+> @@ -1,17 +1,36 @@
+> [...]
+>   fi
+>  
+> +-if [ $REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS -eq 1 ]; then
+>  +REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=0
+>  +
+> - if [ $REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS -eq 1 ]; then
+> ++if false; then
+>     SELFCONTAINED_LIBS="$REMOTE_DEV_SERVER_DIR/selfcontained/lib"
 
-Yeah it's just my local repo. Re-cloned nixpkgs and it works again.
-@Kiskae I've replied to your comments on the code. Otherwise I think this PR is ready to be merged.
+I'm pretty sure that it only does so if it isn't already set, the variable is documented as part of the public interface:
+
+>   echo "  REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS  set to '0' to skip using bundled X11 and other linux libraries from plugins/remote-dev-server/selfcontained. Use everything from the system."
+>   echo "                                             by default bundled libraries are used"

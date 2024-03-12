@@ -1,19 +1,15 @@
-From: =?utf-8?q?Tobias_K=C3=BCndig?= <tobias@offline.ch>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lando: init at 3.20.8
-Date: Tue, 12 Mar 2024 20:42:57 +0000
-Message-ID: <295413.patch.4b9d26f9191b@nixpkgs.nixlore.dev>
-In-Reply-To: <295413@nixpkgs.nixlore.dev>
-References: <295413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 9.6p1 -> 9.7p1
+Date: Tue, 12 Mar 2024 20:43:43 +0000
+Message-ID: <295133.merged.1710276223@nixpkgs.nixlore.dev>
+In-Reply-To: <295133@nixpkgs.nixlore.dev>
+References: <295133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295413/commits/4b9d26f9191bfb973efa55ac380c56b11ca30035
-X-GitHub-Login: tobias-kuendig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295133
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 40431 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4b9d26f9191bfb973efa55ac380c56b11ca30035.patch
+Merged into master as 98114f727107d62da3e8af37473ab081b1fcfb41.

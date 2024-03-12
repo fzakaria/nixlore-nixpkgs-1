@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.29 -> 1.0.30
-Date: Tue, 12 Mar 2024 06:49:46 +0000
-Message-ID: <293984.merged.1710226186@nixpkgs.nixlore.dev>
-In-Reply-To: <293984@nixpkgs.nixlore.dev>
-References: <293984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo-gui: 23.11 -> 24.01.1
+Date: Tue, 12 Mar 2024 09:52:25 +0000
+Message-ID: <294037.r1930584855@nixpkgs.nixlore.dev>
+In-Reply-To: <294037@nixpkgs.nixlore.dev>
+References: <294037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293984
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294037#pullrequestreview-1930584855
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9926c7bee28c6c1bc375890b2d05b2f0a5d29b.
+Approved.
+
+Tested and works.
+
+Reviewed-by: devhell <devhell@users.noreply.github.com>

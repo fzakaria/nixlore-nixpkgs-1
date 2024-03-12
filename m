@@ -1,51 +1,144 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Tue, 12 Mar 2024 10:51:41 +0000
-Message-ID: <295279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] doc: write improved documentation for nixosOptionsDoc
+Date: Tue, 12 Mar 2024 10:51:42 +0000
+Message-ID: <295279.patch.8d609d560124@nixpkgs.nixlore.dev>
+In-Reply-To: <295279@nixpkgs.nixlore.dev>
+References: <295279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279/commits/8d609d5601242c3141991e5ae80d08291523b079
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Improves the previous documentation by extending explaining concepts and restructuring it.
-
-This already makes use of doc-comments, though there is no way (yet) to display it in the manual.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/make-options-doc/default.nix | 113 ++++++++++++++++++++++---
+ 1 file changed, 101 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295279
-base-commit: 53e368e9a991e32bafc592116a24f3cf9ee558d1
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 284934a7608e..5ad25ff77cca 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -1,20 +1,109 @@
+-/* Generate JSON, XML and DocBook documentation for given NixOS options.
++/**
++  Generates documentation for nix modules.
+ 
+-   Minimal example:
++  # Outputs
+ 
+-    { pkgs,  }:
++  This function offers the following outputs
+ 
+-    let
+-      eval = import (pkgs.path + "/nixos/lib/eval-config.nix") {
+-        baseModules = [
+-          ../module.nix
+-        ];
+-        modules = [];
+-      };
+-    in pkgs.nixosOptionsDoc {
+-      options = eval.options;
++  ## optionsCommonMark
++
++  Documentation in CommonMark text format.
++
++  ## optionsJSON
++
++  JSON format suitable for further automated processing.
++
++  `example.json`
++  ```json
++  {
++    ...
++    "fileSystems.<name>.options": {
++      "declarations": ["nixos/modules/tasks/filesystems.nix"],
++      "default": {
++        "_type": "literalExpression",
++        "text": "[\n  \"defaults\"\n]"
++      },
++      "description": "Options used to mount the file system.",
++      "example": {
++        "_type": "literalExpression",
++        "text": "[\n  \"data=journal\"\n]"
++      },
++      "loc": ["fileSystems", "<name>", "options"],
++      "readOnly": false,
++      "type": "non-empty (list of string (with check: non-empty))"
++    },
++    ...
++  }
++  ```
++
++  Overall the following fields are available per option:
++
++  ```
++  declarations
++  description
++  loc
++  readOnly
++  type
++  default
++  example
++  relatedPackages
++  ```
++
++  ## optionsDocBook
++
++  deprecated since 23.11 and will be removed in 24.05.
++
++  ## optionsAsciiDoc
++
++  Documentation rendered as AsciiDoc. This is useful for e.g. man pages.
++
++  > Note: NixOS uses this to build the man-pages available via `man configuration.nix` on every NixOS machine.
++
++  ## optionsNix
++
++  - Raw options as Nix attribute set, with the same schema as `optionsJSON`.
++
++  # Example
++
++  A minimal usage example requires evaluating the included modules.
++
++  ## Example: NixOS configuration
++
++  > Note:
++  >
++  > `/nixos/lib/eval-config.nix` takes care to evaluate a NixOS-configuration.
++
++  ```nix
++  let
++    eval = import (pkgs.path + "/nixos/lib/eval-config.nix") {
++      # Overriden explizitly here, this would include all modules from NixOS otherwise.
++      # See: docs of eval-config.nix for more details
++      baseModules = [];
++      modules = [
++        ./module.nix
++      ];
++    };
++  in
++    pkgs.nixosOptionsDoc {
++      inherit (eval) options;
+     }
++  ```
++
++  ## Example: Nix modules
+ 
++  Nix modules don't always represent a NixOS configuration.
++  In that case you can use `lib.evalModules` to evaluate the modules.
++
++  ```nix
++  let
++    eval = lib.evalModules {
++      modules = [];
++    };
++  in
++    pkgs.nixosOptionsDoc {
++      inherit (eval) options;
++    }
++  ```
+ */
+ { pkgs
+ , lib

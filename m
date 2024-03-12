@@ -1,36 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 5.0.2 -> 5.0.3
-Date: Tue, 12 Mar 2024 20:04:16 +0000
-Message-ID: <295404.patch.09030d1d3317@nixpkgs.nixlore.dev>
-In-Reply-To: <295404@nixpkgs.nixlore.dev>
-References: <295404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/binfmt: fix race condition between systemd-tmpfiles and systemd-binfmt
+Date: Tue, 12 Mar 2024 20:05:28 +0000
+Message-ID: <295370.rc1522049624@nixpkgs.nixlore.dev>
+In-Reply-To: <295370.rc1521865534@nixpkgs.nixlore.dev>
+References: <295370@nixpkgs.nixlore.dev> <295370.rc1521865534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295404/commits/09030d1d3317c7b6ca896bcc608bc2f12406bec5
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295370#discussion_r1522049624
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+> @@ -331,6 +331,7 @@ in {
+>            "proc-sys-fs-binfmt_misc.mount"
+>            "systemd-binfmt.service"
+>          ];
+> +        services.systemd-binfmt.after = [ "systemd-tmpfiles-setup.service" "systemd-tmpfiles-resetup.service" ];
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index e691336d52a9..d56b4c7c0359 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns-recursor";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-qQ6LYf3BgbWWFEw1kgEYynHDuV9GZYzOfoIidQ3kXKk=";
-+    hash = "sha256-AdFwooUOsqylAdaDijREE2WJmA1cssK1M5K3ZFnjjAc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
+No. It's a separate transaction started by stc

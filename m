@@ -1,49 +1,66 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moproxy: init at 0.5.1
-Date: Tue, 12 Mar 2024 06:42:05 +0000
-Message-ID: <295233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moproxy: init at 0.5.1
+Date: Tue, 12 Mar 2024 06:42:06 +0000
+Message-ID: <295233.patch.73d301f01baa@nixpkgs.nixlore.dev>
+In-Reply-To: <295233@nixpkgs.nixlore.dev>
+References: <295233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295233/commits/73d301f01baa9cba53510ae0b55a3513a701d002
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add https://github.com/sorz/moproxy
-related https://github.com/NixOS/nixpkgs/issues/287770
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ pkgs/by-name/mo/moproxy/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/mo/moproxy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295233
-base-commit: 85d3f97277c0a0b5b542951e8990b4bd2bbe2a26
+diff --git a/pkgs/by-name/mo/moproxy/package.nix b/pkgs/by-name/mo/moproxy/package.nix
+new file mode 100644
+index 000000000000..ca25da7d401b
+--- /dev/null
++++ b/pkgs/by-name/mo/moproxy/package.nix
+@@ -0,0 +1,40 @@
++{ fetchFromGitHub
++, rustPlatform
++, fetchurl
++, lib
++}:
++
++rustPlatform.buildRustPackage rec{
++  pname = "moproxy";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "sorz";
++    repo = "moproxy";
++    rev = "v${version}";
++    hash = "sha256-Rqno+cg44IWBJbKWUP6BnxzwCjuNhFo9nBF6u2jlyA4=";
++  };
++
++  cargoHash = "sha256-EunlvI7I6d93wb3hxgxsyAXkzxRlDu0fq9qqjnbzzWg=";
++
++  preBuild =
++    let
++      webBundle = fetchurl {
++        url = "https://github.com/sorz/moproxy-web/releases/download/v0.1.8/build.zip";
++        hash = "sha256-bLC76LnTWR2/xnDcZtX/t0OUmP7vdI/o3TCRzG9eH/g=";
++      };
++    in
++    ''
++      # build script try to download from network
++      sed -i '15s/.*/let zip_path = PathBuf::from("${lib.escape ["/"]  (toString webBundle)}");/' build.rs
++    '';
++
++  meta = with lib; {
++    homepage = "https://github.com/sorz/moproxy";
++    description = "A transparent TCP to SOCKSv5/HTTP proxy on Linux written in Rust";
++    license = licenses.mit;
++    mainProgram = "moproxy";
++    maintainers = with maintainers; [ oluceps ];
++    platforms = platforms.linux;
++  };
++}

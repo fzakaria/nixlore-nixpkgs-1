@@ -1,13 +1,13 @@
-From: "omajid" <omajid@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Tue, 12 Mar 2024 14:11:39 +0000
-Message-ID: <286134.rc1521542657@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 14:37:57 +0000
+Message-ID: <286134.rc1521588041@nixpkgs.nixlore.dev>
 In-Reply-To: <286134.rc1521357417@nixpkgs.nixlore.dev>
 References: <286134@nixpkgs.nixlore.dev> <286134.rc1521357417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1521542657
-X-GitHub-Login: omajid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#discussion_r1521588041
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    dotnet_8 = makeDotnet (callPackage ./8 { bootstrapSdk = dotnet_8_0_102-bin.sdk; });
 > +    dotnet_9 = makeDotnet (callPackage ./9 {});
 
-In case it's not obvious (it wasn't to me at first), please note that 8.0.1xx and 8.0.2xx are both maintained in parallel. Both are getting bugfixes.
+I believe that the packages without a minor version (e.g. `dotnet_8`) should point to the latest SDK (e.g. 8.0.2xx or 8.0.4xx, whichever is latest).
 
-In fact, 8.0.1xx will be maintained for the entire duration of .NET 8's lifecycle, while 8.0.2xx will be EOL'ed by upstream when the associated Visual Studio version goes EOL. There would be a 8.0.3xx (and possibly 8.0.4xx, and so on) to replace it, though.
+I'm aware that 8.0.1xx will be maintained throughout the lifecycle but I think users will prefer to have the latest version as opposed to just the initial one but with bugfixes.

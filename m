@@ -1,12 +1,12 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] gaugePlugins.ruby: init at 0.8.0
-Date: Tue, 12 Mar 2024 10:59:41 +0000
-Message-ID: <295283.patch.72aa643569ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] gaugePlugins.js: init at 4.0.1
+Date: Tue, 12 Mar 2024 10:59:42 +0000
+Message-ID: <295283.patch.6f09d462a38f@nixpkgs.nixlore.dev>
 In-Reply-To: <295283@nixpkgs.nixlore.dev>
 References: <295283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/72aa643569ba239e97fe4f61276442b59e227d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/6f09d462a38fd2905e764414c3614bbc313ce46b
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../tools/gauge/plugins/default.nix           |  1 +
- .../tools/gauge/plugins/ruby/data.json        | 19 +++++++++++++++++++
- .../tools/gauge/plugins/ruby/default.nix      | 19 +++++++++++++++++++
- 3 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/tools/gauge/plugins/ruby/data.json
- create mode 100644 pkgs/development/tools/gauge/plugins/ruby/default.nix
+ .../tools/gauge/plugins/js/default.nix        | 42 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/gauge/plugins/js/default.nix
 
 diff --git a/pkgs/development/tools/gauge/plugins/default.nix b/pkgs/development/tools/gauge/plugins/default.nix
-index a54591f089fa..4c604a54ce87 100644
+index 4c604a54ce87..183e6a028d03 100644
 --- a/pkgs/development/tools/gauge/plugins/default.nix
 +++ b/pkgs/development/tools/gauge/plugins/default.nix
-@@ -6,4 +6,5 @@ in {
+@@ -6,5 +6,6 @@ in {
    dotnet = callPackage ./dotnet { };
    html-report = callPackage ./html-report { };
    java = callPackage ./java { };
-+  ruby = callPackage ./ruby { };
++  js = callPackage ./js { };
+   ruby = callPackage ./ruby { };
  })
-diff --git a/pkgs/development/tools/gauge/plugins/ruby/data.json b/pkgs/development/tools/gauge/plugins/ruby/data.json
+diff --git a/pkgs/development/tools/gauge/plugins/js/default.nix b/pkgs/development/tools/gauge/plugins/js/default.nix
 new file mode 100644
-index 000000000000..b7f827cfc569
+index 000000000000..621cbbbc1938
 --- /dev/null
-+++ b/pkgs/development/tools/gauge/plugins/ruby/data.json
-@@ -0,0 +1,19 @@
-+{
-+  "version": "0.8.0",
-+  "aarch64-darwin": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.8.0/gauge-ruby-0.8.0-darwin.arm64.zip",
-+    "hash": "sha256-HQ7reuC7dQUMbhEzUBiEelPmFBsFJBHe42lmFufkZJY="
-+  },
-+  "x86_64-darwin": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.8.0/gauge-ruby-0.8.0-darwin.x86_64.zip",
-+    "hash": "sha256-poxT9wYgs21GRx/eVvD7jA1T0VBDEHgH0Zv941pZcKA="
-+  },
-+  "aarch64-linux": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.8.0/gauge-ruby-0.8.0-linux.arm64.zip",
-+    "hash": "sha256-SAEHPaWScux6C05jQBfDuLBN2J22Df9eKVM46kWawiU="
-+  },
-+  "x86_64-linux": {
-+    "url": "https://github.com/getgauge/gauge-ruby/releases/download/v0.8.0/gauge-ruby-0.8.0-linux.x86_64.zip",
-+    "hash": "sha256-aXLDK/7phdsX0CmIuxfK39mdrjGo2IpwYBL7uolP5Mk="
-+  }
-+}
-diff --git a/pkgs/development/tools/gauge/plugins/ruby/default.nix b/pkgs/development/tools/gauge/plugins/ruby/default.nix
-new file mode 100644
-index 000000000000..9a5283b649a1
---- /dev/null
-+++ b/pkgs/development/tools/gauge/plugins/ruby/default.nix
-@@ -0,0 +1,19 @@
++++ b/pkgs/development/tools/gauge/plugins/js/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
-+, makeGaugePlugin
++, nodejs
++, buildNpmPackage
++, fetchFromGitHub
++, unzip
++, gauge-unwrapped
 +}:
-+makeGaugePlugin {
-+  pname = "ruby";
-+  data = lib.importJSON ./data.json;
++buildNpmPackage rec {
++  pname = "gauge-plugin-js";
++  version = "4.0.1";
 +
-+  repo = "getgauge/gauge-ruby";
-+  releasePrefix = "gauge-ruby-";
++  src = fetchFromGitHub {
++    owner = "getgauge";
++    repo = "gauge-js";
++    rev = "v${version}";
++    hash = "sha256-qCn4EKndd0eM3X0+aLrCwvmEG5fgUfpVm76cg/n7B84=";
++    fetchSubmodules = true;
++  };
++
++  npmDepsHash = "sha256-5XkFwCFqNMe5xc/Tx69uUV7KMtgY7Z3zE7hbtxYqRf0=";
++  npmBuildScript = "package";
++
++  buildInputs = [ nodejs ];
++  nativeBuildInputs = [ unzip ];
++
++  postPatch = ''
++    patchShebangs index.js
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/gauge-plugins/js/${version}
++    unzip deploy/gauge-js-${version}.zip -d $out/share/gauge-plugins/js/${version}
++  '';
 +
 +  meta = {
-+    description = "Gauge plugin that lets you write tests in Ruby";
-+    homepage = "https://github.com/getgauge/gauge-ruby/";
-+    license = lib.licenses.asl20;
++    description = "Gauge plugin that lets you write tests in JavaScript";
++    homepage = "https://github.com/getgauge/gauge-js/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ marie ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [ "aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux" ];
++    inherit (gauge-unwrapped.meta) platforms;
 +  };
 +}

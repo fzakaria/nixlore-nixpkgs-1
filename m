@@ -1,53 +1,191 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {copier,corallium,ctt}: make copier a package, add ctt and dependencies
-Date: Tue, 12 Mar 2024 07:53:45 +0000
-Message-ID: <295245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] copier: convert to python package instead of application
+Date: Tue, 12 Mar 2024 07:53:46 +0000
+Message-ID: <295245.patch.d85f21672d87@nixpkgs.nixlore.dev>
+In-Reply-To: <295245@nixpkgs.nixlore.dev>
+References: <295245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245/commits/d85f21672d87dc5a323d88475c59a567a92cf081
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- copier: convert to python package instead of application
-- python3Packages.corallium: init at 0.3.3
-- python3Packages.copier-template-tester: init at 2.1.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/copier/package.nix            | 62 +-------------
+ .../python-modules/copier/default.nix         | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 86 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/development/python-modules/copier/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@moduon MT-1075
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295245
-base-commit: 70c42686aca71ef64c9cfa2e4cec2e4c746d2133
+diff --git a/pkgs/by-name/co/copier/package.nix b/pkgs/by-name/co/copier/package.nix
+index 80e24c2f99b1..2c63d67dcb76 100644
+--- a/pkgs/by-name/co/copier/package.nix
++++ b/pkgs/by-name/co/copier/package.nix
+@@ -1,62 +1,4 @@
+ {
+-  lib,
+-  git,
+-  python3,
+-  fetchFromGitHub,
++  python3Packages,
+ }:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "copier";
+-  version = "9.6.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "copier-org";
+-    repo = "copier";
+-    tag = "v${version}";
+-    # Conflict on APFS on darwin
+-    postFetch = ''
+-      rm $out/tests/demo/doc/ma*ana.txt
+-    '';
+-    hash = "sha256-mezmXrOvfqbZGZadNZklQZt/OEKqRYnwugNkZc88t6o=";
+-  };
+-
+-  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
+-
+-  build-system = with python3.pkgs; [
+-    poetry-core
+-    poetry-dynamic-versioning
+-  ];
+-
+-  dependencies = with python3.pkgs; [
+-    colorama
+-    decorator
+-    dunamai
+-    funcy
+-    iteration-utilities
+-    jinja2
+-    jinja2-ansible-filters
+-    mkdocs-material
+-    mkdocs-mermaid2-plugin
+-    mkdocstrings
+-    packaging
+-    pathspec
+-    plumbum
+-    pydantic
+-    pygments
+-    pyyaml
+-    pyyaml-include
+-    questionary
+-  ];
+-
+-  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
+-
+-  meta = {
+-    description = "Library and command-line utility for rendering projects templates";
+-    homepage = "https://copier.readthedocs.io";
+-    changelog = "https://github.com/copier-org/copier/blob/v${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ greg ];
+-    mainProgram = "copier";
+-  };
+-}
++python3Packages.toPythonApplication python3Packages.copier
+diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+new file mode 100644
+index 000000000000..5a6bc6244477
+--- /dev/null
++++ b/pkgs/development/python-modules/copier/default.nix
+@@ -0,0 +1,82 @@
++{
++  buildPythonPackage,
++  colorama,
++  decorator,
++  dunamai,
++  fetchFromGitHub,
++  funcy,
++  git,
++  iteration-utilities,
++  jinja2,
++  jinja2-ansible-filters,
++  lib,
++  mkdocs-material,
++  mkdocs-mermaid2-plugin,
++  mkdocstrings,
++  packaging,
++  pathspec,
++  plumbum,
++  poetry-core,
++  poetry-dynamic-versioning,
++  pydantic,
++  pygments,
++  pyyaml,
++  pyyaml-include,
++  questionary,
++}:
++
++buildPythonPackage rec {
++  pname = "copier";
++  version = "9.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "copier-org";
++    repo = "copier";
++    tag = "v${version}";
++    # Conflict on APFS on darwin
++    postFetch = ''
++      rm $out/tests/demo/doc/ma*ana.txt
++    '';
++    hash = "sha256-mezmXrOvfqbZGZadNZklQZt/OEKqRYnwugNkZc88t6o=";
++  };
++
++  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
++
++  build-system = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
++  dependencies = [
++    colorama
++    decorator
++    dunamai
++    funcy
++    iteration-utilities
++    jinja2
++    jinja2-ansible-filters
++    mkdocs-material
++    mkdocs-mermaid2-plugin
++    mkdocstrings
++    packaging
++    pathspec
++    plumbum
++    pydantic
++    pygments
++    pyyaml
++    pyyaml-include
++    questionary
++  ];
++
++  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
++
++  meta = {
++    description = "Library and command-line utility for rendering projects templates";
++    homepage = "https://copier.readthedocs.io";
++    changelog = "https://github.com/copier-org/copier/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ greg ];
++    mainProgram = "copier";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4e9257619529..7ed4467014cb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2871,6 +2871,8 @@ self: super: with self; {
+ 
+   coordinates = callPackage ../development/python-modules/coordinates { };
+ 
++  copier = callPackage ../development/python-modules/copier { };
++
+   copykitten = callPackage ../development/python-modules/copykitten { };
+ 
+   coqpit = callPackage ../development/python-modules/coqpit { };

@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mbpoll: init at 1.5
-Date: Tue, 12 Mar 2024 20:59:00 +0000
-Message-ID: <295281.rc1522105034@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 20:59:12 +0000
+Message-ID: <295281.rc1522105429@nixpkgs.nixlore.dev>
 In-Reply-To: <295281.patch.81401567b710@nixpkgs.nixlore.dev>
 References: <295281@nixpkgs.nixlore.dev> <295281.patch.81401567b710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295281#discussion_r1522105034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295281#discussion_r1522105429
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/mb/mbpoll/package.nix b/pkgs/by-name/mb/mbpoll/package.nix
 > @@ -0,0 +1,23 @@
-> +{ lib, stdenv, cmake, pkg-config, fetchFromGitHub, libmodbus }:
+> [...]
+> +  pname = "mbpoll";
+> +  version = "1.5";
 > +
-> +stdenv.mkDerivation rec {
+> +  src = fetchFromGitHub {
+> +    owner = "epsilonrt";
+> +    repo = "mbpoll";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-rHjLDgfKtpREemttWt0pr7VtBjwZCSplUR4OWNBVW0c=";
 
-#
-I think we should use the `finalAttrs` pattern here.
+Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
 
-The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+Since there could be different hashing algorithms in use, this make sense.
 
-Why is this pattern preferred to `rec` ?
+More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
 
-Let's take this simple code example:
-
-```nix
-mkDerivation rec {
-   foo = 1;
-   bar = foo + 1;
-}
-```
-
-and then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
-
-Let me share a couple of useful links regarding the `finalAttrs` pattern:
-
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
-
-Feel free to reach out if you need some assistance.
+> Nixpkgs contributors are currently recommended to use hash.

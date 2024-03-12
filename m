@@ -1,15 +1,15 @@
-From: "eddycharly" <eddycharly@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kyverno-chainsaw: init at 0.1.7
-Date: Tue, 12 Mar 2024 18:46:26 +0000
-Message-ID: <292144.c1992323853@nixpkgs.nixlore.dev>
-In-Reply-To: <292144@nixpkgs.nixlore.dev>
-References: <292144@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: drawio
+Date: Tue, 12 Mar 2024 19:12:09 +0000
+Message-ID: <292092.c1992362482@nixpkgs.nixlore.dev>
+In-Reply-To: <292092@nixpkgs.nixlore.dev>
+References: <292092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292144#issuecomment-1992323853
-X-GitHub-Login: eddycharly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292092#issuecomment-1992362482
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol should the package be visible in https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=chainsaw or we have something to do ?
+Hello, could you please check if the issue is still occurring in the latest version (see #295384 or just run `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 295384`)?

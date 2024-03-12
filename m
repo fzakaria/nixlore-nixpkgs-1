@@ -1,51 +1,47 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos.test.machinectl: add routable network and shared store
-Date: Tue, 12 Mar 2024 22:28:53 +0000
-Message-ID: <295443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/machinectl: Make network routable
+Date: Tue, 12 Mar 2024 22:28:54 +0000
+Message-ID: <295443.patch.de52b2b49e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <295443@nixpkgs.nixlore.dev>
+References: <295443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295443/commits/de52b2b49e9f3f6632d3a286e37a4e7fdc9f2e1e
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I extended the NixOS test systemd-machinectl to check
-- working routable network between host and container
-- working nspawn start of container with a shared nix store
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/systemd-machinectl.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295443
-base-commit: ddbd484a31481757a93d1ce7122dcb8469ff5fb2
+diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
+index b8ed0c33e8e4..bbddb2e25155 100644
+--- a/nixos/tests/systemd-machinectl.nix
++++ b/nixos/tests/systemd-machinectl.nix
+@@ -52,6 +52,11 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         ];
+         overrideStrategy = "asDropin";
+       };
++
++      # open DHCP for container
++      networking.firewall.extraCommands = ''
++        ${pkgs.iptables}/bin/iptables -A nixos-fw -i ve-+ -p udp -m udp --dport 67 -j nixos-fw-accept
++      '';
+     };
+ 
+     testScript = ''
+@@ -77,6 +82,12 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       # Test nss_mymachines via nscd
+       machine.succeed("getent hosts ${containerName}");
+ 
++      # Test systemd-nspawn network configuration to container
++      machine.succeed("networkctl --json=short status ve-${containerName} | ${pkgs.jq}/bin/jq -e '.OperationalState == \"routable\"'");
++
++      # Test systemd-nspawn network configuration to host
++      machine.succeed("machinectl shell ${containerName} /run/current-system/sw/bin/networkctl --json=short status host0 | ${pkgs.jq}/bin/jq -r '.OperationalState == \"routable\"'");
++
+       # Test systemd-nspawn network configuration
+       machine.succeed("ping -n -c 1 ${containerName}");
+ 

@@ -1,41 +1,52 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Lomiri shell package, modules & tests: init
-Date: Tue, 12 Mar 2024 17:45:53 +0000
-Message-ID: <292872.rc1521890975@nixpkgs.nixlore.dev>
-In-Reply-To: <292872.rc1521407705@nixpkgs.nixlore.dev>
-References: <292872@nixpkgs.nixlore.dev> <292872.rc1521407705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Tue, 12 Mar 2024 20:10:43 +0000
+Message-ID: <292993.rc1522054580@nixpkgs.nixlore.dev>
+In-Reply-To: <292993.rc1518384201@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev> <292993.rc1518384201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872#discussion_r1521890975
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#discussion_r1522054580
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-> @@ -0,0 +1,288 @@
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -0,0 +1,320 @@
 > [...]
-> +    #substituteInPlace plugins/AccountsService/CMakeLists.txt \
-> +    #  --replace-fail 'CMAKE_INSTALL_DATADIR' 'CMAKE_INSTALL_FULL_DATADIR'
-> +
-> +    # NixOS-ify
-> +
-> +    # Use Nix flake instead of Canonical's Ubuntu logo
-> +    rm qml/Launcher/graphics/home.svg
-> +    ln -s ${./lomiri-launcher-logo.svg} qml/Launcher/graphics/home.svg
+> +    passthru = let
+> +      this = self.callPackage generic args;
+> +      jitToggle = this.override {
+> +        jitSupport = !jitSupport;
+> +      };
+> +    in
+> +    {
+> +      psqlSchema = lib.versions.major version;
 
-Ah right. Using `${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg` *works*, but the icon is displayed abit squished.
+> > Yes, but I'd suggest to leave jitSupport ? null around for 1 release and raise a warning if it's not null (i.e. true/false). enableJIT should be set to jitSupport in that case, then.
+> 
+> Did that in the last commit.
 
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/2b79c950-9a6c-4a7e-97f8-bb0c9c0b92f2)
+Just realized that renaming `jitSupport` to `enableJIT` doesn't make much sense right now. I somehow stopped after reading `enableSytemd` and thought that's the style we are using.
 
-This is because none of the snowflake graphics have correct dimensions. They should all have widths that are equal to their heights & the XDG icon directories they're in, but none of them have that.
+We currently have:
+- `enableSystemd`
+- `gssSupport`
+- `jitSupport`
+- `pythonSupport`
 
-https://github.com/NixOS/nixos-artwork/issues/42
+So `enableSystemd` is the outlier which should be renamed.
+
+I took a look how other packages do it:
 
 ```
-/nix/store/9v1j72wdckazf1301lag60kapx0zcxcv-nixos-icons-2021-02-24/share/icons/hicolor/32x32/apps/nix-snowflake-white.png PNG 32x28 32x28+0+0 8-bit Grayscale Gray 929B 0.000u 0:00.000
-/nix/store/9v1j72wdckazf1301lag60kapx0zcxcv-nixos-icons-2021-02-24/share/icons/hicolor/128x128/apps/nix-snowflake-white.png PNG 128x111 128x111+0+0 8-bit Grayscale Gray 4159B 0.000u 0:00.000
-/nix/store/9v1j72wdckazf1301lag60kapx0zcxcv-nixos-icons-2021-02-24/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg SVG 535x464 535x464+0+0 16-bit sRGB 6695B 0.000u 0:00.007
+% grep -Er ', with[A-Z][a-z]+' pkgs | wc -l
+1257
+% grep -Er ', [a-z]+Support' pkgs | wc -l
+1180
+% grep -Er ', enable[A-Z][a-z]+' pkgs | wc -l
+1005
 ```
 
-I guess having it squished would be fine, but it just really bothered me to look at that all the time…
+So no consensus around nixpkgs overall. Related: https://github.com/NixOS/nixpkgs/issues/143860

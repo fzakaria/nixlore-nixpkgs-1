@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprpicker-debug is missing debug sections
-Date: Tue, 12 Mar 2024 20:54:03 +0000
-Message-ID: <294839.c1992557669@nixpkgs.nixlore.dev>
-In-Reply-To: <294839@nixpkgs.nixlore.dev>
-References: <294839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcache-tools: 1.0.7 -> 1.0.8
+Date: Tue, 12 Mar 2024 21:08:14 +0000
+Message-ID: <294644.c1992591765@nixpkgs.nixlore.dev>
+In-Reply-To: <294644@nixpkgs.nixlore.dev>
+References: <294644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294839#issuecomment-1992557669
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294644#issuecomment-1992591765
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update is live at https://github.com/hyprwm/hyprpicker/commit/698b6ecd54c688620f34fcb46aa202623bfed7fa. Hyprpaper has also been updated.
+> There also seems to be version 1.1 at a different url: origin: https://git.kernel.org/pub/scm/linux/kernel/git/colyli/bcache-tools.git/ repology: https://repology.org/project/bcache-tools/versions
+
+Oh, now I remember: https://github.com/NixOS/nixpkgs/issues/271977

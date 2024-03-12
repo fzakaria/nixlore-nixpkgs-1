@@ -1,49 +1,51 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_networkmanager-sstp:_unstable-2023-03-09_=E2=86=92_?= =?utf-8?q?1.3.2?=
-Date: Tue, 12 Mar 2024 23:00:18 +0000
-Message-ID: <295449@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_networkmanager-sstp:_unstable-2023-03-09_=E2=86=92_?= =?utf-8?q?1.3.2?=
+Date: Tue, 12 Mar 2024 23:00:19 +0000
+Message-ID: <295449.patch.23873a9eabf2@nixpkgs.nixlore.dev>
+In-Reply-To: <295449@nixpkgs.nixlore.dev>
+References: <295449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295449/commits/23873a9eabf238565a712a089c0b8e011f4e0d63
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I don't actually use sstp so I cannot test this, just opening an update to not fetch from gitlab and use a release again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/networkmanager/sstp/default.nix      | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295449
-base-commit: 73bf415737ceb66a6298f806f600cfe4dccd0a41
+diff --git a/pkgs/tools/networking/networkmanager/sstp/default.nix b/pkgs/tools/networking/networkmanager/sstp/default.nix
+index 4178454c4292..026f038ef20d 100644
+--- a/pkgs/tools/networking/networkmanager/sstp/default.nix
++++ b/pkgs/tools/networking/networkmanager/sstp/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , lib
+-, fetchFromGitLab
+ , autoreconfHook
++, fetchurl
+ , file
+ , glib
+ , gnome
+@@ -20,15 +20,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "NetworkManager-sstp";
+-  version = "unstable-2023-03-09";
++  version = "1.3.2";
+   name = "${pname}${lib.optionalString withGnome "-gnome"}-${version}";
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "GNOME";
+-    repo = "network-manager-sstp";
+-    rev = "852db07dc7d19c37e398d831410bd94c8659a210";
+-    hash = "sha256-DxgcuTza2G5a7F2mBtDaEuynu7F1Ex9pnAESAjyoRq8=";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "sha256-zd+g86cZLyibLhYLal6XzUb9wFu7kHROp0KzRM95Qng=";
+   };
+ 
+   nativeBuildInputs = [

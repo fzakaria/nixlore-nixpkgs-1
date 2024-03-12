@@ -1,15 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Tue, 12 Mar 2024 03:00:42 +0000
-Message-ID: <294641.c1989942177@nixpkgs.nixlore.dev>
-In-Reply-To: <294641@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gleam: 1.0.0 backport
+Date: Tue, 12 Mar 2024 03:11:14 +0000
+Message-ID: <294815.c1989970924@nixpkgs.nixlore.dev>
+In-Reply-To: <294815@nixpkgs.nixlore.dev>
+References: <294815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-1989942177
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294815#issuecomment-1989970924
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to divide it into two module: `programs.sunshine` and `services.sunshine`. Some people(like me) may only want to start it manually form terminal unusually, instaed of a systemd service.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gleam-1-0-release-overlay/41199/2

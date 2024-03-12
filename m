@@ -1,36 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: 3.12.5 -> 3.12.6
-Date: Tue, 12 Mar 2024 10:22:20 +0000
-Message-ID: <295272.patch.778180f8669d@nixpkgs.nixlore.dev>
-In-Reply-To: <295272@nixpkgs.nixlore.dev>
-References: <295272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trojan-rs: init at 0.16.0-unstable-2024-11-21
+Date: Tue, 12 Mar 2024 10:27:14 +0000
+Message-ID: <295234.c1991304359@nixpkgs.nixlore.dev>
+In-Reply-To: <295234@nixpkgs.nixlore.dev>
+References: <295234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295272/commits/778180f8669d638df9d136333d534a3a4c231a3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295234#issuecomment-1991304359
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gthumb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ```nix
+>   RUSTC_BOOTSTRAP = true;
+>   RUSTFLAGS = "--cfg tokio_unstable";
+> ```
+> 
+> and `rev = "161840e3ff40e82701aa95fd168e929744e35cdd";` work for me.
+> 
+> Full file:
+> 
+> ```nix
+> { fetchFromGitHub
+> , rustPlatform
+> , lib
+> , ipset
+> }:
+> 
+> rustPlatform.buildRustPackage rec{
+>   pname = "trojan-rs";
+>   version = "0.16.0-unstable-2024-02-18";
+> 
+>   src = fetchFromGitHub {
+>     owner = "lazytiger";
+>     repo = pname;
+>     rev = "161840e3ff40e82701aa95fd168e929744e35cdd";
+>     hash = "sha256-9c90WDP1TuNZwA3jOqwAqpSJzbFpPMtNUYUXSncJgKg=";
+>   };
+> 
+>   cargoHash = "sha256-TDUi7MXp9fw8CoxhqQ9GBdIOOilsnn8tU2rW/QuT+jc=";
+> 
+>   buildInputs = [ ipset ];
+> 
+>   RUSTC_BOOTSTRAP = true;
+>   RUSTFLAGS = "--cfg tokio_unstable";
+> 
+>   meta = with lib; {
+>     homepage = "https://github.com/lazytiger/trojan-rs";
+>     description = "Trojan server and proxy programs written in Rust";
+>     license = licenses.mit;
+>     mainProgram = "trojan";
+>     maintainers = with maintainers; [ oluceps ];
+>   };
+> }
+> ```
 
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index 44a86c6447dc..86de9fb2aede 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -35,11 +35,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gthumb";
--  version = "3.12.5";
-+  version = "3.12.6";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-9jhd9F/oxyYuw0nhP4FRLpDpl5jdI3eTLkKR1jNZ86s=";
-+    sha256 = "sha256-YIdwxsjnMHOh1AS2W9G3YeGsXcJecBMP8HJIj6kvXDM=";
-   };
- 
-   nativeBuildInputs = [
+That works, thank you! Would you like to be the co-maintainer?

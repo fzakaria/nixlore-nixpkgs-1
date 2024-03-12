@@ -1,17 +1,19 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: strip debug info
-Date: Tue, 12 Mar 2024 17:32:28 +0000
-Message-ID: <295305.r1931799410@nixpkgs.nixlore.dev>
-In-Reply-To: <295305@nixpkgs.nixlore.dev>
-References: <295305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: add libnotify to LD_LIBRARY_PATH to support notifications
+Date: Tue, 12 Mar 2024 17:33:59 +0000
+Message-ID: <295307.r1931804689@nixpkgs.nixlore.dev>
+In-Reply-To: <295307@nixpkgs.nixlore.dev>
+References: <295307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295305#pullrequestreview-1931799410
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295307#pullrequestreview-1931804689
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Looks good to me, thank you!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

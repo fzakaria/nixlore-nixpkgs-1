@@ -1,48 +1,91 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docfd: 2.2.0 -> 3.0.0
-Date: Tue, 12 Mar 2024 14:13:45 +0000
-Message-ID: <295326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docfd: 2.2.0 -> 3.0.0
+Date: Tue, 12 Mar 2024 14:13:46 +0000
+Message-ID: <295326.patch.b97d69453bf1@nixpkgs.nixlore.dev>
+In-Reply-To: <295326@nixpkgs.nixlore.dev>
+References: <295326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295326/commits/b97d69453bf1d5c94753be3319c94f259f22ac64
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/darrenldl/docfd/releases/tag/3.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/docfd/package.nix | 49 ++++++++++++++++++++-----------
+ 1 file changed, 32 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295326
-base-commit: 0ad13a6833440b8e238947e47bea7f11071dc2b2
+diff --git a/pkgs/by-name/do/docfd/package.nix b/pkgs/by-name/do/docfd/package.nix
+index 41d4f3cbf543..8baa36826a70 100644
+--- a/pkgs/by-name/do/docfd/package.nix
++++ b/pkgs/by-name/do/docfd/package.nix
+@@ -1,8 +1,13 @@
+-{ lib, ocamlPackages, fetchFromGitHub, python3, dune_3, makeWrapper, poppler_utils, fzf }:
++{ lib
++, ocamlPackages
++, fetchFromGitHub
++, python3
++, dune_3
++}:
+ 
+ ocamlPackages.buildDunePackage rec {
+   pname = "docfd";
+-  version = "2.2.0";
++  version = "3.0.0";
+ 
+   minimalOCamlVersion = "5.1";
+ 
+@@ -10,27 +15,37 @@ ocamlPackages.buildDunePackage rec {
+     owner = "darrenldl";
+     repo = "docfd";
+     rev = version;
+-    hash = "sha256-v6V9+/Ra19Xy6nCLe/ODJ1uVBwNkQO4lKcxcr2pmxIY=";
++    hash = "sha256-pJ5LlOfC+9NRfY7ng9LAxEnjr+mtJmhRNTo9Im6Lkbo=";
+   };
+ 
+-  nativeBuildInputs = [ python3 dune_3 makeWrapper ];
+-  buildInputs = with ocamlPackages; [ oseq spelll notty nottui lwd cmdliner domainslib digestif yojson eio_main containers-data timedesc ];
+-
+-  postInstall = ''
+-  # docfd needs pdftotext from popler_utils to allow pdf search
+-  # also fzf for "docfd ?" usage
+-  wrapProgram $out/bin/docfd --prefix PATH : "${lib.makeBinPath [ poppler_utils fzf ]}"
+-  '';
++  nativeBuildInputs = [ python3 dune_3 ];
++  buildInputs = with ocamlPackages; [
++    cmdliner
++    containers-data
++    digestif
++    domainslib
++    eio_main
++    lwd
++    nottui
++    notty
++    ocolor
++    oseq
++    spelll
++    timedesc
++    yojson
++  ];
+ 
+   meta = with lib; {
+     description = "TUI multiline fuzzy document finder";
+     longDescription = ''
+-      TUI multiline fuzzy document finder.
+-      Think interactive grep for both text files and PDFs, but word/token based
+-      instead of regex and line based, so you can search across lines easily.
+-      Docfd aims to provide good UX via integration with common text editors
+-      and PDF viewers, so you can jump directly to a search result with a
+-      single key press.
++      Think interactive grep for both text and other document files, but
++      word/token based instead of regex and line based, so you can search
++      across lines easily. Aims to provide good UX via integration with
++      common text editors and other file viewers.
++      Optional dependencies:
++        fzf - for fuzzy file picker with "docfd ?".
++        poppler_utils - for pdf search.
++        pandoc - for .epub, .odt, .docx, .fb2, .ipynb, .html, & .htm files.
+     '';
+     homepage = "https://github.com/darrenldl/docfd";
+     license = licenses.mit;

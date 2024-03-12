@@ -1,55 +1,27 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] catppuccin: init thunderbird at d61882a
-Date: Tue, 12 Mar 2024 15:52:53 +0000
-Message-ID: <295350.patch.e1f76640a86d@nixpkgs.nixlore.dev>
-In-Reply-To: <295350@nixpkgs.nixlore.dev>
-References: <295350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
+Date: Tue, 12 Mar 2024 15:54:09 +0000
+Message-ID: <295279.rc1521727102@nixpkgs.nixlore.dev>
+In-Reply-To: <295279.rc1521415525@nixpkgs.nixlore.dev>
+References: <295279@nixpkgs.nixlore.dev> <295279.rc1521415525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295350/commits/e1f76640a86df873650a517c06586bdc31161d3b
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1521727102
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/catppuccin/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -1,19 +1,87 @@
+> [...]
+> +  This depends on whether you want to evaluate nixos options (options for the operating system)
+> +  or just a self defined module.
+> +
+> +  ## NixOS modules
+> +
+> +  > Note:
+> +  >
+> +  > The file `/nixos/lib/eval-config.nix` takes care to evaluate a NixOS configuration with the necessary customization options.
 
-diff --git a/pkgs/data/themes/catppuccin/default.nix b/pkgs/data/themes/catppuccin/default.nix
-index 26e75b400f3c..accc06f48c2f 100644
---- a/pkgs/data/themes/catppuccin/default.nix
-+++ b/pkgs/data/themes/catppuccin/default.nix
-@@ -1,5 +1,5 @@
- let
--  validThemes = [ "bat" "bottom" "btop" "grub" "hyprland" "k9s" "kvantum" "lazygit" "plymouth" "qt5ct" "refind" "rofi" "starship" "waybar" ];
-+  validThemes = [ "bat" "bottom" "btop" "grub" "hyprland" "k9s" "kvantum" "lazygit" "plymouth" "qt5ct" "refind" "rofi" "starship" "thunderbird" "waybar" ];
- in
- { fetchFromGitHub
- , lib
-@@ -120,6 +120,14 @@ let
-       hash = "sha256-nsRuxQFKbQkyEI4TXgvAjcroVdG+heKX5Pauq/4Ota0=";
-     };
- 
-+    thunderbird = fetchFromGitHub {
-+      name = "thunderbird";
-+      owner = "catppuccin";
-+      repo = "thunderbird";
-+      rev = "d61882ad9fd35909a75da6bb95fca38db552135c";
-+      hash = "sha256-wn8//8lHScbbB1nEiDY8DphnLUMKZBFMc1GPaTRjTOY=";
-+    };
-+
-     waybar = fetchFromGitHub {
-       name = "waybar";
-       owner = "catppuccin";
-@@ -208,6 +216,10 @@ stdenvNoCC.mkDerivation {
-     mkdir -p $out/starship
-     cp ${sources.starship}/palettes/${variant}.toml $out/starship/
- 
-+  '' + lib.optionalString (lib.elem "thunderbird" themeList) ''
-+    mkdir -p $out/thunderbird
-+    cp ${sources.thunderbird}/themes/${variant}/${variant}-${accent}.xpi $out/thunderbird/
-+
-   '' + lib.optionalString (lib.elem "waybar" themeList) ''
-     mkdir -p $out/waybar
-     cp ${sources.waybar}/${variant}.css $out/waybar/
+Ideally this files documentation would be linked here. It is very complex i tried to abstract that. Maybe i'll find a better wording

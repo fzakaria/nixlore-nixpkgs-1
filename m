@@ -1,49 +1,61 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trojan-rs: init at 0.16.0-unstable-2024-11-21
-Date: Tue, 12 Mar 2024 06:58:31 +0000
-Message-ID: <295234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trojan-rs: init at 0.16.0-unstable-2024-11-21
+Date: Tue, 12 Mar 2024 06:58:32 +0000
+Message-ID: <295234.patch.ff9420be0064@nixpkgs.nixlore.dev>
+In-Reply-To: <295234@nixpkgs.nixlore.dev>
+References: <295234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295234/commits/ff9420be0064957d49e136720430fbd74f88b1f4
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add https://github.com/lazytiger/trojan-rs
-related https://github.com/NixOS/nixpkgs/issues/287770
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: linsui <linsui555@gmail.com>
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
+ pkgs/by-name/tr/trojan-rs/package.nix | 34 +++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trojan-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295234
-base-commit: 4b0caba2c5d42f26bc9e199e97cb5023112f7f95
+diff --git a/pkgs/by-name/tr/trojan-rs/package.nix b/pkgs/by-name/tr/trojan-rs/package.nix
+new file mode 100644
+index 000000000000..a748e7687aaa
+--- /dev/null
++++ b/pkgs/by-name/tr/trojan-rs/package.nix
+@@ -0,0 +1,34 @@
++{
++  fetchFromGitHub,
++  rustPlatform,
++  lib,
++  ipset,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "trojan-rs";
++  version = "0.16.0-unstable-2024-11-21";
++
++  src = fetchFromGitHub {
++    owner = "lazytiger";
++    repo = "trojan-rs";
++    rev = "a996b83e3d57b571fa59f01034fcdd32a09ee8bc";
++    hash = "sha256-rtYvsFxxhkUuR/tLrRFvRBLG8C84Qs0kYmXkNP/Ai3c=";
++  };
++
++  cargoHash = "sha256-FJV4pMfaw4rHTYZekot5ZTBDChfS1gCPc5NqoLeGjws=";
++
++  nativeBuildInputs = [ rustPlatform.bindgenHook ];
++  buildInputs = [ ipset ];
++
++  env.RUSTC_BOOTSTRAP = true;
++  env.RUSTFLAGS = "--cfg tokio_unstable";
++
++  meta = {
++    homepage = "https://github.com/lazytiger/trojan-rs";
++    description = "Trojan server and proxy programs written in Rust";
++    license = lib.licenses.mit;
++    mainProgram = "trojan";
++    maintainers = with lib.maintainers; [ oluceps ];
++  };
++}

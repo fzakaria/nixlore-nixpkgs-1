@@ -1,12 +1,12 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] gaugePlugins.js: init at 4.0.1
-Date: Tue, 12 Mar 2024 10:59:42 +0000
-Message-ID: <295283.patch.6f09d462a38f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] gaugePlugins.go: init at 0.4.0
+Date: Tue, 12 Mar 2024 10:59:43 +0000
+Message-ID: <295283.patch.112d2bfca9b4@nixpkgs.nixlore.dev>
 In-Reply-To: <295283@nixpkgs.nixlore.dev>
 References: <295283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/6f09d462a38fd2905e764414c3614bbc313ce46b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/112d2bfca9b4020b6136c9ca43bc89911be5e4c6
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../tools/gauge/plugins/default.nix           |  1 +
- .../tools/gauge/plugins/js/default.nix        | 42 +++++++++++++++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/tools/gauge/plugins/js/default.nix
+ .../tools/gauge/plugins/go/data.json          | 15 +++++++++++++++
+ .../tools/gauge/plugins/go/default.nix        | 19 +++++++++++++++++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/gauge/plugins/go/data.json
+ create mode 100644 pkgs/development/tools/gauge/plugins/go/default.nix
 
 diff --git a/pkgs/development/tools/gauge/plugins/default.nix b/pkgs/development/tools/gauge/plugins/default.nix
-index 4c604a54ce87..183e6a028d03 100644
+index 183e6a028d03..05740235d76a 100644
 --- a/pkgs/development/tools/gauge/plugins/default.nix
 +++ b/pkgs/development/tools/gauge/plugins/default.nix
-@@ -6,5 +6,6 @@ in {
-   dotnet = callPackage ./dotnet { };
-   html-report = callPackage ./html-report { };
+@@ -8,4 +8,5 @@ in {
    java = callPackage ./java { };
-+  js = callPackage ./js { };
+   js = callPackage ./js { };
    ruby = callPackage ./ruby { };
++  go = callPackage ./go { };
  })
-diff --git a/pkgs/development/tools/gauge/plugins/js/default.nix b/pkgs/development/tools/gauge/plugins/js/default.nix
+diff --git a/pkgs/development/tools/gauge/plugins/go/data.json b/pkgs/development/tools/gauge/plugins/go/data.json
 new file mode 100644
-index 000000000000..621cbbbc1938
+index 000000000000..b4c9904bbea4
 --- /dev/null
-+++ b/pkgs/development/tools/gauge/plugins/js/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/tools/gauge/plugins/go/data.json
+@@ -0,0 +1,15 @@
++{
++  "version": "0.4.0",
++  "aarch64-darwin": {
++    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.arm64.zip",
++    "hash": "sha256-tMo3+gQPnldCARm0WB7UYSMwaVpz90N2BiTzmvIFTg0="
++  },
++  "x86_64-darwin": {
++    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-darwin.x86_64.zip",
++    "hash": "sha256-zfrEDRyflvvp4Hf2+42RL+5ooY0iBU0bkO2caOAGp74="
++  },
++  "x86_64-linux": {
++    "url": "https://github.com/getgauge-contrib/gauge-go/releases/download/v0.4.0/gauge-go-0.4.0-linux.x86_64.zip",
++    "hash": "sha256-JEHjk51vYCFAcj9xant2vBU3BZI0krYbfZk9ALjdIs0="
++  }
++}
+diff --git a/pkgs/development/tools/gauge/plugins/go/default.nix b/pkgs/development/tools/gauge/plugins/go/default.nix
+new file mode 100644
+index 000000000000..c21c517fb7d1
+--- /dev/null
++++ b/pkgs/development/tools/gauge/plugins/go/default.nix
+@@ -0,0 +1,19 @@
 +{ lib
-+, nodejs
-+, buildNpmPackage
-+, fetchFromGitHub
-+, unzip
-+, gauge-unwrapped
++, makeGaugePlugin
 +}:
-+buildNpmPackage rec {
-+  pname = "gauge-plugin-js";
-+  version = "4.0.1";
++makeGaugePlugin {
++  pname = "go";
++  data = lib.importJSON ./data.json;
 +
-+  src = fetchFromGitHub {
-+    owner = "getgauge";
-+    repo = "gauge-js";
-+    rev = "v${version}";
-+    hash = "sha256-qCn4EKndd0eM3X0+aLrCwvmEG5fgUfpVm76cg/n7B84=";
-+    fetchSubmodules = true;
-+  };
-+
-+  npmDepsHash = "sha256-5XkFwCFqNMe5xc/Tx69uUV7KMtgY7Z3zE7hbtxYqRf0=";
-+  npmBuildScript = "package";
-+
-+  buildInputs = [ nodejs ];
-+  nativeBuildInputs = [ unzip ];
-+
-+  postPatch = ''
-+    patchShebangs index.js
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/gauge-plugins/js/${version}
-+    unzip deploy/gauge-js-${version}.zip -d $out/share/gauge-plugins/js/${version}
-+  '';
++  repo = "getgauge-contrib/gauge-go";
++  releasePrefix = "gauge-go-";
 +
 +  meta = {
-+    description = "Gauge plugin that lets you write tests in JavaScript";
-+    homepage = "https://github.com/getgauge/gauge-js/";
-+    license = lib.licenses.mit;
++    description = "Gauge plugin that lets you write tests in Go";
++    homepage = "https://github.com/getgauge-contrib/gauge-go";
++    license = lib.licenses.gpl3;
 +    maintainers = with lib.maintainers; [ marie ];
-+    inherit (gauge-unwrapped.meta) platforms;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ];
 +  };
 +}

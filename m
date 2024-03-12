@@ -1,52 +1,146 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] gauge: add plugin support
-Date: Tue, 12 Mar 2024 10:59:33 +0000
-Message-ID: <295283@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] gaugePlugins.makeGaugePlugin: init
+Date: Tue, 12 Mar 2024 10:59:34 +0000
+Message-ID: <295283.patch.53d13d417fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <295283@nixpkgs.nixlore.dev>
+References: <295283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283/commits/53d13d417fc2651a4177e37e5233a11799485b39
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds nix managed plugin support to gauge.
-
-Allows to get a gauge with installed plugins using `gauge.withPlugins (p: with p; [ js html-report ])`
-Also allows reading plugins from a gauge manifest.json file: `gauge.fromManifest ./manifest.json`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/gauge/plugins/default.nix           |  6 ++
+ .../tools/gauge/plugins/make-gauge-plugin.nix | 94 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 101 insertions(+)
+ create mode 100644 pkgs/development/tools/gauge/plugins/default.nix
+ create mode 100644 pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295283
-base-commit: c6d4afecd024e0b4162d37970caa16bc5df52c47
+diff --git a/pkgs/development/tools/gauge/plugins/default.nix b/pkgs/development/tools/gauge/plugins/default.nix
+new file mode 100644
+index 000000000000..134114091bb5
+--- /dev/null
++++ b/pkgs/development/tools/gauge/plugins/default.nix
+@@ -0,0 +1,6 @@
++{ lib, pkgs }:
++lib.makeScope pkgs.newScope (final: let
++  inherit (final) callPackage;
++in {
++  makeGaugePlugin = callPackage ./make-gauge-plugin.nix { };
++})
+diff --git a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
+new file mode 100644
+index 000000000000..116effa45b14
+--- /dev/null
++++ b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
+@@ -0,0 +1,94 @@
++{ stdenvNoCC
++, fetchzip
++, lib
++, writeScript
++}:
++
++{ pname
++, data
++, repo
++, releasePrefix
++, isCrossArch ? false
++, meta
++, ...
++} @ args:
++let
++  otherArgs = lib.attrsets.removeAttrs args [ "pname" "data" "repo" "releasePrefix" "isMultiArch" ];
++  inherit (stdenvNoCC.hostPlatform) system;
++  inherit (if isCrossArch then data else data.${system}) url hash;
++  # Upstream uses a different naming scheme for platforms
++  systemMap = {
++    "x86_64-darwin" = "darwin.x86_64";
++    "aarch64-darwin" = "darwin.arm64";
++    "aarch64-linux" = "linux.arm64";
++    "x86_64-linux" = "linux.x86_64";
++  };
++in
++stdenvNoCC.mkDerivation (finalAttrs: (lib.recursiveUpdate {
++  pname = "gauge-plugin-${pname}";
++  inherit (data) version;
++
++  src = fetchzip {
++    inherit url hash;
++    stripRoot = false;
++  };
++
++  installPhase = ''
++    mkdir -p "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
++    cp -r . "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
++  '';
++
++  passthru.updateScript = writeScript "update-${finalAttrs.pname}" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl nix-prefetch yq-go
++
++    set -e
++
++    dirname="pkgs/development/tools/gauge/plugins/${pname}"
++
++    currentVersion=$(nix eval --raw -f default.nix gaugePlugins.${pname}.version)
++
++    latestTag=$(curl -s ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/${repo}/releases/latest | yq ".tag_name")
++    latestVersion="$(expr $latestTag : 'v\(.*\)')"
++
++    tempfile=$(mktemp)
++
++    if [[ "$FORCE_UPDATE" != "true" && "$currentVersion" == "$latestVersion" ]]; then
++        echo "gauge-${pname} is up-to-date: ''${currentVersion}"
++        exit 0
++    fi
++
++    yq -iPoj "{ \"version\": \"$latestVersion\" }" "$tempfile"
++
++    updateSystem() {
++        system=$1
++        url=$2
++
++        echo "Fetching hash for $system"
++        hash=$(nix-prefetch-url --type sha256 $url --unpack)
++        sriHash="$(nix hash to-sri --type sha256 $hash)"
++
++        yq -iPoj '. + { "$system": { "url": "$url", "hash": "$sriHash" } }' "$tempfile"
++    }
++
++    updateSingle() {
++        url=$1
++
++        echo "Fetching hash"
++        hash=$(nix-prefetch-url --type sha256 $url --unpack)
++        sriHash="$(nix hash to-sri --type sha256 $hash)"
++
++        yq -iPoj '. + { "url": "$url", "hash": "$sriHash" }' "$tempfile"
++    }
++
++    baseUrl="https://github.com/${repo}/releases/download/$latestTag/${releasePrefix}$latestVersion"
++
++    ${if isCrossArch then
++        "updateSingle \${baseUrl}.zip"
++      else
++        lib.concatStringsSep "\n" (map (platform: ''updateSystem "${platform}" "''${baseUrl}-${systemMap.${platform}}.zip"'') meta.platforms)
++    }
++
++    mv "$tempfile" "$dirname/data.json"
++  '';
++} otherArgs))
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 055695e568c9..8e962a4a9d8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8339,6 +8339,7 @@ with pkgs;
+   gau = callPackage ../tools/security/gau { };
+ 
+   gauge = callPackage ../development/tools/gauge { };
++  gaugePlugins = recurseIntoAttrs (callPackage ../development/tools/gauge/plugins {});
+ 
+   gawd = python3Packages.toPythonApplication python3Packages.gawd;
+ 

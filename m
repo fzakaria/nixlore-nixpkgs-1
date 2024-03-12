@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxify: 0.0.13 -> 0.0.15
-Date: Tue, 12 Mar 2024 16:50:55 +0000
-Message-ID: <295360.patch.6a0caa924584@nixpkgs.nixlore.dev>
-In-Reply-To: <295360@nixpkgs.nixlore.dev>
-References: <295360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualboxGuestAdditions: fix location of vboxclient.desktop
+Date: Tue, 12 Mar 2024 16:51:10 +0000
+Message-ID: <295237.c1992118509@nixpkgs.nixlore.dev>
+In-Reply-To: <295237@nixpkgs.nixlore.dev>
+References: <295237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295360/commits/6a0caa9245847e89c8930f27145c7aa95d96a0f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295237#issuecomment-1992118509
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/proxify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 295237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/proxify/default.nix b/pkgs/tools/networking/proxify/default.nix
-index 3702c0dc5a28..bf307f366a37 100644
---- a/pkgs/tools/networking/proxify/default.nix
-+++ b/pkgs/tools/networking/proxify/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "proxify";
--  version = "0.0.13";
-+  version = "0.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "proxify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5sicN/Z26nkxtU/6vDkEMBxyRNHIP7hQ+BvzHuQqBhw=";
-+    hash = "sha256-vAI8LKdBmujH7zidXADc8bMLXaFMjT965hR+PVZVeNw=";
-   };
- 
--  vendorHash = "sha256-90wNln2C5/K1WfX8rv6kKQpHMpxW3hv5zpZpCSHy8ys=";
-+  vendorHash = "sha256-eGcCc83napjt0VBhpDiHWn7+ew77XparDJ9uyjF353w=";
- 
-   meta = with lib; {
-     description = "Proxy tool for HTTP/HTTPS traffic capture";
+  3 packages failed to build:
+
+- linuxPackages_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_6_8.virtualboxGuestAdditions)
+- linuxPackages_latest-libre.virtualboxGuestAdditions (linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions)
+- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
+
+  18 packages built:
+
+- linuxKernel.packages.linux_4_19.virtualboxGuestAdditions
+- linuxPackages_4_19_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_4_19_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
+- linuxPackages_5_10_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
+- linuxPackages_5_15_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_5_15_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
+- linuxPackages_5_4_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_5_4_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
+- linuxPackages_6_1_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions)
+- linuxPackages.virtualboxGuestAdditions (linuxKernel.packages.linux_6_6.virtualboxGuestAdditions)
+- linuxPackages_hardened.virtualboxGuestAdditions (linuxPackages_6_6_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_7.virtualboxGuestAdditions
+- linuxPackages_6_7_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_7_hardened.virtualboxGuestAdditions)
+- linuxPackages-libre.virtualboxGuestAdditions (linuxKernel.packages.linux_libre.virtualboxGuestAdditions)
+- linuxPackages_lqx.virtualboxGuestAdditions (linuxKernel.packages.linux_lqx.virtualboxGuestAdditions)
+- linuxPackages_xanmod.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions)
+- linuxPackages_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions ,linuxPackages_xanmod_stable.virtualboxGuestAdditions)

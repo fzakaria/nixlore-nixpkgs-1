@@ -1,83 +1,77 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.corallium: init at 0.3.3
-Date: Tue, 12 Mar 2024 07:53:47 +0000
-Message-ID: <295245.patch.c0b695e25517@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.copier-template-tester: init at 2.1.1
+Date: Tue, 12 Mar 2024 07:53:48 +0000
+Message-ID: <295245.patch.75150f354dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <295245@nixpkgs.nixlore.dev>
 References: <295245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245/commits/c0b695e2551777f09253207afffeee52f4f24fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245/commits/75150f354dfe7034e3fadfc2f830b9201a0fa31e
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/corallium/default.nix      | 44 +++++++++++++++++++
+ .../copier-template-tester/default.nix        | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/corallium/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/copier-template-tester/default.nix
 
-diff --git a/pkgs/development/python-modules/corallium/default.nix b/pkgs/development/python-modules/corallium/default.nix
+diff --git a/pkgs/development/python-modules/copier-template-tester/default.nix b/pkgs/development/python-modules/copier-template-tester/default.nix
 new file mode 100644
-index 000000000000..ca85cdde1f6f
+index 000000000000..e03cf9700c8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/corallium/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/copier-template-tester/default.nix
+@@ -0,0 +1,38 @@
 +{
-+  beartype,
 +  buildPythonPackage,
++  copier,
++  corallium,
 +  fetchFromGitHub,
 +  lib,
 +  poetry-core,
-+  pydantic,
-+  python,
-+  rich,
-+  tomli,
++  poetry-dynamic-versioning,
 +}:
 +buildPythonPackage rec {
-+  pname = "corallium";
-+  version = "0.3.3";
++  pname = "copier-template-tester";
++  version = "2.1.1";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "KyleKing";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-fZzm3o8EwegNG+sYn8lbPz60NMyA/OzGFUf/J/lbGbI=";
++    hash = "sha256-q1SNsy5CbBmGTGVejSN8P8BkdiasZjnW8BWMXOfSD1s=";
 +  };
 +
 +  build-system = [
 +    poetry-core
++    poetry-dynamic-versioning
 +  ];
 +
-+  dependencies =
-+    [
-+      beartype
-+      pydantic
-+      rich
-+    ]
-+    ++ lib.optionals (python.pythonOlder "3.11") [
-+      tomli
-+    ];
++  dependencies = [
++    copier
++    corallium
++  ];
 +
 +  meta = with lib; {
-+    description = "Shared functionality for calcipy-ecosystem";
-+    homepage = "https://corallium.kyleking.me";
++    description = "ctt: CLI and pre-commit tool for testing copier";
++    homepage = "https://copier-template-tester.kyleking.me";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ yajo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ed4467014cb..e796d3a0017c 100644
+index e796d3a0017c..df4ad5a4d55e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2877,6 +2877,8 @@ self: super: with self; {
+@@ -2873,6 +2873,8 @@ self: super: with self; {
+ 
+   copier = callPackage ../development/python-modules/copier { };
+ 
++  copier-template-tester = callPackage ../development/python-modules/copier-template-tester { };
++
+   copykitten = callPackage ../development/python-modules/copykitten { };
  
    coqpit = callPackage ../development/python-modules/coqpit { };
- 
-+  corallium = callPackage ../development/python-modules/corallium { };
-+
-   coreapi = callPackage ../development/python-modules/coreapi { };
- 
-   coredis = callPackage ../development/python-modules/coredis { };

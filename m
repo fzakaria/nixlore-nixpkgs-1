@@ -1,22 +1,17 @@
-From: "kd2hbv" <kd2hbv@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: 23.11.0.82 -> 24.2.0.65; remove EOL versions
-Date: Tue, 12 Mar 2024 14:42:28 +0000
-Message-ID: <294920.c1991814303@nixpkgs.nixlore.dev>
-In-Reply-To: <294920@nixpkgs.nixlore.dev>
-References: <294920@nixpkgs.nixlore.dev>
+Subject: Re: Switch to a different default builder language
+Date: Tue, 12 Mar 2024 14:48:57 +0000
+Message-ID: <295040.c1991829595@nixpkgs.nixlore.dev>
+In-Reply-To: <295040@nixpkgs.nixlore.dev>
+References: <295040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294920#issuecomment-1991814303
-X-GitHub-Login: kd2hbv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295040#issuecomment-1991829595
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant: Could you consider making the following changes as well?  I don't want to submit a conflicting pull request.
+Being able to write a package's build script in a different language is great, but a lot less if you have to completely sidestep stdenv and all its machinery that are integral to Nixpkgs. It may never be *seamless*, but stdenv and hooks currently don't have any other option to interop than with Bash variables.
 
-**citrix-workspace/sources.nix**
-  - Line 11-14 comment block: We could add a link to the deprecated feature matrix https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/deprecation.
-  - Line 67: Although the product-lifecycle URL given here still works, we should probably update it to https://www.citrix.com/support/product-lifecycle/workspace-app.html.
-
- **citrix-workspace/default.nix**
-  - Line 16: product-lifecycle URL update same as above.
+The builder language in _Nix_ is switchable. Making the builder language in Nixpkgs switchable means having composition primitives that aren't Bash strings. Even if basically all of Nixpkgs never stops using Bash, a language agnostic interface would still be fantastically useful.

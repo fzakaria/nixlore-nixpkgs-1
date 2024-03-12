@@ -1,49 +1,94 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ollama: add tests
-Date: Tue, 12 Mar 2024 01:54:28 +0000
-Message-ID: <295197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/ollama: add test for the ollama service
+Date: Tue, 12 Mar 2024 01:54:29 +0000
+Message-ID: <295197.patch.efed30f90319@nixpkgs.nixlore.dev>
+In-Reply-To: <295197@nixpkgs.nixlore.dev>
+References: <295197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295197/commits/efed30f903199e90be4f280c65f2f410b55835df
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I've tried adding nixos tests for the ollama service, but I need feedback on whether they're good as is, or need some modifications.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/ollama.nix    | 56 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 nixos/tests/ollama.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295197
-base-commit: da8cdc399d5e84002aefece5afc086ece6efebc0
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6c188593a97a..ac64b85dd486 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -640,6 +640,7 @@ in {
+   nzbget = handleTest ./nzbget.nix {};
+   nzbhydra2 = handleTest ./nzbhydra2.nix {};
+   oh-my-zsh = handleTest ./oh-my-zsh.nix {};
++  ollama = handleTest ./ollama.nix {};
+   ombi = handleTest ./ombi.nix {};
+   openarena = handleTest ./openarena.nix {};
+   openldap = handleTest ./openldap.nix {};
+diff --git a/nixos/tests/ollama.nix b/nixos/tests/ollama.nix
+new file mode 100644
+index 000000000000..4b21f445cdbd
+--- /dev/null
++++ b/nixos/tests/ollama.nix
+@@ -0,0 +1,56 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
++let
++  mainPort = "11434";
++  altPort = "11435";
++
++  curlRequest = port: request:
++    "curl http://127.0.0.1:${port}/api/generate -d '${builtins.toJSON request}'";
++
++  prompt = {
++    model = "tinydolphin";
++    prompt = "lorem ipsum";
++    options = {
++      seed = 69;
++      temperature = 0;
++    };
++  };
++in
++{
++  name = "ollama";
++  meta = with lib.maintainers; {
++    maintainers = [ abysssol ];
++  };
++
++  nodes = {
++    cpu = { ... }: {
++      services.ollama.enable = true;
++    };
++
++    rocm = { ... }: {
++      services.ollama.enable = true;
++      services.ollama.acceleration = "rocm";
++    };
++
++    cuda = { ... }: {
++      services.ollama.enable = true;
++      services.ollama.acceleration = "cuda";
++    };
++
++    altAddress = { ... }: {
++      services.ollama.enable = true;
++      services.ollama.listenAddress = "127.0.0.1:${altPort}";
++    };
++  };
++
++  testScript = ''
++    vms = [ cpu, rocm, cuda, altAddress ];
++
++    start_all()
++    for vm in vms:
++        vm.wait_for_unit("multi-user.target")
++
++    stdout = cpu.succeed("""${curlRequest mainPort prompt}""", timeout=100)
++
++    stdout = altAddress.succeed("""${curlRequest altPort prompt}""", timeout=100)
++  '';
++})

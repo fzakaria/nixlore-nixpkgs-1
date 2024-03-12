@@ -1,48 +1,58 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos/doc: Add 24.05 release notes for AMIs
-Date: Tue, 12 Mar 2024 23:36:40 +0000
-Message-ID: <295457.patch.3e98d5789586@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] cargo-wizard: init at 0.2.1
+Date: Tue, 12 Mar 2024 23:36:41 +0000
+Message-ID: <295457.patch.eb42021189af@nixpkgs.nixlore.dev>
 In-Reply-To: <295457@nixpkgs.nixlore.dev>
 References: <295457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295457/commits/3e98d578958677398ad4434211875519de17f3e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295457/commits/eb42021189af363c19f2eda48a4d71bc5eadea94
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/kobzol/cargo-wizard
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/ca/cargo-wizard/package.nix | 32 ++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-wizard/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index a6a09755c14d..327e84f35653 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -42,6 +42,12 @@ In addition to numerous new and upgraded packages, this release has the followin
- - A new option `system.etc.overlay.enable` was added. If enabled, `/etc` is
-   mounted via an overlayfs instead of being created by a custom perl script.
- 
-+- NixOS AMIs are now uploaded regularly to a new AWS Account.
-+  Instructions on how to use them can be found on <https://nixos.github.io/amis>.
-+  We are working on integration the data into the NixOS homepage.
-+  The list in `nixos/modules/virtualisation/amazon-ec2-amis.nix` will stop
-+  being updated and will be removed in the future.
+diff --git a/pkgs/by-name/ca/cargo-wizard/package.nix b/pkgs/by-name/ca/cargo-wizard/package.nix
+new file mode 100644
+index 000000000000..20bc22033964
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-wizard/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++}:
 +
- - It is now possible to have a completely perlless system (i.e. a system
-   without perl). Previously, the NixOS activation depended on two perl scripts
-   which can now be replaced via an opt-in mechanism. To make your system
-@@ -127,6 +133,12 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
-   [v0.31](https://github.com/derailed/k9s/releases/tag/v0.31.0) for details. It is recommended
-   to back up your current configuration and let k9s recreate the new base configuration.
- 
-+- NixOS AMIs are now uploaded regularly to a new AWS Account.
-+  Instructions on how to use them can be found on <https://nixos.github.io/amis>.
-+  We are working on integration the data into the NixOS homepage.
-+  The list in `nixos/modules/virtualisation/amazon-ec2-amis.nix` will stop
-+  being updated and will be removed in the future.
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-wizard";
++  version = "0.2.1";
 +
- - `idris2` was updated to v0.7.0. This version introduces breaking changes. Check out the [changelog](https://github.com/idris-lang/Idris2/blob/v0.7.0/CHANGELOG.md#v070) for details.
- 
- - `neo4j` has been updated to 5, you may want to read the [release notes for Neo4j 5](https://neo4j.com/release-notes/database/neo4j-5/)
++  src = fetchFromGitHub {
++    owner = "kobzol";
++    repo = "cargo-wizard";
++    rev = "v${version}";
++    hash = "sha256-b8PFJphnTTzW0+f6p59CvQeZMnK6Szp0l/666guDbuc=";
++  };
++
++  cargoHash = "sha256-qBqFnvmGKZQv0vWigsUKELDNqy245GqBm3Nif2hAa78=";
++
++  preCheck = ''
++    export PATH=$PATH:$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoBuildType
++  '';
++
++  meta = with lib; {
++    description = "Cargo subcommand for configuring Cargo profile for best performance";
++    homepage = "https://github.com/kobzol/cargo-wizard";
++    changelog = "https://github.com/kobzol/cargo-wizard/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kranzes ];
++    mainProgram = "cargo-wizard";
++  };
++}

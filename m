@@ -1,17 +1,19 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_feishin_0.5.1_=E2=86=92_0.5.3?=
-Date: Tue, 12 Mar 2024 10:55:55 +0000
-Message-ID: <287765.c1991362458@nixpkgs.nixlore.dev>
-In-Reply-To: <287765@nixpkgs.nixlore.dev>
-References: <287765@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Proxies to Bypass Censorship
+Date: Tue, 12 Mar 2024 16:05:33 +0000
+Message-ID: <287770.c1992015970@nixpkgs.nixlore.dev>
+In-Reply-To: <287770@nixpkgs.nixlore.dev>
+References: <287770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287765#issuecomment-1991362458
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287770#issuecomment-1992015970
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Version 0.6.0 has been released last week, should we target it?
+I have considered adding naiveproxy for a long time, but I haven't figured out how to do it properly.
 
-Definitely. Do I need to make a new update request for that or maybe amend this one?
+My implementation is basically a copy-paste of chromium/common.nix. While it works for my own purpose, it may not suitable to be contributed directly to nixpkgs.
+
+To add it to nixpkgs, I'm not sure if I should depend on chromium packages, or create a fully independent implementation.

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dbt-semantic-interfaces: 0.4.4 -> 0.5.0
-Date: Tue, 12 Mar 2024 19:24:41 +0000
-Message-ID: <295298.c1992380693@nixpkgs.nixlore.dev>
-In-Reply-To: <295298@nixpkgs.nixlore.dev>
-References: <295298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Plasma 6.0.2
+Date: Tue, 12 Mar 2024 19:24:58 +0000
+Message-ID: <295390.c1992381143@nixpkgs.nixlore.dev>
+In-Reply-To: <295390@nixpkgs.nixlore.dev>
+References: <295390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295298#issuecomment-1992380693
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295390#issuecomment-1992381143
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blocked by `python311Packages.dbt-bigquery` which is not updated yet to work with this verson
+Builds fine, runs fine, merging.

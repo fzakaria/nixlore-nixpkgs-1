@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tana: init at 1.0.15
-Date: Tue, 12 Mar 2024 12:02:48 +0000
-Message-ID: <292527.rc1521342011@nixpkgs.nixlore.dev>
-In-Reply-To: <292527.patch.6893d06d3e80@nixpkgs.nixlore.dev>
-References: <292527@nixpkgs.nixlore.dev> <292527.patch.6893d06d3e80@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 12:44:33 +0000
+Message-ID: <292527.rc1521401048@nixpkgs.nixlore.dev>
+In-Reply-To: <292527.rc1521342011@nixpkgs.nixlore.dev>
+References: <292527@nixpkgs.nixlore.dev> <292527.rc1521342011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292527#discussion_r1521342011
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292527#discussion_r1521401048
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --set LD_LIBRARY_PATH ${lib.makeLibraryPath glLibs} \
 > +      --suffix LD_LIBRARY_PATH : $out/lib/tana
 
-this is not needed when using autopatchelfhook.
-to get autopatchelf hook to add RPATHs to various shared objects use:
-```nix
-# add RPATHs to all shared objects
-appendRunpaths = map (pkg: "${lib.getLib pkg}/lib") [
-];
-# add RPATH to executable only
-runtimeDependencies = [
-];
-```
+The more you do, the more you learn! Thanks for pointing this out, didn't know that!
 
-see: https://github.com/eliandoran/nixpkgs/blob/e63e189658a3c0c829a8403c4b54e4f2e2fcd857/pkgs/by-name/lu/lunacy/package.nix#L52-L70 for an example.
+It should be fixed now (I could not remove the first `LD_LIBRARY_PATH` as the GL stuff is `dlopen()` at runtime, and removing the wrapper completely made some weird GL errors)

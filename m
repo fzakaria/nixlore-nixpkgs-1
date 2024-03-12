@@ -1,41 +1,27 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 1.9.14 -> 1.9.15
-Date: Tue, 12 Mar 2024 21:55:16 +0000
-Message-ID: <295437.patch.93231d71031c@nixpkgs.nixlore.dev>
-In-Reply-To: <295437@nixpkgs.nixlore.dev>
-References: <295437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_18: 2.18.1 -> 2.18.3
+Date: Tue, 12 Mar 2024 21:56:53 +0000
+Message-ID: <295399.rc1522165001@nixpkgs.nixlore.dev>
+In-Reply-To: <295399.rc1522053844@nixpkgs.nixlore.dev>
+References: <295399@nixpkgs.nixlore.dev> <295399.rc1522053844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295437/commits/93231d71031c0334b15f0d60fe3a4d6c7228b6eb
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295399#discussion_r1522165001
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fwupd/fwupd/releases/tag/1.9.15
----
- pkgs/by-name/fw/fwupd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -242,12 +242,9 @@ in lib.makeExtensible (self: ({
+> [...]
+> -    version = "2.18.1";
+> -    hash = "sha256-WNmifcTsN9aG1ONkv+l2BC4sHZZxtNKy0keqBHXXQ7w=";
+> -    patches = [
+> -      patch-rapidcheck-shared
+> -      ./patches/2_18/CVE-2024-27297.patch
+> -    ];
+> +    version = "2.18.3";
+> +    rev = "d13707727182d3e3d62d71be45a0aa1321ba2a91";
 
-diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index e87ebdc04d6f..6de468ab47b5 100644
---- a/pkgs/by-name/fw/fwupd/package.nix
-+++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -120,7 +120,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "1.9.14";
-+  version = "1.9.15";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -131,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     rev = finalAttrs.version;
--    hash = "sha256-pG4pRksHw8p8rz99UnLURP+ROE+P+ySt4IlfmyRc1CQ=";
-+    hash = "sha256-w0egw5FKNAOnIYjp2RUx74taivnClQmRfhaFHdKOGZc=";
-   };
- 
-   patches = [
+Hm the commit you referenced is before 2.18.2 was tagged.

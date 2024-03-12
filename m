@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Tue, 12 Mar 2024 12:51:16 +0000
-Message-ID: <295279.rc1521410561@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 12:51:47 +0000
+Message-ID: <295279.rc1521411289@nixpkgs.nixlore.dev>
 In-Reply-To: <295279.patch.add1d2b6e045@nixpkgs.nixlore.dev>
 References: <295279@nixpkgs.nixlore.dev> <295279.patch.add1d2b6e045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1521410561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1521411289
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,19 +1,87 @@
 > [...]
 > +
-> +  Documentation rendered as DocBook from markdown format.
-> +
 > +  Rendering is done using `nixos-render-docs`.
 > +
 > +  ## optionsAsciiDoc
 > +
 > +  Documentation rendered as AsciiDoc. This is usefull for e.g. manpages.
+> +
+> +  Rendering is done using `nixos-render-docs`.
 
-"useful", one "l". Also probably "man pages"? Not sure what the right spelling here would be.
+More unnecessary implementation details.

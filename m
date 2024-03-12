@@ -1,100 +1,51 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager[1307]: <warn> [1710263657.2248] dns-mgr: init: ns mode 'unbound' was removed. Update your configuration
-Date: Tue, 12 Mar 2024 17:25:00 +0000
-Message-ID: <295369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/binfmt: fix race condition between systemd-tmpfiles and systemd-binfmt
+Date: Tue, 12 Mar 2024 17:26:10 +0000
+Message-ID: <295370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295369
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295370
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I see the following warning in my syslog: `NetworkManager[1307]: <warn>  [1710263657.2248] dns-mgr: init: ns mode 'unbound' was removed. Update your configuration`
+## Description of changes
 
-I guess it has got to do with me setting `unbound` as my dns resolver, but it is listed as an option for [networking.networkmanager.dns](https://search.nixos.org/options?channel=unstable&show=networking.networkmanager.dns&from=0&size=50&sort=relevance&type=packages&query=networkmanager) , so i don’t understand why the log warning says that it has been removed.
+We need to make sure systemd-tmpfiles-setup.service ran before we start systemd-binft.service. Otherwise it might fail to start due to non-existant files
 
-In my `configuration.nix` i've set:
-```
-networking = {
-    hostName = "nixos";
-    nameservers = ["127.0.0.1" "::1"];
-    dhcpcd = {
-      wait = "if-carrier-up";
-      extraConfig = "nohook resolv.conf noarp";
-    };
-    networkmanager = {
-      enable = true;
-      plugins = lib.mkForce []; 
-      dns = "unbound";
-      wifi.backend = "iwd";
-      wifi.powersave = true;
-    };
-  };
+Fixes #295365
 
-  services.unbound = {
-    enable = true;
-    enableRootTrustAnchor = true;
-    settings = {
-      server = {
-        verbosity = "0";
-        cache-min-ttl = "300";
-        cache-max-ttl = "86400";
-        use-syslog = "yes";
-        hide-identity = "yes";
-        hide-version = "yes";
-        harden-short-bufsize = "yes";
-        harden-large-queries = "yes";
-        harden-glue = "yes";
-        harden-dnssec-stripped = "yes";
-        harden-below-nxdomain = "yes";
-        harden-referral-path = "yes";
-        harden-algo-downgrade = "yes";
-        ip-freebind = "no";
-        qname-minimisation = "yes";
-        use-caps-for-id = "yes";
-        prefetch = "yes";
-        prefetch-key = "yes";
-        rrset-roundrobin = "yes";
-        minimal-responses = "yes";
-        tls-cert-bundle = "/etc/ssl/certs/ca-certificates.crt";
-      };
-      remote-control.control-enable = false;
-    };
-  };
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set the above settings in `configuration.nix`
+## Things done
 
-### Expected behavior
-I don't understand the severity of the warning but i guess it shouldn't be there.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-Also open on [discourse](https://discourse.nixos.org/t/nixos-networkmanager-1303-warn-1709934611-6366-dns-mgr-init-ns-mode-unbound-was-removed-update-your-configuration/41038)
-
-### Notify maintainers
-@Janik-Haag
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.9, NixOS, 24.05 (Uakari), 24.05pre594677.3030f185ba6a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/295369
+GitHub: https://github.com/NixOS/nixpkgs/pull/295370
+base-commit: 27438b81b1ab35dc2d0fb8711aa58529bf0ea309

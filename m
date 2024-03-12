@@ -1,38 +1,59 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monero-{cli,gui}: 0.18.3.1 -> 0.18.3.2
-Date: Tue, 12 Mar 2024 18:07:03 +0000
-Message-ID: <295381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monero-{cli,gui}: 0.18.3.1 -> 0.18.3.2
+Date: Tue, 12 Mar 2024 18:07:04 +0000
+Message-ID: <295381.patch.de88b90a998b@nixpkgs.nixlore.dev>
+In-Reply-To: <295381@nixpkgs.nixlore.dev>
+References: <295381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295381/commits/de88b90a998bb5c05d02a612dea01457faad2fdf
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bump
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested
-  - starting monero-wallet-gui
-  - creating a wallet
-  - connecting to a remote node and syncronizing
-- [x] Tested compilation of all packages that depend on this change
-- [x] Tested basic functionality of all binary files
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/295381
-base-commit: 06fc9197890a2b26a404a83adc1465091f1fec40
+ pkgs/applications/blockchains/monero-cli/default.nix | 4 ++--
+ pkgs/applications/blockchains/monero-gui/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/monero-cli/default.nix b/pkgs/applications/blockchains/monero-cli/default.nix
+index 9f56963bcf33..341e346b1c4d 100644
+--- a/pkgs/applications/blockchains/monero-cli/default.nix
++++ b/pkgs/applications/blockchains/monero-cli/default.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero-cli";
+-  version = "0.18.3.1";
++  version = "0.18.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    hash = "sha256-PYcSbwbuQm6/r9RH+vjDy7NW1AiKhK/DG1pYYt4/drg=";
++    hash = "sha256-iVxy5SKBowTd8tY1L/MrXAu3r2S7bv67up3qWf0xJiw=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
+index c78fa74fb68e..a1ab9ff5889e 100644
+--- a/pkgs/applications/blockchains/monero-gui/default.nix
++++ b/pkgs/applications/blockchains/monero-gui/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero-gui";
+-  version = "0.18.3.1";
++  version = "0.18.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero-gui";
+     rev = "v${version}";
+-    hash = "sha256-1xgecaScGLFbv0V5QlpettdvCcb9+xu7eO/J9MyPzmY=";
++    hash = "sha256-7/pJcEWc7zujegBnlRDMOfYpVuUDMGsQO805nYgN5PY=";
+   };
+ 
+   nativeBuildInputs = [

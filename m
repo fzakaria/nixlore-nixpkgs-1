@@ -1,35 +1,54 @@
 From: "Blake Smith" <blakesmith0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add blakesmith
-Date: Tue, 12 Mar 2024 02:11:26 +0000
-Message-ID: <295199.patch.a78ea5e59109@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gotosocial 0.14.1 -> 0.14.2
+Date: Tue, 12 Mar 2024 02:11:27 +0000
+Message-ID: <295199.patch.d19db1134040@nixpkgs.nixlore.dev>
 In-Reply-To: <295199@nixpkgs.nixlore.dev>
 References: <295199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295199/commits/a78ea5e5910988cd4cad34a84c1c65505dd5dc2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295199/commits/d19db1134040cabcea27228098a1a096ea5f1465
 X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/gotosocial/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 81e343e601c6..a8b49cf870a0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2599,6 +2599,12 @@
-     github = "blaggacao";
-     githubId = 7548295;
+diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+index 4b2808138003..0692fc1bff35 100644
+--- a/pkgs/servers/gotosocial/default.nix
++++ b/pkgs/servers/gotosocial/default.nix
+@@ -9,11 +9,11 @@ let
+   owner = "superseriousbusiness";
+   repo = "gotosocial";
+ 
+-  version = "0.14.1";
++  version = "0.14.2";
+ 
+   web-assets = fetchurl {
+     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
+-    hash = "sha256-cNO0LuTzgx3CAP+qjTBZ9Fgs4jrH3ypZREpKKipOJDA=";
++    hash = "sha256-3aSOP8BTHdlODQnZr6DOZuybLl+02SWgP9YZ21guAPU=";
    };
-+  blakesmith = {
-+    name = "Blake Smith";
-+    email = "blakesmith0@gmail.com";
-+    github = "blakesmith";
-+    githubId = 44368;
-+  };
-   blankparticle = {
-     name = "BlankParticle";
-     email = "blankparticle@gmail.com";
+ in
+ buildGoModule rec {
+@@ -23,7 +23,7 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     inherit owner repo;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gXriCpLPFBzIWm0xKE2LdT3+VWLNwJAHtT9ZuYO3sDI=";
++    hash = "sha256-oeOxP9FkGsOH66Uk946H0b/zggz536YvRRuo1cINxSM=";
+   };
+ 
+   vendorHash = null;
+@@ -59,7 +59,7 @@ buildGoModule rec {
+       advertised to! A light-weight alternative to Mastodon
+       and Pleroma, with support for clients!
+     '';
+-    maintainers = with maintainers; [ misuzu ];
++    maintainers = with maintainers; [ misuzu blakesmith ];
+     license = licenses.agpl3Only;
+   };
+ }

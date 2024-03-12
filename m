@@ -1,34 +1,38 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add the 'HiGHS' solver for linear programs
-Date: Tue, 12 Mar 2024 20:02:08 +0000
-Message-ID: <295386.r1932314144@nixpkgs.nixlore.dev>
-In-Reply-To: <295386@nixpkgs.nixlore.dev>
-References: <295386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 5.0.2 -> 5.0.3
+Date: Tue, 12 Mar 2024 20:04:15 +0000
+Message-ID: <295404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295386#pullrequestreview-1932314144
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295404
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Nicely done!
+Version bump
 
-Result of `nixpkgs-review pr 295386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  1 package built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested with `pdns-recursor.tests`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- highs
-
-A few suggestions, things to introduce you to, or make you aware of in case you weren't:
-
-1. Consider moving away from use of the `rec` keyword -- `stdenv.mkDerivation` accepts either an attribute set, a function to an attribute set (`i.e.` `finalAttrs: {}`) or a binary function to an attribute set (`i.e.` `finalAttrs: prevAttrs: {}`). This functionality was added specifically for this reason: https://github.com/NixOS/nixpkgs/pull/119942. More on that discussion here: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293. In your case, I'd recommend using `(finalAttrs: { ... })` instead of `rec`, and replacing `rev = "v${version}";` with `rev = "v${finalAttrs.version}";`.
-2. Consider setting `strictDeps = true;` to enforce better separation of build-time and run-time dependencies (not enforced by default). It can help reduce runtime closures and is generally a blessing when doing cross-compilation of packages. It's not super important here, but a cool thing to know about!
-3. Consider quoting `$out` in `installCheckPhase` to avoid splitting on whitespace if someone has a funky NixOS store path.
-4. Consider adding yourself as a maintainer, if you're willing :)
-
-IMHO, none of these are blocking and they're all minor suggestions or things I wanted to introduce you to or make you aware of since this is your first contribution -- let me know if you're ready for merge and I'd be happy to make that happen!
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295404
+base-commit: 27438b81b1ab35dc2d0fb8711aa58529bf0ea309

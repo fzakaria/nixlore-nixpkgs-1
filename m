@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jzadir" <jzadir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: unstable-2024-01-30 -> unstable-2024-03-14
-Date: Tue, 12 Mar 2024 13:30:19 +0000
-Message-ID: <295319.patch.fcdbe5b717d9@nixpkgs.nixlore.dev>
-In-Reply-To: <295319@nixpkgs.nixlore.dev>
-References: <295319@nixpkgs.nixlore.dev>
+Subject: Package request: gss-ntlmssp
+Date: Tue, 12 Mar 2024 13:39:49 +0000
+Message-ID: <295320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295319/commits/fcdbe5b717d9d54b8feb484992a37f6afc80814f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295320
+X-GitHub-Login: jzadir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index 1fda91523a5e..b8252ab6d286 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "unstable-2024-01-30";
-+  version = "unstable-2024-03-14";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "f11a3418cb6e403898be215f3efcc2fcb7bc0f19";
--    sha256 = "FOeRfNPX1ER1ZMUWy+4b67XfrATPPZntfhywjaGgDpo=";
-+    rev = "4910f91cc067b1022d773a40d5762b0ebd47d0f3";
-+    sha256 = "We3+Y2V2izsgem0fJ0/2pPj5tyjXhOEuubP7lIhnEQ0=";
-   };
- 
-   nativeBuildInputs = [
+
+This is a mechglue plugin for the GSSAPI library that implements NTLM authentication.
+
+
+* homepage URL: https://github.com/gssapi/gss-ntlmssp/wiki
+* source URL:  https://github.com/gssapi/gss-ntlmssp
+* license: ISC
+* platforms: unix, linux
+
+---
+
+Add a :+1: [reaction] to [This library is needed for powershell remote authentication].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295320

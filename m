@@ -1,49 +1,79 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wyoming-faster-whisper: 1.1.0- -> 2.0.0
-Date: Tue, 12 Mar 2024 23:30:42 +0000
-Message-ID: <295456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wyoming-faster-whisper: 1.1.0 -> 2.0.0
+Date: Tue, 12 Mar 2024 23:30:43 +0000
+Message-ID: <295456.patch.2148c8bfaa23@nixpkgs.nixlore.dev>
+In-Reply-To: <295456@nixpkgs.nixlore.dev>
+References: <295456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295456/commits/2148c8bfaa23488c19ed922f8c9cb616b5b77435
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/rhasspy/wyoming-faster-whisper/releases/tag/v2.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/wyoming/faster-whisper.nix | 25 +++++++--------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295456
-base-commit: 454c26e063321ff2229bf1dfedab4a8f80e60008
+diff --git a/pkgs/tools/audio/wyoming/faster-whisper.nix b/pkgs/tools/audio/wyoming/faster-whisper.nix
+index bbef9e081310..a40657bdf5f6 100644
+--- a/pkgs/tools/audio/wyoming/faster-whisper.nix
++++ b/pkgs/tools/audio/wyoming/faster-whisper.nix
+@@ -1,30 +1,21 @@
+ { lib
+-, python3
++, python3Packages
+ , fetchFromGitHub
+-, fetchpatch
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "wyoming-faster-whisper";
+-  version = "1.1.0";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "wyoming-faster-whisper";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-RD6J/Q7kvd+sgTpR6ERyV+D8gpm0fF38L3U/Jp7gOgk=";
++    hash = "sha256-CeFSxL2Mn9lgboKghbteCl6VMTqruJgrI0io+TdaV5k=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # fix setup.py
+-      url = "https://github.com/rhasspy/wyoming-faster-whisper/commit/cdd1536997a091dcf9054da9ff424a2603067755.patch";
+-      hash = "sha256-LGYo21FhKGXcAN9DjXzwIRqkOzTz3suXiQdgGrJSDBw=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with python3Packages; [
+     setuptools
+     pythonRelaxDepsHook
+   ];
+@@ -33,9 +24,8 @@ python3.pkgs.buildPythonApplication rec {
+     "wyoming"
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    ctranslate2
+-    tokenizers
++  propagatedBuildInputs = with python3Packages; [
++    faster-whisper
+     wyoming
+   ];
+ 
+@@ -47,6 +37,7 @@ python3.pkgs.buildPythonApplication rec {
+   doCheck = false;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/rhasspy/wyoming-faster-whisper/releases/tag/v${version}";
+     description = "Wyoming Server for Faster Whisper";
+     homepage = "https://github.com/rhasspy/wyoming-faster-whisper";
+     license = licenses.mit;

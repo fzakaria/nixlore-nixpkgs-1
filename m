@@ -1,15 +1,18 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add libnotify to LD_LIBRARY_PATH to support notifications
-Date: Tue, 12 Mar 2024 17:37:49 +0000
-Message-ID: <295307.merged.1710265069@nixpkgs.nixlore.dev>
-In-Reply-To: <295307@nixpkgs.nixlore.dev>
-References: <295307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add `mingw` support
+Date: Tue, 12 Mar 2024 17:38:58 +0000
+Message-ID: <295344.c1992208596@nixpkgs.nixlore.dev>
+In-Reply-To: <295344@nixpkgs.nixlore.dev>
+References: <295344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295307
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295344#issuecomment-1992208596
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a3512ac9788c4c3d0cda627a7be128054afc1dd.
+> Does ffmpeg build and run successfully on/for Windows with this btw?
+
+I have not directly tested ffmpeg, but I have tested a qt application that uses ffmpeg as one of its dependencies. See 
+https://github.com/seanybaggins/qt-package-overalys

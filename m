@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] filezilla: 3.66.4 -> 3.66.5
-Date: Tue, 12 Mar 2024 07:20:33 +0000
-Message-ID: <294587.c1990932280@nixpkgs.nixlore.dev>
-In-Reply-To: <294587@nixpkgs.nixlore.dev>
-References: <294587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: actually fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Tue, 12 Mar 2024 07:25:39 +0000
+Message-ID: <295012.merged.1710228339@nixpkgs.nixlore.dev>
+In-Reply-To: <295012@nixpkgs.nixlore.dev>
+References: <295012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294587#issuecomment-1990932280
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295012
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry.
-
-Build error for reference:
-
-> configure: error: libfilezilla not found: Requested 'libfilezilla >= 0.46.0' but version of libfilezilla is 0.45.0
-
-Checking if it's easy to fix or if I should revert now.
+Merged into staging as d6cd575b84f11f991e820218de5119b4d9b339e9.

@@ -1,32 +1,48 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] gamemode: drop tests for now
-Date: Tue, 12 Mar 2024 23:41:57 +0000
-Message-ID: <295458.patch.f81743d3c955@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] jellyfin-ffmpeg: use ffmpeg's new override interface
+Date: Tue, 12 Mar 2024 23:41:58 +0000
+Message-ID: <295458.patch.bb22f338b62f@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/f81743d3c9556a2ac8010b84f93f0dd686e9b063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/bb22f338b62f6e51ead6333005fdf824653fec1e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainer @kira-bruneau
+This causes a rebuild because aribcaption and harfbuzz were in the buildInputs
+before but not actually used (at least jopejoe1 and I believe so).
 ---
- pkgs/tools/games/gamemode/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/jellyfin-ffmpeg/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
-index 928b9233bccd..13a619c770c4 100644
---- a/pkgs/tools/games/gamemode/default.nix
-+++ b/pkgs/tools/games/gamemode/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--libexecdir=libexec"
-   ];
+diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+index fdce5118e6b3..750a5aa8d002 100644
+--- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
++++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+@@ -3,16 +3,20 @@
+ , lib
+ }:
  
--  doCheck = true;
-+  doCheck = false; # https://github.com/FeralInteractive/gamemode/issues/468
-   nativeCheckInputs = [
-     appstream
-   ];
+-ffmpeg_6-full.overrideAttrs (old: rec {
+-  pname = "jellyfin-ffmpeg";
++let
+   version = "6.0.1-3";
++in
+ 
+-  src = fetchFromGitHub {
++(ffmpeg_6-full.override {
++  inherit version; # Important! This sets the ABI.
++  source = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-ffmpeg";
+     rev = "v${version}";
+     hash = "sha256-UINiXO61nB/AL0HJJy7G7emujakk/mQv81aUioyJz0Y=";
+   };
++}).overrideAttrs (old: {
++  pname = "jellyfin-ffmpeg";
+ 
+   # Clobber upstream patches as they don't apply to the Jellyfin fork
+   patches = [];

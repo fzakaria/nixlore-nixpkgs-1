@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jaki161" <jaki161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lastversion, python3Packages.lastversion: init at 3.5.0
-Date: Tue, 12 Mar 2024 16:46:28 +0000
-Message-ID: <291176.r1931629779@nixpkgs.nixlore.dev>
-In-Reply-To: <291176@nixpkgs.nixlore.dev>
-References: <291176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious-router: init at 1.1
+Date: Tue, 12 Mar 2024 17:24:40 +0000
+Message-ID: <291384.c1992182258@nixpkgs.nixlore.dev>
+In-Reply-To: <291384@nixpkgs.nixlore.dev>
+References: <291384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#pullrequestreview-1931629779
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291384#issuecomment-1992182258
+X-GitHub-Login: jaki161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Meanwhile, 1.1 was released, I added this here...

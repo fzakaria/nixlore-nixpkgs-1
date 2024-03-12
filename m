@@ -1,39 +1,41 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python311Packages.falcon: test with pytest_7
-Date: Tue, 12 Mar 2024 23:40:26 +0000
-Message-ID: <295458.patch.227962e18ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python311Packages.py-partiql-parser: 0.5.0 -> 0.5.1
+Date: Tue, 12 Mar 2024 23:40:27 +0000
+Message-ID: <295458.patch.09dc91e17baa@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/227962e18ebdebc8f1dc1ff81b5c5a6ee478d0c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/09dc91e17baaded2c28bc70961174152309c97e3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/getmoto/py-partiql-parser/blob/0.5.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/falcon/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/py-partiql-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/falcon/default.nix b/pkgs/development/python-modules/falcon/default.nix
-index edac2892bc98..5dc0dd2e0b56 100644
---- a/pkgs/development/python-modules/falcon/default.nix
-+++ b/pkgs/development/python-modules/falcon/default.nix
-@@ -18,6 +18,7 @@
- , orjson
- , pytest-asyncio
- , pytestCheckHook
-+, pytest_7
- , pyyaml
- , rapidjson
- , requests
-@@ -60,7 +61,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/py-partiql-parser/default.nix b/pkgs/development/python-modules/py-partiql-parser/default.nix
+index 7cb4ab94761c..9289ae14f69a 100644
+--- a/pkgs/development/python-modules/py-partiql-parser/default.nix
++++ b/pkgs/development/python-modules/py-partiql-parser/default.nix
+@@ -9,7 +9,7 @@
  
-   nativeCheckInputs = [
-     # https://github.com/falconry/falcon/blob/master/requirements/tests
--    pytestCheckHook
-+    (pytestCheckHook.override { pytest = pytest_7; })
-     pyyaml
-     requests
-     rapidjson
+ buildPythonPackage rec {
+   pname = "py-partiql-parser";
+-  version = "0.5.0";
++  version = "0.5.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "getmoto";
+     repo = "py-partiql-parser";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-b18PY5LCU2NOSmzOHh0NBFQFCJ2N9oAhusn6QTdlb7o=";
++    hash = "sha256-BPap4f9ro269K50qpVlTiEPNyyMCvBHCr2obuSfuNos=";
+   };
+ 
+   nativeBuildInputs = [

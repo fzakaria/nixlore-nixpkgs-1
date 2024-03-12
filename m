@@ -1,16 +1,17 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't login as Admin to MediaWiki
-Date: Tue, 12 Mar 2024 07:04:57 +0000
-Message-ID: <290618.c1990914409@nixpkgs.nixlore.dev>
-In-Reply-To: <290618@nixpkgs.nixlore.dev>
-References: <290618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] corretto: fix Darwin build
+Date: Tue, 12 Mar 2024 12:12:04 +0000
+Message-ID: <290808.c1991510660@nixpkgs.nixlore.dev>
+In-Reply-To: <290808@nixpkgs.nixlore.dev>
+References: <290808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290618#issuecomment-1990914409
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-1991510660
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note:
-I deleted all of /var/lib/{mediawiki,mysql} before running this test again.
+It makes sense that they were mixed, part of the build used my machine's actual XCode.app.
+I've deleted it to reduce the number of moving parts.
+Pushed the current state.

@@ -1,43 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python311Packages.gtts: configure build-system
-Date: Tue, 12 Mar 2024 23:41:19 +0000
-Message-ID: <295458.patch.4e2611050f8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python311Packages.homematicip: test with pytest_7
+Date: Tue, 12 Mar 2024 23:41:20 +0000
+Message-ID: <295458.patch.3416a460bc0c@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/4e2611050f8b69167d45dc49064afb594454a8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/3416a460bc0c44c9949ef164e52db8d847ac0d45
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gtts/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/homematicip/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/gtts/default.nix b/pkgs/development/python-modules/gtts/default.nix
-index 0b08a400888f..a36dfde6e4cc 100644
---- a/pkgs/development/python-modules/gtts/default.nix
-+++ b/pkgs/development/python-modules/gtts/default.nix
-@@ -1,6 +1,7 @@
- { lib
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index ca5355fcb9a8..4de61606e0c6 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -6,6 +6,7 @@
  , buildPythonPackage
  , fetchFromGitHub
-+, setuptools
- , beautifulsoup4
- , click
- , gtts-token
-@@ -25,7 +26,11 @@ buildPythonPackage rec {
-     hash = "sha256-CCxD73fpHGsO4zSifWLQtgDkbPvPEnA2357umhOCNoI=";
-   };
+ , pytestCheckHook
++, pytest_7
+ , pythonAtLeast
+ , pythonOlder
+ , pytest-aiohttp
+@@ -49,7 +50,7 @@ buildPythonPackage rec {
+     aiohttp-wsgi
+     pytest-aiohttp
+     pytest-asyncio
+-    pytestCheckHook
++    (pytestCheckHook.override { pytest = pytest_7; })
+   ];
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     beautifulsoup4
-     click
-     gtts-token
+   pytestFlagsArray = [

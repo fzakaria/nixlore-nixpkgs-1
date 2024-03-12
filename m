@@ -1,18 +1,23 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: allow specifying multiple databases in ensureDBOwnership
-Date: Mon, 11 Mar 2024 21:56:21 +0000
-Message-ID: <287788.c1989515272@nixpkgs.nixlore.dev>
-In-Reply-To: <287788@nixpkgs.nixlore.dev>
-References: <287788@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Proxies to Bypass Censorship
+Date: Tue, 12 Mar 2024 07:14:59 +0000
+Message-ID: <287770.c1990925750@nixpkgs.nixlore.dev>
+In-Reply-To: <287770@nixpkgs.nixlore.dev>
+References: <287770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287788#issuecomment-1989515272
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287770#issuecomment-1990925750
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I happen to have a database owned by a differently-named user and the database has data in it.
-I'm not a Postgres expert by any stretch and find the `ensurePermissions` migration instructions in the manual pretty scary.
+> Well REALLY hope if there's a naiveproxy. I tried to write the nix package but it was too complicated...
 
-Now I understand that I can just comment out the whole bit and the existing database will not be impacted, but I'd rather modernize the config properly, so: what's up with this PR?  It's been quiet for a month, how do the prospects look?
+@peigongdsd 
+
+```
+nix build github:KiruyaMomochi/nix#naiveproxy
+```
+
+CC @KiruyaMomochi, would you kindly consider contributing this package to nixpkgs? We would greatly appreciate it if you were willing to do so.

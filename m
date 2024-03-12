@@ -1,38 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.21.1915 -> 0.21.2090
-Date: Tue, 12 Mar 2024 04:06:57 +0000
-Message-ID: <295217.patch.e5cb1131f250@nixpkgs.nixlore.dev>
-In-Reply-To: <295217@nixpkgs.nixlore.dev>
-References: <295217@nixpkgs.nixlore.dev>
+Subject: Autologin broken with Plasma6 on Nvidia
+Date: Tue, 12 Mar 2024 04:15:43 +0000
+Message-ID: <295218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295217/commits/e5cb1131f25018a4ce6679af8433a1bf212704c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295218
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Plasma 6 on my RTX 3080 system works, but only with autologin disabled.  With it enabled, my system instead boots to a virtual console with a blinking cursor, without even failing back to the SDDM login screen.
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index d82f7fd1c9ec..0b7a626f5dc3 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.21.1915";
-+  version = "0.21.2090";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha512-gqNtmLgAkanWjBIScic5yRCDeH0SF75H83xzpgdf0Xui1lylAPZEc6+FijoURXsDRH/H6taL3DFmO8tfzIpgGw==";
-+    hash = "sha512-vsc1NBgFO+uteskrGY70HJXzBi0lUBLk3LOb+LFrj3X0V0fAHlgIKQosgCFOcA0rN/yPJA88WF/D3QVlEkk8cg==";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+### Steps To Reproduce
+Apply the following to the NixOS system configuration and reboot.
+```nix
+  hardware.opengl = {
+    enable = true;
+    driSupport32Bit = true;
+  };
+  hardware.nvidia = {
+    modesetting.enable = true;
+    nvidiaPersistenced = true;
+    package = config.boot.kernelPackages.nvidiaPackages.vulkan_beta;
+    open = true;
+  };
+
+  services.xserver = {
+    enable = true;
+    videoDrivers = ["nvidia"];
+    displayManager = {
+      sddm.enable = true;
+      autoLogin.user = "bob";
+    };
+    desktopManager.plasma6.enable = true;
+    wacom.enable = true;
+  };
+```
+
+### Expected behavior
+The system to boot into a Plasma 6 session for user "bob".
+
+### Screenshots
+N/A
+
+### Additional context
+N/A
+
+### Notify maintainers
+@NixOS/qt-kde
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯ nix shell nixpkgs#nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.21, NixOS, 24.05 (Uakari), 24.05.20240309.3030f18`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
+```
+
+System NixOS flake `nixpkgs` input revision (from `nix flake metadata`):
+```
+Inputs:
+└───nixpkgs: github:NixOS/nixpkgs/3030f185ba6a4bf4f18b87f345f104e6a6961f34
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295218

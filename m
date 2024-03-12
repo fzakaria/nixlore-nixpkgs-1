@@ -1,39 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coqPackages_8_19.equations: init at 1.3+8.19
-Date: Tue, 12 Mar 2024 23:23:54 +0000
-Message-ID: <295455.patch.8ad50a6f82da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coqPackages_8_19.itauto: init at 8.19.0
+Date: Tue, 12 Mar 2024 23:23:55 +0000
+Message-ID: <295455.patch.ed985aab0251@nixpkgs.nixlore.dev>
 In-Reply-To: <295455@nixpkgs.nixlore.dev>
 References: <295455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295455/commits/8ad50a6f82dad533bd6d79e741d1481d4b3af4c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295455/commits/ed985aab02519a5ea1a3464ee83bb5bcf5ed2560
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/equations/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/coq-modules/itauto/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-index 6d02db5cea91..961b54f6a4db 100644
---- a/pkgs/development/coq-modules/equations/default.nix
-+++ b/pkgs/development/coq-modules/equations/default.nix
-@@ -6,6 +6,7 @@
-   repo = "Coq-Equations";
+diff --git a/pkgs/development/coq-modules/itauto/default.nix b/pkgs/development/coq-modules/itauto/default.nix
+index 23bde1b1506f..b0fba6868df8 100644
+--- a/pkgs/development/coq-modules/itauto/default.nix
++++ b/pkgs/development/coq-modules/itauto/default.nix
+@@ -5,6 +5,7 @@
+   owner = "fbesson";
+   domain = "gitlab.inria.fr";
+ 
++  release."8.19.0".sha256 = "sha256-xKWCF4dYvvlJUVGCZcR2RLCG55vlGzu2GN30MeRvVD4=";
+   release."8.18.0".sha256 = "sha256-4mDDnKTeYrf27uRMkydQxO7j2tfgTFXOREW474d40eo=";
+   release."8.17.0".sha256 = "sha256-fgdnKchNT1Hyrq14gU8KWYnlSfg3qlsSw5A4+RoA26w=";
+   release."8.16.0".sha256 = "sha256-4zAUYGlw/pBcLPv2GroIduIlvbfi1+Vy+TdY8KLCqO4=";
+@@ -13,6 +14,7 @@
+   release."8.13+no".sha256 = "sha256-gXoxtLcHPoyjJkt7WqvzfCMCQlh6kL2KtCGe3N6RC/A=";
    inherit version;
-   defaultVersion = lib.switch coq.coq-version [
-+    { case = "8.19"; out = "1.3+8.19"; }
-     { case = "8.18"; out = "1.3+8.18"; }
-     { case = "8.17"; out = "1.3+8.17"; }
-     { case = "8.16"; out = "1.3+8.16"; }
-@@ -60,6 +61,8 @@
-     release."1.3+8.17".sha256         = "sha256-yNotSIxFkhTg3reZIchGQ7cV9WmTJ7p7hPfKGBiByDw=";
-     release."1.3+8.18".rev            = "v1.3-8.18";
-     release."1.3+8.18".sha256         = "sha256-8MZO9vWdr8wlAov0lBTYMnde0RuMyhaiM99zp7Zwfao=";
-+    release."1.3+8.19".rev            = "v1.3-8.19";
-+    release."1.3+8.19".sha256         = "sha256-roBCWfAHDww2Z2JbV5yMI3+EOfIsv3WvxEcUbBiZBsk=";
- 
-   mlPlugin = true;
- 
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = isEq "8.19"; out = "8.19.0"; }
+     { case = isEq "8.18"; out = "8.18.0"; }
+     { case = isEq "8.17"; out = "8.17.0"; }
+     { case = isEq "8.16"; out = "8.16.0"; }

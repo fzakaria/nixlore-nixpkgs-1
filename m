@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abracadabra: 2.4.0 -> 2.5.0
-Date: Tue, 12 Mar 2024 10:50:11 +0000
-Message-ID: <294605.merged.1710240611@nixpkgs.nixlore.dev>
-In-Reply-To: <294605@nixpkgs.nixlore.dev>
-References: <294605@nixpkgs.nixlore.dev>
+Subject: Re: hyprpicker-debug is missing debug sections
+Date: Tue, 12 Mar 2024 11:17:25 +0000
+Message-ID: <294839.c1991409668@nixpkgs.nixlore.dev>
+In-Reply-To: <294839@nixpkgs.nixlore.dev>
+References: <294839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294605
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294839#issuecomment-1991409668
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d317942391a1cd1c8c0621afd9a89edf64e7551b.
+@nikita-talalai I'm going to rewrite the build process to use CMake exclusively, then update this derivation as well.

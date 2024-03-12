@@ -1,49 +1,171 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.options.filterOptions
-Date: Tue, 12 Mar 2024 14:53:30 +0000
-Message-ID: <295337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.options.filterOptions
+Date: Tue, 12 Mar 2024 14:53:31 +0000
+Message-ID: <295337.patch.adc61bd37010@nixpkgs.nixlore.dev>
+In-Reply-To: <295337@nixpkgs.nixlore.dev>
+References: <295337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295337/commits/adc61bd37010ae564a592f39f77a8edc76c171a1
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Samyak S Sarnayak <samyak201@gmail.com>
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/default.nix    |  2 +-
+ lib/options.nix    | 61 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 49 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 111 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295337
-base-commit: 58ec81fa9a153a41eb0543a19b44848f92e48917
+diff --git a/lib/default.nix b/lib/default.nix
+index 668c29640f9f..d8864b447a4c 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -145,7 +145,7 @@ let
+       scrubOptionValue literalExpression literalExample
+       showOption showOptionWithDefLocs showFiles
+       unknownModule mkOption mkPackageOption mkPackageOptionMD
+-      mdDoc literalMD;
++      mdDoc literalMD filterOptions;
+     inherit (self.types) isType setType defaultTypeMerge defaultFunctor
+       isOptionType mkOptionType;
+     inherit (self.asserts)
+diff --git a/lib/options.nix b/lib/options.nix
+index 0d1d90efe217..31d84302ff6f 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -27,6 +27,7 @@ let
+     ;
+   inherit (lib.attrsets)
+     attrByPath
++    concatMapAttrs
+     optionalAttrs
+     ;
+   inherit (lib.strings)
+@@ -466,6 +467,66 @@ rec {
+       ${concatMapStringsSep "\n" (defFile: "  - ${defFile}") opt.files}
+     '';
+ 
++  /* Filters an option tree, such that the returned tree only contains the options for which the callback returns `true`.
++
++  Arguments passed to the callback are:
++
++  * The option path, as a list of strings representing the attribute names.
++  * The option declaration at that path.
++
++  Non-attrset values pass through unchanged.
++  It is not possible to prune entire branches of the option tree in one go, as the callback is only invoked for each option (leaf).
++
++
++    Type
++
++    ```
++    filterOptions :: (List String -> Option -> Bool) -> Options -> Options
++    ```
++
++
++    Example
++
++    :::{.example}
++    ## `filterOptions` usage example
++
++
++    ```nix
++    filterOptions
++      (path: option: option.description == "a" || elem "c" path)
++      {
++        a = mkOption { description = "a"; };
++        b = mkOption { description = "b"; };
++        c = mkOption { description = "foo"; };
++      }
++    => {
++        a = mkOption { description = "a"; };
++        c = mkOption { description = "foo"; };
++      }
++    ```
++
++    :::  */
++  filterOptions = predicate: options: let
++    recurse = path: options:
++      concatMapAttrs
++      (
++        name: value: let
++          newPath = path ++ [name];
++        in
++          if isAttrs value then
++            if isOption value then
++              if predicate newPath value then {${name} = value;}
++              else {}
++            else # attrs, not option
++              let branch = recurse newPath value;
++              in if branch == {} then {} else {${name} = branch;}
++          else # not attrs
++            {${name} = value;}
++      )
++      options;
++  in
++    recurse [] options;
++
+   unknownModule = "<unknown-file>";
+ 
+ }
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 98d1f4e71c48..860133d7e47b 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2154,4 +2154,53 @@ runTests {
+     };
+     expected = "c";
+   };
++
++  testFilterOptionsEmpty = {
++    expr = filterOptions (p: o: true) {};
++    expected = {};
++  };
++
++  testFilterOptionsNoFilter = {
++    expr = filterOptions (p: o: true) {foo-1 = mkOption {};};
++    expected = {foo-1 = mkOption {};};
++  };
++
++  testFilterOptionsFilter = {
++    expr = filterOptions (p: o: hasPrefix "foo-" o.description) {
++      foo-1 = mkOption {description = "foo-1";};
++      bar-1 = mkOption {description = "bar-1";};
++    };
++    expected = {
++      foo-1 = mkOption {description = "foo-1";};
++    };
++  };
++
++  testFilterOptionsFilterDeep = {
++    expr = filterOptions (p: o: o.description == "foo") {
++      nested.foo = mkOption {description = "foo";};
++      nested.bar = mkOption {description = "bar";};
++    };
++    expected.nested.foo = mkOption {description = "foo";};
++  };
++
++  testFilterOptionsFilterPath = {
++    expr = filterOptions (p: o: elem "foo" p) {
++      nested.foo = mkOption {};
++      nested.bar = mkOption {};
++    };
++    expected.nested.foo = mkOption {};
++  };
++
++  testFilterOptionsNoEmptyBranches = {
++    expr = filterOptions (p: o: elem "foo" p) {
++      foo.a = mkOption {};
++      bar.a = mkOption {};
++    };
++    expected.foo.a = mkOption {};
++  };
++
++  testFilterOptionsNonAttrsetValuesPassthrough = {
++    expr = filterOptions (p: o: false) { a = []; };
++    expected.a = [];
++  };
+ }

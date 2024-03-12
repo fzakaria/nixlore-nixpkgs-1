@@ -1,19 +1,36 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpl: 1.15.5 -> 1.15.6
-Date: Tue, 12 Mar 2024 05:58:38 +0000
-Message-ID: <295109.r1930166340@nixpkgs.nixlore.dev>
-In-Reply-To: <295109@nixpkgs.nixlore.dev>
-References: <295109@nixpkgs.nixlore.dev>
+Subject: Package request: Grist suite
+Date: Tue, 12 Mar 2024 06:02:14 +0000
+Message-ID: <295228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295109#pullrequestreview-1930166340
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295228
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Tested OK. LGTM
+> Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database.
 
-Reviewed-by: avdv <avdv@users.noreply.github.com>
+Open source, selfhosted alternative to Airtable.
+
+**Metadata**
+
+* homepage URL: https://www.getgrist.com/
+* source URL:
+desktop app: https://github.com/gristlabs/grist-electron
+selfhosted backend: https://github.com/gristlabs/grist-core
+* license: Apache 2.0
+* platforms: all
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295228

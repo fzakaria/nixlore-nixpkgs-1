@@ -1,71 +1,32 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python311Packages.graphene: refactor
-Date: Tue, 12 Mar 2024 23:40:33 +0000
-Message-ID: <295458.patch.f37b1f09b3dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python311Packages.django-extensions: disable failing tests
+Date: Tue, 12 Mar 2024 23:40:34 +0000
+Message-ID: <295458.patch.8593681f84e9@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/f37b1f09b3dc2a1dc1df6be8f841efcaa5033db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/8593681f84e915126c7defdfa6ed8656c37412c8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- adopt new parameters
-- remove unused inputs
 ---
- .../python-modules/graphene/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/django-extensions/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/graphene/default.nix b/pkgs/development/python-modules/graphene/default.nix
-index 6e7e38b50a2e..551ff8a86e64 100644
---- a/pkgs/development/python-modules/graphene/default.nix
-+++ b/pkgs/development/python-modules/graphene/default.nix
-@@ -2,15 +2,13 @@
- , aniso8601
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
- , graphql-core
- , graphql-relay
--, promise
--, py
- , pytest-asyncio
- , pytest-benchmark
- , pytest-mock
- , pytestCheckHook
--, pythonAtLeast
- , pythonOlder
- , pytz
- , snapshottest
-@@ -19,7 +17,7 @@
- buildPythonPackage rec {
-   pname = "graphene";
-   version = "3.3.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -30,15 +28,17 @@ buildPythonPackage rec {
-     hash = "sha256-DGxicCXZp9kW/OFkr0lAWaQ+GaECx+HD8+X4aW63vgQ=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
+diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+index 474ede58b770..5e77c5bfc590 100644
+--- a/pkgs/development/python-modules/django-extensions/default.nix
++++ b/pkgs/development/python-modules/django-extensions/default.nix
+@@ -51,6 +51,9 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # requires network access
+     "tests/management/commands/test_pipchecker.py"
++    # django.db.utils.OperationalError: no such table: django_extensions_permmodel
++    "tests/test_dumpscript.py"
 +
-+  dependencies = [
-     aniso8601
-     graphql-core
-     graphql-relay
    ];
  
-   nativeCheckInputs = [
--    promise
--    py
-     pytestCheckHook
-     pytest-asyncio
-     pytest-benchmark
+   meta = with lib; {

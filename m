@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sss123next" <sss123next@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.tpm2-pytss:_2.1.0_=E2=86=92_2?= =?utf-8?q?.2.1?=
-Date: Tue, 12 Mar 2024 17:18:49 +0000
-Message-ID: <288186.rc1521852865@nixpkgs.nixlore.dev>
-In-Reply-To: <288186.patch.ad4a973a56c8@nixpkgs.nixlore.dev>
-References: <288186@nixpkgs.nixlore.dev> <288186.patch.ad4a973a56c8@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Django
+Date: Tue, 12 Mar 2024 21:36:07 +0000
+Message-ID: <288280.c1992627490@nixpkgs.nixlore.dev>
+In-Reply-To: <288280@nixpkgs.nixlore.dev>
+References: <288280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288186#discussion_r1521852865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288280#issuecomment-1992627490
+X-GitHub-Login: sss123next
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
-> @@ -20,48 +20,27 @@
-> [...]
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-W1tLFFb9wa7vPSw5cL6qB4yPfyZIyXppvPYMWi+VyJc=";
-> +  # TODO: move that back to Pypi once https://github.com/tpm2-software/tpm2-pytss/issues/563 gets fixed
-> +  src = fetchFromGitHub {
-> +    owner = "tpm2-software";
-> +    repo = pname;
+most probably problem caused by hardware configuration, in log i see this:
+```
+Running phase: installCheckPhase
+/build/Django-4.2.11/tests /build/Django-4.2.11
+Testing against Django installed in '/nix/store/nic67ay21dbd5qv226bp8jj2w7n0kvl9-python3.11-Django-4.2.11/lib/python3.11/site-packages/django' with up to 128 processes
+Found 16335 test(s).
+```
 
-This should be the literal string
+i do not think it bound to specific revision, problem still happening right now on current 23.11 revision

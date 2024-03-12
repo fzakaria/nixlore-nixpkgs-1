@@ -1,81 +1,50 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Autologin broken with Plasma6 on Nvidia
-Date: Tue, 12 Mar 2024 04:15:43 +0000
-Message-ID: <295218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glider: init at 0.16.3
+Date: Tue, 12 Mar 2024 04:41:03 +0000
+Message-ID: <295219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295218
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295219
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Plasma 6 on my RTX 3080 system works, but only with autologin disabled.  With it enabled, my system instead boots to a virtual console with a blinking cursor, without even failing back to the SDDM login screen.
+## Description of changes
+Add https://github.com/nadoo/glider
 
-### Steps To Reproduce
-Apply the following to the NixOS system configuration and reboot.
-```nix
-  hardware.opengl = {
-    enable = true;
-    driSupport32Bit = true;
-  };
-  hardware.nvidia = {
-    modesetting.enable = true;
-    nvidiaPersistenced = true;
-    package = config.boot.kernelPackages.nvidiaPackages.vulkan_beta;
-    open = true;
-  };
+related https://github.com/NixOS/nixpkgs/issues/287770
 
-  services.xserver = {
-    enable = true;
-    videoDrivers = ["nvidia"];
-    displayManager = {
-      sddm.enable = true;
-      autoLogin.user = "bob";
-    };
-    desktopManager.plasma6.enable = true;
-    wacom.enable = true;
-  };
-```
+## Things done
 
-### Expected behavior
-The system to boot into a Plasma 6 session for user "bob".
-
-### Screenshots
-N/A
-
-### Additional context
-N/A
-
-### Notify maintainers
-@NixOS/qt-kde
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix shell nixpkgs#nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.21, NixOS, 24.05 (Uakari), 24.05.20240309.3030f18`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
-```
-
-System NixOS flake `nixpkgs` input revision (from `nix flake metadata`):
-```
-Inputs:
-└───nixpkgs: github:NixOS/nixpkgs/3030f185ba6a4bf4f18b87f345f104e6a6961f34
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/295218
+GitHub: https://github.com/NixOS/nixpkgs/pull/295219
+base-commit: 45a89f4ea3ccb6dc08b06f746a968992464d410f

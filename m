@@ -1,34 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gallia: relax httpx constraint
-Date: Tue, 12 Mar 2024 23:41:11 +0000
-Message-ID: <295458.patch.8e08b46df973@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] gnome-extensions-cli: fix build
+Date: Tue, 12 Mar 2024 23:41:12 +0000
+Message-ID: <295458.patch.1dbf8a8c168d@nixpkgs.nixlore.dev>
 In-Reply-To: <295458@nixpkgs.nixlore.dev>
 References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/8e08b46df973495298ef4148ec38f815f0d7d10b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458/commits/1dbf8a8c168d5935744eb9f1a59ada590a593275
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gallia/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../gnome/misc/gnome-extensions-cli/default.nix        | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
-index f19bd817d1d4..8279227f3d28 100644
---- a/pkgs/tools/security/gallia/default.nix
-+++ b/pkgs/tools/security/gallia/default.nix
-@@ -18,6 +18,11 @@ python3.pkgs.buildPythonApplication rec {
- 
-   nativeBuildInputs = with python3.pkgs; [
+diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
+index 78ff97b1ae1f..eea1e389bc46 100644
+--- a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
++++ b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
+@@ -1,11 +1,12 @@
+ { lib
+ , fetchPypi
+ , buildPythonApplication
++, pythonRelaxDepsHook
+ , poetry-core
+ , colorama
+ , more-itertools
+ , packaging
+-, pydantic
++, pydantic_1
+ , requests
+ , pygobject3
+ , gobject-introspection
+@@ -27,13 +28,18 @@ buildPythonApplication rec {
+     gobject-introspection
      poetry-core
+     wrapGAppsNoGuiHook
 +    pythonRelaxDepsHook
 +  ];
 +
 +  pythonRelaxDeps = [
-+    "httpx"
++    "more-itertools"
    ];
  
-   propagatedBuildInputs = with python3.pkgs; [
+   propagatedBuildInputs = [
+     colorama
+     more-itertools
+     packaging
+-    pydantic
++    pydantic_1
+     requests
+     pygobject3
+   ];

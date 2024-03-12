@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vkd3d: 1.10 -> 1.12
-Date: Tue, 12 Mar 2024 17:16:08 +0000
-Message-ID: <294280.rc1521849418@nixpkgs.nixlore.dev>
-In-Reply-To: <294280@nixpkgs.nixlore.dev>
-References: <294280@nixpkgs.nixlore.dev>
+Subject: Re: `python311Packages.astropy` build failure on x86_64-linux as of `b046a814`
+Date: Tue, 12 Mar 2024 19:11:05 +0000
+Message-ID: <294392.closed.1710270665@nixpkgs.nixlore.dev>
+In-Reply-To: <294392@nixpkgs.nixlore.dev>
+References: <294392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294280#discussion_r1521849418
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294392
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vk/vkd3d-proton/package.nix b/pkgs/by-name/vk/vkd3d-proton/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  pname = "vkd3d-proton";
-> +  version = "2.11.1-unstable-2024-03-07";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "HansKristian-Work";
-> +    repo = "vkd3d-proton";
-> +    rev = "ffb04fb7091f932ca95da236d63ab9a4064d6443";
-> +    fetchSubmodules = true;
-
-Is there a point in devendoring things?
+Closed.

@@ -1,53 +1,55 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] make-derivation.nix: Float out new constant removedOrReplacedAttrNames
-Date: Tue, 12 Mar 2024 17:49:30 +0000
-Message-ID: <295378.patch.797ad5ae8778@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] make-derivation.nix: Update inline docs
+Date: Tue, 12 Mar 2024 17:49:31 +0000
+Message-ID: <295378.patch.0ab7b23637df@nixpkgs.nixlore.dev>
 In-Reply-To: <295378@nixpkgs.nixlore.dev>
 References: <295378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295378/commits/797ad5ae87786ba0911d0d2f9ce4cc9ec0cdb7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295378/commits/0ab7b23637df66aec41bf34fd261f43d2e95309d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index b86cfd1f5927..3ada1f6ec973 100644
+index 3ada1f6ec973..b469904c6a33 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -124,6 +124,15 @@ let
-     "zerocallusedregs"
-   ];
- 
-+  removedOrReplacedAttrNames = [
-+    "checkInputs" "installCheckInputs"
-+    "nativeCheckInputs" "nativeInstallCheckInputs"
-+    "__contentAddressed"
-+    "__darwinAllowLocalNetworking"
-+    "__impureHostDeps" "__propagatedImpureHostDeps"
-+    "sandboxProfile" "propagatedSandboxProfile"
-+  ];
-+
+@@ -136,8 +136,9 @@ let
    makeDerivationArgument =
  
  
-@@ -316,13 +325,7 @@ else let
-   ];
+-# `mkDerivation` wraps the builtin `derivation` function to
+-# produce derivations that use this stdenv and its shell.
++# `makeDerivationArgument` is responsible for the `mkDerivation` arguments that
++# affect the actual derivation, excluding a few behaviors that are not
++# essential, and specific to `mkDerivation`: `env`, `cmakeFlags`, `mesonFlags`.
+ #
+ # See also:
+ #
+@@ -490,6 +491,11 @@ mkDerivationSimple = overrideAttrs:
+ # `mkDerivation` wraps the builtin `derivation` function to
+ # produce derivations that use this stdenv and its shell.
+ #
++# Internally, it delegates most of its behavior to `makeDerivationArgument`,
++# except for the `env`, `cmakeFlags`, and `mesonFlags` attributes, as well
++# as the attributes `meta` and `passthru` that affect [package attributes],
++# and not the derivation itself.
++#
+ # See also:
+ #
+ # * https://nixos.org/nixpkgs/manual/#sec-using-stdenv
+@@ -497,6 +503,8 @@ mkDerivationSimple = overrideAttrs:
+ #
+ # * https://nixos.org/manual/nix/stable/expressions/derivations.html#derivations
+ #   Explanation about derivations in general
++#
++# * [package attributes]: https://nixos.org/manual/nix/stable/glossary#package-attribute-set
+ {
  
-   derivationArg =
--    removeAttrs attrs [
--       "checkInputs" "installCheckInputs"
--       "nativeCheckInputs" "nativeInstallCheckInputs"
--       "__contentAddressed"
--       "__darwinAllowLocalNetworking"
--       "__impureHostDeps" "__propagatedImpureHostDeps"
--       "sandboxProfile" "propagatedSandboxProfile"]
-+    removeAttrs attrs removedOrReplacedAttrNames
-     // (optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
-       name =
-         let
+ # Configure Phase

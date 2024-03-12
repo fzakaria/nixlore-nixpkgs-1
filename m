@@ -1,41 +1,55 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/test/machinectl: Add test for shared nix store
-Date: Tue, 12 Mar 2024 22:28:55 +0000
-Message-ID: <295443.patch.bdd7e4864679@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/machinectl: Add declarative shared container
+Date: Tue, 12 Mar 2024 22:28:56 +0000
+Message-ID: <295443.patch.f4f99bf8cc1b@nixpkgs.nixlore.dev>
 In-Reply-To: <295443@nixpkgs.nixlore.dev>
 References: <295443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295443/commits/bdd7e48646795b3239e2c53e475612402d7d3c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295443/commits/f4f99bf8cc1b1ede7b3cd7274348d302701166f9
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-machinectl.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/tests/systemd-machinectl.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
-index bbddb2e25155..b6698e45bd96 100644
+index b6698e45bd96..02b4d9c590b5 100644
 --- a/nixos/tests/systemd-machinectl.nix
 +++ b/nixos/tests/systemd-machinectl.nix
-@@ -63,8 +63,17 @@ import ./make-test-python.nix ({ pkgs, ... }:
+@@ -42,8 +42,18 @@ import ./make-test-python.nix ({ pkgs, ... }:
+ 
+       virtualisation.additionalPaths = [ containerSystem ];
+ 
+-      # not needed, but we want to test the nspawn file generation
+-      systemd.nspawn.${containerName} = { };
++      systemd.tmpfiles.rules = [
++        "d /var/lib/machines/shared-decl 0755 root root - -"
++      ];
++      systemd.nspawn.shared-decl = {
++        execConfig = {
++          Boot = false;
++          Parameters = "${containerSystem}/init";
++        };
++        filesConfig = {
++          BindReadOnly = "/nix/store";
++        };
++      };
+ 
+       systemd.services."systemd-nspawn@${containerName}" = {
+         serviceConfig.Environment = [
+@@ -63,6 +73,11 @@ import ./make-test-python.nix ({ pkgs, ... }:
        start_all()
        machine.wait_for_unit("default.target");
  
--      # Install container
-+      # create containers root
++      # Test machinectl start stop of shared-decl
++      machine.succeed("machinectl start shared-decl");
++      machine.wait_until_succeeds("systemctl -M shared-decl is-active default.target");
++      machine.succeed("machinectl stop shared-decl");
++
+       # create containers root
        machine.succeed("mkdir -p ${containerRoot}");
-+
-+      # start container with shared nix store by using same arguments as for systemd-nspawn@.service
-+      machine.succeed("systemd-run systemd-nspawn --machine=${containerName} --network-veth -U --bind-ro=/nix/store ${containerSystem}/init")
-+      machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
-+
-+      # Test machinectl stop
-+      machine.succeed("machinectl stop ${containerName}");
-+
-+      # Install container
-       # Workaround for nixos-install
-       machine.succeed("chmod o+rx /var/lib/machines");
-       machine.succeed("nixos-install --root ${containerRoot} --system ${containerSystem} --no-channel-copy --no-root-passwd");
+ 

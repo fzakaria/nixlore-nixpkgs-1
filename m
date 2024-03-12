@@ -1,19 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: move out of x11
-Date: Mon, 11 Mar 2024 23:01:28 +0000
-Message-ID: <292141.r1929729175@nixpkgs.nixlore.dev>
-In-Reply-To: <292141@nixpkgs.nixlore.dev>
-References: <292141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: set NIX_SSL_CERT_FILE in image
+Date: Tue, 12 Mar 2024 01:00:57 +0000
+Message-ID: <292259.r1929904474@nixpkgs.nixlore.dev>
+In-Reply-To: <292259@nixpkgs.nixlore.dev>
+References: <292259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292141#pullrequestreview-1929729175
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292259#pullrequestreview-1929904474
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-i use that pr since some days on my fork, i like the idea of moving the desktop managers out of the xserver config namespace, as the major ones are pushing to wayland (only) sessions, so it might be a good idea to unrelate it in our config as well
+Thanks, looking good then!
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

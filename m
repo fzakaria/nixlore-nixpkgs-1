@@ -1,52 +1,117 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cffconvert: init at 2.0.0-unstable-2024-02-12
-Date: Tue, 12 Mar 2024 08:41:04 +0000
-Message-ID: <295255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cffconvert: init at 2.0.0-unstable-2024-02-12
+Date: Tue, 12 Mar 2024 08:41:05 +0000
+Message-ID: <295255.patch.6ee37e45f310@nixpkgs.nixlore.dev>
+In-Reply-To: <295255@nixpkgs.nixlore.dev>
+References: <295255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295255/commits/6ee37e45f31065f864c672ad27b100dcdbc52b8c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-- [x] introduce `cffconvert`: https://github.com/citation-file-format/cffconvert
-- [x] Uses the unstable version because version `2.0.0` is using an old version of python package `jsonschema`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cffconvert/default.nix     | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cffconvert/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295255
-base-commit: 979a3f3d12a388968af1461727b7c87d4760c0b5
+diff --git a/pkgs/development/python-modules/cffconvert/default.nix b/pkgs/development/python-modules/cffconvert/default.nix
+new file mode 100644
+index 000000000000..9ca8fb492e5e
+--- /dev/null
++++ b/pkgs/development/python-modules/cffconvert/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, click
++, requests
++, ruamel-yaml
++, pykwalify
++, jsonschema
++, pytestCheckHook
++, pytest-cov
++}:
++
++buildPythonPackage rec {
++  pname = "cffconvert";
++  version = "2.0.0-unstable-2024-02-12";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "citation-file-format";
++    repo = "cffconvert";
++    rev = "5295f87c0e261da61a7b919fc754e3a77edd98a7";
++    hash = "sha256-/2qhWVNylrqPSf1KmuZQahzq+YH860cohVSfJsDm1BE=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    click
++    requests
++    ruamel-yaml
++    pykwalify
++    jsonschema
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
++    # addopts uses --no-cov
++    pytest-cov
++  ];
++
++  disabledTestPaths = [
++    # requires network access
++    "tests/cli/test_rawify_url.py"
++  ];
++
++  pythonImportsCheckHook = [
++    "cffconvert"
++  ];
++
++  meta = {
++    changelog = "https://github.com/citation-file-format/cffconvert/blob/${src.rev}/CHANGELOG.md";
++    description = "Command line program to validate and convert CITATION.cff files";
++    homepage = "https://github.com/citation-file-format/cffconvert";
++    license = lib.licenses.asl20;
++    mainProgram = "cffconvert";
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b9d99668988..0ba66c3dffcf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7094,6 +7094,8 @@ with pkgs;
+ 
+   certstrap = callPackage ../tools/security/certstrap { };
+ 
++  cffconvert = python3Packages.toPythonApplication python3Packages.cffconvert;
++
+   cfssl = callPackage ../tools/security/cfssl { };
+ 
+   cfs-zen-tweaks = callPackage ../os-specific/linux/cfs-zen-tweaks { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2fed59c03d0e..b4d7841edaa9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1987,6 +1987,8 @@ self: super: with self; {
+ 
+   cf-xarray = callPackage ../development/python-modules/cf-xarray { };
+ 
++  cffconvert = callPackage ../development/python-modules/cffconvert { };
++
+   cffi = callPackage ../development/python-modules/cffi { };
+ 
+   cffsubr = callPackage ../development/python-modules/cffsubr { };

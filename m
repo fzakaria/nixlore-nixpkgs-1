@@ -1,37 +1,37 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python312Packages.xstatic-bootbox: normalize pname
-Date: Tue, 12 Mar 2024 23:09:10 +0000
-Message-ID: <295453.patch.3acbbfd1c76f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python312Packages.xstatic-bootstrap: normalize pname
+Date: Tue, 12 Mar 2024 23:09:11 +0000
+Message-ID: <295453.patch.e83ae01365d9@nixpkgs.nixlore.dev>
 In-Reply-To: <295453@nixpkgs.nixlore.dev>
 References: <295453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295453/commits/3acbbfd1c76f5d514fb92b742f1cf733c5aa4cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295453/commits/e83ae01365d94f379b48af7bf8b7a6d29baa6751
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xstatic-bootbox/default.nix | 5 +++--
+ .../development/python-modules/xstatic-bootstrap/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xstatic-bootbox/default.nix b/pkgs/development/python-modules/xstatic-bootbox/default.nix
-index 6e5200d2a887..49c0f7d783fb 100644
---- a/pkgs/development/python-modules/xstatic-bootbox/default.nix
-+++ b/pkgs/development/python-modules/xstatic-bootbox/default.nix
+diff --git a/pkgs/development/python-modules/xstatic-bootstrap/default.nix b/pkgs/development/python-modules/xstatic-bootstrap/default.nix
+index 0d9962e5faf5..808957f70d14 100644
+--- a/pkgs/development/python-modules/xstatic-bootstrap/default.nix
++++ b/pkgs/development/python-modules/xstatic-bootstrap/default.nix
 @@ -4,11 +4,12 @@
  }:
  
  buildPythonPackage rec {
--  pname = "XStatic-Bootbox";
-+  pname = "xstatic-bootbox";
-   version = "5.5.1.1";
+-  pname = "XStatic-Bootstrap";
++  pname = "xstatic-bootstrap";
+   version = "4.5.3.1";
  
    src = fetchPypi {
 -    inherit version pname;
-+    pname = "XStatic-Bootbox";
++    pname = "XStatic-Bootstrap";
 +    inherit version;
-     sha256 = "4b2120bb33a1d8ada8f9e0532ad99987aa03879b17b08bfdc6b8326d6eb7c205";
+     sha256 = "cf67d205437b32508a88b69a7e7c5bbe2ca5a8ae71097391a6a6f510ebfd2820";
    };
  

@@ -1,20 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pylsp-rope: 0.1.11 -> 0.1.15
-Date: Tue, 12 Mar 2024 10:13:17 +0000
-Message-ID: <295266.c1991263295@nixpkgs.nixlore.dev>
-In-Reply-To: <295266@nixpkgs.nixlore.dev>
-References: <295266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trojan-rs: init at 0.16.0-unstable-2024-11-21
+Date: Tue, 12 Mar 2024 10:13:41 +0000
+Message-ID: <295234.c1991264024@nixpkgs.nixlore.dev>
+In-Reply-To: <295234@nixpkgs.nixlore.dev>
+References: <295234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295266#issuecomment-1991263295
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295234#issuecomment-1991264024
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```nix
+  RUSTC_BOOTSTRAP = true;
+  RUSTFLAGS = "--cfg tokio_unstable";
+```
+and `rev = "161840e3ff40e82701aa95fd168e929744e35cdd";` work for me.
 
-  2 packages built:
+Full file:
+```nix
+{ fetchFromGitHub
+, rustPlatform
+, lib
+, ipset
+}:
 
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
+rustPlatform.buildRustPackage rec{
+  pname = "trojan-rs";
+  version = "0.16.0-unstable-2024-02-18";
+
+  src = fetchFromGitHub {
+    owner = "lazytiger";
+    repo = pname;
+    rev = "161840e3ff40e82701aa95fd168e929744e35cdd";
+    hash = "sha256-9c90WDP1TuNZwA3jOqwAqpSJzbFpPMtNUYUXSncJgKg=";
+  };
+
+  cargoHash = "sha256-TDUi7MXp9fw8CoxhqQ9GBdIOOilsnn8tU2rW/QuT+jc=";
+
+  buildInputs = [ ipset ];
+
+  RUSTC_BOOTSTRAP = true;
+  RUSTFLAGS = "--cfg tokio_unstable";
+
+  meta = with lib; {
+    homepage = "https://github.com/lazytiger/trojan-rs";
+    description = "Trojan server and proxy programs written in Rust";
+    license = licenses.mit;
+    mainProgram = "trojan";
+    maintainers = with maintainers; [ oluceps ];
+  };
+}
+```
+</defails>

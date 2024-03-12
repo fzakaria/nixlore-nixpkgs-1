@@ -1,15 +1,17 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1217 -> 1.1.1223
-Date: Tue, 12 Mar 2024 07:45:01 +0000
-Message-ID: <295009.c1990965254@nixpkgs.nixlore.dev>
-In-Reply-To: <295009@nixpkgs.nixlore.dev>
-References: <295009@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen-start:_6.1.2_=E2=86=92_6.?= =?utf-8?q?2.0?=
+Date: Tue, 12 Mar 2024 07:53:34 +0000
+Message-ID: <295014.r1930322857@nixpkgs.nixlore.dev>
+In-Reply-To: <295014@nixpkgs.nixlore.dev>
+References: <295014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295009#issuecomment-1990965254
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295014#pullrequestreview-1930322857
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@artemist I think the regex does not scan multiple lines in a comment, I will fix but to use the bot right now you have to use a single line
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

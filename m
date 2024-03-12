@@ -1,41 +1,70 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "khaled" <khaled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualboxGuestAdditions: fix location of vboxclient.desktop
-Date: Tue, 12 Mar 2024 16:53:30 +0000
-Message-ID: <295362.patch.e98219fdd531@nixpkgs.nixlore.dev>
-In-Reply-To: <295362@nixpkgs.nixlore.dev>
-References: <295362@nixpkgs.nixlore.dev>
+Subject: k3s: fails to start at aarch64-linux
+Date: Tue, 12 Mar 2024 16:56:12 +0000
+Message-ID: <295363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295362/commits/e98219fdd531bda424073c4520fbbcde423a0b09
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363
+X-GitHub-Login: khaled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move vboxclient.desktop from $out/share/autostart/ to
-$out/etc/xdg/autostart/. This allows desktop environment autostart logic
-to run VBoxClient-all, which is required for shared clipboard
-functionality.
+### Describe the bug
 
-Fixes #89923.
+When trying to bring up k3s on aarch64-linux, pods get stuck in the following state:
+```
+kube-system   coredns-77ccd57875-j6kws                 0/1     Running            0               11m
+kube-system   metrics-server-648b5df564-w7wgq          0/1     CrashLoopBackOff   6 (2m17s ago)   11m
+kube-system   local-path-provisioner-957fdf8bc-rvt45   0/1     CrashLoopBackOff   6 (2m14s ago)   11m
+kube-system   helm-install-traefik-5cjg6               1/1     Running            3 (88s ago)     11m
+kube-system   helm-install-traefik-crd-2qffc           1/1     Running            3 (86s ago)     11m
+```
+The k3s logs reflect repeated errors related to nf_tables:
+```
+Mar 12 16:43:52 nixos k3s[920]: E0312 16:43:52.101522     920 proxier.go:1590] "Failed to execute iptables-restore" err=<
+Mar 12 16:43:52 nixos k3s[920]:         exit status 2: iptables-restore v1.8.10 (nf_tables): Couldn't load match `mark':No such file or directory
+Mar 12 16:43:52 nixos k3s[920]:
+Mar 12 16:43:52 nixos k3s[920]:         Error occurred at line: 14
+Mar 12 16:43:52 nixos k3s[920]:         Try `iptables-restore -h' or 'iptables-restore --help' for more information.
+Mar 12 16:43:52 nixos k3s[920]:  >
+```
+No issues running the same thing on x86_64-linux.
 
-(cherry picked from commit f9546586e7a3b0e3a9db80f9884efbb8c230ad26)
+I suspect there's some additional kernel config required on aarch64-linux, but it isn't obvious to me at the moment what this might be.
+
+### Steps To Reproduce
+Run the default package in the following flake on an aarch64-darwin or aarch64-linux machine: https://github.com/khaled/k3s-aarch64.
+
+This will bring up an aarch64-linux virtual machine with k3s.
+
+For aarch64-darwin, note that you'll need to have a linux builder set up; see: https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder.
+
+Also FWIW, note that I've only actually run the aarch64-darwin and x86_64-linux packages :)
+
+### Expected behavior
+
+K3s + all default services to come up correctly.
+
+### Notify maintainers
+@euank @mic92 @yajo
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 13.6.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/xcadl56qxa44l2z40aabfsi1adlgn62y-source`
+```
 ---
- .../virtualization/virtualbox/guest-additions/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-index 3d6fc0a64c00..351bd27d50e6 100644
---- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-@@ -118,8 +118,8 @@ in stdenv.mkDerivation rec {
-     #ln -s $out/lib/VBoxOGL.so $out/lib/dri/vboxvideo_dri.so
- 
-     # Install desktop file
--    mkdir -p $out/share/autostart
--    cp -v other/vboxclient.desktop $out/share/autostart
-+    mkdir -p $out/etc/xdg/autostart
-+    cp -v other/vboxclient.desktop $out/etc/xdg/autostart
- 
-     # Install Xorg drivers
-     mkdir -p $out/lib/xorg/modules/{drivers,input}
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295363

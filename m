@@ -1,47 +1,65 @@
-From: "Hacky-The-Sheep" <Hacky-The-Sheep@users.noreply.github.com>
+From: "Hacky-The-Sheep" <jon.nguyen7@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gonamer: init at 0.0.2
-Date: Wed, 13 Mar 2024 04:36:53 +0000
-Message-ID: <295515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] added gonamer package
+Date: Wed, 13 Mar 2024 04:36:54 +0000
+Message-ID: <295515.patch.d4d9d2a6f1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <295515@nixpkgs.nixlore.dev>
+References: <295515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295515/commits/d4d9d2a6f1c27976a226d20ddc7bebab76959f68
 X-GitHub-Login: Hacky-The-Sheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gonamer/default.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/go/gonamer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295515
-base-commit: c0dcc84d2ef60d7f3378255f5c9465b9a399b0e0
+diff --git a/pkgs/by-name/go/gonamer/default.nix b/pkgs/by-name/go/gonamer/default.nix
+new file mode 100644
+index 000000000000..3fa6744478f4
+--- /dev/null
++++ b/pkgs/by-name/go/gonamer/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildGoModule, installShellFiles, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "gonamer";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "Hacky-The-Sheep";
++    repo = "gonamer";
++    rev = "v${version}";
++    hash = lib.fakeHash;
++  };
++
++  vendorHash = lib.fakeHash;
++
++  GOWORK = "off";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++
++  postInstall = ''
++    $out/bin/gonamer man > pop.1
++    installManPage gonamer.1
++    installShellCompletion --cmd gonamer \
++      --bash <($out/bin/gonamer completion bash) \
++      --fish <($out/bin/gonamer completion fish) \
++      --zsh <($out/bin/gonamer completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "A Media Renaming Tool";
++    homepage = "https://github.com/Hacky-The-Sheep/gonamer";
++    changelog = "https://github.com/Hacky-The-Sheep/gonamer/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Hacky-The-Sheep ];
++  };
++}

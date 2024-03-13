@@ -1,41 +1,39 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromium: 122.0.6261.111 -> 122.0.6261.128
-Date: Wed, 13 Mar 2024 15:31:41 +0000
-Message-ID: <295630.patch.2b15413b9eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chromium: fix `get-commit-message.py` by pointing it a newer atom feed
+Date: Wed, 13 Mar 2024 15:31:42 +0000
+Message-ID: <295630.patch.6df42f6129c5@nixpkgs.nixlore.dev>
 In-Reply-To: <295630@nixpkgs.nixlore.dev>
 References: <295630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295630/commits/2b15413b9eb5ab3a73fbc23a862481cecc85c3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295630/commits/6df42f6129c55e241b3eb45ed5966a74a70fd57c
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/03/stable-channel-update-for-desktop_12.html
+We previously used
+<https://chromereleases.googleblog.com/feeds/posts/default>, which is
+still listed alongside the new one (in
+<https://chromereleases.googleblog.com>'s html) but does not seem to
+receive updates since 2024-02-29.
 
-This update includes 4 security fixes.
-
-CVEs:
-CVE-2024-2400
+No idea why.
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/get-commit-message.py         | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index ee3d27d21a07..fccf83101ff0 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
-         version = "2024-01-22";
-       };
-     };
--    hash = "sha256-43h11bx/k78W7fEPZz4LwxNVExwGSSt74mlbiUYf5ig=";
--    hash_deb_amd64 = "sha256-juwTFdJB1hgAA14aabNIrql5aaP1JWQy7nOsoTF2Vto=";
--    version = "122.0.6261.111";
-+    hash = "sha256-BzLSwDQrmKavh4s2uOSfP935NnB5+Hw7oD7YDbSWp2g=";
-+    hash_deb_amd64 = "sha256-SxdYfWhV3ZpiGWmagOM6JUfjAmU9pzFGDQDinXrweas=";
-+    version = "122.0.6261.128";
-   };
-   ungoogled-chromium = {
-     deps = {
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index 45f4282582f5..437b82d3a777 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -13,7 +13,8 @@ from collections import OrderedDict
+ import feedparser
+ import requests
+ 
+-feed = feedparser.parse('https://chromereleases.googleblog.com/feeds/posts/default')
++# Official rss/atom feed taken from <https://chromereleases.googleblog.com/>'s html source (<link type="application/atom+xml">)
++feed = feedparser.parse('https://www.blogger.com/feeds/8982037438137564684/posts/default')
+ html_tags = re.compile(r'<[^>]+>')
+ target_version = sys.argv[1] if len(sys.argv) == 2 else None
+ 

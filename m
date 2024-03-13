@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-parse: 0.3.8 -> 0.3.9
-Date: Wed, 13 Mar 2024 18:25:41 +0000
-Message-ID: <295671.patch.a30d76412b7c@nixpkgs.nixlore.dev>
-In-Reply-To: <295671@nixpkgs.nixlore.dev>
-References: <295671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portablemc: init at 4.3.0
+Date: Wed, 13 Mar 2024 18:26:43 +0000
+Message-ID: <295652.c1995289537@nixpkgs.nixlore.dev>
+In-Reply-To: <295652@nixpkgs.nixlore.dev>
+References: <295652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295671/commits/a30d76412b7c0c5f58a546750e7118e35dd0cbdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295652#issuecomment-1995289537
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-parse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > It seems to be able to run older versions of minecraft fine, but I am not sure if it breaks modded APIs or not.
+> 
+> If the upstream says nothing, then just use the default :)
 
-diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
-index e65edce158db..284f03f67a59 100644
---- a/pkgs/development/python-modules/llama-parse/default.nix
-+++ b/pkgs/development/python-modules/llama-parse/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-parse";
--  version = "0.3.8";
-+  version = "0.3.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_parse";
-     inherit version;
--    hash = "sha256-PUc5cmaH5mAufKy8nxfUONOZiaSnMyT8mRIrOu+jhKQ=";
-+    hash = "sha256-vra6Tbt6V3CKtvEPfVMUFZjjneGgQKYeb1pxw6XVaxM=";
-   };
- 
-   nativeBuildInputs = [
+The original package would use java versions fetched on first-run (which doesn't work on NixOS). There is logic to use the local `java` command, but that logic originally checks for exact java version matches (it checks for the lowest supported JDK version for the selected mc version). I overrode that logic to blindly accept any version of java. It will just error anyways when running, and you can always override the `jre` value.

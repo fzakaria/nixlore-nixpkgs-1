@@ -1,27 +1,17 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazecor: add wayland support
-Date: Wed, 13 Mar 2024 21:49:07 +0000
-Message-ID: <295447.rc1523956093@nixpkgs.nixlore.dev>
-In-Reply-To: <295447.patch.8d00345f2b76@nixpkgs.nixlore.dev>
-References: <295447@nixpkgs.nixlore.dev> <295447.patch.8d00345f2b76@nixpkgs.nixlore.dev>
+Subject: Re: `bitcoind` doesn't have wallet methods enabled
+Date: Wed, 13 Mar 2024 21:57:35 +0000
+Message-ID: <295444.c1995940256@nixpkgs.nixlore.dev>
+In-Reply-To: <295444@nixpkgs.nixlore.dev>
+References: <295444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1523956093
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295444#issuecomment-1995940256
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
-> @@ -40,9 +40,14 @@ in appimageTools.wrapType2 {
-> [...]
-> +    # Bazecor with wayland crashes on startup. Disable wayland flags by default
-> +    # https://github.com/Dygmalab/Bazecor/issues/683
-> +    ${if enableWayland then ''
-> +      source "${makeWrapper}/nix-support/setup-hook"
-> +      wrapProgram "$out/bin/${pname}" \
-> +         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
-> +    '' else
-> +      ""}
+> but anyways, yes, my entire setup is coming from nixpkgs.
 
-Could use [`lib.optionalString`](https://noogle.dev/f/lib/optionalString) here.
+How do you install bitcoind?

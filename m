@@ -1,33 +1,46 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "madsmtm" <madsmtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
-Date: Wed, 13 Mar 2024 17:10:43 +0000
-Message-ID: <295557.rc1523638219@nixpkgs.nixlore.dev>
-In-Reply-To: <295557.rc1523321709@nixpkgs.nixlore.dev>
-References: <295557@nixpkgs.nixlore.dev> <295557.rc1523321709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix Flutter's reference to the `arch` binary on macOS
+Date: Wed, 13 Mar 2024 17:14:49 +0000
+Message-ID: <295650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1523638219
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295650
+X-GitHub-Login: madsmtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-> @@ -1,21 +1,5 @@
-> [...]
-> -#
-> -# The original intent was that bootstrap-tools specified LLVM 11
-> -# exhaustively but it didn't. That should be rectified with this
-> -# PR. As to why stick with 11? That's just to keep the
-> -# bootstrap-tools unchanged.
-> -#
-> -# https://github.com/NixOS/nixpkgs/pull/267058/files#r1390889848
-> -, overlays ? [(self: super: { llvmPackages = super.llvmPackages_11; })]
+## Description of changes
 
-Of course just building the bootstrap-tools doesn't rebuild the world.
+`darwin.adv_cmds` contains no `arch` binary, the correct binary is instead provided via. `stdenv.hostPlatform.darwinArch`, for an example of how this is done elsewhere see [moarvm](https://github.com/NixOS/nixpkgs/blob/7355353390a62108cbe4992246fdba0ef6c65ec6/pkgs/development/interpreters/rakudo/moarvm.nix#L25). This mistake was introduced in https://github.com/NixOS/nixpkgs/pull/286750#issuecomment-1935147584, CC @reckenrode.
 
-`freshBootstrapTools` is supposed to be an easy way to build the bootstrap-tools as currently used, that's why the attribute was added. If Nixpkgs bumps llvmPackages and you build freshBootstrapTools, you're not actually getting the correct bootstrap-tools, you're now getting something that might become the next bootstrap-tools at some point but it's not really relevant. Note that this is orthogonal to intentionally making changes to the bootstrap-tools to develop the next version, like bumping the LLVM pin, that still works.
+I'm with limited internet today, so have done this through the GitHub UI and haven't tested this locally (as I'd have to clone the `nixpkgs` repo). Feel free to squash the changes with a proper Git commit message, I think I failed to follow the guidelines on that.
 
-The only way to keep freshBootstrapTools in sync with the actual bootstrap-tools without pinning is to bump the bootstrap-tools, uploading to tarballs.nixos.org etc., manually every time something affects freshBootstrapTools. That is what would cause a world rebuild every time.
+Pinging package maintainers @babariviere @ericdallo @FlafyDev @hacker1024.
 
-The bootstrap-tools really don't need to be bumped often at all. The LLVM in Darwin stdenv is not coupled to the one in the bootstrap-tools. As long as stdenv builds with the bootstrap-tools there's no need to bump it and cause rebuilding the world.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295650
+base-commit: 33ce57dd42d82127d231ca728d9012fb3fae85d6

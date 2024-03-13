@@ -1,72 +1,51 @@
-From: "Jairo Llopis" <yajo.sk8@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pre-commit-po-hooks: init at 1.7.3
-Date: Wed, 13 Mar 2024 10:08:47 +0000
-Message-ID: <295568.patch.b9fe3c3e1f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <295568@nixpkgs.nixlore.dev>
-References: <295568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.v4l2loopback: unstable-2023-11-23 -> 0.12.7-unstable-2024-02-12
+Date: Wed, 13 Mar 2024 10:09:21 +0000
+Message-ID: <295569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295568/commits/b9fe3c3e1f3d56699956a652d5b5dcaab8aa9e12
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295569
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@moduon MT-1075
----
- .../pre-commit-po-hooks/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pre-commit-po-hooks/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pre-commit-po-hooks/default.nix b/pkgs/development/python-modules/pre-commit-po-hooks/default.nix
-new file mode 100644
-index 000000000000..1b682ad2c0a6
---- /dev/null
-+++ b/pkgs/development/python-modules/pre-commit-po-hooks/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+buildPythonPackage rec {
-+  pname = "pre-commit-po-hooks";
-+  version = "1.7.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mondeja";
-+    repo = "pre-commit-po-hooks";
-+    rev = "v${version}";
-+    hash = "sha256-wTmcV8KkoQLuK4EWDt0pbp+EQJRatxnQYeBfikK+vlA=";
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "pre_commit_po_hooks" ];
-+
-+  meta = {
-+    description = "Hooks for pre-commit useful working with PO files";
-+    homepage = "https://github.com/mondeja/pre-commit-po-hooks";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ yajo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 41856355323d..ed4526edc30d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10033,6 +10033,8 @@ self: super: with self; {
- 
-   pre-commit-hooks = callPackage ../development/python-modules/pre-commit-hooks { };
- 
-+  pre-commit-po-hooks = callPackage ../development/python-modules/pre-commit-po-hooks { };
-+
-   preggy = callPackage ../development/python-modules/preggy { };
- 
-   premailer = callPackage ../development/python-modules/premailer { };
+https://github.com/umlaeute/v4l2loopback/compare/850a2e36849f6ad3c9bf74f2ae3f603452bd8a71...5d72c17f92ee0e38efbb7eb85e34443ecbf1a80c
+
+Closes https://github.com/NixOS/nixpkgs/issues/295565
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295569
+base-commit: 7e621b86c9dacc22ab268669c95e865cbdd5f7c3

@@ -1,89 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python311Packages.xhtml2pdf: 0.2.13 -> 0.2.15
-Date: Wed, 13 Mar 2024 02:30:46 +0000
-Message-ID: <295505.patch.602141b1a228@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python311Packages.pydantic-extra-types: refactor
+Date: Wed, 13 Mar 2024 02:30:47 +0000
+Message-ID: <295505.patch.d34b8732e121@nixpkgs.nixlore.dev>
 In-Reply-To: <295505@nixpkgs.nixlore.dev>
 References: <295505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505/commits/602141b1a228a576d0738f5919fbc9078af6bf25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505/commits/d34b8732e1214c2955fe87ebc012c764336785e6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xhtml2pdf/xhtml2pdf/compare/refs/tags/v0.2.13...v0.2.15
-
-Changelog: https://github.com/xhtml2pdf/xhtml2pdf/releases/tag/v0.2.15
 ---
- .../python-modules/xhtml2pdf/default.nix      | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ .../python-modules/pydantic-extra-types/default.nix        | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-index f1c0d836bf74..f223e63c7f0e 100644
---- a/pkgs/development/python-modules/xhtml2pdf/default.nix
-+++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
-@@ -2,36 +2,59 @@
- , arabic-reshaper
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch2
- , html5lib
- , pillow
- , pyhanko
-+, pyhanko-certvalidator
- , pypdf
- , pytestCheckHook
- , python-bidi
- , pythonOlder
-+, pythonRelaxDepsHook
- , reportlab
-+, setuptools
- , svglib
- }:
- 
+diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
+index 04e79239d81d..7595ac0b1d57 100644
+--- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
++++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
+@@ -13,7 +13,7 @@
  buildPythonPackage rec {
-   pname = "xhtml2pdf";
--  version = "0.2.13";
-+  version = "0.2.15";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
+   pname = "pydantic-extra-types";
+   version = "2.6.0";
+-  format = "pyproject";
++  pyproject = true;
  
    src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
-+    owner = "xhtml2pdf";
-+    repo = "xhtml2pdf";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-K7gsTLYcXmKmEQzOXrJ2kvvLzKaDkZ/NRLRc0USii5M=";
-+    hash = "sha256-JXxh/n1kUsy3O4P/6WTfa5p+mYy/t4ZBUhlHp+ypoQc=";
-   };
+     owner = "pydantic";
+@@ -45,11 +45,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ passthru.optional-dependencies.all;
  
-+  patches = [
-+    # https://github.com/xhtml2pdf/xhtml2pdf/pull/754
-+    (fetchpatch2 {
-+      name = "reportlab-compat.patch";
-+      url = "https://github.com/xhtml2pdf/xhtml2pdf/commit/1252510bd23b833b45b4d252aeac62c1eb51eeef.patch";
-+      hash = "sha256-9Fkn086uh2biabmiChbBna8Q4lJV/604yX1ng9j5TGs=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+    setuptools
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "reportlab"
-+  ];
-+
-   propagatedBuildInputs = [
-     arabic-reshaper
-     html5lib
-     pillow
-     pyhanko
-+    pyhanko-certvalidator
-     pypdf
-     python-bidi
-     reportlab
+-  pytestFlagsArray = [
+-    "-W" "ignore::DeprecationWarning"
+-  ];
+-
+   meta = with lib; {
++    changelog = "https://github.com/pydantic/pydantic-extra-types/blob/${src.rev}/HISTORY.md";
+     description = "Extra Pydantic types";
+     homepage = "https://github.com/pydantic/pydantic-extra-types";
+     license = licenses.mit;

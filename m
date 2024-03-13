@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ansible-runner: 2.3.5 -> 2.3.6
-Date: Wed, 13 Mar 2024 09:12:57 +0000
-Message-ID: <295551.patch.7ea29bbfade2@nixpkgs.nixlore.dev>
-In-Reply-To: <295551@nixpkgs.nixlore.dev>
-References: <295551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Fix incorrect hash for riscv/ppc patch
+Date: Wed, 13 Mar 2024 09:16:54 +0000
+Message-ID: <295535.c1993891664@nixpkgs.nixlore.dev>
+In-Reply-To: <295535@nixpkgs.nixlore.dev>
+References: <295535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295551/commits/7ea29bbfade20ae063d7770a7d31f3cc535e29d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295535#issuecomment-1993891664
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-runner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
-index 899fd02e9392..685fdd59f969 100644
---- a/pkgs/development/python-modules/ansible-runner/default.nix
-+++ b/pkgs/development/python-modules/ansible-runner/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-runner";
--  version = "2.3.5";
-+  version = "2.3.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zZ3dV2WHDqPFRbbLR6qtXwTZowpijdP82082eijCIIU=";
-+    hash = "sha256-shdKEtytLcLzQuqCh2iY9WigtmxTVoYAv4BXcVj8uhw=";
-   };
- 
-   patches = [
+The hash from `nix-prefetch-url` works because `nix-prefetch-url` already fetched what you pointed it at, and the specified hash is only checked against the actual fetching result if the latter is not already present. Same reason you could put the `src`'s `hash` into the `fetchpatch` call and have it not complain about a hash mismatch.

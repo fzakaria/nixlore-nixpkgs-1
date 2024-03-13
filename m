@@ -1,19 +1,19 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 KMail fails to find akonadi_control
-Date: Wed, 13 Mar 2024 13:31:49 +0000
-Message-ID: <292450.c1994415178@nixpkgs.nixlore.dev>
-In-Reply-To: <292450@nixpkgs.nixlore.dev>
-References: <292450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages.anonymizer: init at 1.3.1; add me & osnyx to flyingcircus team
+Date: Wed, 13 Mar 2024 15:19:43 +0000
+Message-ID: <292533.c1994647023@nixpkgs.nixlore.dev>
+In-Reply-To: <292533@nixpkgs.nixlore.dev>
+References: <292533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1994415178
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292533#issuecomment-1994647023
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just change your nixpkgs input to point to that.
+Pushed another commit which adds the `pg_dump_anon` program. This can be used on a remote database, i.e. without the extension part, hence the new package. I decided against using multiple outputs here since it's a Go package and the Go builder doesn't seem composable, so I'd have to split up the build processes anyways.
 
-Hi, I apologize for the late reply, had a ton of work unfortunately..Anyway, your patch indeed solved all of my akonadi related issues and kmail, merkuro, pim, and other software works as expected!
+Also extended the test to make sure the program does what it advertises, providing database dumps, but with data being anonymized.
 
-Thanks a lot for your work ♥️
+cc @leona-ya @osnyx

@@ -1,15 +1,17 @@
-From: "Ciflire" <Ciflire@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: warp-terminal
-Date: Wed, 13 Mar 2024 18:24:42 +0000
-Message-ID: <295553.c1995282615@nixpkgs.nixlore.dev>
-In-Reply-To: <295553@nixpkgs.nixlore.dev>
-References: <295553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.26.2 -> 0.26.3
+Date: Wed, 13 Mar 2024 18:42:17 +0000
+Message-ID: <295487.r1934953298@nixpkgs.nixlore.dev>
+In-Reply-To: <295487@nixpkgs.nixlore.dev>
+References: <295487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295553#issuecomment-1995282615
-X-GitHub-Login: Ciflire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295487#pullrequestreview-1934953298
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i tried to update my system with wapr terminal and it failed with the error i mentioned above. Sorry for the missunderstanding. I retried, updating my flake and still the same issue
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

@@ -1,38 +1,19 @@
-From: "Siddhartha" <dev@sdht.in>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] watchman: 2024.01.22.00 -> 2024.03.11.00
-Date: Wed, 13 Mar 2024 17:50:28 +0000
-Message-ID: <295662.patch.45c549b98c01@nixpkgs.nixlore.dev>
-In-Reply-To: <295662@nixpkgs.nixlore.dev>
-References: <295662@nixpkgs.nixlore.dev>
+Subject: Re: setupCudaHook: detect incompatible components (e.g. cudatoolkit and cuda_nvcc)
+Date: Wed, 13 Mar 2024 17:52:46 +0000
+Message-ID: <295649.c1995175013@nixpkgs.nixlore.dev>
+In-Reply-To: <295649@nixpkgs.nixlore.dev>
+References: <295649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662/commits/45c549b98c01ecd8289fe52c9f3dce2bdae9c563
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295649#issuecomment-1995175013
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/watchman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I like the idea of this, but it'd be preferable to simply phase out cudatoolkit, no?
 
-diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
-index dc5d1f87fdb3..213aa3f8798e 100644
---- a/pkgs/development/tools/watchman/default.nix
-+++ b/pkgs/development/tools/watchman/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "watchman";
--  version = "2024.01.22.00";
-+  version = "2024.03.11.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "watchman";
-     rev = "v${version}";
--    hash = "sha256-+qlcdekBcRwmgrtQ8HcLHphURf0c4oRCs6nbjAzT26c=";
-+    hash = "sha256-cD8mIYCc+8Z2p3rwKVRFcW9sOBbpb5KHU5VpbXHMpeg=";
-   };
- 
-   cmakeFlags = [
+Agreed, but i think this is a subject for a separate discussion.
+
+We should also probably detect when we're using redist components from different cuda releases. I updated the description accordingly

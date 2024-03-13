@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyqt5: normalize pname
-Date: Wed, 13 Mar 2024 13:21:15 +0000
-Message-ID: <294828.merged.1710336075@nixpkgs.nixlore.dev>
-In-Reply-To: <294828@nixpkgs.nixlore.dev>
-References: <294828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] refind: add runtime dependencies
+Date: Wed, 13 Mar 2024 13:24:06 +0000
+Message-ID: <294997.rc1523254848@nixpkgs.nixlore.dev>
+In-Reply-To: <294997.patch.e8b29f4c394c@nixpkgs.nixlore.dev>
+References: <294997@nixpkgs.nixlore.dev> <294997.patch.e8b29f4c394c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294997#discussion_r1523254848
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 86a9125076ba433fe7f21c7b6291c733acaa6f46.
+> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
+> @@ -26,7 +35,8 @@ stdenv.mkDerivation rec {
+>      ./0001-toolchain.patch
+>    ];
+>  
+> -  buildInputs = [ gnu-efi ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ gnu-efi efibootmgr openssl sbsigntool ];
+
+If they are only used in postInstall, then adding them here is a noop.

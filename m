@@ -1,34 +1,67 @@
-From: "ahayzen" <ahayzen@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix.optimise.dates` is a list of strings and is inconsistent with other "dates" that are a string
-Date: Wed, 13 Mar 2024 21:34:05 +0000
-Message-ID: <295718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.v4l2loopback: unstable-2023-11-23 -> 0.12.7-unstable-2024-02-12
+Date: Wed, 13 Mar 2024 21:34:48 +0000
+Message-ID: <295569.r1935258199@nixpkgs.nixlore.dev>
+In-Reply-To: <295569@nixpkgs.nixlore.dev>
+References: <295569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295718
-X-GitHub-Login: ahayzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295569#pullrequestreview-1935258199
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description of problem
+Approved.
 
-`nix.optimise.dates` use a list a of strings instead of a string for it's value, this is inconsistent with many other fields used for the same purpose and called "dates", leading to confusion when they are near each other in a configuration file.
+Result of `nixpkgs-review pr 295569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-| Option | Type |
-|-----------|----------|
-| `nix.optimise.dates` | `listOf str` |
-| `nix.gc.dates` | `str` |
-| `system.autoUpgrade.dates` | `str` |
-| `virtualisation.docker.autoPrune.dates` | `str` |
+  2 packages failed to build:
 
-https://github.com/NixOS/nixpkgs/blob/51063ed4f2343a59fdeebb279bb81d87d453942b/nixos/modules/services/misc/nix-optimise.nix#L18
-https://github.com/NixOS/nixpkgs/blob/51063ed4f2343a59fdeebb279bb81d87d453942b/nixos/modules/services/misc/nix-gc.nix#L24
-https://github.com/NixOS/nixpkgs/blob/51063ed4f2343a59fdeebb279bb81d87d453942b/nixos/modules/tasks/auto-upgrade.nix#L77
-https://github.com/NixOS/nixpkgs/blob/592047fc9e4f7b74a4dc85d1b9f5243dfe4899e3/nixos/modules/virtualisation/docker.nix#L144
+- linuxPackages_latest-libre.v4l2loopback (linuxKernel.packages.linux_latest_libre.v4l2loopback)
+- linuxPackages_latest-libre.v4l2loopback.bin (linuxKernel.packages.linux_latest_libre.v4l2loopback.bin)
 
-# Expected result
+  40 packages built:
 
-I expected that `dates` would be consistent across the config and use a `str` everywhere (or at least a within the same domain eg all `nix.*.dates` act in the same way).
+- linuxKernel.packages.linux_4_19.v4l2loopback
+- linuxKernel.packages.linux_4_19.v4l2loopback.bin
+- linuxPackages_4_19_hardened.v4l2loopback (linuxKernel.packages.linux_4_19_hardened.v4l2loopback)
+- linuxPackages_4_19_hardened.v4l2loopback.bin (linuxKernel.packages.linux_4_19_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_5_10.v4l2loopback
+- linuxKernel.packages.linux_5_10.v4l2loopback.bin
+- linuxPackages_5_10_hardened.v4l2loopback (linuxKernel.packages.linux_5_10_hardened.v4l2loopback)
+- linuxPackages_5_10_hardened.v4l2loopback.bin (linuxKernel.packages.linux_5_10_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_5_15.v4l2loopback
+- linuxKernel.packages.linux_5_15.v4l2loopback.bin
+- linuxPackages_5_15_hardened.v4l2loopback (linuxKernel.packages.linux_5_15_hardened.v4l2loopback)
+- linuxPackages_5_15_hardened.v4l2loopback.bin (linuxKernel.packages.linux_5_15_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_5_4.v4l2loopback
+- linuxKernel.packages.linux_5_4.v4l2loopback.bin
+- linuxPackages_5_4_hardened.v4l2loopback (linuxKernel.packages.linux_5_4_hardened.v4l2loopback)
+- linuxPackages_5_4_hardened.v4l2loopback.bin (linuxKernel.packages.linux_5_4_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_6_1.v4l2loopback
+- linuxKernel.packages.linux_6_1.v4l2loopback.bin
+- linuxPackages_6_1_hardened.v4l2loopback (linuxKernel.packages.linux_6_1_hardened.v4l2loopback)
+- linuxPackages_6_1_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_1_hardened.v4l2loopback.bin)
+- linuxPackages.v4l2loopback (linuxKernel.packages.linux_6_6.v4l2loopback)
+- linuxPackages.v4l2loopback.bin (linuxKernel.packages.linux_6_6.v4l2loopback.bin)
+- linuxPackages_hardened.v4l2loopback (linuxPackages_6_6_hardened.v4l2loopback)
+- linuxPackages_hardened.v4l2loopback.bin (linuxPackages_6_6_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_6_7.v4l2loopback
+- linuxKernel.packages.linux_6_7.v4l2loopback.bin
+- linuxPackages_6_7_hardened.v4l2loopback (linuxKernel.packages.linux_6_7_hardened.v4l2loopback)
+- linuxPackages_6_7_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_7_hardened.v4l2loopback.bin)
+- linuxPackages_latest.v4l2loopback (linuxKernel.packages.linux_6_8.v4l2loopback)
+- linuxPackages_latest.v4l2loopback.bin (linuxKernel.packages.linux_6_8.v4l2loopback.bin)
+- linuxPackages-libre.v4l2loopback (linuxKernel.packages.linux_libre.v4l2loopback)
+- linuxPackages-libre.v4l2loopback.bin (linuxKernel.packages.linux_libre.v4l2loopback.bin)
+- linuxPackages_lqx.v4l2loopback (linuxKernel.packages.linux_lqx.v4l2loopback)
+- linuxPackages_lqx.v4l2loopback.bin (linuxKernel.packages.linux_lqx.v4l2loopback.bin)
+- linuxPackages_xanmod.v4l2loopback (linuxKernel.packages.linux_xanmod.v4l2loopback)
+- linuxPackages_xanmod.v4l2loopback.bin (linuxKernel.packages.linux_xanmod.v4l2loopback.bin)
+- linuxPackages_xanmod_latest.v4l2loopback (linuxKernel.packages.linux_xanmod_latest.v4l2loopback ,linuxPackages_xanmod_stable.v4l2loopback)
+- linuxPackages_xanmod_latest.v4l2loopback.bin (linuxKernel.packages.linux_xanmod_latest.v4l2loopback.bin ,linuxPackages_xanmod_stable.v4l2loopback.bin)
+- linuxPackages_zen.v4l2loopback (linuxKernel.packages.linux_zen.v4l2loopback)
+- linuxPackages_zen.v4l2loopback.bin (linuxKernel.packages.linux_zen.v4l2loopback.bin)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295718
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

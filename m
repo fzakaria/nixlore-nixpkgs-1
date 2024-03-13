@@ -1,32 +1,17 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/fcitx5: use boolean literals
-Date: Wed, 13 Mar 2024 03:52:55 +0000
-Message-ID: <295514.patch.991405499222@nixpkgs.nixlore.dev>
-In-Reply-To: <295514@nixpkgs.nixlore.dev>
-References: <295514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarectl: 0.89.0 -> 0.90.0
+Date: Wed, 13 Mar 2024 03:54:25 +0000
+Message-ID: <295484.r1933115431@nixpkgs.nixlore.dev>
+In-Reply-To: <295484@nixpkgs.nixlore.dev>
+References: <295484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295514/commits/99140549922238962bad0e6b31b28be4454976c1
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295484#pullrequestreview-1933115431
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensures the nixos module handles boolean literals correctly
----
- nixos/tests/fcitx5/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/tests/fcitx5/default.nix b/nixos/tests/fcitx5/default.nix
-index 3632b862f155..c8ec99111618 100644
---- a/nixos/tests/fcitx5/default.nix
-+++ b/nixos/tests/fcitx5/default.nix
-@@ -37,7 +37,7 @@
-         ];
-         fcitx5.settings = {
-           globalOptions = {
--            "Hotkey"."EnumerateSkipFirst" = "False";
-+            "Hotkey"."EnumerateSkipFirst" = false;
-             "Hotkey/TriggerKeys"."0" = "Control+space";
-             "Hotkey/EnumerateForwardKeys"."0" = "Alt+Shift_L";
-             "Hotkey/EnumerateBackwardKeys"."0" = "Alt+Shift_R";
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>

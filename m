@@ -1,17 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Wed, 13 Mar 2024 22:47:18 +0000
-Message-ID: <291897.c1996021671@nixpkgs.nixlore.dev>
-In-Reply-To: <291897@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 22:48:25 +0000
+Message-ID: <291897.rc1523999174@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.rc1513465877@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.rc1513465877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#issuecomment-1996021671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1523999174
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could someone restart the failed job as it seems to be an problem with ofborg instead of my package.
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -24,19 +26,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "libinstall"
+> +    "PREFIX=$(out)"
+> +    "CONFIG_JLINK_SPI=${yesNo with_jlink}"
+> +    "CONFIG_LINUX_GPIO_SPI=${yesNo (stdenv.isLinux && with_gpio)}"
+> +    "CONFIG_ENABLE_LIBPCI_PROGRAMMERS=${yesNo (!stdenv.isDarwin)}"
+> +    "CONFIG_INTERNAL_X86=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
+> +    "CONFIG_INTERNAL_DMI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
+> +    "CONFIG_RAYER_SPI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
 
-You can trick ofborg by rebasing with master and force-pushing.
+> Aren't the outer () optional?
+
+I learned this the bad way: ! almost always requires ()

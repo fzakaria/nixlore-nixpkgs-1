@@ -1,15 +1,17 @@
-From: "refactoriel" <refactoriel@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dropbear (pkgsStatic)
-Date: Wed, 13 Mar 2024 18:57:28 +0000
-Message-ID: <292147.c1995395584@nixpkgs.nixlore.dev>
-In-Reply-To: <292147@nixpkgs.nixlore.dev>
-References: <292147@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KMail fails to find akonadi_control
+Date: Wed, 13 Mar 2024 19:12:12 +0000
+Message-ID: <292450.c1995444616@nixpkgs.nixlore.dev>
+In-Reply-To: <292450@nixpkgs.nixlore.dev>
+References: <292450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292147#issuecomment-1995395584
-X-GitHub-Login: refactoriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1995444616
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool, that solves it! Thank you :)
+> For me, Akonadi and KMail do run now (even Kontact is running again, which was broken for me in plasma6, even before Akonadi got broken). But all my resources (Mail accounts) are broken now, so I still can't access my mails.
+
+@pbek Have you perchance modified/moved/removed the `~/.local/share/akonadi` folder?

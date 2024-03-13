@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microcodeIntel: 20231114 -> 20240312
-Date: Wed, 13 Mar 2024 00:24:49 +0000
-Message-ID: <295467.patch.6df0b0cb9675@nixpkgs.nixlore.dev>
-In-Reply-To: <295467@nixpkgs.nixlore.dev>
-References: <295467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcifpp: 7.0.1 -> 7.0.3
+Date: Wed, 13 Mar 2024 00:25:25 +0000
+Message-ID: <295316.merged.1710289525@nixpkgs.nixlore.dev>
+In-Reply-To: <295316@nixpkgs.nixlore.dev>
+References: <295316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295467/commits/6df0b0cb96754ea3353264501c82ff15d65a69bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295316
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index de51beb2cc18..6953bbca8963 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20231114";
-+  version = "20240312";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    hash = "sha256-cZ7APDjwjarPCzk1HWxqIXdGwNOl6HG0KSCtffmEhx0=";
-+    hash = "sha256-4ZSA+LVczfjZINXhImmFOCc/6kKNrrUQvrXPdOvMM8g=";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+Merged into master as 3c7407062e8902cc88b1cb6a03f930fd06d3e5e1.

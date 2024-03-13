@@ -1,55 +1,35 @@
-From: "ships" <ships@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: Correct way to build useful and interactive OCI images
-Date: Wed, 13 Mar 2024 19:01:56 +0000
-Message-ID: <295681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Wed, 13 Mar 2024 19:03:24 +0000
+Message-ID: <295557.rc1523781217@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.rc1523321709@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.rc1523321709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295681
-X-GitHub-Login: ships
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1523781217
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -1,21 +1,5 @@
+> [...]
+> -#
+> -# The original intent was that bootstrap-tools specified LLVM 11
+> -# exhaustively but it didn't. That should be rectified with this
+> -# PR. As to why stick with 11? That's just to keep the
+> -# bootstrap-tools unchanged.
+> -#
+> -# https://github.com/NixOS/nixpkgs/pull/267058/files#r1390889848
+> -, overlays ? [(self: super: { llvmPackages = super.llvmPackages_11; })]
 
-Hi friends, I am packaging software to deploy in a minimal container into cloud environments with nix. The packaging and building of the software itself is going well, however from time to time it is desirable for the user to start with a `bash` entrypoint and call the tools from there interactively, rather than relying on the predefined `Cmd`.
-
-When I try to set that up like so:
+Certainly. It is easy to reproduce the bootstrap files for `x86_64-linux`, by
+```bash
+$ nix build github:NixOS/nixpkgs/<revision>#freshBootstrapTools.bootstrapFiles.{bootstrapTools,busybox} --system x86_64-linux
 ```
-        ociImg = pkgs.dockerTools.buildImage {
-          name = "inferenceql.gpm.sppl";
-          copyToRoot = [ myPkg pkgs.bashInteractive ]  ;
-        };
-```
-The `bash` is available however it's mostly broken, missing essential tools like `which`, `ls`, and so on. The `$PATH` in the container is set to generic `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin` but nothing is there which I didn't explicitly specify. No surprise, that is nix!
+with the revision specified in the metadata:
 
-However I expect the desired outcome (a container that is minimal but has all the basics you would expect of a Bash shell) is quite common, and though I am willing to enumerate every shell tool it seems unergonomic and like someone has got an idiomatic solution.
+https://github.com/NixOS/nixpkgs/blob/ccab9e21200bf766affe161ece719441c35e82a3/pkgs/stdenv/linux/bootstrap-files/x86_64-unknown-linux-gnu.nix#L1-L10
 
-So, what is the idiomatic solution? I would prefer not to build `from` an OS base image, but am ultimately willing to do so; i would prefer not to enumerate the commands, but am willing to do so.
-
-## Proposal
-
-An example in the `dockerTools.buildImage` repository, and possibly documentation elsewhere as to what we recommend to the community.
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295681
+We can note down the same thing for the next Darwin bootstrap files update, too.

@@ -1,15 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: fix artifact builds by removing extraneous env-vars
-Date: Wed, 13 Mar 2024 07:44:04 +0000
-Message-ID: <295531.c1993743782@nixpkgs.nixlore.dev>
-In-Reply-To: <295531@nixpkgs.nixlore.dev>
-References: <295531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bepass: init at 1.6.2
+Date: Wed, 13 Mar 2024 07:45:04 +0000
+Message-ID: <295227.r1933358345@nixpkgs.nixlore.dev>
+In-Reply-To: <295227@nixpkgs.nixlore.dev>
+References: <295227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295531#issuecomment-1993743782
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295227#pullrequestreview-1933358345
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I was wondering if we could create a GitHub issues label called `topic: julia` or similar. It would help me to organize the different Julia-related issues. @NickCao, any chance you could do that? Thanks!
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

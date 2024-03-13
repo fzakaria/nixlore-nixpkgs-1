@@ -1,32 +1,15 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: uvtools
-Date: Wed, 13 Mar 2024 05:36:34 +0000
-Message-ID: <295517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] route-graph: init at 0.1.0
+Date: Wed, 13 Mar 2024 05:37:18 +0000
+Message-ID: <295434.merged.1710308238@nixpkgs.nixlore.dev>
+In-Reply-To: <295434@nixpkgs.nixlore.dev>
+References: <295434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295517
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295434
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Uvtools is set of file analysis, calibration, repair, conversion and manipulation tools for MSLA/DLP.
-
-**Metadata**
-
-* homepage URL: https://github.com/sn4k3/UVtools
-* source URL: https://github.com/sn4k3/UVtools/releases
-* license: agpl3+
-* platforms: dotnet (linux, darwin...)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295517
+Merged into master as 6b973a59115070aebd062171a72932e8363e81d1.

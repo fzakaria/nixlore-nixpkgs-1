@@ -1,15 +1,27 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.16 backports
-Date: Wed, 13 Mar 2024 17:33:34 +0000
-Message-ID: <294824.c1995109970@nixpkgs.nixlore.dev>
-In-Reply-To: <294824@nixpkgs.nixlore.dev>
-References: <294824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpnote: init at 1.23.9
+Date: Wed, 13 Mar 2024 18:03:56 +0000
+Message-ID: <294931.rc1523705218@nixpkgs.nixlore.dev>
+In-Reply-To: <294931.patch.9b5f5844404f@nixpkgs.nixlore.dev>
+References: <294931@nixpkgs.nixlore.dev> <294931.patch.9b5f5844404f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294824#issuecomment-1995109970
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294931#discussion_r1523705218
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must admit I left my computer compiling and went for a walk outside. But if I remember well it took 3 or 4 hours for me (on my old computer with i5-8250U). Was the compile time shorter before ?
+> diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
+> @@ -33,8 +34,10 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    buildInputs = [
+>      oniguruma
+> -  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+> -    CoreServices SystemConfiguration
+> +  ] ++ lib.optionals stdenv.isDarwin ([
+> +    darwin.apple_sdk.frameworks.CoreServices
+> +    darwin.apple_sdk.frameworks.SystemConfiguration
+> +    gnustep.base
+
+I don't think this belong here.

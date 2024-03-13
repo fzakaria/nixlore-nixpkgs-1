@@ -1,24 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mupdf-headless: init at 1.23.6
-Date: Mon, 11 Mar 2024 21:40:25 +0000
-Message-ID: <280285.c1989494281@nixpkgs.nixlore.dev>
-In-Reply-To: <280285@nixpkgs.nixlore.dev>
-References: <280285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
+Date: Wed, 13 Mar 2024 16:07:56 +0000
+Message-ID: <280501.c1994812991@nixpkgs.nixlore.dev>
+In-Reply-To: <280501@nixpkgs.nixlore.dev>
+References: <280501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280285#issuecomment-1989494281
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#issuecomment-1994812991
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> once this gets merged the new options will need to be documented in the nixpkgs manual
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-280285-to-release-23.11 origin/release-23.11
-cd .worktree/backport-280285-to-release-23.11
-git switch --create backport-280285-to-release-23.11
-git cherry-pick -x 98237a67c733e5ed513d891907dd38b7e23c031f 20c11b364d4e6318ae58a5522e099f8c08f205fa e062c9d93c04f9734310b0e6b6abd05ecd40ffa6 674a5019a494cf67c615ad250b0209ba15013375
-```
+I don't think `unstableGitUpdater` is documented *at all* in the (Nixpkgs) manual? The most I can find about our updaters in general is:
+
+> A common pattern is to use the [`nix-update-script`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/nix-update.nix) attribute provided in Nixpkgs, which runs [`nix-update`](https://github.com/Mic92/nix-update):
+> 
+> ```
+> passthru.updateScript = nix-update-script { };
+> ```

@@ -1,47 +1,51 @@
-From: "blakesmith" <blakesmith@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gotosocial: 0.14.1 -> 0.14.2
-Date: Wed, 13 Mar 2024 02:10:53 +0000
-Message-ID: <295199.rc1522383558@nixpkgs.nixlore.dev>
-In-Reply-To: <295199.rc1522114504@nixpkgs.nixlore.dev>
-References: <295199@nixpkgs.nixlore.dev> <295199.rc1522114504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/scrutiny: fix timer not auto-starting
+Date: Wed, 13 Mar 2024 02:15:01 +0000
+Message-ID: <295501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295199#discussion_r1522383558
-X-GitHub-Login: blakesmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295501
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/gotosocial.nix b/nixos/tests/web-apps/gotosocial.nix
-> @@ -1,7 +1,7 @@
-> -{ lib, ... }:
-> +{ pkgs, lib, ... }:
+## Description of changes
 
-@drupol I think I'm going to roll this test back. `gotosocial` isn't bound / passed into this function. I'm not sure this test has high value anyways: it feels like a bit of a smell to pass in `pkgs` to this test function.
+The collector service timer was missing `wantedBy = ["timers.target"];` and therefore didn't autostart.
 
-```
-error:
-       … while evaluating the attribute 'drvPath'
+To simplify the config a bit and prevent the footgun, use `startAt` on the service instead.
 
-         at /nix/store/k427qnlyr0ibh3qdc16zncxz1lxry5z7-source/lib/customisation.nix:268:7:
+## Things done
 
-          267|     in commonAttrs // {
-          268|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          269|       outPath = assert condition; drv.outPath;
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while calling the 'derivationStrict' builtin
+---
 
-         at /builtin/derivation.nix:9:12: (source not available)
+Add a :+1: [reaction] to [pull requests you find important].
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       error: attribute 'gotosocial' missing
-
-       at /nix/store/k427qnlyr0ibh3qdc16zncxz1lxry5z7-source/lib/modules.nix:508:28:
-
-          507|         builtins.addErrorContext (context name)
-          508|           (args.${name} or config._module.args.${name})
-             |                            ^
-          509|       ) (lib.functionArgs f);
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295501
+base-commit: 2dd8b30c330af5f09b7dcb924940ae0f5188e692

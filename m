@@ -1,37 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.2.5 -> 1.3.0
-Date: Wed, 13 Mar 2024 15:52:04 +0000
-Message-ID: <295632.c1994750886@nixpkgs.nixlore.dev>
-In-Reply-To: <295632@nixpkgs.nixlore.dev>
-References: <295632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-{web,desktop}: 1.11.59 -> 1.11.60
+Date: Wed, 13 Mar 2024 15:52:38 +0000
+Message-ID: <295640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295632#issuecomment-1994750886
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295640
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`apptainer.tests` builds fine on `x86_64-linux` but fails on `aarch64-linux` with:
-```
-Formatting '/nix/store/8n13anj6czhs9z4lkrmnymg7alb7fvyp-apptainer-image-hello-cowsay.img/disk-image.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=1>
-loading kernel modules...
-cat: can't open '/nix/store/jfhgjmjql2c583xrfifk3iidklbiapbl-linux-6.6.21-shrunk/insmod-list': No such file or directory
-mounting Nix store...
-mounting host's temporary directory...
-starting stage 2 (/nix/store/fr2j5z16r322fgp4m43lvbfrsn2ajy1z-vm-run-stage2)
-mke2fs 1.47.0 (5-Feb-2023)
-Discarding device blocks: done
-Creating filesystem with 262144 4k blocks and 65536 inodes
-Filesystem UUID: 24e59101-451b-4655-9da0-b9104c691ff7
-Superblock backups stored on blocks:
-        32768, 98304, 163840, 229376
 
-Allocating group tables: done
-Writing inode tables: done
-Creating journal (8192 blocks): done
-Writing superblocks and filesystem accounting information: done
+## Description of changes
+- https://github.com/element-hq/element-web/releases/tag/v1.11.60
+- https://github.com/element-hq/element-desktop/releases/tag/v1.11.60
 
-cp: cannot access '/nix/store/pd4vh1jf8yqmb4gpxynjg28phc1h918i-hello-2.12.1': Cannot allocate memory
-[    5.107127] reboot: Power down
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295640
+base-commit: 0ed678cfed764be34e7313782034095cd91f081f

@@ -1,49 +1,241 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smartgithg: 23.1.1 -> 23.1.2
-Date: Wed, 13 Mar 2024 22:12:14 +0000
-Message-ID: <295725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] smartgithg: move to pkgs/by-name
+Date: Wed, 13 Mar 2024 22:12:15 +0000
+Message-ID: <295725.patch.3b421626dd8d@nixpkgs.nixlore.dev>
+In-Reply-To: <295725@nixpkgs.nixlore.dev>
+References: <295725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295725/commits/3b421626dd8d54dc5fddd42ffb131f7cbbc2decf
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.syntevo.com/smartgit/changelog.txt
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/smartgithg/default.nix | 97 -------------------
+ pkgs/by-name/sm/smartgithg/package.nix        | 97 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 97 insertions(+), 99 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/smartgithg/default.nix
+ create mode 100644 pkgs/by-name/sm/smartgithg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295725
-base-commit: 9b5ed8cb1ed4d0e4411b20ac0f67f33eaae01e97
+diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
+deleted file mode 100644
+index 693505b20305..000000000000
+--- a/pkgs/applications/version-management/smartgithg/default.nix
++++ /dev/null
+@@ -1,97 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, makeDesktopItem
+-, openjdk19
+-, gtk3
+-, glib
+-, gnome
+-, wrapGAppsHook
+-, libXtst
+-, which
+-}:
+-let
+-  jre = openjdk19;
+-in
+-stdenv.mkDerivation rec {
+-  pname = "smartgithg";
+-  version = "23.1.1";
+-
+-  src = fetchurl {
+-    url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.gz";
+-    sha256 = "sha256-LXB+OymApJjL4bgOZ8Vfd193jZHVbQ6G2zmrHNE/OJk=";
+-  };
+-
+-  nativeBuildInputs = [ wrapGAppsHook ];
+-
+-  buildInputs = [ jre gnome.adwaita-icon-theme gtk3 ];
+-
+-  preFixup = with lib; ''
+-    gappsWrapperArgs+=( \
+-      --prefix PATH : ${makeBinPath [ jre which ]} \
+-      --prefix LD_LIBRARY_PATH : ${makeLibraryPath [
+-        gtk3
+-        glib
+-        libXtst
+-      ]} \
+-      --prefix JRE_HOME : ${jre} \
+-      --prefix JAVA_HOME : ${jre} \
+-      --prefix SMARTGITHG_JAVA_HOME : ${jre} \
+-    )
+-    # add missing shebang for start script
+-    sed -i $out/bin/smartgit \
+-      -e '1i#!/bin/bash'
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    sed -i '/ --login/d' bin/smartgit.sh
+-    mkdir -pv $out/{bin,share/applications,share/icons/hicolor/scalable/apps/}
+-    cp -av ./{dictionaries,lib} $out/
+-    cp -av bin/smartgit.sh $out/bin/smartgit
+-    ln -sfv $out/bin/smartgit $out/bin/smartgithg
+-
+-    cp -av $desktopItem/share/applications/* $out/share/applications/
+-    for icon_size in 32 48 64 128 256; do
+-        path=$icon_size'x'$icon_size
+-        icon=bin/smartgit-$icon_size.png
+-        mkdir -p $out/share/icons/hicolor/$path/apps
+-        cp $icon $out/share/icons/hicolor/$path/apps/smartgit.png
+-    done
+-
+-    cp -av bin/smartgit.svg $out/share/icons/hicolor/scalable/apps/
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItem = with lib; makeDesktopItem rec {
+-    name = "smartgit";
+-    exec = "smartgit";
+-    comment = meta.description;
+-    icon = "smartgit";
+-    desktopName = "SmartGit";
+-    categories = [
+-      "Application"
+-      "Development"
+-      "RevisionControl"
+-    ];
+-    mimeTypes = [
+-      "x-scheme-handler/git"
+-      "x-scheme-handler/smartgit"
+-      "x-scheme-handler/sourcetree"
+-    ];
+-    startupNotify = true;
+-    startupWMClass = name;
+-    keywords = [ "git" ];
+-  };
+-
+-  meta = with lib; {
+-    description = "GUI for Git, Mercurial, Subversion";
+-    homepage = "https://www.syntevo.com/smartgit/";
+-    changelog = "https://www.syntevo.com/smartgit/changelog.txt";
+-    license = licenses.unfree;
+-    platforms = platforms.linux;
+-    maintainers = with lib.maintainers; [ jraygauthier ];
+-  };
+-}
+diff --git a/pkgs/by-name/sm/smartgithg/package.nix b/pkgs/by-name/sm/smartgithg/package.nix
+new file mode 100644
+index 000000000000..693505b20305
+--- /dev/null
++++ b/pkgs/by-name/sm/smartgithg/package.nix
+@@ -0,0 +1,97 @@
++{ lib
++, stdenv
++, fetchurl
++, makeDesktopItem
++, openjdk19
++, gtk3
++, glib
++, gnome
++, wrapGAppsHook
++, libXtst
++, which
++}:
++let
++  jre = openjdk19;
++in
++stdenv.mkDerivation rec {
++  pname = "smartgithg";
++  version = "23.1.1";
++
++  src = fetchurl {
++    url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.gz";
++    sha256 = "sha256-LXB+OymApJjL4bgOZ8Vfd193jZHVbQ6G2zmrHNE/OJk=";
++  };
++
++  nativeBuildInputs = [ wrapGAppsHook ];
++
++  buildInputs = [ jre gnome.adwaita-icon-theme gtk3 ];
++
++  preFixup = with lib; ''
++    gappsWrapperArgs+=( \
++      --prefix PATH : ${makeBinPath [ jre which ]} \
++      --prefix LD_LIBRARY_PATH : ${makeLibraryPath [
++        gtk3
++        glib
++        libXtst
++      ]} \
++      --prefix JRE_HOME : ${jre} \
++      --prefix JAVA_HOME : ${jre} \
++      --prefix SMARTGITHG_JAVA_HOME : ${jre} \
++    )
++    # add missing shebang for start script
++    sed -i $out/bin/smartgit \
++      -e '1i#!/bin/bash'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    sed -i '/ --login/d' bin/smartgit.sh
++    mkdir -pv $out/{bin,share/applications,share/icons/hicolor/scalable/apps/}
++    cp -av ./{dictionaries,lib} $out/
++    cp -av bin/smartgit.sh $out/bin/smartgit
++    ln -sfv $out/bin/smartgit $out/bin/smartgithg
++
++    cp -av $desktopItem/share/applications/* $out/share/applications/
++    for icon_size in 32 48 64 128 256; do
++        path=$icon_size'x'$icon_size
++        icon=bin/smartgit-$icon_size.png
++        mkdir -p $out/share/icons/hicolor/$path/apps
++        cp $icon $out/share/icons/hicolor/$path/apps/smartgit.png
++    done
++
++    cp -av bin/smartgit.svg $out/share/icons/hicolor/scalable/apps/
++
++    runHook postInstall
++  '';
++
++  desktopItem = with lib; makeDesktopItem rec {
++    name = "smartgit";
++    exec = "smartgit";
++    comment = meta.description;
++    icon = "smartgit";
++    desktopName = "SmartGit";
++    categories = [
++      "Application"
++      "Development"
++      "RevisionControl"
++    ];
++    mimeTypes = [
++      "x-scheme-handler/git"
++      "x-scheme-handler/smartgit"
++      "x-scheme-handler/sourcetree"
++    ];
++    startupNotify = true;
++    startupWMClass = name;
++    keywords = [ "git" ];
++  };
++
++  meta = with lib; {
++    description = "GUI for Git, Mercurial, Subversion";
++    homepage = "https://www.syntevo.com/smartgit/";
++    changelog = "https://www.syntevo.com/smartgit/changelog.txt";
++    license = licenses.unfree;
++    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ jraygauthier ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab3de3d72503..d9b60297c372 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35024,8 +35024,6 @@ with pkgs;
+ 
+   skrooge = libsForQt5.callPackage ../applications/office/skrooge { };
+ 
+-  smartgithg = callPackage ../applications/version-management/smartgithg { };
+-
+   smartdeblur = libsForQt5.callPackage ../applications/graphics/smartdeblur { };
+ 
+   snapper = callPackage ../tools/misc/snapper { };

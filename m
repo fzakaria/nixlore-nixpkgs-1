@@ -1,51 +1,120 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.numba: unbreak cuda
-Date: Wed, 13 Mar 2024 17:27:37 +0000
-Message-ID: <295653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numba: unbreak cuda
+Date: Wed, 13 Mar 2024 17:27:38 +0000
+Message-ID: <295653.patch.6cf1820d4d28@nixpkgs.nixlore.dev>
+In-Reply-To: <295653@nixpkgs.nixlore.dev>
+References: <295653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653/commits/6cf1820d4d288b1434f5ae5efe289f48bd191dd6
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dont use the cuda runfile; unbreak CDLL on NixOS; add a passthru "tester" script for cuda; do not _propagate_ the legacy cudatoolkit (which leads to very surprising failures downstream)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @GaetanLepage @NixOS/cuda-maintainers
-
+Dont use the cuda runfile; unbreak CDLL on NixOS; add a passthru
+"tester" script for cuda; do not *propagate* the cuda thrash!
 ---
+ .../python-modules/numba/default.nix          | 44 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295653
-base-commit: bda93c2221bc4185056723795c62e1b4cc661c4b
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index ad72dca6cf51..ecc987156fc1 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -12,19 +12,23 @@
+ , importlib-metadata
+ , substituteAll
+ , runCommand
++, symlinkJoin
++, writers
++, numba
+ 
+ , config
+ 
+ # CUDA-only dependencies:
+-, addOpenGLRunpath ? null
+-, cudaPackages ? {}
++, addDriverRunpath
++, autoAddDriverRunpath ? cudaPackages.autoAddDriverRunpathHook or cudaPackages.autoAddOpenGLRunpathHook
++, cudaPackages
+ 
+ # CUDA flags:
+ , cudaSupport ? config.cudaSupport
+ }:
+ 
+ let
+-  inherit (cudaPackages) cudatoolkit;
++  cudatoolkit = cudaPackages.cuda_nvcc;
+ in buildPythonPackage rec {
+   # Using an untagged version, with numpy 1.25 support, when it's released
+   # also drop the versioneer patch in postPatch
+@@ -52,12 +56,25 @@ in buildPythonPackage rec {
+     # relevant strings ourselves, using `sed` commands, in extraPostFetch.
+     hash = "sha256-wd4TujPhV2Jy/HUUXLHAlcbVFm4gfQNWxWFXD+jeZC4=";
+   };
++
++  postPatch = ''
++    substituteInPlace numba/cuda/cudadrv/driver.py \
++      --replace-fail \
++        "dldir = [" \
++        "dldir = [ '${addDriverRunpath.driverLink}/lib', "
++  '';
++
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
+ 
+   nativeBuildInputs = [
+     numpy
+   ] ++ lib.optionals cudaSupport [
+-    addOpenGLRunpath
++    autoAddDriverRunpath
++    cudaPackages.cuda_nvcc
++  ];
++
++  buildInputs = with cudaPackages; [
++    cuda_cudart
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -66,26 +83,16 @@ in buildPythonPackage rec {
+     setuptools
+   ] ++ lib.optionals (pythonOlder "3.9") [
+     importlib-metadata
+-  ] ++ lib.optionals cudaSupport [
+-    cudatoolkit
+-    cudatoolkit.lib
+   ];
+ 
+   patches = lib.optionals cudaSupport [
+     (substituteAll {
+       src = ./cuda_path.patch;
+       cuda_toolkit_path = cudatoolkit;
+-      cuda_toolkit_lib_path = cudatoolkit.lib;
++      cuda_toolkit_lib_path = lib.getLib cudatoolkit;
+     })
+   ];
+ 
+-  postFixup = lib.optionalString cudaSupport ''
+-    find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
+-      addOpenGLRunpath "$lib"
+-      patchelf --set-rpath "${cudatoolkit}/lib:${cudatoolkit.lib}/lib:$(patchelf --print-rpath "$lib")" "$lib"
+-    done
+-  '';
+-
+   # run a smoke test in a temporary directory so that
+   # a) Python picks up the installed library in $out instead of the build files
+   # b) we have somewhere to put $HOME so some caching tests work
+@@ -104,6 +111,13 @@ in buildPythonPackage rec {
+     "numba"
+   ];
+ 
++  passthru.testers.cuda-detect =
++    writers.writePython3Bin "numba-cuda-detect"
++      { libraries = [ (numba.override { cudaSupport = true; }) ]; }
++      ''
++        from numba import cuda
++        cuda.detect()
++      '';
+   passthru.tests = {
+     # CONTRIBUTOR NOTE: numba also contains CUDA tests, though these cannot be run in
+     # this sandbox environment. Consider running similar commands to those below outside the

@@ -1,17 +1,15 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gam: fix broken build
-Date: Tue, 12 Mar 2024 23:13:44 +0000
-Message-ID: <291387.c1992723904@nixpkgs.nixlore.dev>
-In-Reply-To: <291387@nixpkgs.nixlore.dev>
-References: <291387@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Wed, 13 Mar 2024 00:15:33 +0000
+Message-ID: <291339.c1992794058@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291387#issuecomment-1992723904
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-1992794058
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the commit name correct ? the diff looks like you are going from 6.58 to 6.58
-
-It was, but a non-working update got snuck into #293471. I'll update the commit and PR title to reflect that.
+@bobby285271 Thanks for that fixup, I pushed and kicked off rebuilds elsewhere to look at output another day :woman_facepalming: this doesn't waste a night of compute.

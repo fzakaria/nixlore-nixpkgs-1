@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] corrscope: 0.8.1 -> 0.9.0
-Date: Wed, 13 Mar 2024 13:23:07 +0000
-Message-ID: <295607.rc1523253232@nixpkgs.nixlore.dev>
-In-Reply-To: <295607.patch.5475817996d3@nixpkgs.nixlore.dev>
-References: <295607@nixpkgs.nixlore.dev> <295607.patch.5475817996d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Revert "{citra,yuzuPackages}: remove package"
+Date: Wed, 13 Mar 2024 13:23:36 +0000
+Message-ID: <295587.r1934172713@nixpkgs.nixlore.dev>
+In-Reply-To: <295587@nixpkgs.nixlore.dev>
+References: <295587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295607#discussion_r1523253232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295587#pullrequestreview-1934172713
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corrscope/package.nix b/pkgs/by-name/co/corrscope/package.nix
-> @@ -1,49 +1,39 @@
-> [...]
-> +  ]) ++ (with python3Packages; [
->      poetry-core
->      pythonRelaxDepsHook
->    ]);
->  
->    buildInputs = [
-> -    ffmpeg
-> +    ffmpeg-full
+Approved.
 
-Shouldn't only ffmpeg be used and not full? What are we missing from the normal variant?
+I am in favor of keeping around.
+
+There is nothing that would make this criminal anyways, just like youtube-dl isn't criminal.
+
+Indeed [SuYu](https://gitlab.com/suyu-emu/suyu) looks quite active already, and even if that project dies there is going to be ten new ones. I don't worry about maintenance burden falling on nixpkgs devs at all. Quite the opposite, this is one of the easier packages compared to the other corpses we have lying around (OpenCV2 anyone?).
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>

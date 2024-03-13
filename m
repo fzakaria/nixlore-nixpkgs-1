@@ -1,42 +1,20 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: document where in the directory hierarchy language frameworks should go
-Date: Wed, 13 Mar 2024 18:09:21 +0000
-Message-ID: <295666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 122.0.2365.59 -> 122.0.2365.80
+Date: Wed, 13 Mar 2024 18:09:39 +0000
+Message-ID: <295667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295666
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295667
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Bot-based backport to `release-23.11`, triggered by a label in #292956.
 
-currently, these seem to be in `pkgs/build-support` and `pkgs/development` (and sometimes `pkgs/top-level`), with no clear reasoning for which should be used when.
-
-## Proposal
-
-either add this to [the relevant section of the manual](https://nixos.org/manual/nixpkgs/usstable/#chap-language-support) or to pkgs/README.md
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295666
+GitHub: https://github.com/NixOS/nixpkgs/pull/295667
+base-commit: 1327c232ce30bcf97a38dafcda7edd52e2fcd087

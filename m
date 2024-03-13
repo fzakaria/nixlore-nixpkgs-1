@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numba: unbreak cuda
-Date: Wed, 13 Mar 2024 22:22:14 +0000
-Message-ID: <295653.rc1523980988@nixpkgs.nixlore.dev>
-In-Reply-To: <295653.rc1523840888@nixpkgs.nixlore.dev>
-References: <295653@nixpkgs.nixlore.dev> <295653.rc1523840888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 18.0.2 -> 18.0.3
+Date: Wed, 13 Mar 2024 22:23:57 +0000
+Message-ID: <295570.merged.1710368637@nixpkgs.nixlore.dev>
+In-Reply-To: <295570@nixpkgs.nixlore.dev>
+References: <295570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653#discussion_r1523980988
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295570
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-> @@ -12,19 +12,24 @@
-> [...]
->  
->  , config
->  
->  # CUDA-only dependencies:
-> -, addOpenGLRunpath ? null
-> -, cudaPackages ? {}
-> +, addDriverRunpath
-> +, autoAddDriverRunpath ? cudaPackages.autoAddDriverRunpathHook or cudaPackages.autoAddOpenGLRunpathHook
-
-Oh shall we go ahead and merge that pr then?
+Merged into master as a25df44563ef3d57e163ad8e7c1c0a8e4ee44256.

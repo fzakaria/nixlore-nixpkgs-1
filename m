@@ -1,17 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] streamlit: 1.32.0 -> 1.32.1
-Date: Wed, 13 Mar 2024 04:27:24 +0000
-Message-ID: <295475.r1933139690@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 04:27:30 +0000
+Message-ID: <295475.merged.1710304050@nixpkgs.nixlore.dev>
 In-Reply-To: <295475@nixpkgs.nixlore.dev>
 References: <295475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295475#pullrequestreview-1933139690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295475
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Merged into master as c0dcc84d2ef60d7f3378255f5c9465b9a399b0e0.

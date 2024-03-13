@@ -1,58 +1,60 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.craft-cli: init at 2.5.1
-Date: Wed, 13 Mar 2024 16:42:43 +0000
-Message-ID: <295646.patch.dd9089b957f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.craft-archives: init at 1.1.3
+Date: Wed, 13 Mar 2024 16:42:44 +0000
+Message-ID: <295646.patch.3c145a2c80d8@nixpkgs.nixlore.dev>
 In-Reply-To: <295646@nixpkgs.nixlore.dev>
 References: <295646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646/commits/dd9089b957f971c01b4999b36353243c2cc0c10b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646/commits/3c145a2c80d8c8d41b03294ab4d5c2fb8c663d12
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/craft-cli/default.nix      | 69 +++++++++++++++++++
+ .../python-modules/craft-archives/default.nix | 74 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/craft-cli/default.nix
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/craft-archives/default.nix
 
-diff --git a/pkgs/development/python-modules/craft-cli/default.nix b/pkgs/development/python-modules/craft-cli/default.nix
+diff --git a/pkgs/development/python-modules/craft-archives/default.nix b/pkgs/development/python-modules/craft-archives/default.nix
 new file mode 100644
-index 000000000000..17537a0c9967
+index 000000000000..3fb3b0e9f0fa
 --- /dev/null
-+++ b/pkgs/development/python-modules/craft-cli/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/craft-archives/default.nix
+@@ -0,0 +1,74 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, nix-update-script
-+, platformdirs
++, launchpadlib
++, lazr-restfulclient
++, overrides
 +, pydantic_1
-+, pyyaml
 +, setuptools
 +, setuptools-scm
++, tabulate
 +, pytest-check
 +, pytest-mock
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "craft-cli";
-+  version = "2.5.1";
++  pname = "craft-archives";
++  version = "1.1.3";
 +
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "canonical";
-+    repo = "craft-cli";
++    repo = "craft-archives";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-yEKF04OPu4paRrghAP78r9hu6cqkUy6z/V7cHNys82I=";
++    hash = "sha256-ZUqMjbOsHwzZyn0NsSTlZTljzagYEirWKEGatXVL43g=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace craft_cli/__init__.py \
++    substituteInPlace craft_archives/__init__.py \
 +      --replace-fail "dev" "${version}"
 +
 +    substituteInPlace pyproject.toml \
@@ -65,13 +67,15 @@ index 000000000000..17537a0c9967
 +  ];
 +
 +  propagatedBuildInputs = [
-+    platformdirs
++    launchpadlib
++    lazr-restfulclient
++    overrides
 +    pydantic_1
-+    pyyaml
++    tabulate
 +  ];
 +
 +  pythonImportsCheck = [
-+    "craft_cli"
++    "craft_archives"
 +  ];
 +
 +  nativeCheckInputs = [
@@ -85,24 +89,25 @@ index 000000000000..17537a0c9967
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "A CLI builder for Canonical's CLI Guidelines";
-+    homepage = "https://github.com/canonical/craft-cli";
-+    changelog = "https://github.com/canonical/craft-cli/releases/tag/${version}";
++    description = "A library for handling archives/repositories in Canonical craft applications";
++    homepage = "https://github.com/canonical/craft-archives";
++    changelog = "https://github.com/canonical/craft-archives/releases/tag/${version}";
 +    license = lib.licenses.lgpl3Only;
 +    maintainers = with lib.maintainers; [ jnsgruk ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5128808aeb8..2adc3761d49b 100644
+index 2adc3761d49b..4b2eb09940ef 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -2447,6 +2447,8 @@ self: super: with self; {
  
    cpyparsing = callPackage ../development/python-modules/cpyparsing { };
  
-+  craft-cli = callPackage ../development/python-modules/craft-cli { };
++  craft-archives = callPackage ../development/python-modules/craft-archives { };
 +
-   craft-grammar = callPackage ../development/python-modules/craft-grammar { };
+   craft-cli = callPackage ../development/python-modules/craft-cli { };
  
-   craft-parts = callPackage ../development/python-modules/craft-parts { };
+   craft-grammar = callPackage ../development/python-modules/craft-grammar { };

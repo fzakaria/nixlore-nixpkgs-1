@@ -1,15 +1,169 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 1.8.8 -> 1.8.9
-Date: Wed, 13 Mar 2024 19:38:55 +0000
-Message-ID: <295552.merged.1710358735@nixpkgs.nixlore.dev>
-In-Reply-To: <295552@nixpkgs.nixlore.dev>
-References: <295552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-kms: 2.21.2 -> 2.21.3
+Date: Wed, 13 Mar 2024 19:49:24 +0000
+Message-ID: <295521.c1995562560@nixpkgs.nixlore.dev>
+In-Reply-To: <295521@nixpkgs.nixlore.dev>
+References: <295521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295552
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295521#issuecomment-1995562560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d16365a67a3912f98caeac977eb7b3580d83dede.
+Result of `nixpkgs-review pr 295521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.vllm
+- python311Packages.vllm.dist
+
+  26 packages failed to build:
+
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+- python312Packages.django-storages
+- python312Packages.django-storages.dist
+- python312Packages.dvc-gs
+- python312Packages.dvc-gs.dist
+- python312Packages.gcsfs
+- python312Packages.gcsfs.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pathy
+- python312Packages.pathy.dist
+- python312Packages.securesystemslib
+- python312Packages.securesystemslib.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+- python312Packages.smart-open
+- python312Packages.smart-open.dist
+- python312Packages.tuf
+- python312Packages.tuf.dist
+- python312Packages.weasel
+- python312Packages.weasel.dist
+- tts
+- tts.dist
+
+  117 packages built:
+
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- mycli
+- mycli.dist
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.cloudpathlib
+- python311Packages.cloudpathlib.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.filedepot
+- python311Packages.filedepot.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.gcsfs
+- python311Packages.gcsfs.dist
+- python311Packages.gensim
+- python311Packages.gensim.dist
+- python311Packages.google-cloud-automl
+- python311Packages.google-cloud-automl.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+- python311Packages.google-cloud-kms
+- python311Packages.google-cloud-kms.dist
+- python311Packages.google-cloud-storage
+- python311Packages.google-cloud-storage.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.natasha
+- python311Packages.natasha.dist
+- python311Packages.navec
+- python311Packages.navec.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.papermill
+- python311Packages.papermill.dist
+- python311Packages.pathy
+- python311Packages.pathy.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slovnet
+- python311Packages.slovnet.dist
+- python311Packages.smart-open
+- python311Packages.smart-open.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist
+- python312Packages.cloudpathlib
+- python312Packages.cloudpathlib.dist
+- python312Packages.duckdb
+- python312Packages.duckdb.dist
+- python312Packages.filedepot
+- python312Packages.filedepot.dist
+- python312Packages.google-cloud-automl
+- python312Packages.google-cloud-automl.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist
+- python312Packages.google-cloud-kms
+- python312Packages.google-cloud-kms.dist
+- python312Packages.google-cloud-storage
+- python312Packages.google-cloud-storage.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- snakemake
+- snakemake.dist
+- tandoor-recipes
+- wal_e
+- wal_e.dist

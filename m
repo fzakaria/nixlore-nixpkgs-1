@@ -1,17 +1,25 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: feature request for Haskell packages: `mark-unbroken.sh` script
-Date: Tue, 12 Mar 2024 22:56:50 +0000
-Message-ID: <293115.c1992710103@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 00:38:57 +0000
+Message-ID: <293115.c1992851378@nixpkgs.nixlore.dev>
 In-Reply-To: <293115@nixpkgs.nixlore.dev>
 References: <293115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293115#issuecomment-1992710103
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293115#issuecomment-1992851378
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are 329 pages of 50 packages in hackage, deleting everything from broken.yaml and just rebuilding EVERYTHING is too wasteful.
-A package will become unbroken only by a fix on nixpkgs in which case we probably can manually remove it or via an update on hackage in which case a new version will be released. A massive improvement would be to check if a new version is out and only then try to compile it.
-I went to hackage and searched for `(ageOfLastUpload <= 2w)` this yielded 4 pages ie less than 200 packages received a new version in these 2 weeks. 200 packages to test every 2 weeks sounds reasonable
+> * create a new temporary branch from `haskell-updates`
+> 
+> * delete all packages from `broken.yaml`; commit
+> 
+> * build all packages on Hydra, which identifies the broken ones
+
+We already do this manually once in a while (maybe once every 6 months or so).
+
+Like @eldritch-cookie said, in theory it would be possible to automate all of this (or at least a lot of it), but no one has yet put in the work to get a reasonable system in place to do this automatically all of the time.  I think we're all in agreement that it would be great to have something like this, as long as there is someone willing to implement it and keep it running.  
+
+This is one of those projects that is straightforward in theory, but in practice there are a bunch of tradeoffs to consider and little things to figure out.

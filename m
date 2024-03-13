@@ -1,37 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.types-python-dateutil: 2.8.19.20240106 -> 2.8.19.20240311
-Date: Wed, 13 Mar 2024 19:35:45 +0000
-Message-ID: <295693.patch.817acae24272@nixpkgs.nixlore.dev>
-In-Reply-To: <295693@nixpkgs.nixlore.dev>
-References: <295693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitama-cpp-result: remove ken-matsui from maintainers
+Date: Wed, 13 Mar 2024 19:36:27 +0000
+Message-ID: <295684.merged.1710358587@nixpkgs.nixlore.dev>
+In-Reply-To: <295684@nixpkgs.nixlore.dev>
+References: <295684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295693/commits/817acae24272bba13b26f679552b5173cc7e0524
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295684
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/types-python-dateutil/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-python-dateutil/default.nix b/pkgs/development/python-modules/types-python-dateutil/default.nix
-index 04f146e40e54..fa1cd40fe2c2 100644
---- a/pkgs/development/python-modules/types-python-dateutil/default.nix
-+++ b/pkgs/development/python-modules/types-python-dateutil/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-python-dateutil";
--  version = "2.8.19.20240106";
-+  version = "2.8.19.20240311";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-H42yIcO5jmygLqg6WDcbIsN09Crlu98YbbnJp2WBRZ8=";
-+    hash = "sha256-UReCJ7vUy+w13Jrf+/Wdgy8g4JhC19y4xzsWm4eAt8s=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as bccbb2d5174aa18faf8e9e1da518a87a5e08cd40.

@@ -1,23 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add `mingw` support
-Date: Wed, 13 Mar 2024 18:52:29 +0000
-Message-ID: <295344.rc1523766006@nixpkgs.nixlore.dev>
-In-Reply-To: <295344.patch.5857c130fcc6@nixpkgs.nixlore.dev>
-References: <295344@nixpkgs.nixlore.dev> <295344.patch.5857c130fcc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-securitycenter: 1.28.0 -> 1.29.0
+Date: Wed, 13 Mar 2024 18:53:49 +0000
+Message-ID: <295520.c1995383160@nixpkgs.nixlore.dev>
+In-Reply-To: <295520@nixpkgs.nixlore.dev>
+References: <295520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295344#discussion_r1523766006
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295520#issuecomment-1995383160
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -722,7 +722,7 @@ stdenv.mkDerivation (finalAttrs: {
->      addOpenGLRunpath ${placeholder "lib"}/lib/libavutil.so
->    ''
->    # https://trac.ffmpeg.org/ticket/10809
-> -  + optionalString (versionAtLeast version "5.0" && withVulkan) ''
-> +  + optionalString (versionAtLeast version "5.0" && withVulkan && !stdenv.hostPlatform.isMinGW) ''
+Result of `nixpkgs-review pr 295520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, this should probably be guarded behind isLinux instead as this .so patching is quite linux-specific.
+  4 packages built:
+
+- python311Packages.google-cloud-securitycenter
+- python311Packages.google-cloud-securitycenter.dist
+- python312Packages.google-cloud-securitycenter
+- python312Packages.google-cloud-securitycenter.dist

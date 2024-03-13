@@ -1,27 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] corrscope: 0.8.1 -> 0.9.0
-Date: Wed, 13 Mar 2024 13:34:43 +0000
-Message-ID: <295607.rc1523273138@nixpkgs.nixlore.dev>
-In-Reply-To: <295607.rc1523252739@nixpkgs.nixlore.dev>
-References: <295607@nixpkgs.nixlore.dev> <295607.rc1523252739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Revert "{citra,yuzuPackages}: remove package"
+Date: Wed, 13 Mar 2024 13:37:48 +0000
+Message-ID: <295587.c1994426762@nixpkgs.nixlore.dev>
+In-Reply-To: <295587@nixpkgs.nixlore.dev>
+References: <295587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295607#discussion_r1523273138
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295587#issuecomment-1994426762
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corrscope/package.nix b/pkgs/by-name/co/corrscope/package.nix
-> @@ -1,49 +1,39 @@
-> [...]
->  }:
->  
-> -mkDerivationWith python3Packages.buildPythonApplication rec {
-> +python3Packages.buildPythonApplication rec {
->    pname = "corrscope";
-> -  version = "0.8.1";
-> +  version = "0.9.0";
->    format = "pyproject";
+> There is nothing that would make this criminal anyways, just like youtube-dl isn't criminal.
 
-Applied.
+This is not about legal conundrums, but about the removal of a dead software.
+
+> Indeed [SuYu](https://gitlab.com/suyu-emu/suyu) looks quite active already
+
+Are you arguing for packaging Suyu or for reverting the removal of Yuzu?

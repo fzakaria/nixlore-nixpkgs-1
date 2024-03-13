@@ -1,15 +1,36 @@
-From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl8852au: init at 70bdde2
-Date: Wed, 13 Mar 2024 03:22:40 +0000
-Message-ID: <279702.c1993306349@nixpkgs.nixlore.dev>
-In-Reply-To: <279702@nixpkgs.nixlore.dev>
-References: <279702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flet: fix out of the box experience
+Date: Wed, 13 Mar 2024 20:24:38 +0000
+Message-ID: <279936.c1995678555@nixpkgs.nixlore.dev>
+In-Reply-To: <279936@nixpkgs.nixlore.dev>
+References: <279936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702#issuecomment-1993306349
-X-GitHub-Login: rjpcasalino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#issuecomment-1995678555
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~this probably is a matter of compiling the driver (in)correctly but I get `SAE unsupported: rtl8852bu needs CMD_EXTERNAL_AUTH for SAE` when I attempt to connect to a hidden network with `iwctl` ; I am using `WPA3` but this might be a problem just with `iwd` https://lore.kernel.org/all/214422a4-25bc-4676-8a4a-8bf8d67c7ab9@gmail.com/T/~ I can confirm that rtl8852bu is working at least :)  - one does not need to use `useDHCP` for the interface - `iwd` will handle it
+Result of `nixpkgs-review pr 279936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python311Packages.flet
+- python311Packages.flet.dist
+- python312Packages.flet
+- python312Packages.flet.dist
+
+  11 packages built:
+
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- python311Packages.flet-core
+- python311Packages.flet-core.dist
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python312Packages.flet-core
+- python312Packages.flet-core.dist
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist

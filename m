@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfd: 2.2.0 -> 3.0.0
-Date: Wed, 13 Mar 2024 13:20:27 +0000
-Message-ID: <295326.merged.1710336027@nixpkgs.nixlore.dev>
-In-Reply-To: <295326@nixpkgs.nixlore.dev>
-References: <295326@nixpkgs.nixlore.dev>
+Subject: Re: My shells print spurious "10;rgb:ffff/ffff/ffff11;rgb:0000/0000/0000" sequences for no apparent reason
+Date: Wed, 13 Mar 2024 13:20:54 +0000
+Message-ID: <295359.c1994393096@nixpkgs.nixlore.dev>
+In-Reply-To: <295359@nixpkgs.nixlore.dev>
+References: <295359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295359#issuecomment-1994393096
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1f3c6e570b49375054fe2e7884f1d34c5fd80a1.
+Thank you very much for information, @yunfachi! I have added the following snippet to my `configuration.nix` to remedy the issue:
+
+~~~
+nixpkgs.config.packageOverrides = pkgs: {
+  rxvt-unicode-unwrapped =
+    let fix-osc-response = pkgs.fetchpatch {
+          name = "fix-osc-responses-with-7-bit-st.patch";
+          url = "https://github.com/exg/rxvt-unicode/commit/417b540d6dba67d440e3617bc2cf6d7cea1ed968.patch";
+          sha256 = "hnRfQc4jPiBrm06nJ3I7PHdypUc3jwnIfQV3uMYz+/Y=";
+        };
+    in
+      pkgs.rxvt-unicode-unwrapped.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [fix-osc-response];
+      });
+};
+~~~

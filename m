@@ -1,43 +1,66 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] vcard: migrate to by-name
-Date: Wed, 13 Mar 2024 02:04:18 +0000
-Message-ID: <295499.patch.d990c2ee5b20@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] certbot: migrate to by-name
+Date: Wed, 13 Mar 2024 02:04:19 +0000
+Message-ID: <295499.patch.56d61f3321fd@nixpkgs.nixlore.dev>
 In-Reply-To: <295499@nixpkgs.nixlore.dev>
 References: <295499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295499/commits/d990c2ee5b204ce7703745a5542897591d828231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295499/commits/56d61f3321fd73b2f2b0a335a80467f9197ef9fb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vc/vcard/package.nix | 4 ++++
- pkgs/top-level/all-packages.nix   | 2 --
- 2 files changed, 4 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/vc/vcard/package.nix
+ pkgs/by-name/ce/certbot/package.nix |  4 ++++
+ pkgs/top-level/all-packages.nix     | 18 ++++++++----------
+ 2 files changed, 12 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/by-name/ce/certbot/package.nix
 
-diff --git a/pkgs/by-name/vc/vcard/package.nix b/pkgs/by-name/vc/vcard/package.nix
+diff --git a/pkgs/by-name/ce/certbot/package.nix b/pkgs/by-name/ce/certbot/package.nix
 new file mode 100644
-index 000000000000..e156d06e5e9c
+index 000000000000..94efb6f3fa9d
 --- /dev/null
-+++ b/pkgs/by-name/vc/vcard/package.nix
++++ b/pkgs/by-name/ce/certbot/package.nix
 @@ -0,0 +1,4 @@
 +{ python3Packages }:
 +
 +with python3Packages;
-+toPythonApplication vcard
++toPythonApplication certbot
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d77b4c36eff..8fead3e983ac 100644
+index 8fead3e983ac..2715f9dd356e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17108,8 +17108,6 @@ with pkgs;
+@@ -261,6 +261,14 @@ with pkgs;
  
-   vala-lint = callPackage ../development/tools/vala-lint { };
+   ### TO-PYTHON-APPLICATION
  
--  vcard = python3Packages.toPythonApplication python3Packages.vcard;
++  certbot-full = certbot.withPlugins (cp: with cp; [
++    certbot-dns-cloudflare
++    certbot-dns-google
++    certbot-dns-ovh
++    certbot-dns-rfc2136
++    certbot-dns-route53
++  ]);
++
+   circus = callPackage ../by-name/ci/circus/package.nix {
+     python3Packages = python310Packages;
+   };
+@@ -20446,16 +20454,6 @@ with pkgs;
+ 
+   cegui = callPackage ../development/libraries/cegui { };
+ 
+-  certbot = python3.pkgs.toPythonApplication python3.pkgs.certbot;
 -
-   inherit (callPackage ../development/compilers/vala { })
-     vala_0_56
-     vala;
+-  certbot-full = certbot.withPlugins (cp: with cp; [
+-    certbot-dns-cloudflare
+-    certbot-dns-google
+-    certbot-dns-ovh
+-    certbot-dns-rfc2136
+-    certbot-dns-route53
+-  ]);
+-
+   caf = callPackage ../development/libraries/caf { };
+ 
+   # CGAL 5 has API changes

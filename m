@@ -1,90 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.pycountry: don't use importlib-metadata
-Date: Wed, 13 Mar 2024 02:30:44 +0000
-Message-ID: <295505.patch.0be52475d81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.radios: 0.3.0 -> 0.3.1
+Date: Wed, 13 Mar 2024 02:30:45 +0000
+Message-ID: <295505.patch.253e46dfaf6a@nixpkgs.nixlore.dev>
 In-Reply-To: <295505@nixpkgs.nixlore.dev>
 References: <295505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505/commits/0be52475d81e5ff0089dad311efe5213ee17ff16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505/commits/253e46dfaf6a6b0b7fbc87daca12266046c4cdb8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pycountry/default.nix      | 41 +++++++++++++------
- 1 file changed, 29 insertions(+), 12 deletions(-)
+Diff: https://github.com/frenck/python-radios/compare/v0.3.0...v0.3.1
 
-diff --git a/pkgs/development/python-modules/pycountry/default.nix b/pkgs/development/python-modules/pycountry/default.nix
-index bc5b1d00192e..75287c6cbf6b 100644
---- a/pkgs/development/python-modules/pycountry/default.nix
-+++ b/pkgs/development/python-modules/pycountry/default.nix
-@@ -1,8 +1,9 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, pythonOlder
-+, fetchFromGitHub
-+, fetchpatch2
- , poetry-core
--, importlib-metadata
- , pytestCheckHook
- }:
+Changelog: https://github.com/frenck/python-radios/releases/tag/v0.3.1
+---
+ pkgs/development/python-modules/radios/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/radios/default.nix b/pkgs/development/python-modules/radios/default.nix
+index 15d515086024..5831579f7df5 100644
+--- a/pkgs/development/python-modules/radios/default.nix
++++ b/pkgs/development/python-modules/radios/default.nix
+@@ -20,7 +20,7 @@
  
-@@ -11,17 +12,33 @@ buildPythonPackage rec {
-   version = "23.12.11";
+ buildPythonPackage rec {
+   pname = "radios";
+-  version = "0.3.0";
++  version = "0.3.1";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-AFadgurvvGpJCjEb+oSpxXHP+d2/iwpPTntPhotK2SU=";
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "pycountry";
-+    repo = "pycountry";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-B6kphZZZgK0YuPSmkiQNbEqEfqOQb+WZGnO2UeEqQN4=";
+   disabled = pythonOlder "3.11";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "frenck";
+     repo = "python-radios";
+     rev = "v${version}";
+-    hash = "sha256-bzo+SA8kqc2GcxSV0TiIJyPVG+JshdsMoXSUhZYSphU=";
++    hash = "sha256-c0zfpfEdZvjvKtwGcNLLgEkBihhtz/wouHuYRLCxtBY=";
    };
  
--  propagatedBuildInputs = [
-+  patches = [
-+    (fetchpatch2 {
-+      name = "fix-usage-of-importlib_metadata.patch";
-+      url = "https://github.com/pycountry/pycountry/commit/824d2535833d061c04a1f1b6b964f42bb53bced2.patch";
-+      excludes = [ "HISTORY.txt" "poetry.lock" "pyproject.toml" ];
-+      hash = "sha256-U4fbZP++d6YfTJkVG3k2rBC8nOF9NflM6+ONlwBNu+g=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    sed -i "/addopts/d" pytest.ini
-+  '';
-+
-+  nativeBuildInputs = [
-     poetry-core
-   ];
+   postPatch = ''
+@@ -71,6 +71,7 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
  
-   nativeCheckInputs = [
--    importlib-metadata
-     pytestCheckHook
-   ];
- 
-@@ -29,11 +46,11 @@ buildPythonPackage rec {
-     "pycountry"
-   ];
- 
--  meta = with lib; {
--    homepage = "https://github.com/flyingcircusio/pycountry";
-+  meta = {
-+    homepage = "https://github.com/pycountry/pycountry";
-+    changelog = "https://github.com/pycountry/pycountry/blob/${src.rev}/HISTORY.txt";
-     description = "ISO country, subdivision, language, currency and script definitions and their translations";
--    license = licenses.lgpl2;
--    maintainers = with maintainers; [ ];
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-   };
--
- }
+   meta = with lib; {
++    changelog = "https://github.com/frenck/python-radios/releases/tag/v${version}";
+     description = "Asynchronous Python client for the Radio Browser API";
+     homepage = "https://github.com/frenck/python-radios";
+     license = licenses.mit;

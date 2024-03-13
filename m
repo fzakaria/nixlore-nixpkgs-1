@@ -1,53 +1,74 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] corrscope: 0.8.1 -> 0.9.0
-Date: Wed, 13 Mar 2024 13:04:25 +0000
-Message-ID: <295607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] corrscope: 0.8.1 -> 0.9.0
+Date: Wed, 13 Mar 2024 13:04:26 +0000
+Message-ID: <295607.patch.94bc20ad0f8f@nixpkgs.nixlore.dev>
+In-Reply-To: <295607@nixpkgs.nixlore.dev>
+References: <295607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295607/commits/94bc20ad0f8f8f09dc115d10739f15f5f0bf11ed
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #295349
-
-CC @FavoritoHJS
-
-Only tested that it launches rn, can only do proper testing in afew hours.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/corrscope/default.nix | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295607
-base-commit: 274dc1ce96b115033706442d20b8851e4bac5a5a
+diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
+index 8bd17d2f785e..088e72456f38 100644
+--- a/pkgs/applications/video/corrscope/default.nix
++++ b/pkgs/applications/video/corrscope/default.nix
+@@ -1,36 +1,28 @@
+-{ lib
++{ stdenv
++, lib
+ , mkDerivationWith
+ , python3Packages
+ , fetchFromGitHub
+-, fetchpatch
+ , wrapQtAppsHook
+ , ffmpeg
+ , qtbase
++, qtwayland
+ , testers
+ , corrscope
+ }:
+ 
+ mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "corrscope";
+-  version = "0.8.1";
+-  format = "pyproject";
++  version = "0.9.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "corrscope";
+     repo = "corrscope";
+     rev = version;
+-    hash = "sha256-pS7upOYZAjgR3lWxny8TNZEj3Rrbg+L90ANZWFO9UPQ=";
++    hash = "sha256-kOPhVm4epIhBSsgQVKNCoQ7DZcMG/b3sapxwwKo/V+U=";
+   };
+ 
+-  patches = [
+-    # https://github.com/corrscope/corrscope/pull/446
+-    (fetchpatch {
+-      name = "remove-setuptools-dependency.patch";
+-      url = "https://github.com/corrscope/corrscope/commit/70b123173a7a012d9f29d6d3a8960b85caf6cc79.patch";
+-      hash = "sha256-YCtb7v8cGP0pdceAKeoempnRzw+LRKQqDb3AfN0z/9s=";
+-    })
+-  ];
+-
+   pythonRelaxDeps = [ "attrs" "ruamel.yaml" ];
+ 
+   nativeBuildInputs = [
+@@ -43,6 +35,8 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+   buildInputs = [
+     ffmpeg
+     qtbase
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    qtwayland
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [

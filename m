@@ -1,50 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python311Packages.radios: 0.3.0 -> 0.3.1
-Date: Wed, 13 Mar 2024 02:30:43 +0000
-Message-ID: <295505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python311Packages.pycountry: don't use importlib-metadata
+Date: Wed, 13 Mar 2024 02:30:44 +0000
+Message-ID: <295505.patch.0be52475d81e@nixpkgs.nixlore.dev>
+In-Reply-To: <295505@nixpkgs.nixlore.dev>
+References: <295505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505/commits/0be52475d81e5ff0089dad311efe5213ee17ff16
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/frenck/python-radios/compare/v0.3.0...v0.3.1
-
-Changelog: https://github.com/frenck/python-radios/releases/tag/v0.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pycountry/default.nix      | 41 +++++++++++++------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295505
-base-commit: 8e038835fea7ead66eab0cbf3885a6710d6b3f1d
+diff --git a/pkgs/development/python-modules/pycountry/default.nix b/pkgs/development/python-modules/pycountry/default.nix
+index bc5b1d00192e..75287c6cbf6b 100644
+--- a/pkgs/development/python-modules/pycountry/default.nix
++++ b/pkgs/development/python-modules/pycountry/default.nix
+@@ -1,8 +1,9 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, pythonOlder
++, fetchFromGitHub
++, fetchpatch2
+ , poetry-core
+-, importlib-metadata
+ , pytestCheckHook
+ }:
+ 
+@@ -11,17 +12,33 @@ buildPythonPackage rec {
+   version = "23.12.11";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-AFadgurvvGpJCjEb+oSpxXHP+d2/iwpPTntPhotK2SU=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "pycountry";
++    repo = "pycountry";
++    rev = "refs/tags/${version}";
++    hash = "sha256-B6kphZZZgK0YuPSmkiQNbEqEfqOQb+WZGnO2UeEqQN4=";
+   };
+ 
+-  propagatedBuildInputs = [
++  patches = [
++    (fetchpatch2 {
++      name = "fix-usage-of-importlib_metadata.patch";
++      url = "https://github.com/pycountry/pycountry/commit/824d2535833d061c04a1f1b6b964f42bb53bced2.patch";
++      excludes = [ "HISTORY.txt" "poetry.lock" "pyproject.toml" ];
++      hash = "sha256-U4fbZP++d6YfTJkVG3k2rBC8nOF9NflM6+ONlwBNu+g=";
++    })
++  ];
++
++  postPatch = ''
++    sed -i "/addopts/d" pytest.ini
++  '';
++
++  nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+   nativeCheckInputs = [
+-    importlib-metadata
+     pytestCheckHook
+   ];
+ 
+@@ -29,11 +46,11 @@ buildPythonPackage rec {
+     "pycountry"
+   ];
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/flyingcircusio/pycountry";
++  meta = {
++    homepage = "https://github.com/pycountry/pycountry";
++    changelog = "https://github.com/pycountry/pycountry/blob/${src.rev}/HISTORY.txt";
+     description = "ISO country, subdivision, language, currency and script definitions and their translations";
+-    license = licenses.lgpl2;
+-    maintainers = with maintainers; [ ];
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-
+ }

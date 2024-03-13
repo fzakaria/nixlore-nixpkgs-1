@@ -1,17 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.27.2 -> 1.27.4
-Date: Wed, 13 Mar 2024 13:24:02 +0000
-Message-ID: <293427.c1994399104@nixpkgs.nixlore.dev>
-In-Reply-To: <293427@nixpkgs.nixlore.dev>
-References: <293427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Wed, 13 Mar 2024 15:27:35 +0000
+Message-ID: <293058.rc1523481372@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1515181037@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1515181037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293427#issuecomment-1994399104
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1523481372
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW this seems fine locally on aarch64-darwin (x86_64-darwin also builds).
+> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    "-DFETCHCONTENT_SOURCE_DIR_MONADO=${vendorMonado.src}"
+> +    "-DWIVRN_USE_VAAPI=ON"
+> +    "-DWIVRN_USE_X264=ON"
+> +    "-DWIVRN_USE_NVENC=OFF"
+> +  ];
+> +
+> +  postFixup = ''
+> +    substituteInPlace $out/share/openxr/1/openxr_wivrn.json --replace "../../../" "../../../../.."
 
-Looks like the passthru tests are all that is failing in ofborg and they are nixosTests which won't build darwin (right? -- https://github.com/NixOS/nixpkgs/issues/294725)
+Tracking in https://github.com/Meumeu/WiVRn/issues/47. Could you please attach a brief human-redable comment and a link just above the patch?

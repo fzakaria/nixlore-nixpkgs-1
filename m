@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.html2text: 2020.1.16 -> 2024.2.26
-Date: Wed, 13 Mar 2024 03:03:51 +0000
-Message-ID: <291998.rc1522427985@nixpkgs.nixlore.dev>
-In-Reply-To: <291998.patch.b8efb2795cc6@nixpkgs.nixlore.dev>
-References: <291998@nixpkgs.nixlore.dev> <291998.patch.b8efb2795cc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: don't set -march for overridden target
+Date: Wed, 13 Mar 2024 04:23:21 +0000
+Message-ID: <291901.c1993450107@nixpkgs.nixlore.dev>
+In-Reply-To: <291901@nixpkgs.nixlore.dev>
+References: <291901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291998#discussion_r1522427985
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291901#issuecomment-1993450107
+X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/html2text/default.nix b/pkgs/development/python-modules/html2text/default.nix
-> @@ -7,15 +7,15 @@
->  
->  buildPythonPackage rec {
->    pname = "html2text";
-> -  version = "2020.1.16";
-> +  version = "2024.2.26";
->    format = "setuptools";
->    disabled = pythonOlder "3.5";
+@vcunat This seems to have been a breaking change for Darwin/apple sliicon users. Is anyone actively working on fix?
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
+I would be happy to help but will need some guidance.
+
+would a revert for now be an option?

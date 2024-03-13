@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] package-project-cmake: remove ken-matsui from maintainers
-Date: Wed, 13 Mar 2024 19:36:45 +0000
-Message-ID: <295683.merged.1710358605@nixpkgs.nixlore.dev>
-In-Reply-To: <295683@nixpkgs.nixlore.dev>
-References: <295683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonmail-bridge-gui: init at 3.9.1
+Date: Wed, 13 Mar 2024 19:37:32 +0000
+Message-ID: <295600.rc1523822469@nixpkgs.nixlore.dev>
+In-Reply-To: <295600.rc1523760472@nixpkgs.nixlore.dev>
+References: <295600@nixpkgs.nixlore.dev> <295600.rc1523760472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295683
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295600#discussion_r1523822469
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f5b40028983631896b2aa97bd8ef8ce26347823.
+> diff --git a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    description = "Qt-based GUI to use your ProtonMail account with your local e-mail client";
+> +    longDescription = ''
+> +      An application that runs on your computer in the background and seamlessly encrypts
+> +      and decrypts your mail as it enters and leaves your computer.
+> +
+> +      To work, use secret-service freedesktop.org API (e.g. Gnome keyring) or pass.
+> +    '';
+> +    mainProgram = "protonmail-bridge";
+
+`meta.mainProgram` is just a string naming the executable in `$out/bin`

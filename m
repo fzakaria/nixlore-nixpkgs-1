@@ -1,52 +1,95 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.tiktoken_core: init at 0.2.1-1
-Date: Wed, 13 Mar 2024 15:25:11 +0000
-Message-ID: <295627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.tiktoken_core: init at 0.2.1-1
+Date: Wed, 13 Mar 2024 15:25:12 +0000
+Message-ID: <295627.patch.e0d2c123b9da@nixpkgs.nixlore.dev>
+In-Reply-To: <295627@nixpkgs.nixlore.dev>
+References: <295627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295627/commits/e0d2c123b9da07549e913028870862d4aa9d3916
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-An experimental port of OpenAI's Tokenizer to lua
-https://github.com/gptlang/lua-tiktoken
-
-needed for [CoiplotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 33 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    |  8 +++++
+ 3 files changed, 42 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295627
-base-commit: 2dbc8f62d8af7a1ab962e4b20d12b25ddcb86ced
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 939905ab81d9..325b2f30f047 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -116,6 +116,7 @@ stdlib,,,,41.2.2,,vyp
+ teal-language-server,,,http://luarocks.org/dev,,,
+ telescope.nvim,,,,,5.1,
+ telescope-manix,,,,,,
++tiktoken_core,,,,,,natsukium
+ tl,,,,,,mephistophiles
+ toml,,,,,,mrcjkb
+ toml-edit,,,,,5.1,mrcjkb
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 3bc58c29ff96..785de9eafe44 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3297,6 +3297,39 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++tiktoken_core = callPackage({ buildLuarocksPackage, fetchgit, fetchurl, lua, luaOlder, luarocks-build-rust-mlua }:
++buildLuarocksPackage {
++  pname = "tiktoken_core";
++  version = "0.2.1-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/tiktoken_core-0.2.1-1.rockspec";
++    sha256 = "0mdmrpg82vmk0cqiqdayyk4vvl299z0xqrg58q18dfs5nc27wkla";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/gptlang/lua-tiktoken",
++  "rev": "61d831a81a01ba095f8c94e148b721b3aa7b1e45",
++  "date": "2024-03-03T23:24:06+00:00",
++  "path": "/nix/store/5ik17k726wl8hpz295n7dqq3438k8ddj-lua-tiktoken",
++  "sha256": "11lpzxmmb4zglkp9czlzggd8i46r7whpq021b5d3fx7bc5a81d3n",
++  "hash": "sha256-drSAVGHrdDdaWUEAfCE/2ZCI2nuffpbupO+TVWv/l4Y=",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path" "sha256"]) ;
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua luarocks-build-rust-mlua ];
++
++  meta = {
++    homepage = "https://github.com/gptlang/lua-tiktoken";
++    description = "An experimental port of OpenAI's Tokenizer to lua";
++    maintainers = with lib.maintainers; [ natsukium ];
++    license.fullName = "MIT";
++  };
++}) {};
++
+ tl = callPackage({ argparse, buildLuarocksPackage, compat53, fetchgit, fetchurl, luafilesystem }:
+ buildLuarocksPackage {
+   pname = "tl";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index a0ad25043920..a828ffaa800a 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -642,6 +642,14 @@ with prev;
+     '';
+   });
+ 
++  tiktoken_core = prev.tiktoken_core.overrideAttrs (oa: {
++    cargoDeps = rustPlatform.fetchCargoTarball {
++      src = oa.src;
++      hash = "sha256-YApsOGfAw34zp069lyGR6FGjxty1bE23+Tic07f8zI4=";
++    };
++    nativeBuildInputs = oa.nativeBuildInputs ++ [ cargo rustPlatform.cargoSetupHook ];
++  });
++
+   toml = prev.toml.overrideAttrs (oa: {
+     patches = [ ./toml.patch ];
+ 

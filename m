@@ -1,16 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.16 backports
-Date: Wed, 13 Mar 2024 16:00:29 +0000
-Message-ID: <294824.c1994785432@nixpkgs.nixlore.dev>
-In-Reply-To: <294824@nixpkgs.nixlore.dev>
-References: <294824@nixpkgs.nixlore.dev>
+Subject: Re: AAAAAASomeThingsFailToEvaluate mentions nonexistant file
+Date: Wed, 13 Mar 2024 16:05:10 +0000
+Message-ID: <294986.c1994803034@nixpkgs.nixlore.dev>
+In-Reply-To: <294986@nixpkgs.nixlore.dev>
+References: <294986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294824#issuecomment-1994785432
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294986#issuecomment-1994803034
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any trick to compiling the kanidm package?
-It’s been running for 3 h for me, but still hanging at compiling the tests.
+@kirillrdy nope, it's marked as trivial for a reason :)

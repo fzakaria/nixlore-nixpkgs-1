@@ -1,31 +1,19 @@
-From: "hampgoodwin" <hampgoodwin@gmail.com>
+From: "leomeinel" <leomeinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aida-x: add maintainer
-Date: Wed, 13 Mar 2024 03:29:16 +0000
-Message-ID: <295513.patch.b10a1d9b2130@nixpkgs.nixlore.dev>
-In-Reply-To: <295513@nixpkgs.nixlore.dev>
-References: <295513@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: glibc-locales
+Date: Wed, 13 Mar 2024 03:48:52 +0000
+Message-ID: <295433.c1993367996@nixpkgs.nixlore.dev>
+In-Reply-To: <295433@nixpkgs.nixlore.dev>
+References: <295433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295513/commits/b10a1d9b213017e5269f83b69b90d6b9590cf9f3
-X-GitHub-Login: hampgoodwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295433#issuecomment-1993367996
+X-GitHub-Login: leomeinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/aida-x/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Even though it's somewhat different, I'll close this issue.
 
-diff --git a/pkgs/by-name/ai/aida-x/package.nix b/pkgs/by-name/ai/aida-x/package.nix
-index 17cbc38530dd..29606484d028 100644
---- a/pkgs/by-name/ai/aida-x/package.nix
-+++ b/pkgs/by-name/ai/aida-x/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/AidsDSP/AIDA-X";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ hampgoodwin ];
-   };
- 
-   # Dependencies
+It seems like it's not related to `doas`. It probably also wasn't what you meant, but it seemed to make sense.
+
+I tested the working fix from [this issue](https://github.com/NixOS/nixpkgs/issues/275018#issuecomment-1967404877) via adding `doas-sudo-shim` to packages and running `nix-env -iA nixos.doas-sudo-shim`, which didn't work. Also I think that `doas su`, since it makes you root, should work for rebuilding, even if `doas` doesn't.

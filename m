@@ -1,46 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 18.0.2 -> 18.0.3
-Date: Wed, 13 Mar 2024 22:24:28 +0000
-Message-ID: <295727.patch.40895aacbed5@nixpkgs.nixlore.dev>
-In-Reply-To: <295727@nixpkgs.nixlore.dev>
-References: <295727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: unbreak cuda
+Date: Wed, 13 Mar 2024 22:25:12 +0000
+Message-ID: <295653.rc1523983072@nixpkgs.nixlore.dev>
+In-Reply-To: <295653.rc1523848377@nixpkgs.nixlore.dev>
+References: <295653@nixpkgs.nixlore.dev> <295653.rc1523848377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295727/commits/40895aacbed5a366903201369dd70f211c7062f7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653#discussion_r1523983072
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 590562d97be7e21b7ddbf61b427e559cf218e539)
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -12,19 +12,24 @@
+> [...]
+>  # CUDA flags:
+>  , cudaSupport ? config.cudaSupport
+>  }:
+>  
+>  let
+> -  inherit (cudaPackages) cudatoolkit;
+> +  forBuildHost = p: p.__spliced.buildHost or p;
+> +  cudatoolkit = forBuildHost cudaPackages.cuda_nvcc;
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 72f1d6eb4a12..01e72ec2e744 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "18.0.2";
-+  version = "18.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-R/emS2h9YM9LwgQARphFPaX1S62T8Rwqs0uLq1y929o=";
-+    hash = "sha256-qG6WRac4n/hFa4aMSmHIMf1OXcsK9ZoNtm/dgN4NZ3M=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-r7fmKriChDvd09eynpxVOywBMkArMR4epsmtY6U6JI4=";
-+  cargoHash = "sha256-cf1oUylROlbgWcKTrCR12CfVVxNuQqaoo1dr5NfiDQQ=";
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
-   outputs = [ "out" "dev" ];
+Actually, looking at the patch again, I think I picked it wrong. It seems that numba uses nvcc at runtime. I thought we needed the nvcc for the build time here
+
+##### Broader context
+
+In the cross-compilation setting this would select the nvcc which can be run in the build environment, instead of the one that can be run later on the host.
+
+We don't have to directly access those when we use `nativeBuildInputs`/`buildInputs` but when we set variables in `env` or use string interpolation we have to be explicit. We're mostly ignoring this in pythonXPackages, but I think we should start making the python stuff less unfriendly to cross

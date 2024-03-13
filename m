@@ -1,17 +1,51 @@
-From: "tschai-yim" <tschai-yim@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt6 syncthingtray on GNOME is broken
-Date: Wed, 13 Mar 2024 06:34:17 +0000
-Message-ID: <295345.c1993663926@nixpkgs.nixlore.dev>
-In-Reply-To: <295345@nixpkgs.nixlore.dev>
-References: <295345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-desktop: 4.15.1 -> 4.15.2
+Date: Wed, 13 Mar 2024 06:47:23 +0000
+Message-ID: <295524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295345#issuecomment-1993663926
-X-GitHub-Login: tschai-yim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295524
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well good news. Seems the latest unstable release has a half broken but still half functioning version again. Only problem left is the icon and that it doesn't use the built-in context menu: 
-![image](https://github.com/NixOS/nixpkgs/assets/89387771/22d66fa1-5b13-403d-89ce-1a38d4b3753e)
-For the icon, there was actually an SVG library that [was added](https://github.com/NixOS/nixpkgs/commit/606c879892ba68d784f671ebef5f84c7e6e24c6a#diff-da9c15d5d5d935229973ed064ad8e32cbf83bf83aa85458ef37e1322050cf737R5) during the upgrade. I'll see if I can reproduce it on a VM if I can't solve it from here.
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.15.1...v4.15.2
+
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.15.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295524
+base-commit: 3101f6b80999a1e38d0e800896401d7a592fd0f1

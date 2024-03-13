@@ -1,66 +1,74 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libipuz: init at 0.4.5
-Date: Wed, 13 Mar 2024 06:10:11 +0000
-Message-ID: <295519.patch.7d2a8687ce69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] crosswords: init at 0.3.12
+Date: Wed, 13 Mar 2024 06:10:12 +0000
+Message-ID: <295519.patch.98136d1a8008@nixpkgs.nixlore.dev>
 In-Reply-To: <295519@nixpkgs.nixlore.dev>
 References: <295519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295519/commits/7d2a8687ce698fc41180dbab0bfe659101350291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295519/commits/98136d1a8008a0ce5c5d5c43ff83246806419edc
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libipuz/package.nix | 42 +++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/li/libipuz/package.nix
+ pkgs/by-name/cr/crosswords/package.nix | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crosswords/package.nix
 
-diff --git a/pkgs/by-name/li/libipuz/package.nix b/pkgs/by-name/li/libipuz/package.nix
+diff --git a/pkgs/by-name/cr/crosswords/package.nix b/pkgs/by-name/cr/crosswords/package.nix
 new file mode 100644
-index 000000000000..5cc94ca9a657
+index 000000000000..997152d27c5f
 --- /dev/null
-+++ b/pkgs/by-name/li/libipuz/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/cr/crosswords/package.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, stdenv
 +, fetchFromGitLab
 +, meson
 +, ninja
 +, pkg-config
-+, glib
++, wrapGAppsHook4
++, desktop-file-utils
++, libadwaita
++, isocodes
 +, json-glib
++, libipuz
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libipuz";
-+  version = "0.4.5";
++  pname = "crosswords";
++  version = "0.3.12";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.gnome.org";
 +    owner = "jrb";
-+    repo = "libipuz";
++    repo = "crosswords";
 +    rev = version;
-+    hash = "sha256-psC2cFqSTlToCtCxwosXyJbmX/96AEI0xqzXtlc/HQE=";
++    hash = "sha256-3RL2LJdIHmDAjXaxqsE0n5UQMsuBJWEMoyAEoSBemR0=";
 +  };
 +
 +  nativeBuildInputs = [
 +    meson
 +    ninja
 +    pkg-config
-+    glib
++    wrapGAppsHook4
++    desktop-file-utils
 +  ];
 +
 +  buildInputs = [
-+    glib
++    libadwaita
++    isocodes
 +    json-glib
++    libipuz
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library for parsing .ipuz puzzle files";
-+    homepage = "https://gitlab.gnome.org/jrb/libipuz";
-+    license = licenses.lgpl21Plus;
++    description = "A Crossword player and editor for GNOME";
++    homepage = "https://gitlab.gnome.org/jrb/crosswords";
++    license = licenses.gpl3Plus;
++    mainProgram = "crosswords";
 +    maintainers = with maintainers; [ aleksana ];
 +    platforms = platforms.unix;
 +  };

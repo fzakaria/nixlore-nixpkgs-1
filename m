@@ -1,38 +1,30 @@
 From: "Jeremy Baxter" <jtbx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luarocks: 3.10.0 -> 3.11.0
-Date: Wed, 13 Mar 2024 20:56:45 +0000
-Message-ID: <295712.patch.ed6ca37359c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] .github/labeler.yml: add luarocks to `6.topic: lua`
+Date: Wed, 13 Mar 2024 20:56:46 +0000
+Message-ID: <295712.patch.5e36f618dee6@nixpkgs.nixlore.dev>
 In-Reply-To: <295712@nixpkgs.nixlore.dev>
 References: <295712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295712/commits/ed6ca37359c6a1055609e667e74d0e28f9fd8d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295712/commits/5e36f618dee69e290d3aecff7c22a9fdee2679ba
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/luarocks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/labeler.yml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-index 8622ca5acd38..49d3eb280a07 100644
---- a/pkgs/development/tools/misc/luarocks/default.nix
-+++ b/pkgs/development/tools/misc/luarocks/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index c3e834b0e7da..2f4d9744c68a 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -80,6 +80,7 @@
+   - lib/**
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luarocks";
--  version = "3.10.0";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "luarocks";
-     repo = "luarocks";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lM0jbKbV1fNz6AgJX6Pu6rlAzos/wEzn8wTvCBrOOe4=";
-+    hash = "sha256-mSwwBuLWoMT38iYaV/BTdDmmBz4heTRJzxBHC0Vrvc4=";
-   };
- 
-   patches = [
+ "6.topic: lua":
++  - pkgs/development/tools/misc/luarocks/*
+   - pkgs/development/interpreters/lua-5/**/*
+   - pkgs/development/interpreters/luajit/**/*
+   - pkgs/development/lua-modules/**/*

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sqlalchemy{,i18n}: normalize pname
-Date: Wed, 13 Mar 2024 13:14:46 +0000
-Message-ID: <295136.merged.1710335686@nixpkgs.nixlore.dev>
-In-Reply-To: <295136@nixpkgs.nixlore.dev>
-References: <295136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.8.8 -> 1.8.9
+Date: Wed, 13 Mar 2024 13:20:03 +0000
+Message-ID: <295552.r1934164158@nixpkgs.nixlore.dev>
+In-Reply-To: <295552@nixpkgs.nixlore.dev>
+References: <295552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295552#pullrequestreview-1934164158
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 42fdd0867f3a287d7453d2906d3ca2c64fa5cbde.
+Approved.
+
+LGTM, tested on my machine.
+
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>

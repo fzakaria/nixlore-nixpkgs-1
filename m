@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.lexilang: init at 1.0.1, python311Packages.libretranslate: 1.5.2 -> 1.5.5
-Date: Wed, 13 Mar 2024 08:49:43 +0000
-Message-ID: <282824.c1993843989@nixpkgs.nixlore.dev>
-In-Reply-To: <282824@nixpkgs.nixlore.dev>
-References: <282824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/obs-studio: init
+Date: Wed, 13 Mar 2024 16:54:02 +0000
+Message-ID: <282903.c1994979194@nixpkgs.nixlore.dev>
+In-Reply-To: <282903@nixpkgs.nixlore.dev>
+References: <282903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282824#issuecomment-1993843989
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282903#issuecomment-1994979194
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there progress?
+Converting to draft pending tests

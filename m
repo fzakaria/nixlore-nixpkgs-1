@@ -1,24 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] refind: add runtime dependencies
-Date: Wed, 13 Mar 2024 13:42:25 +0000
-Message-ID: <294997.rc1523286618@nixpkgs.nixlore.dev>
-In-Reply-To: <294997.rc1523254848@nixpkgs.nixlore.dev>
-References: <294997@nixpkgs.nixlore.dev> <294997.rc1523254848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-graphs: init at 1.7.2
+Date: Wed, 13 Mar 2024 14:12:28 +0000
+Message-ID: <295021.merged.1710339148@nixpkgs.nixlore.dev>
+In-Reply-To: <295021@nixpkgs.nixlore.dev>
+References: <295021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294997#discussion_r1523286618
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-> @@ -26,7 +35,8 @@ stdenv.mkDerivation rec {
->      ./0001-toolchain.patch
->    ];
->  
-> -  buildInputs = [ gnu-efi ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildInputs = [ gnu-efi efibootmgr openssl sbsigntool ];
-
-Apologies! Fixed now.
+Merged into master as 4533910a3d3d0801a5fdc555449240adec720a6c.

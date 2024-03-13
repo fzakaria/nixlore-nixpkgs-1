@@ -1,31 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-deprecated: 1.2.9.20240106 -> 1.2.9.20240311
-Date: Wed, 13 Mar 2024 19:55:29 +0000
-Message-ID: <295694.c1995582267@nixpkgs.nixlore.dev>
-In-Reply-To: <295694@nixpkgs.nixlore.dev>
-References: <295694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: unbreak cuda
+Date: Wed, 13 Mar 2024 19:55:47 +0000
+Message-ID: <295653.rc1523840888@nixpkgs.nixlore.dev>
+In-Reply-To: <295653.patch.6cf1820d4d28@nixpkgs.nixlore.dev>
+References: <295653@nixpkgs.nixlore.dev> <295653.patch.6cf1820d4d28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295694#issuecomment-1995582267
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653#discussion_r1523840888
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -12,19 +12,24 @@
+> [...]
+>  
+>  , config
+>  
+>  # CUDA-only dependencies:
+> -, addOpenGLRunpath ? null
+> -, cudaPackages ? {}
+> +, addDriverRunpath
+> +, autoAddDriverRunpath ? cudaPackages.autoAddDriverRunpathHook or cudaPackages.autoAddOpenGLRunpathHook
 
-  4 packages failed to build:
-
-- python311Packages.cirq
-- python311Packages.cirq-rigetti
-- python311Packages.cirq-rigetti.dist
-- python311Packages.cirq.dist
-
-  6 packages built:
-
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-- python311Packages.types-deprecated
-- python311Packages.types-deprecated.dist
-- python312Packages.types-deprecated
-- python312Packages.types-deprecated.dist
+Why do we have to search b/w two different names here? Shouldn't this be standardized?

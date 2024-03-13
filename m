@@ -1,109 +1,67 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.5.2 -> 11.5.3
-Date: Wed, 13 Mar 2024 21:26:36 +0000
-Message-ID: <295588.c1995882114@nixpkgs.nixlore.dev>
-In-Reply-To: <295588@nixpkgs.nixlore.dev>
-References: <295588@nixpkgs.nixlore.dev>
+Subject: Build failure: `linuxKernel.packages.linux_6_8.vhba`
+Date: Wed, 13 Mar 2024 21:27:50 +0000
+Message-ID: <295717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295588#issuecomment-1995882114
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295717
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  6 packages marked as broken and skipped:
+Steps to reproduce the behavior:
+1. Run `nix-build -E '(import <nixpkgs> { }).linuxKernel.packages.linux_6_8.vhba'`
 
-- ezminc
-- pfstools
-- pfstools.dev
-- pfstools.man
-- spring
-- springLobby
+### Build log
 
-  4 packages failed to build:
+<https://gist.github.com/Jayman2000/5c2cf9b79db33b105fd42ece5738e0e5>
 
-- pynac
-- python312Packages.abjad
-- python312Packages.abjad.dist
-- tests.testers.nixosTest-example
+### Additional context
 
-  75 packages built:
+This bug is making my NixOS config fail to build. Linux 6.8 is the latest version of Linux at the moment, and my NixOS config does this:
+```nix
+{ pkgs, ... }:
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- auto-multiple-choice
-- bicgl
-- bicpl
-- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
-- clevis
-- clevis.man
-- conglomerate
-- cqrlog
-- denemo
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- disorderfs
-- dosbox-x
-- fbcat
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- fped
-- frescobaldi
-- frescobaldi.dist
-- img2pdf (python311Packages.img2pdf)
-- img2pdf.dist (python311Packages.img2pdf.dist)
-- rep (kakounePlugins.rep)
-- kstars
-- labplot
-- latex2html
-- lilypond
-- lilypond-unstable
-- lilypond-unstable-with-fonts
-- lilypond-with-fonts
-- luksmeta
-- manga-cli
-- mpvScripts.convert
-- mup
-- netpbm
-- netpbm.bin
-- netpbm.dev
-- nhentai
-- nhentai.dist
-- ocrmypdf (python311Packages.ocrmypdf)
-- ocrmypdf.dist (python311Packages.ocrmypdf.dist)
-- oobicpl
-- paperless-ngx
-- pcb
-- pdfarranger
-- pdfarranger.dist
-- pnglatex (python311Packages.pnglatex)
-- pnglatex.dist (python311Packages.pnglatex.dist)
-- polymake
-- protontricks
-- protontricks.dist
-- python311Packages.abjad
-- python311Packages.abjad.dist
-- python312Packages.pnglatex
-- python312Packages.pnglatex.dist
-- sage
-- sageWithDoc
-- singular
-- sng
-- solfege
-- steamtinkerlaunch
-- tang
-- tang.man
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- tuxpaint
-- xplanet
-- yad
+{
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+}
+```
+I was able to work around this bug by doing this:
+```nix
+{ pkgs, ... }:
+
+{
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_7;
+}
+```
+### Notify maintainers
+
+@bendlas
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.9, NixOS, 23.11 (Tapir), 23.11.5286.ddcd7598b218`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+$ 
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295717

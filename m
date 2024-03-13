@@ -1,15 +1,17 @@
-From: "CleverCompiler" <CleverCompiler@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] added drivers for the Brother MFC-9130CW
-Date: Wed, 13 Mar 2024 20:57:56 +0000
-Message-ID: <293304.closed.1710363476@nixpkgs.nixlore.dev>
-In-Reply-To: <293304@nixpkgs.nixlore.dev>
-References: <293304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {citra,yuzuPackages}: remove package
+Date: Wed, 13 Mar 2024 21:07:54 +0000
+Message-ID: <293312.c1995821023@nixpkgs.nixlore.dev>
+In-Reply-To: <293312@nixpkgs.nixlore.dev>
+References: <293312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293304
-X-GitHub-Login: CleverCompiler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1995821023
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> No. We do not as a general rule need to remove building, working packages where the upstream source happened to have gone MIA. Especially not if a substitute is likely to come up within a month or so and doubly enjoyed so if it's used by thousands.
+
+Thankfully it does not happen very often, but that kind of "what to do" should be documented somewhere to avoid this kind of situations.

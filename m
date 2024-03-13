@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siddarthkay" <siddarthkay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.maturinBuildHook: specify the output directory
-Date: Tue, 12 Mar 2024 23:13:50 +0000
-Message-ID: <291025.c1992723974@nixpkgs.nixlore.dev>
-In-Reply-To: <291025@nixpkgs.nixlore.dev>
-References: <291025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idb-companion: init at 1.1.8
+Date: Wed, 13 Mar 2024 06:27:56 +0000
+Message-ID: <290932.rc1522598445@nixpkgs.nixlore.dev>
+In-Reply-To: <290932.rc1521941954@nixpkgs.nixlore.dev>
+References: <290932@nixpkgs.nixlore.dev> <290932.rc1521941954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291025#issuecomment-1992723974
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290932#discussion_r1522598445
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already on staging via python-updates: e37dca94eb46027077dd5e67a692c0a59d35505c
+> diff --git a/pkgs/by-name/id/idb-companion/package.nix b/pkgs/by-name/id/idb-companion/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    tar -xzf $src
+> +
+> +    runHook postUnpack
+> +  '';
+
+Thanks, I also had to modify the installPhase a bit to match the new path.
+fixed in latest commit.

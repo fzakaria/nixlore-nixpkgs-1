@@ -1,29 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wr7" <wr7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appimage: init
-Date: Wed, 13 Mar 2024 00:22:23 +0000
-Message-ID: <295452.rc1522300711@nixpkgs.nixlore.dev>
-In-Reply-To: <295452.patch.f1019f971971@nixpkgs.nixlore.dev>
-References: <295452@nixpkgs.nixlore.dev> <295452.patch.f1019f971971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glsl_analyzer: init at 1.4.5
+Date: Wed, 13 Mar 2024 00:24:15 +0000
+Message-ID: <295076.c1992816482@nixpkgs.nixlore.dev>
+In-Reply-To: <295076@nixpkgs.nixlore.dev>
+References: <295076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295452#discussion_r1522300711
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295076#issuecomment-1992816482
+X-GitHub-Login: wr7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/appimage.nix b/nixos/modules/programs/appimage.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +let
-> +  cfg = config.programs.appimage;
-> +  package = pkgs.appimage-run.override {extraPkgs = pkgs: cfg.extraPackages;};
-> +in
-> +
-> +{
-> +  options = {
-> +    programs.appimage = {
-
-Suggestion: allow to override the package.
-
-Basically `programs.appimage.package`.
+It seems that the Darwin build failed with `error: unable to create compilation: DarwinSdkNotFound`. This seems like an issue with upstream Zig. The only reference that I could find to this is [here](https://github.com/ziglang/zig/issues/10217#issuecomment-1858840393). I'm just going to add Darwin as a badPlatform.

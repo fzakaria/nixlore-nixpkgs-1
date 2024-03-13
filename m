@@ -1,26 +1,29 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nvtop 3.10 + refactoring
-Date: Wed, 13 Mar 2024 09:35:44 +0000
-Message-ID: <291305.rc1522863603@nixpkgs.nixlore.dev>
-In-Reply-To: <291305.rc1522574680@nixpkgs.nixlore.dev>
-References: <291305@nixpkgs.nixlore.dev> <291305.rc1522574680@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 10:15:05 +0000
+Message-ID: <291305.rc1522935447@nixpkgs.nixlore.dev>
+In-Reply-To: <291305.rc1522574218@nixpkgs.nixlore.dev>
+References: <291305@nixpkgs.nixlore.dev> <291305.rc1522574218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1522863603
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1522935447
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -768,6 +768,11 @@ mapAliases ({
->    noto-fonts-extra = noto-fonts; # Added 2023-04-08
->    NSPlist = nsplist; # Added 2024-01-05
->    nvidia-thrust = throw "nvidia-thrust has been removed because the project was deprecated; use cudaPackages.cuda_cccl";
-> +  nvtop = throw "nvtop has been renamed to nvtopPackages.full"; # Added 2024-02-25
-> +  nvtop-amd = throw "nvtop-amd has been renamed to nvtopPackages.amd"; # Added 2024-02-25
-> +  nvtop-nvidia = throw "nvtop-nvidia has been renamed to nvtopPackages.nvidia"; # Added 2024-02-25
-> +  nvtop-intel = throw "nvtop-intel has been renamed to nvtopPackages.intel"; # Added 2024-02-25
-> +  nvtop-msm = throw "nvtop-msm has been renamed to nvtopPackages.msm"; # Added 2024-02-25
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24069,31 +24069,7 @@ with pkgs;
+> [...]
+> -  }).overrideAttrs { pname = "nvtop-msm"; };
+> -  nvtop-nvidia = (callPackage ../tools/system/nvtop {
+> -    amd = false;
+> -    intel = false;
+> -    msm = false;
+> -    nvidia = true;
+> -  }).overrideAttrs { pname = "nvtop-nvidia"; };
+> +  nvtopPackages = import ../tools/system/nvtop { inherit callPackage; };
 
-Do you suggest to left old names as aliases for next release?
+> When I run `nix-build -A nvtopPackages` locally, it does build all 7 packages. Maybe `recureseIntoAttrs` is not necessary?
+
+The fact you can access this attribute via `nix-build` or `nix build` doesn't mean Hydra will collect it when it'll search for packages to build. You can test whether these attributes are built by using `nix search . nvtop`.

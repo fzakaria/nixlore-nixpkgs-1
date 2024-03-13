@@ -1,81 +1,72 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.daltonlens: init at 0.1.5
-Date: Wed, 13 Mar 2024 11:10:54 +0000
-Message-ID: <295583.patch.374bc9c89fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.python-lorem: init at 1.3.0.post1
+Date: Wed, 13 Mar 2024 11:10:55 +0000
+Message-ID: <295583.patch.66d8157ad165@nixpkgs.nixlore.dev>
 In-Reply-To: <295583@nixpkgs.nixlore.dev>
 References: <295583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295583/commits/374bc9c89fc8d129147820dd3c4a98efa771eabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295583/commits/66d8157ad165cafc6b9c98348073579f01bce065
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/daltonlens/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/daltonlens/default.nix
+ .../python-modules/python-lorem/default.nix   | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-lorem/default.nix
 
-diff --git a/pkgs/development/python-modules/daltonlens/default.nix b/pkgs/development/python-modules/daltonlens/default.nix
+diff --git a/pkgs/development/python-modules/python-lorem/default.nix b/pkgs/development/python-modules/python-lorem/default.nix
 new file mode 100644
-index 000000000000..200f7caac90b
+index 000000000000..c1c6f5def5b7
 --- /dev/null
-+++ b/pkgs/development/python-modules/daltonlens/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/python-lorem/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
 +, setuptools
-+, setuptools-git
-+, numpy
-+, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.1.5";
-+  pname = "daltonlens";
-+  disabled = pythonOlder "3.7";
++  version = "1.3.0.post1";
++  pname = "python-lorem";
++  disabled = pythonOlder "3.5";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-T7fXlRdFtcVw5WURPqZhCmulUi1ZnCfCXgcLtTHeNas=";
++    hash = "sha256-aokLCuQq6iHpC90MLCcIQxeEArPyx1o6RU1224xZdxY=";
 +  };
 +
 +  buildInputs = [
 +    setuptools
-+    setuptools-git
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    pillow
 +  ];
 +
 +  pythonImportsCheck = [
-+    "daltonlens"
++    "lorem"
 +  ];
 +
 +  meta = with lib; {
-+    description = "R&D companion package for the desktop application DaltonLens";
-+    homepage = "https://github.com/DaltonLens/DaltonLens-Python";
-+    license = licenses.mit;
++    description = "Pythonic lorem ipsum generator";
++    homepage = "https://github.com/JarryShaw/lorem";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ aleksana ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9258f8652160..c0deb8daeb7c 100644
+index c0deb8daeb7c..2414c319dbd2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2622,6 +2622,8 @@ self: super: with self; {
+@@ -8718,6 +8718,8 @@ self: super: with self; {
  
-   dalle-mini = callPackage ../development/python-modules/dalle-mini { };
+   nxt-python = callPackage ../development/python-modules/nxt-python { };
  
-+  daltonlens = callPackage ../development/python-modules/daltonlens { };
++  python-lorem = callPackage ../development/python-modules/python-lorem { };
 +
-   daphne = callPackage ../development/python-modules/daphne { };
+   python-ndn = callPackage ../development/python-modules/python-ndn { };
  
-   daqp = callPackage ../development/python-modules/daqp { };
+   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };

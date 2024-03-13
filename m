@@ -1,42 +1,37 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] GitHub labeler: add "6.topic: julia" configuration
-Date: Wed, 13 Mar 2024 10:57:15 +0000
-Message-ID: <295582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] GitHub labeler: add "6.topic: julia" configuration
+Date: Wed, 13 Mar 2024 10:57:16 +0000
+Message-ID: <295582.patch.3101b0857dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <295582@nixpkgs.nixlore.dev>
+References: <295582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295582/commits/3101b0857dc5babc885f1c5ab0dd1328ba947444
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Per discussion in https://matrix.to/#/#dev:nixos.org
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/295582
-base-commit: abe7e2fa5790f00a9fb21cae5df932a6506b2e83
+ .github/labeler.yml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index ebf47d6f9528..d7adc601e580 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -95,6 +95,14 @@
+         - pkgs/top-level/haskell-packages.nix
+         - pkgs/top-level/release-haskell.nix
+ 
++"6.topic: julia":
++  - any:
++    - changed-files:
++      - any-glob-to-any-file:
++        - doc/languages-frameworks/julia.section.md
++        - pkgs/development/compilers/julia/**/*
++        - pkgs/development/julia-modules/**/*
++
+ "6.topic: jupyter":
+   - any:
+     - changed-files:

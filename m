@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Package] Added DITA-OT Package
-Date: Wed, 13 Mar 2024 13:35:39 +0000
-Message-ID: <295432.c1994422537@nixpkgs.nixlore.dev>
-In-Reply-To: <295432@nixpkgs.nixlore.dev>
-References: <295432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.radios: 0.3.0 -> 0.3.1
+Date: Wed, 13 Mar 2024 13:38:38 +0000
+Message-ID: <295505.rc1523279817@nixpkgs.nixlore.dev>
+In-Reply-To: <295505.rc1522705447@nixpkgs.nixlore.dev>
+References: <295505@nixpkgs.nixlore.dev> <295505.rc1522705447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295432#issuecomment-1994422537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505#discussion_r1523279817
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please familiarize yourself with the contributing guide https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+> diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
+> @@ -2,36 +2,59 @@
+> [...]
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
+>  
+>    src = fetchFromGitHub {
+> -    owner = pname;
+> -    repo = pname;
+> +    owner = "xhtml2pdf";
+
+#277994

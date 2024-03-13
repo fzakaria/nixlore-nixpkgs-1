@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.radios: 0.3.0 -> 0.3.1
-Date: Wed, 13 Mar 2024 13:40:18 +0000
-Message-ID: <295505.c1994431987@nixpkgs.nixlore.dev>
-In-Reply-To: <295505@nixpkgs.nixlore.dev>
-References: <295505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 5.0.2 -> 5.0.3
+Date: Wed, 13 Mar 2024 13:44:40 +0000
+Message-ID: <295404.merged.1710337480@nixpkgs.nixlore.dev>
+In-Reply-To: <295404@nixpkgs.nixlore.dev>
+References: <295404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505#issuecomment-1994431987
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295404
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, is there any relationship between these commits?
-
-They all came up as broken after trying to update pycountry.
+Merged into master as 4e93c48f36ffb76252ebfbf392aa0759971324e2.

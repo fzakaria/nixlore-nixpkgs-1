@@ -1,17 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options.filterOptions
-Date: Wed, 13 Mar 2024 20:13:40 +0000
-Message-ID: <295337.r1935099059@nixpkgs.nixlore.dev>
-In-Reply-To: <295337@nixpkgs.nixlore.dev>
-References: <295337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/binfmt: fix race condition between systemd-tmpfiles and systemd-binfmt
+Date: Wed, 13 Mar 2024 20:30:30 +0000
+Message-ID: <295370.c1995697500@nixpkgs.nixlore.dev>
+In-Reply-To: <295370@nixpkgs.nixlore.dev>
+References: <295370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295337#pullrequestreview-1935099059
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295370#issuecomment-1995697500
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the use case?
-
-I feel like generally there should be a better solution than doing postprocessing on options.
+Successfully created backport PR for `release-23.11`:
+- #295709

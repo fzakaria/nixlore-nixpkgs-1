@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbsdmux: install udev rules
-Date: Wed, 13 Mar 2024 13:22:19 +0000
-Message-ID: <295599.rc1523251962@nixpkgs.nixlore.dev>
-In-Reply-To: <295599.patch.2ee63edf18ae@nixpkgs.nixlore.dev>
-References: <295599@nixpkgs.nixlore.dev> <295599.patch.2ee63edf18ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] corrscope: 0.8.1 -> 0.9.0
+Date: Wed, 13 Mar 2024 13:22:48 +0000
+Message-ID: <295607.rc1523252739@nixpkgs.nixlore.dev>
+In-Reply-To: <295607.patch.5475817996d3@nixpkgs.nixlore.dev>
+References: <295607@nixpkgs.nixlore.dev> <295607.patch.5475817996d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295599#discussion_r1523251962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295607#discussion_r1523252739
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/usbsdmux/default.nix b/pkgs/development/tools/misc/usbsdmux/default.nix
-> @@ -9,9 +9,20 @@ python3Packages.buildPythonApplication rec {
->      sha256 = "sha256-OtGgToDGUr6pBu9+LS/DxaYw/9+Pd6jPhxVDAM22HB4=";
->    };
+> diff --git a/pkgs/by-name/co/corrscope/package.nix b/pkgs/by-name/co/corrscope/package.nix
+> @@ -1,49 +1,39 @@
+> [...]
+>  }:
 >  
-> +  # Remove the wrong GROUP=plugdev.
-> +  # The udev rule already has TAG+="uaccess", which is sufficient.
-> +  postPatch = ''
-> +    substituteInPlace contrib/udev/99-usbsdmux.rules \
-> +      --replace 'TAG+="uaccess", GROUP="plugdev"' 'TAG+="uaccess"'
+> -mkDerivationWith python3Packages.buildPythonApplication rec {
+> +python3Packages.buildPythonApplication rec {
+>    pname = "corrscope";
+> -  version = "0.8.1";
+> +  version = "0.9.0";
+>    format = "pyproject";
 
 ```suggestion
-      --replace-fail 'TAG+="uaccess", GROUP="plugdev"' 'TAG+="uaccess"'
+  pyproject = true;
 ```
-lets set this right away to not add a new warning and fail when this no longer matches

@@ -1,53 +1,71 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] rockcraft: init at 1.2.2
-Date: Wed, 13 Mar 2024 16:42:35 +0000
-Message-ID: <295646@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.spdx: init at 2.5
+Date: Wed, 13 Mar 2024 16:42:36 +0000
+Message-ID: <295646.patch.4de7a19d2a5c@nixpkgs.nixlore.dev>
+In-Reply-To: <295646@nixpkgs.nixlore.dev>
+References: <295646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646/commits/4de7a19d2a5ceafa9b358b7945867aa4268a516b
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR introduces the [`rockcraft`](https://canonical-rockcraft.readthedocs-hosted.com/en/latest/) application, which is a tool for building OCI container images.
-
-Before the `rockcraft` package itself is added, there are some more commits adding the required Python libraries. I will follow this PR with more for `snapcraft` and `charmcraft` - hence why I have introduced `_0` and `_1` variants of packages, as those rely on different versions at this time.
-
-I have been maintaining these in my own flake, and they've been stable for some time: https://github.com/jnsgruk/crafts-flake.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/spdx/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spdx/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295646
-base-commit: 7cb15aee190dd0da79caf4aaf9cb09a08659222b
+diff --git a/pkgs/development/python-modules/spdx/default.nix b/pkgs/development/python-modules/spdx/default.nix
+new file mode 100644
+index 000000000000..f09fcfceec8d
+--- /dev/null
++++ b/pkgs/development/python-modules/spdx/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, nix-update-script
++}:
++
++buildPythonPackage rec {
++  pname = "spdx";
++  version = "2.5";
++
++  src = fetchFromGitHub {
++    owner = "bbqsrc";
++    repo = "spdx-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-lfTgAX4Wl01xrvLA12ZUqjah7ZiLafMAU+yNNdVkRk0=";
++  };
++
++  pythonImportsCheck = [
++    "spdx"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "SPDX license list database";
++    homepage = "https://github.com/bbqsrc/spdx-python";
++    changelog = "https://github.com/bbqsrc/spdx-python/releases/tag/v${version}";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ jnsgruk ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41856355323d..4ee744f38741 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13842,6 +13842,8 @@ self: super: with self; {
+ 
+   spatial-image = callPackage ../development/python-modules/spatial-image { };
+ 
++  spdx = callPackage ../development/python-modules/spdx { };
++
+   spdx-tools = callPackage ../development/python-modules/spdx-tools { };
+ 
+   speaklater = callPackage ../development/python-modules/speaklater { };

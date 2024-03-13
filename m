@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-securitycenter: 1.28.0 -> 1.29.0
-Date: Wed, 13 Mar 2024 19:09:46 +0000
-Message-ID: <295520.merged.1710356986@nixpkgs.nixlore.dev>
-In-Reply-To: <295520@nixpkgs.nixlore.dev>
-References: <295520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-23.11] discord updates
+Date: Wed, 13 Mar 2024 19:32:41 +0000
+Message-ID: <295406.merged.1710358361@nixpkgs.nixlore.dev>
+In-Reply-To: <295406@nixpkgs.nixlore.dev>
+References: <295406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295520
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295406
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3da5fc88175de12e6a77b8bf6435cc0fcb904062.
+Merged into release-23.11 as 65f2bb5aab424ab079cd64724d450168f5b8b356.

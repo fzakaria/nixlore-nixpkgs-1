@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gotosocial: 0.14.1 -> 0.14.2
-Date: Wed, 13 Mar 2024 07:53:30 +0000
-Message-ID: <295199.r1933371248@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 07:53:37 +0000
+Message-ID: <295199.merged.1710316417@nixpkgs.nixlore.dev>
 In-Reply-To: <295199@nixpkgs.nixlore.dev>
 References: <295199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295199#pullrequestreview-1933371248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295199
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 671001181992b1105f68cf007d0e25b37018d9e5.

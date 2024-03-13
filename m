@@ -1,32 +1,27 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: warp-terminal
-Date: Wed, 13 Mar 2024 20:06:44 +0000
-Message-ID: <295553.c1995620203@nixpkgs.nixlore.dev>
-In-Reply-To: <295553@nixpkgs.nixlore.dev>
-References: <295553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options.filterOptions
+Date: Wed, 13 Mar 2024 20:11:20 +0000
+Message-ID: <295337.rc1523856086@nixpkgs.nixlore.dev>
+In-Reply-To: <295337.patch.adc61bd37010@nixpkgs.nixlore.dev>
+References: <295337@nixpkgs.nixlore.dev> <295337.patch.adc61bd37010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295553#issuecomment-1995620203
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295337#discussion_r1523856086
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running into the same problem. Rev hash: `0ad13a6833440b8e238947e47bea7f11071dc2b2`. The full entry in my flake.lock:
-```json
-"nixpkgs-unstable": {
-  "locked": {
-    "lastModified": 1710272261,
-    "narHash": "sha256-g0bDwXFmTE7uGDOs9HcJsfLFhH7fOsASbAuOzDC+fhQ=",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
-    "rev": "0ad13a6833440b8e238947e47bea7f11071dc2b2",
-    "type": "github"
-  },
-  "original": {
-    "id": "nixpkgs",
-    "ref": "nixos-unstable",
-    "type": "indirect"
-  }
-}
-```
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -466,6 +467,57 @@ rec {
+> [...]
+> +        services.foo = mkOption { description = "foo service"; };
+> +        programs.a-prog = mkOption { description = "a program"; };
+> +        programs.b-prog = mkOption { description = "b program"; };
+> +      }
+> +    => {
+> +      services.foo = mkOption { description = "foo"; };
+> +      programs.a-prog = mkOption { description = "program"; };
+> +    }
+
+This can not be the result. Please test it.

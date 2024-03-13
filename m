@@ -1,39 +1,39 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libdatachannel: 0.19.5 -> 0.20.2
-Date: Wed, 13 Mar 2024 17:42:30 +0000
-Message-ID: <295659.patch.6a0dfe01f3d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] obs-studio: set `passthru.updateScript`
+Date: Wed, 13 Mar 2024 17:42:31 +0000
+Message-ID: <295659.patch.bd40aa65c28e@nixpkgs.nixlore.dev>
 In-Reply-To: <295659@nixpkgs.nixlore.dev>
 References: <295659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295659/commits/6a0dfe01f3d63e33fb0cb33e9ba259013470688c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295659/commits/bd40aa65c28e118ae444d39dfd6e06f3f5563238
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdatachannel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/obs-studio/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/libdatachannel/default.nix b/pkgs/development/libraries/libdatachannel/default.nix
-index 64351a85a9ae..9c090399dbc5 100644
---- a/pkgs/development/libraries/libdatachannel/default.nix
-+++ b/pkgs/development/libraries/libdatachannel/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 29bb90a9dd8d..8482a6e1213b 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -53,6 +53,7 @@
+ , libdatachannel
+ , libvpl
+ , qrcodegencpp
++, nix-update-script
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libdatachannel";
--  version = "0.19.5";
-+  version = "0.20.2";
+ let
+@@ -202,6 +203,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${libcef}/lib/* $out/lib/obs-plugins/
+   '';
  
-   src = fetchFromGitHub {
-     owner = "paullouisageneau";
--    repo = pname;
-+    repo = "libdatachannel";
-     rev = "v${version}";
--    hash = "sha256-XTfe0NqDQWx4ISgEiUbzACH9csaG+IrUvwss07dnz80=";
-+    hash = "sha256-bBSsD845iwCMA7TdMBxzezjNbMaGwvRq6rvY/8NLYRU=";
-   };
- 
-   outputs = [ "out" "dev" ];
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Free and open source software for video recording and live streaming";
+     longDescription = ''

@@ -1,38 +1,38 @@
 From: "Siddhartha" <dev@sdht.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] wangle: 2024.01.22.00 -> 2024.03.11.00
-Date: Wed, 13 Mar 2024 17:50:27 +0000
-Message-ID: <295662.patch.7c0f63e27646@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] watchman: 2024.01.22.00 -> 2024.03.11.00
+Date: Wed, 13 Mar 2024 17:50:28 +0000
+Message-ID: <295662.patch.45c549b98c01@nixpkgs.nixlore.dev>
 In-Reply-To: <295662@nixpkgs.nixlore.dev>
 References: <295662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662/commits/7c0f63e27646307a5a6352718f213e6f5f6d016f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662/commits/45c549b98c01ecd8289fe52c9f3dce2bdae9c563
 X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wangle/default.nix | 4 ++--
+ pkgs/development/tools/watchman/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wangle/default.nix b/pkgs/development/libraries/wangle/default.nix
-index d30389d97259..080bfb4d018c 100644
---- a/pkgs/development/libraries/wangle/default.nix
-+++ b/pkgs/development/libraries/wangle/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
+index dc5d1f87fdb3..213aa3f8798e 100644
+--- a/pkgs/development/tools/watchman/default.nix
++++ b/pkgs/development/tools/watchman/default.nix
+@@ -34,13 +34,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wangle";
+ stdenv.mkDerivation rec {
+   pname = "watchman";
 -  version = "2024.01.22.00";
 +  version = "2024.03.11.00";
  
    src = fetchFromGitHub {
      owner = "facebook";
-     repo = "wangle";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-pXcJszncYWvtwT4guEl69rOAIXZzgF7I6qh8PqLbxdA=";
-+    sha256 = "sha256-fDtJ+9bZj+siKlMglYMkLO/+jldUmsS5V3Umk1gNdlo=";
+     repo = "watchman";
+     rev = "v${version}";
+-    hash = "sha256-+qlcdekBcRwmgrtQ8HcLHphURf0c4oRCs6nbjAzT26c=";
++    hash = "sha256-cD8mIYCc+8Z2p3rwKVRFcW9sOBbpb5KHU5VpbXHMpeg=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   cmakeFlags = [

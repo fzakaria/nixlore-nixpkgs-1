@@ -1,13 +1,13 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Wed, 13 Mar 2024 16:24:52 +0000
-Message-ID: <264621.rc1523573170@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 17:28:06 +0000
+Message-ID: <264621.rc1523660605@nixpkgs.nixlore.dev>
 In-Reply-To: <264621.rc1502576216@nixpkgs.nixlore.dev>
 References: <264621@nixpkgs.nixlore.dev> <264621.rc1502576216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#discussion_r1523573170
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#discussion_r1523660605
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  # See https://github.com/Intel-Media-SDK/MediaSDK#media-sdk-support-matrix
 > +  runtimeInputs = [ libvpl ];
 
-I've removed the patch for intel-media-sdk based on my reasoning above. I think if there's a clear need for it, it can easily be added back in another PR to make incremental improvement
+> EDIT 2: using libvpl from #291559 and `hardware.opengl.extraPackages = [ pkgs.onevpl-intel-gpu ];` I can use this PR's ffmpeg-full `withVpl = true;` with an **unmodified intel-media-sdk**.
+
+This is how it should work. `onevpl-intel-gpu` is a driver package and should be installed to the global driver path by the user.
+
+That's how all other hardware-dependant accelerator APIs work in Nixpkgs.

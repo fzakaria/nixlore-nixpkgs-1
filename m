@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxify: 0.0.13 -> 0.0.15
-Date: Wed, 13 Mar 2024 23:48:48 +0000
-Message-ID: <295360.merged.1710373728@nixpkgs.nixlore.dev>
-In-Reply-To: <295360@nixpkgs.nixlore.dev>
-References: <295360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromit-mpx: 1.5.1 -> 1.6.0
+Date: Wed, 13 Mar 2024 23:49:53 +0000
+Message-ID: <295312.merged.1710373793@nixpkgs.nixlore.dev>
+In-Reply-To: <295312@nixpkgs.nixlore.dev>
+References: <295312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295312
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d9ce547fad3c5d388f5f1e480a4fb558bdfbb7f.
+Merged into master as c6045fa9496ec45f5eaf343ed4756946c593ee84.

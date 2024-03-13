@@ -1,42 +1,31 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pybrowserid: normalize pname
-Date: Wed, 13 Mar 2024 19:54:28 +0000
-Message-ID: <295699.patch.92dd0387a1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <295699@nixpkgs.nixlore.dev>
-References: <295699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-deprecated: 1.2.9.20240106 -> 1.2.9.20240311
+Date: Wed, 13 Mar 2024 19:55:29 +0000
+Message-ID: <295694.c1995582267@nixpkgs.nixlore.dev>
+In-Reply-To: <295694@nixpkgs.nixlore.dev>
+References: <295694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295699/commits/92dd0387a1dde26aa45fc5c789b02ad4714c5592
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295694#issuecomment-1995582267
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybrowserid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 295694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pybrowserid/default.nix b/pkgs/development/python-modules/pybrowserid/default.nix
-index 23906cbd2e4e..1a4cd7c43058 100644
---- a/pkgs/development/python-modules/pybrowserid/default.nix
-+++ b/pkgs/development/python-modules/pybrowserid/default.nix
-@@ -2,11 +2,12 @@
- , requests, mock }:
- 
- buildPythonPackage rec {
--  pname = "PyBrowserID";
-+  pname = "pybrowserid";
-   version = "0.14.0";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "PyBrowserID";
-+    inherit version;
-     sha256 = "1qvi79kfb8x9kxkm5lw2mp42hm82cpps1xknmsb5ghkwx1lpc8kc";
-   };
- 
-@@ -21,4 +22,3 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [ ];
-   };
- }
--
+  4 packages failed to build:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+
+  6 packages built:
+
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.types-deprecated
+- python311Packages.types-deprecated.dist
+- python312Packages.types-deprecated
+- python312Packages.types-deprecated.dist

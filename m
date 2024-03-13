@@ -1,43 +1,43 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] actdiag: migrate to by-name
-Date: Wed, 13 Mar 2024 02:04:21 +0000
-Message-ID: <295499.patch.4caffc390222@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] androguard: migrate to by-name
+Date: Wed, 13 Mar 2024 02:04:22 +0000
+Message-ID: <295499.patch.16fc5dbcec06@nixpkgs.nixlore.dev>
 In-Reply-To: <295499@nixpkgs.nixlore.dev>
 References: <295499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295499/commits/4caffc390222803762b50de2de8b940486744b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295499/commits/16fc5dbcec0627a8eb49c453009d00986e966750
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/actdiag/package.nix | 4 ++++
- pkgs/top-level/all-packages.nix     | 2 --
+ pkgs/by-name/an/androguard/package.nix | 4 ++++
+ pkgs/top-level/all-packages.nix        | 2 --
  2 files changed, 4 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ac/actdiag/package.nix
+ create mode 100644 pkgs/by-name/an/androguard/package.nix
 
-diff --git a/pkgs/by-name/ac/actdiag/package.nix b/pkgs/by-name/ac/actdiag/package.nix
+diff --git a/pkgs/by-name/an/androguard/package.nix b/pkgs/by-name/an/androguard/package.nix
 new file mode 100644
-index 000000000000..fb0a7829f853
+index 000000000000..fc5461e27d86
 --- /dev/null
-+++ b/pkgs/by-name/ac/actdiag/package.nix
++++ b/pkgs/by-name/an/androguard/package.nix
 @@ -0,0 +1,4 @@
 +{ python3Packages }:
 +
 +with python3Packages;
-+toPythonApplication actdiag
++toPythonApplication androguard
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 572dc0af711a..d66422d9b142 100644
+index d66422d9b142..aa297084ee49 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1553,8 +1553,6 @@ with pkgs;
+@@ -28445,8 +28445,6 @@ with pkgs;
  
-   act = callPackage ../development/tools/misc/act { };
+   andika = callPackage ../data/fonts/andika { };
  
--  actdiag = with python3.pkgs; toPythonApplication actdiag;
+-  androguard = with python3.pkgs; toPythonApplication androguard;
 -
-   actkbd = callPackage ../tools/system/actkbd { };
+   android-udev-rules = callPackage ../os-specific/linux/android-udev-rules { };
  
-   adafruit-ampy = callPackage ../tools/misc/adafruit-ampy { };
+   andromeda-gtk-theme = libsForQt5.callPackage ../data/themes/andromeda-gtk-theme { };

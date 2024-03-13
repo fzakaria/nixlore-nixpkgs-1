@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.magika: init at 0.5.0
-Date: Wed, 13 Mar 2024 09:17:23 +0000
-Message-ID: <291462.c1993892591@nixpkgs.nixlore.dev>
-In-Reply-To: <291462@nixpkgs.nixlore.dev>
-References: <291462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nvtop 3.10 + refactoring
+Date: Wed, 13 Mar 2024 09:35:00 +0000
+Message-ID: <291305.rc1522861775@nixpkgs.nixlore.dev>
+In-Reply-To: <291305.rc1522574218@nixpkgs.nixlore.dev>
+References: <291305@nixpkgs.nixlore.dev> <291305.rc1522574218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291462#issuecomment-1993892591
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1522861775
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mihaimaruseac looking at the stack trace of error, it looks like when built for python 3.11 its importing numpy for 3.12
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24069,31 +24069,7 @@ with pkgs;
+> [...]
+> -  }).overrideAttrs { pname = "nvtop-msm"; };
+> -  nvtop-nvidia = (callPackage ../tools/system/nvtop {
+> -    amd = false;
+> -    intel = false;
+> -    msm = false;
+> -    nvidia = true;
+> -  }).overrideAttrs { pname = "nvtop-nvidia"; };
+> +  nvtopPackages = import ../tools/system/nvtop { inherit callPackage; };
 
-something in the dependecy tree is built for python 3.12 only
+When I run `nix-build -A nvtopPackages` locally, it does build all 7 packages. Maybe `recureseIntoAttrs` is not necessary?

@@ -1,49 +1,41 @@
-From: "ctron" <ctron@users.noreply.github.com>
+From: "Jens Reimann" <ctron@dentrassi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trunk: update project metadata
-Date: Wed, 13 Mar 2024 07:52:39 +0000
-Message-ID: <295533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trunk: update project metadata
+Date: Wed, 13 Mar 2024 07:52:40 +0000
+Message-ID: <295533.patch.5b3ebfe87bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <295533@nixpkgs.nixlore.dev>
+References: <295533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295533/commits/5b3ebfe87bcc5ad1cef9fa57097eb8d0831accad
 X-GitHub-Login: ctron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Trunk has moved to it's own organization a while back. This is not yet reflected in the project metadata.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/trunk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295533
-base-commit: b31e87640a5553fbd972e5061d02b067412317a0
+diff --git a/pkgs/development/tools/trunk/default.nix b/pkgs/development/tools/trunk/default.nix
+index d752db90ca03..3df95747a3a1 100644
+--- a/pkgs/development/tools/trunk/default.nix
++++ b/pkgs/development/tools/trunk/default.nix
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+   version = "0.18.8";
+ 
+   src = fetchFromGitHub {
+-    owner = "thedodd";
++    owner = "trunk-rs";
+     repo = "trunk";
+     rev = "v${version}";
+     hash = "sha256-cx14IVqsu1SQezs8T1HFZ75+MPWkvf5RcvGCodW5G4A=";
+@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/thedodd/trunk";
++    homepage = "https://github.com/trunk-rs/trunk";
+     description = "Build, bundle & ship your Rust WASM application to the web";
+     maintainers = with maintainers; [ freezeboy ];
+     license = with licenses; [ asl20 ];

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spell checking broken in Tuba 0.6.3
-Date: Wed, 13 Mar 2024 20:26:47 +0000
-Message-ID: <295026.c1995685618@nixpkgs.nixlore.dev>
-In-Reply-To: <295026@nixpkgs.nixlore.dev>
-References: <295026@nixpkgs.nixlore.dev>
+Subject: Re: Plasmashell needs long to start (Plasma6)
+Date: Wed, 13 Mar 2024 21:11:08 +0000
+Message-ID: <294595.c1995831730@nixpkgs.nixlore.dev>
+In-Reply-To: <294595@nixpkgs.nixlore.dev>
+References: <294595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295026#issuecomment-1995685618
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294595#issuecomment-1995831730
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll probably add something like `i18n.spellCheck` and set it to true for usual desktop environments. But the problem now is that the name of these language packs do not correspond to the locale, so more work still needs to be done.
+Problem still here at 6.0.2, and the log of plasma-plasmashell.service is still the same...

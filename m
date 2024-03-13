@@ -1,27 +1,17 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazecor: add wayland support
-Date: Wed, 13 Mar 2024 22:08:07 +0000
-Message-ID: <295447.rc1523970714@nixpkgs.nixlore.dev>
-In-Reply-To: <295447.rc1523968168@nixpkgs.nixlore.dev>
-References: <295447@nixpkgs.nixlore.dev> <295447.rc1523968168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-agecrypt: unstable-2023-07-14 -> unstable-2024-03-11
+Date: Wed, 13 Mar 2024 22:23:50 +0000
+Message-ID: <295151.c1995994662@nixpkgs.nixlore.dev>
+In-Reply-To: <295151@nixpkgs.nixlore.dev>
+References: <295151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1523970714
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295151#issuecomment-1995994662
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
-> @@ -1,52 +1,48 @@
-> [...]
-> +        $out/usr/lib/${pname}/resources/app/.webpack/main/index.js \
->          --replace \
->            'checkUdev=()=>{try{if(c.default.existsSync(f))return c.default.readFileSync(f,"utf-8").trim()===l.trim()}catch(e){console.error(e)}return!1}' \
->            'checkUdev=()=>{return 1}'
->      '';
->    };
-> +in appimageTools.wrapType2 {
-> +  inherit pname version src;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-BTW: [`nix-diff`](https://github.com/Gabriella439/nix-diff) is a great tool to find changes like this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3625

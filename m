@@ -1,31 +1,29 @@
-From: "Noah Santschi-Cooney" <noah@santschi-cooney.ch>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: 7.0.2 -> 7.1.0
-Date: Wed, 13 Mar 2024 14:03:38 +0000
-Message-ID: <295615.patch.1e01835f072e@nixpkgs.nixlore.dev>
-In-Reply-To: <295615@nixpkgs.nixlore.dev>
-References: <295615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Wed, 13 Mar 2024 14:03:49 +0000
+Message-ID: <295557.rc1523321709@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.patch.3cdd8d05f0fc@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.patch.3cdd8d05f0fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295615/commits/1e01835f072e832806d4e5097856ca21faf9811c
-X-GitHub-Login: Strum355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1523321709
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bazel/bazel_7/MODULE.bazel.lock           | 1748 ++++++++++++++---
- .../bazel/bazel_7/cpp-test-MODULE.bazel.lock  | 1365 ++++++-------
- .../build-managers/bazel/bazel_7/default.nix  |    4 +-
- .../bazel/bazel_7/nix-hacks.patch             |   40 +-
- .../bazel_7/protobuf-test.MODULE.bazel.lock   | 1058 ++++++----
- 5 files changed, 2819 insertions(+), 1396 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -1,21 +1,5 @@
+> [...]
+> -#
+> -# The original intent was that bootstrap-tools specified LLVM 11
+> -# exhaustively but it didn't. That should be rectified with this
+> -# PR. As to why stick with 11? That's just to keep the
+> -# bootstrap-tools unchanged.
+> -#
+> -# https://github.com/NixOS/nixpkgs/pull/267058/files#r1390889848
+> -, overlays ? [(self: super: { llvmPackages = super.llvmPackages_11; })]
 
-[nixlore: this patch is 652485 bytes, so its hunks are left out. The file headers below are complete.]
+This unpins the LLVM used to generate the bootstrap-tools altogether. That means you'll end up with a different bootstrap-tools as soon as Nixpkgs bumps the default LLVM version. This means rebuilding the world on Darwin and the churn this causes too much churn for Darwin Hydra.
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel.lock
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/nix-hacks.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/nix-hacks.patch
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.MODULE.bazel.lock
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1e01835f072e832806d4e5097856ca21faf9811c.patch
+I'm fine with bumping the LLVM version used in the bootstrap-tools but I disagree with unpinning it altogether.

@@ -1,58 +1,42 @@
-From: "oluceps" <i@oluceps.uk>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow-tls: init at 0.2.25
-Date: Wed, 13 Mar 2024 10:52:31 +0000
-Message-ID: <295581.patch.44682450e834@nixpkgs.nixlore.dev>
-In-Reply-To: <295581@nixpkgs.nixlore.dev>
-References: <295581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GitHub labeler: add "6.topic: julia" configuration
+Date: Wed, 13 Mar 2024 10:57:15 +0000
+Message-ID: <295582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295581/commits/44682450e834eb1263351183660ed6280ad4fa98
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295582
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- pkgs/by-name/sh/shadow-tls/package.nix | 32 ++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/sh/shadow-tls/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/sh/shadow-tls/package.nix b/pkgs/by-name/sh/shadow-tls/package.nix
-new file mode 100644
-index 000000000000..91116caf4750
---- /dev/null
-+++ b/pkgs/by-name/sh/shadow-tls/package.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+}:
-+
-+rustPlatform.buildRustPackage rec{
-+  pname = "shadow-tls";
-+  version = "0.2.25";
-+
-+  src = fetchFromGitHub {
-+    owner = "ihciah";
-+    repo = "shadow-tls";
-+    rev = "v${version}";
-+    hash = "sha256-T+GPIrcME6Wq5sdfIt4t426/3ew5sUQMykYeZ6zw1ko=";
-+  };
-+
-+  cargoHash = "sha256-w+DQeiQAtVsTw1VJhntX1FXymgS0fxsXiUmd6OjVWLQ=";
-+
-+  RUSTC_BOOTSTRAP = 1;
-+
-+  # network required
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ihciah/shadow-tls";
-+    description = "A proxy to expose real tls handshake to the firewall";
-+    license = licenses.mit;
-+    mainProgram = "shadow-tls";
-+    maintainers = with maintainers; [ oluceps ];
-+    platforms = platforms.linux;
-+  };
-+}
+Per discussion in https://matrix.to/#/#dev:nixos.org
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295582
+base-commit: abe7e2fa5790f00a9fb21cae5df932a6506b2e83

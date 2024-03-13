@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fazo96" <fazo96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyd: add test & use systemd LoadCredential
-Date: Tue, 12 Mar 2024 22:56:53 +0000
-Message-ID: <281904.c1992710135@nixpkgs.nixlore.dev>
-In-Reply-To: <281904@nixpkgs.nixlore.dev>
-References: <281904@nixpkgs.nixlore.dev>
+Subject: Re: programs.firefox.nativeMessagingHosts not working
+Date: Wed, 13 Mar 2024 07:20:47 +0000
+Message-ID: <281710.c1993714530@nixpkgs.nixlore.dev>
+In-Reply-To: <281710@nixpkgs.nixlore.dev>
+References: <281710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904#issuecomment-1992710135
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281710#issuecomment-1993714530
+X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ttyd.tests` failed the val for me for missing `nixosTests` import. Proposed the fix as https://github.com/NixOS/nixpkgs/pull/295448
+I have the same issues using `pkgs.firefox-wayland` from nixpkgs unstable channel and plasma 6

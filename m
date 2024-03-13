@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] {citra,yuzuPackages}: remove package
-Date: Wed, 13 Mar 2024 11:09:41 +0000
-Message-ID: <293590.r1933822764@nixpkgs.nixlore.dev>
-In-Reply-To: <293590@nixpkgs.nixlore.dev>
-References: <293590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-fzf-tab: 1.0 -> 1.1.1
+Date: Wed, 13 Mar 2024 11:36:06 +0000
+Message-ID: <293731.c1994177730@nixpkgs.nixlore.dev>
+In-Reply-To: <293731@nixpkgs.nixlore.dev>
+References: <293731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293590#pullrequestreview-1933822764
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293731#issuecomment-1994177730
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-As explained in https://github.com/NixOS/nixpkgs/pull/293312#issuecomment-1994127648, I see no good reason to break here and the removal in master warrants further discussion too.
+The upstream release a new version to fix the darwin building. Therefore, this pr is updated as well.

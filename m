@@ -1,16 +1,26 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kicad: 7.0.10 -> 8.0.1
-Date: Wed, 13 Mar 2024 20:51:39 +0000
-Message-ID: <291134.c1995769237@nixpkgs.nixlore.dev>
-In-Reply-To: <291134@nixpkgs.nixlore.dev>
-References: <291134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3proxy: skip tests on Darwin
+Date: Wed, 13 Mar 2024 21:24:20 +0000
+Message-ID: <291117.rc1523935862@nixpkgs.nixlore.dev>
+In-Reply-To: <291117.patch.2646521247d5@nixpkgs.nixlore.dev>
+References: <291117@nixpkgs.nixlore.dev> <291117.patch.2646521247d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291134#issuecomment-1995769237
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291117#discussion_r1523935862
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just a note in case anyone was holding off on reviewing or merging this
-the kikit PR was merged, so it's no longer blocking this one
+> diff --git a/pkgs/by-name/s3/s3proxy/package.nix b/pkgs/by-name/s3/s3proxy/package.nix
+> @@ -20,6 +21,8 @@ maven.buildMavenPackage {
+>      hash = "sha256-GhZPvo8wlXInHwg8rSmpwMMkZVw5SMpnZyKqFUYLbrE=";
+>    };
+>  
+> +  mvnParameters = if stdenv.isDarwin then "-DskipTests" else "";
+
+```suggestion
+  mvnParameters = lib.optionalString stdenv.isDarwin "-DskipTests";
+```
+
+LGTM otherwise.

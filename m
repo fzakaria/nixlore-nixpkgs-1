@@ -1,74 +1,72 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.textstat: init at 0.7.3
-Date: Wed, 13 Mar 2024 11:10:56 +0000
-Message-ID: <295583.patch.c555cc7b720f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.uuid6: init at 2024.1.12
+Date: Wed, 13 Mar 2024 11:10:57 +0000
+Message-ID: <295583.patch.f9749e6cc6b9@nixpkgs.nixlore.dev>
 In-Reply-To: <295583@nixpkgs.nixlore.dev>
 References: <295583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295583/commits/c555cc7b720f508e257d65d96b82d72d7389b581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295583/commits/f9749e6cc6b9c5829057fef2458c708f01939392
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/textstat/default.nix       | 35 +++++++++++++++++++
+ .../python-modules/uuid6/default.nix          | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/textstat/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uuid6/default.nix
 
-diff --git a/pkgs/development/python-modules/textstat/default.nix b/pkgs/development/python-modules/textstat/default.nix
+diff --git a/pkgs/development/python-modules/uuid6/default.nix b/pkgs/development/python-modules/uuid6/default.nix
 new file mode 100644
-index 000000000000..45ec3663fe3b
+index 000000000000..9f57fbfa7396
 --- /dev/null
-+++ b/pkgs/development/python-modules/textstat/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/uuid6/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
 +, setuptools
-+, pyphen
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.7.3";
-+  pname = "textstat";
-+  disabled = pythonOlder "3.6";
++  version = "2024.1.12";
++  pname = "uuid6";
++  disabled = pythonOlder "3.8";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-YLY8+JSfRbuztCBeRBG7wc1m30wIrvElRYEcfm4k8BE=";
++    hash = "sha256-7Qr7OpcwV1dfmIMgG67+QCeHyl4R4dJON3GQ8MQ/GZM=";
 +  };
 +
-+  propagatedBuildInputs = [
++  buildInputs = [
 +    setuptools
-+    pyphen
 +  ];
 +
 +  pythonImportsCheck = [
-+    "textstat"
++    "uuid6"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python package to calculate readability statistics of a text object";
-+    homepage = "https://textstat.org";
++    description = "New time-based UUID formats which are suited for use as a database key";
++    homepage = "https://github.com/oittaa/uuid6-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ aleksana ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2414c319dbd2..b0e8f2b8f41e 100644
+index b0e8f2b8f41e..1c61ce6736c3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14600,6 +14600,8 @@ self: super: with self; {
+@@ -16144,6 +16144,8 @@ self: super: with self; {
  
-   textparser = callPackage ../development/python-modules/textparser { };
+   uuid = callPackage ../development/python-modules/uuid { };
  
-+  textstat = callPackage ../development/python-modules/textstat { };
++  uuid6 = callPackage ../development/python-modules/uuid6 { };
 +
-   textual = callPackage ../development/python-modules/textual { };
+   uvcclient = callPackage ../development/python-modules/uvcclient { };
  
-   textual-dev = callPackage ../development/python-modules/textual-dev { };
+   uvicorn = callPackage ../development/python-modules/uvicorn { };

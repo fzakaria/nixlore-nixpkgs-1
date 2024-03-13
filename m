@@ -1,13 +1,13 @@
-From: "nikita-talalai" <nikita-talalai@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprpicker-debug is missing debug sections
-Date: Wed, 13 Mar 2024 18:25:50 +0000
-Message-ID: <294839.closed.1710354350@nixpkgs.nixlore.dev>
-In-Reply-To: <294839@nixpkgs.nixlore.dev>
-References: <294839@nixpkgs.nixlore.dev>
+Subject: Re: AAAAAASomeThingsFailToEvaluate mentions nonexistant file
+Date: Wed, 13 Mar 2024 18:49:47 +0000
+Message-ID: <294986.closed.1710355787@nixpkgs.nixlore.dev>
+In-Reply-To: <294986@nixpkgs.nixlore.dev>
+References: <294986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294839
-X-GitHub-Login: nikita-talalai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294986
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

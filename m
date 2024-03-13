@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "almini" <almini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Fix incorrect hash for riscv/ppc patch
-Date: Wed, 13 Mar 2024 08:36:19 +0000
-Message-ID: <295535.c1993822170@nixpkgs.nixlore.dev>
-In-Reply-To: <295535@nixpkgs.nixlore.dev>
-References: <295535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbpoll: init at 1.5
+Date: Wed, 13 Mar 2024 08:37:04 +0000
+Message-ID: <295281.c1993823385@nixpkgs.nixlore.dev>
+In-Reply-To: <295281@nixpkgs.nixlore.dev>
+References: <295281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295535#issuecomment-1993822170
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295281#issuecomment-1993823385
+X-GitHub-Login: almini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fetchPatch function does some normalisation like removing comments and other unstable parts
+@drupol Thanks for the detailed explanations.
+I have updated the pull request.

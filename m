@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-mypy-plugins: 3.1.0 -> 3.1.1
-Date: Wed, 13 Mar 2024 22:26:04 +0000
-Message-ID: <295556.merged.1710368764@nixpkgs.nixlore.dev>
-In-Reply-To: <295556@nixpkgs.nixlore.dev>
-References: <295556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {edencommon,fb303,fbthrift,fizz,folly,mvfst,wangle,watchman}: 2024.01.22.00 -> 2024.03.11.00
+Date: Wed, 13 Mar 2024 22:26:23 +0000
+Message-ID: <295662.rc1523983779@nixpkgs.nixlore.dev>
+In-Reply-To: <295662.rc1523974518@nixpkgs.nixlore.dev>
+References: <295662@nixpkgs.nixlore.dev> <295662.rc1523974518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295556
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662#discussion_r1523983779
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859746e2f7d74ba62b95a30cdf08046c02e015cd.
+> diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+> @@ -26,13 +26,13 @@
+>  
+>  stdenv.mkDerivation rec {
+
+Instead of doing the override manually, you can use `overrideSDK` to change the deployment target. You’ll need to add `overrideSDK` to the derivation’s arguments.
+
+```suggestion
+let
+  stdenv' =
+    if stdenv.isDarwin && stdenv.isx86_64 then
+      overrideSDK stdenv { darwinMinVersion = "10.13"; }
+    else
+      stdenv;
+in
+stdenv'.mkDerivation rec {
+```

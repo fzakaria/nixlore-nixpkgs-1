@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-cli: 2.30.0 -> 2.30.2
-Date: Wed, 13 Mar 2024 19:59:17 +0000
-Message-ID: <295700.patch.b22c7cf76e9c@nixpkgs.nixlore.dev>
-In-Reply-To: <295700@nixpkgs.nixlore.dev>
-References: <295700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: unbreak cuda
+Date: Wed, 13 Mar 2024 20:03:18 +0000
+Message-ID: <295653.rc1523848377@nixpkgs.nixlore.dev>
+In-Reply-To: <295653.patch.6cf1820d4d28@nixpkgs.nixlore.dev>
+References: <295653@nixpkgs.nixlore.dev> <295653.patch.6cf1820d4d28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295700/commits/b22c7cf76e9c602e388c631ce4e7545ee4682797
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653#discussion_r1523848377
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sentry-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -12,19 +12,24 @@
+> [...]
+>  # CUDA flags:
+>  , cudaSupport ? config.cudaSupport
+>  }:
+>  
+>  let
+> -  inherit (cudaPackages) cudatoolkit;
+> +  forBuildHost = p: p.__spliced.buildHost or p;
+> +  cudatoolkit = forBuildHost cudaPackages.cuda_nvcc;
 
-diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index 63e773017ff6..c4c5437901d6 100644
---- a/pkgs/development/tools/sentry-cli/default.nix
-+++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -11,13 +11,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sentry-cli";
--  version = "2.30.0";
-+  version = "2.30.2";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     rev = version;
--    sha256 = "sha256-pICQBV8tIGeNoQF694uaVGx1eFN0iLACv1ztKXucKlM=";
-+    sha256 = "sha256-ThZb6/Mprz9qgEGsJ+EbENvjmgehDsjVgFGBq4PZMRM=";
-   };
-   doCheck = false;
- 
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
-   nativeBuildInputs = [ installShellFiles pkg-config ];
- 
--  cargoHash = "sha256-sYPmVum1xY4p7imR1iZdXugM5je4ncNoEf0Q8dvWM4c=";
-+  cargoHash = "sha256-yoBoPk5PvMLGvhU/kg+WwO5WgwEnfKQlnkCC6IctfAI=";
- 
-   postInstall = ''
-     installShellCompletion --cmd sentry-cli \
+what does `p.__spliced.buildHost` do? why is `forBuildHost` necessary? this looks like internal, hacky stuff
+
+looking at [the patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/numba/cuda_path.patch), it seems like this whole thing could be simplified

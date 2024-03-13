@@ -1,19 +1,22 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flyctl:_0.2.6_=E2=86=92_0.2.17?=
-Date: Wed, 13 Mar 2024 14:17:23 +0000
-Message-ID: <295464.c1994511162@nixpkgs.nixlore.dev>
-In-Reply-To: <295464@nixpkgs.nixlore.dev>
-References: <295464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.32.2 -> 0.33.0
+Date: Wed, 13 Mar 2024 14:17:25 +0000
+Message-ID: <295539.rc1523343960@nixpkgs.nixlore.dev>
+In-Reply-To: <295539.rc1523265017@nixpkgs.nixlore.dev>
+References: <295539@nixpkgs.nixlore.dev> <295539.rc1523265017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295464#issuecomment-1994511162
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295539#discussion_r1523343960
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3030,6 +3030,7 @@ with pkgs;
+>        UniformTypeIdentifiers
+>        UserNotifications
+>      ;
+> +    buildGoModule = buildGo122Module;
 
-  1 package built:
-
-- flyctl
+I just did as in other packages but yes I also prefer to move it.

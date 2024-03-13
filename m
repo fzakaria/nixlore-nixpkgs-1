@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.datadog: 0.48.0 -> 0.49.0
-Date: Wed, 13 Mar 2024 02:10:28 +0000
-Message-ID: <295500.patch.d493b8be5c2c@nixpkgs.nixlore.dev>
-In-Reply-To: <295500@nixpkgs.nixlore.dev>
-References: <295500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gotosocial: 0.14.1 -> 0.14.2
+Date: Wed, 13 Mar 2024 02:10:53 +0000
+Message-ID: <295199.rc1522383558@nixpkgs.nixlore.dev>
+In-Reply-To: <295199.rc1522114504@nixpkgs.nixlore.dev>
+References: <295199@nixpkgs.nixlore.dev> <295199.rc1522114504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295500/commits/d493b8be5c2c53096db6736326a7ab699f3620e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295199#discussion_r1522383558
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datadog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/web-apps/gotosocial.nix b/nixos/tests/web-apps/gotosocial.nix
+> @@ -1,7 +1,7 @@
+> -{ lib, ... }:
+> +{ pkgs, lib, ... }:
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 1375dd7e780a..c700bdd82b39 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "datadog";
--  version = "0.48.0";
-+  version = "0.49.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1NZhNYw+f4Afv+FRGPXM8Iub2bH0W4uRBgWWUoPtrWQ=";
-+    hash = "sha256-rcHH/a6ntmQZvyDqsg2eWcMQbKouauHsUvJtECQPsiw=";
-   };
- 
-   nativeBuildInputs = [
+@drupol I think I'm going to roll this test back. `gotosocial` isn't bound / passed into this function. I'm not sure this test has high value anyways: it feels like a bit of a smell to pass in `pkgs` to this test function.
+
+```
+error:
+       … while evaluating the attribute 'drvPath'
+
+         at /nix/store/k427qnlyr0ibh3qdc16zncxz1lxry5z7-source/lib/customisation.nix:268:7:
+
+          267|     in commonAttrs // {
+          268|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          269|       outPath = assert condition; drv.outPath;
+
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attribute 'gotosocial' missing
+
+       at /nix/store/k427qnlyr0ibh3qdc16zncxz1lxry5z7-source/lib/modules.nix:508:28:
+
+          507|         builtins.addErrorContext (context name)
+          508|           (args.${name} or config._module.args.${name})
+             |                            ^
+          509|       ) (lib.functionArgs f);
+```

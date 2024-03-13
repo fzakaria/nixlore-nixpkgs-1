@@ -1,58 +1,59 @@
 From: =?utf-8?q?Joaqu=C3=ADn_Tri=C3=B1anes?= <hi@joaquint.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nushell: 0.91.0 -> 0.92.0
-Date: Wed, 13 Mar 2024 18:07:43 +0000
-Message-ID: <295665.patch.6c9370cae1ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nuShellPlugins: 0.91.0 -> 0.92.0
+Date: Wed, 13 Mar 2024 18:07:44 +0000
+Message-ID: <295665.patch.5b8e995ae752@nixpkgs.nixlore.dev>
 In-Reply-To: <295665@nixpkgs.nixlore.dev>
 References: <295665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295665/commits/6c9370cae1ffedc0c9615c4a0b4fec027c3f7631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295665/commits/5b8e995ae752d69683c4f6e040a06532c08e23a0
 X-GitHub-Login: JoaquinTrinanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/nushell/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/shells/nushell/plugins/formats.nix | 2 +-
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 313bc865da28..527178304ef8 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -24,7 +24,7 @@
- }:
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index fad270fb8df5..d9c98ccb9d87 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -12,7 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_formats";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-sEc+Oa2s8d3/9mye/9cHipjamPmLj6P38Jh24VrpfXM=";
++  cargoHash = "sha256-vl7tGXEFYc8ffS65SiQvUDkXLW4WhjHlb4tW2BSTWDU=";
  
- let
--  version = "0.91.0";
-+  version = "0.92.0";
- in
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
+index 8a11be39ef59..39f871244776 100644
+--- a/pkgs/shells/nushell/plugins/gstat.nix
++++ b/pkgs/shells/nushell/plugins/gstat.nix
+@@ -12,7 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_gstat";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-wtw4S5fbZPh6OXmbbQu8oXpo0/rXWdOGHspx+z8Fjns=";
++  cargoHash = "sha256-n7oMaFUG5eCKFW3ZkeFzSbQ4at/BwxUQPLseeWvEGw4=";
  
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+index daee91a6e919..36e3e457108a 100644
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ b/pkgs/shells/nushell/plugins/query.nix
+@@ -11,7 +11,7 @@
  rustPlatform.buildRustPackage {
-@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage {
-     owner = "nushell";
-     repo = "nushell";
-     rev = version;
--    hash = "sha256-X3D+JRvnk6HMKWJMTNR16Fmhu+gYd8Ip+7PZQoLIoEU=";
-+    hash = "sha256-k1YBKLRKqHIQ4k1tTtQ4OxJ+UFWrpGi3j/XoRTSJLIk=";
-   };
+   pname = "nushell_plugin_query";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-u6etPrtq/q37CvJ2rkoFvVDBgu/YyVugeGOJbeHcSek=";
++  cargoHash = "sha256-gKVJTGDpKS79TNJxk302h9K9oaTPE5GP0v+OPwpY9K4=";
  
--  cargoHash = "sha256-Xj4P/qd4GvmhWGwGaPvY23cQwdjdf6cSb1xyRZLN0tQ=";
-+  cargoHash = "sha256-A+3ge+R0TZ4gRf4fZlFbIttb1IzFR2GfEo/2PmRZAyc=";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d03765c9b5c..9d42bc0901fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27950,7 +27950,7 @@ with pkgs;
-     inherit (darwin.apple_sdk_11_0.frameworks) AppKit Security;
-   };
- 
--  nushellFull = nushell.override { additionalFeatures = p: p ++ ["dataframe" "extra"]; };
-+  nushellFull = nushell.override { additionalFeatures = p: p ++ ["dataframe"]; };
- 
-   nu_scripts = callPackage ../shells/nushell/nu_scripts { };
- 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";

@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.blebox-uniapi: 2.2.2 -> 2.3.0
-Date: Wed, 13 Mar 2024 14:12:19 +0000
-Message-ID: <295617.patch.2bbddc9d9367@nixpkgs.nixlore.dev>
-In-Reply-To: <295617@nixpkgs.nixlore.dev>
-References: <295617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Wed, 13 Mar 2024 14:13:34 +0000
+Message-ID: <295557.rc1523337760@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.rc1523321709@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.rc1523321709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295617/commits/2bbddc9d936704f7a09e5970bdc421e10d3222a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1523337760
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/blebox-uniapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -1,21 +1,5 @@
+> [...]
+> -#
+> -# The original intent was that bootstrap-tools specified LLVM 11
+> -# exhaustively but it didn't. That should be rectified with this
+> -# PR. As to why stick with 11? That's just to keep the
+> -# bootstrap-tools unchanged.
+> -#
+> -# https://github.com/NixOS/nixpkgs/pull/267058/files#r1390889848
+> -, overlays ? [(self: super: { llvmPackages = super.llvmPackages_11; })]
 
-diff --git a/pkgs/development/python-modules/blebox-uniapi/default.nix b/pkgs/development/python-modules/blebox-uniapi/default.nix
-index e91abe0b8f06..3381c0d1ccf8 100644
---- a/pkgs/development/python-modules/blebox-uniapi/default.nix
-+++ b/pkgs/development/python-modules/blebox-uniapi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "blebox-uniapi";
--  version = "2.2.2";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "blebox";
-     repo = "blebox_uniapi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-q1plIIcPY94zRD17srz5vMJzkk6K/xbbNIRB6zLlUo0=";
-+    hash = "sha256-nqxbwHzx2cnojw/XX9XQoVvOCCd88tulY0m9xEHU3m4=";
-   };
- 
-   postPatch = ''
+perhaps i'm building this wrong. when i build via freshBootstrapTools i don't have to rebuild the world and that is build using the current llvm from the stdenv, so is kind of like if one bumped from llvm11 -> llvm16. perhaps there is something i'm missing.
+
+and thanks for looking at the change!

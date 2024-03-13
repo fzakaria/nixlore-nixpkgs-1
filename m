@@ -1,31 +1,57 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {edencommon,fb303,fbthrift,fizz,folly,mvfst,wangle,watchman}: 2024.01.22.00 -> 2024.03.11.00
-Date: Wed, 13 Mar 2024 22:26:23 +0000
-Message-ID: <295662.rc1523983779@nixpkgs.nixlore.dev>
-In-Reply-To: <295662.rc1523974518@nixpkgs.nixlore.dev>
-References: <295662@nixpkgs.nixlore.dev> <295662.rc1523974518@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.cudatoolkit: rename, replace with a symlinkJoin
+Date: Wed, 13 Mar 2024 22:27:40 +0000
+Message-ID: <295655.c1995998859@nixpkgs.nixlore.dev>
+In-Reply-To: <295655@nixpkgs.nixlore.dev>
+References: <295655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662#discussion_r1523983779
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295655#issuecomment-1995998859
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-> @@ -26,13 +26,13 @@
->  
->  stdenv.mkDerivation rec {
+For reference, this is what I've been using on Jetsons:
 
-Instead of doing the override manually, you can use `overrideSDK` to change the deployment target. You’ll need to add `overrideSDK` to the derivation’s arguments.
+```nix
+self.symlinkJoin rec {
+  name = "cudatoolkit";
+  version = cudaSelf.cudaVersion;
 
-```suggestion
-let
-  stdenv' =
-    if stdenv.isDarwin && stdenv.isx86_64 then
-      overrideSDK stdenv { darwinMinVersion = "10.13"; }
-    else
-      stdenv;
-in
-stdenv'.mkDerivation rec {
+  paths = with cudaSelf; [
+    cuda_cccl
+    cuda_cudart
+    cuda_cuobjdump
+    cuda_cupti
+    cuda_cuxxfilt
+    cuda_documentation
+    cuda_gdb
+    cuda_nvcc
+    cuda_nvdisasm
+    cuda_nvml_dev
+    cuda_nvprune
+    cuda_nvrtc
+    cuda_nvtx
+    cuda_sanitizer_api
+    cuda_profiler_api
+    libcublas
+    libcufft
+    libcurand
+    libcusolver
+    libcusparse
+    libnpp
+  ];
+
+  passthru = {
+    inherit (cudaSelf.backendStdenv) cc;
+  } // self.lib.genAttrs
+    [ "lib" ]
+    (output: self.symlinkJoin {
+      name = "${name}-${output}";
+      inherit version;
+
+      paths = map (self.lib.getOutput output) paths;
+    });
+}
 ```

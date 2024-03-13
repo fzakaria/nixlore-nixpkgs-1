@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tana: init at 1.0.15
-Date: Wed, 13 Mar 2024 17:10:08 +0000
-Message-ID: <292527.merged.1710349808@nixpkgs.nixlore.dev>
-In-Reply-To: <292527@nixpkgs.nixlore.dev>
-References: <292527@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KMail fails to find akonadi_control
+Date: Wed, 13 Mar 2024 18:43:44 +0000
+Message-ID: <292450.c1995348300@nixpkgs.nixlore.dev>
+In-Reply-To: <292450@nixpkgs.nixlore.dev>
+References: <292450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292527
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-1995348300
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff8d247de1bd2a9af36fd41104418b9022c62e9a.
+For me, Akonadi and KMail do run now (even Kontact is running again, which was broken for me in plasma6, even before Akonadi got broken). But all my resources (Mail accounts) are broken now, so I still can't access my mails.
+
+![image](https://github.com/NixOS/nixpkgs/assets/1798101/070c1ae0-410d-4abf-ba29-9eaf56efa123)
+
+Thank you for all your effort, bringing Plasma6 to NixOS, @K900!

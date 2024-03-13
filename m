@@ -1,32 +1,24 @@
-From: "Janik H." <janik@aq0.de>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkmanager: drop unbound form dns servers
-Date: Wed, 13 Mar 2024 07:32:54 +0000
-Message-ID: <295529.patch.a97e56ae280f@nixpkgs.nixlore.dev>
-In-Reply-To: <295529@nixpkgs.nixlore.dev>
-References: <295529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {copier,corallium,ctt}: make copier a package, add ctt and dependencies
+Date: Wed, 13 Mar 2024 07:35:05 +0000
+Message-ID: <295245.rc1522672019@nixpkgs.nixlore.dev>
+In-Reply-To: <295245.rc1522366831@nixpkgs.nixlore.dev>
+References: <295245@nixpkgs.nixlore.dev> <295245.rc1522366831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295529/commits/a97e56ae280f0bae8a0f57d60fda0fd1b5179885
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245#discussion_r1522672019
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream dropped unbound in https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/5da17c689be5e66ea2f63dea6f1846625e652998
----
- nixos/modules/services/networking/networkmanager.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, git, python3, fetchFromGitHub }:
+>  
+> -python3.pkgs.buildPythonApplication rec {
+> +python3.pkgs.buildPythonPackage rec {
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index c96439cf2641..607ae05fc52c 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -291,7 +291,7 @@ in
-       };
- 
-       dns = mkOption {
--        type = types.enum [ "default" "dnsmasq" "unbound" "systemd-resolved" "none" ];
-+        type = types.enum [ "default" "dnsmasq" "systemd-resolved" "none" ];
-         default = "default";
-         description = lib.mdDoc ''
-           Set the DNS (`resolv.conf`) processing mode.
+On one hand, it's a dependency of copier-template-tester, so I need it as a package and not as an app.
+
+On the other hand, Copier itself is advertised as "A library and CLI app for rendering project templates." (it's the 1st sentence in upstream readme). By packaging it as an app, we don't allow (or at least, we complicate) its library usage.

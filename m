@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GiyoMoon" <GiyoMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313: 3.13.0a3 -> 3.13.0a5
-Date: Wed, 13 Mar 2024 14:16:19 +0000
-Message-ID: <289190.c1994508999@nixpkgs.nixlore.dev>
-In-Reply-To: <289190@nixpkgs.nixlore.dev>
-References: <289190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocoapods: 1.15.1 -> 1.15.2
+Date: Wed, 13 Mar 2024 14:33:49 +0000
+Message-ID: <289068.c1994543781@nixpkgs.nixlore.dev>
+In-Reply-To: <289068@nixpkgs.nixlore.dev>
+References: <289068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289190#issuecomment-1994508999
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289068#issuecomment-1994543781
+X-GitHub-Login: GiyoMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. The negative flag is hard to understand.
- I agree with `enableGIL`.
+I would also appreciate if this could get merged. I currently have to install cocoapods from brew as nixpkgs is still on 1.15.1 which contains a bug.

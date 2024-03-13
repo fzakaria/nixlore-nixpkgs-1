@@ -1,125 +1,83 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.craft-application-1: init at 1.2.1
-Date: Wed, 13 Mar 2024 16:42:45 +0000
-Message-ID: <295646.patch.9e2f09922ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] rockcraft: init at 1.2.2
+Date: Wed, 13 Mar 2024 16:42:46 +0000
+Message-ID: <295646.patch.609376b08479@nixpkgs.nixlore.dev>
 In-Reply-To: <295646@nixpkgs.nixlore.dev>
 References: <295646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646/commits/9e2f09922ed48e361aa2c20772ca6a67757cbc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646/commits/609376b08479aff3b6362a96037f47ceb84c5d87
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More craft applications will follow this initial commit. At present,
-some are reliant on craft-application 1.x, and others on 2.x.
 ---
- .../craft-application-1/default.nix           | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/craft-application-1/default.nix
+ pkgs/by-name/ro/rockcraft/package.nix | 58 +++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rockcraft/package.nix
 
-diff --git a/pkgs/development/python-modules/craft-application-1/default.nix b/pkgs/development/python-modules/craft-application-1/default.nix
+diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
 new file mode 100644
-index 000000000000..50685f0c16ce
+index 000000000000..cd2ded12564f
 --- /dev/null
-+++ b/pkgs/development/python-modules/craft-application-1/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/by-name/ro/rockcraft/package.nix
+@@ -0,0 +1,58 @@
 +{ lib
-+, buildPythonPackage
++, python3Packages
 +, fetchFromGitHub
++, dpkg
 +, nix-update-script
-+, craft-cli
-+, craft-parts
-+, craft-providers
-+, pydantic-yaml-0
-+, pyyaml
-+, setuptools
-+, setuptools-scm
-+, pytestCheckHook
-+, pytest-check
-+, pytest-mock
-+, hypothesis
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "craft-application-1";
-+  version = "1.2.1";
-+
-+  pyproject = true;
++python3Packages.buildPythonApplication rec {
++  pname = "rockcraft";
++  version = "1.2.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "canonical";
-+    repo = "craft-application";
++    repo = "rockcraft";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-CXZEWVoE66dlQJp4G8tinufjyaDJaH1Muxz/qd/81oA=";
++    hash = "sha256-f6qLvk5cebHjZx51nJYYAwILGCTyj6FKlb3HGt6iz4M=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace craft_application/__init__.py \
++    substituteInPlace rockcraft/__init__.py \
 +      --replace-fail "dev" "${version}"
-+
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools==67.7.2" "setuptools"
 +  '';
 +
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
++  propagatedBuildInputs = with python3Packages; [
++    craft-application-1
++    craft-archives
++    spdx-lookup
 +  ];
 +
-+  propagatedBuildInputs = [
-+    craft-cli
-+    craft-parts
-+    craft-providers
-+    pydantic-yaml-0
-+    pyyaml
-+  ];
-+
-+  pythonImportsCheck = [
-+    "craft_application"
-+  ];
-+
-+  nativeCheckInputs = [
-+    hypothesis
++  nativeCheckInputs = with python3Packages; [
 +    pytest-check
 +    pytest-mock
++    pytest-subprocess
 +    pytestCheckHook
++  ] ++ [
++    dpkg
 +  ];
 +
 +  preCheck = ''
-+    export HOME=$(mktemp -d)
++    mkdir -p check-phase
++    export HOME="$(pwd)/check-phase"
 +  '';
 +
-+  pytestFlagsArray = [ "tests/unit" ];
-+
-+  disabledTests = [
-+    "test_to_yaml_file"
-+  ];
++  disabledTests = [ "test_expand_extensions" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "The basis for Canonical craft applications";
-+    homepage = "https://github.com/canonical/craft-application";
-+    changelog = "https://github.com/canonical/craft-application/releases/tag/${version}";
-+    license = lib.licenses.lgpl3Only;
++    mainProgram = "rockcraft";
++    description = "Create OCI images using the language from Snapcraft and Charmcraft";
++    homepage = "https://github.com/canonical/rockcraft";
++    changelog = "https://github.com/canonical/rockcraft/releases/tag/${version}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ jnsgruk ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b2eb09940ef..e7239fe73fca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2447,6 +2447,8 @@ self: super: with self; {
- 
-   cpyparsing = callPackage ../development/python-modules/cpyparsing { };
- 
-+  craft-application-1 = callPackage ../development/python-modules/craft-application-1 { };
-+
-   craft-archives = callPackage ../development/python-modules/craft-archives { };
- 
-   craft-cli = callPackage ../development/python-modules/craft-cli { };

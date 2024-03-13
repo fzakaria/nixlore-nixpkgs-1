@@ -1,55 +1,28 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.firefox.nativeMessagingHosts not working
-Date: Wed, 13 Mar 2024 10:33:37 +0000
-Message-ID: <281710.c1994065522@nixpkgs.nixlore.dev>
-In-Reply-To: <281710@nixpkgs.nixlore.dev>
-References: <281710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Date: Wed, 13 Mar 2024 16:57:04 +0000
+Message-ID: <281576.rc1523620525@nixpkgs.nixlore.dev>
+In-Reply-To: <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
+References: <281576@nixpkgs.nixlore.dev> <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281710#issuecomment-1994065522
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1523620525
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue and was using this in my NixOS config until now:
-```
-    firefox = {
-      package = pkgs.firefox-bin;
-      enable = true;
-      nativeMessagingHosts.packages = [ pkgs.tridactyl-native ];
-    };
-```
-I commented out the `package = pkgs.firefox-bin;` section to get the default firefox package. So I got this now:
-```
-    firefox = {
-      # package = pkgs.firefox-bin;
-      enable = true;
-      nativeMessagingHosts.packages = [ pkgs.tridactyl-native ];
-    };
-```
-This is the only reference to Firefox in my config. The issue persists. Tridactyl does not find its native messenger.
+> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+> @@ -37,7 +37,7 @@ mkDerivation rec {
+>    nativeBuildInputs = [
+>      cmake
+>    ] ++ lib.optionals cudaSupport [
+> -    cudaPackages.autoAddOpenGLRunpathHook
+> +    cudaPackages.autoAddDriverRunpathHook
 
-I have not yet tried your workaround.
+One last cosmetic thing, and I'm only bringing this up because we're changing a name which we don't do often: do we really want to keep the `Hook` suffix around?..
 
-Edit:
+Grepping for `makeSetupHook {` I see there's a bunch of examples (unfamiliar to me) which don't follow the convention: `makeGCOVReport`, `moveBuildTree`, `useOldCXXAbi`, `copyDesktopItems`, `setJavaClassPath`, etc, etc...
 
-Interesting. I tried to use your workaround, but home-manager complained about conflicting definitions:
-```
-       error: The option `home.file.".mozilla/native-messaging-hosts".source' has conflicting definition values:
-       - In `/nix/store/ddnh5dcx1z38990c7h3fzzcy1vq7g9la-source/modules/programs/firefox.nix': "/nix/store/hz8qp9hyxh1c9n248pmlsz9fzg4gnd5y-ff_native-messaging-hosts/lib/mozilla/native-messaging-hosts"
-       - In `/nix/store/zjhf9vplj4hcb15dc4l26gssw65lg8gd-source/home-manager/home-programs.nix': <derivation native-messaging-hosts>
-       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-```
-I had used the same config as mentioned above:
 
-   ```
- firefox = {
-      # package = pkgs.firefox-bin;
-      enable = true;
-      nativeMessagingHosts.packages = [ pkgs.tridactyl-native ];
-    };
-```
-So I figured I'd try using  home mnager's firefox without the workaround first and voila, it works!
-
-So just moving from the NixOS version to home manager was enough for me.
+Should we simply make this `autoAddDriverRunpath`?

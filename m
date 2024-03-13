@@ -1,18 +1,24 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "chmanie" <chmanie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.27.2 -> 1.27.4
-Date: Wed, 13 Mar 2024 05:33:45 +0000
-Message-ID: <293427.c1993601077@nixpkgs.nixlore.dev>
-In-Reply-To: <293427@nixpkgs.nixlore.dev>
-References: <293427@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Vesktop
+Date: Wed, 13 Mar 2024 06:32:23 +0000
+Message-ID: <293083.c1993662062@nixpkgs.nixlore.dev>
+In-Reply-To: <293083@nixpkgs.nixlore.dev>
+References: <293083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293427#issuecomment-1993601077
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293083#issuecomment-1993662062
+X-GitHub-Login: chmanie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It reports 
-> error: a 'x86_64-linux' with features {} is required to build '/nix/store/g3w73yc0j2xij8wfr1lwvwddrcv8dx4h-append-initrd-secrets.drv', but I am a 'x86_64-darwin' with features {benchmark, big-parallel, nixos-test}
+Sadly the `unstable` version is super sluggish for me due to mismatching mesa bindings:
 
-I have no idea why this is requiring `append-initrd-secrets.drv` on `darwin`. Is there anything wrong in this package? Or in somewhere else?
+```
+DRI driver not from this Mesa build ('23.1.9' vs '24.0.2')
+
+Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+```
+
+Is there any way to get around this or do I have to wait until this is fixed for good (or 24.05)?

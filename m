@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo-tauri package can not be used to build appimages for tauri apps
-Date: Wed, 13 Mar 2024 22:10:39 +0000
-Message-ID: <295720.c1995979095@nixpkgs.nixlore.dev>
-In-Reply-To: <295720@nixpkgs.nixlore.dev>
-References: <295720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: unstable-2024-03-06 -> 2024.03.11.00
+Date: Wed, 13 Mar 2024 22:11:25 +0000
+Message-ID: <295697.rc1523973026@nixpkgs.nixlore.dev>
+In-Reply-To: <295697.rc1523955162@nixpkgs.nixlore.dev>
+References: <295697@nixpkgs.nixlore.dev> <295697.rc1523955162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295720#issuecomment-1995979095
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295697#discussion_r1523973026
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thanks for reporting. Im wondering what we are doing wrong exactky. It could be just an env var that needs to be set or something. If you hear from upstream im interested!
+> diff --git a/pkgs/development/tools/reindeer/default.nix b/pkgs/development/tools/reindeer/default.nix
+> @@ -11,16 +11,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "reindeer";
+> -  version = "unstable-2024-03-06";
+> +  version = "unstable-2024-03-12";
+
+This file predates the releases for context. Good change!

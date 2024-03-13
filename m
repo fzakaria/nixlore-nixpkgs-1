@@ -1,43 +1,37 @@
-From: "Siddhartha" <dev@sdht.in>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freepats: 20060219 -> 20221026
-Date: Wed, 13 Mar 2024 19:01:19 +0000
-Message-ID: <295680.patch.ad609212ebb5@nixpkgs.nixlore.dev>
-In-Reply-To: <295680@nixpkgs.nixlore.dev>
-References: <295680@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python312Packages.flask-sslify: normalize pname
+Date: Wed, 13 Mar 2024 19:01:20 +0000
+Message-ID: <295679.patch.c225dce6e774@nixpkgs.nixlore.dev>
+In-Reply-To: <295679@nixpkgs.nixlore.dev>
+References: <295679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295680/commits/ad609212ebb59c61addde3c7e441531babf75044
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295679/commits/c225dce6e7744417b508694a2380c543dafa4776
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/freepats/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/flask-sslify/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/freepats/default.nix b/pkgs/data/misc/freepats/default.nix
-index bb8dae0cf6a5..a14f166049db 100644
---- a/pkgs/data/misc/freepats/default.nix
-+++ b/pkgs/data/misc/freepats/default.nix
-@@ -1,14 +1,16 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, p7zip }:
+diff --git a/pkgs/development/python-modules/flask-sslify/default.nix b/pkgs/development/python-modules/flask-sslify/default.nix
+index ad4bc4dc0523..bb3ef6c8cd1a 100644
+--- a/pkgs/development/python-modules/flask-sslify/default.nix
++++ b/pkgs/development/python-modules/flask-sslify/default.nix
+@@ -1,11 +1,12 @@
+ { lib, fetchPypi, buildPythonPackage, flask }:
  
- stdenv.mkDerivation rec {
-   pname = "freepats";
--  version = "20060219";
-+  version = "20221026";
+ buildPythonPackage rec {
+-  pname = "Flask-SSLify";
++  pname = "flask-sslify";
+   version = "0.1.5";
  
-   src = fetchurl {
--    url = "https://freepats.zenvoid.org/freepats-${version}.tar.bz2";
--    sha256 = "12iw36rd94zirll96cd5k0va7p5hxmf2shvjlhzihcmjaw8flq82";
-+    url = "https://freepats.zenvoid.org/SoundSets/FreePats-GeneralMIDI/FreePatsGM-SF2-${version}.7z";
-+    hash = "sha256-wvXHd4UeOthsuhGb+RqmuRUCJRLoHDfqAQ7mo/i1QV0=";
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "Flask-SSLify";
++    inherit version;
+     sha256 = "0gjl1m828z5dm3c5dpc2qjgi4llf84cp72mafr0ib5fd14y1sgnk";
    };
  
-+  nativeBuildInputs = [ p7zip ];
-+
-   installPhase = ''mkdir "$out"; cp -r . "$out"'';
- 
-   meta = with lib; {

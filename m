@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] gotosocial 0.14.1 -> 0.14.2
-Date: Wed, 13 Mar 2024 07:54:56 +0000
-Message-ID: <295534.closed.1710316496@nixpkgs.nixlore.dev>
-In-Reply-To: <295534@nixpkgs.nixlore.dev>
-References: <295534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caido: 0.29.2 -> 0.33.0
+Date: Wed, 13 Mar 2024 07:55:23 +0000
+Message-ID: <295356.r1933374184@nixpkgs.nixlore.dev>
+In-Reply-To: <295356@nixpkgs.nixlore.dev>
+References: <295356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295356#pullrequestreview-1933374184
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

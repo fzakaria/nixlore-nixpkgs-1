@@ -1,29 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immersed-vr: add support for darwin
-Date: Wed, 13 Mar 2024 21:37:07 +0000
-Message-ID: <290893.rc1523946206@nixpkgs.nixlore.dev>
-In-Reply-To: <290893.patch.6fc76199dcbc@nixpkgs.nixlore.dev>
-References: <290893@nixpkgs.nixlore.dev> <290893.patch.6fc76199dcbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.maturinBuildHook: specify the output directory
+Date: Wed, 13 Mar 2024 21:51:33 +0000
+Message-ID: <291025.c1995925695@nixpkgs.nixlore.dev>
+In-Reply-To: <291025@nixpkgs.nixlore.dev>
+References: <291025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290893#discussion_r1523946206
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291025#issuecomment-1995925695
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immersed-vr/package.nix b/pkgs/by-name/im/immersed-vr/package.nix
-> @@ -1,27 +1,46 @@
-> [...]
->    };
->  
-> -  extraInstallCommands = ''
-> -    mv $out/bin/{${name},${pname}}
-> -  '';
-> +  src = fetchurl {
-> +    inherit (sources.${stdenv.system}) url hash;
-> +  };
-
-```suggestion
-  src = fetchurl (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}"));
-```
+No, to be honest I only hack around on it, when things fail. If you think your solution is cleaner we can certainly switch things around.

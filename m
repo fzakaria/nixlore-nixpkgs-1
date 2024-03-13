@@ -1,27 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.radios: 0.3.0 -> 0.3.1
-Date: Wed, 13 Mar 2024 08:01:55 +0000
-Message-ID: <295505.rc1522705447@nixpkgs.nixlore.dev>
-In-Reply-To: <295505.patch.602141b1a228@nixpkgs.nixlore.dev>
-References: <295505@nixpkgs.nixlore.dev> <295505.patch.602141b1a228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: drop unbound form dns servers
+Date: Wed, 13 Mar 2024 08:04:51 +0000
+Message-ID: <295529.r1933390597@nixpkgs.nixlore.dev>
+In-Reply-To: <295529@nixpkgs.nixlore.dev>
+References: <295529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295505#discussion_r1522705447
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295529#pullrequestreview-1933390597
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-> @@ -2,36 +2,59 @@
-> [...]
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
-> -    owner = pname;
-> -    repo = pname;
-> +    owner = "xhtml2pdf";
+Approved.
 
-why changing that?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

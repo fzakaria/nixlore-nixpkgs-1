@@ -1,17 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Wed, 13 Mar 2024 11:02:04 +0000
-Message-ID: <294305.c1994117846@nixpkgs.nixlore.dev>
-In-Reply-To: <294305@nixpkgs.nixlore.dev>
-References: <294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] proton-ge-custom: init at 9-1
+Date: Wed, 13 Mar 2024 12:00:20 +0000
+Message-ID: <294532.rc1523098582@nixpkgs.nixlore.dev>
+In-Reply-To: <294532.r1933927381@nixpkgs.nixlore.dev>
+References: <294532@nixpkgs.nixlore.dev> <294532.r1933927381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-1994117846
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294532#discussion_r1523098582
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt do you know the status of fonttools on merge?
+> diff --git a/pkgs/by-name/pr/proton-ge-custom/package.nix b/pkgs/by-name/pr/proton-ge-custom/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, fetchurl
+> +, writeScript
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "proton-ge-custom";
+> +  version = "GE-Proton9-1";
+> +
+> +  src = fetchurl {
 
-Edit: Works, thanks @natsukium!
+Nit: I'd prefer
+
+```suggestion
+  src = fetchzip {
+```

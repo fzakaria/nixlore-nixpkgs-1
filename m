@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Wed, 13 Mar 2024 15:27:35 +0000
-Message-ID: <293058.rc1523481372@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.rc1515181037@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.rc1515181037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] goattracker,goattracker-stereo: install manual, set mainProgram, cleanup
+Date: Wed, 13 Mar 2024 15:48:56 +0000
+Message-ID: <293473.merged.1710344936@nixpkgs.nixlore.dev>
+In-Reply-To: <293473@nixpkgs.nixlore.dev>
+References: <293473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1523481372
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293473
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    "-DFETCHCONTENT_SOURCE_DIR_MONADO=${vendorMonado.src}"
-> +    "-DWIVRN_USE_VAAPI=ON"
-> +    "-DWIVRN_USE_X264=ON"
-> +    "-DWIVRN_USE_NVENC=OFF"
-> +  ];
-> +
-> +  postFixup = ''
-> +    substituteInPlace $out/share/openxr/1/openxr_wivrn.json --replace "../../../" "../../../../.."
-
-Tracking in https://github.com/Meumeu/WiVRn/issues/47. Could you please attach a brief human-redable comment and a link just above the patch?
+Merged into release-23.11 as 1327c232ce30bcf97a38dafcda7edd52e2fcd087.

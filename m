@@ -1,37 +1,36 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python312Packages.flask-sslify: normalize pname
-Date: Wed, 13 Mar 2024 19:01:20 +0000
-Message-ID: <295679.patch.c225dce6e774@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python312Packages.flask-versioned: normalize pname
+Date: Wed, 13 Mar 2024 19:01:21 +0000
+Message-ID: <295679.patch.5e337061e260@nixpkgs.nixlore.dev>
 In-Reply-To: <295679@nixpkgs.nixlore.dev>
 References: <295679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295679/commits/c225dce6e7744417b508694a2380c543dafa4776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295679/commits/5e337061e26057a47edc1bc013abca8c300b71f9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-sslify/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/flask-versioned/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-sslify/default.nix b/pkgs/development/python-modules/flask-sslify/default.nix
-index ad4bc4dc0523..bb3ef6c8cd1a 100644
---- a/pkgs/development/python-modules/flask-sslify/default.nix
-+++ b/pkgs/development/python-modules/flask-sslify/default.nix
-@@ -1,11 +1,12 @@
- { lib, fetchPypi, buildPythonPackage, flask }:
+diff --git a/pkgs/development/python-modules/flask-versioned/default.nix b/pkgs/development/python-modules/flask-versioned/default.nix
+index fd915fdc18f3..1d54e49e417d 100644
+--- a/pkgs/development/python-modules/flask-versioned/default.nix
++++ b/pkgs/development/python-modules/flask-versioned/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonPackage, fetchFromGitHub, flask }:
  
  buildPythonPackage rec {
--  pname = "Flask-SSLify";
-+  pname = "flask-sslify";
-   version = "0.1.5";
+-  pname = "Flask-Versioned";
++  pname = "flask-versioned";
+   version = "0.9.4-20101221";
  
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Flask-SSLify";
-+    inherit version;
-     sha256 = "0gjl1m828z5dm3c5dpc2qjgi4llf84cp72mafr0ib5fd14y1sgnk";
+   src = fetchFromGitHub {
+@@ -20,4 +20,3 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ ];
    };
- 
+ }
+-

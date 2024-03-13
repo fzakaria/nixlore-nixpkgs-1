@@ -1,51 +1,61 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pnpm-shell-completion: init at 0.5.3
-Date: Wed, 13 Mar 2024 11:13:49 +0000
-Message-ID: <295585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm-shell-completion: init at 0.5.3
+Date: Wed, 13 Mar 2024 11:13:50 +0000
+Message-ID: <295585.patch.f0e834c7ce23@nixpkgs.nixlore.dev>
+In-Reply-To: <295585@nixpkgs.nixlore.dev>
+References: <295585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295585/commits/f0e834c7ce2344ef62a2000a5a06593969ce9ce3
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/g-plane/pnpm-shell-completion
-
-Formatted with nixfmt-rfc-style
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pn/pnpm-shell-completion/package.nix      | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/pn/pnpm-shell-completion/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295585
-base-commit: cbda2b2b0558a91836c6478da250f1514c05230a
+diff --git a/pkgs/by-name/pn/pnpm-shell-completion/package.nix b/pkgs/by-name/pn/pnpm-shell-completion/package.nix
+new file mode 100644
+index 000000000000..b789a1024a72
+--- /dev/null
++++ b/pkgs/by-name/pn/pnpm-shell-completion/package.nix
+@@ -0,0 +1,36 @@
++{
++  rustPlatform,
++  fetchFromGitHub,
++  lib,
++  installShellFiles,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "pnpm-shell-completion";
++  version = "0.5.3";
++
++  src = fetchFromGitHub {
++    owner = "g-plane";
++    repo = "pnpm-shell-completion";
++    rev = "v${version}";
++    hash = "sha256-UKuAUN1uGNy/1Fm4vXaTWBClHgda+Vns9C4ugfHm+0s=";
++  };
++
++  cargoHash = "sha256-Kf28hQ5PUHeH5ZSRSRdfHljlqIYU8MN0zQsyT0Sa2+4=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd pnpm \
++      --fish pnpm.fish \
++      --zsh pnpm-shell-completion.plugin.zsh
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/g-plane/pnpm-shell-completion";
++    description = "Complete your pnpm command fastly";
++    license = licenses.mit;
++    maintainers = with maintainers; [ donovanglover ];
++    mainProgram = "pnpm-shell-completion";
++  };
++}

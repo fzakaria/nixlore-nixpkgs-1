@@ -1,46 +1,49 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbsdmux: install udev rules
-Date: Wed, 13 Mar 2024 12:30:40 +0000
-Message-ID: <295599.patch.2ee63edf18ae@nixpkgs.nixlore.dev>
-In-Reply-To: <295599@nixpkgs.nixlore.dev>
-References: <295599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] protonmail-bridge-gui: init at 3.9.1
+Date: Wed, 13 Mar 2024 12:30:53 +0000
+Message-ID: <295600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295599/commits/2ee63edf18ae2f8d87f5432864a56c251676f838
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295600
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes sure the udev rules shipped with the software are present in
-`$out/lib/udev/rules.d`, so it becomes possible to just set
-`services.udev.packages = [ pkgs.usbsdmux ];` to get them picked up.
----
- pkgs/development/tools/misc/usbsdmux/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/tools/misc/usbsdmux/default.nix b/pkgs/development/tools/misc/usbsdmux/default.nix
-index 31d6566a4214..86ed8b11acf9 100644
---- a/pkgs/development/tools/misc/usbsdmux/default.nix
-+++ b/pkgs/development/tools/misc/usbsdmux/default.nix
-@@ -9,9 +9,20 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-OtGgToDGUr6pBu9+LS/DxaYw/9+Pd6jPhxVDAM22HB4=";
-   };
- 
-+  # Remove the wrong GROUP=plugdev.
-+  # The udev rule already has TAG+="uaccess", which is sufficient.
-+  postPatch = ''
-+    substituteInPlace contrib/udev/99-usbsdmux.rules \
-+      --replace-fail 'TAG+="uaccess", GROUP="plugdev"' 'TAG+="uaccess"'
-+  '';
-+
-   # usbsdmux is not meant to be used as an importable module and has no tests
-   doCheck = false;
- 
-+  postInstall = ''
-+    install -Dm0444 -t $out/lib/udev/rules.d/ contrib/udev/99-usbsdmux.rules
-+  '';
-+
-   meta = with lib; {
-     description = "Control software for the LXA USB-SD-Mux";
-     homepage = "https://github.com/linux-automation/usbsdmux";
+This adds an optional GUI to Proton Mail Bridge (`pname = protonmail-bridge-gui`) [reusing (and preserving) the existing CLI package as its backend (`pname = protonmail-bridge`)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/protonmail-bridge/default.nix). It is built from a patched source using CMake and Qt 6. It also fixes #255523.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295600
+base-commit: 38a169c9390fb9b01303ee9f2e70ff7165defacc

@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.13.0 -> 1.13.1
-Date: Wed, 13 Mar 2024 10:02:36 +0000
-Message-ID: <295566.patch.5f2af42f9232@nixpkgs.nixlore.dev>
-In-Reply-To: <295566@nixpkgs.nixlore.dev>
-References: <295566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Wed, 13 Mar 2024 10:07:37 +0000
+Message-ID: <295557.rc1522917781@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.rc1522900357@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.rc1522900357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295566/commits/5f2af42f92325e99acce12a64993531630fa6477
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1522917781
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/velero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -221,26 +265,36 @@ rec {
+> [...]
+>    bootstrapFiles = {
+> -    tools = "${build}/pack";
+> +    bash = "${build}/on-server/bash";
+> +    cpio = "${build}/on-server/cpio";
+> +    mkdir = "${build}/on-server/mkdir";
+> +    xz = "${build}/on-server/xz";
+> +    tarball = "${build}/on-server/bootstrap-tools.cpio.xz";
+>    };
 
-diff --git a/pkgs/applications/networking/cluster/velero/default.nix b/pkgs/applications/networking/cluster/velero/default.nix
-index 7700ab1e6ab6..4cb8bc0ad40d 100644
---- a/pkgs/applications/networking/cluster/velero/default.nix
-+++ b/pkgs/applications/networking/cluster/velero/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "velero";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "velero";
-     rev = "v${version}";
--    sha256 = "sha256-R9iZpib8hoU9EC6B6Kaj2dWDOkb5qFw1UzsxMBClCso=";
-+    sha256 = "sha256-Fz3FqNj2NbqU9CvtdjM8cjkZh5xLCA+AAIF/QgLJ7UA=";
-   };
- 
-   ldflags = [
+maybe!
+is the unpacked nar archive writable? i thought that it would be readonly and there are a few minor fixups that take place.
+- updating the library name for dylibs
+- adding scripts for egrep, fgrep, etc that want a correct path in the shebang
+
+it looks like @stephank was able to write to the archive. thanks for the link, i will try. probably save 1-2MB and a few lines of code and is also slicker.

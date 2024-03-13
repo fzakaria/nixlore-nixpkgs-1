@@ -1,15 +1,17 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add link to the language frameworks from the pkgs quickstart
-Date: Wed, 13 Mar 2024 18:55:59 +0000
-Message-ID: <295674.c1995390861@nixpkgs.nixlore.dev>
-In-Reply-To: <295674@nixpkgs.nixlore.dev>
-References: <295674@nixpkgs.nixlore.dev>
+Subject: Re: setupCudaHook: detect incompatible components (e.g. cudatoolkit and cuda_nvcc)
+Date: Wed, 13 Mar 2024 18:57:01 +0000
+Message-ID: <295649.c1995394087@nixpkgs.nixlore.dev>
+In-Reply-To: <295649@nixpkgs.nixlore.dev>
+References: <295649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295674#issuecomment-1995390861
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295649#issuecomment-1995394087
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the whitespace error has been fixed on my end, but refuses to update on github's end.  i don't know why this is happening.
+> We should also probably detect when we're using redist components from different cuda releases. I updated the description accordingly
+
+ah also a good point!

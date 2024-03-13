@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-index-question-gen-openai: 0.10.18 -> 0.10.19
-Date: Wed, 13 Mar 2024 01:49:04 +0000
-Message-ID: <295496.patch.cb836e01ceed@nixpkgs.nixlore.dev>
-In-Reply-To: <295496@nixpkgs.nixlore.dev>
-References: <295496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {copier,corallium,ctt}: make copier a package, add ctt and dependencies
+Date: Wed, 13 Mar 2024 01:50:40 +0000
+Message-ID: <295245.rc1522366831@nixpkgs.nixlore.dev>
+In-Reply-To: <295245.patch.d85f21672d87@nixpkgs.nixlore.dev>
+References: <295245@nixpkgs.nixlore.dev> <295245.patch.d85f21672d87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295496/commits/cb836e01ceed1defeafa050bd05710ff90d40b07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245#discussion_r1522366831
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, git, python3, fetchFromGitHub }:
+>  
+> -python3.pkgs.buildPythonApplication rec {
+> +python3.pkgs.buildPythonPackage rec {
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 8a71591eb27d..03dc031ca5ab 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.18";
-+  version = "0.10.19";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xNPvaXODY159x8Fl3HRdYCdYeFNIieX5TsLTfup8Dtg=";
-+    hash = "sha256-2giVN2zXvk+fqRXZB8jrzL5PYGDcL3s/vRwnaC1ZIvE=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+Why this change?

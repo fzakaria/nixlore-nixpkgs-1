@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: 5.5.1 -> 5.5.3
-Date: Wed, 13 Mar 2024 15:43:06 +0000
-Message-ID: <295633.c1994714561@nixpkgs.nixlore.dev>
-In-Reply-To: <295633@nixpkgs.nixlore.dev>
-References: <295633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonmail-bridge-gui: init at 3.9.1
+Date: Wed, 13 Mar 2024 15:45:49 +0000
+Message-ID: <295600.r1934520842@nixpkgs.nixlore.dev>
+In-Reply-To: <295600@nixpkgs.nixlore.dev>
+References: <295600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295633#issuecomment-1994714561
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295600#pullrequestreview-1934520842
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- spyder (python311Packages.spyder)
-- spyder.dist (python311Packages.spyder.dist)
+Thanks for the contribution! A couple changes below:

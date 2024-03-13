@@ -1,75 +1,49 @@
-From: "aleksana" <me@aleksana.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crosswords: init at 0.3.12
-Date: Wed, 13 Mar 2024 06:10:12 +0000
-Message-ID: <295519.patch.98136d1a8008@nixpkgs.nixlore.dev>
-In-Reply-To: <295519@nixpkgs.nixlore.dev>
-References: <295519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-cloud-securitycenter: 1.28.0 -> 1.29.0
+Date: Wed, 13 Mar 2024 06:13:40 +0000
+Message-ID: <295520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295519/commits/98136d1a8008a0ce5c5d5c43ff83246806419edc
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295520
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crosswords/package.nix | 50 ++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/cr/crosswords/package.nix
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-securitycenter-v1.29.0/packages/google-cloud-securitycenter/CHANGELOG.md
 
-diff --git a/pkgs/by-name/cr/crosswords/package.nix b/pkgs/by-name/cr/crosswords/package.nix
-new file mode 100644
-index 000000000000..997152d27c5f
---- /dev/null
-+++ b/pkgs/by-name/cr/crosswords/package.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook4
-+, desktop-file-utils
-+, libadwaita
-+, isocodes
-+, json-glib
-+, libipuz
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "crosswords";
-+  version = "0.3.12";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "jrb";
-+    repo = "crosswords";
-+    rev = version;
-+    hash = "sha256-3RL2LJdIHmDAjXaxqsE0n5UQMsuBJWEMoyAEoSBemR0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+    desktop-file-utils
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+    isocodes
-+    json-glib
-+    libipuz
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Crossword player and editor for GNOME";
-+    homepage = "https://gitlab.gnome.org/jrb/crosswords";
-+    license = licenses.gpl3Plus;
-+    mainProgram = "crosswords";
-+    maintainers = with maintainers; [ aleksana ];
-+    platforms = platforms.unix;
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295520
+base-commit: 3101f6b80999a1e38d0e800896401d7a592fd0f1

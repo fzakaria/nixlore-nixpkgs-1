@@ -1,38 +1,34 @@
 From: "binarycat" <binarycat@envs.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv: make meta.position overridable
-Date: Thu, 14 Mar 2024 20:44:48 +0000
-Message-ID: <295973.patch.8f28ca6850df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stdenv: add test to make sure meta.position can be overridden
+Date: Thu, 14 Mar 2024 20:44:49 +0000
+Message-ID: <295973.patch.f1141cc31a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <295973@nixpkgs.nixlore.dev>
 References: <295973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295973/commits/8f28ca6850dfd413252c13894099e7e17d221392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295973/commits/f1141cc31a6d439e885e6fb8bfb009245e46ef70
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is done simply by changing the order in which attrsets are merged with //
 ---
- pkgs/stdenv/generic/check-meta.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/test/overriding.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 63c853e3dc31..1cb3d3dc2bc6 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -467,11 +467,12 @@ let
-         [ (findFirst hasOutput null ([ "bin" "out" ] ++ outputs)) ]
-         ++ optional (hasOutput "man") "man";
-     }
--    // attrs.meta or { }
-     # Fill `meta.position` to identify the source location of the package.
-     // optionalAttrs (pos != null) {
-       position = pos.file + ":" + toString pos.line;
--    } // {
-+    }
-+    // attrs.meta or { }
-+    // {
-       # Expose the result of the checks for everyone to see.
-       inherit (validity) unfree broken unsupported insecure;
- 
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index f2519088f138..8eed181399b2 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -26,6 +26,11 @@ let
+         expr = (pkgs.hello.overrideAttrs { pname = "hello-overriden"; }).pname == "hello-overriden";
+         expected = true;
+       })
++      ({
++        name = "override-position";
++        expr = (pkgs.hello.overrideAttrs (previousAttrs: { meta = previousAttrs.meta // { position = pkgs.cowsay.meta.position; }; })).meta.position == pkgs.cowsay.meta.position;
++        expected = true;
++      })
+       ({
+         name = "overriding-using-only-attrset-no-final-attrs";
+         expr = ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs { pname = "hello-no-final-attrs-overridden"; }).pname == "hello-no-final-attrs-overridden";

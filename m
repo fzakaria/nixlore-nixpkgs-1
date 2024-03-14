@@ -1,15 +1,22 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breitbandmessung: 3.3.0 -> 3.6.0
-Date: Thu, 14 Mar 2024 14:32:28 +0000
-Message-ID: <295875.c1997597458@nixpkgs.nixlore.dev>
-In-Reply-To: <295875@nixpkgs.nixlore.dev>
-References: <295875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: use pytest-benchmark to disable benchmarks
+Date: Thu, 14 Mar 2024 14:34:39 +0000
+Message-ID: <295857.rc1524990996@nixpkgs.nixlore.dev>
+In-Reply-To: <295857.rc1524848726@nixpkgs.nixlore.dev>
+References: <295857@nixpkgs.nixlore.dev> <295857.rc1524848726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295875#issuecomment-1997597458
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295857#discussion_r1524990996
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to add the nixosTests.breitbandmessung to electron.passthru.tests, but that can be done separately
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -234,18 +234,19 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>    nativeInstallCheckInputs = with python3.pkgs; [
+>      pytestCheckHook
+> +    pytest-benchmark
+
+OK, thanks. For now, I can't find a better way thow to disable them either.

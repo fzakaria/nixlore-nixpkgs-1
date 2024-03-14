@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: avoid top-level `with ...;` in lib/kernel.nix
-Date: Thu, 14 Mar 2024 19:32:33 +0000
-Message-ID: <295007.merged.1710444753@nixpkgs.nixlore.dev>
-In-Reply-To: <295007@nixpkgs.nixlore.dev>
-References: <295007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: use explicit name imports in `lib/deprecated.nix`
+Date: Thu, 14 Mar 2024 19:54:07 +0000
+Message-ID: <294906.merged.1710446047@nixpkgs.nixlore.dev>
+In-Reply-To: <294906@nixpkgs.nixlore.dev>
+References: <294906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294906
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a32800fdf31ff6c13a1ed4599ea72acd21a9a8c7.
+Merged into master as 30f30db08df14bc858f8e0a7dfbe5873a0198ca9.

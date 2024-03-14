@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add styleguide on use of `with` to CONTRIBUTING.md
-Date: Thu, 14 Mar 2024 16:31:57 +0000
-Message-ID: <294383.c1997860890@nixpkgs.nixlore.dev>
-In-Reply-To: <294383@nixpkgs.nixlore.dev>
-References: <294383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGitHub: re-fetch upon version changes
+Date: Thu, 14 Mar 2024 16:33:44 +0000
+Message-ID: <294068.c1997864505@nixpkgs.nixlore.dev>
+In-Reply-To: <294068@nixpkgs.nixlore.dev>
+References: <294068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294383#issuecomment-1997860890
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294068#issuecomment-1997864505
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-03-14-documentation-team-meeting-notes-113/41462/1
+@ofborg eval

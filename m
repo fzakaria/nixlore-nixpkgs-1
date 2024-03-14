@@ -1,41 +1,17 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrdp: 0.9.25 -> 0.9.25.1
-Date: Thu, 14 Mar 2024 15:31:01 +0000
-Message-ID: <295914.patch.d451cbcfd767@nixpkgs.nixlore.dev>
-In-Reply-To: <295914@nixpkgs.nixlore.dev>
-References: <295914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_24, k3s_1_25: add removal alias
+Date: Thu, 14 Mar 2024 15:32:46 +0000
+Message-ID: <295911.r1937064463@nixpkgs.nixlore.dev>
+In-Reply-To: <295911@nixpkgs.nixlore.dev>
+References: <295911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295914/commits/d451cbcfd7679a924ebda65e2136771a144376f5
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295911#pullrequestreview-1937064463
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neutrinolabs/xrdp/releases/tag/v0.9.25.1
----
- pkgs/applications/networking/remote/xrdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-index 10ad5f8d93fb..3d6d1de3d964 100644
---- a/pkgs/applications/networking/remote/xrdp/default.nix
-+++ b/pkgs/applications/networking/remote/xrdp/default.nix
-@@ -22,7 +22,7 @@
- }:
- 
- let
--  version = "0.9.25";
-+  version = "0.9.25.1";
-   patchedXrdpSrc = applyPatches {
-     patches = [ ./dynamic_config.patch ];
-     name = "xrdp-patched-${version}";
-@@ -31,7 +31,7 @@ let
-       repo = "xrdp";
-       rev = "v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-XVaNN+sBEACh/yGnCLn9GHszoofWbcyA+Mr6KZMVFB0=";
-+      hash = "sha256-oAs0oWkCyj3ObdJuHLfT25ZzkTrxNAXDiFU64OOP4Ow=";
-     };
-   };
- 
+Reviewed-by: euank <euank@users.noreply.github.com>

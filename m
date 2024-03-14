@@ -1,47 +1,38 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] scrutiny: add nix-update-script
-Date: Thu, 14 Mar 2024 07:54:51 +0000
-Message-ID: <295813.patch.ea47f5e75ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] scrutiny-collector: add nix-update-script
+Date: Thu, 14 Mar 2024 07:54:52 +0000
+Message-ID: <295813.patch.f8999bd43b46@nixpkgs.nixlore.dev>
 In-Reply-To: <295813@nixpkgs.nixlore.dev>
 References: <295813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295813/commits/ea47f5e75ce821c7b4386c36b05a8abbbb27af49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295813/commits/f8999bd43b46f087482acb944b772613f1cee4cb
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scrutiny/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sc/scrutiny-collector/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sc/scrutiny/package.nix b/pkgs/by-name/sc/scrutiny/package.nix
-index 26c22a61fe71..34712b96e431 100644
---- a/pkgs/by-name/sc/scrutiny/package.nix
-+++ b/pkgs/by-name/sc/scrutiny/package.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
+diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
+index bebf43638dc3..984a52b21405 100644
+--- a/pkgs/by-name/sc/scrutiny-collector/package.nix
++++ b/pkgs/by-name/sc/scrutiny-collector/package.nix
+@@ -4,6 +4,7 @@
+ , smartmontools
  , nixosTests
  , lib
 +, nix-update-script
  }:
  let
-   pname = "scrutiny";
-@@ -35,6 +36,8 @@ let
-       cp -r dist/* $out
-       runHook postInstall
-     '';
-+
-+    passthru.updatescript = nix-update-script { };
-   };
- in
- buildGoModule rec {
-@@ -56,6 +59,7 @@ buildGoModule rec {
+   version = "0.8.0";
+@@ -41,6 +42,7 @@ buildGoModule rec {
    '';
  
-   passthru.tests.scrutiny = nixosTests.scrutiny;
-+  passthru.updatescript = nix-update-script { };
+   passthru.tests.scrutiny-collector = nixosTests.scrutiny;
++  passthru.updateScript = nix-update-script { };
  
    meta = {
-     description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds.";
+     description = "Hard disk metrics collector for Scrutiny.";

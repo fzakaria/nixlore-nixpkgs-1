@@ -1,31 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cjkwrap: normalize pname
-Date: Thu, 14 Mar 2024 22:24:18 +0000
-Message-ID: <295996.c1998580804@nixpkgs.nixlore.dev>
-In-Reply-To: <295996@nixpkgs.nixlore.dev>
-References: <295996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.quaternion: 2023.0.2 -> 2023.0.3
+Date: Thu, 14 Mar 2024 22:25:33 +0000
+Message-ID: <295701.merged.1710455133@nixpkgs.nixlore.dev>
+In-Reply-To: <295701@nixpkgs.nixlore.dev>
+References: <295701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295996#issuecomment-1998580804
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295701
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- md2gemini
-- md2gemini.dist
-- python311Packages.md2gemini
-- python311Packages.md2gemini.dist
-- python312Packages.md2gemini
-- python312Packages.md2gemini.dist
-
-  4 packages built:
-
-- python311Packages.cjkwrap
-- python311Packages.cjkwrap.dist
-- python312Packages.cjkwrap
-- python312Packages.cjkwrap.dist
+Merged into master as 78b2d4dc56d0ef830570cedd2b638348d2de5724.

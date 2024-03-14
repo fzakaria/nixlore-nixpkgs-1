@@ -1,190 +1,58 @@
-From: "linsui" <linsui@inbox.lv>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yazi: add config files to wrapper
-Date: Thu, 14 Mar 2024 10:41:41 +0000
-Message-ID: <295846.patch.ced6734812dd@nixpkgs.nixlore.dev>
-In-Reply-To: <295846@nixpkgs.nixlore.dev>
-References: <295846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc: fix and simplify stylesheets for the manuals, fix nrd bug
+Date: Thu, 14 Mar 2024 10:45:57 +0000
+Message-ID: <295847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295846/commits/ced6734812dd664e3a9ef870aafc4d5159bde25d
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295847
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/yazi.nix            | 44 ++++++++-------------
- pkgs/by-name/ya/yazi-unwrapped/package.nix |  2 +-
- pkgs/by-name/ya/yazi/package.nix           | 45 +++++++++++++++++++++-
- 3 files changed, 60 insertions(+), 31 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/programs/yazi.nix b/nixos/modules/programs/yazi.nix
-index cfb26c01bfab..d9f38d8d8118 100644
---- a/nixos/modules/programs/yazi.nix
-+++ b/nixos/modules/programs/yazi.nix
-@@ -6,8 +6,6 @@ let
-   settingsFormat = pkgs.formats.toml { };
- 
-   files = [ "yazi" "theme" "keymap" ];
--
--  dirs = [ "plugins" "flavors" ];
- in
- {
-   options.programs.yazi = {
-@@ -41,20 +39,24 @@ in
-       description = ''
-         The init.lua for Yazi itself.
-       '';
-+      example = lib.literalExpression "./init.lua";
-     };
- 
--  } // (lib.listToAttrs (map
--    (name: lib.nameValuePair name (lib.mkOption {
-+    plugins = lib.mkOption {
-       type = with lib.types; attrsOf (oneOf [ path package ]);
-       default = { };
-       description = ''
-         Lua plugins.
- 
--        See https://yazi-rs.github.io/docs/${name}/overview/ for documentation.
-+        See https://yazi-rs.github.io/docs/plugins/overview/ for documentation.
-       '';
--    }))
--    dirs)
--  );
-+      example = lib.literalExpression ''
-+        {
-+          foo = ./foo;
-+          bar = pkgs.bar;
-+        }
-+      '';
-+    };
- 
-     flavors = lib.mkOption {
-       type = with lib.types; attrsOf (oneOf [ path package ]);
-@@ -75,27 +77,13 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
--    environment = {
--      systemPackages = [ cfg.package ];
--      variables.YAZI_CONFIG_HOME = "/etc/yazi/";
--      etc = (lib.attrsets.mergeAttrsList (map
--        (name: lib.optionalAttrs (cfg.settings.${name} != { }) {
--          "yazi/${name}.toml".source = settingsFormat.generate "${name}.toml" cfg.settings.${name};
--        })
--        files)) // (lib.attrsets.mergeAttrsList (map
--        (dir:
--          if cfg.${dir} != { } then
--            (lib.mapAttrs'
--              (name: value: lib.nameValuePair "yazi/${dir}/${name}" { source = value; })
--              cfg.${dir}) else {
--            # Yazi checks the directories. If they don't exist it tries to create them and then crashes.
--            "yazi/${dir}".source = pkgs.emptyDirectory;
--          })
--        dirs)) // lib.optionalAttrs (cfg.initLua != null) {
--        "yazi/init.lua".source = cfg.initLua;
--      };
--    };
-+    environment.systemPackages = [
-+      (cfg.package.override {
-+        inherit (cfg) settings initLua plugins flavors;
-+      })
-+    ];
-   };
-+
-   meta = {
-     maintainers = with lib.maintainers; [ linsui ];
-   };
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index d0a0d77ecfec..77a9b9ad8b5b 100644
---- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
-+++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Blazing fast terminal file manager written in Rust, based on async I/O";
-     homepage = "https://github.com/sxyazi/yazi";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ xyenon matthiasbeyer ];
-+    maintainers = with lib.maintainers; [ xyenon matthiasbeyer linsui ];
-     mainProgram = "yazi";
-   };
- }
-diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-index 134db023edd9..ee807645c3fd 100644
---- a/pkgs/by-name/ya/yazi/package.nix
-+++ b/pkgs/by-name/ya/yazi/package.nix
-@@ -3,6 +3,7 @@
- , makeWrapper
- , yazi-unwrapped
- 
-+, withRuntimeDeps ? true
- , withFile ? true
- , file
- , withJq ? true
-@@ -21,10 +22,16 @@
- , fzf
- , withZoxide ? true
- , zoxide
-+, settings ? { }
-+, formats
-+, plugins ? { }
-+, flavors ? { }
-+, initLua ? null
- }:
- 
- let
--  runtimePaths = with lib; [ ]
-+  runtimePaths = with lib;
-+    [ ]
-     ++ optional withFile file
-     ++ optional withJq jq
-     ++ optional withPoppler poppler_utils
-@@ -34,7 +41,40 @@ let
-     ++ optional withRipgrep ripgrep
-     ++ optional withFzf fzf
-     ++ optional withZoxide zoxide;
-+
-+  settingsFormat = formats.toml { };
-+
-+  files = [ "yazi" "theme" "keymap" ];
-+
-+  configHome = if (settings == { } && initLua == null && plugins == { } && flavors == { }) then null else
-+  runCommand "YAZI_CONFIG_HOME" { } ''
-+    mkdir -p $out
-+    ${lib.concatMapStringsSep
-+      "\n"
-+      (name: lib.optionalString (settings ? ${name} && settings.${name} != { }) ''
-+        ln -s ${settingsFormat.generate "${name}.toml" settings.${name}} $out/${name}.toml
-+      '')
-+      files}
-+
-+    mkdir $out/plugins
-+    ${lib.optionalString (plugins != { }) ''
-+        ${lib.concatMapStringsSep
-+        "\n"
-+        (lib.mapAttrsToList (name: value: "ln -s ${value} $out/plugins/${name}") plugins)}
-+    ''}
-+
-+    mkdir $out/flavors
-+    ${lib.optionalString (flavors != { }) ''
-+        ${lib.concatMapStringsSep
-+        "\n"
-+        (lib.mapAttrsToList (name: value: "ln -s ${value} $out/flavors/${name}") flavors)}
-+    ''}
-+
-+
-+    ${lib.optionalString (initLua != null) "ln -s ${initLua} $out/init.lua"}
-+  '';
- in
-+if (!withRuntimeDeps && configHome == null) then yazi-unwrapped else
- runCommand yazi-unwrapped.name
- {
-   inherit (yazi-unwrapped) pname version meta;
-@@ -44,5 +84,6 @@ runCommand yazi-unwrapped.name
-   mkdir -p $out/bin
-   ln -s ${yazi-unwrapped}/share $out/share
-   makeWrapper ${yazi-unwrapped}/bin/yazi $out/bin/yazi \
--    --prefix PATH : "${lib.makeBinPath runtimePaths}"
-+    ${lib.optionalString withRuntimeDeps "--prefix PATH : \"${lib.makeBinPath runtimePaths}\""} \
-+    ${lib.optionalString (configHome != null) "--set YAZI_CONFIG_HOME ${configHome}"}
- ''
+As discussed in https://github.com/NixOS/nixos-homepage/issues/1251, the Nixpkgs and NixOS manuals are now being rendered as-is on the new website. This "breaks" the manuals, because previously we relied on a very complex post-processing step (which was done on the homepage's repository) to get the manuals as we're all used to. This included using the stylesheets from the old homepage.
+
+Since we can't rely on that anymore, I went through the trouble of understanding the steps that were being done in the old homepage, figuring out the final stylesheet rules, and then translating those rules back to the manuals as generated by Nixpkgs. This was done to avoid having to do all those complex steps anymore, I just want to simplify things.
+
+As part of this simplification:
+- We don't need an `overrides.css` stylesheet anymore, so I merged all stylesheets into one.
+- I discovered the source of a bug that existed in the manuals as generated by Nixpkgs, but interestingly didn't exist after post-processing on the old homepage (likely because the old homepage did some XML-related processing which probably fixed the bug). This bug is now fixed in nixos-render-docs.
+- Ported the anchorjs script from the old homepage (and an extra one to call it), which is responsible for adding the links to the headers in the manuals. The scripts were previously added to the end of the manual, but since nixos-render-docs doesn't support that, I adapted them to work with the scripts at the top of the manual.
+
+Note: the new stylesheets are not absolutely 1:1 with the old stylesheets, which relied on more stuff from the old homepage that I don't want to port over (mainly the custom fonts). In addition to that, I modified the stylesheets a bit to address this comment: https://github.com/NixOS/nixos-homepage/issues/1251#issuecomment-1996614285
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295847
+base-commit: d7c8de0802d15f4ebcc09171feef25f86d93a346

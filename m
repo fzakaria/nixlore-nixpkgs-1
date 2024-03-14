@@ -1,53 +1,78 @@
-From: "sergv" <sergv@users.noreply.github.com>
+From: "Sergey Vinokurov" <serg.foo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update Folding@home client to 8.3.7
-Date: Thu, 14 Mar 2024 00:35:58 +0000
-Message-ID: <295745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update Folding@home client to 8.3.7
+Date: Thu, 14 Mar 2024 00:35:59 +0000
+Message-ID: <295745.patch.9848c55163ae@nixpkgs.nixlore.dev>
+In-Reply-To: <295745@nixpkgs.nixlore.dev>
+References: <295745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295745/commits/9848c55163ae188bafb345a791e0e50447b8f2e3
 X-GitHub-Login: sergv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Depend re2, libevent during build sisnce 8.3.7 appears to link with
+them. Depend on git because client wan’t to know what revision it
+was built from.
 
-Depend re2, libevent during build sisnce 8.3.7 appears to link with them. Depend on git because client wan’t to know what revision it was built from.
-
-Add zlib and expat to FHS environment because some workunits depend on them and cause lots of rejections if those libraries are not available. Unfortunately they don’t appear to be bundled as part of work distribution.
-
-The updated package manages to run GPU workunits on my machine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add zlib and expat to FHS environment because some workunits depend on
+them and cause lots of rejections if those libraries are not
+available. Unfortunately they don’t appear to be bundled as part
+of work distribution.
 ---
+ .../science/misc/foldingathome/client.nix         | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295745
-base-commit: 57c88fe99d46c9ad8f3e14a51ffb8137b35e2cf1
+diff --git a/pkgs/applications/science/misc/foldingathome/client.nix b/pkgs/applications/science/misc/foldingathome/client.nix
+index 108dcc284ea9..6ff159cc54cb 100644
+--- a/pkgs/applications/science/misc/foldingathome/client.nix
++++ b/pkgs/applications/science/misc/foldingathome/client.nix
+@@ -3,18 +3,23 @@
+ , fetchFromGitHub
+ , ocl-icd
+ , openssl
++, re2
++, libevent
++, git
++, zlib
++, expat
+ , scons
+ , stdenv
+ , extraPkgs ? [ ]
+ }:
+ let
+-  version = "8.3.1";
++  version = "8.3.7";
+ 
+   cbangSrc = fetchFromGitHub {
+     owner = "cauldrondevelopmentllc";
+     repo = "cbang";
+     rev = "bastet-v${version}";
+-    hash = "sha256-cuyfJG5aDJ6e2SllxwKTViG0j8FWHvjcTaaBBtkgEdU=";
++    sha256 = "sha256-acAImItdkgo6PBFL6Vu/caIdcnvp/3VEW2lgVDgKy9g=";
+   };
+ 
+   fah-client = stdenv.mkDerivation {
+@@ -25,10 +30,10 @@ let
+       owner = "FoldingAtHome";
+       repo = "fah-client-bastet";
+       rev = "v${version}";
+-      hash = "sha256-Ztc2im4Xmk8f6GotGRgA5zDkcyQFnodUvroJVl+ApT4=";
++      sha256 = "sha256-d+LY/R4TAko+2e2W76KEBQ8fXj0hzzmBOm+c4tksXMA=";
+     };
+ 
+-    nativeBuildInputs = [ scons ];
++    nativeBuildInputs = [ scons re2 libevent git ];
+ 
+     buildInputs = [ openssl ];
+ 
+@@ -63,7 +68,7 @@ in
+ buildFHSEnv {
+   name = fah-client.name;
+ 
+-  targetPkgs = _: [ fah-client ocl-icd ] ++ extraPkgs;
++  targetPkgs = _: [ fah-client ocl-icd zlib expat ] ++ extraPkgs;
+ 
+   runScript = "/bin/fah-client";
+ 

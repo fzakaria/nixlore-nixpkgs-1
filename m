@@ -1,31 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] opentofu: update calls to substituteInPlace
-Date: Thu, 14 Mar 2024 17:25:01 +0000
-Message-ID: <295941.patch.252f8d342347@nixpkgs.nixlore.dev>
-In-Reply-To: <295941@nixpkgs.nixlore.dev>
-References: <295941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audion: init at 0.2.0
+Date: Thu, 14 Mar 2024 17:30:29 +0000
+Message-ID: <295939.c1997979939@nixpkgs.nixlore.dev>
+In-Reply-To: <295939@nixpkgs.nixlore.dev>
+References: <295939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295941/commits/252f8d3423479b53dda86716b78a089188dfd925
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295939#issuecomment-1997979939
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/opentofu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 295939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
-index a31de9d98703..2d9b07a3f88d 100644
---- a/pkgs/applications/networking/cluster/opentofu/default.nix
-+++ b/pkgs/applications/networking/cluster/opentofu/default.nix
-@@ -29,7 +29,7 @@ let
-     postConfigure = ''
-       # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
-       substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
--        --replace "/bin/stty" "${coreutils}/bin/stty"
-+        --replace-fail "/bin/stty" "${coreutils}/bin/stty"
-     '';
- 
-     nativeBuildInputs = [ installShellFiles ];
+  1 package built:
+
+- audion

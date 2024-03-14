@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.magika: init at 0.5.0
-Date: Thu, 14 Mar 2024 05:44:04 +0000
-Message-ID: <291462.c1996571862@nixpkgs.nixlore.dev>
-In-Reply-To: <291462@nixpkgs.nixlore.dev>
-References: <291462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3proxy: skip tests on Darwin
+Date: Thu, 14 Mar 2024 08:37:46 +0000
+Message-ID: <291117.c1996868369@nixpkgs.nixlore.dev>
+In-Reply-To: <291117@nixpkgs.nixlore.dev>
+References: <291117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291462#issuecomment-1996571862
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291117#issuecomment-1996868369
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.magika
+Thanks @wegank - applied and squashed.

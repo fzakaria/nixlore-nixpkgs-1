@@ -1,51 +1,61 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rime-japanese: init at 0-unstable-2023-08-02
-Date: Thu, 14 Mar 2024 10:50:49 +0000
-Message-ID: <295849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rime-japanese: init at 0-unstable-2023-08-02
+Date: Thu, 14 Mar 2024 10:50:50 +0000
+Message-ID: <295849.patch.40a4559adbfe@nixpkgs.nixlore.dev>
+In-Reply-To: <295849@nixpkgs.nixlore.dev>
+References: <295849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295849/commits/40a4559adbfedd3fc906881a5ea7c2debbe50241
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`rime-japanese` is an input schema for RIME that allows users to type Japanese.
-
-Fixes #295527 — my current RIME install is broken, and I couldn't test if it works myself, but it does build.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: lolbinarycat <dogedoge61+github@gmail.com>
 ---
+ pkgs/by-name/ri/rime-japanese/package.nix | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rime-japanese/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295849
-base-commit: a46ce186dd33f3badf0821c0258e9f22f4c510b6
+diff --git a/pkgs/by-name/ri/rime-japanese/package.nix b/pkgs/by-name/ri/rime-japanese/package.nix
+new file mode 100644
+index 000000000000..92c4db33eb95
+--- /dev/null
++++ b/pkgs/by-name/ri/rime-japanese/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++}:
++stdenvNoCC.mkDerivation {
++  pname = "rime-japanese";
++  version = "0-unstable-2023-08-02";
++
++  src = fetchFromGitHub {
++    owner = "gkovacs";
++    repo = "rime-japanese";
++    rev = "4c1e65135459175136f380e90ba52acb40fdfb2d";
++    hash = "sha256-/mIIyCu8V95ArKo/vIS3qAiD8InUmk8fAF/wejxRxGw=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D japanese.*.yaml -t $out/share/rime-data/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Layout for typing in Japanese with RIME";
++    homepage = "https://github.com/gkovacs/rime-japanese";
++
++    # Awaiting upstream response (gkovacs/rime-japanese#6)
++    # Packages are assumed unfree unless explicitly indicated otherwise
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ pluiedev ];
++    platforms = lib.platforms.all;
++  };
++}

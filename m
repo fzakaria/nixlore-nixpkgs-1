@@ -1,22 +1,19 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdal: use pytest-benchmark to disable benchmarks
-Date: Thu, 14 Mar 2024 14:34:39 +0000
-Message-ID: <295857.rc1524990996@nixpkgs.nixlore.dev>
-In-Reply-To: <295857.rc1524848726@nixpkgs.nixlore.dev>
-References: <295857@nixpkgs.nixlore.dev> <295857.rc1524848726@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 14:34:43 +0000
+Message-ID: <295857.c1997602322@nixpkgs.nixlore.dev>
+In-Reply-To: <295857@nixpkgs.nixlore.dev>
+References: <295857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295857#discussion_r1524990996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295857#issuecomment-1997602322
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -234,18 +234,19 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->    nativeInstallCheckInputs = with python3.pkgs; [
->      pytestCheckHook
-> +    pytest-benchmark
+> > @mweinelt , Wow, merged without any chance of review ?
+> 
+> I saw your upvote and interpreted it as you being okay with this change. Feel free to improve it.
 
-OK, thanks. For now, I can't find a better way thow to disable them either.
+OK, so it was misunderstanding then. I did thumbs-up for you to know that I see PR and will review it ASAP.

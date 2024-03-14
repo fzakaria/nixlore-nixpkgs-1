@@ -1,47 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 10.7.0 -> 10.7.1
-Date: Thu, 14 Mar 2024 08:49:34 +0000
-Message-ID: <295820.patch.2fc732dfa05b@nixpkgs.nixlore.dev>
-In-Reply-To: <295820@nixpkgs.nixlore.dev>
-References: <295820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.systembridgeconnector: 4.0.3 -> 4.0.4
+Date: Thu, 14 Mar 2024 08:49:42 +0000
+Message-ID: <295733.c1996891832@nixpkgs.nixlore.dev>
+In-Reply-To: <295733@nixpkgs.nixlore.dev>
+References: <295733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295820/commits/2fc732dfa05b874436b277e589ba46c12ec31231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295733#issuecomment-1996891832
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v10.7.0...v10.7.1
+Result of `nixpkgs-review pr 295733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v10.7.1
----
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index a91a74f08126..38c8813a301c 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "10.7.0";
-+  version = "10.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-D3/gOrn0iK+AbXOLJgbIz5ocaPl07eb9xVwvtsMrpQc=";
-+    hash = "sha256-i7XZXZuEZasW00HMpwyyS7pxI8hMrx6DZmp39sj1IyI=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-xiSOw027tIb8r54Z8s41PUN72TQ31xiIufyMLCo06ZM=";
-+  vendorHash = "sha256-B5wwA2S6LiMRBpM6fWaPVubKuOjkdYcffAssSbpLs48=";
- 
-   subPackages = [
-     "apps/cnspec"
+- home-assistant-component-tests.system_bridge
+
+  8 packages built:
+
+- python311Packages.systembridgeconnector
+- python311Packages.systembridgeconnector.dist
+- python311Packages.systembridgemodels
+- python311Packages.systembridgemodels.dist
+- python312Packages.systembridgeconnector
+- python312Packages.systembridgeconnector.dist
+- python312Packages.systembridgemodels
+- python312Packages.systembridgemodels.dist

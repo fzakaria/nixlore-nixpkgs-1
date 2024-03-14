@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "arduano" <arduano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
-Date: Thu, 14 Mar 2024 03:18:53 +0000
-Message-ID: <292338.rc1524151335@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 03:23:10 +0000
+Message-ID: <292338.rc1524153252@nixpkgs.nixlore.dev>
 In-Reply-To: <292338.rc1523227925@nixpkgs.nixlore.dev>
 References: <292338@nixpkgs.nixlore.dev> <292338.rc1523227925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#discussion_r1524151335
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#discussion_r1524153252
+X-GitHub-Login: arduano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # so that it can find the shared libraries it depends on.
 > +  # https://github.com/emilk/egui/issues/2486
 
-Hum, egui is a vendored dependency?
-If yes then you should make this fact a bit more clear.
+Should be updated

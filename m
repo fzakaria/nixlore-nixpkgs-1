@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgbinder: 1.1.37 -> 1.1.38
-Date: Thu, 14 Mar 2024 01:53:41 +0000
-Message-ID: <295772.patch.2d31e9a6c989@nixpkgs.nixlore.dev>
-In-Reply-To: <295772@nixpkgs.nixlore.dev>
-References: <295772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Thu, 14 Mar 2024 01:53:50 +0000
+Message-ID: <295557.rc1524106911@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.rc1523321709@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.rc1523321709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295772/commits/2d31e9a6c989f329c659b96d416f0c436879870f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1524106911
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgbinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -1,21 +1,5 @@
+> [...]
+> -#
+> -# The original intent was that bootstrap-tools specified LLVM 11
+> -# exhaustively but it didn't. That should be rectified with this
+> -# PR. As to why stick with 11? That's just to keep the
+> -# bootstrap-tools unchanged.
+> -#
+> -# https://github.com/NixOS/nixpkgs/pull/267058/files#r1390889848
+> -, overlays ? [(self: super: { llvmPackages = super.llvmPackages_11; })]
 
-diff --git a/pkgs/development/libraries/libgbinder/default.nix b/pkgs/development/libraries/libgbinder/default.nix
-index c0f4577078e2..3f30a443e094 100644
---- a/pkgs/development/libraries/libgbinder/default.nix
-+++ b/pkgs/development/libraries/libgbinder/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgbinder";
--  version = "1.1.37";
-+  version = "1.1.38";
- 
-   src = fetchFromGitHub {
-     owner = "mer-hybris";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/XxWOaT2f6+0apv0NzMsPoYBf3GLuaXyPkmTMTDtOes=";
-+    sha256 = "sha256-k5oCwi1KvyRVawH0d4Kp+MCxkymAtl6zVk7DVRXFVMg=";
-   };
- 
-   outputs = [ "out" "dev" ];
+FWIW: https://github.com/NixOS/nixpkgs/pull/295767  workaround to fix stdenvBootstrapTools on staging-next.

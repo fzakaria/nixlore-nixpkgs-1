@@ -1,15 +1,15 @@
-From: "SyntaxualSugar" <SyntaxualSugar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stl-thumb-kde
-Date: Thu, 14 Mar 2024 19:22:48 +0000
-Message-ID: <295436.c1998247616@nixpkgs.nixlore.dev>
-In-Reply-To: <295436@nixpkgs.nixlore.dev>
-References: <295436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.25.4 -> 2.22.3
+Date: Thu, 14 Mar 2024 19:25:55 +0000
+Message-ID: <295098.merged.1710444355@nixpkgs.nixlore.dev>
+In-Reply-To: <295098@nixpkgs.nixlore.dev>
+References: <295098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295436#issuecomment-1998247616
-X-GitHub-Login: SyntaxualSugar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you could thumb up 292685 and [233835](https://github.com/NixOS/nixpkgs/issues/233835), that might help draw attention to the request for stl-thumb.
+Merged into master as 6ad10aa4edafc2867941503351fd938da2234118.

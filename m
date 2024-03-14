@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
-Date: Thu, 14 Mar 2024 02:46:24 +0000
-Message-ID: <293730.c1996293439@nixpkgs.nixlore.dev>
-In-Reply-To: <293730@nixpkgs.nixlore.dev>
-References: <293730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-6_0: add patch to fix broken build
+Date: Thu, 14 Mar 2024 08:20:24 +0000
+Message-ID: <293556.c1996827017@nixpkgs.nixlore.dev>
+In-Reply-To: <293556@nixpkgs.nixlore.dev>
+References: <293556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-1996293439
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293556#issuecomment-1996827017
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3627
+Thanks so much for fixing this @f2k1de! This bugged me for weeks and I couldn't fix it because of the long build/debug cycles on mongodb. Really, this made my day :heart:.

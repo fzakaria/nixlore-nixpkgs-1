@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiomisc: 17.4.1 -> 17.5.2
-Date: Thu, 14 Mar 2024 06:52:39 +0000
-Message-ID: <295793.merged.1710399159@nixpkgs.nixlore.dev>
-In-Reply-To: <295793@nixpkgs.nixlore.dev>
-References: <295793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: add gleam
+Date: Thu, 14 Mar 2024 06:53:48 +0000
+Message-ID: <295805.c1996663190@nixpkgs.nixlore.dev>
+In-Reply-To: <295805@nixpkgs.nixlore.dev>
+References: <295805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295793
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295805#issuecomment-1996663190
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bd9c15b07e35e32e156af1af4ad7f132d9ac27b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3628

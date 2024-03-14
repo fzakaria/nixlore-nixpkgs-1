@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on i686-linux & fix eval on armv7l-linux
-Date: Thu, 14 Mar 2024 12:58:58 +0000
-Message-ID: <295678.rc1524820059@nixpkgs.nixlore.dev>
-In-Reply-To: <295678.rc1524802258@nixpkgs.nixlore.dev>
-References: <295678@nixpkgs.nixlore.dev> <295678.rc1524802258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: use pytest-benchmark to disable benchmarks
+Date: Thu, 14 Mar 2024 12:59:24 +0000
+Message-ID: <295857.merged.1710421164@nixpkgs.nixlore.dev>
+In-Reply-To: <295857@nixpkgs.nixlore.dev>
+References: <295857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1524820059
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295857
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-> @@ -44,12 +44,15 @@ stdenv.mkDerivation rec {
-> [...]
->    meta = with lib; {
->      homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
->      description = "A more Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
->      license = licenses.bsd3;
-> -    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
-> -    # x86-32 disabled due to https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
-> -    platforms = intersectLists platforms.unix (platforms.aarch64 ++ platforms.mips ++ platforms.riscv ++ platforms.x86_64);
-> +    platforms = platforms.unix;
-
-I guess that means all the BE platforms are broken, which could also mean mips (non-el)?
+Merged into staging-next as ce1252016acff0611c85795003e7e926c7828aed.

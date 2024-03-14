@@ -1,19 +1,28 @@
-From: "rafameou" <rafameou@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
-Date: Thu, 14 Mar 2024 01:29:19 +0000
-Message-ID: <292338.c1996229216@nixpkgs.nixlore.dev>
-In-Reply-To: <292338@nixpkgs.nixlore.dev>
-References: <292338@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 03:18:53 +0000
+Message-ID: <292338.rc1524151335@nixpkgs.nixlore.dev>
+In-Reply-To: <292338.rc1523227925@nixpkgs.nixlore.dev>
+References: <292338@nixpkgs.nixlore.dev> <292338.rc1523227925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#issuecomment-1996229216
-X-GitHub-Login: rafameou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#discussion_r1524151335
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 292338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gp/gpustat/package.nix b/pkgs/by-name/gp/gpustat/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +    cp $src/assets/gpustat.desktop $out/share/applications
+> +    cp $src/assets/icon_* $out/share/pixmaps
+> +  '';
+> +
+> +  # Wrap the program in a script that sets the LD_LIBRARY_PATH environment variable
+> +  # so that it can find the shared libraries it depends on.
+> +  # https://github.com/emilk/egui/issues/2486
 
-  1 package built:
-
-- gpustat
+Hum, egui is a vendored dependency?
+If yes then you should make this fact a bit more clear.

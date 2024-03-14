@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Thu, 14 Mar 2024 23:30:30 +0000
-Message-ID: <295279.rc1525598236@nixpkgs.nixlore.dev>
-In-Reply-To: <295279.rc1525156901@nixpkgs.nixlore.dev>
-References: <295279@nixpkgs.nixlore.dev> <295279.rc1525156901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glider: init at 0.16.3
+Date: Thu, 14 Mar 2024 23:59:21 +0000
+Message-ID: <295219.rc1525612592@nixpkgs.nixlore.dev>
+In-Reply-To: <295219.patch.e0a91b293b73@nixpkgs.nixlore.dev>
+References: <295219@nixpkgs.nixlore.dev> <295219.patch.e0a91b293b73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1525598236
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295219#discussion_r1525612592
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -1,20 +1,109 @@
-> [...]
-> +  default
-> +  example
-> +  relatedPackages
-> +  ```
-> +
-> +  ## optionsDocBook
-> +
-> +  deprecated since 23.11 and will be removed in 24.05.
+> diff --git a/pkgs/by-name/gl/glider/package.nix b/pkgs/by-name/gl/glider/package.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +buildGoModule rec{
 
-@pennae If you make a PR for that I'll review it :)
+```suggestion
+buildGoModule rec {
+```
+
+i've never seen a package that didn't put a space after `rec`, probably best to keep formatting in line with the rest of nixpkgs.

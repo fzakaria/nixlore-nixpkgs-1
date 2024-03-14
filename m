@@ -1,30 +1,22 @@
-From: "rodarima" <rodarima@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic: Pass hostPlatform.gcc attribute
-Date: Wed, 13 Mar 2024 08:43:06 +0000
-Message-ID: <283460.rc1522767168@nixpkgs.nixlore.dev>
-In-Reply-To: <283460.rc1467698839@nixpkgs.nixlore.dev>
-References: <283460@nixpkgs.nixlore.dev> <283460.rc1467698839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel_6: 6.4.0 -> 6.5.0
+Date: Thu, 14 Mar 2024 07:05:52 +0000
+Message-ID: <283480.c1996698901@nixpkgs.nixlore.dev>
+In-Reply-To: <283480@nixpkgs.nixlore.dev>
+References: <283480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283460#discussion_r1522767168
-X-GitHub-Login: rodarima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283480#issuecomment-1996698901
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -272,8 +272,10 @@ let
->            if stdenv.isLinux
->            then makeMuslParsedPlatform stdenv.hostPlatform.parsed
->            else stdenv.hostPlatform.parsed;
-> -      } // lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") {
-> -        gcc.abi = "elfv2";
-> +        gcc = (lib.optionalAttrs (stdenv.hostPlatform ? gcc) stdenv.hostPlatform.gcc) //
-> +          lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") {
-> +            abi = "elfv2";
-
-Is this better? It will override `abi = "elfv2"` when provided in `stdenv.hostPlatform.gcc.abi`:
-```nix
-gcc = lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; } //
-  (lib.optionalAttrs (stdenv.hostPlatform ? gcc) stdenv.hostPlatform.gcc);
+Now, the builds on Darwin aarch64 and x86_64 are failing as follows, respectively:
 ```
+error: a 'aarch64-linux' with features {} is required to build '/nix/store/9jda53vr01g2ma3kp0n46cn4m9s8gsh8-append-initrd-secrets.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
+```
+```
+error: a 'x86_64-linux' with features {} is required to build '/nix/store/rsjmz848mv48kil2s92vnzy4n7q53rcz-builder.pl.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
+```
+What gives? Especially that for the x86_64-darwin build, the error mentions that it actually is an aarch64 machine is quite a bit surprising. But at least this would explain Bazel test failures I have seen before where it would fail because it was looking for a cc-compiler-darwin-aarch64 but the local-config-cc only configured a cc toolchain for x86-64_darwin...

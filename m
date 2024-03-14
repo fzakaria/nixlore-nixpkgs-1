@@ -1,17 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: fix the bug of wrong url in the generated nix file when base url does not have trailing slash
-Date: Thu, 14 Mar 2024 20:06:24 +0000
-Message-ID: <295812.r1937625977@nixpkgs.nixlore.dev>
-In-Reply-To: <295812@nixpkgs.nixlore.dev>
-References: <295812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.61 -> 1.34.62
+Date: Thu, 14 Mar 2024 20:06:31 +0000
+Message-ID: <295936.merged.1710446791@nixpkgs.nixlore.dev>
+In-Reply-To: <295936@nixpkgs.nixlore.dev>
+References: <295936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295812#pullrequestreview-1937625977
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295936
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Merged into master as 2e1874d3351154559b9ed27712560d5b3916dc04.

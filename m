@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.onnx: add patches for CVE-2024-27318 & CVE-2024-27319
-Date: Thu, 14 Mar 2024 20:00:59 +0000
-Message-ID: <295952.closed.1710446459@nixpkgs.nixlore.dev>
-In-Reply-To: <295952@nixpkgs.nixlore.dev>
-References: <295952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.niaarm: 0.3.7 -> 0.3.8
+Date: Thu, 14 Mar 2024 20:02:21 +0000
+Message-ID: <295937.r1937619251@nixpkgs.nixlore.dev>
+In-Reply-To: <295937@nixpkgs.nixlore.dev>
+References: <295937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295952
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295937#pullrequestreview-1937619251
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: firefly-cpp <firefly-cpp@users.noreply.github.com>

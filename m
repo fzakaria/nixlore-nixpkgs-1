@@ -1,89 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bradkwadsworth-mw" <bradkwadsworth-mw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ttn-client: init at 0.0.3
-Date: Thu, 14 Mar 2024 16:10:45 +0000
-Message-ID: <295923.patch.367ff623c791@nixpkgs.nixlore.dev>
-In-Reply-To: <295923@nixpkgs.nixlore.dev>
-References: <295923@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_kpt_0.39.3_=E2=86=92_v1.0.0-beta.49?=
+Date: Thu, 14 Mar 2024 16:11:06 +0000
+Message-ID: <295924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295923/commits/367ff623c791e720f07cb1eaa19a39a67bc76bae
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295924
+X-GitHub-Login: bradkwadsworth-mw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to fetch/receive and parse uplink messages from The Thinks Network
+- Package name: kpt
+- Latest released version: v1.0.0-beta.49
+- Current version on the unstable channel: 0.39.3
+- Current version on the stable/release channel: 0.39.3
 
-https://github.com/angelnu/thethingsnetwork_python_client
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@mikefaille 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- .../python-modules/ttn-client/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/ttn-client/default.nix
 
-diff --git a/pkgs/development/python-modules/ttn-client/default.nix b/pkgs/development/python-modules/ttn-client/default.nix
-new file mode 100644
-index 000000000000..ada7cc390b69
---- /dev/null
-+++ b/pkgs/development/python-modules/ttn-client/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ttn-client";
-+  version = "0.0.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "angelnu";
-+    repo = "thethingsnetwork_python_client";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-oHGv9huk400nPl4ytV8uxzK7eENpoBHt8uFjD2Ck67w=";
-+  };
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "ttn_client"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to fetch/receive and parse uplink messages from The Thinks Network";
-+    homepage = "https://github.com/angelnu/thethingsnetwork_python_client";
-+    changelog = "https://github.com/angelnu/thethingsnetwork_python_client/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 377d5e2587d1..336a89dade51 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15000,6 +15000,8 @@ self: super: with self; {
- 
-   ttls = callPackage ../development/python-modules/ttls { };
- 
-+  ttn-client = callPackage ../development/python-modules/ttn-client { };
-+
-   ttp = callPackage ../development/python-modules/ttp { };
- 
-   ttp-templates = callPackage ../development/python-modules/ttp-templates { };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295924

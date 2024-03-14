@@ -1,49 +1,76 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
-Date: Thu, 14 Mar 2024 23:01:17 +0000
-Message-ID: <296009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] proton-ge-bin: init at init at 9-1
+Date: Thu, 14 Mar 2024 23:01:18 +0000
+Message-ID: <296009.patch.1b42f2ffbf5c@nixpkgs.nixlore.dev>
+In-Reply-To: <296009@nixpkgs.nixlore.dev>
+References: <296009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009/commits/1b42f2ffbf5c12044b9792a77f5828f6877ccae1
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Alternative to https://github.com/NixOS/nixpkgs/pull/295785
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Shawn8901 <huntdionysos@gmx.net>
 ---
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 50 +++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/pr/proton-ge-bin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296009
-base-commit: d211b80d2944a41899a6ab24009d9729cca05e49
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+new file mode 100644
+index 000000000000..1002a549cbcd
+--- /dev/null
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, writeScript
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "proton-ge-bin";
++  version = "GE-Proton9-1";
++
++  src = fetchurl {
++    url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
++    hash = "sha256-wCIffeayOy3kEwmIKB7e+NrliuSpKXoVYC334fxVB3U=";
++  };
++
++  buildCommand = ''
++    runHook preBuild
++    mkdir -p $out/{bin,opt}
++    tar -C $out/opt --strip=1 -x -f $src
++    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
++    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
++    substituteInPlace $out/bin/compatibilitytool.vdf \
++      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
++    runHook postBuild
++  '';
++
++  /*
++    We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
++    that contains both. Sometimes upstream pushes the tags but the Github releases don't get created due to
++    CI errors. Last time this happened was on 8-33, where a tag was created but no releases were created.
++    As of 2024-03-13, there have been no announcements indicating that the CI has been fixed, and thus
++    we avoid nix-update-script and use our own update script instead.
++    See: <https://github.com/NixOS/nixpkgs/pull/294532#issuecomment-1987359650>
++  */
++  passthru.updateScript = writeScript "update-proton-ge" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl jq common-updater-scripts
++    repo="https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases"
++    version="$(curl -sL "$repo" | jq 'map(select(.prerelease == false)) | .[0].tag_name' --raw-output)"
++    update-source-version proton-ge-bin "$version"
++  '';
++
++  meta = {
++    description = "Compatibility tool for Steam Play based on Wine and additional components";
++    homepage = "https://github.com/GloriousEggroll/proton-ge-custom";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ NotAShelf shawn8901 ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++})

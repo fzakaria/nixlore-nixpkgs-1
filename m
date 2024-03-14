@@ -1,31 +1,33 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] bicpl: change license to hpndUc
-Date: Thu, 14 Mar 2024 21:58:35 +0000
-Message-ID: <295997.patch.4de5cc5aab11@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] bront_fonts: change license to bitstreamVera and ufl
+Date: Thu, 14 Mar 2024 21:58:36 +0000
+Message-ID: <295997.patch.178c7f61da4e@nixpkgs.nixlore.dev>
 In-Reply-To: <295997@nixpkgs.nixlore.dev>
 References: <295997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997/commits/4de5cc5aab113e9d01455abb5c565a75c1f5ee18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997/commits/178c7f61da4e1271a00de5b41354ad5489293332
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found at https://github.com/BIC-MNI/bicpl/blob/master/COPYING
+found at https://github.com/chrismwendt/bront/blob/master/DejaVuSansMono-LICENSE.txt
+and https://github.com/chrismwendt/bront/blob/master/UbuntuMono-LICENSE.txt
 ---
- pkgs/development/libraries/science/biology/bicpl/default.nix | 2 +-
+ pkgs/data/fonts/bront/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
-index 5cf63e342242..c15689aa606a 100644
---- a/pkgs/development/libraries/science/biology/bicpl/default.nix
-+++ b/pkgs/development/libraries/science/biology/bicpl/default.nix
-@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
-     description = "Brain Imaging Centre programming library";
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = platforms.unix;
--    license   = licenses.free;
-+    license   = with licenses; [ hpndUc gpl3Plus ];
+diff --git a/pkgs/data/fonts/bront/default.nix b/pkgs/data/fonts/bront/default.nix
+index d21c820f127b..36e6adb380df 100644
+--- a/pkgs/data/fonts/bront/default.nix
++++ b/pkgs/data/fonts/bront/default.nix
+@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation {
+     description = "Bront Fonts";
+     longDescription = "Ubuntu Mono Bront and DejaVu Sans Mono Bront fonts.";
+     homepage = "https://github.com/chrismwendt/bront";
+-    license = licenses.free;
++    license = with licenses; [ bitstreamVera ufl ];
+     platforms = platforms.all;
+     maintainers = [ maintainers.grburst ];
    };
- }

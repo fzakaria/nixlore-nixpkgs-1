@@ -1,53 +1,113 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] exiftool: 12.70 -> 12.80, add passthru.{tests.version,updateScript}
-Date: Thu, 14 Mar 2024 23:05:39 +0000
-Message-ID: <296010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] exiftool: move to pkgs/development/perl-modules
+Date: Thu, 14 Mar 2024 23:05:40 +0000
+Message-ID: <296010.patch.9e0b98c30994@nixpkgs.nixlore.dev>
+In-Reply-To: <296010@nixpkgs.nixlore.dev>
+References: <296010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296010/commits/9e0b98c30994d350c4705deb66abce632e2e44ee
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Update package to latest version: https://github.com/exiftool/exiftool/compare/12.70...12.78
-* Moved package to dedicated pkgs/development/perl-modules/ImageExifTool folder
-  * I know this is not common for Perl packages to be located in this folder, but it is required to be able to add update script and tests because update scripts requires packages to be in their own dedicated file
-* Added passthru.updateScript to update package with maintainers/scripts/update.nix
-* Added passthru.tests.version to test final binary
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../perl-modules/ImageExifTool/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/perl-packages.nix              | 35 +---------------
+ 2 files changed, 42 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/perl-modules/ImageExifTool/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296010
-base-commit: 392c0a7c854b68b3e774e98aa6d96bcf37698fea
+diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
+new file mode 100644
+index 000000000000..67fc8318a7be
+--- /dev/null
++++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, buildPerlPackage
++, fetchurl
++, shortenPerlShebang
++}:
++
++buildPerlPackage rec {
++  pname = "Image-ExifTool";
++  version = "12.70";
++
++  src = fetchurl {
++    url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
++    hash = "sha256-TLJSJEXMPj870TkExq6uraX8Wl4kmNerrSlX3LQsr/4=";
++  };
++
++  nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    shortenPerlShebang $out/bin/exiftool
++  '';
++
++  meta = {
++    description = "A tool to read, write and edit EXIF meta information";
++    longDescription = ''
++      ExifTool is a platform-independent Perl library plus a command-line
++      application for reading, writing and editing meta information in a wide
++      variety of files. ExifTool supports many different metadata formats
++      including EXIF, GPS, IPTC, XMP, JFIF, GeoTIFF, ICC Profile, Photoshop
++      IRB, FlashPix, AFCP and ID3, as well as the maker notes of many digital
++      cameras by Canon, Casio, DJI, FLIR, FujiFilm, GE, GoPro, HP,
++      JVC/Victor, Kodak, Leaf, Minolta/Konica-Minolta, Motorola, Nikon,
++      Nintendo, Olympus/Epson, Panasonic/Leica, Pentax/Asahi, Phase One,
++      Reconyx, Ricoh, Samsung, Sanyo, Sigma/Foveon and Sony.
++    '';
++    homepage = "https://exiftool.org/";
++    changelog = "https://exiftool.org/history.html";
++    license = with lib.licenses; [ gpl1Plus /* or */ artistic2 ];
++    maintainers = with lib.maintainers; [ kiloreux anthonyroussel ];
++    mainProgram = "exiftool";
++  };
++}
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 718153801014..b3e5f90696e1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13205,40 +13205,7 @@ with self; {
+     };
+   };
+ 
+-  ImageExifTool = buildPerlPackage rec {
+-    pname = "Image-ExifTool";
+-    version = "12.70";
+-
+-    src = fetchurl {
+-      url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
+-      hash = "sha256-TLJSJEXMPj870TkExq6uraX8Wl4kmNerrSlX3LQsr/4=";
+-    };
+-
+-    nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
+-    postInstall = lib.optionalString stdenv.isDarwin ''
+-      shortenPerlShebang $out/bin/exiftool
+-    '';
+-
+-    meta = {
+-      description = "A tool to read, write and edit EXIF meta information";
+-      longDescription = ''
+-        ExifTool is a platform-independent Perl library plus a command-line
+-        application for reading, writing and editing meta information in a wide
+-        variety of files. ExifTool supports many different metadata formats
+-        including EXIF, GPS, IPTC, XMP, JFIF, GeoTIFF, ICC Profile, Photoshop
+-        IRB, FlashPix, AFCP and ID3, as well as the maker notes of many digital
+-        cameras by Canon, Casio, DJI, FLIR, FujiFilm, GE, GoPro, HP,
+-        JVC/Victor, Kodak, Leaf, Minolta/Konica-Minolta, Motorola, Nikon,
+-        Nintendo, Olympus/Epson, Panasonic/Leica, Pentax/Asahi, Phase One,
+-        Reconyx, Ricoh, Samsung, Sanyo, Sigma/Foveon and Sony.
+-      '';
+-      homepage = "https://exiftool.org/";
+-      changelog = "https://exiftool.org/history.html";
+-      license = with lib.licenses; [ gpl1Plus /* or */ artistic2 ];
+-      maintainers = with maintainers; [ kiloreux anthonyroussel ];
+-      mainProgram = "exiftool";
+-    };
+-  };
++  ImageExifTool = callPackage ../development/perl-modules/ImageExifTool { };
+ 
+   Inline = buildPerlPackage {
+     pname = "Inline";

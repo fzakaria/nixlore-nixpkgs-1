@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.75.0 -> 0.75.2
-Date: Thu, 14 Mar 2024 10:36:39 +0000
-Message-ID: <295838.merged.1710412599@nixpkgs.nixlore.dev>
-In-Reply-To: <295838@nixpkgs.nixlore.dev>
-References: <295838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: init at init at 9-1
+Date: Thu, 14 Mar 2024 10:40:16 +0000
+Message-ID: <295785.rc1524622816@nixpkgs.nixlore.dev>
+In-Reply-To: <295785.rc1524227440@nixpkgs.nixlore.dev>
+References: <295785@nixpkgs.nixlore.dev> <295785.rc1524227440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295838
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295785#discussion_r1524622816
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b97c01386f469f0e0c983fe61ec26cc7bb916ce.
+> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  buildCommand = ''
+> +    runHook preBuild
+> +    mkdir -p $out/{bin,opt}
+> +    tar -C $out/opt --strip=1 -x -f $src
+> +    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
+> +    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
+> +    substituteInPlace $out/bin/compatibilitytool.vdf \
+> +      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
+
+What do you think of option 2.?

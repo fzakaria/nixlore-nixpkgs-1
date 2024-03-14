@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `libsForQt5.xp-pen-deco-01-v2-driver` src url wrong
-Date: Mon, 11 Mar 2024 21:39:03 +0000
-Message-ID: <266416.closed.1710193143@nixpkgs.nixlore.dev>
-In-Reply-To: <266416@nixpkgs.nixlore.dev>
-References: <266416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simp_le: 0.17.0 -> 0.20.0
+Date: Thu, 14 Mar 2024 15:23:09 +0000
+Message-ID: <266533.c1997712675@nixpkgs.nixlore.dev>
+In-Reply-To: <266533@nixpkgs.nixlore.dev>
+References: <266533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266416
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266533#issuecomment-1997712675
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mweinelt anything else needed on this PR? The package currently doesn't build on both 23.11 and unstable.

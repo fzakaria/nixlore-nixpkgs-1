@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: refactor
-Date: Thu, 14 Mar 2024 13:40:31 +0000
-Message-ID: <286380.rc1524900019@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 15:19:33 +0000
+Message-ID: <286380.rc1525066689@nixpkgs.nixlore.dev>
 In-Reply-To: <286380.rc1524736969@nixpkgs.nixlore.dev>
 References: <286380@nixpkgs.nixlore.dev> <286380.rc1524736969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1524900019
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1525066689
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    });
 >    };
 
-You *should* probably be using relative paths in the working directory of the phases to reach the files you want. All derivations defined in `srcs` get symlinked to the build environment
+That's correct; I've seen other packages do similar; but they either `cp` everything, or fetch the stuff into a variable prior and use `${some-src.name}/` to access its directory.
+
+When I try running `ls` within the `installPhase`, I just get `env-vars/` which I assume is just the env being setup in that dir. Not sure how to access the sources there without doing `srcs[0]` which is inconsistent in my case.

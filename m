@@ -1,38 +1,53 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.openusd: setuptools is only needed for build
-Date: Thu, 14 Mar 2024 23:33:12 +0000
-Message-ID: <296016.patch.35b335fe0773@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] openusd: init as python3Packages.openusd but with executables
+Date: Thu, 14 Mar 2024 23:33:13 +0000
+Message-ID: <296016.patch.108ce1896eab@nixpkgs.nixlore.dev>
 In-Reply-To: <296016@nixpkgs.nixlore.dev>
 References: <296016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296016/commits/35b335fe0773bdcfcc2781f3aa7de4481ae91e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296016/commits/108ce1896eabd6526bae91d3fcc5806e67cf812e
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Disable building these executables when obtaining via python3*Packages,
+as most likely one is using that for the libraries instead, massively
+reducing build times and closure size for such use cases.
 ---
- pkgs/development/python-modules/openusd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/openusd/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                     | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
-index c8c6590f4098..b2bd04cb910f 100644
+index b2bd04cb910f..f10ef51b99d8 100644
 --- a/pkgs/development/python-modules/openusd/default.nix
 +++ b/pkgs/development/python-modules/openusd/default.nix
-@@ -84,6 +84,7 @@ buildPythonPackage rec {
-     [
-       cmake
-       ninja
-+      setuptools
-     ]
-     ++ lib.optionals withDocs [
-       git
-@@ -125,7 +126,6 @@ buildPythonPackage rec {
-       jinja2
-       numpy
-       pyopengl
--      setuptools
-     ]
-     ++ lib.optionals (withTools || withUsdView) [
-       pyside-tools-uic
+@@ -33,8 +33,8 @@
+   tbb,
+   withDocs ? false,
+   withOsl ? true,
+-  withTools ? true,
+-  withUsdView ? true,
++  withTools ? false,
++  withUsdView ? false,
+   writeShellScriptBin,
+ }:
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ed2913b7680..0de9fa755d4e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2001,6 +2001,11 @@ with pkgs;
+ 
+   openbugs = pkgsi686Linux.callPackage ../applications/science/machine-learning/openbugs { };
+ 
++  openusd = python3Packages.openusd.override {
++    withTools = true;
++    withUsdView = true;
++  };
++
+   osquery = callPackage ../tools/system/osquery { };
+ 
+   paperview = callPackage ../tools/X11/paperview { };

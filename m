@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] ungoogled-chromium: 122.0.6261.111-1 -> 122.0.6261.128-1
-Date: Thu, 14 Mar 2024 19:53:06 +0000
-Message-ID: <295928.merged.1710445986@nixpkgs.nixlore.dev>
-In-Reply-To: <295928@nixpkgs.nixlore.dev>
-References: <295928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] brave: 1.63.169 -> 1.63.174
+Date: Thu, 14 Mar 2024 19:54:23 +0000
+Message-ID: <295947.r1937606398@nixpkgs.nixlore.dev>
+In-Reply-To: <295947@nixpkgs.nixlore.dev>
+References: <295947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295928
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295947#pullrequestreview-1937606398
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 30333156742786a60dfa553e8a560c32eb045ab5.
+Approved.
+
+LGTM. Did some quick browsing and streamed some music.
+
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>

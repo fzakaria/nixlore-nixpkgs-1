@@ -1,20 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qdirstat: add myself as maintainer
-Date: Thu, 14 Mar 2024 21:51:14 +0000
-Message-ID: <295577.rc1525526104@nixpkgs.nixlore.dev>
-In-Reply-To: <295577.rc1523271007@nixpkgs.nixlore.dev>
-References: <295577@nixpkgs.nixlore.dev> <295577.rc1523271007@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 21:51:45 +0000
+Message-ID: <295577.merged.1710453105@nixpkgs.nixlore.dev>
+In-Reply-To: <295577@nixpkgs.nixlore.dev>
+References: <295577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295577#discussion_r1525526104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295577
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdirstat/package.nix b/pkgs/by-name/qd/qdirstat/package.nix
-> @@ -51,7 +54,7 @@ mkDerivation {
->      description = "Graphical disk usage analyzer";
->      homepage = src.meta.homepage;
-
-We can do that eventually, we just don't need to add more occurrences of it.
+Merged into master as fc897fc0184345c3b909e6f3be80ca582f5bf125.

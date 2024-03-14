@@ -1,20 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencomposite: unstable-2024-02-16 -> unstable-2024-03-04
-Date: Thu, 14 Mar 2024 09:01:16 +0000
-Message-ID: <295796.c1996922645@nixpkgs.nixlore.dev>
-In-Reply-To: <295796@nixpkgs.nixlore.dev>
-References: <295796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hahomematic: 2024.3.0 -> 2024.3.1
+Date: Thu, 14 Mar 2024 09:07:13 +0000
+Message-ID: <295826.c1996952838@nixpkgs.nixlore.dev>
+In-Reply-To: <295826@nixpkgs.nixlore.dev>
+References: <295826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295796#issuecomment-1996922645
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295826#issuecomment-1996952838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 295826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  4 packages built:
 
-- opencomposite
-- opencomposite-helper
+- python311Packages.hahomematic
+- python311Packages.hahomematic.dist
+- python312Packages.hahomematic
+- python312Packages.hahomematic.dist

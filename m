@@ -1,51 +1,87 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "Stzx" <silence.m@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry: fix DM option and user conflict
-Date: Thu, 14 Mar 2024 14:01:18 +0000
-Message-ID: <295891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry: fix DM option and user conflict
+Date: Thu, 14 Mar 2024 14:01:19 +0000
+Message-ID: <295891.patch.8bf5cc266685@nixpkgs.nixlore.dev>
+In-Reply-To: <295891@nixpkgs.nixlore.dev>
+References: <295891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295891/commits/8bf5cc266685eda1269846bd31e92abf23a8bab8
 X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Option that are not marked as `mkDefault` will result in the user not being able to directly modify the `programs.gnupg.agent.pinentryPackage`
-
-> error: The option `programs.gnupg.agent.pinentryPackage' is defined multiple times while it's expected to be unique.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/desktop-managers/plasma6.nix     | 2 +-
+ nixos/modules/services/x11/desktop-managers/deepin.nix  | 2 +-
+ nixos/modules/services/x11/desktop-managers/lxqt.nix    | 2 +-
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
+ nixos/modules/services/x11/desktop-managers/xfce.nix    | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295891
-base-commit: c9be2672ed591e51f2399bb77f4fc819e2ce1063
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index 1710d28954d6..1cb7a7ea778b 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -215,7 +215,7 @@ in {
+       serif = ["Noto Serif"];
+     };
+ 
+-    programs.gnupg.agent.pinentryPackage = pkgs.pinentry-qt;
++    programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
+     programs.ssh.askPassword = mkDefault "${kdePackages.ksshaskpass.out}/bin/ksshaskpass";
+ 
+     # Enable helpful DBus services.
+diff --git a/nixos/modules/services/x11/desktop-managers/deepin.nix b/nixos/modules/services/x11/desktop-managers/deepin.nix
+index e6f221201013..902e3a9317dd 100644
+--- a/nixos/modules/services/x11/desktop-managers/deepin.nix
++++ b/nixos/modules/services/x11/desktop-managers/deepin.nix
+@@ -66,7 +66,7 @@ in
+       services.upower.enable = mkDefault config.powerManagement.enable;
+       networking.networkmanager.enable = mkDefault true;
+       programs.dconf.enable = mkDefault true;
+-      programs.gnupg.agent.pinentryPackage = pkgs.pinentry-qt;
++      programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
+ 
+       fonts.packages = with pkgs; [ noto-fonts ];
+       xdg.mime.enable = true;
+diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+index d3bdc4326a90..3d02deba6fc7 100644
+--- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
++++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+@@ -62,7 +62,7 @@ in
+     # Link some extra directories in /run/current-system/software/share
+     environment.pathsToLink = [ "/share" ];
+ 
+-    programs.gnupg.agent.pinentryPackage = pkgs.pinentry-qt;
++    programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
+ 
+     # virtual file systems support for PCManFM-QT
+     services.gvfs.enable = true;
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index c884b4487e24..f516a29fb5db 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -336,7 +336,7 @@ in
+         serif = [ "Noto Serif" ];
+       };
+ 
+-      programs.gnupg.agent.pinentryPackage = pkgs.pinentry-qt;
++      programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
+       programs.ssh.askPassword = mkDefault "${pkgs.plasma5Packages.ksshaskpass.out}/bin/ksshaskpass";
+ 
+       # Enable helpful DBus services.
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 6bc964f4c6ed..3ba27b201507 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -131,7 +131,7 @@ in
+         xfdesktop
+       ] ++ optional cfg.enableScreensaver xfce4-screensaver) excludePackages;
+ 
+-    programs.gnupg.agent.pinentryPackage = pkgs.pinentry-gtk2;
++    programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-gtk2;
+     programs.xfconf.enable = true;
+     programs.thunar.enable = true;
+ 

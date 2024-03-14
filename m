@@ -1,30 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Thu, 14 Mar 2024 16:21:11 +0000
-Message-ID: <295279.rc1525162191@nixpkgs.nixlore.dev>
-In-Reply-To: <295279.patch.add1d2b6e045@nixpkgs.nixlore.dev>
-References: <295279@nixpkgs.nixlore.dev> <295279.patch.add1d2b6e045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipinfo: 3.3.0 -> 3.3.1
+Date: Thu, 14 Mar 2024 16:21:31 +0000
+Message-ID: <295474.r1937184404@nixpkgs.nixlore.dev>
+In-Reply-To: <295474@nixpkgs.nixlore.dev>
+References: <295474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1525162191
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295474#pullrequestreview-1937184404
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -1,20 +1,109 @@
-> [...]
-> +
-> +  > Note:
-> +  >
-> +  > `/nixos/lib/eval-config.nix` takes care to evaluate a NixOS-configuration.
-> +
-> +  ```nix
-> +  let
-> +    eval = import (pkgs.path + "/nixos/lib/eval-config.nix") {
+Approved.
 
-```suggestion
-    # Evaluate a NixOS configuration
-    eval = import (pkgs.path + "/nixos/lib/eval-config.nix") {
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

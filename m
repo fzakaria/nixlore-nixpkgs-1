@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.botocore-stubs: 1.34.61 -> 1.34.62
-Date: Thu, 14 Mar 2024 08:50:37 +0000
-Message-ID: <295823.patch.0d57783b4242@nixpkgs.nixlore.dev>
-In-Reply-To: <295823@nixpkgs.nixlore.dev>
-References: <295823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonmail-bridge-gui: init at 3.9.1
+Date: Thu, 14 Mar 2024 08:52:44 +0000
+Message-ID: <295600.rc1524475329@nixpkgs.nixlore.dev>
+In-Reply-To: <295600.rc1523760472@nixpkgs.nixlore.dev>
+References: <295600@nixpkgs.nixlore.dev> <295600.rc1523760472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295823/commits/0d57783b424224f835583c14de5fe497cc23b8a0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295600#discussion_r1524475329
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    description = "Qt-based GUI to use your ProtonMail account with your local e-mail client";
+> +    longDescription = ''
+> +      An application that runs on your computer in the background and seamlessly encrypts
+> +      and decrypts your mail as it enters and leaves your computer.
+> +
+> +      To work, use secret-service freedesktop.org API (e.g. Gnome keyring) or pass.
+> +    '';
+> +    mainProgram = "protonmail-bridge";
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 5e3aefbe8170..6dd67db97630 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.61";
-+  version = "1.34.62";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-yOzieubWIEqCOipt9HEo1vnhxOYyUuHhHYb2NemLQVk=";
-+    hash = "sha256-i0iPzIqL0zsA08frxJB65Eys6o/qk6Tf2sf6tfBlAMg=";
-   };
- 
-   nativeBuildInputs = [
+Hi @MrFreezeex thanks for reviewing my PR! I deliberately made `protonmail-bridge` and `protonmail-bridge-gui` collide (by having the same binary name). The binary provided by `protonmail-bridge-gui` can still be used via its CLI i.e. `protonmail-bridge --cli`, and I wanted it to be an optional drop-in replacement, so that anyone who has used `protonmail-bridge` in their scripts / services can still use the binary provided by `protonmail-bridge-gui`. I've updated the `meta.description` and `meta.longDescription` to make this clearer. My (probably naive) reasoning is that the CLI only package will be more resilient to version updates, and my +GUI package will likely need new patches etc., so safer to keep them separate, and easier to maintain.

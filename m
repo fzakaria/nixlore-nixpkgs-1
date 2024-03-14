@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on i686-linux & fix eval on armv7l-linux
-Date: Thu, 14 Mar 2024 13:03:08 +0000
-Message-ID: <295678.rc1524833139@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 13:03:44 +0000
+Message-ID: <295678.rc1524835119@nixpkgs.nixlore.dev>
 In-Reply-To: <295678.rc1524802258@nixpkgs.nixlore.dev>
 References: <295678@nixpkgs.nixlore.dev> <295678.rc1524802258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1524833139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1524835119
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = intersectLists platforms.unix (platforms.aarch64 ++ platforms.mips ++ platforms.riscv ++ platforms.x86_64);
 > +    platforms = platforms.unix;
 
-Oh, we have `lib.platforms.littleEndian`
+So probably `intersectLists platforms.unix platforms.littleEndian` is the best way.

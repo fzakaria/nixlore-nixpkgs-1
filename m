@@ -1,107 +1,49 @@
-From: "abysssol" <abysssol@pm.me>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ollama: add option to set environment variables
-Date: Thu, 14 Mar 2024 09:37:55 +0000
-Message-ID: <295837.patch.b5e7a05bb737@nixpkgs.nixlore.dev>
-In-Reply-To: <295837@nixpkgs.nixlore.dev>
-References: <295837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] outline: 0.75.0 -> 0.75.2
+Date: Thu, 14 Mar 2024 09:39:40 +0000
+Message-ID: <295838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295837/commits/b5e7a05bb737a3f53e3316d76008bfd8e373b00d
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295838
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/ollama.nix | 60 +++++++++++++++-----------
- 1 file changed, 36 insertions(+), 24 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index 3ac3beb4de07..7a5661510e25 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -13,48 +13,60 @@ in
- {
-   options = {
-     services.ollama = {
--      enable = lib.mkEnableOption (
--        lib.mdDoc "Server for local large language models"
--      );
-+      enable = lib.mkEnableOption "ollama server for local large language models";
-+      package = lib.mkPackageOption pkgs "ollama" { };
-       listenAddress = lib.mkOption {
-         type = types.str;
-         default = "127.0.0.1:11434";
--        description = lib.mdDoc ''
--          Specifies the bind address on which the ollama server HTTP interface listens.
-+        example = "0.0.0.0:11111";
-+        description = ''
-+          The address which the ollama server HTTP interface binds and listens to.
-         '';
-       };
-       acceleration = lib.mkOption {
-         type = types.nullOr (types.enum [ "rocm" "cuda" ]);
-         default = null;
-         example = "rocm";
--        description = lib.mdDoc ''
--          Specifies the interface to use for hardware acceleration.
-+        description = ''
-+          What interface to use for hardware acceleration.
- 
-           - `rocm`: supported by modern AMD GPUs
-           - `cuda`: supported by modern NVIDIA GPUs
-         '';
-       };
--      package = lib.mkPackageOption pkgs "ollama" { };
-+      environmentVariables = lib.mkOption {
-+        type = types.attrsOf types.str;
-+        default = { };
-+        example = {
-+          HOME = "/tmp";
-+          OLLAMA_LLM_LIBRARY = "cpu";
-+        };
-+        description = ''
-+          Set arbitrary environment variables for the ollama service.
-+
-+          Be aware that these are only seen by the ollama server (systemd service),
-+          not normal invocations like `ollama run`.
-+          Since `ollama run` is mostly a shell around the ollama server, this is usually sufficient.
-+        '';
-+      };
-     };
-   };
- 
-   config = lib.mkIf cfg.enable {
--    systemd = {
--      services.ollama = {
--        wantedBy = [ "multi-user.target" ];
--        description = "Server for local large language models";
--        after = [ "network.target" ];
--        environment = {
--          HOME = "%S/ollama";
--          OLLAMA_MODELS = "%S/ollama/models";
--          OLLAMA_HOST = cfg.listenAddress;
--        };
--        serviceConfig = {
--          ExecStart = "${lib.getExe ollamaPackage} serve";
--          WorkingDirectory = "/var/lib/ollama";
--          StateDirectory = [ "ollama" ];
--          DynamicUser = true;
--        };
-+    systemd.services.ollama = {
-+      description = "Server for local large language models";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      environment = cfg.environmentVariables // {
-+        HOME = "%S/ollama";
-+        OLLAMA_MODELS = "%S/ollama/models";
-+        OLLAMA_HOST = cfg.listenAddress;
-+      };
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe ollamaPackage} serve";
-+        WorkingDirectory = "%S/ollama";
-+        StateDirectory = [ "ollama" ];
-+        DynamicUser = true;
-       };
-     };
- 
+Changelog: https://github.com/outline/outline/releases/tag/v0.75.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295838
+base-commit: bd5ddf2c6bfafff031edf80221e1ee94e86ca10a

@@ -1,15 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: 0.45.14 -> 0.45.16
-Date: Thu, 14 Mar 2024 07:27:55 +0000
-Message-ID: <294437.closed.1710401275@nixpkgs.nixlore.dev>
-In-Reply-To: <294437@nixpkgs.nixlore.dev>
-References: <294437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] oil: apply renames as requested by upstream
+Date: Thu, 14 Mar 2024 07:36:27 +0000
+Message-ID: <294258.c1996743515@nixpkgs.nixlore.dev>
+In-Reply-To: <294258@nixpkgs.nixlore.dev>
+References: <294258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294437
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294258#issuecomment-1996743515
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mkg20001 the package has now also been updated to 0.21.0 & given my involvement in the project I'd like to become a maintainer of the project.
+Are you open to update this PR to version `0.21.0`?
+And I'd also be very glad if you could add me as Maintainer to both packages aswell (if that's possible) so that I get notifications of new PR's?

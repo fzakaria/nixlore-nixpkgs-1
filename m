@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: remove opcache.enable_cli=1
-Date: Thu, 14 Mar 2024 19:47:58 +0000
-Message-ID: <295932.c1998307110@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 19:48:38 +0000
+Message-ID: <295932.c1998308047@nixpkgs.nixlore.dev>
 In-Reply-To: <295932@nixpkgs.nixlore.dev>
 References: <295932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295932#issuecomment-1998307110
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295932#issuecomment-1998308047
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I see, this is a bugfix and stable users would benefit from that as well -> backporting.
+Successfully created backport PR for `release-23.11`:
+- #295962

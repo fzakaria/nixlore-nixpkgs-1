@@ -1,65 +1,53 @@
-From: "NateWright" <NateWright@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xone
-Date: Thu, 14 Mar 2024 23:01:54 +0000
-Message-ID: <295708.c1998617984@nixpkgs.nixlore.dev>
-In-Reply-To: <295708@nixpkgs.nixlore.dev>
-References: <295708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] exiftool: 12.70 -> 12.80, add passthru.{tests.version,updateScript}
+Date: Thu, 14 Mar 2024 23:05:39 +0000
+Message-ID: <296010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295708#issuecomment-1998617984
-X-GitHub-Login: NateWright
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296010
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the latest commit from the xone repository using this file to build and seemed to work properly.
+## Description of changes
 
- ```
-{ stdenv, lib, fetchFromGitHub, kernel, fetchurl, fetchpatch }:
+* Update package to latest version: https://github.com/exiftool/exiftool/compare/12.70...12.78
+* Moved package to dedicated pkgs/development/perl-modules/ImageExifTool folder
+  * I know this is not common for Perl packages to be located in this folder, but it is required to be able to add update script and tests because update scripts requires packages to be in their own dedicated file
+* Added passthru.updateScript to update package with maintainers/scripts/update.nix
+* Added passthru.tests.version to test final binary
 
-stdenv.mkDerivation rec {
-  pname = "xone";
-  version = "0.3-unstable";
+## Things done
 
-  src = fetchFromGitHub {
-    owner = "medusalix";
-    repo = pname;
-    rev = "948d2302acdd6333295eaba4da06d96677290ad3";
-    sha256 = "sha256-srAEw1ai5KT0rmVUL3Dut9R2mNb00AAZVCcINikh2sM=";
-  };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  setSourceRoot = ''
-    export sourceRoot=$(pwd)/${src.name}
-  '';
+---
 
-  nativeBuildInputs = kernel.moduleBuildDependencies;
+Add a :+1: [reaction] to [pull requests you find important].
 
-  makeFlags = [
-    "-C"
-    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-    "M=$(sourceRoot)"
-    "VERSION=${version}"
-  ];
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  buildFlags = [ "modules" ];
-  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-  installTargets = [ "modules_install" ];
-
-  meta = with lib; {
-    description = "Linux kernel driver for Xbox One and Xbox Series X|S accessories";
-    homepage = "https://github.com/medusalix/xone";
-    license = licenses.gpl2;
-    maintainers = with lib.maintainers; [ rhysmdnz ];
-    platforms = platforms.linux;
-  };
-}
-```
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.0, NixOS, 24.05 (Uakari), 24.05.20240312.0ad13a6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixpkgs-unstable"`
- - nixpkgs: `/nix/store/k5l01g2zwhysjyl5zjvg5zxnj0lyxpp1-source`
- ```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296010
+base-commit: 392c0a7c854b68b3e774e98aa6d96bcf37698fea

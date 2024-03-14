@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] chromium: 122.0.6261.111 -> 122.0.6261.128, chromedriver: 122.0.6261.94 -> 122.0.6261.128
-Date: Thu, 14 Mar 2024 15:18:10 +0000
-Message-ID: <295731.merged.1710429490@nixpkgs.nixlore.dev>
-In-Reply-To: <295731@nixpkgs.nixlore.dev>
-References: <295731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s_1_24, k3s_1_25: add removal alias
+Date: Thu, 14 Mar 2024 15:18:55 +0000
+Message-ID: <295911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295731
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295911
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 40d989164088db79c1895f177ee67216d91ae8a5.
+k3s_1_24, k3s_1_25: add removal alias
+
+As proposed at #295626
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295911
+base-commit: 18d2b24a844b5658aa4a1662b6d8f23d1b3df1b7

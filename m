@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rime-japanese
-Date: Thu, 14 Mar 2024 10:21:56 +0000
-Message-ID: <295527.c1997110356@nixpkgs.nixlore.dev>
-In-Reply-To: <295527@nixpkgs.nixlore.dev>
-References: <295527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.40.0 -> 3.3.131.0
+Date: Thu, 14 Mar 2024 10:25:50 +0000
+Message-ID: <295418.c1997117387@nixpkgs.nixlore.dev>
+In-Reply-To: <295418@nixpkgs.nixlore.dev>
+References: <295418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295527#issuecomment-1997110356
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295418#issuecomment-1997117387
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, this won't be trivial — [generateFetchSchema.sh](https://github.com/NixOS/nixpkgs/blob/55235c850195518933ff69ac3e46efb2b51d160f/pkgs/data/misc/rime-data/generateFetchSchema.sh) under rime-data is designed to only work for schemas under the rime organization, and needs to be rewritten to support repos under other owners... I'll see what we can do
+@ofborg build amazon-ssm-agent amazon-ssm-agent.passthru.tests

@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_20_10: remove
-Date: Thu, 14 Mar 2024 00:47:25 +0000
-Message-ID: <291124.merged.1710377245@nixpkgs.nixlore.dev>
-In-Reply-To: <291124@nixpkgs.nixlore.dev>
-References: <291124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
+Date: Thu, 14 Mar 2024 02:20:29 +0000
+Message-ID: <291346.r1935530389@nixpkgs.nixlore.dev>
+In-Reply-To: <291346@nixpkgs.nixlore.dev>
+References: <291346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291124
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#pullrequestreview-1935530389
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c21a114480d155149586e368316a02cd653c2b5c.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,49 +1,59 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.webdataset: 0.2.86 -> 0.2.88
-Date: Thu, 14 Mar 2024 01:16:46 +0000
-Message-ID: <295759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.webdataset: 0.2.86 -> 0.2.88
+Date: Thu, 14 Mar 2024 01:16:47 +0000
+Message-ID: <295759.patch.98bf2cae2583@nixpkgs.nixlore.dev>
+In-Reply-To: <295759@nixpkgs.nixlore.dev>
+References: <295759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295759/commits/98bf2cae2583e67dcd8e1bdb18a443fb4823bfae
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://github.com/webdataset/webdataset/releases/tag/0.2.88)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/webdataset/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295759
-base-commit: db001797591bf76f7b8d4c4ed3b49233391e0c97
+diff --git a/pkgs/development/python-modules/webdataset/default.nix b/pkgs/development/python-modules/webdataset/default.nix
+index 786862e44c08..b8d998bd3d86 100644
+--- a/pkgs/development/python-modules/webdataset/default.nix
++++ b/pkgs/development/python-modules/webdataset/default.nix
+@@ -16,14 +16,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "webdataset";
+-  version = "0.2.86";
++  version = "0.2.88";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "webdataset";
+     repo = "webdataset";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-aTjxoSoQ9LH4gcFmV+7Aj0HNIpvsFHTrxFUpAtB3nkM=";
++    hash = "sha256-wsBOBUK4VIGMQXYdgbgsuSH4XYvxDsUv3rh0S5rvA6c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,16 +51,17 @@ buildPythonPackage rec {
+   disabledTests = [
+     # requires network
+     "test_batched"
++    "test_cache_dir"
++    "test_concurrent_download_and_open"
+     "test_dataloader"
+     "test_decode_handlers"
+     "test_decoder"
+-    "test_decoder"
+     "test_download"
+     "test_handlers"
+     "test_pipe"
++    "test_remote_file"
+     "test_shard_syntax"
+     "test_torchvision"
+-    "test_torchvision"
+     "test_unbatched"
+     "test_yaml3"
+   ] ++ lib.optionals stdenv.isDarwin [

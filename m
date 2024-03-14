@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: lib.lists migrate to doc-comments
-Date: Thu, 14 Mar 2024 16:31:55 +0000
-Message-ID: <294257.c1997860810@nixpkgs.nixlore.dev>
-In-Reply-To: <294257@nixpkgs.nixlore.dev>
-References: <294257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: add styleguide on use of `with` to CONTRIBUTING.md
+Date: Thu, 14 Mar 2024 16:31:57 +0000
+Message-ID: <294383.c1997860890@nixpkgs.nixlore.dev>
+In-Reply-To: <294383@nixpkgs.nixlore.dev>
+References: <294383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294257#issuecomment-1997860810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294383#issuecomment-1997860890
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

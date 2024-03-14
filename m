@@ -1,33 +1,15 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tomcat10: 10.1.18 -> 10.1.19
-Date: Thu, 14 Mar 2024 22:30:58 +0000
-Message-ID: <296001.patch.3ffa0c967ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <296001@nixpkgs.nixlore.dev>
-References: <296001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.xsl: update extension in prevision of next PHP version
+Date: Thu, 14 Mar 2024 22:33:38 +0000
+Message-ID: <295968.merged.1710455618@nixpkgs.nixlore.dev>
+In-Reply-To: <295968@nixpkgs.nixlore.dev>
+References: <295968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296001/commits/3ffa0c967ed9a0547e69385226562d9651953fbc
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295968
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://tomcat.apache.org/tomcat-10.1-doc/changelog.html#Tomcat_10.1.19_(schultz)
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index c173a912c1da..710caedc094e 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -44,7 +44,7 @@ in {
-   };
- 
-   tomcat10 = common {
--    version = "10.1.18";
--    hash = "sha256-baC0y9MUDmSocZot4ZwgvzkC0mShQqgWrFUq4hat4xE=";
-+    version = "10.1.19";
-+    hash = "sha256-w+pp2SvPw+15Ko2AeUrNuFbxwF2KBF4XpxoliKDHULc=";
-   };
- }
+Merged into master as 60c94de436abdba033cf5bc3f9801ce914c00c92.

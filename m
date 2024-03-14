@@ -1,15 +1,17 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.6.0 -> 2.6.2
-Date: Thu, 14 Mar 2024 14:29:59 +0000
-Message-ID: <292430.c1997592265@nixpkgs.nixlore.dev>
-In-Reply-To: <292430@nixpkgs.nixlore.dev>
-References: <292430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: lib.asserts migrate to doc-comments
+Date: Thu, 14 Mar 2024 16:31:54 +0000
+Message-ID: <292310.c1997860784@nixpkgs.nixlore.dev>
+In-Reply-To: <292310@nixpkgs.nixlore.dev>
+References: <292310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292430#issuecomment-1997592265
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292310#issuecomment-1997860784
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging! I also prepared PR for 23.11: #295859, we probably want to merge it too, building it right now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-03-14-documentation-team-meeting-notes-113/41462/1

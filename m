@@ -1,15 +1,26 @@
-From: "piotr152" <piotr152@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: fix systemd user service
-Date: Thu, 14 Mar 2024 16:19:17 +0000
-Message-ID: <295918.c1997834911@nixpkgs.nixlore.dev>
-In-Reply-To: <295918@nixpkgs.nixlore.dev>
-References: <295918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsequent-sparkling: init at 0-unstable-2024-03-07
+Date: Thu, 14 Mar 2024 16:20:04 +0000
+Message-ID: <295758.rc1525160346@nixpkgs.nixlore.dev>
+In-Reply-To: <295758.patch.4da023fe6ae0@nixpkgs.nixlore.dev>
+References: <295758@nixpkgs.nixlore.dev> <295758.patch.4da023fe6ae0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295918#issuecomment-1997834911
-X-GitHub-Login: piotr152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295758#discussion_r1525160346
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the force push. I made my previous commit with the wrong author name and e-mail address.
+> diff --git a/pkgs/by-name/su/subsequent-sparkling/package.nix b/pkgs/by-name/su/subsequent-sparkling/package.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, stdenvNoCC, fetchzip, fetchurl }:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "subsequent-sparkling";
+> +  version = "0-unstable-2024-03-07";
+> +
+> +  src = fetchzip {
+> +    url = "https://drive.google.com/uc?export=download&id=1t1ljGAQQjllcjKDCD3MyqOiL7_3mH3cS";
+
+Do we have better alternatives? Try web.archive.org is not.

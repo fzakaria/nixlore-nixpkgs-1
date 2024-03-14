@@ -1,19 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "rafameou" <rafameou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresqlPackages.anonymizer: init at 1.3.1; add me & osnyx to flyingcircus team
-Date: Thu, 14 Mar 2024 00:07:31 +0000
-Message-ID: <292533.r1935421283@nixpkgs.nixlore.dev>
-In-Reply-To: <292533@nixpkgs.nixlore.dev>
-References: <292533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
+Date: Thu, 14 Mar 2024 01:29:19 +0000
+Message-ID: <292338.c1996229216@nixpkgs.nixlore.dev>
+In-Reply-To: <292338@nixpkgs.nixlore.dev>
+References: <292338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292533#pullrequestreview-1935421283
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#issuecomment-1996229216
+X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 292338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+- gpustat

@@ -1,48 +1,34 @@
-From: "networkException" <git@nwex.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 122.0.6261.111-1 -> 122.0.6261.128-1
-Date: Thu, 14 Mar 2024 16:24:33 +0000
-Message-ID: <295928.patch.4348958b3b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <295928@nixpkgs.nixlore.dev>
-References: <295928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on i686-linux & fix eval on armv7l-linux
+Date: Thu, 14 Mar 2024 16:25:18 +0000
+Message-ID: <295678.rc1525168025@nixpkgs.nixlore.dev>
+In-Reply-To: <295678.rc1524802258@nixpkgs.nixlore.dev>
+References: <295678@nixpkgs.nixlore.dev> <295678.rc1524802258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295928/commits/4348958b3b0abcb5fcb0dbbae9e7afaf4c8be475
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1525168025
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/03/stable-channel-update-for-desktop_12.html
+> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
+> @@ -44,12 +44,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
+>      description = "A more Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
+>      license = licenses.bsd3;
+> -    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
+> -    # x86-32 disabled due to https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
+> -    platforms = intersectLists platforms.unix (platforms.aarch64 ++ platforms.mips ++ platforms.riscv ++ platforms.x86_64);
+> +    platforms = platforms.unix;
 
-This update includes 4 security fixes.
+> I guess that means all the BE platforms are broken, which could also mean mips (non-el)?
 
-CVEs:
-CVE-2024-2400
+BE has never been supported by upstream, goes back to 0.x series.
 
-(cherry picked from commit 222e17b62bea3c1c3b90e89209b2e5da904d2d76)
----
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- https://bugs.freedesktop.org/show_bug.cgi?id=95738
+- https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/127
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index fccf83101ff0..ad3913aedb2b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2024-01-22";
-       };
-       ungoogled-patches = {
--        hash = "sha256-7c4VQLotLHmSFKfzzXrlwXKB3XPFpyRTnuATrS9RfEw=";
--        rev = "122.0.6261.111-1";
-+        hash = "sha256-YIJysusNifUPN3Ii2tCUSvHEe63RWlTrTdOt5KBVyK4=";
-+        rev = "122.0.6261.128-1";
-       };
-     };
--    hash = "sha256-43h11bx/k78W7fEPZz4LwxNVExwGSSt74mlbiUYf5ig=";
--    hash_deb_amd64 = "sha256-juwTFdJB1hgAA14aabNIrql5aaP1JWQy7nOsoTF2Vto=";
--    version = "122.0.6261.111";
-+    hash = "sha256-BzLSwDQrmKavh4s2uOSfP935NnB5+Hw7oD7YDbSWp2g=";
-+    hash_deb_amd64 = "sha256-SxdYfWhV3ZpiGWmagOM6JUfjAmU9pzFGDQDinXrweas=";
-+    version = "122.0.6261.128";
-   };
- }
+But there's patches we can fetch (https://github.com/NixOS/nixpkgs/pull/255148 pulls one for 0.x, gitlab ticket above has link to 1.x patch).

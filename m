@@ -1,13 +1,13 @@
-From: "lk108" <lk108@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Wed, 13 Mar 2024 20:55:56 +0000
-Message-ID: <289642.rc1523904968@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 16:04:28 +0000
+Message-ID: <289642.rc1525137991@nixpkgs.nixlore.dev>
 In-Reply-To: <289642.rc1517718983@nixpkgs.nixlore.dev>
 References: <289642@nixpkgs.nixlore.dev> <289642.rc1517718983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1523904968
-X-GitHub-Login: lk108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#discussion_r1525137991
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        i18n.domain = "deltatouch.lotharketterer"
 > +        i18n.bindtextdomain("deltatouch.lotharketterer", "${placeholder "out"}/share/locale")'
 
-> Hmm. You might need to look into how LUITK sets this, and what environment variables are used to determine it
+Bummer. :slightly_frowning_face: 
 
-Thanks for the link. According to the comments in i18n.cpp, it should work with my env. For the moment, I am out of ideas. Do you consider it a blocker if this is not resolved?
+I think we should at least rewrite this substitution here as a vendored patch then, due to its insertion of multiple lines.

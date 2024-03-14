@@ -1,22 +1,29 @@
 From: "purefns" <purefns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hpfeeds: init at 3.1.0
-Date: Thu, 14 Mar 2024 02:29:29 +0000
-Message-ID: <294581.rc1524125259@nixpkgs.nixlore.dev>
-In-Reply-To: <294581.rc1521071812@nixpkgs.nixlore.dev>
-References: <294581@nixpkgs.nixlore.dev> <294581.rc1521071812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencanary: init at 0.9.2
+Date: Thu, 14 Mar 2024 03:57:24 +0000
+Message-ID: <294580.rc1524173931@nixpkgs.nixlore.dev>
+In-Reply-To: <294580.patch.66d838591de4@nixpkgs.nixlore.dev>
+References: <294580@nixpkgs.nixlore.dev> <294580.patch.66d838591de4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294581#discussion_r1524125259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294580#discussion_r1524173931
 X-GitHub-Login: purefns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15784,6 +15784,11 @@
->      githubId = 5636;
->      name = "Steve Purcell";
->    };
-> +  purefns = {
+> diff --git a/pkgs/by-name/op/opencanary/package.nix b/pkgs/by-name/op/opencanary/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  postInstall = ''
+> +    # Fixes missing 'pkg_resources' and 'opencanary' modules
+> +    wrapProgram $out/bin/opencanaryd \
+> +      --prefix PATH : ${python3}/bin \
+> +      --suffix PATH : ${lib.makeBinPath propagatedBuildInputs} \
+> +      --set NIX_PYTHONPATH "$PYTHONPATH:$out/${python3.sitePackages}"
+> +
+> +    # Install apparmor profile
 
-Good to go!
+I've added an apparmor profile that I've made - testing has gone well, no deny messages from AA in the VM tests.
+
+If there is anyone who is more experienced working with apparmor, I would greatly appreciate a second opinion. I'm sure the permissions can be more strict as well but I'm not sure.

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {edencommon,fb303,fbthrift,fizz,folly,mvfst,wangle,watchman}: 2024.01.22.00 -> 2024.03.11.00
-Date: Thu, 14 Mar 2024 21:27:52 +0000
-Message-ID: <295662.c1998512216@nixpkgs.nixlore.dev>
-In-Reply-To: <295662@nixpkgs.nixlore.dev>
-References: <295662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: add gleam
+Date: Thu, 14 Mar 2024 21:33:38 +0000
+Message-ID: <295805.merged.1710452018@nixpkgs.nixlore.dev>
+In-Reply-To: <295805@nixpkgs.nixlore.dev>
+References: <295805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662#issuecomment-1998512216
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295805
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, all WFM now on macos 12 x86_64. Could you squash down the fixup commits so it's one commit per package and I'll approve?
+Merged into master as 762e47db03e2580d87064a2000c082971f1c655a.

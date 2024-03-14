@@ -1,17 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 1.5.00 -> 1.5.02
-Date: Wed, 13 Mar 2024 19:59:34 +0000
-Message-ID: <287546.c1995595733@nixpkgs.nixlore.dev>
-In-Reply-To: <287546@nixpkgs.nixlore.dev>
-References: <287546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mariadb: 10.5.24, 10.6.17, 10.11.7 & 11.0.5
+Date: Thu, 14 Mar 2024 23:50:40 +0000
+Message-ID: <287437.closed.1710460240@nixpkgs.nixlore.dev>
+In-Reply-To: <287437@nixpkgs.nixlore.dev>
+References: <287437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287546#issuecomment-1995595733
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287437
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I will... It doesn't launch on KDE, but this might just be some other wrapper-related problem
-
-Thanks for testing!
+Closed without merging.

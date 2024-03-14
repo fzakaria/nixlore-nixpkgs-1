@@ -1,40 +1,49 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: remove hardcoded ntp servers
-Date: Thu, 14 Mar 2024 17:55:40 +0000
-Message-ID: <295927.c1998022164@nixpkgs.nixlore.dev>
-In-Reply-To: <295927@nixpkgs.nixlore.dev>
-References: <295927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.webhelpers: normalize pname
+Date: Thu, 14 Mar 2024 17:57:46 +0000
+Message-ID: <295943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295927#issuecomment-1998022164
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295943
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't do what you think it does.
+## Description of changes
 
-If we don't specify `ntp-servers` system defaults to:
+part of #245383
 
+## Things done
 
-```
-option('ntp-servers', type : 'string',
-       description : 'space-separated list of default NTP servers',
-       value : 'time1.google.com time2.google.com time3.google.com time4.google.com')
-       ```
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Note that the compile-time option is only used as a fallback in case there is no explicit ntp configuration. You can still configure alternatives.
+---
 
-So
+Add a :+1: [reaction] to [pull requests you find important].
 
-> when systemd gets build and those can not be deleted nor changed with config options, which is not desirable.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-is not true. If you specify a config; the fallback isn't used.
-
-
-See https://github.com/systemd/systemd/blob/main/docs/DISTRO_PORTING.md#ntp-pool
-
-> By default, systemd-timesyncd uses the Google Public NTP servers time[1-4].google.com, if no other NTP configuration is available. They serve time that uses a [leap second smear](https://developers.google.com/time/smear) and can be up to .5s off from servers that use stepped leap seconds.
-> If you prefer to use leap second steps, please register your own vendor pool at ntp.org and make it the built-in default by passing -Dntp-servers= to meson. Registering vendor pools is [free](http://www.pool.ntp.org/en/vendors.html).
-> Use -Dntp-servers= to direct systemd-timesyncd to different fallback NTP servers.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295943
+base-commit: 4d47ff9ea7f02b03dfe39d911e7effbb78140898

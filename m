@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_obs-studio_30.0.2_=E2=86=92_30.1?=
-Date: Thu, 14 Mar 2024 16:39:02 +0000
-Message-ID: <295492.closed.1710434342@nixpkgs.nixlore.dev>
-In-Reply-To: <295492@nixpkgs.nixlore.dev>
-References: <295492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-scan: 5.2.11 -> 5.2.12
+Date: Thu, 14 Mar 2024 16:49:21 +0000
+Message-ID: <295435.c1997897292@nixpkgs.nixlore.dev>
+In-Reply-To: <295435@nixpkgs.nixlore.dev>
+References: <295435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295492
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295435#issuecomment-1997897292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 295435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- dep-scan
+- dep-scan.dist

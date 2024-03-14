@@ -1,52 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pykaleidescape: refactor
-Date: Thu, 14 Mar 2024 16:25:56 +0000
-Message-ID: <295929.patch.28897450f478@nixpkgs.nixlore.dev>
-In-Reply-To: <295929@nixpkgs.nixlore.dev>
-References: <295929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on i686-linux & fix eval on armv7l-linux
+Date: Thu, 14 Mar 2024 16:26:41 +0000
+Message-ID: <295678.rc1525170319@nixpkgs.nixlore.dev>
+In-Reply-To: <295678.rc1524802258@nixpkgs.nixlore.dev>
+References: <295678@nixpkgs.nixlore.dev> <295678.rc1524802258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295929/commits/28897450f4786eb6fec0a6fcc708fc91a9c250fd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1525170319
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pykaleidescape/default.nix            | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
+> @@ -44,12 +44,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
+>      description = "A more Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
+>      license = licenses.bsd3;
+> -    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
+> -    # x86-32 disabled due to https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
+> -    platforms = intersectLists platforms.unix (platforms.aarch64 ++ platforms.mips ++ platforms.riscv ++ platforms.x86_64);
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/development/python-modules/pykaleidescape/default.nix b/pkgs/development/python-modules/pykaleidescape/default.nix
-index 7d9755f2dd1e..eac53807b5d4 100644
---- a/pkgs/development/python-modules/pykaleidescape/default.nix
-+++ b/pkgs/development/python-modules/pykaleidescape/default.nix
-@@ -7,22 +7,27 @@
- , pytestCheckHook
- , pythonAtLeast
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "pykaleidescape";
-   version = "1.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "SteveEasley";
--    repo = pname;
-+    repo = "pykaleidescape";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-KM/gtpsQ27QZz2uI1t/yVN5no0zp9LZag1duAJzK55g=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     dnspython
+Should we maybe combine the two changes then? We still have time in this staging-next probably.

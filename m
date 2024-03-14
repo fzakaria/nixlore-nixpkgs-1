@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.1.10 -> 3.2.0
-Date: Thu, 14 Mar 2024 06:58:05 +0000
-Message-ID: <295762.merged.1710399485@nixpkgs.nixlore.dev>
-In-Reply-To: <295762@nixpkgs.nixlore.dev>
-References: <295762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatblade: 0.3.4 -> 0.4.0
+Date: Thu, 14 Mar 2024 06:58:07 +0000
+Message-ID: <295629.r1935822347@nixpkgs.nixlore.dev>
+In-Reply-To: <295629@nixpkgs.nixlore.dev>
+References: <295629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295762
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295629#pullrequestreview-1935822347
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e8514a0434c2342f11567d6dd3cbe78b7479b7b.
+Approved.
+
+Built and tested on `aarch64-linux`
+
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>

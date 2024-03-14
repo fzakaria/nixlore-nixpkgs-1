@@ -1,56 +1,142 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] breitbandmessung: 3.3.0 -> 3.6.0
-Date: Thu, 14 Mar 2024 13:04:02 +0000
-Message-ID: <295875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] breitbandmessung: 3.3.0 -> 3.6.0
+Date: Thu, 14 Mar 2024 13:04:03 +0000
+Message-ID: <295875.patch.fe98800c73a3@nixpkgs.nixlore.dev>
+In-Reply-To: <295875@nixpkgs.nixlore.dev>
+References: <295875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295875/commits/fe98800c73a35f734534d1aa659d0b3c31c85665
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Unpin electron version:
-  Upstream updates usually fix electron incompatibilities and we also have a test which can detect them. (#295770)
-- Add updater script:
-  It scrapes the upstream website for the current version number. Lets hope the website structure doesn't change too much.
+Things changed:
+- Unpin electron version. Upstream updates usually fix electron incompatibilities and we also have a test which can detect them. (#295770)
+- Add updater script. It scrapes the upstream website for the current version number. Lets hope the website structure doesn't change too much.
 - Update to the latest version
-
-## Things done
-
-I can't test on darwin currently, but the dmg folder structure is the same between versions, so I suspect it will work.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-   `breitbandmessung.tests.breitbandmessung`
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/breitbandmessung/default.nix   | 21 +++++---------
+ .../networking/breitbandmessung/sources.nix   | 11 +++++++
+ .../networking/breitbandmessung/update.sh     | 29 +++++++++++++++++++
+ 3 files changed, 48 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/applications/networking/breitbandmessung/sources.nix
+ create mode 100755 pkgs/applications/networking/breitbandmessung/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295875
-base-commit: 41b86c560373c4cce480bf879c37ec4109ba9740
+diff --git a/pkgs/applications/networking/breitbandmessung/default.nix b/pkgs/applications/networking/breitbandmessung/default.nix
+index 09ec430e6548..9a6cc8a4f739 100644
+--- a/pkgs/applications/networking/breitbandmessung/default.nix
++++ b/pkgs/applications/networking/breitbandmessung/default.nix
+@@ -3,7 +3,7 @@
+ , fetchurl
+ , asar
+ , dpkg
+-, electron_24
++, electron
+ , makeWrapper
+ , nixosTests
+ , undmg
+@@ -12,14 +12,11 @@
+ let
+   inherit (stdenv.hostPlatform) system;
+ 
+-  version = "3.3.0";
++  sources = import ./sources.nix;
+ 
+   systemArgs = rec {
+-    x86_64-linux = rec {
+-      src = fetchurl {
+-        url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-${version}-linux.deb";
+-        sha256 = "sha256-12mbdxklje9msnRtNk1RAtIg3OCybev/vUersDZj2i4=";
+-      };
++    x86_64-linux = {
++      src = fetchurl sources.x86_64-linux;
+ 
+       nativeBuildInputs = [
+         asar
+@@ -49,7 +46,7 @@ let
+         }
+         EOF
+ 
+-        makeWrapper ${electron_24}/bin/electron $out/bin/breitbandmessung \
++        makeWrapper ${electron}/bin/electron $out/bin/breitbandmessung \
+           --add-flags $out/share/breitbandmessung/resources/build/electron.js
+ 
+         # Fix the desktop link
+@@ -59,10 +56,7 @@ let
+     };
+ 
+     x86_64-darwin = {
+-      src = fetchurl {
+-        url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-${version}-mac.dmg";
+-        sha256 = "sha256-a27R/N13i4qU2znTKz+LGxSdgSzJ0MzIHeiPHyRd65k=";
+-      };
++      src = fetchurl sources.x86_64-darwin;
+ 
+       nativeBuildInputs = [ undmg ];
+ 
+@@ -79,9 +73,10 @@ let
+ in
+ stdenv.mkDerivation ({
+   pname = "breitbandmessung";
+-  inherit version;
++  inherit (sources) version;
+ 
+   passthru.tests = { inherit (nixosTests) breitbandmessung; };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = with lib; {
+     description = "Broadband internet speed test app from the german Bundesnetzagentur";
+diff --git a/pkgs/applications/networking/breitbandmessung/sources.nix b/pkgs/applications/networking/breitbandmessung/sources.nix
+new file mode 100644
+index 000000000000..d97cc1179952
+--- /dev/null
++++ b/pkgs/applications/networking/breitbandmessung/sources.nix
+@@ -0,0 +1,11 @@
++{
++  version = "3.6.0";
++  x86_64-linux = {
++    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.6.0-linux.deb";
++    sha256 = "sha256-jUp4Q9tiR/WLkTNHz97j0eE/WwcfFF3ut0S9N4M75Oc=";
++  };
++  x86_64-darwin = {
++    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.6.0-mac.dmg";
++    sha256 = "sha256-ZvTig1/fm1GRoOYuTRBiZ8j4CRbZSa95q6a0sxo39Gs=";
++  };
++}
+diff --git a/pkgs/applications/networking/breitbandmessung/update.sh b/pkgs/applications/networking/breitbandmessung/update.sh
+new file mode 100755
+index 000000000000..da982adf933b
+--- /dev/null
++++ b/pkgs/applications/networking/breitbandmessung/update.sh
+@@ -0,0 +1,29 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix ripgrep
++
++set -xeu -o pipefail
++
++PACKAGE_DIR="$(realpath "$(dirname "$0")")"
++
++current="$(nix eval -f "$PACKAGE_DIR/sources.nix" --raw version || :)"
++latest="$(curl -sS https://breitbandmessung.de/desktop-app | \
++  rg '.*Aktuelle Version der Desktop-App lautet:\s*([.0-9]+).*' -r '$1')"
++
++if [[ $current != $latest ]]; then
++  linux_hash="$(nix store prefetch-file --json https://download.breitbandmessung.de/bbm/Breitbandmessung-${latest}-linux.deb | jq -r .hash)"
++  darwin_hash="$(nix store prefetch-file --json https://download.breitbandmessung.de/bbm/Breitbandmessung-${latest}-mac.dmg | jq -r .hash)"
++
++  cat <<EOF >"$PACKAGE_DIR/sources.nix"
++{
++  version = "${latest}";
++  x86_64-linux = {
++    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-${latest}-linux.deb";
++    sha256 = "${linux_hash}";
++  };
++  x86_64-darwin = {
++    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-${latest}-mac.dmg";
++    sha256 = "${darwin_hash}";
++  };
++}
++EOF
++fi

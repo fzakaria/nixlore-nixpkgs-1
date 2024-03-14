@@ -1,24 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on i686-linux & fix eval on armv7l-linux
-Date: Thu, 14 Mar 2024 12:45:23 +0000
-Message-ID: <295678.rc1524784172@nixpkgs.nixlore.dev>
-In-Reply-To: <295678.patch.ced2229f9ff0@nixpkgs.nixlore.dev>
-References: <295678@nixpkgs.nixlore.dev> <295678.patch.ced2229f9ff0@nixpkgs.nixlore.dev>
+Subject: Re: krename - 'This program is not installed setuid root - "user" CIFS mounts not supported.'
+Date: Thu, 14 Mar 2024 12:46:48 +0000
+Message-ID: <295855.c1997379554@nixpkgs.nixlore.dev>
+In-Reply-To: <295855@nixpkgs.nixlore.dev>
+References: <295855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1524784172
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295855#issuecomment-1997379554
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-> @@ -44,12 +44,15 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices Foundation ]);
->  
-> +  env = lib.optionalAttrs stdenv.isx86_32 {
-> +    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
-> +    NIX_CFLAGS_COMPILE = "-msse2";
 
-How about this instead?
+Accessing a share (or any other file resource) is abstracted away by kio and has nothing to do with krename itself.
+
+We are still building krename against kf5, so are you by chance running this in a plasma6 environment?
+
+I am guessing that if you instead mount the shares via `/etc/fstab`, it would work as expected?

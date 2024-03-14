@@ -1,19 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-gpt: 0.28 -> 0.31
-Date: Thu, 14 Mar 2024 08:59:12 +0000
-Message-ID: <295824.c1996912469@nixpkgs.nixlore.dev>
-In-Reply-To: <295824@nixpkgs.nixlore.dev>
-References: <295824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencomposite: unstable-2024-02-16 -> unstable-2024-03-04
+Date: Thu, 14 Mar 2024 09:00:36 +0000
+Message-ID: <295796.r1936081351@nixpkgs.nixlore.dev>
+In-Reply-To: <295796@nixpkgs.nixlore.dev>
+References: <295796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295824#issuecomment-1996912469
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295796#pullrequestreview-1936081351
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- helix-gpt
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

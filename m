@@ -1,32 +1,34 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] babelstone-han: change license to Arphic-1999
-Date: Thu, 14 Mar 2024 21:58:32 +0000
-Message-ID: <295997.patch.2fabb7f99b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] lib/license: add hpndUc
+Date: Thu, 14 Mar 2024 21:58:33 +0000
+Message-ID: <295997.patch.58e1eb3b78fb@nixpkgs.nixlore.dev>
 In-Reply-To: <295997@nixpkgs.nixlore.dev>
 References: <295997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997/commits/2fabb7f99b06757e23b99fb1e98f1ae3afbaeb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997/commits/58e1eb3b78fbb8a4f1d8247940bf4e0183d0a591
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found at https://www.babelstone.co.uk/Fonts/Han.html#License
 ---
- pkgs/data/fonts/babelstone-han/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/data/fonts/babelstone-han/default.nix b/pkgs/data/fonts/babelstone-han/default.nix
-index 9839295653d1..6dfad42d2086 100644
---- a/pkgs/data/fonts/babelstone-han/default.nix
-+++ b/pkgs/data/fonts/babelstone-han/default.nix
-@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation {
-     description = "Unicode CJK font with over 36000 Han characters";
-     homepage = "https://www.babelstone.co.uk/Fonts/Han.html";
- 
--    license = licenses.free;
-+    license = licenses.arphicpl;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ emily ];
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index d677714d5295..a60171e55c12 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -614,6 +614,11 @@ in mkLicense lset) ({
+     spdxId = "HPND-sell-variant";
    };
+ 
++  hpndUc = {
++    spdxId = "HPND-UC";
++    fullName = "Historical Permission Notice and Disclaimer - University of California variant";
++  };
++
+   # Intel's license, seems free
+   iasl = {
+     spdxId = "Intel-ACPI";

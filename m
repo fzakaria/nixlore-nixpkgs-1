@@ -1,35 +1,27 @@
-From: "Sergey Vinokurov" <serg.foo@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_SDL:_note_that_sdl_hook_won=E2=80=99t_work_with_spl?= =?utf-8?q?it_dev_packages?=
-Date: Thu, 14 Mar 2024 23:25:03 +0000
-Message-ID: <296015.patch.8b2816a1b011@nixpkgs.nixlore.dev>
-In-Reply-To: <296015@nixpkgs.nixlore.dev>
-References: <296015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: init at init at 9-1
+Date: Thu, 14 Mar 2024 23:26:40 +0000
+Message-ID: <295785.rc1525596225@nixpkgs.nixlore.dev>
+In-Reply-To: <295785.rc1524227440@nixpkgs.nixlore.dev>
+References: <295785@nixpkgs.nixlore.dev> <295785.rc1524227440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296015/commits/8b2816a1b0110b6f7187a99ef961d7a97b110197
-X-GitHub-Login: sergv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295785#discussion_r1525596225
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL/setup-hook.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  buildCommand = ''
+> +    runHook preBuild
+> +    mkdir -p $out/{bin,opt}
+> +    tar -C $out/opt --strip=1 -x -f $src
+> +    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
+> +    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
+> +    substituteInPlace $out/bin/compatibilitytool.vdf \
+> +      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
 
-diff --git a/pkgs/development/libraries/SDL/setup-hook.sh b/pkgs/development/libraries/SDL/setup-hook.sh
-index 095053a49528..df5ef1bc7e97 100644
---- a/pkgs/development/libraries/SDL/setup-hook.sh
-+++ b/pkgs/development/libraries/SDL/setup-hook.sh
-@@ -1,6 +1,12 @@
- addSDLPath () {
-   if [ -e "$1/include/SDL" ]; then
-     export SDL_PATH="${SDL_PATH-}${SDL_PATH:+ }$1/include/SDL"
-+    # NB this doesn’t work with split dev packages because different packages
-+    # will contain "include/SDL/" and "lib/" directories.
-+    #
-+    # However the SDL_LIB_PATH is consumed by SDL itself and serves to locate
-+    # libraries like SDL2_mixer, SDL2_image, etc which are not split-package
-+    # so the check above will only trigger on them.
-     if [ -e "$1/lib" ]; then
-       export SDL_LIB_PATH="${SDL_LIB_PATH-}${SDL_LIB_PATH:+ }-L$1/lib"
-     fi
+I've based https://github.com/NixOS/nixpkgs/pull/296009 on your PR. Haven't tested yet as I can't use my desktop PC until tomorrow.

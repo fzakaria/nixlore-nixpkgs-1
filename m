@@ -1,47 +1,66 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "Payas Relekar" <payas@relekar.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars: add gleam
-Date: Thu, 14 Mar 2024 06:51:07 +0000
-Message-ID: <295805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars: add gleam
+Date: Thu, 14 Mar 2024 06:51:08 +0000
+Message-ID: <295805.patch.ac32c424d338@nixpkgs.nixlore.dev>
+In-Reply-To: <295805@nixpkgs.nixlore.dev>
+References: <295805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295805/commits/ac32c424d33824e949289c2b0774d9a1eb914d1d
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-gleam.json      | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295805
-base-commit: 76e92414cc1621be3f83a53ecc70e904085a6619
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 1544e737c0b9..8a45b8c39071 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -28,6 +28,7 @@
+   tree-sitter-fish = lib.importJSON ./tree-sitter-fish.json;
+   tree-sitter-fortran = lib.importJSON ./tree-sitter-fortran.json;
+   tree-sitter-gdscript = lib.importJSON ./tree-sitter-gdscript.json;
++  tree-sitter-gleam = lib.importJSON ./tree-sitter-gleam.json;
+   tree-sitter-glimmer = lib.importJSON ./tree-sitter-glimmer.json;
+   tree-sitter-glsl = lib.importJSON ./tree-sitter-glsl.json;
+   tree-sitter-go = lib.importJSON ./tree-sitter-go.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json
+new file mode 100644
+index 000000000000..1a8bee300c6e
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/gleam-lang/tree-sitter-gleam",
++  "rev": "2012f294baacf30e7a62414754021284377366c6",
++  "date": "2023-03-04T16:19:15-05:00",
++  "path": "/nix/store/qc0bxfrv9rb95cg5q8nf0prpz4gs93wd-tree-sitter-gleam",
++  "sha256": "sha256-W+PfxqPUKHhLH5UBATmQ1mlSfLPAWIQyDgiSQBWBtBs=",
++  "hash": "sha256-W+PfxqPUKHhLH5UBATmQ1mlSfLPAWIQyDgiSQBWBtBs=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index aad4a6c9a029..822cbaee69b9 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -409,6 +409,10 @@ let
+       orga = "vrischmann";
+       repo = "tree-sitter-templ";
+     };
++    "tree-sitter-gleam" = {
++      orga = "gleam-lang";
++      repo = "tree-sitter-gleam";
++    };
+   };
+ 
+   allGrammars =

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxmark3: fix x86_64-darwin build, add gd optional dependency
-Date: Wed, 13 Mar 2024 21:21:11 +0000
-Message-ID: <293924.merged.1710364871@nixpkgs.nixlore.dev>
-In-Reply-To: <293924@nixpkgs.nixlore.dev>
-References: <293924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.1.1 -> 4.1.2
+Date: Thu, 14 Mar 2024 07:25:35 +0000
+Message-ID: <293787.c1996730186@nixpkgs.nixlore.dev>
+In-Reply-To: <293787@nixpkgs.nixlore.dev>
+References: <293787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293924
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293787#issuecomment-1996730186
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e2ec52df7fd954bfc131e93c20bfc13052316cd.
+Just created an issue #295809 to track the image-running failure.

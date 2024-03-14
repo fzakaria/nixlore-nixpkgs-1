@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.14.2 -> 3.14.3
-Date: Thu, 14 Mar 2024 05:03:55 +0000
-Message-ID: <295769.merged.1710392635@nixpkgs.nixlore.dev>
-In-Reply-To: <295769@nixpkgs.nixlore.dev>
-References: <295769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbpoll: 1.5 -> 1.5.2
+Date: Thu, 14 Mar 2024 05:04:27 +0000
+Message-ID: <295765.merged.1710392667@nixpkgs.nixlore.dev>
+In-Reply-To: <295765@nixpkgs.nixlore.dev>
+References: <295765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295765
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f045593f207db06fa9e8756abe828076a3da9b26.
+Merged into master as fd5fa5f7eb0dccf4497307f1289fc5dcdd60cf3b.

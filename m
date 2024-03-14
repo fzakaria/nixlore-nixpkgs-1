@@ -1,28 +1,26 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.0 -> 0.17.1
-Date: Thu, 14 Mar 2024 01:28:05 +0000
-Message-ID: <295744.rc1524092198@nixpkgs.nixlore.dev>
-In-Reply-To: <295744.patch.08625b12e577@nixpkgs.nixlore.dev>
-References: <295744@nixpkgs.nixlore.dev> <295744.patch.08625b12e577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.msldap: 0.5.9 -> 0.5.10
+Date: Thu, 14 Mar 2024 01:28:50 +0000
+Message-ID: <295743.rc1524092585@nixpkgs.nixlore.dev>
+In-Reply-To: <295743.patch.ed25aae785ab@nixpkgs.nixlore.dev>
+References: <295743@nixpkgs.nixlore.dev> <295743.patch.ed25aae785ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295744#discussion_r1524092198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295743#discussion_r1524092585
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-> @@ -31,7 +31,7 @@
+> diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
+> @@ -14,14 +14,14 @@
 >  
 >  buildPythonPackage rec {
->    pname = "arviz";
-> -  version = "0.17.0";
-> +  version = "0.17.1";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.9";
+>    pname = "msldap";
+> -  version = "0.5.9";
+> +  version = "0.5.10";
+>    format = "setuptools";
 
 ```suggestion
-  disabled = pythonOlder "3.10";
+  pyproject = true;
 ```

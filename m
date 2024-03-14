@@ -1,32 +1,15 @@
-From: "arvigeus" <arvigeus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rog-control-center fails to start: NoGlutinConfigs
-Date: Thu, 14 Mar 2024 06:21:40 +0000
-Message-ID: <271793.c1996607348@nixpkgs.nixlore.dev>
-In-Reply-To: <271793@nixpkgs.nixlore.dev>
-References: <271793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inlyne: 0.3.2 -> 0.4.0
+Date: Thu, 14 Mar 2024 12:57:38 +0000
+Message-ID: <271916.merged.1710421058@nixpkgs.nixlore.dev>
+In-Reply-To: <271916@nixpkgs.nixlore.dev>
+References: <271916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271793#issuecomment-1996607348
-X-GitHub-Login: arvigeus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271916
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TinBlock50 here's my config:
-
-```nix
-  disabledModules = [
-    "services/hardware/supergfxd.nix"
-    "services/hardware/asusd.nix"
-  ];
-
-  imports = [
-    "${inputs.nixpkgs-unstable}/nixos/modules/services/hardware/supergfxd.nix"
-    "${inputs.nixpkgs-unstable}/nixos/modules/services/hardware/asusd.nix"
-  ];
-  
-  services.asusd = {
-    # ...
-    package = pkgs.unstable.asusctl;
-  };
-```
+Merged into master as 4d2f3636bc9d31064d339ccf6c1a99e4721fef8d.

@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Folding@home client to 8.3.7
-Date: Thu, 14 Mar 2024 11:18:56 +0000
-Message-ID: <295745.c1997217588@nixpkgs.nixlore.dev>
-In-Reply-To: <295745@nixpkgs.nixlore.dev>
-References: <295745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 1.5.7 -> 1.5.8
+Date: Thu, 14 Mar 2024 11:21:44 +0000
+Message-ID: <295842.merged.1710415304@nixpkgs.nixlore.dev>
+In-Reply-To: <295842@nixpkgs.nixlore.dev>
+References: <295842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295745#issuecomment-1997217588
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295842
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-damn I was too fast to merge.
-
-The changes look good. For next time: the commit should in the format: `<attr>: <old-version> -> <new-version>`.
+Merged into master as 985140986aa3c543d5ec84afa5c470081ec07b78.

@@ -1,46 +1,37 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] exiftool: add passthru.tests.version
-Date: Thu, 14 Mar 2024 23:05:42 +0000
-Message-ID: <296010.patch.0dfa68647420@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] exiftool: 12.70 -> 12.80
+Date: Thu, 14 Mar 2024 23:05:43 +0000
+Message-ID: <296010.patch.e5dc7872aac7@nixpkgs.nixlore.dev>
 In-Reply-To: <296010@nixpkgs.nixlore.dev>
 References: <296010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296010/commits/0dfa68647420b93080a04508dda41476cccc0cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296010/commits/e5dc7872aac7ca2614543344389a1e933f687b1d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/exiftool/exiftool/compare/12.70...12.80
 ---
- pkgs/development/perl-modules/ImageExifTool/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-index c61c5915e55f..54ff6c9b2a04 100644
+index 54ff6c9b2a04..b9426f57fe11 100644
 --- a/pkgs/development/perl-modules/ImageExifTool/default.nix
 +++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
-@@ -1,9 +1,11 @@
- { lib
- , stdenv
- , buildPerlPackage
-+, exiftool
- , fetchurl
- , gitUpdater
- , shortenPerlShebang
-+, testers
- }:
+@@ -10,11 +10,11 @@
  
  buildPerlPackage rec {
-@@ -21,6 +23,11 @@ buildPerlPackage rec {
-   '';
+   pname = "Image-ExifTool";
+-  version = "12.70";
++  version = "12.80";
  
-   passthru = {
-+    tests.version = testers.testVersion {
-+      inherit version;
-+      command = "${lib.getExe exiftool} -ver";
-+      package = exiftool;
-+    };
-     updateScript = gitUpdater {
-       url = "https://github.com/exiftool/exiftool.git";
-     };
+   src = fetchurl {
+     url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
+-    hash = "sha256-TLJSJEXMPj870TkExq6uraX8Wl4kmNerrSlX3LQsr/4=";
++    hash = "sha256-k9UinWyy++gGSTK9H1Pht81FH4hDzG7uZSBSjLLVeQY=";
+   };
+ 
+   nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;

@@ -1,39 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2024-03-11 -> 2024-03-13
-Date: Thu, 14 Mar 2024 08:57:47 +0000
-Message-ID: <295827.patch.894e262ddb52@nixpkgs.nixlore.dev>
-In-Reply-To: <295827@nixpkgs.nixlore.dev>
-References: <295827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix-gpt: 0.28 -> 0.31
+Date: Thu, 14 Mar 2024 08:59:12 +0000
+Message-ID: <295824.c1996912469@nixpkgs.nixlore.dev>
+In-Reply-To: <295824@nixpkgs.nixlore.dev>
+References: <295824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295827/commits/894e262ddb52a37481165b87ea9847030c74ef3b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295824#issuecomment-1996912469
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2024-03-11...2024-03-13
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 295824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 93901742c6ad..fdf461a59d3b 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2024-03-11";
-+  version = "2024-03-13";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-tL/ff2XZdGM8lfpfw8tSr2HTOVZCEAWNOdjV/mnZNtQ=";
-+    hash = "sha256-Lp69o/Cn2T410vpvfaF/SF8Kf6ehjLP3tcwuqIv7guM=";
-   };
- 
-   nativeBuildInputs = [
+  1 package failed to build:
+
+- helix-gpt

@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zkar: add changelog to meta
-Date: Thu, 14 Mar 2024 12:39:54 +0000
-Message-ID: <295867.patch.1fa47f4b0350@nixpkgs.nixlore.dev>
-In-Reply-To: <295867@nixpkgs.nixlore.dev>
-References: <295867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencomposite: unstable-2024-02-16 -> unstable-2024-03-04
+Date: Thu, 14 Mar 2024 12:41:49 +0000
+Message-ID: <295796.merged.1710420109@nixpkgs.nixlore.dev>
+In-Reply-To: <295796@nixpkgs.nixlore.dev>
+References: <295796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295867/commits/1fa47f4b035038cc0d757bc35cfa7dd039b3dcb1
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295796
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/zkar/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/zkar/default.nix b/pkgs/tools/security/zkar/default.nix
-index ed2b80954d3e..f7d68300a45e 100644
---- a/pkgs/tools/security/zkar/default.nix
-+++ b/pkgs/tools/security/zkar/default.nix
-@@ -9,8 +9,8 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
-     owner = "phith0n";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "zkar";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-JPkxJpx2guTaEfTYhQsgZG+kXqHXgEiOrS9sk5vOjVc=";
-   };
- 
-@@ -21,6 +21,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Java serialization protocol analysis tool";
-     homepage = "https://github.com/phith0n/zkar";
-+    changelog = "https://github.com/phith0n/zkar/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "zkar";
+Merged into master as 5c43596de143e0403a1821e2ee9d041c5cf017e5.

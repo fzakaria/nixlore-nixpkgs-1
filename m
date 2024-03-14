@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.26.2 -> 0.26.3
-Date: Thu, 14 Mar 2024 03:10:18 +0000
-Message-ID: <295487.merged.1710385818@nixpkgs.nixlore.dev>
-In-Reply-To: <295487@nixpkgs.nixlore.dev>
-References: <295487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] primecount: 7.10 -> 7.11
+Date: Thu, 14 Mar 2024 03:20:00 +0000
+Message-ID: <295367.c1996316845@nixpkgs.nixlore.dev>
+In-Reply-To: <295367@nixpkgs.nixlore.dev>
+References: <295367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295487
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295367#issuecomment-1996316845
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7edd7d062219141c67055461c59bb4de4100004.
+Now it should be closed so that Ryan it can self-recover.

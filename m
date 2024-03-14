@@ -1,15 +1,17 @@
-From: "gdinh" <gdinh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: 1.0 -> 1.1.1
-Date: Thu, 14 Mar 2024 17:44:13 +0000
-Message-ID: <295912.c1998003514@nixpkgs.nixlore.dev>
-In-Reply-To: <295912@nixpkgs.nixlore.dev>
-References: <295912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Revert "{citra,yuzuPackages}: remove package"
+Date: Thu, 14 Mar 2024 17:45:30 +0000
+Message-ID: <295587.c1998005557@nixpkgs.nixlore.dev>
+In-Reply-To: <295587@nixpkgs.nixlore.dev>
+References: <295587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295912#issuecomment-1998003514
-X-GitHub-Login: gdinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295587#issuecomment-1998005557
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed those lines; let's see if the hydra build passes on linux this time.
+I'm unsubscribing from this discussion as well. I believe this entire proposal is driven by some kind of emotional desire not to give up on Yuzu, which I empathize with.
+
+My stance is that this change should not be reverted, `cache.nixos.org` or mirrors should not be used, and whatever other "solutions" and arguments are manifested to include broken, dead, and unmaintained software into nixpkgs should be rejected.

@@ -1,48 +1,48 @@
-From: "nikolarobottesla" <nikolarobottesla@users.noreply.github.com>
+From: "Milo Oien-Rochat" <13294739+nikolarobottesla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] create_ap.nix: added configPath option
-Date: Thu, 14 Mar 2024 02:14:21 +0000
-Message-ID: <295777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] create_ap.nix: added configPath option
+Date: Thu, 14 Mar 2024 02:14:22 +0000
+Message-ID: <295777.patch.2645b7d2f3e3@nixpkgs.nixlore.dev>
+In-Reply-To: <295777@nixpkgs.nixlore.dev>
+References: <295777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295777/commits/2645b7d2f3e382004e1509dd17d5df2d6b2859cf
 X-GitHub-Login: nikolarobottesla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added a configPath option for services.create_ap so that one can use an encrypted secrets file for configuration.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+make it easier to use a secret file
 ---
+ nixos/modules/services/networking/create_ap.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295777
-base-commit: 771b432a5c33ec6afeb931f4444a80b0b2149e03
+diff --git a/nixos/modules/services/networking/create_ap.nix b/nixos/modules/services/networking/create_ap.nix
+index 994aa6d36d2a..128f2a5a4b9c 100644
+--- a/nixos/modules/services/networking/create_ap.nix
++++ b/nixos/modules/services/networking/create_ap.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ let
+   cfg = config.services.create_ap;
+-  configFile = pkgs.writeText "create_ap.conf" (generators.toKeyValue { } cfg.settings);
++  configFile = cfg.configPath;
+ in {
+   options = {
+     services.create_ap = {
+@@ -24,6 +24,15 @@ in {
+           PASSPHRASE = "12345678";
+         };
+       };
++      configPath = mkOption {
++        type = types.str;
++        default = pkgs.writeText "create_ap.conf" (generators.toKeyValue { } cfg.settings);
++        description = lib.mdDoc ''
++          Configuration file path for `create_ap`, overrides settings.
++          See [upstream example configuration](https://raw.githubusercontent.com/lakinduakash/linux-wifi-hotspot/master/src/scripts/create_ap.conf)
++          for supported values.
++        '';
++      };
+     };
+   };
+ 

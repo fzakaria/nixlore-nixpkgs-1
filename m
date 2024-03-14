@@ -1,47 +1,57 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gns3-server: 2.2.45 -> 2.2.46, gns3-gui: 2.2.45 -> 2.2.46
-Date: Thu, 14 Mar 2024 22:38:25 +0000
-Message-ID: <296004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gns3-gui: 2.2.45 -> 2.2.46
+Date: Thu, 14 Mar 2024 22:38:26 +0000
+Message-ID: <296004.patch.3485030d6f95@nixpkgs.nixlore.dev>
+In-Reply-To: <296004@nixpkgs.nixlore.dev>
+References: <296004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296004/commits/3485030d6f95d96ed366e769f56fa2d5ca1b122c
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/GNS3/gns3-gui/releases/tag/v2.2.46
+https://github.com/GNS3/gns3-gui/compare/v2.2.45...v2.2.46
 ---
+ pkgs/applications/networking/gns3/default.nix | 8 ++++----
+ pkgs/applications/networking/gns3/gui.nix     | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296004
-base-commit: 30ccdc28ecb2060cfe01d679aa8a4304631a41b5
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index 500d4c169280..efa983c9a033 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -12,14 +12,14 @@ in {
+ 
+   guiStable = mkGui {
+     channel = "stable";
+-    version = "2.2.45";
+-    hash = "sha256-SMnhPz5zTPtidy/BIvauDM60WgDLG+NIr9rdUrQhz0A=";
++    version = "2.2.46";
++    hash = "sha256-i/Eq66dYDGR4RLJ76ZlKruhU0KC9KlMMf8Wb91ZoyY0=";
+   };
+ 
+   guiPreview = mkGui {
+     channel = "stable";
+-    version = "2.2.45";
+-    hash = "sha256-SMnhPz5zTPtidy/BIvauDM60WgDLG+NIr9rdUrQhz0A=";
++    version = "2.2.46";
++    hash = "sha256-i/Eq66dYDGR4RLJ76ZlKruhU0KC9KlMMf8Wb91ZoyY0=";
+   };
+ 
+   serverStable = mkServer {
+diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
+index 218334bbd92f..895df8abfbc7 100644
+--- a/pkgs/applications/networking/gns3/gui.nix
++++ b/pkgs/applications/networking/gns3/gui.nix
+@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
+     inherit hash;
+     owner = "GNS3";
+     repo = pname;
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [

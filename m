@@ -1,15 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sddm: add support for kwin_wayland
-Date: Thu, 14 Mar 2024 22:05:47 +0000
-Message-ID: <295839.c1998559185@nixpkgs.nixlore.dev>
-In-Reply-To: <295839@nixpkgs.nixlore.dev>
-References: <295839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsd-finger: Add debian patches for IPv6
+Date: Thu, 14 Mar 2024 22:06:00 +0000
+Message-ID: <295979.r1937798704@nixpkgs.nixlore.dev>
+In-Reply-To: <295979@nixpkgs.nixlore.dev>
+References: <295979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295839#issuecomment-1998559185
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295979#pullrequestreview-1937798704
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested pr on my desktop setup and its working fine. It also seems that the switch of sddm (kwin) -> plasma (kwin) is faster on my machine that the sddm (weston) -> plasma (kwin), so that it does not feel so of anymore.
+Approved.
+
+Builds and runs properly for me. Haven't tested fully with IPv6, as I don't have a server running fingerd with IPv6 to test with, but I trust that that has been tested.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

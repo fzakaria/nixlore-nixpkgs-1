@@ -1,49 +1,81 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] switcheroo: 2.0.1 -> 2.1.0
-Date: Thu, 14 Mar 2024 08:39:17 +0000
-Message-ID: <295816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] switcheroo: 2.0.1 -> 2.1.0
+Date: Thu, 14 Mar 2024 08:39:18 +0000
+Message-ID: <295816.patch.0a3812d6b64c@nixpkgs.nixlore.dev>
+In-Reply-To: <295816@nixpkgs.nixlore.dev>
+References: <295816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295816/commits/0a3812d6b64cf28f817c2ca07304ca16c46e21af
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Let ofBorg build for darwin first.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/switcheroo/package.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295816
-base-commit: 272ba9d42ad697404de29ecc1b2550976ef3b7dc
+diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
+index 4c41d6739824..9d2327f4095a 100644
+--- a/pkgs/by-name/sw/switcheroo/package.nix
++++ b/pkgs/by-name/sw/switcheroo/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , blueprint-compiler
+ , cargo
++, darwin
+ , desktop-file-utils
+ , fetchFromGitLab
+ , glib
+@@ -17,19 +18,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "switcheroo";
+-  version = "2.0.1";
++  version = "2.1.0";
+ 
+   src = fetchFromGitLab {
+     owner = "adhami3310";
+     repo = "Switcheroo";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-3JlI0Co3yuD6fKaKlmz1Vg0epXABO+7cRvm6/PgbGUE=";
++    hash = "sha256-hopN2ynksaYoNYjXrh7plmhfmGYyqqK75GOtbsE95ZY=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     src = finalAttrs.src;
+     name = "switcheroo-${finalAttrs.version}";
+-    hash = "sha256-wC57VTJGiN2hDL2Z9fFw5H9c3Txqh30AHfR9o2DbcSk=";
++    hash = "sha256-wN6MsiOgYFgzDzdGei0ptRbG+h+xMJiFfzCcg6Xtryw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,8 +49,19 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     gtk4
+     libadwaita
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Foundation
+   ];
+ 
++  # Workaround for the gettext-sys issue
++  # https://github.com/Koka/gettext-rs/issues/114
++  env.NIX_CFLAGS_COMPILE = lib.optionalString
++    (
++      stdenv.cc.isClang &&
++      lib.versionAtLeast stdenv.cc.version "16"
++    )
++    "-Wno-error=incompatible-function-pointer-types";
++
+   meta = with lib; {
+     changelog = "https://gitlab.com/adhami3310/Switcheroo/-/releases/v${finalAttrs.version}";
+     description = "An app for converting images between different formats";
+@@ -57,6 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl3Plus;
+     mainProgram = "switcheroo";
+     maintainers = with maintainers; [ michaelgrahamevans ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ })

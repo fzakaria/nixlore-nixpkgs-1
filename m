@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3proxy: skip tests on Darwin
-Date: Thu, 14 Mar 2024 08:53:45 +0000
-Message-ID: <291117.c1996901596@nixpkgs.nixlore.dev>
-In-Reply-To: <291117@nixpkgs.nixlore.dev>
-References: <291117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
+Date: Thu, 14 Mar 2024 09:04:12 +0000
+Message-ID: <291346.c1996938798@nixpkgs.nixlore.dev>
+In-Reply-To: <291346@nixpkgs.nixlore.dev>
+References: <291346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291117#issuecomment-1996901596
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346#issuecomment-1996938798
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build s3proxy s3proxy.passthru.tests
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1525

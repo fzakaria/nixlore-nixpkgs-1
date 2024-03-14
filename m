@@ -1,13 +1,13 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: refactor
-Date: Thu, 14 Mar 2024 13:23:03 +0000
-Message-ID: <286380.rc1524873095@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 13:40:31 +0000
+Message-ID: <286380.rc1524900019@nixpkgs.nixlore.dev>
 In-Reply-To: <286380.rc1524736969@nixpkgs.nixlore.dev>
 References: <286380@nixpkgs.nixlore.dev> <286380.rc1524736969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1524873095
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1524900019
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    });
 >    };
 
-I can't seem to grab either of the sources deterministically in that case, i.e., `$srcs[0]` can either be the GH source or the JAR; and abstracting just the fetches and then doing `srcs = [ src jar ];` doesn't solve the point you raise.
+You *should* probably be using relative paths in the working directory of the phases to reach the files you want. All derivations defined in `srcs` get symlinked to the build environment

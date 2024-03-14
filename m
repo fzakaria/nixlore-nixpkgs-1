@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/traefik: use formats.toml to generate config
-Date: Thu, 14 Mar 2024 11:59:43 +0000
-Message-ID: <291432.c1997283451@nixpkgs.nixlore.dev>
-In-Reply-To: <291432@nixpkgs.nixlore.dev>
-References: <291432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.magika: init at 0.5.0
+Date: Thu, 14 Mar 2024 19:18:36 +0000
+Message-ID: <291462.c1998228439@nixpkgs.nixlore.dev>
+In-Reply-To: <291462@nixpkgs.nixlore.dev>
+References: <291462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291432#issuecomment-1997283451
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291462#issuecomment-1998228439
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+![image](https://github.com/NixOS/nixpkgs/assets/12160/24c617a4-be99-4313-9166-2ffdb808f1c4)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3630
+aarch64-linux build fails

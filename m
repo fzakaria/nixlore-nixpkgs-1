@@ -1,38 +1,29 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar: 2.20.1 -> 2.21.0
-Date: Thu, 14 Mar 2024 12:51:46 +0000
-Message-ID: <295871.patch.83b59271e360@nixpkgs.nixlore.dev>
-In-Reply-To: <295871@nixpkgs.nixlore.dev>
-References: <295871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on i686-linux & fix eval on armv7l-linux
+Date: Thu, 14 Mar 2024 12:52:13 +0000
+Message-ID: <295678.rc1524802258@nixpkgs.nixlore.dev>
+In-Reply-To: <295678.patch.ced2229f9ff0@nixpkgs.nixlore.dev>
+References: <295678@nixpkgs.nixlore.dev> <295678.patch.ced2229f9ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295871/commits/83b59271e360fe8ede638712d92964c742d12d1d
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295678#discussion_r1524802258
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/sketchybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
+> @@ -44,12 +44,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
+>      description = "A more Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
+>      license = licenses.bsd3;
+> -    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
+> -    # x86-32 disabled due to https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
+> -    platforms = intersectLists platforms.unix (platforms.aarch64 ++ platforms.mips ++ platforms.riscv ++ platforms.x86_64);
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-index 4ac6ef9c13c9..3081e40622c5 100644
---- a/pkgs/os-specific/darwin/sketchybar/default.nix
-+++ b/pkgs/os-specific/darwin/sketchybar/default.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sketchybar";
--  version = "2.20.1";
-+  version = "2.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "FelixKratz";
-     repo = "SketchyBar";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dyo4J3Qszq7SSXdAXmgm7xFhWE5Eqtr7yZpNGmtuphY=";
-+    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
-   };
- 
-   buildInputs = [
+Do we know of any exotic platform where `webrtc-audio-processing_1` is known to fail?
+
+https://github.com/NixOS/nixpkgs/blob/5c43596de143e0403a1821e2ee9d041c5cf017e5/pkgs/development/libraries/pipewire/default.nix#L131

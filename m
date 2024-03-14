@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.timezonefinder: 6.4.1 -> 6.5.0
-Date: Thu, 14 Mar 2024 16:54:58 +0000
-Message-ID: <295899.merged.1710435298@nixpkgs.nixlore.dev>
-In-Reply-To: <295899@nixpkgs.nixlore.dev>
-References: <295899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gassist-text: 0.0.10 -> 0.0.11
+Date: Thu, 14 Mar 2024 16:55:47 +0000
+Message-ID: <295866.merged.1710435347@nixpkgs.nixlore.dev>
+In-Reply-To: <295866@nixpkgs.nixlore.dev>
+References: <295866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295899
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295866
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 642559a1f4b804445f187a664d119f3c6fd1aa93.
+Merged into master as 0d6053dd29c78de85809110c10f834c089a9c0d2.

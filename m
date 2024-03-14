@@ -1,34 +1,65 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "NateWright" <NateWright@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/steam: provide example in extraCompatPackages
-Date: Thu, 14 Mar 2024 23:01:23 +0000
-Message-ID: <296009.patch.bdc55d2f8671@nixpkgs.nixlore.dev>
-In-Reply-To: <296009@nixpkgs.nixlore.dev>
-References: <296009@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xone
+Date: Thu, 14 Mar 2024 23:01:54 +0000
+Message-ID: <295708.c1998617984@nixpkgs.nixlore.dev>
+In-Reply-To: <295708@nixpkgs.nixlore.dev>
+References: <295708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009/commits/bdc55d2f8671881b81d6797928b3e7569235b1ba
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295708#issuecomment-1998617984
+X-GitHub-Login: NateWright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/steam.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I tried the latest commit from the xone repository using this file to build and seemed to work properly.
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index 8fc0f35c0dce..c93a34f61849 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -74,6 +74,11 @@ in {
-     extraCompatPackages = mkOption {
-       type = types.listOf types.package;
-       default = [ ];
-+      example = literalExpression ''
-+        with pkgs; [
-+          proton-ge-bin
-+        ]
-+      '';
-       description = lib.mdDoc ''
-         Extra packages to be used as compatibility tools for Steam on Linux. Packages will be included
-         in the `STEAM_EXTRA_COMPAT_TOOLS_PATHS` environmental variable. For more information see
+ ```
+{ stdenv, lib, fetchFromGitHub, kernel, fetchurl, fetchpatch }:
+
+stdenv.mkDerivation rec {
+  pname = "xone";
+  version = "0.3-unstable";
+
+  src = fetchFromGitHub {
+    owner = "medusalix";
+    repo = pname;
+    rev = "948d2302acdd6333295eaba4da06d96677290ad3";
+    sha256 = "sha256-srAEw1ai5KT0rmVUL3Dut9R2mNb00AAZVCcINikh2sM=";
+  };
+
+  setSourceRoot = ''
+    export sourceRoot=$(pwd)/${src.name}
+  '';
+
+  nativeBuildInputs = kernel.moduleBuildDependencies;
+
+  makeFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(sourceRoot)"
+    "VERSION=${version}"
+  ];
+
+  buildFlags = [ "modules" ];
+  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
+  installTargets = [ "modules_install" ];
+
+  meta = with lib; {
+    description = "Linux kernel driver for Xbox One and Xbox Series X|S accessories";
+    homepage = "https://github.com/medusalix/xone";
+    license = licenses.gpl2;
+    maintainers = with lib.maintainers; [ rhysmdnz ];
+    platforms = platforms.linux;
+  };
+}
+```
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0, NixOS, 24.05 (Uakari), 24.05.20240312.0ad13a6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixpkgs-unstable"`
+ - nixpkgs: `/nix/store/k5l01g2zwhysjyl5zjvg5zxnj0lyxpp1-source`
+ ```

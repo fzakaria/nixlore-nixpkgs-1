@@ -1,23 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions: Github copilot bumps
-Date: Thu, 14 Mar 2024 11:56:48 +0000
-Message-ID: <294690.rc1524715237@nixpkgs.nixlore.dev>
-In-Reply-To: <294690.rc1524713583@nixpkgs.nixlore.dev>
-References: <294690@nixpkgs.nixlore.dev> <294690.rc1524713583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] validator-nu: 22.9.29 -> 23.4.11-unstable-2023-12-18
+Date: Thu, 14 Mar 2024 12:32:36 +0000
+Message-ID: <294774.r1936527224@nixpkgs.nixlore.dev>
+In-Reply-To: <294774@nixpkgs.nixlore.dev>
+References: <294774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294690#discussion_r1524715237
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294774#pullrequestreview-1936527224
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -1802,7 +1802,7 @@ let
->          mktplcRef = {
->            publisher = "github";
->            name = "copilot-chat";
-> -          version = "0.12.2024013003"; # latest version compatible with vscode 1.86
-> +          version = "0.14.2024030801"; # compatible with vscode >= 1.87
+Not sure why `nix run nixpkgs#nixpkgs-review -- pr --post-result 294774` printed `Nothing to be built` for me, but happy to report that I was able to build and run the changes proposed in this PR on aarch64-darwin.
 
-I tested it, but since I made an error with the hash, I guess I made a mistake there too...
+ℹ️ `./result/bin/vnu --version` prints `24.3.14` me. I find this a bit confusing as I'd expect something along the lines of `23.4.11`.
+
+Minor nit: The commit message `validator-nu: add myself to maintainers` is more helpful to others when it reads `validator-nu: add ivan to maintainers`

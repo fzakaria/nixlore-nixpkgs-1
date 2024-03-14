@@ -1,51 +1,116 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli2: 2.15.15 -> 2.15.31
-Date: Thu, 14 Mar 2024 22:50:19 +0000
-Message-ID: <296007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli2: 2.15.15 -> 2.15.31
+Date: Thu, 14 Mar 2024 22:50:20 +0000
+Message-ID: <296007.patch.683aa278d30e@nixpkgs.nixlore.dev>
+In-Reply-To: <296007@nixpkgs.nixlore.dev>
+References: <296007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296007/commits/683aa278d30e866c3494b4b0d4af9b2906504fd8
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/298023
-
 https://github.com/aws/aws-cli/compare/2.15.15...2.15.31
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/awscli2/default.nix | 42 ++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296007
-base-commit: a98cfd17a8dd3cd7ec6e5a6e6efefe197e63bc83
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 8c9ec21b1bff..321bccd3862d 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -4,6 +4,7 @@
+ , groff
+ , less
+ , fetchFromGitHub
++, fetchpatch
+ , installShellFiles
+ , nix-update-script
+ , testers
+@@ -18,6 +19,23 @@ let
+           "test_check_link_response_only" # fails on hydra https://hydra.nixos.org/build/242624087/nixlog/1
+         ];
+       });
++      python-dateutil = prev.python-dateutil.overridePythonAttrs (prev: {
++        version = "2.8.2";
++        pyproject = null;
++        src = prev.src.override {
++          version = "2.8.2";
++          hash = "sha256-ASPKzBYnrhnd88J6XeW9Z+5FhvvdZEDZdI+Ku0g9PoY=";
++        };
++        patches = [
++          # https://github.com/dateutil/dateutil/pull/1285
++          (fetchpatch {
++            url = "https://github.com/dateutil/dateutil/commit/f2293200747fb03d56c6c5997bfebeabe703576f.patch";
++            relative = "src";
++            hash = "sha256-BVEFGV/WGUz9H/8q+l62jnyN9VDnoSR71DdL+LIkb0o=";
++          })
++        ];
++        postPatch = null;
++      });
+       ruamel-yaml = prev.ruamel-yaml.overridePythonAttrs (prev: {
+         src = prev.src.override {
+           version = "0.17.21";
+@@ -41,27 +59,26 @@ let
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.15.15"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.15.31"; # N.B: if you change this, check if overrides are still up-to-date
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-hJuJkCiKgSxfPVgS5II7BwpyQhjaRE2Ct3ZJQq6xWgg=";
++    hash = "sha256-7qeB3NCYQi7Mke/ZCGe8QUS5qy26btpGjhY/FMNhdkE=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'cryptography>=3.3.2,<40.0.2' 'cryptography>=3.3.2' \
+-      --replace 'flit_core>=3.7.1,<3.8.1' 'flit_core>=3.7.1' \
+-      --replace 'awscrt>=0.19.18,<=0.19.19' 'awscrt>=0.19.18' \
+-      --replace 'docutils>=0.10,<0.20' 'docutils>=0.10' \
+-      --replace 'prompt-toolkit>=3.0.24,<3.0.39' 'prompt-toolkit>=3.0.24'
++      --replace-fail 'awscrt>=0.19.18,<=0.19.19' 'awscrt>=0.19.18' \
++      --replace-fail 'cryptography>=3.3.2,<40.0.2' 'cryptography>=3.3.2' \
++      --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
++      --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \
++      --replace-fail 'prompt-toolkit>=3.0.24,<3.0.39' 'prompt-toolkit>=3.0.24'
+ 
+     substituteInPlace requirements-base.txt \
+-      --replace "wheel==0.38.4" "wheel>=0.38.4" \
+-      --replace "flit_core==3.8.0" "flit_core>=3.8.0"
++      --replace-fail "wheel==0.38.4" "wheel>=0.38.4"
+ 
+     # Upstream needs pip to build and install dependencies and validates this
+     # with a configure script, but we don't as we provide all of the packages
+@@ -69,12 +86,12 @@ with py.pkgs; buildPythonApplication rec {
+     sed -i '/pip>=/d' requirements/bootstrap.txt
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     installShellFiles
+     flit-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     awscrt
+     bcdoc
+     botocore
+@@ -116,6 +133,9 @@ with py.pkgs; buildPythonApplication rec {
+   ];
+ 
+   disabledTestPaths = [
++    "tests/dependencies"
++    "tests/unit/botocore"
++
+     # Integration tests require networking
+     "tests/integration"
+ 

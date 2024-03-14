@@ -1,15 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslh: 2.0.1 -> 2.1.0
-Date: Thu, 14 Mar 2024 07:00:37 +0000
-Message-ID: <295749.c1996681981@nixpkgs.nixlore.dev>
-In-Reply-To: <295749@nixpkgs.nixlore.dev>
-References: <295749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tencentcloud-sdk-python: 3.0.1102 -> 3.0.1107
+Date: Thu, 14 Mar 2024 07:00:43 +0000
+Message-ID: <295705.merged.1710399643@nixpkgs.nixlore.dev>
+In-Reply-To: <295705@nixpkgs.nixlore.dev>
+References: <295705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295749#issuecomment-1996681981
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295705
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me :+1: .
+Merged into master as 1c153a4f80f468993857d2bb1504a908eacad171.

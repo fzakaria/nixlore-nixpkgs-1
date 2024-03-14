@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib: use explicit name imports in `lib/generators.nix`
-Date: Thu, 14 Mar 2024 20:16:18 +0000
-Message-ID: <293901.rc1525439417@nixpkgs.nixlore.dev>
-In-Reply-To: <293901.rc1525395621@nixpkgs.nixlore.dev>
-References: <293901@nixpkgs.nixlore.dev> <293901.rc1525395621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rework luajit and lua postPatch
+Date: Thu, 14 Mar 2024 20:39:21 +0000
+Message-ID: <293865.c1998443711@nixpkgs.nixlore.dev>
+In-Reply-To: <293865@nixpkgs.nixlore.dev>
+References: <293865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901#discussion_r1525439417
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293865#issuecomment-1998443711
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -14,29 +14,81 @@
-> [...]
-> -in
->  
-> -rec {
-> +let
-> +  inherit (lib)
-> +    addErrorContext
-> +    assertMsg
-> +    attrNames
-
-Done.
+closing in favor of #286822

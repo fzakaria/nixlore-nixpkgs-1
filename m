@@ -1,50 +1,41 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zkar: 1.3.0 -> 1.4.0
-Date: Thu, 14 Mar 2024 12:39:53 +0000
-Message-ID: <295867.patch.9a0a83148d80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zkar: add changelog to meta
+Date: Thu, 14 Mar 2024 12:39:54 +0000
+Message-ID: <295867.patch.1fa47f4b0350@nixpkgs.nixlore.dev>
 In-Reply-To: <295867@nixpkgs.nixlore.dev>
 References: <295867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295867/commits/9a0a83148d80472922328960579d79e1477d1058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295867/commits/1fa47f4b035038cc0d757bc35cfa7dd039b3dcb1
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/zkar/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/security/zkar/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/zkar/default.nix b/pkgs/tools/security/zkar/default.nix
-index 85bed59a1fa2..ed2b80954d3e 100644
+index ed2b80954d3e..f7d68300a45e 100644
 --- a/pkgs/tools/security/zkar/default.nix
 +++ b/pkgs/tools/security/zkar/default.nix
-@@ -5,21 +5,24 @@
- 
- buildGoModule rec {
-   pname = "zkar";
--  version = "1.3.0";
-+  version = "1.4.0";
+@@ -9,8 +9,8 @@ buildGoModule rec {
  
    src = fetchFromGitHub {
      owner = "phith0n";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-TGqsiYZLbXvCc30OtvNbX4INlzw3ZfjvXal47rP7NDw=";
-+    hash = "sha256-JPkxJpx2guTaEfTYhQsgZG+kXqHXgEiOrS9sk5vOjVc=";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "zkar";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-JPkxJpx2guTaEfTYhQsgZG+kXqHXgEiOrS9sk5vOjVc=";
    };
  
--  vendorHash = "sha256-HQ9qclaaDj0H8PL0oQG1WsH19wVQpynijHNcal4gWBE=";
-+  vendorHash = "sha256-R+Pd3QklWqTuivUy7nRIzCmWSujgXpdfFoXAihGSflk=";
-+
-+  ldflags = [ "-s" "-w" ];
- 
+@@ -21,6 +21,7 @@ buildGoModule rec {
    meta = with lib; {
      description = "Java serialization protocol analysis tool";
      homepage = "https://github.com/phith0n/zkar";
++    changelog = "https://github.com/phith0n/zkar/releases/tag/v${version}";
      license = licenses.asl20;
      maintainers = with maintainers; [ fab ];
-+    mainProgram = "zkar";
-   };
- }
+     mainProgram = "zkar";

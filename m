@@ -1,187 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.moltenvk: clean up derivation
-Date: Thu, 14 Mar 2024 21:14:12 +0000
-Message-ID: <295856.c1998494226@nixpkgs.nixlore.dev>
-In-Reply-To: <295856@nixpkgs.nixlore.dev>
-References: <295856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Avoid `lib.or` in `pkgs/build-support/writers/`
+Date: Thu, 14 Mar 2024 21:14:18 +0000
+Message-ID: <295982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295856#issuecomment-1998494226
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295982
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295856` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  106 packages marked as broken and skipped:
+`lib.or` is a strange function in these uses. We should just use `||` instead. 
 
-- airshipper
-- ajour
-- anilibria-winmaclinux
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- arcan
-- colloid-kde
-- colloid-kde.sddm
-- dwl
-- dwl.man
-- flycast
-- graphite-kde-theme
-- grimblast
-- hyprpicker
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- kaffeine
-- kodiPackages.inputstream-adaptive
-- kodiPackages.inputstream-ffmpegdirect
-- kodiPackages.inputstream-rtmp
-- kodiPackages.joystick
-- kodiPackages.libretro
-- kodiPackages.libretro-2048
-- kodiPackages.libretro-fuse
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-nestopia
-- kodiPackages.libretro-snes9x
-- kodiPackages.pvr-hdhomerun
-- kodiPackages.pvr-hts
-- kodiPackages.pvr-iptvsimple
-- kodiPackages.pvr-vdr-vnsi
-- kodiPackages.steam-controller
-- kodiPackages.vfs-libarchive
-- kodiPackages.vfs-rar
-- kodiPackages.vfs-sftp
-- kodiPackages.visualization-fishbmc
-- kodiPackages.visualization-goom
-- kodiPackages.visualization-matrix
-- kodiPackages.visualization-pictureit
-- kodiPackages.visualization-projectm
-- kodiPackages.visualization-shadertoy
-- kodiPackages.visualization-spectrum
-- kodiPackages.visualization-starburst
-- kodiPackages.visualization-waveform
-- kphotoalbum
-- labwc
-- labwc.man
-- latte-dock
-- layan-kde
-- libsForQt5.bismuth
-- libsForQt5.krohnkite
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kzones
-- libsForQt5.parachute
-- libsForQt5.tokodon
-- lightly-boehs
-- lightly-qt
-- ludusavi
-- mesa-demos
-- mnemosyne
-- mnemosyne.dist
-- mojave-gtk-theme
-- mpc-qt
-- nordic
-- nordic.sddm
-- pcsx2
-- plasma5Packages.bismuth
-- plasma5Packages.krohnkite
-- plasma5Packages.kwin-dynamic-workspaces
-- plasma5Packages.kwin-tiling
-- plasma5Packages.kzones
-- plasma5Packages.parachute
-- plasma5Packages.tokodon
-- python311Packages.py3status
-- python311Packages.py3status.dist
-- python311Packages.python-vlc
-- python311Packages.python-vlc.dist
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
-- python312Packages.python-vlc
-- python312Packages.python-vlc.dist
-- qogir-kde
-- rivercarro
-- shairport-sync
-- snapshot
-- sublime-music
-- sublime-music.dist
-- sway-contrib.grimshot
-- sway-contrib.grimshot.man
-- utterly-nord-plasma
-- vimix-gtk-themes
-- vulkan-caps-viewer
-- waybox
-- wayfire
-- wayfirePlugins.wayfire-plugins-extra
-- wayfirePlugins.wcm
-- wayfirePlugins.wf-shell
-- wayfirePlugins.windecor
-- whitesur-gtk-theme
-- whitesur-kde
-- wio
-- xarcan
+## Things done
 
-  9 packages failed to build:
+- [x] Tested, as applicable:
+  - [x] `nix-build -A tests.writers`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- dmlive
-- gfxstream
-- ncnn
-- realesrgan-ncnn-vulkan
-- rerun
-- rutabaga_gfx
-- supersonic
-- tomato-c
-- wtwitch
-
-  48 packages built:
-
-- ani-cli
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- darwin.moltenvk
-- darwin.moltenvk.bin
-- darwin.moltenvk.dev
-- dolphin-emu
-- dra-cla
-- fastfetch
-- fastfetch.man
-- feishin
-- ff2mpv-go
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- halloy
-- hydrus
-- hydrus.doc
-- invidtui
-- jellyfin-media-player
-- klipperscreen
-- libplacebo
-- libplacebo_5
-- mov-cli
-- mov-cli.dist
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- photoqt
-- pipe-viewer
-- pipe-viewer.devdoc
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- rbdoom-3-bfg
-- somafm-cli
-- subtitleedit
-- vkquake
-- vulkan-loader
-- vulkan-loader.dev
-- vulkan-tools
-- wgpu-utils
-- youtube-tui
-- ytfzf
-- ytui-music
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295982
+base-commit: f4429fde23e1fb20ee27f264e74c28c619d2cebb

@@ -1,34 +1,49 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: fix and simplify stylesheets for the manuals, fix nrd bug
-Date: Thu, 14 Mar 2024 15:34:24 +0000
-Message-ID: <295847.r1937068629@nixpkgs.nixlore.dev>
-In-Reply-To: <295847@nixpkgs.nixlore.dev>
-References: <295847@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mdx:_2.3.1_=E2=86=92_2.4.1?=
+Date: Thu, 14 Mar 2024 15:35:41 +0000
+Message-ID: <295915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295847#pullrequestreview-1937068629
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295915
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Description of changes
 
-Discussed this in the docs team meeting today:
+https://raw.githubusercontent.com/realworldocaml/mdx/2.4.1/CHANGES.md
 
-Looks like there's a minor problem with examples (in the NixOS manual here):
-![image](https://github.com/NixOS/nixpkgs/assets/20525370/bf7fdccc-c997-4906-b568-18975aba6a86)
+## Things done
 
-Whereas [before](http://web.archive.org/web/20240108135431/https://nixos.org/manual/nixos/stable/) it was
-![image](https://github.com/NixOS/nixpkgs/assets/20525370/067db76c-1d0d-499b-91d2-1cbe7bd7fb02)
-
-Also make sure to check the options listing, it's a separate page that perhaps uses separate CSS classes.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-And some potential future improvements
-- Less rounded corners
-- No shadow for code samples
-- Improve header font size, especially in `lib`, might need some adjustments to `font-size`, or switching it to `rem` instead of percentages (cc @hsjobeki)
+Add a :+1: [reaction] to [pull requests you find important].
 
-  ![image](https://github.com/NixOS/nixpkgs/assets/20525370/e8158671-f658-44f1-97d8-8a43361a9025)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295915
+base-commit: ef4a46d82e5aecfa069d00e81207dcbb8be4602c

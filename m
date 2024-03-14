@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biglybt: init at 3.5.0.0
-Date: Wed, 13 Mar 2024 16:59:09 +0000
-Message-ID: <287104.rc1523623428@nixpkgs.nixlore.dev>
-In-Reply-To: <287104.rc1523620989@nixpkgs.nixlore.dev>
-References: <287104@nixpkgs.nixlore.dev> <287104.rc1523620989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab: 16.8.1 -> 16.9.2; nixos/gitlab: switch to sidekiq-cluster
+Date: Thu, 14 Mar 2024 09:41:43 +0000
+Message-ID: <287101.c1997035376@nixpkgs.nixlore.dev>
+In-Reply-To: <287101@nixpkgs.nixlore.dev>
+References: <287101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287104#discussion_r1523623428
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287101#issuecomment-1997035376
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/biglybt/package.nix b/pkgs/by-name/bi/biglybt/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    ln -s $out/share/biglybt/biglybt $out/bin/
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript.command = [ ./update.sh ];
-> +
-> +  meta = with lib; {
-> +    description = "Feature-filled Bittorrent client based on the Azureus";
-
-Please consider adding yourself as maintainer of this package.
+FYI: Switch to sidekiq-cluster will raise the default number of worker threads from 10 to 20.

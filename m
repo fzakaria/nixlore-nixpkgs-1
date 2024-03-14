@@ -1,53 +1,238 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/sddm: add support for kwin_wayland
-Date: Thu, 14 Mar 2024 09:40:04 +0000
-Message-ID: <295839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/sddm: add support for kwin_wayland
+Date: Thu, 14 Mar 2024 09:40:05 +0000
+Message-ID: <295839.patch.8c642cd40ae0@nixpkgs.nixlore.dev>
+In-Reply-To: <295839@nixpkgs.nixlore.dev>
+References: <295839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295839/commits/8c642cd40ae0ed9d18b597fd3b64f9014a0ba2d3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This avoids having to pull in weston. I on purpose didn't change the default from weston to kwin.
-
-Also `with lib;` cleanups as well as addressed a number of warnings.
-
-Cc: @K900
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/x11/display-managers/sddm.nix    | 131 ++++++++++++------
+ 1 file changed, 87 insertions(+), 44 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295839
-base-commit: 1c8261830a56274148570fe355934ba67eebfdd9
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 5b7f4bc58d80..a315a3ebf322 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -1,19 +1,24 @@
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+ let
+   xcfg = config.services.xserver;
+   dmcfg = xcfg.displayManager;
+   cfg = dmcfg.sddm;
+   xEnv = config.systemd.services.display-manager.environment;
+ 
+-  sddm = cfg.package.override(old: {
++  sddm = cfg.package.override (old: {
+     withWayland = cfg.wayland.enable;
+-    extraPackages = old.extraPackages or [] ++ cfg.extraPackages;
++    extraPackages = old.extraPackages or [ ] ++ cfg.extraPackages;
+   });
+ 
+   iniFmt = pkgs.formats.ini { };
+ 
++  inherit (lib)
++    concatMapStrings concatStringsSep getExe
++    attrNames getAttr optionalAttrs optionalString
++    mkRemovedOptionModule mkRenamedOptionModule mkIf mkEnableOption mkOption mkPackageOption types
++    ;
++
+   xserverWrapper = pkgs.writeShellScript "xserver-wrapper" ''
+     ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
+     exec systemd-cat -t xserver-wrapper ${dmcfg.xserverBin} ${toString dmcfg.xserverArgs} "$@"
+@@ -38,12 +43,21 @@ let
+       DefaultSession = optionalString (dmcfg.defaultSession != null) "${dmcfg.defaultSession}.desktop";
+ 
+       DisplayServer = if cfg.wayland.enable then "wayland" else "x11";
++    } // optionalAttrs (cfg.wayland.compositor == "kwin") {
++      GreeterEnvironment = concatStringsSep " " [
++        "LANG=C.UTF-8"
++        "QT_WAYLAND_SHELL_INTEGRATION=layer-shell"
++      ];
++      InputMethod = ""; # needed if we are using --inputmethod with kwin
+     };
+ 
+     Theme = {
+       Current = cfg.theme;
+       ThemeDir = "/run/current-system/sw/share/sddm/themes";
+       FacesDir = "/run/current-system/sw/share/sddm/faces";
++    } // optionalAttrs (cfg.theme == "breeze") {
++      CursorTheme = "breeze_cursors";
++      CursorSize = 24;
+     };
+ 
+     Users = {
+@@ -69,7 +83,7 @@ let
+       SessionDir = "${dmcfg.sessionData.desktops}/share/wayland-sessions";
+       CompositorCommand = lib.optionalString cfg.wayland.enable cfg.wayland.compositorCommand;
+     };
+-  } // lib.optionalAttrs dmcfg.autoLogin.enable {
++  } // optionalAttrs dmcfg.autoLogin.enable {
+     Autologin = {
+       User = dmcfg.autoLogin.user;
+       Session = autoLoginSessionName;
+@@ -83,6 +97,34 @@ let
+   autoLoginSessionName =
+     "${dmcfg.sessionData.autologinSession}.desktop";
+ 
++  compositorCmds = {
++    kwin = concatStringsSep " " [
++      "${lib.getBin pkgs.kdePackages.kwin}/bin/kwin_wayland"
++      "--no-global-shortcuts"
++      "--no-kactivities"
++      "--no-lockscreen"
++      "--locale1"
++    ];
++    # This is basically the upstream default, but with Weston referenced by full path
++    # and the configuration generated from NixOS options.
++    weston =
++      let
++        westonIni = (pkgs.formats.ini { }).generate "weston.ini" {
++          libinput = {
++            enable-tap = xcfg.libinput.mouse.tapping;
++            left-handed = xcfg.libinput.mouse.leftHanded;
++          };
++          keyboard = {
++            keymap_model = xcfg.xkb.model;
++            keymap_layout = xcfg.xkb.layout;
++            keymap_variant = xcfg.xkb.variant;
++            keymap_options = xcfg.xkb.options;
++          };
++        };
++      in
++      "${getExe pkgs.weston} --shell=kiosk -c ${westonIni}";
++  };
++
+ in
+ {
+   imports = [
+@@ -111,7 +153,7 @@ in
+         '';
+       };
+ 
+-      package = mkPackageOption pkgs [ "plasma5Packages" "sddm" ] {};
++      package = mkPackageOption pkgs [ "plasma5Packages" "sddm" ] { };
+ 
+       enableHidpi = mkOption {
+         type = types.bool;
+@@ -145,7 +187,7 @@ in
+ 
+       extraPackages = mkOption {
+         type = types.listOf types.package;
+-        default = [];
++        default = [ ];
+         defaultText = "[]";
+         description = lib.mdDoc ''
+           Extra Qt plugins / QML libraries to add to the environment.
+@@ -206,24 +248,16 @@ in
+       wayland = {
+         enable = mkEnableOption "experimental Wayland support";
+ 
++        compositor = mkOption {
++          description = lib.mdDoc "The compositor to use: ${lib.concatStringsSep ", " (builtins.attrNames compositorCmds)}";
++          type = types.enum (builtins.attrNames compositorCmds);
++          default = "weston";
++        };
++
+         compositorCommand = mkOption {
+           type = types.str;
+           internal = true;
+-
+-          # This is basically the upstream default, but with Weston referenced by full path
+-          # and the configuration generated from NixOS options.
+-          default = let westonIni = (pkgs.formats.ini {}).generate "weston.ini" {
+-              libinput = {
+-                enable-tap = xcfg.libinput.mouse.tapping;
+-                left-handed = xcfg.libinput.mouse.leftHanded;
+-              };
+-              keyboard = {
+-                keymap_model = xcfg.xkb.model;
+-                keymap_layout = xcfg.xkb.layout;
+-                keymap_variant = xcfg.xkb.variant;
+-                keymap_options = xcfg.xkb.options;
+-              };
+-            }; in "${pkgs.weston}/bin/weston --shell=kiosk -c ${westonIni}";
++          default = compositorCmds.${cfg.wayland.compositor};
+           description = lib.mdDoc "Command used to start the selected compositor";
+         };
+       };
+@@ -247,8 +281,6 @@ in
+       }
+     ];
+ 
+-    services.xserver.displayManager.job.execCmd = "exec /run/current-system/sw/bin/sddm";
+-
+     security.pam.services = {
+       sddm.text = ''
+         auth      substack      login
+@@ -293,30 +325,41 @@ in
+       uid = config.ids.uids.sddm;
+     };
+ 
+-    environment.etc."sddm.conf".source = cfgFile;
+-    environment.pathsToLink = [
+-      "/share/sddm"
+-    ];
++    environment = {
++      etc."sddm.conf".source = cfgFile;
++      pathsToLink = [
++        "/share/sddm"
++      ];
++      systemPackages = [ sddm ];
++    };
+ 
+     users.groups.sddm.gid = config.ids.gids.sddm;
+ 
+-    environment.systemPackages = [ sddm ];
+-    services.dbus.packages = [ sddm ];
+-    systemd.tmpfiles.packages = [ sddm ];
+-
+-    # We're not using the upstream unit, so copy these: https://github.com/sddm/sddm/blob/develop/services/sddm.service.in
+-    systemd.services.display-manager.after = [
+-      "systemd-user-sessions.service"
+-      "getty@tty7.service"
+-      "plymouth-quit.service"
+-      "systemd-logind.service"
+-    ];
+-    systemd.services.display-manager.conflicts = [
+-      "getty@tty7.service"
+-    ];
++    services = {
++      dbus.packages = [ sddm ];
++      xserver = {
++        displayManager.job.execCmd = "exec /run/current-system/sw/bin/sddm";
++        # To enable user switching, allow sddm to allocate TTYs/displays dynamically.
++        tty = null;
++        display = null;
++      };
++    };
+ 
+-    # To enable user switching, allow sddm to allocate TTYs/displays dynamically.
+-    services.xserver.tty = null;
+-    services.xserver.display = null;
++    systemd = {
++      tmpfiles.packages = [ sddm ];
++
++      # We're not using the upstream unit, so copy these: https://github.com/sddm/sddm/blob/develop/services/sddm.service.in
++      services.display-manager = {
++        after = [
++          "systemd-user-sessions.service"
++          "getty@tty7.service"
++          "plymouth-quit.service"
++          "systemd-logind.service"
++        ];
++        conflicts = [
++          "getty@tty7.service"
++        ];
++      };
++    };
+   };
+ }

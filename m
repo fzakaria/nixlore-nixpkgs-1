@@ -1,46 +1,99 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Avoid top-level `with` in `pkgs/build-support`
-Date: Thu, 14 Mar 2024 18:10:25 +0000
-Message-ID: <295946@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] Avoid top-level `with ...;` in pkgs/build-support/agda/default.nix
+Date: Thu, 14 Mar 2024 18:10:26 +0000
+Message-ID: <295946.patch.9958010b0bea@nixpkgs.nixlore.dev>
+In-Reply-To: <295946@nixpkgs.nixlore.dev>
+References: <295946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946/commits/9958010b0bea2c9480a51c98c1468fe7adbd4627
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is no functional change contained in this PR.
-
-I used the refactor strategy that looks for the uses of names [coming from `lib`](https://gist.github.com/philiptaron/04326000d5ff20cb72c2805efd09701c).
-
-Following advice, I also preferred to inherit names from `lib` instead of `builtins` where there was a choice. I also preferred to inherit from `lib` in one place, rather than to have a mixture of `lib.thing` and `inherit (lib) thing`.
-
-<del>In [`pkgs/build-support/coq/extra-lib.nix`](https://github.com/NixOS/nixpkgs/commit/8b84f3ace020939bd4a88df8e5b56a77180c22aa), I removed the use of `with` and `rec` entirely.</del> I undid this change.
-
-This PR targets staging, rather than master, as the contents of these files near the root of most of the Nixpkgs graph, but I guess I should have targeted master since there are no rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of ~all~ many packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/295946
-base-commit: 5e938f3f9209c910c15b9ccb8ed038c6cc945e7e
+ pkgs/build-support/agda/default.nix | 34 ++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+index 893383a759ae..d8f55226ed13 100644
+--- a/pkgs/build-support/agda/default.nix
++++ b/pkgs/build-support/agda/default.nix
+@@ -2,14 +2,28 @@
+ 
+ { stdenv, lib, self, Agda, runCommand, makeWrapper, writeText, ghcWithPackages, nixosTests }:
+ 
+-with lib.strings;
+-
+ let
++  inherit (lib)
++    attrValues
++    elem
++    filter
++    filterAttrs
++    isAttrs
++    isList
++    platforms
++    ;
++
++  inherit (lib.strings)
++    concatMapStrings
++    concatMapStringsSep
++    optionalString
++    ;
++
+   withPackages' = {
+     pkgs,
+     ghc ? ghcWithPackages (p: with p; [ ieee754 ])
+   }: let
+-    pkgs' = if builtins.isList pkgs then pkgs else pkgs self;
++    pkgs' = if isList pkgs then pkgs else pkgs self;
+     library-file = writeText "libraries" ''
+       ${(concatMapStringsSep "\n" (p: "${p}/${p.libraryFile}") pkgs')}
+     '';
+@@ -23,7 +37,7 @@ let
+       inherit withPackages;
+       tests = {
+         inherit (nixosTests) agda;
+-        allPackages = withPackages (lib.filter self.lib.isUnbrokenAgdaPackage (lib.attrValues self));
++        allPackages = withPackages (filter self.lib.isUnbrokenAgdaPackage (attrValues self));
+       };
+     };
+     inherit (Agda) meta;
+@@ -36,7 +50,7 @@ let
+     ln -s ${Agda}/bin/agda-mode $out/bin/agda-mode
+     ''; # Local interfaces has been added for now: See https://github.com/agda/agda/issues/4526
+ 
+-  withPackages = arg: if builtins.isAttrs arg then withPackages' arg else withPackages' { pkgs = arg; };
++  withPackages = arg: if isAttrs arg then withPackages' arg else withPackages' { pkgs = arg; };
+ 
+   extensions = [
+     "agda"
+@@ -63,7 +77,7 @@ let
+     , extraExtensions ? []
+     , ...
+     }: let
+-      agdaWithArgs = withPackages (builtins.filter (p: p ? isAgdaDerivation) buildInputs);
++      agdaWithArgs = withPackages (filter (p: p ? isAgdaDerivation) buildInputs);
+       includePathArgs = concatMapStrings (path: "-i" + path + " ") (includePaths ++ [(dirOf everythingFile)]);
+     in
+       {
+@@ -91,13 +105,13 @@ let
+         # darwin, it seems that there is no standard such locale; luckily,
+         # the referenced issue doesn't seem to surface on darwin. Hence let's
+         # set this only on non-darwin.
+-        LC_ALL = lib.optionalString (!stdenv.isDarwin) "C.UTF-8";
++        LC_ALL = optionalString (!stdenv.isDarwin) "C.UTF-8";
+ 
+-        meta = if meta.broken or false then meta // { hydraPlatforms = lib.platforms.none; } else meta;
++        meta = if meta.broken or false then meta // { hydraPlatforms = platforms.none; } else meta;
+ 
+         # Retrieve all packages from the finished package set that have the current package as a dependency and build them
+-        passthru.tests = with builtins;
+-          lib.filterAttrs (name: pkg: self.lib.isUnbrokenAgdaPackage pkg && elem pname (map (pkg: pkg.pname) pkg.buildInputs)) self;
++        passthru.tests =
++          filterAttrs (name: pkg: self.lib.isUnbrokenAgdaPackage pkg && elem pname (map (pkg: pkg.pname) pkg.buildInputs)) self;
+       };
+ in
+ {

@@ -1,27 +1,15 @@
-From: "arduano" <arduano@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
-Date: Thu, 14 Mar 2024 03:23:10 +0000
-Message-ID: <292338.rc1524153252@nixpkgs.nixlore.dev>
-In-Reply-To: <292338.rc1523227925@nixpkgs.nixlore.dev>
-References: <292338@nixpkgs.nixlore.dev> <292338.rc1523227925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.6.0 -> 2.6.2
+Date: Thu, 14 Mar 2024 07:35:20 +0000
+Message-ID: <292430.c1996742083@nixpkgs.nixlore.dev>
+In-Reply-To: <292430@nixpkgs.nixlore.dev>
+References: <292430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#discussion_r1524153252
-X-GitHub-Login: arduano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292430#issuecomment-1996742083
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpustat/package.nix b/pkgs/by-name/gp/gpustat/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +    cp $src/assets/gpustat.desktop $out/share/applications
-> +    cp $src/assets/icon_* $out/share/pixmaps
-> +  '';
-> +
-> +  # Wrap the program in a script that sets the LD_LIBRARY_PATH environment variable
-> +  # so that it can find the shared libraries it depends on.
-> +  # https://github.com/emilk/egui/issues/2486
-
-Should be updated
+I have successfully built expat and its package tests for x86_64-linux, aarch64-linux, aarch64-darwin, ran its binary (xmlwf).

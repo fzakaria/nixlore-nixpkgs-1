@@ -1,56 +1,54 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] proton-ge-bin: simplify
-Date: Thu, 14 Mar 2024 23:01:21 +0000
-Message-ID: <296009.patch.ac37f3f75475@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] proton-ge-bin: make $out provide an error when added to an env
+Date: Thu, 14 Mar 2024 23:01:22 +0000
+Message-ID: <296009.patch.74c55dbb2546@nixpkgs.nixlore.dev>
 In-Reply-To: <296009@nixpkgs.nixlore.dev>
 References: <296009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009/commits/ac37f3f75475afe6641aa35ce50e7fca9ece0134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009/commits/74c55dbb254680170610c931fb839966d7c0bad2
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply use fetchzip and create a symlink to the src rather than unpacking
-manually.
+This package should never be added to systemPackages or other global
+environments as it will not provide any function there. Making its $out a file
+will prevent buildEnv from including it; providing an error like this:
+
+error: The store path /nix/store/wxl3m27dmjjsfqvzzxw7ibr0gr54wwkp-proton-ge-bin-GE-Proton9-1 is a file and can't be merged into an environment using pkgs.buildEnv! at /nix/store/ndhb3bsaf3zc6gx22vjl0w11sxvapf7b-builder.pl line 122.
+
+Some breadcrumbs are left inside the file.
 ---
- pkgs/by-name/pr/proton-ge-bin/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index c64723a6b5a4..92c841349a4a 100644
+index 92c841349a4a..68e147ca4f9c 100644
 --- a/pkgs/by-name/pr/proton-ge-bin/package.nix
 +++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -1,24 +1,26 @@
- { lib
- , stdenvNoCC
--, fetchurl
-+, fetchzip
- , writeScript
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
-   version = "GE-Proton9-1";
- 
--  src = fetchurl {
-+  src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-wCIffeayOy3kEwmIKB7e+NrliuSpKXoVYC334fxVB3U=";
-+    hash = "sha256-odpzRlzW7MJGRcorRNo784Rh97ssViO70/1azHRggf0=";
-   };
- 
-   outputs = [ "out" "steamcompattool" ];
- 
+@@ -17,8 +17,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    buildCommand = ''
      runHook preBuild
--    mkdir -p $out $steamcompattool
  
--    tar -C $steamcompattool --strip=1 -x -f $src
-+    # Intentionally empty
-+    mkdir -p $out
-+
-+    ln -s $src $steamcompattool
+-    # Intentionally empty
+-    mkdir -p $out
++    # Make it impossible to add to an environment. You should use the appropriate NixOS option.
++    # Also leave some breadcrumbs in the file.
++    echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages instead." > $out
  
-     runHook postBuild
+     ln -s $src $steamcompattool
+ 
+@@ -42,7 +43,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    '';
+ 
+   meta = {
+-    description = "Compatibility tool for Steam Play based on Wine and additional components";
++    description = ''
++      Compatibility tool for Steam Play based on Wine and additional components.
++
++      (This is intended for use in the `programs.steam.extraCompatPackages` option only.)
++    '';
+     homepage = "https://github.com/GloriousEggroll/proton-ge-custom";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ NotAShelf shawn8901 ];

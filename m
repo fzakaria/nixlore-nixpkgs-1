@@ -1,27 +1,15 @@
-From: "gdinh" <gdinh@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: 1.0 -> 1.1.1
-Date: Thu, 14 Mar 2024 19:32:25 +0000
-Message-ID: <295912.c1998282521@nixpkgs.nixlore.dev>
-In-Reply-To: <295912@nixpkgs.nixlore.dev>
-References: <295912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: remove opcache.enable_cli=1
+Date: Thu, 14 Mar 2024 19:36:09 +0000
+Message-ID: <295932.merged.1710444969@nixpkgs.nixlore.dev>
+In-Reply-To: <295932@nixpkgs.nixlore.dev>
+References: <295932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295912#issuecomment-1998282521
-X-GitHub-Login: gdinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295932
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the tests work (aarch64-darwin is queued on ofBorg, but builds successfully on my machine).
-
-```
-make[1]: Leaving directory '/private/tmp/nix-build-zsh-fzf-tab-1.1.1.drv-1/source/modules/zsh-5.9/Doc'
-/private/tmp/nix-build-zsh-fzf-tab-1.1.1.drv-1/source
-buildPhase completed in 35 seconds
-Running phase: installPhase
-/private/tmp/nix-build-zsh-fzf-tab-1.1.1.drv-1/source/modules/zsh-5.9/Src/Modules /private/tmp/nix-build-zsh-fzf-tab-1.1.1.drv-1/source
-/private/tmp/nix-build-zsh-fzf-tab-1.1.1.drv-1/source
-Running phase: fixupPhase
-checking for references to /private/tmp/nix-build-zsh-fzf-tab-1.1.1.drv-1/ in /nix/store/hi6k85zh1rkcjlgq2sz0m0hmwgjzan8m-zsh-fzf-tab-1.1.1...
-patching script interpreter paths in /nix/store/hi6k85zh1rkcjlgq2sz0m0hmwgjzan8m-zsh-fzf-tab-1.1.1
-```
+Merged into master as 09078fd022f1e1ca5272c22c5f2a2d6ceac0845f.

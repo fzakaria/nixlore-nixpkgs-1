@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kube-router: 2.0.1 -> 2.1.0; unpin Go version
-Date: Thu, 14 Mar 2024 07:51:21 +0000
-Message-ID: <294791.merged.1710402681@nixpkgs.nixlore.dev>
-In-Reply-To: <294791@nixpkgs.nixlore.dev>
-References: <294791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 8.0.1 -> 8.3
+Date: Thu, 14 Mar 2024 08:31:21 +0000
+Message-ID: <294562.r1936016658@nixpkgs.nixlore.dev>
+In-Reply-To: <294562@nixpkgs.nixlore.dev>
+References: <294562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294791
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294562#pullrequestreview-1936016658
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02b8c7ddb7fe956871fa65466bf8a30fa69ec078.
+Approved.
+
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>

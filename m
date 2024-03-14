@@ -1,39 +1,51 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: init at init at 9-1
-Date: Thu, 14 Mar 2024 16:07:01 +0000
-Message-ID: <295785.rc1525141756@nixpkgs.nixlore.dev>
-In-Reply-To: <295785.rc1524227440@nixpkgs.nixlore.dev>
-References: <295785@nixpkgs.nixlore.dev> <295785.rc1524227440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ttn-client: init at 0.0.3
+Date: Thu, 14 Mar 2024 16:10:44 +0000
+Message-ID: <295923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295785#discussion_r1525141756
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  buildCommand = ''
-> +    runHook preBuild
-> +    mkdir -p $out/{bin,opt}
-> +    tar -C $out/opt --strip=1 -x -f $src
-> +    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
-> +    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
-> +    substituteInPlace $out/bin/compatibilitytool.vdf \
-> +      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
+Module to fetch/receive and parse uplink messages from The Thinks Network
 
-Are you talking about revolutionizing packaging (and starting with a totally irrelevant package) or are you talking about improving this package specifically?
+https://github.com/angelnu/thethingsnetwork_python_client
 
-There is no case where a user would have to add proton-ge to an environment (e.g. `environment.systemPackages`), even less so an FHS environment. Steam (or any other tool) cannot pick them up from the environment automagically, and I feel like we're slowly entering bikeshedding territory for no reason.
+## Description of changes
 
-The `extraCompatModules` option (https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/steam.nix#L47C14-L47C82)
+## Things done
 
-```nix
-STEAM_EXTRA_COMPAT_TOOLS_PATHS = makeBinPath cfg.extraCompatPackages;
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-would return $out/bin for proton-ge, and unless the module itself has changed, I fail to see a reason to provide a $out/bin output *and* a $out/whatever output. That said, I will not provide any further input on this matter. If you have a choice of default paths (that still provides an $out/bin), lets go with that. Otherwise I'd like to change `$out/opt` `$opt/share` and get this merged.
+---
 
-Edit: I would not oppose looking for the compat tool manifest in `$out/share/compatibilitytools.d` as a part of the steam module option, but that is outside this PR's scope. If we get this with a reasonable structure, I'd be happy to create another PR that changes the default lookup path for compatibility tools.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/295923
+base-commit: 4d4d0dac21f0d4104a2d23611855d7efc7cdec26

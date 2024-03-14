@@ -1,19 +1,22 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.1.10 -> 3.2.0
-Date: Thu, 14 Mar 2024 06:08:24 +0000
-Message-ID: <295763.r1935760993@nixpkgs.nixlore.dev>
-In-Reply-To: <295763@nixpkgs.nixlore.dev>
-References: <295763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.60.1 -> 1.62.0
+Date: Thu, 14 Mar 2024 06:18:51 +0000
+Message-ID: <295786.c1996604184@nixpkgs.nixlore.dev>
+In-Reply-To: <295786@nixpkgs.nixlore.dev>
+References: <295786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295763#pullrequestreview-1935760993
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295786#issuecomment-1996604184
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 295786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Duplicate of #295762
+  2 packages built:
 
-Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
+- tailscale
+- trayscale
+
+Tested locally

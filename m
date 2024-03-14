@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flet: fix out of the box experience
-Date: Wed, 13 Mar 2024 23:40:19 +0000
-Message-ID: <279936.rc1524035282@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 00:30:46 +0000
+Message-ID: <279936.rc1524064122@nixpkgs.nixlore.dev>
 In-Reply-To: <279936.rc1523911959@nixpkgs.nixlore.dev>
 References: <279936@nixpkgs.nixlore.dev> <279936.rc1523911959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#discussion_r1524035282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#discussion_r1524064122
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    chmod -R 777 $out/linux/CMakeLists.txt
 > +    cp ${./CMakeLists.txt} $out/linux/CMakeLists.txt
 
-BTW this download part is conveniently enclosed with `# -----` things
+This way is better to maintain lol.

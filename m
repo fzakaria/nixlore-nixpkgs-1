@@ -1,18 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.aiodhcpwatcher: 0.8.0 -> 0.8.1
-Date: Thu, 14 Mar 2024 15:59:49 +0000
-Message-ID: <295920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eza: 0.18.6 -> 0.18.7
+Date: Thu, 14 Mar 2024 16:00:35 +0000
+Message-ID: <295921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295921
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/aiodhcpwatcher/compare/v0.8.0...v0.8.1
-
-Changelog: https://github.com/bdraco/aiodhcpwatcher/blob/v0.8.1/CHANGELOG.md
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 
 ## Description of changes
 
@@ -47,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/295920
-base-commit: 67f907f1b5c0f66206bb168fafe485401d5e002c
+GitHub: https://github.com/NixOS/nixpkgs/pull/295921
+base-commit: 4ea4e37e147d5848f6a44726f8a3c5b00fa19307

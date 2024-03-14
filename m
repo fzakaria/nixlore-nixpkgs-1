@@ -1,17 +1,21 @@
-From: "Dreded" <Dreded@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium/electron/element-desktop on wayland fails to find libEGL.so
-Date: Tue, 12 Mar 2024 22:36:41 +0000
-Message-ID: <268490.c1992692708@nixpkgs.nixlore.dev>
-In-Reply-To: <268490@nixpkgs.nixlore.dev>
-References: <268490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Elisp updates
+Date: Thu, 14 Mar 2024 07:24:25 +0000
+Message-ID: <268477.c1996728774@nixpkgs.nixlore.dev>
+In-Reply-To: <268477@nixpkgs.nixlore.dev>
+References: <268477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268490#issuecomment-1992692708
-X-GitHub-Login: Dreded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268477#issuecomment-1996728774
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please open a new issue, since this is about Electron and not Opera.
+Apologies for extreme late response, but I think this one is conservative enough.
 
-can do, since opera is chromium based thought it applied
+This builds on top of #295805, and updates elisp packages. The change in `update-defaults.py` is same as before, as the script fails without.
+
+Still unsure how to get `gleam-ts-mode` in nixpkgs since it is in non-default branch, also unsure if the built grammar will be available to emacs itself during runtime so `gleam-ts-mode` can make use of it if pulled via use-package.
+
+@AndersonTorres please take a look whenever possible.

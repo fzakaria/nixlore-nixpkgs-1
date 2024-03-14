@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] libmodsecurity: 3.0.10 -> 3.0.12
-Date: Thu, 14 Mar 2024 06:52:25 +0000
-Message-ID: <295313.merged.1710399145@nixpkgs.nixlore.dev>
-In-Reply-To: <295313@nixpkgs.nixlore.dev>
-References: <295313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {betterbird,floorp,librewolf}-unwrapped: use settings provided by buildMozillaMach
+Date: Thu, 14 Mar 2024 09:09:15 +0000
+Message-ID: <295157.r1936100546@nixpkgs.nixlore.dev>
+In-Reply-To: <295157@nixpkgs.nixlore.dev>
+References: <295157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295313
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295157#pullrequestreview-1936100546
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d3eeab67779382692725ac423b023edecbd8547e.
+Approved.
+
+Floorp LGTM.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>

@@ -1,39 +1,49 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] Avoid top-level `with ...;` in pkgs/build-support/fetchrepoproject/default.nix
-Date: Thu, 14 Mar 2024 18:10:31 +0000
-Message-ID: <295946.patch.3bfd89078b8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] Avoid top-level `with ...;` in pkgs/build-support/fetchsourcehut/default.nix
+Date: Thu, 14 Mar 2024 18:10:32 +0000
+Message-ID: <295946.patch.be3cf76b8f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <295946@nixpkgs.nixlore.dev>
 References: <295946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946/commits/3bfd89078b8f0519491a2f79e1dcdce9a49fe398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946/commits/be3cf76b8f5ec92efba9f9266cbaff761b62ffaf
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchrepoproject/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/build-support/fetchsourcehut/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
-index 78b8caeb8091..a5e79c8d4ef9 100644
---- a/pkgs/build-support/fetchrepoproject/default.nix
-+++ b/pkgs/build-support/fetchrepoproject/default.nix
-@@ -9,9 +9,14 @@
- assert repoRepoRev != "" -> repoRepoURL != "";
- assert createMirror -> !useArchive;
+diff --git a/pkgs/build-support/fetchsourcehut/default.nix b/pkgs/build-support/fetchsourcehut/default.nix
+index ed6e85bd639b..42d437b3555e 100644
+--- a/pkgs/build-support/fetchsourcehut/default.nix
++++ b/pkgs/build-support/fetchsourcehut/default.nix
+@@ -1,6 +1,14 @@
+ { fetchgit, fetchhg, fetchzip, lib }:
+ 
+-lib.makeOverridable (
++let
++  inherit (lib)
++    assertOneOf
++    makeOverridable
++    optionalString
++    ;
++in
++
++makeOverridable (
+ { owner
+ , repo, rev
+ , domain ? "sr.ht"
+@@ -10,9 +18,7 @@ lib.makeOverridable (
+ , ... # For hash agility
+ } @ args:
  
 -with lib;
 -
+-assert (lib.assertOneOf "vc" vc [ "hg" "git" ]);
++assert (assertOneOf "vc" vc [ "hg" "git" ]);
+ 
  let
-+  inherit (lib)
-+    concatMapStringsSep
-+    concatStringsSep
-+    fetchers
-+    optionalString
-+    ;
-+
-   extraRepoInitFlags = [
-     (optionalString (repoRepoURL != "") "--repo-url=${repoRepoURL}")
-     (optionalString (repoRepoRev != "") "--repo-branch=${repoRepoRev}")
+   urlFor = resource: "https://${resource}.${domain}/${owner}/${repo}";

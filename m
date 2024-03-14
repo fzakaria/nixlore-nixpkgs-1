@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: refactor
-Date: Thu, 14 Mar 2024 07:24:43 +0000
-Message-ID: <286380.rc1524352986@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 08:15:00 +0000
+Message-ID: <286380.rc1524412301@nixpkgs.nixlore.dev>
 In-Reply-To: <286380.rc1523471110@nixpkgs.nixlore.dev>
 References: <286380@nixpkgs.nixlore.dev> <286380.rc1523471110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1524352986
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1524412301
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 >  
 >      makeWrapper ${jre}/bin/java $out/bin/atlauncher \
 
-Just replace `makeWrapper` by `makeBinaryWrapper`, nothing else to do.
+Doesn't seem to work. I get the following error when testing the binary:
+```
+java.lang.NullPointerException: Cannot invoke "java.nio.file.Path.getFileSystem()" because "path" is null
+```

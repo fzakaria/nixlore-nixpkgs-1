@@ -1,49 +1,52 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "Shane Sveller" <shane@sveller.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove shanesveller
-Date: Thu, 14 Mar 2024 17:17:13 +0000
-Message-ID: <295940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove shanesveller
+Date: Thu, 14 Mar 2024 17:17:14 +0000
+Message-ID: <295940.patch.ea3c2e26d3f9@nixpkgs.nixlore.dev>
+In-Reply-To: <295940@nixpkgs.nixlore.dev>
+References: <295940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295940/commits/ea3c2e26d3f954038edc0f0d05f62770679ae84c
 X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`gfold` is the only package where I'm marked as a maintainer, and I no longer use it. I don't expect to continue any of my modest contributions [elsewhere in nixpkgs](https://github.com/NixOS/nixpkgs/pulls?q=author:shanesveller) (which were mostly around Elixir/Erlang or end-user Rust-based CLIs) for the foreseeable future.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                        | 9 ---------
+ pkgs/applications/version-management/gfold/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295940
-base-commit: d519d441485ebf9712a636c76d5af20ad7c12fa4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3db0b7ef655a..a05c01bc9df9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17621,15 +17621,6 @@
+     matrix = "@shamrocklee:matrix.org";
+     name = "Yueh-Shun Li";
+   };
+-  shanesveller = {
+-    email = "shane@sveller.dev";
+-    github = "shanesveller";
+-    githubId = 831;
+-    keys = [{
+-      fingerprint = "F83C 407C ADC4 5A0F 1F2F  44E8 9210 C218 023C 15CD";
+-    }];
+-    name = "Shane Sveller";
+-  };
+   shard7 = {
+     email = "sh7user@gmail.com";
+     github = "shard77";
+diff --git a/pkgs/applications/version-management/gfold/default.nix b/pkgs/applications/version-management/gfold/default.nix
+index 0acd75d202ff..1459e2f18e80 100644
+--- a/pkgs/applications/version-management/gfold/default.nix
++++ b/pkgs/applications/version-management/gfold/default.nix
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage {
+       "CLI tool to help keep track of your Git repositories, written in Rust";
+     homepage = "https://github.com/nickgerace/gfold";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.shanesveller ];
++    maintainers = [];
+     platforms = platforms.unix;
+     mainProgram = "gfold";
+   };

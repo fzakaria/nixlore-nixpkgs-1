@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGitHub: re-fetch upon version changes
-Date: Thu, 14 Mar 2024 16:33:44 +0000
-Message-ID: <294068.c1997864505@nixpkgs.nixlore.dev>
-In-Reply-To: <294068@nixpkgs.nixlore.dev>
-References: <294068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] catppuccin-kde: Do not patch install script, and add modified Lightly theme
+Date: Thu, 14 Mar 2024 18:56:17 +0000
+Message-ID: <294507.c1998123672@nixpkgs.nixlore.dev>
+In-Reply-To: <294507@nixpkgs.nixlore.dev>
+References: <294507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294068#issuecomment-1997864505
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294507#issuecomment-1998123672
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+v0.2.5 was released today with a rewritten install script

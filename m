@@ -1,32 +1,32 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] allegro: change license to giftware
-Date: Thu, 14 Mar 2024 21:58:28 +0000
-Message-ID: <295997.patch.0eef23bd9b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] antsimulator: change license to mit
+Date: Thu, 14 Mar 2024 21:58:29 +0000
+Message-ID: <295997.patch.8a060c14d374@nixpkgs.nixlore.dev>
 In-Reply-To: <295997@nixpkgs.nixlore.dev>
 References: <295997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997/commits/0eef23bd9b6cf5584a2f05f6d53fe29347939288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997/commits/8a060c14d37487afdaed75b06338658e41a7e2c4
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found at https://github.com/liballeg/allegro5/blob/4.2/docs/src/license._tx
+found at https://github.com/johnBuffer/AntSimulator/blob/master/LICENSE
 ---
- pkgs/development/libraries/allegro/default.nix | 2 +-
+ pkgs/games/antsimulator/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/allegro/default.nix b/pkgs/development/libraries/allegro/default.nix
-index d9c862443653..0318c3133d63 100644
---- a/pkgs/development/libraries/allegro/default.nix
-+++ b/pkgs/development/libraries/allegro/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A game programming library";
-     homepage = "https://liballeg.org/";
--    license = licenses.free; # giftware
-+    license = licenses.giftware;
-     maintainers = [ maintainers.raskin ];
-     platforms = platforms.linux;
+diff --git a/pkgs/games/antsimulator/default.nix b/pkgs/games/antsimulator/default.nix
+index f6b360831458..69cd7ad1894b 100644
+--- a/pkgs/games/antsimulator/default.nix
++++ b/pkgs/games/antsimulator/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/johnBuffer/AntSimulator";
+     description = "Simple Ants simulator";
+     mainProgram = "antsimulator";
+-    license = licenses.free;
++    license = licenses.mit;
+     maintainers = with maintainers; [ ivar ];
+     platforms = platforms.unix;
    };

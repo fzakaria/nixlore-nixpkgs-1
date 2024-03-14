@@ -1,49 +1,84 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "Radik Islamov" <vizid1337@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.editdistpy: init at 0.1.3
-Date: Thu, 14 Mar 2024 13:10:25 +0000
-Message-ID: <295879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.editdistpy: init at 0.1.3
+Date: Thu, 14 Mar 2024 13:10:26 +0000
+Message-ID: <295879.patch.8a66e5ab7ceb@nixpkgs.nixlore.dev>
+In-Reply-To: <295879@nixpkgs.nixlore.dev>
+References: <295879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295879/commits/8a66e5ab7ceb047160d2700cb11abf4c7b91c023
 X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-editdistpy is a fast implementation of the Levenshtein edit distance and the Damerau-Levenshtein optimal string alignment (OSA) edit distance algorithms.
-https://github.com/mammothb/editdistpy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/editdistpy/default.nix     | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/editdistpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295879
-base-commit: ae86a507edd30911f2dfb1359ad83b448cbddb28
+diff --git a/pkgs/development/python-modules/editdistpy/default.nix b/pkgs/development/python-modules/editdistpy/default.nix
+new file mode 100644
+index 000000000000..5c86f3773bff
+--- /dev/null
++++ b/pkgs/development/python-modules/editdistpy/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++, pythonOlder
++
++, setuptools
++, cython_3
++}:
++
++buildPythonPackage rec {
++  pname = "editdistpy";
++  version = "0.1.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "mammothb";
++    repo = "editdistpy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-4CtKadKpFmlZnz10NG0404oFl9DkdQwWwRSWgUPdh94=";
++  };
++
++  build-system = [
++    setuptools
++    cython_3
++  ];
++
++  # for tests need symspellpy package, symspellpy is not in nixpkgs...
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "editdistpy"
++  ];
++
++  meta = with lib;
++    {
++      description = "Fast Levenshtein and Damerau optimal string alignment algorithms";
++      homepage = "https://github.com/mammothb/editdistpy";
++      changelog = "https://github.com/mammothb/editdistpy/releases/tag/v${version}";
++      license = licenses.mit;
++      maintainers = with maintainers; [ vizid ];
++    };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2fed59c03d0e..b70624ee05a8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3631,6 +3631,8 @@ self: super: with self; {
+ 
+   editdistance-s = callPackage ../development/python-modules/editdistance-s { };
+ 
++  editdistpy = callPackage ../development/python-modules/editdistpy { };
++
+   editorconfig = callPackage ../development/python-modules/editorconfig { };
+ 
+   edk2-pytool-library = callPackage ../development/python-modules/edk2-pytool-library { };

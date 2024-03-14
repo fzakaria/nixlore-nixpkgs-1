@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_24, k3s_1_25: add removal alias
-Date: Thu, 14 Mar 2024 15:55:36 +0000
-Message-ID: <295911.merged.1710431736@nixpkgs.nixlore.dev>
-In-Reply-To: <295911@nixpkgs.nixlore.dev>
-References: <295911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faraday-agent-dispatcher: 3.2.1 -> 3.3.0
+Date: Thu, 14 Mar 2024 15:55:55 +0000
+Message-ID: <295737.r1937123777@nixpkgs.nixlore.dev>
+In-Reply-To: <295737@nixpkgs.nixlore.dev>
+References: <295737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295911
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295737#pullrequestreview-1937123777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b572addeeb52ad88b18342a2a03e96091551769.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,55 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_11.libcxx: symlink cxxabi libs into libcxx
-Date: Thu, 14 Mar 2024 01:46:39 +0000
-Message-ID: <295767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_11.libcxx: symlink cxxabi libs into libcxx
+Date: Thu, 14 Mar 2024 01:46:40 +0000
+Message-ID: <295767.patch.9bed94021922@nixpkgs.nixlore.dev>
+In-Reply-To: <295767@nixpkgs.nixlore.dev>
+References: <295767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295767/commits/9bed94021922ce31fcf9a3bc257be0eb5481a25b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix stdenvBuildTools builds: https://hydra.nixos.org/build/253010316
-
-workaround needed for building stdenvBuildTools which pins llvm11 but stdenv.darwin/default.nix dropped support (PR https://github.com/NixOS/nixpkgs/pull/292043) for compilers with non-unified libcxx / libcxxabi and thus cxxabi is not added to the extraPackages in cc-wrapper and path left out while linking. adding symlinks to libc++abi in libcxx/lib fixes this.
-
-LLVM11 is slated for removal once unpinned  from stdenvBuildTools (PR https://github.com/NixOS/nixpkgs/pull/295557) (it's only consumer).
-
-the stdenvBuildTools have not been used to update the the bootstrap-tools tarball since 2020,2021.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+present a unified libcxx / libcxxabi lib directory similar to LLVM12+
+toolchains. This is required to for building darwin stdenvBootstrapTools which pins
+LLVM11 causing it to bootstrap a llvm11 stdenv but the bootstrapping
+code expects a unified libcxx / libcxxabi. Thus, builds which explicitly
+link to -lc++abi break as the libcxxabi is not in the linker search
+path. Symlinking libc++abi into libcxx/lib fixes this.
 ---
+ pkgs/development/compilers/llvm/11/libcxx/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295767
-base-commit: cc92370007888ab722eba45d20efcb66727e4165
+diff --git a/pkgs/development/compilers/llvm/11/libcxx/default.nix b/pkgs/development/compilers/llvm/11/libcxx/default.nix
+index 10b8c00dd16a..e5a914323373 100644
+--- a/pkgs/development/compilers/llvm/11/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/11/libcxx/default.nix
+@@ -85,6 +85,13 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
++  # workaround needed for building darwin stdenvBootstrapTools which pins
++  # LLVM11 but doesn't provide libcxx.cxxabi in extraPackages to cc-wrapper and
++  # thus libcxx.cxxabi is not added to the link time library search paths.
++  postInstall = ''
++    ln -s ${lib.getLib cxxabi}/lib/lib${cxxabi.libName}* $out/lib/
++  '';
++
+   passthru = {
+     isLLVM = true;
+     inherit cxxabi;

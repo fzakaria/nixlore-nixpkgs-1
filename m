@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glfw: 3.3.10 -> 3.4
-Date: Thu, 14 Mar 2024 11:56:38 +0000
-Message-ID: <293306.closed.1710417398@nixpkgs.nixlore.dev>
-In-Reply-To: <293306@nixpkgs.nixlore.dev>
-References: <293306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.*: update versions
+Date: Thu, 14 Mar 2024 13:35:46 +0000
+Message-ID: <293308.r1936733045@nixpkgs.nixlore.dev>
+In-Reply-To: <293308@nixpkgs.nixlore.dev>
+References: <293308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293306
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293308#pullrequestreview-1936733045
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

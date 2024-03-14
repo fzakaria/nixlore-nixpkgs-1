@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgcrypt: 1.1.9 -> 1.1.10
-Date: Thu, 14 Mar 2024 01:14:01 +0000
-Message-ID: <295755.patch.151135e059e9@nixpkgs.nixlore.dev>
-In-Reply-To: <295755@nixpkgs.nixlore.dev>
-References: <295755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {edencommon,fb303,fbthrift,fizz,folly,mvfst,wangle,watchman}: 2024.01.22.00 -> 2024.03.11.00
+Date: Thu, 14 Mar 2024 01:14:03 +0000
+Message-ID: <295662.rc1524084841@nixpkgs.nixlore.dev>
+In-Reply-To: <295662.rc1523974518@nixpkgs.nixlore.dev>
+References: <295662@nixpkgs.nixlore.dev> <295662.rc1523974518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295755/commits/151135e059e96b924b3d2cea75eba37e5761b2bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295662#discussion_r1524084841
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/imgcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+> @@ -26,13 +26,13 @@
+>  
+>  stdenv.mkDerivation rec {
 
-diff --git a/pkgs/applications/virtualization/imgcrypt/default.nix b/pkgs/applications/virtualization/imgcrypt/default.nix
-index 25adabdba0a6..bb703e3a0ac6 100644
---- a/pkgs/applications/virtualization/imgcrypt/default.nix
-+++ b/pkgs/applications/virtualization/imgcrypt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "imgcrypt";
--  version = "1.1.9";
-+  version = "1.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-EStyi6RDK1G6kuaDGumZaHB4OrSrhhx/F5GsLe0amyA=";
-+    hash = "sha256-81jfoWHYYenGQFcQI9kk8uPnv6FcyOtcJjpo1ykdtOI=";
-   };
- 
-   vendorHash = null;
+Switched to the cmake flag.
+
+@risicle can you check if I got the changes right?

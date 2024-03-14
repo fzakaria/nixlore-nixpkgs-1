@@ -1,22 +1,53 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tencentcloud-sdk-python: 3.0.1107 -> 3.0.1108
-Date: Thu, 14 Mar 2024 15:49:02 +0000
-Message-ID: <295832.c1997770927@nixpkgs.nixlore.dev>
-In-Reply-To: <295832@nixpkgs.nixlore.dev>
-References: <295832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.mypy-boto3-*: updates
+Date: Thu, 14 Mar 2024 15:49:08 +0000
+Message-ID: <295831.c1997771114@nixpkgs.nixlore.dev>
+In-Reply-To: <295831@nixpkgs.nixlore.dev>
+References: <295831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295832#issuecomment-1997770927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295831#issuecomment-1997771114
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295832` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 295831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  2 packages marked as broken and skipped:
 
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+
+  30 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.mypy-boto3-ivs-realtime
+- python311Packages.mypy-boto3-ivs-realtime.dist
+- python311Packages.mypy-boto3-kinesisanalyticsv2
+- python311Packages.mypy-boto3-kinesisanalyticsv2.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
+- python312Packages.mypy-boto3-ivs-realtime
+- python312Packages.mypy-boto3-ivs-realtime.dist
+- python312Packages.mypy-boto3-kinesisanalyticsv2
+- python312Packages.mypy-boto3-kinesisanalyticsv2.dist
+- python312Packages.mypy-boto3-s3
+- python312Packages.mypy-boto3-s3.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

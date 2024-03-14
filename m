@@ -1,50 +1,107 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bio-gappa: init at 0.8.4
-Date: Thu, 14 Mar 2024 18:08:18 +0000
-Message-ID: <295944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bio-gappa: init at 0.8.4
+Date: Thu, 14 Mar 2024 18:08:19 +0000
+Message-ID: <295944.patch.8199516be8d5@nixpkgs.nixlore.dev>
+In-Reply-To: <295944@nixpkgs.nixlore.dev>
+References: <295944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295944/commits/8199516be8d5b1d23ecfc59dae8df9823a5b911b
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update pkgs/by-name/bi/bio-gappa/package.nix
 
-Package for a tool that is used into my HPC center.
-Actively in contact with the upstream Author (see https://github.com/lczech/grenedalf/issues/19)
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 
-## Things done
+Update pkgs/by-name/bi/bio-gappa/package.nix
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 
+Update pkgs/by-name/bi/bio-gappa/package.nix
+
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+
+Fixed package name
+
+Update pkgs/by-name/bi/bio-gappa/package.nix
+
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
+
+Update pkgs/by-name/bi/bio-gappa/package.nix
+
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
+
+Reformatted with nixfmt-rfc-style
 ---
+ pkgs/by-name/bi/bio-gappa/package.nix | 59 +++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bio-gappa/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/295944
-base-commit: 47880618c18d19c705e9fee000e1abf5e7bdd8cd
+diff --git a/pkgs/by-name/bi/bio-gappa/package.nix b/pkgs/by-name/bi/bio-gappa/package.nix
+new file mode 100644
+index 000000000000..da1c70583844
+--- /dev/null
++++ b/pkgs/by-name/bi/bio-gappa/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  autoconf,
++  pkg-config,
++  libz,
++  bzip2,
++  xz,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bio-gappa";
++  version = "0.8.4";
++
++  src = fetchFromGitHub {
++    owner = "lczech";
++    repo = "gappa";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-VAp9e5Cu3tTeWSOTZ8kPG1eOyocYZiJsy/s+MWbCMLI=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    autoconf
++  ];
++
++  buildInputs = [
++    libz
++    bzip2
++    xz
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    install -Dm755 ../bin/gappa $out/bin/gappa
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/lczech/gappa";
++    description = "Toolkit for analyzing and visualizing phylogenetic (placement) data";
++    longDescription = ''
++      gappa is a collection of commands for working with phylogenetic data. Its
++      main focus are evolutionary placements of short environmental sequences
++      on a reference phylogenetic tree. Such data are typically produced by
++      tools such as EPA-ng, RAxML-EPA or pplacer, and usually stored in jplace
++      files.
++    '';
++    platforms = platforms.all;
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ bzizou ];
++    mainProgram = "gappa";
++  };
++})

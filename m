@@ -1,17 +1,20 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orgparse: init at 0.4.20231004
-Date: Thu, 14 Mar 2024 21:50:48 +0000
-Message-ID: <295993.r1937777957@nixpkgs.nixlore.dev>
-In-Reply-To: <295993@nixpkgs.nixlore.dev>
-References: <295993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qdirstat: add myself as maintainer
+Date: Thu, 14 Mar 2024 21:51:14 +0000
+Message-ID: <295577.rc1525526104@nixpkgs.nixlore.dev>
+In-Reply-To: <295577.rc1523271007@nixpkgs.nixlore.dev>
+References: <295577@nixpkgs.nixlore.dev> <295577.rc1523271007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295993#pullrequestreview-1937777957
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295577#discussion_r1525526104
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qd/qdirstat/package.nix b/pkgs/by-name/qd/qdirstat/package.nix
+> @@ -51,7 +54,7 @@ mkDerivation {
+>      description = "Graphical disk usage analyzer";
+>      homepage = src.meta.homepage;
 
-Reviewed-by: aneeshusa <aneeshusa@users.noreply.github.com>
+We can do that eventually, we just don't need to add more occurrences of it.

@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] openssh_gssapi: 9.5p1 -> 9.6p1
-Date: Fri, 15 Mar 2024 18:57:45 +0000
-Message-ID: <296231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh_gssapi: 9.5p1 -> 9.6p1
+Date: Fri, 15 Mar 2024 18:57:46 +0000
+Message-ID: <296231.patch.7d0f40162027@nixpkgs.nixlore.dev>
+In-Reply-To: <296231@nixpkgs.nixlore.dev>
+References: <296231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296231/commits/7d0f40162027fe0641eaac76c008adba475a5add
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #295142.
+Includes the mitigation for CVE-2023-48795.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes:
+https://www.openssh.com/txt/release-9.6
+(cherry picked from commit e2bac969aa0226e783a0e1f3d200bae675e9d91b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/296231
-base-commit: a3b22bfd2906b8c028d115f2ab4a1cc4ac806a9d
+ pkgs/tools/networking/openssh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index c855e27de186..436bd799e4ad 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -58,12 +58,12 @@ in
+ 
+   openssh_gssapi = common rec {
+     pname = "openssh-with-gssapi";
+-    version = "9.5p1";
++    version = "9.6p1";
+     extraDesc = " with GSSAPI support";
+ 
+     src = fetchurl {
+       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
+-      hash = "sha256-8Cbnt5un+1QPdRgq+W3IqPHbOV+SK7yfbKYDZyaGCGs=";
++      hash = "sha256-kQIRwHJVqMWtZUORtA7lmABxDdgRndU2LeCThap6d3w=";
+     };
+ 
+     extraPatches = [
+@@ -72,7 +72,7 @@ in
+       (fetchpatch {
+         name = "openssh-gssapi.patch";
+         url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-1/debian/patches/gssapi.patch";
+-        sha256 = "sha256-E36jxnPcu6RTyXXb9yVBCoFIVchiOSLX7L74ng1Dmao=";
++        hash = "sha256-gzDQdO6yOoN0apGj5aoKFdUkmKzFyphFUdgNhDLMp8U=";
+       })
+     ];
+ 

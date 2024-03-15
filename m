@@ -1,73 +1,99 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] Revert "python311Packages.paypalrestsdk: drop"
-Date: Fri, 15 Mar 2024 15:48:25 +0000
-Message-ID: <296180.patch.cea012f9b27d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python311Packages.django-otp: 1.1.3 -> 1.3.0post1
+Date: Fri, 15 Mar 2024 15:48:26 +0000
+Message-ID: <296180.patch.1e89c24853e9@nixpkgs.nixlore.dev>
 In-Reply-To: <296180@nixpkgs.nixlore.dev>
 References: <296180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180/commits/cea012f9b27d23644828b17c55c6fd7ff9a8c583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180/commits/1e89c24853e98652142b4b978768304882aa93d5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 878adc2e521994ef154b82d8528d369471fab16d.
+https://github.com/django-otp/django-otp/blob/v1.3.0post1/CHANGES.rst
 ---
- .../python-modules/paypalrestsdk/default.nix  | 20 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 -
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 22 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/paypalrestsdk/default.nix
+ .../python-modules/django-otp/default.nix     | 41 +++++++++++++------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paypalrestsdk/default.nix b/pkgs/development/python-modules/paypalrestsdk/default.nix
-new file mode 100644
-index 000000000000..0562be6ee739
---- /dev/null
-+++ b/pkgs/development/python-modules/paypalrestsdk/default.nix
-@@ -0,0 +1,20 @@
-+{ buildPythonPackage, fetchPypi
-+, requests, six, pyopenssl }:
-+
-+buildPythonPackage rec {
-+  pname = "paypalrestsdk";
-+  version = "1.13.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-kZUfNtsw1oW5ceFASYSRo1bPHfjv9xZWYDrKTtcs81o=";
-+  };
-+
-+  propagatedBuildInputs = [ requests six pyopenssl ];
-+
-+  meta = {
-+    homepage = "https://developer.paypal.com/";
-+    description = "Python APIs to create, process and manage payment";
-+    license = "PayPal SDK License";
-+  };
-+}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c10b48c8421a..96fccb3f3ecc 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -302,7 +302,6 @@ mapAliases ({
-   pam = python-pam; # added 2020-09-07.
-   PasteDeploy = pastedeploy; # added 2021-10-07
-   pathpy = path; # added 2022-04-12
--  paypalrestsdk = throw "paypalrestsdk was removed, the upstream repo was archived back in 2020"; # Added 2023-11-25
-   pdfposter = throw "pdfposter was promoted to a top-level attribute"; # Added 2023-06-29
-   pdfminer = pdfminer-six; # added 2022-05-25
-   pep257 = pydocstyle; # added 2022-04-12
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b2fc2b9df41..7387bc0e7624 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9290,6 +9290,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/django-otp/default.nix b/pkgs/development/python-modules/django-otp/default.nix
+index 216b24e3c0c0..c1078160b6eb 100644
+--- a/pkgs/development/python-modules/django-otp/default.nix
++++ b/pkgs/development/python-modules/django-otp/default.nix
+@@ -1,46 +1,63 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, hatchling
+ , django
+ , freezegun
+-, pythonOlder
+ , qrcode
++, pytest
++, python
+ }:
  
-   paypalhttp = callPackage ../development/python-modules/paypalhttp { };
+ buildPythonPackage rec {
+   pname = "django-otp";
+-  version = "1.1.3";
+-  format = "setuptools";
+-  disabled = pythonOlder "3";
++  version = "1.3.0post1";
++  pyproject = true;
  
-+  paypalrestsdk = callPackage ../development/python-modules/paypalrestsdk { };
+   src = fetchFromGitHub {
+     owner = "django-otp";
+     repo = "django-otp";
+     rev = "v${version}";
+-    hash = "sha256-Ac9p7q9yaUr3WTTGxCY16Yo/Z8i1RtnD2g0Aj2pqSXY=";
++    hash = "sha256-Q8YTCYERyoAXenSiDabxuxaWiD6ZeJKKKgaR/Rg3y20=";
+   };
+ 
+-  postPatch = ''
+-    patchShebangs manage.py
+-  '';
++  build-system = [
++    hatchling
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     django
+     qrcode
+   ];
+ 
++  env.DJANGO_SETTINGS_MODUOLE = "test.test_project.settings";
 +
-   pbkdf2 = callPackage ../development/python-modules/pbkdf2 { };
+   nativeCheckInputs = [
+     freezegun
++    pytest
+   ];
  
-   pbr = callPackage ../development/python-modules/pbr { };
+   checkPhase = ''
+-    ./manage.py test django_otp
++    runHook preCheck
++
++    export PYTHONPATH=$PYTHONPATH:test
++    export DJANGO_SETTINGS_MODULE=test_project.settings
++    ${python.interpreter} -m django test django_otp
++
++    runHook postCheck
+   '';
+ 
+-  pythonImportsCheck = [ "django_otp" ];
++  pytestFlagsArray = [
++    "src/django_otp/test.py"
++  ];
++
++  pythonImportsCheck = [
++    "django_otp"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/jazzband/django-model-utils";
++    homepage = "https://github.com/django-otp/django-otp";
++    changelog = "https://github.com/django-otp/django-otp/blob/${src.rev}/CHANGES.rst";
+     description = "Pluggable framework for adding two-factor authentication to Django using one-time passwords";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ ];

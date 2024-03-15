@@ -1,33 +1,35 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] yara: make patch unconditional
-Date: Fri, 15 Mar 2024 21:11:00 +0000
-Message-ID: <296257.patch.9d5f6f3ff1b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] packet-sd: fix chmod application order
+Date: Fri, 15 Mar 2024 21:11:01 +0000
+Message-ID: <296257.patch.6eec93f01a73@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/9d5f6f3ff1b05fa001f8952d99c1e8a8926e0e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/6eec93f01a73d972ec56a948ee5b55a26c500f07
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e84b19d911434d206bee21259afc60ce3527b00)
+(cherry picked from commit 5e721403ec713b20a3e7e4c17d7adeadb6f4cb95)
 ---
- pkgs/tools/security/yara/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/tools/packet-sd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
-index 946a424ca681..a03763603382 100644
---- a/pkgs/tools/security/yara/default.nix
-+++ b/pkgs/tools/security/yara/default.nix
-@@ -25,8 +25,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-axHFy7YwLhhww+lh+ORyW6YG+T385msysIHK5SMyhMk=";
-   };
+diff --git a/pkgs/development/tools/packet-sd/default.nix b/pkgs/development/tools/packet-sd/default.nix
+index a1418df2cc3a..5fcd486119fe 100644
+--- a/pkgs/development/tools/packet-sd/default.nix
++++ b/pkgs/development/tools/packet-sd/default.nix
+@@ -27,6 +27,11 @@ buildGoModule rec {
+       url = "https://github.com/packethost/prometheus-packet-sd/commit/a0afc2a4c3f49dc234d0d2c4901df25b4110b3ec.patch";
+       hash = "sha256-M5133+r77z21/Ulnbz+9sGbbuY5UpU1+22iY464UVAU=";
+     })
++    (fetchpatch2 {
++      # apply chmod to tmpfile, not the outfile, that does not exist at that point
++      url = "https://github.com/packethost/prometheus-packet-sd/commit/41977f11b449677497a93456c499916c68e56334.patch";
++      hash = "sha256-ffXxbwatKBw7G1fdmsZaT7WX4OmYFMJnueL/kEKc1VE=";
++    })
+   ];
  
--  # FIXME: make unconditional on staging
--  patches = lib.optionals (!stdenv.hostPlatform.isGnu && !stdenv.hostPlatform.isDarwin) [
-+  patches = [
-     (fetchpatch {
-       name = "musl.patch";
-       url = "https://github.com/VirusTotal/yara/commit/515ed861cf30e154b14a69ffd46c347fb81df72f.patch";
+   vendorHash = null;

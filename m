@@ -1,51 +1,78 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ithinuel" <ithinuel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh_gssapi: 9.5p1 -> 9.6p1
-Date: Fri, 15 Mar 2024 18:57:46 +0000
-Message-ID: <296231.patch.7d0f40162027@nixpkgs.nixlore.dev>
-In-Reply-To: <296231@nixpkgs.nixlore.dev>
-References: <296231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?`TCLLIBPATH`_does_not_get_passed_to_git=E2=80=99s_gui_tools_(gi?= =?utf-8?q?tk_&_git-gui).?=
+Date: Fri, 15 Mar 2024 19:03:55 +0000
+Message-ID: <296232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296231/commits/7d0f40162027fe0641eaac76c008adba475a5add
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296232
+X-GitHub-Login: ithinuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes the mitigation for CVE-2023-48795.
+### Describe the bug
+TCLLIBPATH does not get passed to git’s gui tools (gitk & git-gui).
 
-Changes:
-https://www.openssh.com/txt/release-9.6
-(cherry picked from commit e2bac969aa0226e783a0e1f3d200bae675e9d91b)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add the following package to your `nixpkgs`
+    ```nix
+    { pkgs, lib, tcl, tk }:
+    
+    tcl.mkTclDerivation rec {
+      pname = "awthemes";
+      version = "10.4.0";
+    
+      src = pkgs.fetchzip {
+        url = "mirror://sourceforge/tcl-awthemes/awthemes-${version}.zip";
+        hash = "sha256-eObNyKgW7KvcRoYy/xmbzkA3ymw3fkywDzoC6gjZM0s=";
+      };
+    
+      buildInputs = [ tcl tk ];
+      enableParallelBuilding = true;
+    
+      postInstall = ''
+        mkdir -p $out/lib
+        cp -r pkgIndex.tcl $(cat pkgIndex.tcl | grep -o '\w\+.tcl' | uniq -0) i/ $out/lib
+      '';
+    
+      meta = {
+        homepage = "https://sourceforge.net/projects/tcl-awthemes/";
+        description = "awthemes";
+        licenses = with lib.licences; [ zlib libpng ];
+        maintainers = with lib.maintainers; [ agbrooks ]; # provisional
+      };
+    }
+    ```
+2. include it in your environment along with `gitFull`.
+3. You may need to create `~/.Xresources` containing `*TkTheme: awdark`
+4. run `git gui`
+
+### Expected behavior
+Git GUI should show with a dark interface using the `awdark` theme from the `tcl-awthemes` package.
+
+### Additional context
+
+This is my first attempt a creating a nix package, so I might be doing something terribly wrong.
+If so, please educate me.
+
+### Notify maintainers
+
+@agbrooks @primeos @wmertens
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.80, NixOS, 23.11 (Tapir), 23.11.5060.617579a78725`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/tools/networking/openssh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index c855e27de186..436bd799e4ad 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -58,12 +58,12 @@ in
- 
-   openssh_gssapi = common rec {
-     pname = "openssh-with-gssapi";
--    version = "9.5p1";
-+    version = "9.6p1";
-     extraDesc = " with GSSAPI support";
- 
-     src = fetchurl {
-       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
--      hash = "sha256-8Cbnt5un+1QPdRgq+W3IqPHbOV+SK7yfbKYDZyaGCGs=";
-+      hash = "sha256-kQIRwHJVqMWtZUORtA7lmABxDdgRndU2LeCThap6d3w=";
-     };
- 
-     extraPatches = [
-@@ -72,7 +72,7 @@ in
-       (fetchpatch {
-         name = "openssh-gssapi.patch";
-         url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-1/debian/patches/gssapi.patch";
--        sha256 = "sha256-E36jxnPcu6RTyXXb9yVBCoFIVchiOSLX7L74ng1Dmao=";
-+        hash = "sha256-gzDQdO6yOoN0apGj5aoKFdUkmKzFyphFUdgNhDLMp8U=";
-       })
-     ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296232

@@ -1,51 +1,135 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] hyprdim, hyprnome: cleanup
-Date: Fri, 15 Mar 2024 17:47:46 +0000
-Message-ID: <296213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] hyprdim: migrate to by-name
+Date: Fri, 15 Mar 2024 17:47:47 +0000
+Message-ID: <296213.patch.d7b558dd23c2@nixpkgs.nixlore.dev>
+In-Reply-To: <296213@nixpkgs.nixlore.dev>
+References: <296213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296213/commits/d7b558dd23c249a3dbcd86cf76940ac33b014c67
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Migrated to by-name for nixpkgs-merge-bot
-- Removed unnecessary usage of `cat`
-- Formatted with nixfmt-rfc-style
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/hyprdim/default.nix | 44 ----------------------
+ pkgs/by-name/hy/hyprdim/package.nix        | 44 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 44 insertions(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/misc/hyprdim/default.nix
+ create mode 100644 pkgs/by-name/hy/hyprdim/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296213
-base-commit: 7fc8a701c17a0bb0a7bc2011c5519b289ff82dbd
+diff --git a/pkgs/applications/misc/hyprdim/default.nix b/pkgs/applications/misc/hyprdim/default.nix
+deleted file mode 100644
+index 10938330196a..000000000000
+--- a/pkgs/applications/misc/hyprdim/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-, nix-update-script
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "hyprdim";
+-  version = "2.2.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "donovanglover";
+-    repo = "hyprdim";
+-    rev = version;
+-    hash = "sha256-Eeh0D3DkC4ureDUE+BXTGcMFNmZ0hLSidlKlL4ZDgsQ=";
+-  };
+-
+-  cargoHash = "sha256-hgcGzRLB1L3yxJjw1ECDJPmbl1W+2OS4KDojclyVYrc=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  postInstall = ''
+-    installManPage target/man/hyprdim.1
+-
+-    installShellCompletion --cmd hyprdim \
+-      --bash <(cat target/completions/hyprdim.bash) \
+-      --fish <(cat target/completions/hyprdim.fish) \
+-      --zsh <(cat target/completions/_hyprdim)
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Automatically dim windows in Hyprland when switching between them";
+-    homepage = "https://github.com/donovanglover/hyprdim";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ donovanglover ];
+-    mainProgram = "hyprdim";
+-  };
+-}
+diff --git a/pkgs/by-name/hy/hyprdim/package.nix b/pkgs/by-name/hy/hyprdim/package.nix
+new file mode 100644
+index 000000000000..10938330196a
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprdim/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, nix-update-script
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hyprdim";
++  version = "2.2.3";
++
++  src = fetchFromGitHub {
++    owner = "donovanglover";
++    repo = "hyprdim";
++    rev = version;
++    hash = "sha256-Eeh0D3DkC4ureDUE+BXTGcMFNmZ0hLSidlKlL4ZDgsQ=";
++  };
++
++  cargoHash = "sha256-hgcGzRLB1L3yxJjw1ECDJPmbl1W+2OS4KDojclyVYrc=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    installManPage target/man/hyprdim.1
++
++    installShellCompletion --cmd hyprdim \
++      --bash <(cat target/completions/hyprdim.bash) \
++      --fish <(cat target/completions/hyprdim.fish) \
++      --zsh <(cat target/completions/_hyprdim)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Automatically dim windows in Hyprland when switching between them";
++    homepage = "https://github.com/donovanglover/hyprdim";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ donovanglover ];
++    mainProgram = "hyprdim";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 02964f0d1fd3..3314f85ba29b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5631,8 +5631,6 @@ with pkgs;
+   hypr = callPackage ../applications/window-managers/hyprwm/hypr {
+     cairo = cairo.override { xcbSupport = true; };  };
+ 
+-  hyprdim = callPackage ../applications/misc/hyprdim { };
+-
+   hyprland = callPackage ../applications/window-managers/hyprwm/hyprland {
+     wlroots = callPackage ../applications/window-managers/hyprwm/hyprland/wlroots.nix { };
+     udis86 = callPackage ../applications/window-managers/hyprwm/hyprland/udis86.nix { };

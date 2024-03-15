@@ -1,17 +1,15 @@
-From: "Sleepful" <Sleepful@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kimai: init at 2.10.0
-Date: Fri, 15 Mar 2024 08:24:34 +0000
-Message-ID: <296049.c1999152941@nixpkgs.nixlore.dev>
-In-Reply-To: <296049@nixpkgs.nixlore.dev>
-References: <296049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pict-rs: 0.5.7 -> 0.5.9
+Date: Fri, 15 Mar 2024 08:28:13 +0000
+Message-ID: <296033.merged.1710491293@nixpkgs.nixlore.dev>
+In-Reply-To: <296033@nixpkgs.nixlore.dev>
+References: <296033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296049#issuecomment-1999152941
-X-GitHub-Login: Sleepful
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296033
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh cool looks like it will pass CI :) 
-
-I will rebase the commits to clean up
+Merged into master as 431fd13c27fadce4c687d047bc9ed3e65e3446cd.

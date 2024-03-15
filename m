@@ -1,49 +1,117 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obinskit: remove
-Date: Fri, 15 Mar 2024 13:11:41 +0000
-Message-ID: <296146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obinskit: remove
+Date: Fri, 15 Mar 2024 13:11:42 +0000
+Message-ID: <296146.patch.832f63239db1@nixpkgs.nixlore.dev>
+In-Reply-To: <296146@nixpkgs.nixlore.dev>
+References: <296146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296146/commits/832f63239db1820b8fe862e7d6105719620a6ddb
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Related: https://github.com/NixOS/nixpkgs/issues/295770
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/obinskit/default.nix | 65 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 1 insertion(+), 67 deletions(-)
+ delete mode 100644 pkgs/applications/misc/obinskit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296146
-base-commit: 5c0f7fbdf8328f3db2769d4dc656b9568ef790cb
+diff --git a/pkgs/applications/misc/obinskit/default.nix b/pkgs/applications/misc/obinskit/default.nix
+deleted file mode 100644
+index 043ff2352e90..000000000000
+--- a/pkgs/applications/misc/obinskit/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, libxkbcommon
+-, systemd
+-, xorg
+-, electron_13
+-, makeWrapper
+-, makeDesktopItem
+-}:
+-let
+-  desktopItem = makeDesktopItem rec {
+-    name = "Obinskit";
+-    exec = "obinskit";
+-    icon = "obinskit";
+-    desktopName = "Obinskit";
+-    genericName = "Obinskit keyboard configurator";
+-    categories = [ "Utility" ];
+-  };
+-  electron = electron_13;
+-in
+-stdenv.mkDerivation rec {
+-  pname = "obinskit";
+-  version = "1.2.11";
+-
+-  src = fetchurl {
+-    url = "https://s3.hexcore.xyz/occ/linux/tar/ObinsKit_${version}_x64.tar.gz";
+-    curlOptsList = [ "--header" "Referer: https://www.hexcore.xyz/" ];
+-    hash = "sha256-KhCu1TZsJmcXRSWSTaYOMjt+IA4qqavBwaYzXnkgls0=";
+-  };
+-
+-  unpackPhase = "tar -xzf $src";
+-
+-  sourceRoot = "ObinsKit_${version}_x64";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    mkdir -p $out/opt/obinskit
+-
+-    cp -r resources $out/opt/obinskit/
+-    cp -r locales $out/opt/obinskit/
+-
+-    mkdir -p $out/share/{applications,pixmaps}
+-    install resources/icons/tray-darwin@2x.png $out/share/pixmaps/obinskit.png
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications
+-  '';
+-
+-  postFixup = ''
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+-      --add-flags $out/opt/obinskit/resources/app.asar \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib libxkbcommon (lib.getLib systemd) xorg.libXt xorg.libXtst ]}"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Graphical configurator for Anne Pro and Anne Pro II keyboards";
+-    homepage = "https://www.hexcore.xyz/obinskit";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ shou ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 08e511352b7d..d974ba55ebc8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -829,6 +829,7 @@ mapAliases ({
+   o = orbiton; # Added 2023-04-09
+   oathToolkit = oath-toolkit; # Added 2022-04-04
+   oauth2_proxy = oauth2-proxy; # Added 2021-04-18
++  obinskit = throw "'obinskit' has been removed from nixpkgs, because the package was unmaintained and depended on an insecure version of electron"; # Added 2024-03-20
+   octant = throw "octant has been dropped due to being archived and vulnerable"; # Added 2023-09-29
+   octant-desktop = throw "octant-desktop has been dropped due to being archived and vulnerable"; # Added 2023-09-29
+   ogre1_9 = throw "ogre1_9 has been removed, use ogre instead"; # Added 2023-03-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f201390b6801..a7ff6de87d37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6120,8 +6120,6 @@ with pkgs;
+   optar = callPackage ../tools/graphics/optar { };
+ 
+ 
+-  obinskit = callPackage ../applications/misc/obinskit { };
+-
+   ockam = callPackage ../tools/networking/ockam {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

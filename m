@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
-Date: Fri, 15 Mar 2024 17:59:09 +0000
-Message-ID: <292993.c2000170712@nixpkgs.nixlore.dev>
-In-Reply-To: <292993@nixpkgs.nixlore.dev>
-References: <292993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypifw: stable_20231123 -> stable_20240124
+Date: Fri, 15 Mar 2024 18:44:50 +0000
+Message-ID: <292739.r1940049609@nixpkgs.nixlore.dev>
+In-Reply-To: <292739@nixpkgs.nixlore.dev>
+References: <292739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-2000170712
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292739#pullrequestreview-1940049609
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased after some new extensions caused a merge conflict for `ext/default.nix`.
+Approved.
 
-I think this is in good shape. @Ma27 do you think there will be any other reviewers? Otherwise, I think we could go ahead with what we have. No functional changes, so very likely no problem.
+Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>

@@ -1,46 +1,28 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.pythagoratechnologies.gpt-pilot-vs-code: init 0.1.7
-Date: Fri, 15 Mar 2024 19:04:10 +0000
-Message-ID: <296233.patch.c2420864f19d@nixpkgs.nixlore.dev>
-In-Reply-To: <296233@nixpkgs.nixlore.dev>
-References: <296233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: skip more flakey tests
+Date: Fri, 15 Mar 2024 19:10:17 +0000
+Message-ID: <296069.rc1526720341@nixpkgs.nixlore.dev>
+In-Reply-To: <296069.patch.3fe34931d737@nixpkgs.nixlore.dev>
+References: <296069@nixpkgs.nixlore.dev> <296069.patch.3fe34931d737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296233/commits/c2420864f19d74b67052b61db4e2e1005c758183
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296069#discussion_r1526720341
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+> diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+> @@ -43,8 +43,17 @@ buildGoModule rec {
+> [...]
+>  
+> -  # flaky test
+> -  checkFlags = [ "-skip=^TestPage/minID,_maxID_and_limit_set$" ];
+> +  checkFlags =
+> +    let
+> +      # flaky / broken tests
+> +      skippedTests = [
+> +        "TestPage/minID,_maxID_and_limit_set"
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index bc46fff96ebe..c7d9e5b51eb8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3330,6 +3330,23 @@ let
-         };
-       };
- 
-+      pythagoratechnologies.gpt-pilot-vs-code = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "gpt-pilot-vs-code";
-+          publisher = "PythagoraTechnologies";
-+          version = "0.1.7";
-+          sha256 = "sha256-EUddanrB6h5cn3pK2JTkEPffVb06ZMI2qDPh0kFfJjA=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/PythagoraTechnologies.gpt-pilot-vs-code/changelog";
-+          description = "A VSCode extension for assisting the developer to code, debug, build applications using LLMs/AI";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=PythagoraTechnologies.gpt-pilot-vs-code";
-+          homepage = "https://github.com/Pythagora-io/gpt-pilot/";
-+          license = lib.licenses.asl20;
-+          maintainers = [ ];
-+        };
-+      };
-+
-       quicktype.quicktype = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "quicktype";
+Could you please also add this link as a comment? I forgot to add it.
+https://github.com/superseriousbusiness/gotosocial/issues/2651

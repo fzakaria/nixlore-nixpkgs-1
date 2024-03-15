@@ -1,48 +1,37 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: allow overriding requireSigning/allowAddonSideload on wrapper
-Date: Fri, 15 Mar 2024 21:11:38 +0000
-Message-ID: <294369.c2000445424@nixpkgs.nixlore.dev>
-In-Reply-To: <294369@nixpkgs.nixlore.dev>
-References: <294369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
+Date: Fri, 15 Mar 2024 22:32:44 +0000
+Message-ID: <294347.rc1526919965@nixpkgs.nixlore.dev>
+In-Reply-To: <294347.patch.7e1443abbba9@nixpkgs.nixlore.dev>
+References: <294347@nixpkgs.nixlore.dev> <294347.patch.7e1443abbba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294369#issuecomment-2000445424
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#discussion_r1526919965
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems the overlay needed to use:
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -45,6 +45,10 @@ Release branch. Used to specify that a package is not going to receive updates t
+>  
+>  The package’s homepage. Example: `https://www.gnu.org/software/hello/manual/`
+>  
+> +### `repository` {#var-meta-repository}
+> +
+> +HTTP-browsable source tree of the package. Automatically set if the package uses a `fetchFrom*` fetcher for its `src`. Example: `https://github.com/forthy42/gforth`
 
-```nix
-.overrideAttrs (oldAttrs: {
-  requireSigning = false;
-  allowAddonSideload = true;
-  gtk3 = pkgs.gtk3;
-})
+Not every repository is HTTP(S)-browsable. 
+Indeed [FTPs](http://ftp.freebsd.org/pub/FreeBSD/) were a very common thing some short time ago, and there are projects of [hosting forges on I2P networks](https://geti2p.net/pt-br/docs/applications/git).
+
+Further, automatically filling this attribute is not a good idea. It should be explicitly set when desired.
+
+```suggestion
+Source repository of the package.
+
+Examples:
+
+- `https://git.savannah.gnu.org/git/gforth.git`
+- `https://github.com/NixOS/nixops`
+- `https://nest.pijul.com/pijul/pijul`
 ```
-
-(gtk3 i needed to pass for it to get thru [this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/wrapper.nix#L242).)
-
-looks like the wrapper [gets passed to thunderbird/betterbird](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/mailreaders/thunderbird/wrapper.nix#L3-L6), as those seem to break with this a firefox overlay:
-
-```
-    at /nix/store/gmkaw9nlnkv68nwb23s31yaalg5ymdma-source/lib/modules.nix:809:9:
-
-    808|     in warnDeprecation opt //
-    809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-        |         ^
-    810|         inherit (res.defsFinal') highestPrio;
-
-(stack trace truncated; use '--show-trace' to show the full trace)
-
-error: function 'anonymous lambda' called with unexpected argument 'requireSigning'
-
-at /nix/store/gmkaw9nlnkv68nwb23s31yaalg5ymdma-source/pkgs/applications/networking/mailreaders/betterbird/default.nix:1:1:
-
-    1| { lib
-        | ^
-    2| , buildMozillaMach
-```
-
-... so perhaps that one could do with a similar change.

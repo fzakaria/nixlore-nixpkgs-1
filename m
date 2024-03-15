@@ -1,15 +1,15 @@
-From: "need-4-sleep" <need-4-sleep@users.noreply.github.com>
+From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 2.1.8 -> 2.2.1
-Date: Thu, 14 Mar 2024 23:52:11 +0000
-Message-ID: <291484.c1998661870@nixpkgs.nixlore.dev>
-In-Reply-To: <291484@nixpkgs.nixlore.dev>
-References: <291484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.magika: init at 0.5.0
+Date: Fri, 15 Mar 2024 00:40:42 +0000
+Message-ID: <291462.c1998700896@nixpkgs.nixlore.dev>
+In-Reply-To: <291462@nixpkgs.nixlore.dev>
+References: <291462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291484#issuecomment-1998661870
-X-GitHub-Login: need-4-sleep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291462#issuecomment-1998700896
+X-GitHub-Login: mihaimaruseac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whew 😅 thank you
+It seems onnx fails to initialize its runtime, but I thought this would be caught by other packages that depend on it. Unfortunately I cannot debug further, so I've used `meta.broken` to skip (if I read the manual correctly).

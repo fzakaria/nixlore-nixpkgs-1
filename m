@@ -1,101 +1,51 @@
-From: "Payas Relekar" <payas@relekar.org>
+From: "laggron42" <laggron42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epkgs.tree-sitter-langs: add more grammars
-Date: Fri, 15 Mar 2024 15:31:02 +0000
-Message-ID: <296175.patch.ee8f8282b9c3@nixpkgs.nixlore.dev>
-In-Reply-To: <296175@nixpkgs.nixlore.dev>
-References: <296175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] red-commons: init at 1.0.0
+Date: Fri, 15 Mar 2024 15:31:42 +0000
+Message-ID: <296176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296175/commits/ee8f8282b9c3316458337ff449e3204f7f380227
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296176
+X-GitHub-Login: laggron42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tree-sitter-langs/default-grammars.json   | 32 +++++++++++++++++++
- .../tree-sitter-langs/update-defaults.py      |  2 +-
- 2 files changed, 33 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/default-grammars.json b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/default-grammars.json
-index 1cfa52fed5b5..430be7694344 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/default-grammars.json
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/default-grammars.json
-@@ -1,21 +1,44 @@
- [
-   "tree-sitter-bash",
-+  "tree-sitter-beancount",
-+  "tree-sitter-bibtex",
-   "tree-sitter-c",
-   "tree-sitter-c-sharp",
-+  "tree-sitter-clojure",
-+  "tree-sitter-cmake",
-+  "tree-sitter-commonlisp",
-   "tree-sitter-cpp",
-   "tree-sitter-css",
-+  "tree-sitter-dart",
-+  "tree-sitter-dockerfile",
-+  "tree-sitter-elisp",
-   "tree-sitter-elixir",
-   "tree-sitter-elm",
-+  "tree-sitter-erlang",
-+  "tree-sitter-fennel",
-+  "tree-sitter-fish",
-+  "tree-sitter-fortran",
-+  "tree-sitter-gdscript",
-+  "tree-sitter-gleam",
-+  "tree-sitter-glsl",
-   "tree-sitter-go",
-   "tree-sitter-haskell",
-   "tree-sitter-hcl",
-+  "tree-sitter-heex",
-   "tree-sitter-html",
-   "tree-sitter-janet-simple",
-   "tree-sitter-java",
-   "tree-sitter-javascript",
-   "tree-sitter-jsdoc",
-   "tree-sitter-json",
-+  "tree-sitter-jsonnet",
-   "tree-sitter-julia",
-+  "tree-sitter-kotlin",
-+  "tree-sitter-latex",
-+  "tree-sitter-llvm",
-+  "tree-sitter-lua",
-+  "tree-sitter-make",
-+  "tree-sitter-markdown",
-   "tree-sitter-nix",
-   "tree-sitter-ocaml",
-   "tree-sitter-perl",
-@@ -23,10 +46,19 @@
-   "tree-sitter-php",
-   "tree-sitter-prisma",
-   "tree-sitter-python",
-+  "tree-sitter-r",
-+  "tree-sitter-rst",
-   "tree-sitter-ruby",
-   "tree-sitter-rust",
-   "tree-sitter-scala",
-+  "tree-sitter-scheme",
-+  "tree-sitter-smithy",
-+  "tree-sitter-solidity",
-+  "tree-sitter-sql",
-+  "tree-sitter-svelte",
-+  "tree-sitter-toml",
-   "tree-sitter-typescript",
-+  "tree-sitter-typst",
-   "tree-sitter-verilog",
-   "tree-sitter-yaml",
-   "tree-sitter-zig"
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py
-index 128ce66dda8b..56a5b49e6a07 100755
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py
-@@ -55,7 +55,7 @@ def build_attr(nixpkgs, attr: str) -> str:
- 
- if __name__ == "__main__":
-     cwd = dirname(abspath(__file__))
--    nixpkgs = abspath(join(cwd, "../../../../../.."))
-+    nixpkgs = abspath(join(cwd, "../../../../../../.."))
- 
-     src_dir = build_attr(nixpkgs, "emacs.pkgs.tree-sitter-langs.src")
- 
+This adds the `red-commons` Python package, which will be used later for packaging more libraries dependant on this.
+
+The commit adding the maintainer entry (fb61c4a0959c1776e57be7af269b539b69ac221b) was cherry-picked from #295960 and should be ignored when merged.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296176
+base-commit: 4c0e591fd28a4727d5b35d1c697600f7c79e2e8d

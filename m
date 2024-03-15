@@ -1,103 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python311Packages.django-compressor: convert to pep517 build
-Date: Fri, 15 Mar 2024 15:48:27 +0000
-Message-ID: <296180.patch.11d81797250f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python311Packages.django-statici18n: 2.3.1 -> 2.4.0
+Date: Fri, 15 Mar 2024 15:48:28 +0000
+Message-ID: <296180.patch.87bdd731fa3e@nixpkgs.nixlore.dev>
 In-Reply-To: <296180@nixpkgs.nixlore.dev>
 References: <296180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180/commits/11d81797250f8a6c0e31f4b7bdceabca75c6d7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180/commits/87bdd731fa3e463d3572d925cba837f796f2915e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and relax dependeny constraints. Required because setuptools pep517
-builds check them transitively.
 ---
- .../django-compressor/default.nix             | 40 ++++++++++++++-----
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ .../django-statici18n/default.nix             | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-compressor/default.nix b/pkgs/development/python-modules/django-compressor/default.nix
-index a8d367e854af..543c483023df 100644
---- a/pkgs/development/python-modules/django-compressor/default.nix
-+++ b/pkgs/development/python-modules/django-compressor/default.nix
-@@ -1,24 +1,32 @@
+diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
+index 9fc04339c226..8ce7bc0340a9 100644
+--- a/pkgs/development/python-modules/django-statici18n/default.nix
++++ b/pkgs/development/python-modules/django-statici18n/default.nix
+@@ -1,25 +1,37 @@
  { lib
  , buildPythonPackage
- , fetchPypi
-+, pythonRelaxDepsHook
+ , fetchFromGitHub
 +
 +# build-system
 +, setuptools
 +
 +# dependencies
-+, calmjs
-+, django-appconf
-+, jinja2
- , rcssmin
- , rjsmin
--, django-appconf
+ , django
+ , django-appconf
 +
 +# tests
- , beautifulsoup4
- , brotli
--, pytestCheckHook
-+, csscompressor
- , django-sekizai
-+, pytestCheckHook
  , pytest-django
--, csscompressor
--, calmjs
--, jinja2
--, python
-+
+ , pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "django-compressor";
-   version = "4.4";
+   pname = "django-statici18n";
+-  version = "2.3.1";
 -  format = "setuptools";
++  version = "2.4.0";
 +  pyproject = true;
  
-   src = fetchPypi {
-     pname = "django_compressor";
-@@ -26,7 +34,17 @@ buildPythonPackage rec {
-     hash = "sha256-GwrMnPup9pvDjnxB2psNcKILyVWHtkP/75YJz0YGT2c=";
+   src = fetchFromGitHub {
+     owner = "zyegfryed";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-2fFJJNdF0jspS7djDL8sToPTetzNR6pfNp5ohCNa30I=";
++    repo = "django-statici18n";
++    # https://github.com/zyegfryed/django-statici18n/issues/59
++    rev = "9b83a8f0f2e625dd5f56d53cfe4e07aca9479ab6";
++    hash = "sha256-KrIlWmN7um9ad2avfANOza579bjYkxTo9F0UFpvLu3A=";
    };
  
 -  propagatedBuildInputs = [
 +  build-system = [
 +    setuptools
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "rcssmin"
-+    "rjsmin"
 +  ];
 +
 +  dependencies = [
-     beautifulsoup4
-     calmjs
+     django
      django-appconf
-@@ -35,7 +53,9 @@ buildPythonPackage rec {
-     rjsmin
+   ];
+@@ -28,7 +40,7 @@ buildPythonPackage rec {
+     "statici18n"
    ];
  
--  checkInputs = [
-+  env.DJANGO_SETTINGS_MODULE = "compressor.test_settings";
-+
-+  nativeCheckInputs = [
-     beautifulsoup4
-     brotli
-     csscompressor
-@@ -53,8 +73,6 @@ buildPythonPackage rec {
+-  DJANGO_SETTINGS_MODULE = "tests.test_project.project.settings";
++  env.DJANGO_SETTINGS_MODULE = "tests.test_project.project.settings";
  
-   pythonImportsCheck = [ "compressor" ];
- 
--  DJANGO_SETTINGS_MODULE = "compressor.test_settings";
--
-   meta = with lib; {
-     description = "Compresses linked and inline JavaScript or CSS into single cached files";
-     homepage = "https://django-compressor.readthedocs.org/";
+   nativeCheckInputs = [
+     pytest-django

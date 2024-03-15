@@ -1,15 +1,27 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1223 -> 1.1.1231
-Date: Fri, 15 Mar 2024 17:53:20 +0000
-Message-ID: <296209.c2000162012@nixpkgs.nixlore.dev>
-In-Reply-To: <296209@nixpkgs.nixlore.dev>
-References: <296209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtshadertools: add mingw support
+Date: Fri, 15 Mar 2024 17:58:11 +0000
+Message-ID: <296194.rc1526646016@nixpkgs.nixlore.dev>
+In-Reply-To: <296194.patch.930ce1226449@nixpkgs.nixlore.dev>
+References: <296194@nixpkgs.nixlore.dev> <296194.patch.930ce1226449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296209#issuecomment-2000162012
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296194#discussion_r1526646016
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(i did actually test this, i didn't realize how fast that was...)
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtshadertools.nix b/pkgs/development/libraries/qt-6/modules/qtshadertools.nix
+> @@ -1,8 +1,18 @@
+> [...]
+>  
+> +let
+> +  isCrossBuild = stdenv.hostPlatform != stdenv.buildPlatform;
+> +in
+>  qtModule {
+>    pname = "qtshadertools";
+>    propagatedBuildInputs = [ qtbase ];
+> +  cmakeFlags = [ ] ++ lib.optionals isCrossBuild [
+
+I think `[ ] ++` can be removed.

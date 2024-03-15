@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: unstable-2024-03-06 -> 2024.03.11.00
-Date: Fri, 15 Mar 2024 18:09:35 +0000
-Message-ID: <295697.merged.1710526175@nixpkgs.nixlore.dev>
-In-Reply-To: <295697@nixpkgs.nixlore.dev>
-References: <295697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonmail-bridge-gui: init at 3.9.1
+Date: Fri, 15 Mar 2024 18:20:28 +0000
+Message-ID: <295600.c2000212002@nixpkgs.nixlore.dev>
+In-Reply-To: <295600@nixpkgs.nixlore.dev>
+References: <295600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295697
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295600#issuecomment-2000212002
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d36401b32080d2e486c705a2edc2580e69f4e27a.
+Put into draft while I fix `protonmail-bridge --cli`
